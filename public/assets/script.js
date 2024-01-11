@@ -1,0 +1,448 @@
+
+
+//Default hide
+$(document).ready(function(){
+  $("#MultiParticipant").hide();
+  $("#customer_req").hide();
+  $("#act_done").hide();
+  $("#agreements").hide();
+  $("#act_plan_recommendation").hide();
+  $("#attachment").hide();
+});
+
+// Activity Details containing TPS Engineers
+
+$(document).ready(function () {
+  // Initialize Select2 for the engineers dropdown
+  $('#engineers').select2({
+      width: '100%',
+      multiple: true,
+      // minimumInputLength: 1, // Minimum characters to start searching
+      tags: true, // Allow custom values not available in the dropdown
+      ajax: {
+          url: '/get-engineers',
+          dataType: 'json',
+          delay: 250, // Delay in milliseconds before making the request
+          data: function (params) {
+              return {
+                  term: params.term, // Pass the search term to the server
+              };
+          },
+          processResults: function (data) {
+              return {
+                  results: $.map(data.data, function (item) {
+                      return {
+                          id: item,
+                          text: item
+                      };
+                  })
+              };
+          }
+      },
+
+  });
+});
+
+    // Activity Details send copy to managers/supervisors
+    $(document).ready(function() {
+      // Static data
+      var staticData = [
+          "Edward Raymond Recinto",
+          "Gary Del Castillo",
+          "Justin Rivera",
+          "Louie Ladio",
+          "Maybel Estipular",
+          "Sonnie Calimutan"
+      ];
+      // Initialize Select2 with static data
+      $('#send_copy_to').select2({
+          data: staticData,
+          width: '100%',
+          multiple: true,
+          tags: true,
+      });
+  });
+
+// Activity Summary Report containing Time 
+
+$(document).ready(function () {
+  // Initialize Select2 for the engineers dropdown
+  $('.get_time').select2({
+      width: '100%',
+      multiple: true,
+      // minimumInputLength: 1, // Minimum characters to start searching
+      tags: false, // Allow custom values not available in the dropdown
+      ajax: {
+          url: '/get-time',
+          dataType: 'json',
+          // delay: 250, // Delay in milliseconds before making the request
+          data: function (params) {
+              return {
+                  term: params.term, // Pass the search term to the server
+              };
+          },
+          processResults: function (data) {
+              return {
+                  results: $.map(data.data, function (item) {
+                      return {
+                          id: item,
+                          text: item
+                      };
+                  })
+              };
+          }
+      },
+
+  });
+});
+
+
+
+
+
+$(document).ready(function () {
+  ///////////////////////--Show Data in Activity Report Dashboard--//////////////////////////////////////////////
+  $('#datatable1').DataTable({
+    "columns": [
+
+      { "data": "engr.ar_activityDate", "defaultContent": "" },
+      { "data": "engr.ar_refNo", "defaultContent": "" },
+      { "data": "engr_name" },
+      { "data": "timeFrom.key_time", "defaultContent": "" },
+      { "data": "timeTo.key_time", "defaultContent": "" },
+      { "data": "category.report_name", "defaultContent": "" },
+      { "data": "activitytype.type_name", "defaultContent": "" },
+      { "data": "prod_line.ProductLine", "defaultContent": "" },
+      { "data": "engr.ar_activity", "defaultContent": "" },
+      { "data": "engr.ar_resellers", "defaultContent": "" },
+      { "data": "engr.ar_venue", "defaultContent": "" },
+      { "data": "statustype.status_name", "defaultContent": "" },
+    ]
+  });
+});
+
+///////////////////////--Show/Hides Forms--//////////////////////////////////////////////
+
+/////////////////////// --  Support Request -- //////////////////////
+// Wait for the document to be ready
+$(document).ready(function () {
+  // Attach change event to the dropdown
+  $(".act_dropdrown").change(function () {
+  
+   
+     var reportSelectedOption = $("#reportDropdown").val();
+     var statusSelectedOption = $("#statusDropdown").val();
+
+    // Check if the selected option is "Support Request"
+    if (reportSelectedOption === "Support Request"  && statusSelectedOption === "pending"  ) {
+
+      $("#act_form").hide();
+      $("#act_summary_report").hide();
+      $("#act_details").show();
+      
+
+    } else if (reportSelectedOption === "Support Request" && statusSelectedOption === "cancelled") {
+      $("#act_form").hide();
+      $("#act_summary_report").show();
+      $("#act_details").show();
+
+      $("#MultiParticipant").show();
+      $("#customer_req").show();
+      $("#act_done").show();
+      $("#agreements").show();
+      $("#act_plan_recommendation").show();
+      $("#attachment").show();
+
+    } 
+    else {
+
+      // Handle other cases or default behavior
+      $("#act_form").show();
+      $("#act_summary_report").show();
+      $("#act_details").hide();
+
+      $("#MultiParticipant").hide();
+      $("#customer_req").hide();
+      $("#act_done").hide();
+      $("#agreements").hide();
+      $("#act_plan_recommendation").hide();
+      $("#attachment").hide();
+    }
+
+  });
+});
+
+/////////////////////// --  iSupport Services -- //////////////////////
+$(document).ready(function () {
+ 
+  $(".act_dropdrown").change(function () {
+
+    
+    var reportSelectedOption = $("#reportDropdown").val();
+    var statusSelectedOption = $("#statusDropdown").val();
+
+
+    if( reportSelectedOption === "iSupport Services"  && statusSelectedOption === "cancelled"){
+
+      $("#MultiParticipant").show();
+      $("#customer_req").show();
+      $("#act_done").show();
+      $("#agreements").show();
+      $("#act_plan_recommendation").show();
+      $("#attachment").show();
+
+    }
+  });
+});
+
+
+/////////////////////// --  Client Calls -- //////////////////////
+
+// Wait for the document to be ready
+$(document).ready(function () {
+  // Attach change event to the dropdown
+  $(".act_dropdrown").change(function () {
+  
+     // Get the selected values from both dropdowns
+     var reportSelectedOption = $("#reportDropdown").val();
+     var statusSelectedOption = $("#statusDropdown").val();
+
+    // Check if the selected option is "Support Request"
+    if (reportSelectedOption === "Client Calls"  && statusSelectedOption === "cancelled"  ) {
+
+      $("#act_form").hide();
+      $("#act_summary_report").hide();
+      $("#act_details").show();
+
+      $("#MultiParticipant").show();
+      $("#customer_req").show();
+      $("#act_done").show();
+      $("#agreements").show();
+      $("#act_plan_recommendation").show();
+      $("#attachment").show();
+      
+
+    }else {
+
+      // Handle other cases or default behavior
+      $("#act_form").show();
+      $("#act_summary_report").show();
+      $("#act_details").hide();
+
+      $("#MultiParticipant").hide();
+      $("#customer_req").hide();
+      $("#act_done").hide();
+      $("#agreements").hide();
+      $("#act_plan_recommendation").hide();
+      $("#attachment").hide();
+    }
+
+  });
+});
+
+
+// /////////////////////// -- Internal Enablement / Skills Development/ Others -- //////////////////////
+
+// Wait for the document to be ready
+$(document).ready(function () {
+  // Attach change event to the dropdown
+  $("#reportDropdown").change(function () {
+    // Get the selected option value
+    var selectedOption = $(this).val();
+
+    var statusSelectedOption = $("#statusDropdown").val();
+
+ 
+    var timeexpected = document.getElementById('time_expected');
+    var timereported = document.getElementById('time_reported');
+    var timeexited = document.getElementById('time_exited');
+    var Venue = document.getElementById('venue');
+
+
+    if (selectedOption === "Others" || selectedOption === "Skills Development" || selectedOption === "Internal Enablement") {
+
+      $("#contract_details").hide();
+
+      if (selectedOption === "Skills Development") {
+
+        timeexpected.disabled = true;
+        timereported.disabled = true;
+        timeexited.disabled = true;
+        Venue.disabled = true;
+        $("#attachment").show();
+
+      } 
+      else if (selectedOption === "Others") {
+
+        timeexpected.disabled = true;
+        timereported.disabled = true;
+        timeexited.disabled = true;
+        Venue.disabled = false;
+        $("#attachment").show();
+
+      }
+    
+    } else {
+      $("#contract_details").show();
+      timeexpected.disabled = false;
+      timereported.disabled = false;
+      timeexited.disabled = false;
+      // $("#attachment").hide();
+    }
+
+  });
+});
+
+///////////////////////--Enable/Disabled Project Type/Name--//////////////////////////////////////////////
+
+document.getElementById('reportDropdown').addEventListener('change', function () {
+  var reportValue = this.value;
+  var projTypeDropdown = document.getElementById('projtype_button');
+  var projectNameDropdown = document.getElementById('myDropdown');
+
+  // Check if the selected report is 'iSupport Services'
+  if (reportValue === 'iSupport Services') {
+    // Enable the other two buttons
+    projTypeDropdown.disabled = false;
+    projectNameDropdown.disabled = false;
+    
+
+  } else {
+    // Disable the other two buttons
+    projTypeDropdown.disabled = true;
+    projectNameDropdown.disabled = true;
+  
+  }
+});
+
+///////////////////////--Connect Project Type Button to Project Name--//////////////////////////////////////////////
+
+$(document).ready(function () {
+
+  // Event handler for project type dropdown
+  $('.proj_type_dropdown').on('change', '#projtype_button', function () {
+    var projectType = $(this).val(); // Use .val() to get the selected value
+
+    // Immediately update and show the project names dropdown
+    updateProjectNames(projectType);
+
+    // Hide the project names dropdown (if needed)
+    $('.proj_list_dropdown').hide();
+  });
+
+  // Hide dropdown on outside click
+  $(document).on('mousedown', function (e) {
+    // Check if the clicked element is not within the project type dropdown or the project names dropdown
+    if (!$(e.target).closest('.proj_type_dropdown').length && !$(e.target).closest('.proj_list_dropdown').length) {
+      $('.proj_list_dropdown').hide();
+    }
+  });
+
+  function updateProjectNames(projectType) {
+    // Clear existing options
+    $('.proj_list_dropdown').empty();
+
+    // Fetch project data dynamically using AJAX
+    $.ajax({
+      url: '/getprojectname', // Replace with your Laravel route
+      method: 'GET',
+      data: { projectType: projectType },
+      success: function (response) {
+        // Append new options based on the fetched project data
+        $.each(response, function (index, project) {
+          $('.proj_list_dropdown').append('<li><a class="dropdown-item" href="#">' + project.proj_name + '</a></li>');
+        });
+      },
+      error: function (error) {
+        console.error('Error fetching project data:', error);
+      }
+    });
+  }
+
+});
+
+////////////////////////--Dynamic Display of Data in Proj Name Button--/////////////////////////////////
+
+$(document).ready(function () {
+  // Initialize Select2 for the project name dropdown
+  $('#myDropdown').select2({});
+
+  // Event handler for project type dropdown
+  $('.proj_type_dropdown').on('change', '#projtype_button', function () {
+    var projectType = $(this).val();
+
+    // Immediately update project names dropdown
+    updateProjectNames(projectType);
+  });
+
+  function updateProjectNames(projectType) {
+    // Clear existing options
+    $('#myDropdown').empty();
+
+    // Fetch project data dynamically using AJAX
+    $.ajax({
+      url: '/getprojectname', 
+      method: 'GET',
+      data: { projectType: projectType },
+      success: function (response) {
+        // Append new options based on the fetched project data
+        $.each(response, function (index, project) {
+          $('#myDropdown').append(new Option(project.proj_name, project.id, false, false));
+        });
+
+        // Trigger Select2 to update the UI
+        $('#myDropdown').trigger('change');
+      },
+      error: function (error) {
+        console.error('Error fetching project data:', error);
+      }
+    });
+  }
+});
+
+////////////////////////// Participants and Positions //////////////////////////////////
+
+$(document).ready(function () {
+  // Add new participant and position field
+  $(".card-body").on("click", ".add-field", function () {
+    var newFields = $(".cloned-fields:first").clone();
+
+    // Show both "Add" and "Remove" buttons in the new clone
+    newFields.find('.add-field, .remove-field').show();
+
+    // Append the clones to their respective containers
+    $(this).closest('.cloned-fields').after(newFields);
+  });
+
+  // Remove participant and position field
+  $(".card-body").on("click", ".remove-field", function () {
+    $(this).closest('.cloned-fields').remove();
+  });
+
+  // Initially hide the "Remove" button in the template
+  $(".cloned-fields:first .remove-field").hide();
+});
+
+
+////////////////////////// Action Plan / Recommendation //////////////////////////////////
+
+$(document).ready(function () {
+  // Add new participant and position field
+  $(".card-body").on("click", ".add-field", function () {
+    var clonefields = $(".cloned-action-plan-recommendation:first").clone();
+
+    // Show both "Add" and "Remove" buttons in the new clone
+    clonefields .find('.add-field, .remove-field').show();
+
+    // Append the clones to their respective containers
+    $(this).closest('.cloned-action-plan-recommendation').after(clonefields );
+  });
+
+  // Remove participant and position field
+  $(".card-body").on("click", ".remove-field", function () {
+    $(this).closest('.cloned-action-plan-recommendation').remove();
+  });
+
+  // Initially hide the "Remove" button in the template
+  $(".cloned-action-plan-recommendation:first .remove-field").hide();
+});

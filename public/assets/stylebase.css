@@ -1,0 +1,72 @@
+     
+/* Body Style*/
+body {
+    font-family: Verdana, sans-serif;
+    overflow-x: hidden;
+  }
+
+  .allbody {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+   /* ==================== Navigation Styles =============================== */
+
+/* Navigation Bar width*/
+.navbar {
+    width: 100%;
+}
+
+/* Navigation layout*/
+.nav-item .nav-link span {
+    display: inline-block;
+    vertical-align: middle;
+
+}
+
+/* Navigation position*/
+.navbar-expand-sm .navbar-nav .dropdown-menu{
+    position: absolute;
+    
+}
+
+/* Current User dropdown layout*/
+.current-user {
+    right: 0;
+    left: auto !important;
+}
+
+/* navigation left side dropdowns */
+.sub-menu { 
+    right: auto;
+    left: 0;
+}
+
+   /* Text Styles */
+
+.title{
+    margin-top:1.5rem;
+    text-align:center;
+    font-weight: bold;
+}
+
+/* Bootstrap */
+div.dataTables_wrapper div.dataTables_length select {
+    width: 60px;
+    display: inline-block;
+}
+
+.dataTables_wrapper {
+    margin-bottom: 100px;
+}
+
+.footer{
+    position: relative;
+    min-height: 75px;
+}
+
+.fixed-bottom{
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+}

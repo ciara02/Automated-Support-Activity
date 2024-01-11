@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class tbl_activityReport extends Model
+{
+
+    protected $table = 'tbl_activityReport';
+    use HasFactory;
+
+
+    public function engr()
+    {
+        return $this->belongsTo(tbl_engineers::class, 'engr_ar_id', 'ar_id');
+    }
+
+
+    public function timeFrom()
+    {
+        return $this->belongsTo(tbl_time_list::class, 'ar_timeReported', 'key_id');
+    }
+
+    public function timeTo()
+    {
+        return $this->belongsTo(tbl_time_list::class, 'ar_timeExited', 'key_id');
+    }
+
+
+    public function category(){
+       
+        return $this->belongsTo(tbl_report_list::class, 'ar_report', 'report_id');
+    
+    }
+
+    public function activitytype()
+    {
+        return $this->belongsTo(tbl_activityType_list::class, 'ar_activityType', 'type_id');
+    }
+
+    public function prod_line(){
+
+        return $this->belongsTo(tbl_productLine::class, 'ar_id', 'ar_id');
+
+    }
+
+    public function statustype()
+    {
+        return $this->belongsTo(tbl_status_list::class, 'ar_status', 'status_id');
+    }
+
+    
+}

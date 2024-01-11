@@ -1,0 +1,41 @@
+
+
+.refno{
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-weight:bold;
+}
+
+.dropdown-btn {
+    width: 100%;
+}
+
+.card {
+    padding: 0px;
+}
+
+.proj_list_dropdown {
+    display: none;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.select2-container--default .select2-selection--single {
+    height: 38px !important; /* Adjust the height as needed */
+  }
+/* Adjust the line-height to vertically center the text */
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 38px !important; /* Match the height of the button */
+  }
+
+
+.add-field, .remove-field {
+    height: 40px; /* Set your desired height here */
+    line-height: 1.5; /* Optionally adjust line height for vertical centering */
+    margin-top: 31px;
+}
+
+.input-note{
+    margin-top: 12px;
+    color: rgb(255, 69, 2);
+}
+

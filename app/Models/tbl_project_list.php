@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class tbl_project_list extends Model
+{
+    protected $table = 'tbl_project_list';
+
+    use HasFactory;
+
+    public function proj_type()
+    {
+        return $this->belongsTo(tbl_project_type_list::class, 'id', 'proj_type_id');
+    }
+
+}
