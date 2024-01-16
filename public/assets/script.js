@@ -228,22 +228,31 @@ $(document).ready(function () {
   // Default hide
   hideAllElements();
 
-    // /////////////////////// --  Support Services -- //////////////////////
+   ///////////////////////// --  Skills Development -- //////////////////////
 
-    $(".act_dropdrown").change(function () {
-      var report = $("#reportDropdown").val();
-      var status = $("#statusDropdown").val();
-  
-      if (report === "Support Request") {
-        if (status === "pending") {
-          showForms(["act_details", "contract_details"]);
-  
-        } else if (status === "cancelled"  || status === "creating"   || status === "completed" ) {
-          showForms(["act_details", "contract_details", "act_summary_report", "MultiParticipant", "customer_req",
-            "act_done", "agreements", "act_plan_recommendation", "attachment"]);
-        }
-      }
-    });
+  $(".act_dropdrown").change(function () {
+    var report = $("#reportDropdown").val();
+    // var status = $("#statusDropdown").val();
+
+    var timeexpected = document.getElementById('time_expected');
+    var timereported = document.getElementById('time_reported');
+    var timeexited = document.getElementById('time_exited');
+    var Venue = document.getElementById('venue');
+
+   
+      if (report === "Skills Development") {
+
+        timeexpected.disabled = true;
+        timereported.disabled = true;
+        timeexited.disabled = true;
+        Venue.disabled = true;
+
+        showForms(["act_form","act_summary_report","attachment"]);
+
+      } 
+    
+  });
+
 
     /////////////////////////////////// Others /////////////////////////////////////////////
 $(".act_dropdrown").change(function () {
