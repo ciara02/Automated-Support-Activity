@@ -113,55 +113,6 @@ $(document).ready(function () {
 
 ///////////////////////--Show/Hides Forms--//////////////////////////////////////////////
 
-/////////////////////// --  Support Request -- //////////////////////
-// Wait for the document to be ready
-$(document).ready(function () {
-  // Attach change event to the dropdown
-  $(".act_dropdrown").change(function () {
-  
-   
-     var reportSelectedOption = $("#reportDropdown").val();
-     var statusSelectedOption = $("#statusDropdown").val();
-
-    // Check if the selected option is "Support Request"
-    if (reportSelectedOption === "Support Request"  && statusSelectedOption === "pending"  ) {
-
-      $("#act_form").hide();
-      $("#act_summary_report").hide();
-      $("#act_details").show();
-      
-
-    } else if (reportSelectedOption === "Support Request" && statusSelectedOption === "cancelled") {
-      $("#act_form").hide();
-      $("#act_summary_report").show();
-      $("#act_details").show();
-
-      $("#MultiParticipant").show();
-      $("#customer_req").show();
-      $("#act_done").show();
-      $("#agreements").show();
-      $("#act_plan_recommendation").show();
-      $("#attachment").show();
-
-    } 
-    else {
-
-      // Handle other cases or default behavior
-      $("#act_form").show();
-      $("#act_summary_report").show();
-      $("#act_details").hide();
-
-      $("#MultiParticipant").hide();
-      $("#customer_req").hide();
-      $("#act_done").hide();
-      $("#agreements").hide();
-      $("#act_plan_recommendation").hide();
-      $("#attachment").hide();
-    }
-
-  });
-});
-
 /////////////////////// --  iSupport Services -- //////////////////////
 $(document).ready(function () {
  
@@ -184,7 +135,6 @@ $(document).ready(function () {
     }
   });
 });
-
 
 /////////////////////// --  Client Calls -- //////////////////////
 
@@ -273,12 +223,29 @@ $(document).ready(function () {
 
   });
 });
-/////////////////////////////////// Others /////////////////////////////////////////////
 
 $(document).ready(function () {
   // Default hide
   hideAllElements();
 
+    // /////////////////////// --  Support Services -- //////////////////////
+
+    $(".act_dropdrown").change(function () {
+      var report = $("#reportDropdown").val();
+      var status = $("#statusDropdown").val();
+  
+      if (report === "Support Request") {
+        if (status === "pending") {
+          showForms(["act_details", "contract_details"]);
+  
+        } else if (status === "cancelled"  || status === "creating"   || status === "completed" ) {
+          showForms(["act_details", "contract_details", "act_summary_report", "MultiParticipant", "customer_req",
+            "act_done", "agreements", "act_plan_recommendation", "attachment"]);
+        }
+      }
+    });
+
+    /////////////////////////////////// Others /////////////////////////////////////////////
 $(".act_dropdrown").change(function () {
   var report = $("#reportDropdown").val();
   // var status = $("#statusDropdown").val();
