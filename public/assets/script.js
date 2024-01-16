@@ -199,7 +199,7 @@ $(document).ready(function () {
     var Venue = document.getElementById('venue');
 
 
-    if (selectedOption === "Skills Development" || selectedOption === "Internal Enablement") {
+    if (selectedOption === "Skills Development") {
 
       $("#contract_details").hide();
 
@@ -228,6 +228,8 @@ $(document).ready(function () {
   // Default hide
   hideAllElements();
 
+ 
+
     // /////////////////////// --  Support Services -- //////////////////////
 
     $(".act_dropdrown").change(function () {
@@ -244,6 +246,23 @@ $(document).ready(function () {
         }
       }
     });
+
+       // /////////////////////// --  Internal Enablement -- //////////////////////
+
+       $(".act_dropdrown").change(function () {
+        var report = $("#reportDropdown").val();
+        var status = $("#statusDropdown").val();
+    
+        if (report === "Internal Enablement") {
+          if (status === "pending") {
+            showForms(["act_form","act_summary_report"]);
+    
+          } else if (status === "cancelled" || status === "creating"   || status === "completed" ) {
+            showForms(["act_form","act_summary_report", "MultiParticipant",
+              "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment"]);
+          }
+        }
+      });
 
     /////////////////////////////////// Others /////////////////////////////////////////////
 $(".act_dropdrown").change(function () {
