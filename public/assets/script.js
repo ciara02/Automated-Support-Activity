@@ -228,9 +228,7 @@ $(document).ready(function () {
   // Default hide
   hideAllElements();
 
- 
-
-    // /////////////////////// --  Support Services -- //////////////////////
+    ///////////////////////// --  Support Services -- //////////////////////
 
     $(".act_dropdrown").change(function () {
       var report = $("#reportDropdown").val();
@@ -263,6 +261,31 @@ $(document).ready(function () {
           }
         }
       });
+
+         ///////////////////////// --  Skills Development -- //////////////////////
+
+  $(".act_dropdrown").change(function () {
+    var report = $("#reportDropdown").val();
+    // var status = $("#statusDropdown").val();
+
+    var timeexpected = document.getElementById('time_expected');
+    var timereported = document.getElementById('time_reported');
+    var timeexited = document.getElementById('time_exited');
+    var Venue = document.getElementById('venue');
+
+   
+      if (report === "Skills Development") {
+
+        timeexpected.disabled = true;
+        timereported.disabled = true;
+        timeexited.disabled = true;
+        Venue.disabled = true;
+
+        showForms(["act_form","act_summary_report","attachment"]);
+
+      } 
+    
+  });
 
     /////////////////////////////////// Others /////////////////////////////////////////////
 $(".act_dropdrown").change(function () {
