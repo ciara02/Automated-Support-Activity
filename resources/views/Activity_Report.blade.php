@@ -94,9 +94,9 @@
                         <label for="validationServer10" class="form-label">Status:</label>
                          <input type="text" class="form-control" id="validationServer10" value="" required>
                     </td>
-                    {{-- <td class="align-bottom">
+                    <td class="align-bottom">
                         <a class="btn btn-primary" href="#" role="button">Save</a>
-                    </td> --}}
+                    </td>
                 </tr>
             </tbody>
         </table>
