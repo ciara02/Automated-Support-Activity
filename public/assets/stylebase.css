@@ -1,27 +1,47 @@
-     
-/* Body Style*/
+:root {
+    --base-color: #FEFEFF;
+    --accent-color: #D3E4E0;
+}
+
+/* BODY */
 body {
     font-family: Verdana, sans-serif;
     overflow-x: hidden;
-  }
+}
 
-  .allbody {
+.allbody {
     padding-right: 20px;
     padding-left: 20px;
-  }
+}
 
-   /* ==================== Navigation Styles =============================== */
-
+/* NAV */
 /* Navigation Bar width*/
 .navbar {
+    background-color: var(--accent-color);
     width: 100%;
 }
 
-/* Navigation layout*/
+.navbar-nav {
+    gap: 1rem;
+}
+
+.nav-item .nav-link {
+    background-color: var(--base-color);
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.navbar-expand-sm .navbar-nav .account-btn .nav-link {
+    background-color: #A4B5BF;
+    font-size: 1rem;
+    border: none;
+    padding: 0.45rem .75rem;
+    border-radius: 50%;
+}
+
 .nav-item .nav-link span {
     display: inline-block;
     vertical-align: middle;
-
 }
 
 /* Navigation position*/
@@ -42,8 +62,7 @@ body {
     left: 0;
 }
 
-   /* Text Styles */
-
+/* TEXTS */
 .title{
     margin-top:1.5rem;
     text-align:center;
