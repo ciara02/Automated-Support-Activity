@@ -1,3 +1,8 @@
+// $(document).ready(function () {
+//   $('#btn_quickActivity').click(function () {
+//     $('#add_quickActivity').toggle();
+//   });
+// });
 
 
 // Activity Details containing TPS Engineers
