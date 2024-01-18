@@ -43,16 +43,16 @@
     </form>
 
  <!-- Button trigger modal -->
-<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
-    Launch demo modal
+<button type="button" class="btn btn-primary" id="quick_add_activitybtn" data-bs-toggle="modal" data-bs-target="#add_quick_activity">
+    Quick Add Activity
   </button>
   
   <!-- Modal -->
-  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal fade" id="add_quick_activity" tabindex="-1" aria-labelledby="add_quick_activity" aria-hidden="true">
     <div class="modal-dialog  modal-xl">
       <div class="modal-content">
         <div class="modal-header">
-          <h1 class="modal-title fs-5" id="exampleModalLabel">Quick Add Activity</h1>
+          <h1 class="modal-title fs-5" id="add_quick_activity">Add Activity Form</h1>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
@@ -60,71 +60,72 @@
 
             <div class="card" id="quick_addActivity">
                 <div class="card-header">
-                    Activity Details
+                    Quick Add Activity
                 </div>
                 <div class="card-body">
                     <div class="row">
-                        <div class="col-md-4 align-items-center gap-2 mb-3">
+                        <div class="col-md-4 align-items-center gap-2 mb-2">
                             <label for="validationServer10" class="form-label">Date:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required readonly>
+                            <input type="date" class="form-control" id="validationServer10"
+                                value="" required>
                         </div>
 
-                        <div class="col-md-4  align-items-center gap-2 mb-3">
+
+                        <div class="col-md-4  align-items-center gap-2 mb-2">
                             <label for="validationServer10" class="form-label">References #:</label>
-                            <input type="text" class="form-control" id="validationServer10"
+                            <input type="text" class="form-control" id="ref_no"
                                 value="" required readonly>
                         </div>
 
-                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                        <div class="col-md-4  align-items-center gap-2 mb-2">
                             <label for="validationServer10" class="form-label">Engineer:</label>
                             <input type="text" class="form-control" id="validationServer10"
                                 value="" required readonly>
                         </div>
 
-                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                        <div class="col-md-4  align-items-center gap-2 mb-2">
                             <label for="validationServer10" class="form-label">From:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required readonly>
+                            <input type="date" class="form-control" id="validationServer10"
+                                value="" required>
                         </div>
 
-                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                        <div class="col-md-4  align-items-center gap-2 mb-2">
                             <label for="validationServer10" class="form-label">To:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required readonly>
+                            <input type="date" class="form-control" id="validationServer10"
+                                value="" required>
                         </div>
 
-                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                        <div class="col-md-4  align-items-center gap-2 mb-2">
                             <label for="validationServer10" class="form-label">Category:</label>
                             <input type="text" class="form-control" id="validationServer10"
                                 value="" required readonly>
                         </div>
 
-                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                        <div class="col-md-4  align-items-center gap-2 mb-2">
                             <label for="validationServer10" class="form-label">Activity Type:</label>
                             <input type="text" class="form-control" id="validationServer10"
                                 value="" required readonly>
                         </div>
 
-                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                        <div class="col-md-4  align-items-center gap-2 mb-2">
                             <label for="validationServer10" class="form-label">Product Line:</label>
                             <input type="text" class="form-control" id="validationServer10"
                                 value="" required readonly>
                         </div>
 
-                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                        <div class="col-md-4  align-items-center gap-2 mb-2">
                             <label for="validationServer10" class="form-label">Activity Details:</label>
                             <input type="text" class="form-control" id="validationServer10"
                                 value="" required readonly>
                         </div>
 
-                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                        <div class="col-md-4  align-items-center gap-2 mb-2">
                             <label for="validationServer10" class="form-label">Reseller:</label>
                             <input type="text" class="form-control" id="validationServer10"
                                 value="" required readonly>
                         </div>
 
-                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                        <div class="col-md-4  align-items-center gap-2 mb-2">
                             <label for="validationServer10" class="form-label">Venue:</label>
                             <input type="text" class="form-control" id="validationServer10"
                                 value="" required readonly>
@@ -133,7 +134,6 @@
                     </div>
                 </div>
             </div>
-
 
         </div>
         <div class="modal-footer">

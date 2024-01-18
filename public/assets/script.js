@@ -1,12 +1,39 @@
-// $(document).ready(function () {
-//   $('#btn_quickActivity').click(function () {
-//     $('#add_quickActivity').toggle();
-//   });
-// });
+  
+  
+  // Trigger the modal when the button is clicked
+$('#quick_add_activitybtn').on('click', openModal);
+   
+   // Function to open the modal and generate ASA number
+   function openModal() {
+    var referenceNumberField = $('#ref_no');
+
+    // Call the function to generate the ASA number
+    var asaNumber = generateASAnumber();
+
+    // Populate the reference number field
+    referenceNumberField.val(asaNumber);
+
+    // // Display the modal
+    // $('#add_quick_activity').modal('show');
+}
+
+function generateASAnumber() {
+    var currentDate = new Date();
+    var formattedDate = currentDate.toISOString().slice(0, 10).replace(/-/g, '');
+
+    // Generate random 6-digit number
+    var randomNumber = String(Math.floor(Math.random() * 99999)).padStart(6, '0');
+
+    // Combine date and random number to create the ASA number
+    var asaNumber = formattedDate + '-' + randomNumber;
+
+    return asaNumber;
+}
+
+
 
 
 // Activity Details containing TPS Engineers
-
 $(document).ready(function () {
   // Initialize Select2 for the engineers dropdown
   $('#engineers').select2({
@@ -90,9 +117,6 @@ $(document).ready(function () {
 
   });
 });
-
-
-
 
 
 $(document).ready(function () {
