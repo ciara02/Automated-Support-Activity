@@ -44,6 +44,9 @@ Route::get('login/azure/callback', [AzureController::class, 'handleCallBack']);
 
     Route::get('point_System/meritdemeritview', [homecontroller::class, 'point_System'])->name('point_System.meritdemeritview');
 
+    Route::get('point_System/newmdform', [homecontroller::class, 'md_form'])->name('point_System.newmdform');
+
+
 
 
 

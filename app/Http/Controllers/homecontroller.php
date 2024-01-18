@@ -69,4 +69,9 @@ public function point_System(){
 
     return view('point_System.meritdemeritview');
 }
+
+public function md_form(){
+
+    return view('point_System.newmdform');
+}
 }
