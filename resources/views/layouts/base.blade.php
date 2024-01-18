@@ -83,7 +83,7 @@
 
 
                     <li class="nav-item ">
-                        <a class="nav-link" href="#"><b>Reports</b></a>
+                        <a class="nav-link" href="/reports"><b>Reports</b></a>
                     </li>
 
                     <li class="nav-item dropdown">
