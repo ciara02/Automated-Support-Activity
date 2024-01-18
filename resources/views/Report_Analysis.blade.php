@@ -1,10 +1,88 @@
 @extends('layouts.base')
 @section('content')
+    <!-- Include DataTables CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+
+    <!-- Include DataTables Bootstrap 5 CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+  
+    <!-- Include your custom CSS -->
+    <link href="{{ asset('assets/stylebase.css') }}" rel="stylesheet">
+
+<div class="mt-3 ps-3 pe-3">
+    <table id="datatable1" class="table table-striped" style="width:100%" >
+        <thead>
+            <tr>
+
+                <th>Date</th>
+                <th>Reference #</th>
+                <th>Engineer</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Category</th>
+                <th>Activity Type</th>
+                <th>Product Line</th>
+                <th>Activity Details</th>
+                <th>Reseller</th>
+                <th>Venue</th>
+                <th>Status</th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <td>1</td>
+            <td>John Doe</td>
+            <td>john@example.com</td>
+            <td>30</td>
+            <td>New York</td>
+            <td>USA</td>
+            <td>123-456-7890</td>
+            <td>Software Engineer</td>
+            <td>$80,000</td>
+            <td>2022-01-01</td>
+            <td>Active</td>
+            <td><button class="btn btn-info">Edit</button></td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Jane Smith</td>
+                <td>jane@example.com</td>
+                <td>25</td>
+                <td>Los Angeles</td>
+                <td>USA</td>
+                <td>987-654-3210</td>
+                <td>Graphic Designer</td>
+                <td>$60,000</td>
+                <td>2022-02-15</td>
+                <td>Inactive</td>
+                <td><button class="btn btn-info">Edit</button></td>
+            </tr>
 
 
+        </tbody>
+    </table>
+</div>
 
+    {{-- <!-- Include your script.js file -->
+        <script src="{{ asset('assets/datatable.js') }}"></script>
 
+         <!-- Include DataTables JavaScript -->
+         <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+        <!-- Include DataTables Bootstrap 5 Integration -->
+        <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script> --}}
 
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+        crossorigin="anonymous"></script>
+
+    <!-- Include DataTables JavaScript -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <!-- Include DataTables Bootstrap 5 Integration -->
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+
+    <!-- Include your script.js file -->
+    <script src="{{ asset('assets/datatable.js') }}"></script>
 
 
 @endsection
