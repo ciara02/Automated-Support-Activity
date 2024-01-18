@@ -32,7 +32,7 @@
             </div>
 
             <div class="col-2 p-2">
-                <input type="text" class="form-control" name="engineername" placeholder="Enter Engineer's Name" id="engineername" />
+                <input type="text" class="form-control" name="engineername" placeholder="Enter Engineer's Name" id="engineername" value="{{ request('engineername') }}"/>
             </div>
 
             <div class="col-1 p-2">
@@ -44,16 +44,22 @@
 
 
 <div class="row mt-4  cancel justify-content-start d-flex gap-2 mb-3">
-
     <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a>
     <a class="btn btn-success" href="#" style="width: fit-content" role="button">Excel</a>
-    <a class="btn btn-success" href="#" style="width: fit-content" role="button">Print</a>
+
+    @if(request()->has('engineername'))
+        @php
+            $engineername = request('engineername');
+        @endphp
+        <a class="btn btn-success" href="{{ route('print_act_report', ['engineername' => $engineername]) }}" style="width: fit-content" role="button"  target="_blank">Print</a>
+    @else
+        <!-- Display a message or handle it in a way that makes sense for your application -->
+        <a class="btn btn-success disabled" href="#" style="width: fit-content" role="button">Print</a>
+    @endif
 
     <a class="btn btn-success" href="/Newproject" style="width: fit-content" role="button">New Activity</a>
-   
-
 </div>
-
+    
   
     {{-- <table id="datatable1" class="table table-striped" style="width:100%"> --}}
         <table id="datatable1" class="table table-striped" style="width:100%; overflow-x: auto;">

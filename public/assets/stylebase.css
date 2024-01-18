@@ -14,6 +14,17 @@ body {
     padding-left: 20px;
 }
 
+/* FLEX, MARGINS, & POSITIONS */
+.custom-flex {
+    display: flex;
+    align-items: center;
+}
+
+/* TEXT */ 
+.text-center {
+    text-align: center;
+}
+
 /* NAV */
 /* Navigation Bar width*/
 .navbar {
@@ -75,9 +86,9 @@ div.dataTables_wrapper div.dataTables_length select {
     display: inline-block;
 }
 
-.dataTables_wrapper {
+/* .dataTables_wrapper {
     margin-bottom: 100px;
-}
+} */
 
 .footer{
     position: relative;
@@ -88,4 +99,46 @@ div.dataTables_wrapper div.dataTables_length select {
     position: fixed;
     bottom: 0;
     inset-inline: 0;
+}
+
+/* TABLE */
+table.table-for-print {
+    text-align: left;
+    color: #464646;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+}
+
+table.table-for-print tr th,
+table.table-for-print tr td {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+}
+
+.table-for-print tr th {
+    text-align: center;
+    border-bottom: 3px solid #ccc;
+}
+
+table.table-for-print {
+    white-space: normal;
+}
+
+/* PRINT */
+.print-btn {
+    margin: auto;
+    margin-bottom: 1rem;
+    padding: 0.5rem 1rem;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+@media print {
+    .print-btn {
+        display: none;
+    }
+
+    @page {
+        size: landscape;
+    }
 }
