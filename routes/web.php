@@ -42,6 +42,7 @@ Route::get('login/azure/callback', [AzureController::class, 'handleCallBack']);
     
     Route::get('/get-time', [crud_controller::class, 'getTime']);
 
+    Route::get('point_System/meritdemeritview', [homecontroller::class, 'point_System'])->name('point_System.meritdemeritview');
 
 
 

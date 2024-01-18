@@ -62,4 +62,11 @@ class homecontroller extends Controller
 
         return view('NewProject' , compact('asaNumber'));
 }
+
+public function point_System(){
+
+   
+
+    return view('point_System.meritdemeritview');
+}
 }

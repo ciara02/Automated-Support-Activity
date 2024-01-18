@@ -57,8 +57,14 @@
                                 Point System
                             </b></a>
                         <ul class="dropdown-menu sub-menu">
-                            <li><a class="dropdown-item" href="#">Action</a></li>
-                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                            <li><a class="dropdown-item"
+                                    href="{{ route('point_System.meritdemeritview') }}">Merit/Demerit
+                                    View All</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#">For Approval</a></li>
+                            <li><a class="dropdown-item" href="#">Approved Merit</a></li>
+                            <li><a class="dropdown-item" href="#">Approved Demerit</a></li>
+                            <li><a class="dropdown-item" href="#">For Export</a></li>
                             <li>
                                 <hr class="dropdown-divider">
                             </li>
