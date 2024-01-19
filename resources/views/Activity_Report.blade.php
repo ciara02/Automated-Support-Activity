@@ -42,6 +42,66 @@
         </div>
     </form>
 
+      <div class="container-fluid text-center">
+        <table class="table table-bordered">
+            <tbody>
+                <tr>
+                    <td>
+                        <label for="validationServer10" class="form-label">Date:</label>
+                        <input type="date" class="form-control" id="validationServer10" value="" required>
+                    </td>
+                    <td>
+                        <label for="validationServer10" class="form-label">References#:</label>
+                        <input type="text" class="form-control" id="validationServer10" value="" required>
+                    </td>
+                    <td>
+                        <label for="validationServer10" class="form-label">Engineer:</label>
+                         <input type="text" class="form-control" id="validationServer10" value="" required>
+                    </td>
+                    <td>
+                        <label for="validationServer10" class="form-label">From:</label>
+                         <input type="date" class="form-control" id="validationServer10" value="" required>
+                    </td>
+                    <td>
+                        <label for="validationServer10" class="form-label">To:</label>
+                         <input type="date" class="form-control" id="validationServer10" value="" required>
+                    </td>
+                    <td>
+                        <label for="validationServer10" class="form-label">Category:</label>
+                         <input type="text" class="form-control" id="validationServer10" value="" required>
+                    </td>
+                    <td>
+                        <label for="validationServer10" class="form-label">Act. Type:</label>
+                         <input type="text" class="form-control" id="validationServer10" value="" required>
+                    </td>
+                    <td>
+                        <label for="validationServer10" class="form-label">Product Line:</label>
+                        <input type="text" class="form-control" id="validationServer10" value="" required>
+                    </td>
+                    <td>
+                        <label for="validationServer10" class="form-label">Act. Details:</label>
+                         <input type="text" class="form-control" id="validationServer10" value="" required>
+                    </td>
+                    <td>
+                        <label for="validationServer10" class="form-label">Reseller:</label>
+                        <input type="text" class="form-control" id="validationServer10" value="" required>
+                    </td>
+                    <td>
+                        <label for="validation   Server10" class="form-label">Venue:</label>
+                         <input type="text" class="form-control" id="validationServer10" value="" required>
+                    </td>
+                    <td>
+                        <label for="validationServer10" class="form-label">Status:</label>
+                         <input type="text" class="form-control" id="validationServer10" value="" required>
+                    </td>
+                    {{-- <td class="align-bottom">
+                        <a class="btn btn-primary" href="#" role="button">Save</a>
+                    </td> --}}
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
 
 <div class="row mt-4  cancel justify-content-start d-flex gap-2 mb-3">
 
@@ -50,8 +110,6 @@
     <a class="btn btn-success" href="#" style="width: fit-content" role="button">Print</a>
 
     <a class="btn btn-success" href="/Newproject" style="width: fit-content" role="button">New Activity</a>
-   
-
 </div>
 
   
@@ -81,35 +139,6 @@
         @if(isset($user_list))
             @foreach ($user_list as $user)
                 <tr>
-                    {{-- <td>{{ $user->act_report->ar_activityDate}}</td>
-                    <td>{{ $user->act_report->ar_refNo }}</td>
-                    <td>{{ $user->engr_name }}</td>
-                    <td>{{ $user->timeFrom->key_time ?? '' }}</td>
-                    <td>{{ $user->timeTo->key_time ?? '' }}</td>
-                    <td>{{ $user->category->report_name ?? '' }}</td>
-                    <td>{{ $user->activitytype->type_name ?? '' }}</td>
-                    <td>{{ $user->product_line ?? '' }}</td> 
-                    <td>{{ $user->act_report->ar_activity }}</td>
-                    <td>{{ $user->act_report->ar_resellers }}</td>
-                    <td>{{ $user->act_report->ar_venue }}</td>
-                    <td>{{ $user->statustype->status_name }}</td> --}}
-
-                    {{-- ----------------------------------------------------- --}}
-
-                    {{-- <td>{{ $user->ar_activityDate}}</td>
-                    <td>{{ $user->engr->engr_ar_id }}</td>
-                    <td>{{ $user->engr->engr_name }}</td>
-                    <td>{{ $user->timeFrom->key_time ?? '' }}</td>
-                    <td>{{ $user->timeTo->key_time ?? '' }}</td>
-                    <td>{{ $user->category->report_name ?? '' }}</td>
-                    <td>{{ $user->activitytype->type_name ?? '' }}</td>
-                    <td>{{ $user->product_line ?? '' }}</td> 
-                    <td>{{ $user->ar_activity }}</td>
-                    <td>{{ $user->ar_resellers }}</td>
-                    <td>{{ $user->ar_venue }}</td>
-                    <td>{{ $user->statustype->status_name }}</td> --}}
-
-
                     <td>{{ $user->engr->ar_activityDate}}</td>
                     <td>{{ $user->engr->ar_refNo }}</td>
                     <td>{{ $user->engr_name }}</td>
