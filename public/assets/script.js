@@ -113,116 +113,6 @@ $(document).ready(function () {
 
 ///////////////////////--Show/Hides Forms--//////////////////////////////////////////////
 
-/////////////////////// --  iSupport Services -- //////////////////////
-$(document).ready(function () {
- 
-  $(".act_dropdrown").change(function () {
-
-    
-    var reportSelectedOption = $("#reportDropdown").val();
-    var statusSelectedOption = $("#statusDropdown").val();
-
-
-    if( reportSelectedOption === "iSupport Services"  && statusSelectedOption === "cancelled"){
-
-      $("#MultiParticipant").show();
-      $("#customer_req").show();
-      $("#act_done").show();
-      $("#agreements").show();
-      $("#act_plan_recommendation").show();
-      $("#attachment").show();
-
-    }
-  });
-});
-
-/////////////////////// --  Client Calls -- //////////////////////
-
-// Wait for the document to be ready
-$(document).ready(function () {
-  // Attach change event to the dropdown
-  $(".act_dropdrown").change(function () {
-  
-     // Get the selected values from both dropdowns
-     var reportSelectedOption = $("#reportDropdown").val();
-     var statusSelectedOption = $("#statusDropdown").val();
-
-    // Check if the selected option is "Support Request"
-    if (reportSelectedOption === "Client Calls"  && statusSelectedOption === "cancelled"  ) {
-
-      $("#act_form").hide();
-      $("#act_summary_report").hide();
-      $("#act_details").show();
-
-      $("#MultiParticipant").show();
-      $("#customer_req").show();
-      $("#act_done").show();
-      $("#agreements").show();
-      $("#act_plan_recommendation").show();
-      $("#attachment").show();
-      
-
-    }else {
-
-      // Handle other cases or default behavior
-      $("#act_form").show();
-      $("#act_summary_report").show();
-      $("#act_details").hide();
-
-      $("#MultiParticipant").hide();
-      $("#customer_req").hide();
-      $("#act_done").hide();
-      $("#agreements").hide();
-      $("#act_plan_recommendation").hide();
-      $("#attachment").hide();
-    }
-
-  });
-});
-
-
-// /////////////////////// -- Internal Enablement / Skills Development/ Others -- //////////////////////
-
-// Wait for the document to be ready
-$(document).ready(function () {
-  // Attach change event to the dropdown
-  $("#reportDropdown").change(function () {
-    // Get the selected option value
-    var selectedOption = $(this).val();
-
-    var statusSelectedOption = $("#statusDropdown").val();
-
- 
-    var timeexpected = document.getElementById('time_expected');
-    var timereported = document.getElementById('time_reported');
-    var timeexited = document.getElementById('time_exited');
-    var Venue = document.getElementById('venue');
-
-
-    if (selectedOption === "Skills Development") {
-
-      $("#contract_details").hide();
-
-      if (selectedOption === "Skills Development") {
-
-        timeexpected.disabled = true;
-        timereported.disabled = true;
-        timeexited.disabled = true;
-        Venue.disabled = true;
-        $("#attachment").show();
-
-      } 
-    
-    } else {
-      $("#contract_details").show();
-      timeexpected.disabled = false;
-      timereported.disabled = false;
-      timeexited.disabled = false;
-      // $("#attachment").hide();
-    }
-
-  });
-});
 
 $(document).ready(function () {
   // Default hide
@@ -244,6 +134,24 @@ $(document).ready(function () {
         }
       }
     });
+
+      // /////////////////////// --  iSupport Services and Client Calls -- //////////////////////
+
+  $(".act_dropdrown").change(function () {
+    var report = $("#reportDropdown").val();
+    var status = $("#statusDropdown").val();
+
+
+    if (report === "iSupport Services" || report === "Client Calls"  ) {
+      if (status === "pending") {
+        showForms(["act_form", "contract_details", "act_summary_report"]);
+
+      } else if (status === "cancelled" || status === "creating"   || status === "completed" ) {
+        showForms(["act_form", "contract_details", "act_summary_report", "MultiParticipant",
+          "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment"]);
+      }
+    }
+  });
 
        // /////////////////////// --  Internal Enablement -- //////////////////////
 
