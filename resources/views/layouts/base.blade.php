@@ -14,6 +14,9 @@
     <link rel="stylesheet"href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
+    {{-- Bootstrap icons --}}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
     <link href="{{ asset('assets/stylebase.css') }}" rel="stylesheet">
     
 </head>
@@ -21,11 +24,11 @@
 <body>
 
 
-    <div class="p-4" style="background-color: rgba(43, 0, 117, 0.7); color: rgb(255, 255, 255); text-align: center;">
+    {{-- <div class="p-4" style="background-color: rgba(43, 0, 117, 0.7); color: rgb(255, 255, 255); text-align: center;">
         <h1><b>Automated Support Activity Web System</b></h1>
-    </div>
+    </div> --}}
 
-    <nav class="navbar navbar-expand-sm" style="background:  rgba(149, 150, 158, 0.7)">
+    <nav class="navbar navbar-expand-sm">
         <div class="container-fluid">
             <a class="navbar-brand" href="#"><b>ASA</b></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -118,15 +121,11 @@
                 </ul>
 
                 <ul class="navbar-nav ml-auto">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                    <li class="nav-item account-btn dropdown">
+                        <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false"> 
-
-                            <span class="material-symbols-outlined">
-                                <b>account_circle</b>
-                            </span>
-
-                            <span><b>My Account</b></span></a>
+                            <i class="bi bi-person-fill"></i>
+                        </a>
 
                         <ul class="dropdown-menu my-account-dropdown current-user">
                             <li><a class="dropdown-item" href="#">{{ Auth::user()->name }}</a></li>
@@ -151,10 +150,6 @@
             <p class="mb-0">© 2023 Copyright MSI-ECS Phils. All rights reserved.</p>
         </div>
     </footer>
-
-  
-
-
 </body>
 
 </html>
