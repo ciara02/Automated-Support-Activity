@@ -199,7 +199,7 @@ $(document).ready(function () {
     var Venue = document.getElementById('venue');
 
 
-    if (selectedOption === "Skills Development" || selectedOption === "Internal Enablement") {
+    if (selectedOption === "Skills Development") {
 
       $("#contract_details").hide();
 
@@ -228,31 +228,41 @@ $(document).ready(function () {
   // Default hide
   hideAllElements();
 
-   ///////////////////////// --  Skills Development -- //////////////////////
+ 
 
-  $(".act_dropdrown").change(function () {
-    var report = $("#reportDropdown").val();
-    // var status = $("#statusDropdown").val();
+    // /////////////////////// --  Support Services -- //////////////////////
 
-    var timeexpected = document.getElementById('time_expected');
-    var timereported = document.getElementById('time_reported');
-    var timeexited = document.getElementById('time_exited');
-    var Venue = document.getElementById('venue');
+    $(".act_dropdrown").change(function () {
+      var report = $("#reportDropdown").val();
+      var status = $("#statusDropdown").val();
+  
+      if (report === "Support Request") {
+        if (status === "pending") {
+          showForms(["act_details", "contract_details"]);
+  
+        } else if (status === "cancelled"  || status === "creating"   || status === "completed" ) {
+          showForms(["act_details", "contract_details", "act_summary_report", "MultiParticipant", "customer_req",
+            "act_done", "agreements", "act_plan_recommendation", "attachment"]);
+        }
+      }
+    });
 
-   
-      if (report === "Skills Development") {
+       // /////////////////////// --  Internal Enablement -- //////////////////////
 
-        timeexpected.disabled = true;
-        timereported.disabled = true;
-        timeexited.disabled = true;
-        Venue.disabled = true;
-
-        showForms(["act_form","act_summary_report","attachment"]);
-
-      } 
+       $(".act_dropdrown").change(function () {
+        var report = $("#reportDropdown").val();
+        var status = $("#statusDropdown").val();
     
-  });
-
+        if (report === "Internal Enablement") {
+          if (status === "pending") {
+            showForms(["act_form","act_summary_report"]);
+    
+          } else if (status === "cancelled" || status === "creating"   || status === "completed" ) {
+            showForms(["act_form","act_summary_report", "MultiParticipant",
+              "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment"]);
+          }
+        }
+      });
 
     /////////////////////////////////// Others /////////////////////////////////////////////
 $(".act_dropdrown").change(function () {
