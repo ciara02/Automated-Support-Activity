@@ -26,6 +26,14 @@
 
     </div>
 
+
+
+    <div class="row mt-4  cancel justify-content-start d-flex gap-2 mb-3">
+        <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a>
+        <a class="btn btn-success" href="#" style="width: fit-content" role="button">Excel</a>
+        <a class="btn btn-success" href="#" style="width: fit-content" role="button">Print</a>
+    </div>
+
 <div class="mt-3 ps-3 pe-3">
     <table id="datatable1" class="table table-striped" style="width:100%" >
         <thead>
