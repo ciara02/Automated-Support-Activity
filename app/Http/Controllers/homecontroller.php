@@ -36,16 +36,8 @@ class homecontroller extends Controller
         return view('NewProject' , compact('asaNumber'));
 }
 
-
-    // public function quick_add_activity(){
-
-    // $asaNumber = $this->generateASAnumber();
-
-    // // return view('Activity_Report' , compact('asaNumber'));
-
-    // return response()->json(['asaNumber' => $asaNumber]);
-
-    // }
-
+    public function report_blade(){
+        return view('Report_Analysis');
+    }
 
 }
