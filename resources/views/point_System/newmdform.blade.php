@@ -49,41 +49,46 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-body-radio ">
+                <div class="card-body-radio">
                     <label for="pointSystemradiobutn" class="pointSystemradiobutn">Severity:</label>
                     <div class="card-body-custom">
                         <div class="card-body-custom2">
                             <div class="form-check">
                                 <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1"
-                                    value="option1" checked>
+                                    value="option1" checked onclick="updatePoints(1, 50)">
                                 <label class="form-check-label" for="exampleRadios1">
                                     Level 1
                                 </label>
                             </div>
                             <div class="form-check">
                                 <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios2"
-                                    value="option2">
+                                    value="option2" onclick="updatePoints(2, 100)">
                                 <label class="form-check-label" for="exampleRadios2">
                                     Level 2
                                 </label>
                             </div>
                             <div class="form-check">
                                 <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios3"
-                                    value="option3">
+                                    value="option3" onclick="updatePoints(3, 150)">
                                 <label class="form-check-label" for="exampleRadios3">
                                     Level 3
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios4"
+                                    value="option4" onclick="updatePoints(4, 200)">
+                                <label class="form-check-label" for="exampleRadios4">
+                                    Level 4
                                 </label>
                             </div>
                         </div>
                         <div class="card-body-custom2">
                             <div class="textradiobtn">
-                                <h1 class="text-style">(1.00)Points</h1>
-                                <h1 class="text-style">(50.00)Points</h1>
+                                <h1 class="text-style" id="pointsDisplay1">(1.00) points</h1>
+                                <h1 class="text-style" id="pointsDisplay2">(50.00) amount</h1>
                             </div>
                         </div>
-
                     </div>
-
 
                     <div class="card-body">
                         <div class="row">
@@ -95,29 +100,32 @@
                     </div>
 
 
-
                 </div>
-                <div>
-                    <div class="col-md-4 d-flex align-items-center gap-2" style="margin-top: 2%;">
-                        <label for="validationServer10" class="form-label">Status:</label>
-                        <h1 style="font-size: 15px; font-weight: bold;">{{ Auth::user()->name }}</h1>
-                    </div>
-                </div>
-
 
 
 
             </div>
+            <div>
+                <div class="col-md-4 d-flex align-items-center gap-2" style="margin-top: 2%;">
+                    <label for="validationServer10" class="form-label">Status:</label>
+                    <h1 style="font-size: 15px; font-weight: bold;">{{ Auth::user()->name }}</h1>
+                </div>
+            </div>
+
+
 
 
         </div>
-        <div class="row mt-3 cancel justify-content-center d-flex gap-2">
 
-            <button class="btn btn-danger" style="width: fit-content" type="submit">Cancel</button>
 
-            <button class="btn btn-primary" style="width: fit-content" type="submit">Submit form</button>
+    </div>
+    <div class="row mt-3 cancel justify-content-center d-flex gap-2">
 
-        </div>
+        <button class="btn btn-danger" style="width: fit-content" type="submit">Cancel</button>
+
+        <button class="btn btn-primary" style="width: fit-content" id="save" type="submit">Submit form</button>
+
+    </div>
     </div>
     </div>
 

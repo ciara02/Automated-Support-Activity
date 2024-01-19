@@ -431,3 +431,11 @@ $(document).ready(function () {
   // Initially hide the "Remove" button in the template
   $(".cloned-action-plan-recommendation:first .remove-field").hide();
 });
+
+//////////////////----update radio button value in merit demerit --//////////////////
+function updatePoints(level, points) {
+    document.getElementById("pointsDisplay1").innerText = `(${level}.00)points`;
+    document.getElementById(
+        "pointsDisplay2"
+    ).innerText = `(${points}.00)amount`;
+}
