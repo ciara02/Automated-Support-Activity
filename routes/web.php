@@ -16,7 +16,7 @@ Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout')
 /* Template */
 Route::get('/layout', [logincontroller::class, 'template'])->name('template');
 
-/////////// Activity Reports Routes ///////////////////
+    /////////// Activity Reports Routes ///////////////////
 Route::get('/get-all-reports', [crud_controller::class, 'getAllReports'])->name('getreports');
 
 Route::get('/Newproject', [homecontroller::class, 'newproj'])->name('new_project');
@@ -27,10 +27,10 @@ Route::get('/get-engineers', [crud_controller::class, 'engineers']);
 Route::get('/get-time', [crud_controller::class, 'getTime']);
 
 Route::get('/Activity_Report/{engineername?}', [crud_controller::class, 'print'])->name('print_act_report');
-/////////// REPORT ///////////////////
 
-Route::get('/reports', [homecontroller::class, 'report_blade'])->name('report.dashboard');
+    /////////// REPORT ///////////////////
 
+    Route::get('/reports', [homecontroller::class, 'report_blade'])->name('report.dashboard');
 
     Route::get('point_System/meritdemeritview', [homecontroller::class, 'point_System'])->name('point_System.meritdemeritview');
 

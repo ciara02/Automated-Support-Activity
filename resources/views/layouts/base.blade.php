@@ -30,7 +30,7 @@
 
     <nav class="navbar navbar-expand-sm">
         <div class="container-fluid">
-            <a class="navbar-brand" href="{{ route('index') }}"><b>ASA</b></a>
+            <a class="navbar-brand" href="#"><b>ASA</b></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
                 aria-label="Toggle navigation">
