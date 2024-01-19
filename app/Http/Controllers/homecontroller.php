@@ -14,33 +14,6 @@ use Yajra\DataTables\Facades\DataTables;
 class homecontroller extends Controller
 {
 
-    // public function displayUser(){
-
-    //     $azure_user = Auth::User()->name;
-
-    //     return view ('Activity_Report', compact('azure_user'));
-    // }
-
-    // public function display(Request $request)
-    // {
-    //     if ($request->ajax()) {
-    //         $data = User::latest()->get();
-    //         return Datatables::of($data)
-    //                 ->addIndexColumn()
-    //                 ->addColumn('action', function($row){
-   
-    //                        $btn = '<a href="javascript:void(0)" class="edit btn btn-primary btn-sm">View</a>';
-     
-    //                         return $btn;
-    //                 })
-    //                 ->rawColumns(['action'])
-    //                 ->make(true);
-    //     }
-      
-    //     return view('users');
-    // }
-
-
     public function generateASAnumber()
 {
     // Get current date
@@ -62,4 +35,17 @@ class homecontroller extends Controller
 
         return view('NewProject' , compact('asaNumber'));
 }
+
+
+    // public function quick_add_activity(){
+
+    // $asaNumber = $this->generateASAnumber();
+
+    // // return view('Activity_Report' , compact('asaNumber'));
+
+    // return response()->json(['asaNumber' => $asaNumber]);
+
+    // }
+
+
 }

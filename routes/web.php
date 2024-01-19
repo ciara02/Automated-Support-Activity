@@ -34,6 +34,8 @@ Route::get('/get-all-reports', [crud_controller::class, 'getAllReports'])->name(
 
 Route::get('/Newproject', [homecontroller::class, 'newproj'])->name('new_project');
 
+    // Route::get('/quick_addActivity', [homecontroller::class, 'quick_add_activity'])->name('quick_addActivity');
+
 
 Route::get('/getprojectname', [crud_controller::class, 'getprojectname'])->name('get_projectname');
 
@@ -42,6 +44,5 @@ Route::get('/get-engineers', [crud_controller::class, 'engineers']);
 
 Route::get('/get-time', [crud_controller::class, 'getTime']);
 
-Route::get('/', [crud_controller::class, 'index'])->name('index');
 
 Route::get('/Activity_Report/{engineername?}', [crud_controller::class, 'print'])->name('print_act_report');
