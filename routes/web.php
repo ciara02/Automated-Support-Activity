@@ -34,4 +34,7 @@ Route::get('/reports', [homecontroller::class, 'report_blade'])->name('report.da
 
     Route::get('point_System/meritdemeritview', [homecontroller::class, 'point_System'])->name('point_System.meritdemeritview');
 
+    Route::get('point_System/newmdform', [homecontroller::class, 'md_form'])->name('point_System.newmdform');
+
+
 
