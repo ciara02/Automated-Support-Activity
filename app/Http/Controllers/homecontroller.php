@@ -15,40 +15,45 @@ class homecontroller extends Controller
 {
 
     public function generateASAnumber()
-{
-    // Get current date
-    $currentDate = now();
-    $formattedDate = $currentDate->format('Ymd');
+    {
+        // Get current date
+        $currentDate = now();
+        $formattedDate = $currentDate->format('Ymd');
 
-    // Generate random 5-digit number
-    $randomNumber = str_pad(mt_rand(1, 99999), 6, '0', STR_PAD_LEFT);
+        // Generate random 5-digit number
+        $randomNumber = str_pad(mt_rand(1, 99999), 6, '0', STR_PAD_LEFT);
 
-    // Combine date and random number to create the ASA number
-    $asaNumber = $formattedDate . '-' . $randomNumber;
+        // Combine date and random number to create the ASA number
+        $asaNumber = $formattedDate . '-' . $randomNumber;
 
-    return $asaNumber;
-}
+        return $asaNumber;
+    }
 
-    public function newproj(){
+    public function newproj()
+    {
 
         $asaNumber = $this->generateASAnumber();
 
-        return view('NewProject' , compact('asaNumber'));
-}
+        return view('NewProject', compact('asaNumber'));
+    }
 
-    public function report_blade(){
+    public function backtohomepage()
+    {
+        return view('Activity_Report');
+    }
+
+    public function report_blade()
+    {
         return view('Report_Analysis');
     }
 
-public function point_System(){
+    public function point_System()
+    {
+        return view('point_System.meritdemeritview');
+    }
 
-   
-
-    return view('point_System.meritdemeritview');
-}
-
-public function md_form(){
-
-    return view('point_System.newmdform');
-}
+    public function md_form()
+    {
+        return view('point_System.newmdform');
+    }
 }
