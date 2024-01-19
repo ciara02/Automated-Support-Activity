@@ -38,7 +38,7 @@ class crud_controller extends Controller
     $projectData = tbl_project_type_list::select('tbl_project_type_list.id', 'tbl_project_list.proj_name')
         ->join('tbl_project_list', 'tbl_project_type_list.id', '=', 'tbl_project_list.proj_type_id')
         ->where('tbl_project_type_list.name', $projectType)
-        ->where('tbl_project_list.status', 'On Going') // Added condition for status
+        ->where('tbl_project_list.status', 'On Going')   // Added condition for status
         ->orderBy('tbl_project_list.proj_name', 'ASC')   // Added ORDER BY clause for proj_name
         ->orderBy('tbl_project_list.status', 'ASC')      // Added ORDER BY clause for status
         ->get();

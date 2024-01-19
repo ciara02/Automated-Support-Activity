@@ -42,69 +42,107 @@
         </div>
     </form>
 
+ <!-- Button trigger modal -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+    Launch demo modal
+  </button>
+  
+  <!-- Modal -->
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog  modal-xl">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Quick Add Activity</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          
 
- <a class="btn btn-primary mb-3" href="#" id="btn_quickActivity" role="button">Add Quick Activity</a>
+            <div class="card" id="quick_addActivity">
+                <div class="card-header">
+                    Activity Details
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 align-items-center gap-2 mb-3">
+                            <label for="validationServer10" class="form-label">Date:</label>
+                            <input type="text" class="form-control" id="validationServer10"
+                                value="" required readonly>
+                        </div>
 
-      <div class="container-fluid text-center">
-        <table class="table table-bordered">
-            <tbody>
-                <tr>
-                    <td>
-                        <label for="validationServer10" class="form-label">Date:</label>
-                        <input type="date" class="form-control" id="validationServer10" value="" required>
-                    </td>
-                    <td>
-                        <label for="validationServer10" class="form-label">References#:</label>
-                        <input type="text" class="form-control" id="validationServer10" value="" required>
-                    </td>
-                    <td>
-                        <label for="validationServer10" class="form-label">Engineer:</label>
-                         <input type="text" class="form-control" id="validationServer10" value="" required>
-                    </td>
-                    <td>
-                        <label for="validationServer10" class="form-label">From:</label>
-                         <input type="date" class="form-control" id="validationServer10" value="" required>
-                    </td>
-                    <td>
-                        <label for="validationServer10" class="form-label">To:</label>
-                         <input type="date" class="form-control" id="validationServer10" value="" required>
-                    </td>
-                    <td>
-                        <label for="validationServer10" class="form-label">Category:</label>
-                         <input type="text" class="form-control" id="validationServer10" value="" required>
-                    </td>
-                    <td>
-                        <label for="validationServer10" class="form-label">Act. Type:</label>
-                         <input type="text" class="form-control" id="validationServer10" value="" required>
-                    </td>
-                    <td>
-                        <label for="validationServer10" class="form-label">Product Line:</label>
-                        <input type="text" class="form-control" id="validationServer10" value="" required>
-                    </td>
-                    <td>
-                        <label for="validationServer10" class="form-label">Act. Details:</label>
-                         <input type="text" class="form-control" id="validationServer10" value="" required>
-                    </td>
-                    <td>
-                        <label for="validationServer10" class="form-label">Reseller:</label>
-                        <input type="text" class="form-control" id="validationServer10" value="" required>
-                    </td>
-                    <td>
-                        <label for="validation   Server10" class="form-label">Venue:</label>
-                         <input type="text" class="form-control" id="validationServer10" value="" required>
-                    </td>
-                    <td>
-                        <label for="validationServer10" class="form-label">Status:</label>
-                         <input type="text" class="form-control" id="validationServer10" value="" required>
-                    </td>
-                    <td class="align-bottom">
-                        <a class="btn btn-primary" href="#" role="button">Save</a>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                            <label for="validationServer10" class="form-label">References #:</label>
+                            <input type="text" class="form-control" id="validationServer10"
+                                value="" required readonly>
+                        </div>
+
+                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                            <label for="validationServer10" class="form-label">Engineer:</label>
+                            <input type="text" class="form-control" id="validationServer10"
+                                value="" required readonly>
+                        </div>
+
+                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                            <label for="validationServer10" class="form-label">From:</label>
+                            <input type="text" class="form-control" id="validationServer10"
+                                value="" required readonly>
+                        </div>
+
+                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                            <label for="validationServer10" class="form-label">To:</label>
+                            <input type="text" class="form-control" id="validationServer10"
+                                value="" required readonly>
+                        </div>
+
+                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                            <label for="validationServer10" class="form-label">Category:</label>
+                            <input type="text" class="form-control" id="validationServer10"
+                                value="" required readonly>
+                        </div>
+
+                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                            <label for="validationServer10" class="form-label">Activity Type:</label>
+                            <input type="text" class="form-control" id="validationServer10"
+                                value="" required readonly>
+                        </div>
+
+                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                            <label for="validationServer10" class="form-label">Product Line:</label>
+                            <input type="text" class="form-control" id="validationServer10"
+                                value="" required readonly>
+                        </div>
+
+                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                            <label for="validationServer10" class="form-label">Activity Details:</label>
+                            <input type="text" class="form-control" id="validationServer10"
+                                value="" required readonly>
+                        </div>
+
+                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                            <label for="validationServer10" class="form-label">Reseller:</label>
+                            <input type="text" class="form-control" id="validationServer10"
+                                value="" required readonly>
+                        </div>
+
+                        <div class="col-md-4  align-items-center gap-2 mb-3">
+                            <label for="validationServer10" class="form-label">Venue:</label>
+                            <input type="text" class="form-control" id="validationServer10"
+                                value="" required readonly>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Save changes</button>
+        </div>
+      </div>
     </div>
-    
+  </div>
 
 <div class="row mt-4  cancel justify-content-start d-flex gap-2 mb-3">
 
