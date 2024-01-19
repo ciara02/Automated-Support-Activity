@@ -1,15 +1,5 @@
 
 
-//Default hide
-$(document).ready(function(){
-  $("#MultiParticipant").hide();
-  $("#customer_req").hide();
-  $("#act_done").hide();
-  $("#agreements").hide();
-  $("#act_plan_recommendation").hide();
-  $("#attachment").hide();
-});
-
 // Activity Details containing TPS Engineers
 
 $(document).ready(function () {
@@ -259,7 +249,7 @@ $(document).ready(function () {
     var Venue = document.getElementById('venue');
 
 
-    if (selectedOption === "Others" || selectedOption === "Skills Development" || selectedOption === "Internal Enablement") {
+    if (selectedOption === "Skills Development" || selectedOption === "Internal Enablement") {
 
       $("#contract_details").hide();
 
@@ -272,15 +262,6 @@ $(document).ready(function () {
         $("#attachment").show();
 
       } 
-      else if (selectedOption === "Others") {
-
-        timeexpected.disabled = true;
-        timereported.disabled = true;
-        timeexited.disabled = true;
-        Venue.disabled = false;
-        $("#attachment").show();
-
-      }
     
     } else {
       $("#contract_details").show();
@@ -292,6 +273,47 @@ $(document).ready(function () {
 
   });
 });
+/////////////////////////////////// Others /////////////////////////////////////////////
+
+$(document).ready(function () {
+  // Default hide
+  hideAllElements();
+
+$(".act_dropdrown").change(function () {
+  var report = $("#reportDropdown").val();
+  // var status = $("#statusDropdown").val();
+
+  var timeexpected = document.getElementById('time_expected');
+  var timereported = document.getElementById('time_reported');
+  var timeexited = document.getElementById('time_exited');
+  var Venue = document.getElementById('venue');
+ 
+    if (report === "Others") {
+
+      timeexpected.disabled = true;
+      timereported.disabled = true;
+      timeexited.disabled = true;
+      Venue.disabled = false;
+
+      showForms(["act_form","act_summary_report","attachment"]);
+
+    } 
+  
+});
+
+});
+
+function hideAllElements() {
+  $("#act_form, #act_details, #contract_details, #act_summary_report, #MultiParticipant, #customer_req, #act_done, #agreements, #act_plan_recommendation, #attachment").hide();
+}
+
+function showForms(formIds) {
+  hideAllElements();  // First, hide all elements
+  formIds.forEach(function (formId) {
+    $("#" + formId).show();  // Show the specified forms
+  });
+}
+
 
 ///////////////////////--Enable/Disabled Project Type/Name--//////////////////////////////////////////////
 
