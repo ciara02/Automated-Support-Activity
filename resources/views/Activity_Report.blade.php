@@ -42,6 +42,9 @@
         </div>
     </form>
 
+
+ <a class="btn btn-primary mb-3" href="#" id="btn_quickActivity" role="button">Add Quick Activity</a>
+
       <div class="container-fluid text-center">
         <table class="table table-bordered">
             <tbody>
