@@ -10,6 +10,7 @@
     <link href="{{ asset('assets/stylebase.css') }}" rel="stylesheet">
 
     <div class="row d-flex flex-row justify-content-center align-items-center mt-2">
+
         <div class="col-2 d-flex p-2 align-items-center">
             <label class="pe-2"><b>From</b></label>
             <input type="date" class="form-control" name="StartDate" id="datepicker" />
@@ -20,13 +21,27 @@
             <input type="date" class="form-control" name="EndDate" id="datepicker" />
         </div>
 
+        <div class="col-2 d-flex p-2 align-items-center">
+            <select class="form-control act_dropdrown" id="statusDropdown" data-bs-toggle="dropdown"
+                aria-haspopup="true" aria-expanded="false">
+                <option value="" selected disabled>--Select Project Category--</option>
+                <option value="DigiKnow Per Engineer">DigiKnow Per Engineer</option>
+                <option value="DigiKnow Per Product Line">DigiKnow Per Product Line</option>
+                <option value="Maintain Projects">Maintain Projects</option>
+                <option value="Ongoing Projects">Ongoing Projects</option>
+                <option value="Project Progress Report">Project Progress Report</option>
+                <option value="Solution Center">Solution Center</option>
+                <option value="Solution Center per Product Line">Solution Center per Product Line</option>
+                <option value="sTraCert">sTraCert</option>
+            </select>
+        </div>
+
         <div class="col-1 p-2">
             <input type="submit" value="Filter" name="search" class="btn btn-primary" />
         </div>
-
     </div>
 
-
+<div class="mt-3 ps-3 pe-3">
 
     <div class="row mt-4  cancel justify-content-start d-flex gap-2 mb-3">
         <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a>
@@ -34,7 +49,6 @@
         <a class="btn btn-success" href="#" style="width: fit-content" role="button">Print</a>
     </div>
 
-<div class="mt-3 ps-3 pe-3">
     <table id="datatable1" class="table table-striped" style="width:100%" >
         <thead>
             <tr>
