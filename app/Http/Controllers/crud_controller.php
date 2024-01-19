@@ -14,11 +14,17 @@ use Illuminate\Support\Facades\DB;
 
 class crud_controller extends Controller
 {
+    public function index()
+    {
+        return view('Activity_Report');
+    }
 
     public function getAllReports(Request $request)
     {
 
         // -----------------------------------------------------------------------------------------------------
+
+        $engineername = $request->input('engineername');
 
         $user_list = tbl_engineers::when($request->has('engineername'), function ($query) use ($request) {
             $query->where('engr_name', 'like', '%' . $request->input('engineername') . '%');
@@ -27,69 +33,81 @@ class crud_controller extends Controller
             ->with(['engr.timeFrom', 'engr.timeTo', 'engr.category', 'engr.activitytype', 'engr.prod_line', 'engr.statustype'])
             ->get();
 
-        return view('Activity_Report', compact('user_list'));
+        return view('Activity_Report', compact('user_list', 'engineername'));
     }
 
     public function getprojectname(Request $request)
-{
-    $projectType = $request->input('projectType');
+    {
+        $projectType = $request->input('projectType');
 
-    // Fetch project data based on the project type and join tables
-    $projectData = tbl_project_type_list::select('tbl_project_type_list.id', 'tbl_project_list.proj_name')
-        ->join('tbl_project_list', 'tbl_project_type_list.id', '=', 'tbl_project_list.proj_type_id')
-        ->where('tbl_project_type_list.name', $projectType)
-        ->where('tbl_project_list.status', 'On Going')   // Added condition for status
-        ->orderBy('tbl_project_list.proj_name', 'ASC')   // Added ORDER BY clause for proj_name
-        ->orderBy('tbl_project_list.status', 'ASC')      // Added ORDER BY clause for status
-        ->get();
+        // Fetch project data based on the project type and join tables
+        $projectData = tbl_project_type_list::select('tbl_project_type_list.id', 'tbl_project_list.proj_name')
+            ->join('tbl_project_list', 'tbl_project_type_list.id', '=', 'tbl_project_list.proj_type_id')
+            ->where('tbl_project_type_list.name', $projectType)
+            ->where('tbl_project_list.status', 'On Going')
+            ->orderBy('tbl_project_list.proj_name', 'ASC')   // Added ORDER BY clause for proj_name
+            ->orderBy('tbl_project_list.status', 'ASC')      // Added ORDER BY clause for status
+            ->get();
 
-    // Check if the projectData is not empty
-    if ($projectData->isNotEmpty()) {
-        return response()->json($projectData);
-    } else {
-        return response()->json(['error' => 'Project not found'], 404);
+        // Check if the projectData is not empty
+        if ($projectData->isNotEmpty()) {
+            return response()->json($projectData);
+        } else {
+            return response()->json(['error' => 'Project not found'], 404);
+        }
     }
-  
-}
 
 
-public function engineers(Request $request)
-{
+    public function engineers(Request $request)
+    {
 
-    $term = $request->input('term'); // Get the search term from the request
+        $term = $request->input('term'); // Get the search term from the request
 
-    $engineers = tbl_engineers::where('engr_name', 'like', "%$term%")
-        ->distinct()
-        ->orderBy('engr_name')
-        ->pluck('engr_name');
+        $engineers = tbl_engineers::where('engr_name', 'like', "%$term%")
+            ->distinct()
+            ->orderBy('engr_name')
+            ->pluck('engr_name');
 
-    return response()->json(['data' => $engineers]);
-  
-}
+        return response()->json(['data' => $engineers]);
+    }
 
-public function getTime(Request $request){
-
-    
-    $term = $request->input('term'); 
-
-    $get_time = tbl_time_list::where('key_time', 'like', "%$term%")
-        ->orderBy('key_id')
-        ->pluck('key_time');
-
-    return response()->json(['data' => $get_time]);
-    
-}
-
-public function getProductline(Request $request){
-    $term = $request->input('term'); 
-
-    $get_time = tbl_time_list::where('key_time', 'like', "%$term%")
-        ->orderBy('key_id')
-        ->pluck('key_time');
-
-    return response()->json(['data' => $get_time]);
-
-}
+    public function getTime(Request $request)
+    {
 
 
+        $term = $request->input('term');
+
+        $get_time = tbl_time_list::where('key_time', 'like', "%$term%")
+            ->orderBy('key_id')
+            ->pluck('key_time');
+
+        return response()->json(['data' => $get_time]);
+    }
+
+    public function getProductline(Request $request)
+    {
+        $term = $request->input('term');
+
+        $get_time = tbl_time_list::where('key_time', 'like', "%$term%")
+            ->orderBy('key_id')
+            ->pluck('key_time');
+
+        return response()->json(['data' => $get_time]);
+    }
+
+    public function print($engineername)
+    {
+        if ($engineername) {
+            $user_list = tbl_engineers::when($engineername, function ($query) use ($engineername) {
+                $query->where('engr_name', 'like', '%' . $engineername . '%');
+            })
+                ->with(['engr.timeFrom', 'engr.timeTo', 'engr.category', 'engr.activitytype', 'engr.prod_line', 'engr.statustype'])
+                ->get();
+
+            return view('activity-report-print', compact('user_list'));
+        } else {
+            // If $engineername is not provided, handle it accordingly
+            return redirect()->back()->with('error', 'Engineer name not provided.');
+        }
+    }
 }
