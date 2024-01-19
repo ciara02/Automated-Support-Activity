@@ -170,6 +170,23 @@ $(document).ready(function () {
         }
       });
 
+       ///////////////////////// --  Partner Enablement/Recruitment || Supporting Activity -- //////////////////////
+
+  $(".act_dropdrown").change(function () {
+    var report = $("#reportDropdown").val();
+    var status = $("#statusDropdown").val();
+
+    if (report === "Partner Enablement/Recruitment"  || report === "Supporting Activity") {
+      if (status === "pending") {
+        showForms(["act_form","contract_details","act_summary_report"]);
+
+      } else if (status === "cancelled" || status === "creating"   || status === "completed" ) {
+        showForms(["act_form", "contract_details", "act_summary_report", "MultiParticipant",
+          "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment"]);
+      }
+    }
+  });
+
          ///////////////////////// --  Skills Development -- //////////////////////
 
   $(".act_dropdrown").change(function () {
