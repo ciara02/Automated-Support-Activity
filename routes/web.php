@@ -25,7 +25,13 @@ Route::get('/getprojectname', [crud_controller::class, 'getprojectname'])->name(
 
 Route::get('/get-engineers', [crud_controller::class, 'engineers']);
 Route::get('/get-time', [crud_controller::class, 'getTime']);
+
 Route::get('/Activity_Report/{engineername?}', [crud_controller::class, 'print'])->name('print_act_report');
 /////////// REPORT ///////////////////
 
 Route::get('/reports', [homecontroller::class, 'report_blade'])->name('report.dashboard');
+
+
+    Route::get('point_System/meritdemeritview', [homecontroller::class, 'point_System'])->name('point_System.meritdemeritview');
+
+

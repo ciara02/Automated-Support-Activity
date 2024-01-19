@@ -40,4 +40,10 @@ class homecontroller extends Controller
         return view('Report_Analysis');
     }
 
+public function point_System(){
+
+   
+
+    return view('point_System.meritdemeritview');
+}
 }

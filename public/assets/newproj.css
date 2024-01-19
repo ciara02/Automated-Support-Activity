@@ -39,3 +39,32 @@
     color: rgb(255, 69, 2);
 }
 
+.card-body-custom {
+    display: inline-block;
+    width: 25%;
+}
+
+.card-body-custom2 {
+    border: solid rgb(234, 233, 233) 1px;
+    padding-left: 5%;
+    padding-bottom: 5%;
+    padding-top: 5%;
+    width: auto;
+}
+
+.card-body-radio {
+    display: flex;
+}
+
+.form-group-radiobtn {
+    margin-left: 10%;
+}
+
+.textradiobtn {
+    padding: 1%;
+    text-align: center;
+}
+
+.text-style {
+    font-size: 15px;
+}
