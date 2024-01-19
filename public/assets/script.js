@@ -1,5 +1,5 @@
   
-  
+
   // Trigger the modal when the button is clicked
 $('#quick_add_activitybtn').on('click', openModal);
    
@@ -29,8 +29,6 @@ function generateASAnumber() {
 
     return asaNumber;
 }
-
-
 
 
 // Activity Details containing TPS Engineers
@@ -385,7 +383,7 @@ $(document).ready(function () {
   }
 });
 
-////////////////////////// Participants and Positions //////////////////////////////////
+////////////////////////// Participants and Positions Cloning //////////////////////////////////
 
 $(document).ready(function () {
   // Add new participant and position field
@@ -409,7 +407,7 @@ $(document).ready(function () {
 });
 
 
-////////////////////////// Action Plan / Recommendation //////////////////////////////////
+////////////////////////// Action Plan / Recommendation Cloning//////////////////////////////////
 
 $(document).ready(function () {
   // Add new participant and position field
@@ -432,6 +430,8 @@ $(document).ready(function () {
   $(".cloned-action-plan-recommendation:first .remove-field").hide();
 });
 
+////////////////// Point System /////////////////////////////////////////////////////
+
 //////////////////----update radio button value in merit demerit --//////////////////
 function updatePoints(level, points) {
     document.getElementById("pointsDisplay1").innerText = `(${level}.00)points`;
@@ -439,3 +439,4 @@ function updatePoints(level, points) {
         "pointsDisplay2"
     ).innerText = `(${points}.00)amount`;
 }
+
