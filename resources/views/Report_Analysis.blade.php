@@ -5,9 +5,10 @@
 
     <!-- Include DataTables Bootstrap 5 CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
-  
+
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/stylebase.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/report.css') }}" rel="stylesheet">
 
     <div class="row d-flex flex-row justify-content-center align-items-center mt-2">
 
@@ -41,252 +42,267 @@
         </div>
     </div>
 
-<div class="mt-3 ps-3 pe-3">
+    <div class="mt-3 ps-3 pe-3">
 
-    <!-- Button trigger modal -->
-<button type="button" class="btn btn-primary" id="quick_add_activitybtn" data-bs-toggle="modal" data-bs-target="#add_quick_activity">
-    Quick Add Project/Opportunity
-  </button>
-  
-  <!-- Modal -->
-  <div class="modal fade" id="add_quick_activity" tabindex="-1" aria-labelledby="add_quick_activity" aria-hidden="true">
-    <div class="modal-dialog  modal-xl">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h1 class="modal-title fs-5" id="add_quick_activity"> Project/Opportunity Form</h1>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          
+        <!-- Button trigger modal -->
+        <button type="button" class="btn btn-primary" id="quick_add_activitybtn" data-bs-toggle="modal"
+            data-bs-target="#add_quick_activity">
+            Quick Add Project/Opportunity
+        </button>
 
-            <div class="card" id="quick_addActivity">
-                <div class="card-header">
-                    Quick Add Project/Opportunity
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-4 align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">Project Code</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
+        <!-- Modal -->
+        <div class="modal fade" id="add_quick_activity" tabindex="-1" aria-labelledby="add_quick_activity"
+            aria-hidden="true">
+            <div class="modal-dialog  modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="add_quick_activity"> Project/Opportunity Form</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+
+                        <div class="card" id="quick_addActivity">
+                            <div class="card-header">
+                                Quick Add Project/Opportunity
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4 align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">Project Code</label>
+                                        <input type="text" class="form-control" id="validationServer10" value=""
+                                            required>
+                                    </div>
+
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">Project Name:</label>
+                                        <input type="text" class="form-control" id="ref_no" value="" required
+                                            readonly>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">Date Filed:</label>
+                                        <input type="date" class="form-control" id="validationServer10" value=""
+                                            required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">Business Unit:</label>
+                                        <input type="text" class="form-control" id="validationServer10" value=""
+                                            required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">Product Line:</label>
+                                        <input type="text" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">Service Category:</label>
+                                        <input type="text" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">OR:</label>
+                                        <input type="text" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">INV:</label>
+                                        <input type="text" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">MBS:</label>
+                                        <input type="text" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">PO:</label>
+                                        <input type="text" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">SO:</label>
+                                        <input type="text" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">FT:</label>
+                                        <input type="text" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">Start Date:</label>
+                                        <input type="date" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">End Date:</label>
+                                        <input type="date" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">Project Amount:</label>
+                                        <input type="text" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">Completed:</label>
+                                        <input type="text" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">Reseller:</label>
+                                        <input type="text" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">End User:</label>
+                                        <input type="text" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">Project Manday:</label>
+                                        <input type="text" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">Mandays:</label>
+                                        <input type="text" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">Doer & Engineers:</label>
+                                        <input type="text" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">Financial Status:</label>
+                                        <input type="text" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">Sign-off Status:</label>
+                                        <input type="text" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">Special Instruction:</label>
+                                        <input type="text" class="form-control" id="validationServer10"
+                                            value="" required>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">Project Name:</label>
-                            <input type="text" class="form-control" id="ref_no"
-                                value="" required readonly>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">Date Filed:</label>
-                            <input type="date" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">Business Unit:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">Product Line:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">Service Category:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">OR:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">INV:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">MBS:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">PO:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">SO:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">FT:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">Start Date:</label>
-                            <input type="date" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-
-                        
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">End Date:</label>
-                            <input type="date" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">Project Amount:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">Completed:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">Reseller:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">End User:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">Project Manday:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">Mandays:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">Doer & Engineers:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">Financial Status:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">Sign-off Status:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4  align-items-center gap-2 mb-2">
-                            <label for="validationServer10" class="form-label">Special Instruction:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="" required>
-                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Save changes</button>
                     </div>
                 </div>
             </div>
-
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary">Save changes</button>
+
+        <div class="row mt-4  cancel justify-content-start d-flex gap-2 mb-3">
+            <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a>
+            <a class="btn btn-success" href="#" style="width: fit-content" role="button">Excel</a>
+            <a class="btn btn-success" href="#" style="width: fit-content" role="button">Print</a>
+            <a class="btn btn-primary disabled" href="#" id="newproj_opportunity" style="width: fit-content"
+                role="button">New Project/Opportunity Button</a>
         </div>
-      </div>
+
+
+        <div class="table-responsive">
+            <table id="datatable2" class="table table-striped" style="width:100%">
+              
+                    <thead>
+                        <tr>
+                            <th>Project Code</th>
+                            <th>Project Name</th>
+                            <th>Date Filed</th>
+                            <th>Business Unit</th>
+                            <th>Product Line</th>
+                            <th>Service Category</th>
+                            <th>OR</th>
+                            <th>INV</th>
+                            <th>MBS</th>
+                            <th>PO</th>
+                            <th>SO</th>
+                            <th>FT</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Project Amount</th>
+                            <th>Completed</th>
+                            <th>Reseller</th>
+                            <th>End User</th>
+                            <th>Project Manday</th>
+                            <th>Mandays</th>
+                            <th>Doer & Engineers</th>
+                            <th>Financial Status</th>
+                            <th>Sign-off Status</th>
+                            <th>Special Instruction</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>John Doe</td>
+                            <td>john@example.com</td>
+                            <td>30</td>
+                            <td>New York</td>
+                            <td>USA</td>
+                            <td>123-456-7890</td>
+                            <td>Software Engineer</td>
+                            <td>$80,000</td>
+                            <td>2022-01-01</td>
+                            <td>Active</td>
+                            <td>Sample Data 1</td>
+                            <td>Sample Data 2</td>
+                            <td>Sample Data 3</td>
+                            <td>Sample Data 4</td>
+                            <td>Sample Data 5</td>
+                            <td>Sample Data 6</td>
+                            <td>Sample Data 7</td>
+                            <td>Sample Data 8</td>
+                            <td>Sample Data 9</td>
+                            <td>Sample Data 10</td>
+                            <td>Sample Data 11</td>
+                            <td>Sample Data 12</td>
+                            <td><button class="btn btn-info">Edit</button></td>
+                        </tr>
+                    </tbody>
+                
+            </table>
+        </div>
     </div>
-  </div>
-
-    <div class="row mt-4  cancel justify-content-start d-flex gap-2 mb-3">
-        <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a>
-        <a class="btn btn-success" href="#" style="width: fit-content" role="button">Excel</a>
-        <a class="btn btn-success" href="#" style="width: fit-content" role="button">Print</a>
-        <a class="btn btn-primary disabled" href="#" id="newproj_opportunity" style="width: fit-content" role="button">New Project/Opportunity Button</a>
-    </div>
-
-    <table id="datatable2" class="table table-striped" style="width:100%" >
-        <thead>
-            <tr>
-
-                <th>Date</th>
-                <th>Reference #</th>
-                <th>Engineer</th>
-                <th>From</th>
-                <th>To</th>
-                <th>Category</th>
-                <th>Activity Type</th>
-                <th>Product Line</th>
-                <th>Activity Details</th>
-                <th>Reseller</th>
-                <th>Venue</th>
-                <th>Status</th>
-
-            </tr>
-        </thead>
-
-        <tbody>
-
-            <td>1</td>
-            <td>John Doe</td>
-            <td>john@example.com</td>
-            <td>30</td>
-            <td>New York</td>
-            <td>USA</td>
-            <td>123-456-7890</td>
-            <td>Software Engineer</td>
-            <td>$80,000</td>
-            <td>2022-01-01</td>
-            <td>Active</td>
-            <td><button class="btn btn-info">Edit</button></td>
-            </tr>
-            <tr>
-                <td>2</td>
-                <td>Jane Smith</td>
-                <td>jane@example.com</td>
-                <td>25</td>
-                <td>Los Angeles</td>
-                <td>USA</td>
-                <td>987-654-3210</td>
-                <td>Graphic Designer</td>
-                <td>$60,000</td>
-                <td>2022-02-15</td>
-                <td>Inactive</td>
-                <td><button class="btn btn-info">Edit</button></td>
-            </tr>
-
-
-        </tbody>
-    </table>
-</div>
 
     {{-- <!-- Include your script.js file -->
         <script src="{{ asset('assets/datatable.js') }}"></script>
@@ -301,11 +317,11 @@
 
     <!-- Include DataTables JavaScript -->
     <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+
     <!-- Include DataTables Bootstrap 5 Integration -->
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
 
     <!-- Include your script.js file -->
 
     <script src="{{ asset('assets/reportscript.js') }}"></script>
-
 @endsection

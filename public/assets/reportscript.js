@@ -1,7 +1,9 @@
 
 $(document).ready( function () {
-    $('#datatable2').DataTable();
-  } );
+    $('#datatable2').DataTable({
+                scrollX: true     
+    });
+  });
   
  // /////////////////////// -- Report Analysis -- //////////////////////
 
