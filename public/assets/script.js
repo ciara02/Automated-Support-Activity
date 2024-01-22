@@ -1,5 +1,9 @@
   
+<<<<<<< Updated upstream
 
+=======
+  
+>>>>>>> Stashed changes
   // Trigger the modal when the button is clicked
 $('#quick_add_activitybtn').on('click', openModal);
    
@@ -29,6 +33,11 @@ function generateASAnumber() {
 
     return asaNumber;
 }
+<<<<<<< Updated upstream
+=======
+
+
+>>>>>>> Stashed changes
 
 
 // Activity Details containing TPS Engineers
