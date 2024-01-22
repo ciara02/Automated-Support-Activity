@@ -1,7 +1,7 @@
 
 $(document).ready( function () {
     $('#datatable2').DataTable({
-                scrollX: true     
+        scrollX: true,     
     });
   });
   
@@ -22,3 +22,8 @@ $(document).ready( function () {
       }
     });
   });
+
+
+  
+
+

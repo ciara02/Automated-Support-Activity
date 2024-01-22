@@ -234,72 +234,53 @@
             <a class="btn btn-success" href="#" style="width: fit-content" role="button">Excel</a>
             <a class="btn btn-success" href="#" style="width: fit-content" role="button">Print</a>
             <a class="btn btn-primary disabled" href="#" id="newproj_opportunity" style="width: fit-content"
-                role="button">New Project/Opportunity Button</a>
+                role="button">New Project/Opportunity</a>
         </div>
 
 
         <div class="table-responsive">
             <table id="datatable2" class="table table-striped" style="width:100%">
-              
-                    <thead>
-                        <tr>
-                            <th>Project Code</th>
-                            <th>Project Name</th>
-                            <th>Date Filed</th>
-                            <th>Business Unit</th>
-                            <th>Product Line</th>
-                            <th>Service Category</th>
-                            <th>OR</th>
-                            <th>INV</th>
-                            <th>MBS</th>
-                            <th>PO</th>
-                            <th>SO</th>
-                            <th>FT</th>
-                            <th>Start Date</th>
-                            <th>End Date</th>
-                            <th>Project Amount</th>
-                            <th>Completed</th>
-                            <th>Reseller</th>
-                            <th>End User</th>
-                            <th>Project Manday</th>
-                            <th>Mandays</th>
-                            <th>Doer & Engineers</th>
-                            <th>Financial Status</th>
-                            <th>Sign-off Status</th>
-                            <th>Special Instruction</th>
 
-                        </tr>
-                    </thead>
+                <thead>
+                    <tr>
+                        <th>Project Code</th>
+                        {{-- <th>Project Name</th>
+                        <th>Date Filed</th>
+                        <th>Business Unit</th>
+                        <th>Product Line</th>
+                        <th>Service Category</th>
+                        <th>OR</th>
+                        <th>INV</th>
+                        <th>MBS</th>
+                        <th>PO</th>
+                        <th>SO</th>
+                        <th>FT</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Project Amount</th>
+                        <th>Completed</th>
+                        <th>Reseller</th>
+                        <th>End User</th>
+                        <th>Project Manday</th>
+                        <th>Mandays</th>
+                        <th>Doer & Engineers</th>
+                        <th>Financial Status</th>
+                        <th>Sign-off Status</th>
+                        <th>Special Instruction</th> --}}
+                    </tr>
+                </thead>
 
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>John Doe</td>
-                            <td>john@example.com</td>
-                            <td>30</td>
-                            <td>New York</td>
-                            <td>USA</td>
-                            <td>123-456-7890</td>
-                            <td>Software Engineer</td>
-                            <td>$80,000</td>
-                            <td>2022-01-01</td>
-                            <td>Active</td>
-                            <td>Sample Data 1</td>
-                            <td>Sample Data 2</td>
-                            <td>Sample Data 3</td>
-                            <td>Sample Data 4</td>
-                            <td>Sample Data 5</td>
-                            <td>Sample Data 6</td>
-                            <td>Sample Data 7</td>
-                            <td>Sample Data 8</td>
-                            <td>Sample Data 9</td>
-                            <td>Sample Data 10</td>
-                            <td>Sample Data 11</td>
-                            <td>Sample Data 12</td>
-                            <td><button class="btn btn-info">Edit</button></td>
-                        </tr>
-                    </tbody>
-                
+                <tbody>
+                    @if (isset($projects))
+                        @foreach ($projects as $project)
+                            <tr>
+                                <td>{{ $project->proj_code }}</td>
+                            </tr>
+                        @endforeach
+                    @endif
+
+                </tbody>
+
             </table>
         </div>
     </div>

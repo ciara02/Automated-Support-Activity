@@ -3,12 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
-
-
 use App\Models\tbl_engineers;
 use App\Models\tbl_project_type_list;
 use App\Models\tbl_time_list;
+
+
 
 use Illuminate\Support\Facades\DB;
 
@@ -110,4 +109,9 @@ class crud_controller extends Controller
             return redirect()->back()->with('error', 'Engineer name not provided.');
         }
     }
+
+
+  
 }
+
+

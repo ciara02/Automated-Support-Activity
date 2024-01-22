@@ -16,4 +16,5 @@ class tbl_project_list extends Model
         return $this->belongsTo(tbl_project_type_list::class, 'id', 'proj_type_id');
     }
 
+
 }
