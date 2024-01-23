@@ -9,6 +9,23 @@
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/stylebase.css') }}" rel="stylesheet">
 
+    <div class="row d-flex flex-row justify-content-center align-items-center mt-2">
+        <div class="col-2 d-flex p-2 align-items-center">
+            <label class="pe-2"><b>From</b></label>
+            <input type="date" class="form-control" name="StartDate" id="datepicker" />
+        </div>
+
+        <div class="col-2 d-flex p-2 align-items-center">
+            <label class="pe-2"><b>To</b></label>
+            <input type="date" class="form-control" name="EndDate" id="datepicker" />
+        </div>
+
+        <div class="col-1 p-2">
+            <input type="submit" value="Filter" name="search" class="btn btn-primary" />
+        </div>
+
+    </div>
+
 <div class="mt-3 ps-3 pe-3">
     <table id="datatable1" class="table table-striped" style="width:100%" >
         <thead>
