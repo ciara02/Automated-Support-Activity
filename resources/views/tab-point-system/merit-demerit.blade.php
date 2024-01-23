@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
 
     <!-- Include your custom CSS -->
-    <link href="{{ asset('assets/stylebase.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
 
     <div class="allbody">
 
@@ -64,7 +64,7 @@
 
 
         {{-- <table id="datatable1" class="table table-striped" style="width:100%"> --}}
-        <table id="datatable1" class="table table-striped" style="width:100%; overflow-x: auto;">
+        <table id="datatable3" class="table table-striped" style="width:100%; overflow-x: auto;">
             <thead>
                 <tr>
 
@@ -118,7 +118,7 @@
                     <td>{{ $user->statustype->status_name }}</td> --}}
 
 
-                            <td>{{ $user->engr->ar_activityDate }}</td>
+                            {{-- <td>{{ $user->engr->ar_activityDate }}</td>
                             <td>{{ $user->engr->ar_refNo }}</td>
                             <td>{{ $user->engr_name }}</td>
                             <td>{{ $user->engr->timeFrom->key_time ?? '' }}</td>
@@ -131,7 +131,7 @@
                             <td>{{ $user->engr->ar_activity }}</td>
                             <td>{{ $user->engr->ar_resellers }}</td>
                             <td>{{ $user->engr->ar_venue }}</td>
-                            <td>{{ $user->engr->statustype->status_name }}</td>
+                            <td>{{ $user->engr->statustype->status_name }}</td> --}}
 
                         </tr>
                     @endforeach
@@ -154,5 +154,5 @@
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
 
     <!-- Include your script.js file -->
-    <script src="{{ asset('assets/script.js') }}"></script>
+    <script src="{{ asset('assets/tab-point-system/point_system_script.js') }}"></script>
 @endsection
