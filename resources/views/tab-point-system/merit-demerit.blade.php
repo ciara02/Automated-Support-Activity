@@ -54,7 +54,7 @@
             <a class="btn btn-success" href="#" style="width: fit-content" role="button">Excel</a>
             <a class="btn btn-success" href="#" style="width: fit-content" role="button">Print</a>
 
-            <a class="btn btn-success" href="{{ route('point_System.newmdform') }}" style="width: fit-content"
+            <a class="btn btn-success" href="{{ route('tab-point-system.createMeritDemerit') }}" style="width: fit-content"
                 role="button">New
                 Merit/Demerit
                 Form</a>

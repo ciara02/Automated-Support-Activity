@@ -11,18 +11,40 @@ use App\Models\tbl_time_list;
 
 use Illuminate\Support\Facades\DB;
 
-class crud_controller extends Controller
+class ActivityController extends Controller
 {
     public function index()
     {
-        return view('Activity_Report');
+        return view('tab-activity.index');
     }
 
-    public function getAllReports(Request $request)
+    public function generateASAnumber()
     {
+        // Get current date
+        $currentDate = now();
+        $formattedDate = $currentDate->format('Ymd');
 
-        // -----------------------------------------------------------------------------------------------------
+        // Generate random 5-digit number
+        $randomNumber = str_pad(mt_rand(1, 99999), 6, '0', STR_PAD_LEFT);
 
+        // Combine date and random number to create the ASA number
+        $asaNumber = $formattedDate . '-' . $randomNumber;
+        return $asaNumber;
+    }
+    
+    public function createActivity()
+    {
+        $asaNumber = $this->generateASAnumber();
+        return view('tab-activity.create', compact('asaNumber'));
+    }
+
+    public function backtohomepage()
+    {
+        return view('tab-activity.index');
+    }
+
+    public function search(Request $request)
+    {
         $engineername = $request->input('engineername');
 
         $user_list = tbl_engineers::when($request->has('engineername'), function ($query) use ($request) {
@@ -32,10 +54,10 @@ class crud_controller extends Controller
             ->with(['engr.timeFrom', 'engr.timeTo', 'engr.category', 'engr.activitytype', 'engr.prod_line', 'engr.statustype'])
             ->get();
 
-        return view('Activity_Report', compact('user_list', 'engineername'));
+        return view('tab-activity.index', compact('user_list', 'engineername'));
     }
 
-    public function getprojectname(Request $request)
+    public function getProjectName(Request $request)
     {
         $projectType = $request->input('projectType');
 
@@ -56,10 +78,8 @@ class crud_controller extends Controller
         }
     }
 
-
-    public function engineers(Request $request)
+    public function getEngineers(Request $request)
     {
-
         $term = $request->input('term'); // Get the search term from the request
 
         $engineers = tbl_engineers::where('engr_name', 'like', "%$term%")
@@ -72,8 +92,6 @@ class crud_controller extends Controller
 
     public function getTime(Request $request)
     {
-
-
         $term = $request->input('term');
 
         $get_time = tbl_time_list::where('key_time', 'like', "%$term%")
@@ -103,15 +121,10 @@ class crud_controller extends Controller
                 ->with(['engr.timeFrom', 'engr.timeTo', 'engr.category', 'engr.activitytype', 'engr.prod_line', 'engr.statustype'])
                 ->get();
 
-            return view('activity-report-print', compact('user_list'));
+            return view('tab-activity.print', compact('user_list'));
         } else {
             // If $engineername is not provided, handle it accordingly
             return redirect()->back()->with('error', 'Engineer name not provided.');
         }
     }
-
-
-  
 }
-
-

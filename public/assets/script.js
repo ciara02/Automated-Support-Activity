@@ -39,7 +39,7 @@ $(document).ready(function () {
       // minimumInputLength: 1, // Minimum characters to start searching
       tags: true, // Allow custom values not available in the dropdown
       ajax: {
-          url: '/get-engineers',
+          url: '/tab-activity/create-activity/getEngineers',
           dataType: 'json',
           delay: 250, // Delay in milliseconds before making the request
           data: function (params) {
@@ -92,7 +92,7 @@ $(document).ready(function () {
       // minimumInputLength: 1, // Minimum characters to start searching
       tags: false, // Allow custom values not available in the dropdown
       ajax: {
-          url: '/get-time',
+          url: '/tab-activity/create-activity/getTime',
           dataType: 'json',
           // delay: 250, // Delay in milliseconds before making the request
           data: function (params) {

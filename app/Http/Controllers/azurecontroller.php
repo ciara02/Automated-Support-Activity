@@ -23,7 +23,8 @@ class AzureController extends Controller
     {
         // Check if the user is already authenticated
         if (Auth::check()) {
-            return view('Activity_Report');
+            // return view('Activity_Report');
+            return redirect()->route('tab-activity.index');
         }
 
         try {
@@ -38,10 +39,12 @@ class AzureController extends Controller
                 ]);
 
                 Auth::login($new_user);
-                return view('Activity_Report');
+                // return view('Activity_Report');
+                return redirect()->route('tab-activity.index');
             } else {
                 Auth::login($user);
-                return view('Activity_Report');
+                // return view('Activity_Report');
+                return redirect()->route('tab-activity.index');
             }
 
 
