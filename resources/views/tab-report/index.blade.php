@@ -244,8 +244,8 @@
                 <thead>
                     <tr>
                         <th>Project Code</th>
-                        {{-- <th>Project Name</th>
-                        <th>Date Filed</th>
+                         <th>Project Name</th>
+                       {{-- <th>Date Filed</th>
                         <th>Business Unit</th>
                         <th>Product Line</th>
                         <th>Service Category</th>
@@ -275,6 +275,7 @@
                         @foreach ($projects as $project)
                             <tr>
                                 <td>{{ $project->proj_code }}</td>
+                                <td>{{ $project->proj_name }}</td>
                             </tr>
                         @endforeach
                     @endif
