@@ -1,6 +1,6 @@
 @extends('layouts.base')
 @section('content')
-    <link href="{{ asset('assets/newproj.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">
 
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
@@ -466,5 +466,5 @@
 
 
 
-    <script src="{{ asset('assets/script.js') }}"></script>
+    <script src="{{ asset('assets/tab-activity/script.js') }}"></script>
 @endsection
