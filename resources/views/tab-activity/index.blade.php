@@ -11,14 +11,14 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
 
     <!-- Include your custom CSS -->
-    <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/stylebase.css') }}" rel="stylesheet">
 
 <div class="allbody">
 
     <p class="title">Activity Reports</p>
 
 
-    <form id="searchMethod" method="get" enctype="multipart/form-data" action="{{ route('getreports') }}">
+    <form id="searchMethod" method="get" enctype="multipart/form-data" action="{{ route('tab-activity.search') }}">
         
         <div class="row d-flex flex-row justify-content-center align-items-center">
             <div class="col-2 d-flex p-2 align-items-center">
@@ -152,13 +152,13 @@
         @php
             $engineername = request('engineername');
         @endphp
-        <a class="btn btn-success" href="{{ route('print_act_report', ['engineername' => $engineername]) }}" style="width: fit-content" role="button"  target="_blank">Print</a>
+        <a class="btn btn-success" href="{{ route('tab-activity.print', ['engineername' => $engineername]) }}" style="width: fit-content" role="button"  target="_blank">Print</a>
     @else
         <!-- Display a message or handle it in a way that makes sense for your application -->
         <a class="btn btn-success disabled" href="#" style="width: fit-content" role="button">Print</a>
     @endif
 
-    <a class="btn btn-success" href="/Newproject" style="width: fit-content" role="button">New Activity</a>
+    <a class="btn btn-success" href="{{ route('tab-activity.create') }}" style="width: fit-content" role="button">New Activity</a>
 </div>
     
   
@@ -224,5 +224,5 @@
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
 
     <!-- Include your script.js file -->
-    <script src="{{ asset('assets/tab-activity/script.js') }}"></script>
+    <script src="{{ asset('assets/script.js') }}"></script>
 @endsection

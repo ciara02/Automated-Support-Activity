@@ -4,42 +4,26 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\logincontroller;
 use App\Http\Controllers\AzureController;
 use Laravel\Socialite\Facades\Socialite;
-use App\Http\Controllers\crud_controller;
-use App\Http\Controllers\homecontroller;
+use App\Http\Controllers\ActivityController;
+use App\Http\Controllers\PointSystemController;
+use App\Http\Controllers\ReportController;
 
+Route::get('/', [AzureController::class, 'handleRedirect'])->name('azure-auth');
+Route::get('login/azure/callback', [AzureController::class, 'handleCallBack']);
+Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout');
 
-    Route::get('/', [AzureController::class, 'handleRedirect'])->name('azure-auth');
+// ACTIVITY REPORT
+Route::get('/tab-activity', [ActivityController::class, 'index'])->name('tab-activity.index');
+Route::get('/tab-activity/index/search', [ActivityController::class, 'search'])->name('tab-activity.search');
+Route::get('/tab-activity/create-activity', [ActivityController::class, 'createActivity'])->name('tab-activity.create');
+Route::get('/tab-activity/create-activity/getProjectName', [ActivityController::class, 'getProjectName'])->name('tab-activity.getProjectName');
+Route::get('/tab-activity/create-activity/getEngineers', [ActivityController::class, 'getEngineers']);
+Route::get('/tab-activity/create-activity/getTime', [ActivityController::class, 'getTime']);
+Route::get('/tab-activity/print/{engineername?}', [ActivityController::class, 'print'])->name('tab-activity.print');
 
-    Route::get('login/azure/callback', [AzureController::class, 'handleCallBack']);
-    Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout');
+// POINT SYSTEM
+Route::get('/tab-point-system/merit-demerit', [PointSystemController::class, 'index'])->name('tab-point-system.index');
+Route::get('/tab-point-system/create-merit-demerit', [PointSystemController::class, 'createMeritDemerit'])->name('tab-point-system.createMeritDemerit');
 
-
-    // Template //
-    Route::get('/layout', [logincontroller::class, 'template'])->name('template');
-
-    // Logo Redirect to main page //
-    Route::get('/backtohomepage', [homecontroller::class, 'backtohomepage'])->name('back.homepage');
-
-    /////////// Activity Reports Routes ///////////////////
-    Route::get('/get-all-reports', [crud_controller::class, 'getAllReports'])->name('getreports');
-
-    Route::get('/Newproject', [homecontroller::class, 'newproj'])->name('new_project');
-
-    Route::get('/getprojectname', [crud_controller::class, 'getprojectname'])->name('get_projectname');
-
-    Route::get('/get-engineers', [crud_controller::class, 'engineers']);
-
-    Route::get('/get-time', [crud_controller::class, 'getTime']);
-
-    Route::get('/Activity_Report/{engineername?}', [crud_controller::class, 'print'])->name('print_act_report');
-
-    /////////// REPORT ///////////////////////////////////
-
-    Route::get('/reports', [homecontroller::class, 'report_blade'])->name('report.dashboard');
-
-    Route::get('point_System/meritdemeritview', [homecontroller::class, 'point_System'])->name('point_System.meritdemeritview');
-
-    Route::get('point_System/newmdform', [homecontroller::class, 'md_form'])->name('point_System.newmdform');
-
-
-
+// REPORT (TAB)
+Route::get('/tab-report/index', [ReportController::class, 'index'])->name('tab-report.index');
