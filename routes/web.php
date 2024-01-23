@@ -26,12 +26,6 @@ use App\Http\Controllers\homecontroller;
 
     Route::get('/Newproject', [homecontroller::class, 'newproj'])->name('new_project');
 
-<<<<<<< Updated upstream
-=======
-    // Route::get('/quick_addActivity', [homecontroller::class, 'quick_add_activity'])->name('quick_addActivity');
-
-
->>>>>>> Stashed changes
     Route::get('/getprojectname', [crud_controller::class, 'getprojectname'])->name('get_projectname');
 
     Route::get('/get-engineers', [crud_controller::class, 'engineers']);
