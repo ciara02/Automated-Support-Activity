@@ -7,8 +7,8 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
 
     <!-- Include your custom CSS -->
-    <link href="{{ asset('assets/stylebase.css') }}" rel="stylesheet">
-    <link href="{{ asset('assets/report.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/tab-report/report.css') }}" rel="stylesheet">
 
     <div class="row d-flex flex-row justify-content-center align-items-center mt-2">
 
@@ -304,5 +304,5 @@
 
     <!-- Include your script.js file -->
 
-    <script src="{{ asset('assets/reportscript.js') }}"></script>
+    <script src="{{ asset('assets/tab-report/reportscript.js') }}"></script>
 @endsection

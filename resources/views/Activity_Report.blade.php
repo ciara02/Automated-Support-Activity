@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
 
     <!-- Include your custom CSS -->
-    <link href="{{ asset('assets/stylebase.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
 
 <div class="allbody">
 
@@ -224,5 +224,5 @@
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
 
     <!-- Include your script.js file -->
-    <script src="{{ asset('assets/script.js') }}"></script>
+    <script src="{{ asset('assets/tab-activity/script.js') }}"></script>
 @endsection
