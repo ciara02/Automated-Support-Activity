@@ -14,7 +14,6 @@ use App\Http\Controllers\homecontroller;
     Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout');
 
 
-
     // Template //
     Route::get('/layout', [logincontroller::class, 'template'])->name('template');
 

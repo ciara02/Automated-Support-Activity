@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Http\Request;
+use App\Models\tbl_project_list;
 
 use Yajra\DataTables\Facades\DataTables;
 
@@ -42,9 +43,15 @@ class homecontroller extends Controller
         return view('Activity_Report');
     }
 
+
+    //////////////////////////////// Report Analysis Dashboard /////////////////////////////////
+    
     public function report_blade()
     {
-        return view('Report_Analysis');
+        $projects = tbl_project_list::select('proj_code')->get();
+        return view('Report_Analysis', compact('projects'));
+
+        // return view('Report_Analysis');
     }
 
     public function point_System()

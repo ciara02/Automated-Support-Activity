@@ -1,5 +1,4 @@
   
-
   // Trigger the modal when the button is clicked
 $('#quick_add_activitybtn').on('click', openModal);
    
