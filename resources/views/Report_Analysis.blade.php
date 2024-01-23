@@ -20,9 +20,9 @@
             <label class="pe-2"><b>To</b></label>
             <input type="date" class="form-control" name="EndDate" id="datepicker" />
         </div>
-
+        
         <div class="col-2 d-flex p-2 align-items-center">
-            <select class="form-control act_dropdrown" id="statusDropdown" data-bs-toggle="dropdown"
+            <select class="form-control projcategory" id="projectcategorydropdown" data-bs-toggle="dropdown"
                 aria-haspopup="true" aria-expanded="false">
                 <option value="" selected disabled>--Select Project Category--</option>
                 <option value="DigiKnow Per Engineer">DigiKnow Per Engineer</option>
@@ -47,9 +47,10 @@
         <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a>
         <a class="btn btn-success" href="#" style="width: fit-content" role="button">Excel</a>
         <a class="btn btn-success" href="#" style="width: fit-content" role="button">Print</a>
+        <a class="btn btn-primary disabled" href="#" id="newproj_opportunity" style="width: fit-content" role="button">New Project/Opportunity Button</a>
     </div>
 
-    <table id="datatable1" class="table table-striped" style="width:100%" >
+    <table id="datatable2" class="table table-striped" style="width:100%" >
         <thead>
             <tr>
 
@@ -121,7 +122,7 @@
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
 
     <!-- Include your script.js file -->
-    <script src="{{ asset('assets/datatable.js') }}"></script>
 
+    <script src="{{ asset('assets/reportscript.js') }}"></script>
 
 @endsection
