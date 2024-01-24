@@ -13,7 +13,7 @@ class ReportController extends Controller
 
         $projects = tbl_project_list::with('businessUnit')
         ->select('proj_code', 'proj_name', 'created_date', 'business_unit_id', 
-        'product_line','service_category','original_receipt','inv')
+        'product_line','service_category','original_receipt','inv','mbs')
         ->get();
 
         return view('tab-report.index', compact('projects'));
