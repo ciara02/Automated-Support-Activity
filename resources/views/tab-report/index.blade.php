@@ -252,8 +252,8 @@
                          <th>OR</th>
                          <th>INV</th>
                          <th>MBS</th>
-                             {{-- <th>PO</th>
-                        <th>SO</th>
+                         <th>PO</th>
+                         {{--  <th>SO</th>
                         <th>FT</th>
                         <th>Start Date</th>
                         <th>End Date</th>
@@ -283,6 +283,7 @@
                                 <td>{{ $project->original_receipt }}</td>
                                 <td>{{ $project->inv }}</td>
                                 <td>{{ $project->mbs }}</td>
+                                <td>{{ $project->po_number }}</td>
                             </tr>
                         @endforeach
                     @endif
