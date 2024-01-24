@@ -249,8 +249,8 @@
                          <th>Business Unit</th>
                          <th>Product Line</th>
                          <th>Service Category</th>
-                         {{--  <th>OR</th>
-                        <th>INV</th>
+                         <th>OR</th>
+                        {{--  <th>INV</th>
                         <th>MBS</th>
                         <th>PO</th>
                         <th>SO</th>
@@ -280,6 +280,7 @@
                                 <td>{{ optional($project->businessUnit)->business_unit }}</td>
                                 <td>{{ $project->product_line }}</td>
                                 <td>{{ $project->service_category }}</td>
+                                <td>{{ $project->original_receipt }}</td>
                             </tr>
                         @endforeach
                     @endif
