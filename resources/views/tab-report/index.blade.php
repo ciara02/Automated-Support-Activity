@@ -243,11 +243,11 @@
 
                 <thead>
                     <tr>
-                        <th>Project Code</th>
+                         <th>Project Code</th>
                          <th>Project Name</th>
-                        <th>Date Filed</th>
-                       {{-- <th>Business Unit</th>
-                        <th>Product Line</th>
+                         <th>Date Filed</th>
+                         <th>Business Unit</th>
+                         {{-- <th>Product Line</th>
                         <th>Service Category</th>
                         <th>OR</th>
                         <th>INV</th>
@@ -277,6 +277,8 @@
                                 <td>{{ $project->proj_code }}</td>
                                 <td>{{ $project->proj_name }}</td>
                                 <td>{{ $project->created_date }}</td>
+                                {{-- <td>{{ $project->businessUnit->business_unit }}</td> --}}
+                                <td>{{ optional($project->businessUnit)->business_unit }}</td>
                             </tr>
                         @endforeach
                     @endif
@@ -287,13 +289,6 @@
         </div>
     </div>
 
-    {{-- <!-- Include your script.js file -->
-        <script src="{{ asset('assets/datatable.js') }}"></script>
-
-         <!-- Include DataTables JavaScript -->
-         <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
-        <!-- Include DataTables Bootstrap 5 Integration -->
-        <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script> --}}
 
     <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
         crossorigin="anonymous"></script>
