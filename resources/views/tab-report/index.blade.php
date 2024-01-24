@@ -248,8 +248,8 @@
                          <th>Date Filed</th>
                          <th>Business Unit</th>
                          <th>Product Line</th>
-                       {{--  <th>Service Category</th>
-                        <th>OR</th>
+                         <th>Service Category</th>
+                         {{--  <th>OR</th>
                         <th>INV</th>
                         <th>MBS</th>
                         <th>PO</th>
@@ -279,6 +279,7 @@
                                 <td>{{ $project->created_date }}</td>
                                 <td>{{ optional($project->businessUnit)->business_unit }}</td>
                                 <td>{{ $project->product_line }}</td>
+                                <td>{{ $project->service_category }}</td>
                             </tr>
                         @endforeach
                     @endif
