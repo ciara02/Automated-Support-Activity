@@ -253,20 +253,6 @@
                          <th>INV</th>
                          <th>MBS</th>
                          <th>PO</th>
-                         {{--  <th>SO</th>
-                        <th>FT</th>
-                        <th>Start Date</th>
-                        <th>End Date</th>
-                        <th>Project Amount</th>
-                        <th>Completed</th>
-                        <th>Reseller</th>
-                        <th>End User</th>
-                        <th>Project Manday</th>
-                        <th>Mandays</th>
-                        <th>Doer & Engineers</th>
-                        <th>Financial Status</th>
-                        <th>Sign-off Status</th>
-                        <th>Special Instruction</th> --}}
                     </tr>
                 </thead>
 
