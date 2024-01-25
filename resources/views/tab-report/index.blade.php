@@ -245,28 +245,6 @@
                     <tr>
                         <th>Project Code</th>
                          <th>Project Name</th>
-                       {{-- <th>Date Filed</th>
-                        <th>Business Unit</th>
-                        <th>Product Line</th>
-                        <th>Service Category</th>
-                        <th>OR</th>
-                        <th>INV</th>
-                        <th>MBS</th>
-                        <th>PO</th>
-                        <th>SO</th>
-                        <th>FT</th>
-                        <th>Start Date</th>
-                        <th>End Date</th>
-                        <th>Project Amount</th>
-                        <th>Completed</th>
-                        <th>Reseller</th>
-                        <th>End User</th>
-                        <th>Project Manday</th>
-                        <th>Mandays</th>
-                        <th>Doer & Engineers</th>
-                        <th>Financial Status</th>
-                        <th>Sign-off Status</th>
-                        <th>Special Instruction</th> --}}
                     </tr>
                 </thead>
 
@@ -286,13 +264,6 @@
         </div>
     </div>
 
-    {{-- <!-- Include your script.js file -->
-        <script src="{{ asset('assets/datatable.js') }}"></script>
-
-         <!-- Include DataTables JavaScript -->
-         <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
-        <!-- Include DataTables Bootstrap 5 Integration -->
-        <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script> --}}
 
     <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
         crossorigin="anonymous"></script>
