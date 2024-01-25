@@ -11,7 +11,8 @@ class ReportController extends Controller
     {
         $projects = tbl_project_list::with('businessUnit')
         ->select('proj_code', 'proj_name', 'created_date', 'business_unit_id', 
-        'product_line','service_category','original_receipt','inv','mbs','po_number','so_number','ft_number','proj_startDate')
+        'product_line','service_category','original_receipt','inv','mbs','po_number',
+        'so_number','ft_number','proj_startDate','proj_endDate')
         ->get();
 
         return view('tab-report.index', compact('projects'));
