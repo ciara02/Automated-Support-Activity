@@ -261,6 +261,7 @@
                          <th>Status</th>
                          <th>Reseller</th>
                          <th>End User</th>
+                         <th>Project Manday</th>
                     </tr>
                 </thead>
 
@@ -286,6 +287,7 @@
                                 <td>{{ $project->status }}</td>
                                 <td>{{ $project->reseller }}</td>
                                 <td>{{ $project->endUser}}</td>
+                                <td>{{ $project->manday }}</td>
                             </tr>
                         @endforeach
                     @endif
