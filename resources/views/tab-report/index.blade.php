@@ -262,6 +262,7 @@
                          <th>Reseller</th>
                          <th>End User</th>
                          <th>Project Manday</th>
+                         <th>Special Instruction</th>
                     </tr>
                 </thead>
 
@@ -288,6 +289,7 @@
                                 <td>{{ $project->reseller }}</td>
                                 <td>{{ $project->endUser}}</td>
                                 <td>{{ $project->manday }}</td>
+                                <td>{!! nl2br($project->special_instruction) !!}</td>   
                             </tr>
                         @endforeach
                     @endif
