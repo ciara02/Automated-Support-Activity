@@ -21,5 +21,9 @@ class tbl_project_list extends Model
         return $this->belongsTo(tbl_business_unit::class, 'business_unit_id', 'id');
     }
 
+    public function financial_status(){
+        return $this->belongsTo(tbl_payment::class, 'id', 'project_id');
+    }
+
 
 }
