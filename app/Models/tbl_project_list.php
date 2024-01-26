@@ -25,5 +25,7 @@ class tbl_project_list extends Model
         return $this->belongsTo(tbl_payment::class, 'id', 'project_id');
     }
 
-
+    public function project_signoff(){
+        return $this->belongsTo(tbl_projectSignoff::class, 'id', 'project_id');
+    }
 }
