@@ -50,12 +50,15 @@
 
         <div class="row mt-4  cancel justify-content-start d-flex gap-2 mb-3">
 
-            <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a>
-            <a class="btn btn-success" href="#" style="width: fit-content" role="button">Excel</a>
-            <a class="btn btn-success" href="#" style="width: fit-content" role="button">Print</a>
+            <a class="btn btn-secondary" href="#" style="width: fit-content" role="button"> <i
+                    class="bi bi-download"></i> CSV</a>
+            <a class="btn btn-secondary" href="#" style="width: fit-content" role="button"> <i
+                    class="bi bi-download"></i> Excel</a>
+            <a class="btn btn-secondary" href="#" style="width: fit-content" role="button"> <i
+                    class="bi bi-download"></i> Print</a>
 
-            <a class="btn btn-success" href="{{ route('tab-point-system.createMeritDemerit') }}" style="width: fit-content"
-                role="button">New
+            <a class="btn btn-secondary" href="{{ route('tab-point-system.createMeritDemerit') }}"
+                style="width: fit-content" role="button"><i class="bi bi-plus"></i>New
                 Merit/Demerit
                 Form</a>
 
