@@ -63,85 +63,32 @@
         </div>
 
 
-        {{-- <table id="datatable1" class="table table-striped" style="width:100%"> --}}
-        <table id="datatable3" class="table table-striped" style="width:100%; overflow-x: auto;">
-            <thead>
-                <tr>
+        <div class="table-responsive">
+            <table id="datatable3" class="table table-striped" style="width:100%; overflow-x: auto;">
+                <thead>
+                    <tr>
 
-                    <th>Date</th>
-                    <th>Reference #</th>
-                    <th>Engineer</th>
-                    <th>From</th>
-                    <th>To</th>
-                    <th>Category</th>
-                    <th>Activity Type</th>
-                    <th>Product Line</th>
-                    <th>Activity Details</th>
-                    <th>Reseller</th>
-                    <th>Venue</th>
-                    <th>Status</th>
+                        <th>Engineer</th>
 
-                </tr>
-            </thead>
-            <tbody>
+                    </tr>
+                </thead>
+                <tbody>
 
 
-                @if (isset($user_list))
-                    @foreach ($user_list as $user)
-                        <tr>
-                            {{-- <td>{{ $user->act_report->ar_activityDate}}</td>
-                    <td>{{ $user->act_report->ar_refNo }}</td>
-                    <td>{{ $user->engr_name }}</td>
-                    <td>{{ $user->timeFrom->key_time ?? '' }}</td>
-                    <td>{{ $user->timeTo->key_time ?? '' }}</td>
-                    <td>{{ $user->category->report_name ?? '' }}</td>
-                    <td>{{ $user->activitytype->type_name ?? '' }}</td>
-                    <td>{{ $user->product_line ?? '' }}</td> 
-                    <td>{{ $user->act_report->ar_activity }}</td>
-                    <td>{{ $user->act_report->ar_resellers }}</td>
-                    <td>{{ $user->act_report->ar_venue }}</td>
-                    <td>{{ $user->statustype->status_name }}</td> --}}
-
-                            {{-- ----------------------------------------------------- --}}
-
-                            {{-- <td>{{ $user->ar_activityDate}}</td>
-                    <td>{{ $user->engr->engr_ar_id }}</td>
-                    <td>{{ $user->engr->engr_name }}</td>
-                    <td>{{ $user->timeFrom->key_time ?? '' }}</td>
-                    <td>{{ $user->timeTo->key_time ?? '' }}</td>
-                    <td>{{ $user->category->report_name ?? '' }}</td>
-                    <td>{{ $user->activitytype->type_name ?? '' }}</td>
-                    <td>{{ $user->product_line ?? '' }}</td> 
-                    <td>{{ $user->ar_activity }}</td>
-                    <td>{{ $user->ar_resellers }}</td>
-                    <td>{{ $user->ar_venue }}</td>
-                    <td>{{ $user->statustype->status_name }}</td> --}}
+                    @if (isset($records))
+                        @foreach ($records as $record)
+                            <tr>
+                                <td>{{ $record->engineer }}</td>
 
 
-                            {{-- <td>{{ $user->engr->ar_activityDate }}</td>
-                            <td>{{ $user->engr->ar_refNo }}</td>
-                            <td>{{ $user->engr_name }}</td>
-                            <td>{{ $user->engr->timeFrom->key_time ?? '' }}</td>
-                            <td>{{ $user->engr->timeTo->key_time ?? '' }}</td>
-                            <td>{{ $user->engr->category->report_name ?? '' }}</td>
-                            <td>{{ $user->engr->activitytype->type_name ?? '' }}</td>
-
-                            <td>{{ $user->engr->prod_line->ProductLine ?? '' }}</td>
-
-                            <td>{{ $user->engr->ar_activity }}</td>
-                            <td>{{ $user->engr->ar_resellers }}</td>
-                            <td>{{ $user->engr->ar_venue }}</td>
-                            <td>{{ $user->engr->statustype->status_name }}</td> --}}
-
-                        </tr>
-                    @endforeach
-                @endif
-
-                {{-- ==================================================================== --}}
+                            </tr>
+                        @endforeach
+                    @endif
 
 
-            </tbody>
-        </table>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <!-- Include jQuery before other scripts -->
