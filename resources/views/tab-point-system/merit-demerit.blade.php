@@ -75,6 +75,7 @@
                         <th>Points</th>
                         <th>Details</th>
                         <th>Author</th>
+                        <th>Counter Explanation</th>
 
                     </tr>
                 </thead>
@@ -91,6 +92,8 @@
                                 <td>{{ $record->points }}</td>
                                 <td>{{ $record->details }}</td>
                                 <td>{{ $record->author }}</td>
+                                <td>{{ $record->defense }}
+
 
 
                             </tr>
