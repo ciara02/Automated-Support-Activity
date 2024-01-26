@@ -80,7 +80,7 @@
                         @foreach ($records as $record)
                             <tr>
                                 <td>{{ $record->engineer }}</td>
-                                <td>{{ $record->date }}</td>
+                                <td>{{ $record->created_date }}</td>
 
 
                             </tr>
