@@ -71,6 +71,7 @@
                         <th>Engineer</th>
                         <th>Date</th>
                         <th>Status</th>
+                        <th>Type</th>
 
                     </tr>
                 </thead>
@@ -83,6 +84,7 @@
                                 <td>{{ $record->engineer }}</td>
                                 <td>{{ $record->created_date }}</td>
                                 <td>{{ $record->status }}</td>
+                                <td>{{ $record->type }}</td>
 
 
                             </tr>
