@@ -20,4 +20,9 @@ class PointSystemController extends Controller
     {
         return view('tab-point-system.create-merit-demerit');
     }
+
+    public function editMeritDemerit()
+    {
+        return view('tab-point-system.edit-merit-demerit');
+    }
 }
