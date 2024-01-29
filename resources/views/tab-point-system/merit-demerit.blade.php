@@ -69,6 +69,7 @@
                     <tr>
 
                         <th>Engineer</th>
+                        <th>Date</th>
 
                     </tr>
                 </thead>
@@ -79,6 +80,7 @@
                         @foreach ($records as $record)
                             <tr>
                                 <td>{{ $record->engineer }}</td>
+                                <td>{{ $record->created_date }}</td>
 
 
                             </tr>
