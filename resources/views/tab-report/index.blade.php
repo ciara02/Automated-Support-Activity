@@ -245,6 +245,7 @@
                     <tr>
                         <th>Project Code</th>
                          <th>Project Name</th>
+                        <th>Date Filed</th>
                     </tr>
                 </thead>
 
@@ -254,6 +255,7 @@
                             <tr>
                                 <td>{{ $project->proj_code }}</td>
                                 <td>{{ $project->proj_name }}</td>
+                                <td>{{ $project->created_date }}</td>
                             </tr>
                         @endforeach
                     @endif
