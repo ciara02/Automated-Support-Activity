@@ -262,6 +262,7 @@
                          <th>Reseller</th>
                          <th>End User</th>
                          <th>Project Manday</th>
+                         <th>Financial Status</th>
                          <th>Special Instruction</th>
                     </tr>
                 </thead>
@@ -289,6 +290,7 @@
                                 <td>{{ $project->reseller }}</td>
                                 <td>{{ $project->endUser}}</td>
                                 <td>{{ $project->manday }}</td>
+                                <td>{{ optional($project->financial_status)->payment_status }}</td>
                                 <td>{!! nl2br($project->special_instruction) !!}</td>   
                             </tr>
                         @endforeach
