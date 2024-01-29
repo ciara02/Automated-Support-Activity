@@ -9,9 +9,8 @@ class ReportController extends Controller
 {
     public function index()
     {
-        
         $projects = tbl_project_list::with('businessUnit')
-        ->select('proj_code', 'proj_name', 'created_date', 'business_unit_id', 'product_line')
+        ->select('proj_code', 'proj_name', 'created_date', 'business_unit_id', 'product_line','service_category')
         ->get();
 
         return view('tab-report.index', compact('projects'));
