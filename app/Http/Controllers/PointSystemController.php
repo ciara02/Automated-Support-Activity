@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\tbl_pointSystem;
 
 use Illuminate\Http\Request;
 
@@ -8,7 +9,11 @@ class PointSystemController extends Controller
 {
     public function index()
     {
-        return view('tab-point-system.merit-demerit');
+        $records = tbl_pointSystem::all();
+        // return view('tab-point-system.merit-demerit');
+       
+        return view('tab-point-system.merit-demerit' , compact('records'));
+
     }
 
     public function createMeritDemerit()
