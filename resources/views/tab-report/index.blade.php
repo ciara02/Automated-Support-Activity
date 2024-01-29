@@ -253,6 +253,7 @@
                          <th>INV</th>
                          <th>MBS</th>
                          <th>PO</th>
+                         <th>SO</th>
                     </tr>
                 </thead>
 
@@ -270,6 +271,7 @@
                                 <td>{{ $project->inv }}</td>
                                 <td>{{ $project->mbs }}</td>
                                 <td>{{ $project->po_number }}</td>
+                                <td>{{ $project->so_number }}</td>
                             </tr>
                         @endforeach
                     @endif
