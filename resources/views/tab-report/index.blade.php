@@ -247,6 +247,7 @@
                          <th>Project Name</th>
                          <th>Date Filed</th>
                          <th>Business Unit</th>
+                         <th>Product Line</th>
                     </tr>
                 </thead>
 
@@ -257,8 +258,8 @@
                                 <td>{{ $project->proj_code }}</td>
                                 <td>{{ $project->proj_name }}</td>
                                 <td>{{ $project->created_date }}</td>
-                                {{-- <td>{{ $project->businessUnit->business_unit }}</td> --}}
                                 <td>{{ optional($project->businessUnit)->business_unit }}</td>
+                                <td>{{ $project->product_line }}</td>
                             </tr>
                         @endforeach
                     @endif
