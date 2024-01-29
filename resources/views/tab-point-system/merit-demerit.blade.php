@@ -72,6 +72,7 @@
                         <th>Date</th>
                         <th>Status</th>
                         <th>Type</th>
+                        <th>Points</th>
 
                     </tr>
                 </thead>
@@ -85,6 +86,7 @@
                                 <td>{{ $record->created_date }}</td>
                                 <td>{{ $record->status }}</td>
                                 <td>{{ $record->type }}</td>
+                                <td>{{ $record->points }}</td>
 
 
                             </tr>
