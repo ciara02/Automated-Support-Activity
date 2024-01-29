@@ -256,6 +256,7 @@
                          <th>SO</th>
                          <th>FT</th>
                          <th>Start Date</th>
+                         <th>End Date</th>
                     </tr>
                 </thead>
 
@@ -276,6 +277,7 @@
                                 <td>{{ $project->so_number }}</td>
                                 <td>{{ $project->ft_number }}</td>
                                 <td>{{ $project->proj_startDate }}</td>
+                                <td>{{ $project->proj_endDate }}</td>
                             </tr>
                         @endforeach
                     @endif
