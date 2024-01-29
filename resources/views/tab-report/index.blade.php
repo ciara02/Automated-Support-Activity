@@ -254,6 +254,7 @@
                          <th>MBS</th>
                          <th>PO</th>
                          <th>SO</th>
+                         <th>FT</th>
                     </tr>
                 </thead>
 
@@ -272,6 +273,7 @@
                                 <td>{{ $project->mbs }}</td>
                                 <td>{{ $project->po_number }}</td>
                                 <td>{{ $project->so_number }}</td>
+                                <td>{{ $project->ft_number }}</td>
                             </tr>
                         @endforeach
                     @endif
