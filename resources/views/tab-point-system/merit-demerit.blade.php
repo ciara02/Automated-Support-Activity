@@ -74,6 +74,7 @@
                         <th>Type</th>
                         <th>Points</th>
                         <th>Details</th>
+                        <th>Author</th>
 
                     </tr>
                 </thead>
@@ -89,6 +90,7 @@
                                 <td>{{ $record->type }}</td>
                                 <td>{{ $record->points }}</td>
                                 <td>{{ $record->details }}</td>
+                                <td>{{ $record->author }}</td>
 
 
                             </tr>
