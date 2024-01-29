@@ -260,6 +260,7 @@
                          <th>Project Amount</th>
                          <th>Status</th>
                          <th>Reseller</th>
+                         <th>End User</th>
                     </tr>
                 </thead>
 
@@ -284,6 +285,7 @@
                                 <td>{{ number_format($project->proj_amount, 2) }}</td>
                                 <td>{{ $project->status }}</td>
                                 <td>{{ $project->reseller }}</td>
+                                <td>{{ $project->endUser}}</td>
                             </tr>
                         @endforeach
                     @endif
