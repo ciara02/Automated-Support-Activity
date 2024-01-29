@@ -258,6 +258,7 @@
                          <th>Start Date</th>
                          <th>End Date</th>
                          <th>Project Amount</th>
+                         <th>Status</th>
                     </tr>
                 </thead>
 
@@ -280,6 +281,7 @@
                                 <td>{{ $project->proj_startDate }}</td>
                                 <td>{{ $project->proj_endDate }}</td>
                                 <td>{{ number_format($project->proj_amount, 2) }}</td>
+                                <td>{{ $project->status }}</td>
                             </tr>
                         @endforeach
                     @endif
