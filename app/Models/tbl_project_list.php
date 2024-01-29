@@ -16,5 +16,10 @@ class tbl_project_list extends Model
         return $this->belongsTo(tbl_project_type_list::class, 'id', 'proj_type_id');
     }
 
+    public function businessUnit()
+    {
+        return $this->belongsTo(tbl_business_unit::class, 'business_unit_id', 'id');
+    }
+
 
 }
