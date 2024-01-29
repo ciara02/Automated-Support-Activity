@@ -25,6 +25,19 @@ body {
     text-align: center;
 }
 
+.title{
+    margin-top:1.5rem;
+    text-align:center;
+    font-weight: bold;
+}
+
+/* BTN */
+.table-btn-container {
+    position: absolute;
+    left: 5.80rem;
+    z-index: 100;
+}
+
 /* NAV */
 /* Navigation Bar width*/
 .navbar {
@@ -71,13 +84,6 @@ body {
 .sub-menu { 
     right: auto;
     left: 0;
-}
-
-/* TEXTS */
-.title{
-    margin-top:1.5rem;
-    text-align:center;
-    font-weight: bold;
 }
 
 /* Bootstrap */

@@ -43,7 +43,7 @@
     </form>
 
  <!-- Button trigger modal -->
-<button type="button" class="btn btn-primary" id="quick_add_activitybtn" data-bs-toggle="modal" data-bs-target="#add_quick_activity">
+<button type="button" class="btn btn-primary mb-2" id="quick_add_activitybtn" data-bs-toggle="modal" data-bs-target="#add_quick_activity">
     Quick Add Activity
   </button>
   
@@ -144,21 +144,20 @@
     </div>
   </div>
 
-<div class="row mt-4  cancel justify-content-start d-flex gap-2 mb-3">
-    <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a>
-    <a class="btn btn-success" href="#" style="width: fit-content" role="button">Excel</a>
+<div class="table-btn-container">
+    {{-- <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a> --}}
 
     @if(request()->has('engineername'))
         @php
             $engineername = request('engineername');
         @endphp
-        <a class="btn btn-success" href="{{ route('tab-activity.print', ['engineername' => $engineername]) }}" style="width: fit-content" role="button"  target="_blank">Print</a>
+        <a class="btn btn-success" href="{{ route('tab-activity.print', ['engineername' => $engineername]) }}"role="button"  target="_blank">Print</a>
     @else
         <!-- Display a message or handle it in a way that makes sense for your application -->
-        <a class="btn btn-success disabled" href="#" style="width: fit-content" role="button">Print</a>
+        <a class="btn btn-success disabled" href="#" role="button">Print</a>
     @endif
 
-    <a class="btn btn-success" href="{{ route('tab-activity.create') }}" style="width: fit-content" role="button">New Activity</a>
+    <a class="btn btn-success" href="{{ route('tab-activity.create') }}" role="button">New Activity</a>
 </div>
     
   
@@ -225,4 +224,10 @@
 
     <!-- Include your script.js file -->
     <script src="{{ asset('assets/tab-activity/script.js') }}"></script>
+
+    <!-- DataTables Buttons Extension -->
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.colVis.min.js"></script>
 @endsection
