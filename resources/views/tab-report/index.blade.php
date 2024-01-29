@@ -251,6 +251,7 @@
                          <th>Service Category</th>
                          <th>OR</th>
                          <th>INV</th>
+                         <th>MBS</th>
                     </tr>
                 </thead>
 
@@ -266,6 +267,7 @@
                                 <td>{{ $project->service_category }}</td>
                                 <td>{{ $project->original_receipt }}</td>
                                 <td>{{ $project->inv }}</td>
+                                <td>{{ $project->mbs }}</td>
                             </tr>
                         @endforeach
                     @endif
