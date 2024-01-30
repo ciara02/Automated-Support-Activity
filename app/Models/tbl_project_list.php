@@ -28,4 +28,8 @@ class tbl_project_list extends Model
     public function project_signoff(){
         return $this->belongsTo(tbl_projectSignoff::class, 'id', 'project_id');
     }
+
+    public function doer_engineers(){
+        return $this->hasMany(tbl_projectMember::class, 'project_id', 'id');
+    }
 }

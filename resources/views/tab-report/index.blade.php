@@ -243,28 +243,29 @@
 
                 <thead>
                     <tr>
-                         <th>Project Code</th>
-                         <th>Project Name</th>
-                         <th>Date Filed</th>
-                         <th>Business Unit</th>
-                         <th>Product Line</th>
-                         <th>Service Category</th>
-                         <th>OR</th>
-                         <th>INV</th>
-                         <th>MBS</th>
-                         <th>PO</th>
-                         <th>SO</th>
-                         <th>FT</th>
-                         <th>Start Date</th>
-                         <th>End Date</th>
-                         <th>Project Amount</th>
-                         <th>Status</th>
-                         <th>Reseller</th>
-                         <th>End User</th>
-                         <th>Project Manday</th>
-                         <th>Financial Status</th>
-                         <th>Project Sign Off</th>
-                         <th>Special Instruction</th>
+                        <th>Project Code</th>
+                        <th>Project Name</th>
+                        <th>Date Filed</th>
+                        <th>Business Unit</th>
+                        <th>Product Line</th>
+                        <th>Service Category</th>
+                        <th>OR</th>
+                        <th>INV</th>
+                        <th>MBS</th>
+                        <th>PO</th>
+                        <th>SO</th>
+                        <th>FT</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Project Amount</th>
+                        <th>Status</th>
+                        <th>Reseller</th>
+                        <th>End User</th>
+                        <th>Project Manday</th>
+                        <th>Financial Status</th>
+                        <th>Doer & Engineers</th>
+                        <th>Project Sign Off</th>
+                        <th>Special Instruction</th>
                     </tr>
                 </thead>
 
@@ -289,12 +290,20 @@
                                 <td>{{ number_format($project->proj_amount, 2) }}</td>
                                 <td>{{ $project->status }}</td>
                                 <td>{{ $project->reseller }}</td>
-                                <td>{{ $project->endUser}}</td>
+                                <td>{{ $project->endUser }}</td>
                                 <td>{{ $project->manday }}</td>
                                 <td>{{ optional($project->financial_status)->payment_status }}</td>
-                                {{-- <td>{{ optional($project->project_signoff)->signoff }}</td> --}}
+
+                                <td>
+                                    @if ($project->doer_engineers && $project->doer_engineers->isNotEmpty())
+                                    {!! implode('<br><br>', $project->doer_engineers->pluck('eng_name')->toArray()) !!}
+                                    @else
+                                        No Doers/Engineers
+                                    @endif
+                                </td>
+
                                 <td>{{ $project->signoff }}</td>
-                                <td>{!! nl2br($project->special_instruction) !!}</td>   
+                                <td>{!! nl2br($project->special_instruction) !!}</td>
                             </tr>
                         @endforeach
                     @endif
