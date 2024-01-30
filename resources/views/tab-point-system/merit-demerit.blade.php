@@ -92,7 +92,9 @@
                                 <td>{{ $record->engineer }}</td>
                                 <td>{{ $record->created_date }}</td>
                                 <td>{{ $record->status }}</td>
-                                <td>{{ $record->type }}</td>
+                                <td>
+                                    {{ $record->type == 1 ? 'Merit' : ($record->type == 0 ? 'Demerit' : 'Unknown Type') }}
+                                </td>
                                 <td>{{ $record->points }}</td>
                                 <td>{{ $record->details }}</td>
                                 <td>{{ $record->author }}</td>
