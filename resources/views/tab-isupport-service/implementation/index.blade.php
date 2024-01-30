@@ -18,7 +18,7 @@
 
         <div class="table-btn-container">
             <a class="btn btn-success" href="#" role="button">Print</a>
-            <a class="btn btn-success" href="#" role="button">New Project/Opportunity</a>
+            <a class="btn btn-success" href="{{ route('tab-isupport-service.implementation.create') }}" role="button">New Project/Opportunity</a>
         </div>
 
         <table id="implementation-datatable">
