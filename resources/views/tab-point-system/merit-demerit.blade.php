@@ -92,13 +92,13 @@
                                 <td>{{ $record->engineer }}</td>
                                 <td>{{ $record->created_date }}</td>
                                 <td>{{ $record->status }}</td>
-                                <td>{{ $record->type }}</td>
+                                <td>
+                                    {{ $record->type == 1 ? 'Merit' : ($record->type == 0 ? 'Demerit' : 'Unknown Type') }}
+                                </td>
                                 <td>{{ $record->points }}</td>
                                 <td>{{ $record->details }}</td>
                                 <td>{{ $record->author }}</td>
-                                <td>{{ $record->defense }}
-
-
+                                <td>{{ $record->defense }}</td>
 
                             </tr>
                         @endforeach
@@ -112,6 +112,8 @@
 
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 
     <!-- Include DataTables JavaScript -->
     <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
