@@ -20,3 +20,30 @@ $(document).ready(function () {
         window.location = $(this).data("href");
     });
 });
+
+///////////////////////////////////////-fetch data-//////////////////////////////////
+$(document).ready(function () {
+
+    $(".clickable-row").click(function () {
+        var recordId = $(this).data("type");
+
+        // Fetch data using AJAX
+        $.ajax({
+            url: "{{ route('tab-point-system.edit-merit-demerit') }}",
+            type: "GET",
+            data: { id: recordId },
+            success: function (data) {
+                // Handle the fetched data, you can display it in a modal or wherever you want
+                console.log(data);
+            },
+            error: function () {
+                console.log("Error fetching data");
+            }
+        });
+    });
+});
+
+
+
+
+
