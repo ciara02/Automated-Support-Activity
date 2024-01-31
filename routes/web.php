@@ -29,6 +29,8 @@ Route::get('/tab-point-system/create-merit-demerit', [PointSystemController::cla
 // ISUPPORT SERVICES
 // Implementation
 Route::get('/tab-isupport-service/implementation', [ISupportController::class, 'implementationIndex'])->name('tab-isupport-service.implementation.index');
+Route::get('/tab-isupport-service/implementation/create', [ISupportController::class, 'implementationCreate'])->name('tab-isupport-service.implementation.create');
+Route::get('/tab-isupport-service/create/implementation/getEngineers', [ISupportController::class, 'getEngineers']);
 
 
 // REPORT (TAB)
