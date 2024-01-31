@@ -17,8 +17,8 @@
         <p class="title">Implementation</p>
 
         <div class="table-btn-container">
-            <a class="btn btn-success" href="#" role="button">Print</a>
-            <a class="btn btn-success" href="{{ route('tab-isupport-service.implementation.create') }}" role="button">New
+            <a class="btn btn-success" href="{{ route('tab-isupport-service.implementation.print') }}" role="button" target="_blank">Print</a>
+            <a class="btn btn-primary" href="{{ route('tab-isupport-service.implementation.create') }}" role="button">New
                 Project/Opportunity</a>
         </div>
 

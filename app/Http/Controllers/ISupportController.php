@@ -8,9 +8,9 @@ use App\Models\tbl_project_list;
 
 class ISupportController extends Controller
 {
-    public function implementationIndex()
+    public function fetchImplementationProjects()
     {
-        $implementationProjects = tbl_project_list::with('businessUnit', 'financial_status', 'project_signoff')
+        return tbl_project_list::with('businessUnit', 'financial_status', 'project_signoff')
             ->select(
                 'proj_code',
                 'proj_name',
@@ -34,18 +34,12 @@ class ISupportController extends Controller
                 'id',
                 'special_instruction'
             )
-            ->get();
-
-        // Convert Project Sign Off "Status" into strings
-        $implementationProjects = $implementationProjects->map(function ($project) {
-            $status = optional($project->project_signoff)->status ?? null;
-            $project->signoff = $this->convertStatusToWord($status);
-            return $project;
-        });
-
-        // return view('tab-report.index', compact('implementationProjects'));
-
-        return view('tab-isupport-service.implementation.index', compact('implementationProjects'));
+            ->get()
+            ->map(function ($project) {
+                $status = optional($project->project_signoff)->status ?? null;
+                $project->signoff = $this->convertStatusToWord($status);
+                return $project;
+            });
     }
 
     private function convertStatusToWord($status)
@@ -62,6 +56,20 @@ class ISupportController extends Controller
             default:
                 return 'Unknown Status';
         }
+    }
+
+    public function implementationIndex()
+    {
+        $implementationProjects = $this->fetchImplementationProjects();
+
+        return view('tab-isupport-service.implementation.index', compact('implementationProjects'));
+    }
+
+    public function implementationPrint()
+    {
+        $implementationProjects = $this->fetchImplementationProjects();
+
+        return view('tab-isupport-service.implementation.print', compact('implementationProjects'));
     }
 
     public function implementationCreate()
