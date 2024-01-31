@@ -81,8 +81,9 @@
                                 iSupport Services
                             </b> </a>
                         <ul class="dropdown-menu sub-menu">
-                            <li><a class="dropdown-item" href="#">Action</a></li>
-                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                            <li><a class="dropdown-item" href="{{ route('tab-isupport-service.implementation.index') }}">Implementation</a></li>
+                            <li><a class="dropdown-item" href="#">Maintenance Agreement</a></li>
+                            <li><a class="dropdown-item" href="#">Project Sign-off</a></li>
                             <li>
                                 <hr class="dropdown-divider">
                             </li>

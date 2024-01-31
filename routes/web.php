@@ -7,6 +7,7 @@ use Laravel\Socialite\Facades\Socialite;
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\PointSystemController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ISupportController;
 
 Route::get('/', [AzureController::class, 'handleRedirect'])->name('azure-auth');
 Route::get('login/azure/callback', [AzureController::class, 'handleCallBack']);
@@ -24,6 +25,11 @@ Route::get('/tab-activity/print/{engineername?}', [ActivityController::class, 'p
 // POINT SYSTEM
 Route::get('/tab-point-system/merit-demerit', [PointSystemController::class, 'index'])->name('tab-point-system.index');
 Route::get('/tab-point-system/create-merit-demerit', [PointSystemController::class, 'createMeritDemerit'])->name('tab-point-system.createMeritDemerit');
+
+// ISUPPORT SERVICES
+// Implementation
+Route::get('/tab-isupport-service/implementation', [ISupportController::class, 'implementationIndex'])->name('tab-isupport-service.implementation.index');
+
 
 // REPORT (TAB)
 Route::get('/tab-report/index', [ReportController::class, 'index'])->name('tab-report.index');
