@@ -16,58 +16,45 @@
     <div class="allbody">
 
         <p class="title">Merit / Demerit View - All</p>
+        <div class="row d-flex flex-row justify-content-center align-items-center">
+            <div class="col-2 d-flex p-2 align-items-center">
 
-
-        <form id="">
-            <div class="row d-flex flex-row justify-content-center align-items-center">
-                <div class="col-2 d-flex p-2 align-items-center">
-
-                    <select class="form-select form-select mb-3" id="pointSystemDropdown" data-bs-toggle="dropdown"
-                        aria-haspopup="true" aria-expanded="false" style="width: 200px;">
-                        <option value="" selected disabled>TYPE </option>
-                        <option value="Merit">MERIT</option>
-                        <option value="Demerit">DEMERIT</option>
-                    </select>
-                </div>
-
-                <div class="col-2 d-flex p-2 align-items-center">
-
-                    <select class="form-select form-select mb-3" id="pointSystemDropdown" data-bs-toggle="dropdown"
-                        aria-haspopup="true" aria-expanded="false" style="width: 200px;">
-                        <option value="" selected disabled>STATUS</option>
-                        <option value="Merit">For Approval</option>
-                        <option value="Demerit">Approval</option>
-                    </select>
-                </div>
-
-                <div class="col-1 p-2">
-                    <input type="submit" value="Filter" name="search" class="btn btn-primary" />
-                </div>
-
+                <select class="form-select form-select mb-3" id="pointSystemDropdown" aria-haspopup="true"
+                    aria-expanded="false" style="width: 200px;">
+                    <option value="" selected disabled>TYPE </option>
+                    <option value="Merit">MERIT</option>
+                    <option value="Demerit">DEMERIT</option>
+                </select>
             </div>
-        </form>
 
+            <div class="col-2 d-flex p-2 align-items-center">
 
-        <div class="row mt-4  cancel justify-content-start d-flex gap-2 mb-3">
+                <select class="form-select form-select mb-3" id="statusDropdown" aria-haspopup="true" aria-expanded="false"
+                    style="width: 200px;">
+                    <option value="" selected disabled>STATUS</option>
+                    <option value="Merit">For Approval</option>
+                    <option value="Demerit">Approval</option>
+                </select>
+            </div>
 
-            <a class="btn btn-secondary" href="#" style="width: fit-content" role="button"> <i
-                    class="bi bi-download"></i> CSV</a>
-            <a class="btn btn-secondary" href="#" style="width: fit-content" role="button"> <i
-                    class="bi bi-download"></i> Excel</a>
-            <a class="btn btn-secondary" href="#" style="width: fit-content" role="button"> <i
-                    class="bi bi-download"></i> Print</a>
-
-            <a class="btn btn-secondary" href="{{ route('tab-point-system.createMeritDemerit') }}"
-                style="width: fit-content" role="button"><i class="bi bi-plus"></i>New
-                Merit/Demerit
-                Form</a>
-
+            <div class="col-1 p-2">
+                <input type="submit" value="Filter" name="search" class="btn btn-primary" />
+            </div>
 
         </div>
 
 
+        <div class="merit-demerit-table-btn">
+
+            <a class="btn btn-secondary" href="#" role="button"> <i class="bi bi-download"></i> CSV</a>
+            <a class="btn btn-secondary" href="#" role="button"> <i class="bi bi-download"></i> Print</a>
+            <a class="btn btn-secondary" href="{{ route('tab-point-system.createMeritDemerit') }}" role="button"><i
+                    class="bi bi-plus"></i>New Merit/Demerit Form</a>
+
+        </div>
+
         <div class="table-responsive">
-            <table id="datatable3" class="table table-striped" style="width:100%; overflow-x: auto;">
+            <table id="meritdemeritTable" class="table table-striped" style="width:100%; overflow-x: auto;">
                 <thead>
                     <tr>
 
@@ -111,16 +98,20 @@
     </div>
 
     <!-- Include jQuery before other scripts -->
-    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
 
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 
     <!-- Include DataTables JavaScript -->
     <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
 
-    <!-- Include DataTables Bootstrap 5 Integration -->
-    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
-
     <!-- Include your script.js file -->
     <script src="{{ asset('assets/tab-point-system/point_system_script.js') }}"></script>
+
+    <!-- DataTables Buttons Extension -->
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.colVis.min.js"></script>
+
+
 @endsection

@@ -2,8 +2,25 @@
 
 /////////////////////////////////// Data Table ////////////////////
 $(document).ready( function () {
-    $('#datatable3').DataTable({
-        scrollX: true,     
+   var table= $('#meritdemeritTable').DataTable({
+    dom: 'Bfrtip',
+        buttons: [{
+            text: '<i class="bi bi-download"></i> Excel',
+            extend: 'excel',
+            className: 'btn btn-secondary .merit-demerit-table-btn',
+            filename: function(){
+                var currentDate = new Date();
+                    var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                return 'ASA_Merit-Demerit_Report_' + formattedDate;;
+        }
+    }
+
+        ],
+        responsive: true,
+        deferRender: true,
+        scrollX: true,
+        scrollCollapse: true,
+        fixedColumns: true    
     });
   });
 
@@ -52,14 +69,16 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Enable the form on "Edit" button click
-    document.getElementById('edit').addEventListener('click', function () {
-        formElements.forEach(function (element) {
-            element.removeAttribute('disabled');
+    var editMeritButton = document.getElementById('edit-merit');
+    
+    if (editMeritButton) {
+        editMeritButton.addEventListener('click', function () {
+            formElements.forEach(function (element) {
+                element.removeAttribute('disabled');
+            });
+            document.getElementById('save-merit').removeAttribute('disabled');
+            this.setAttribute('disabled', true); // Disable the "Edit" button
         });
-        document.getElementById('save').removeAttribute('disabled');
-        this.setAttribute('disabled', true); // Disable the "Edit" button
-    });
+    }
 });
-
-
 

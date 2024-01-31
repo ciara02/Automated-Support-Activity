@@ -31,7 +31,7 @@
 
 
                             <label for="pointSystemDropdown" class="me-2">Type:</label>
-                            <select class="form-control" id="pointSystemDropdown" data-bs-toggle="dropdown"
+                            <select class="form-select" id="pointSystemDropdown" data-bs-toggle="dropdown"
                                 aria-haspopup="true" aria-expanded="false" style="width: 200px;">
                                 <option value="Merit" {{ $record->type == 1 ? 'selected' : '' }}>MERIT</option>
                                 <option value="Demerit" {{ $record->type == 0 ? 'selected' : '' }}>DEMERIT</option>
@@ -41,15 +41,14 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="engineers" class="form-label">Who:</label>
-                            <input type="text" name="engineers" class="form-control" value="{{ $record->engineer }}">
-
+                            <input name="engineers" class="form-control" value="{{ $record->engineer }}" multiple>
                         </div>
 
                         <div class="card-body">
                             <div class="row">
                                 <div class="form-group">
                                     <label for="exampleFormControlTextarea1"> Details:</label>
-                                    <input type="text" name="details" class="form-control"
+                                    <input type="text" name="details" class="form-control "
                                         value="{{ $record->details }}">
                                 </div>
                             </div>
@@ -105,7 +104,7 @@
                             <div class="row">
                                 <div class="form-group">
                                     <label for="exampleFormControlTextarea1"> Defense:</label>
-                                    <input type="text" name="defense" class="form-control"
+                                    <input type="text" name="defense" class="form-control custom-textarea"
                                         value={{ $record->defense }}>
                                 </div>
                             </div>
@@ -126,11 +125,11 @@
                         <button class="btn btn-danger" style="width: fit-content" id="cancel"
                             type="button">Cancel</button>
 
-                        <button class="btn btn-primary" style="width: fit-content" id="edit"
+                        <button class="btn btn-primary" style="width: fit-content" id="edit-merit"
                             type="button">Edit</button>
 
-                        <button class="btn btn-primary" style="width: fit-content" id="save" type="submit"
-                            disabled>Save</button>
+                        <button class="btn btn-primary" style="width: fit-content" id="save-merit" type="submit"
+                            target="" disabled>Save</button>
 
                     </div>
                 </form>
