@@ -123,6 +123,8 @@
 
         <button class="btn btn-danger" style="width: fit-content" type="submit">Cancel</button>
 
+        <button class="btn btn-primary" style="width: fit-content" id="edit" type="submit">Edit</button>
+
         <button class="btn btn-primary" style="width: fit-content" id="save" type="submit">Save</button>
 
     </div>
