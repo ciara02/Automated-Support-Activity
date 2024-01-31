@@ -16,6 +16,11 @@
     <div class="allbody">
         <p class="title">Implementation</p>
 
+        <div class="table-btn-container">
+            <a class="btn btn-success" href="#" role="button">Print</a>
+            <a class="btn btn-success" href="#" role="button">New Project/Opportunity</a>
+        </div>
+
         <table id="implementation-datatable">
             <thead>
                 <tr>
@@ -88,4 +93,10 @@
 
     <!-- Include your script.js file -->
     <script src="{{ asset('assets/tab-isupport-service/script.js') }}"></script>
+
+    <!-- DataTables Buttons Extension -->
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.colVis.min.js"></script>
 @endsection
