@@ -39,6 +39,7 @@ Route::get('/tab-isupport-service/implementation/print', [ISupportController::cl
 // Maintenance Agreement menu
 Route::get('/tab-isupport-service/maintenance-agreement', [ISupportController::class, 'maintenanceAgreementIndex'])->name('tab-isupport-service.maintenance-agreement.index');
 Route::get('/tab-isupport-service/maintenance-agreement/create', [ISupportController::class, 'maintenanceAgreementCreate'])->name('tab-isupport-service.maintenance-agreement.create');
+Route::get('/tab-isupport-service/maintenance-agreement/print', [ISupportController::class, 'maintenanceAgreementPrint'])->name('tab-isupport-service.maintenance-agreement.print');
 
 // REPORT (TAB)
 Route::get('/tab-report/index', [ReportController::class, 'index'])->name('tab-report.index');

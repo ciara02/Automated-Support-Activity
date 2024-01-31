@@ -101,4 +101,11 @@ class ISupportController extends Controller
     {
         return view('tab-isupport-service.maintenance-agreement.create');
     }
+
+    public function maintenanceAgreementPrint()
+    {
+        $implementationProjects = $this->fetchImplementationProjects();
+
+        return view('tab-isupport-service.maintenance-agreement.print', compact('implementationProjects'));
+    }
 }
