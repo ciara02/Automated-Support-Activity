@@ -12,7 +12,7 @@
 
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
-
+    <link href="{{ asset('assets/tab-point-system/point_system.css') }}" rel="stylesheet">
     <div class="allbody">
 
         <p class="title">Merit / Demerit View - All</p>
@@ -87,7 +87,8 @@
 
                     @if (isset($records))
                         @foreach ($records as $record)
-                            <tr>
+                            <tr class="clickable-row"
+                                data-href="{{ route('tab-point-system.editMeritDemerit', ['id' => $record->id]) }}">
                                 <td>{{ $record->engineer }}</td>
                                 <td>{{ $record->created_date }}</td>
                                 <td>{{ $record->status }}</td>

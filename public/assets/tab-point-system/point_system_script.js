@@ -14,3 +14,9 @@ function updatePoints(level, points) {
         "pointsDisplay2"
     ).innerText = `(${points}.00)amount`;
 }
+
+$(document).ready(function () {
+    $(".clickable-row").click(function () {
+        window.location = $(this).data("href");
+    });
+});
