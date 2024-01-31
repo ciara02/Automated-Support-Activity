@@ -123,8 +123,8 @@
 
                     <div class="row mt-3 cancel justify-content-center d-flex gap-2">
 
-                        <button class="btn btn-danger" style="width: fit-content" id="back"
-                            type="button">Back</button>
+                        <button class="btn btn-danger" style="width: fit-content" id="cancel"
+                            type="button">Cancel</button>
 
                         <button class="btn btn-primary" style="width: fit-content" id="edit"
                             type="button">Edit</button>
@@ -136,24 +136,9 @@
                 </form>
             </div>
 
-
-
-
         </div>
 
-
-
-
-
     </div>
-
-
-    </div>
-
-    </div>
-    </div>
-
-
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
 
