@@ -27,6 +27,7 @@ Route::get('/tab-point-system/merit-demerit', [PointSystemController::class, 'in
 Route::get('/tab-point-system/create-merit-demerit', [PointSystemController::class, 'createMeritDemerit'])->name('tab-point-system.createMeritDemerit');
 Route::get('/tab-point-system/edit-merit-demerit/edit/{id}', [PointSystemController::class, 'editMeritDemerit'])->name('tab-point-system.editMeritDemerit');
 Route::post('/tab-point-system/edit-merit-demerit', [PointSystemController::class, 'store'])->name('tab-point-system.store');
+Route::get('/tab-point-system/print-merit-demerit', [PointSystemController::class, 'meritdemeritPrint'])->name('tab-point-system.print-merit-demerit');
 
 
 // ISUPPORT SERVICES
