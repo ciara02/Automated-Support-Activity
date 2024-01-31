@@ -18,10 +18,11 @@
 
         <div class="table-btn-container">
             <a class="btn btn-success" href="#" role="button">Print</a>
-            <a class="btn btn-success" href="{{ route('tab-isupport-service.implementation.create') }}" role="button">New Project/Opportunity</a>
+            <a class="btn btn-success" href="{{ route('tab-isupport-service.implementation.create') }}" role="button">New
+                Project/Opportunity</a>
         </div>
 
-        <table id="implementation-datatable">
+        <table id="implementation-datatable" class="table table-striped">
             <thead>
                 <tr>
                     <th>Project Code</th>
@@ -43,8 +44,11 @@
                     <th>Reseller</th>
                     <th>End User</th>
                     <th>Project Manday</th>
+
+                    {{-- leave empty for now --}}
                     <th>Mandays</th>
                     <th>Doer & Engineers</th>
+
                     <th>Finance Status</th>
                     <th>Sign-off Status</th>
                     <th>Special Instruction</th>
@@ -52,32 +56,36 @@
             </thead>
             <tbody>
                 {{-- table rows loops here --}}
-                <tr>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
+                @if (isset($implementationProjects))
+                    @foreach ($implementationProjects as $project)
+                        <tr>
+                            <td>{{ $project->proj_code }}</td>
+                            <td>{{ $project->proj_name }}</td>
+                            <td>{{ $project->created_date }}</td>
+                            <td>{{ $project->business_unit_id }}</td>
+                            <td>{{ $project->product_line }}</td>
+                            <td>{{ $project->service_category }}</td>
+                            <td>{{ $project->original_receipt }}</td>
+                            <td>{{ $project->inv }}</td>
+                            <td>{{ $project->mbs }}</td>
+                            <td>{{ $project->po_number }}</td>
+                            <td>{{ $project->so_number }}</td>
+                            <td>{{ $project->ft_number }}</td>
+                            <td>{{ $project->proj_startDate }}</td>
+                            <td>{{ $project->proj_endDate }}</td>
+                            <td>{{ number_format($project->proj_amount, 2) }}</td>
+                            <td>{{ $project->status }}</td>
+                            <td>{{ $project->reseller }}</td>
+                            <td>{{ $project->endUser }}</td>
+                            <td>{{ $project->manday }}</td>
+                            <td></td>
+                            <td></td>
+                            <td>{{ optional($project->financial_status)->payment_status }}</td>
+                            <td>{{ $project->signoff }}</td>
+                            <td>{!! nl2br($project->special_instruction) !!}</td>
+                        </tr>
+                    @endforeach
+                @endif
             </tbody>
         </table>
     </div>
