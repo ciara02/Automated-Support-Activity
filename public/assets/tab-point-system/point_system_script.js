@@ -43,7 +43,23 @@ $(document).ready(function () {
     });
 });
 
+////////////////////////////////////////-disable form-//////////////////////////////////////////////////
+document.addEventListener("DOMContentLoaded", function () {
+    // Disable form elements
+    var formElements = document.querySelectorAll('#editform input, #editform select, #editform textarea');
+    formElements.forEach(function (element) {
+        element.setAttribute('disabled', true);
+    });
 
+    // Enable the form on "Edit" button click
+    document.getElementById('edit').addEventListener('click', function () {
+        formElements.forEach(function (element) {
+            element.removeAttribute('disabled');
+        });
+        document.getElementById('save').removeAttribute('disabled');
+        this.setAttribute('disabled', true); // Disable the "Edit" button
+    });
+});
 
 
 
