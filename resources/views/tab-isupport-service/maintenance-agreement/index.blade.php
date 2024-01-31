@@ -1,0 +1,106 @@
+@extends('layouts.base')
+@section('content')
+    <!-- Include Bootstrap CSS -->
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+
+    <!-- Include DataTables CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+
+    <!-- Include DataTables Bootstrap 5 CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+
+    <!-- Include your custom CSS -->
+    <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
+
+    <div class="allbody">
+        <p class="title">Maintenance Agreement</p>
+
+        <div class="table-btn-container">
+            <a class="btn btn-success" href="#" role="button" target="_blank">Print</a>
+            <a class="btn btn-primary" href="#" role="button">New
+                Project/Opportunity</a>
+        </div>
+
+        <table id="" class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Project Code</th>
+                    <th>Project Name</th>
+                    <th>Date Filed</th>
+                    <th>Business Unit</th>
+                    <th>Product Line</th>
+                    <th>Service Category</th>
+                    <th>OR</th>
+                    <th>INV</th>
+                    <th>MBS</th>
+                    <th>PO</th>
+                    <th>SO</th>
+                    <th>FT</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Project Amount</th>
+                    <th>Completed</th>
+                    <th>Reseller</th>
+                    <th>End User</th>
+                    <th>Project Manday</th>
+
+                    {{-- leave empty for now --}}
+                    <th>Mandays</th>
+                    <th>Doer & Engineers</th>
+
+                    <th>Finance Status</th>
+                    <th>Sign-off Status</th>
+                    <th>Special Instruction</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{-- table rows loops here --}}
+                @if (isset($implementationProjects))
+                    @foreach ($implementationProjects as $project)
+                        <tr>
+                            <td>{{ $project->proj_code }}</td>
+                            <td>{{ $project->proj_name }}</td>
+                            <td>{{ $project->created_date }}</td>
+                            <td>{{ $project->business_unit_id }}</td>
+                            <td>{{ $project->product_line }}</td>
+                            <td>{{ $project->service_category }}</td>
+                            <td>{{ $project->original_receipt }}</td>
+                            <td>{{ $project->inv }}</td>
+                            <td>{{ $project->mbs }}</td>
+                            <td>{{ $project->po_number }}</td>
+                            <td>{{ $project->so_number }}</td>
+                            <td>{{ $project->ft_number }}</td>
+                            <td>{{ $project->proj_startDate }}</td>
+                            <td>{{ $project->proj_endDate }}</td>
+                            <td>{{ number_format($project->proj_amount, 2) }}</td>
+                            <td>{{ $project->status }}</td>
+                            <td>{{ $project->reseller }}</td>
+                            <td>{{ $project->endUser }}</td>
+                            <td>{{ $project->manday }}</td>
+                            <td></td>
+                            <td></td>
+                            <td>{{ optional($project->financial_status)->payment_status }}</td>
+                            <td>{{ $project->signoff }}</td>
+                            <td>{!! nl2br($project->special_instruction) !!}</td>
+                        </tr>
+                    @endforeach
+                @endif
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Include jQuery before other scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+
+    <!-- Include DataTables JavaScript -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+
+    <!-- Include DataTables Bootstrap 5 Integration -->
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+
+    <!-- Include your script.js file -->
+    <script src="{{ asset('assets/tab-isupport-service/script.js') }}"></script>
+
+
+@endsection

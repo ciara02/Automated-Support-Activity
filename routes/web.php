@@ -36,5 +36,6 @@ Route::get('/tab-isupport-service/implementation/create', [ISupportController::c
 Route::get('/tab-isupport-service/create/implementation/getEngineers', [ISupportController::class, 'getEngineers']);
 Route::get('/tab-isupport-service/implementation/print', [ISupportController::class, 'implementationPrint'])->name('tab-isupport-service.implementation.print');
 
+Route::get('/tab-isupport-service/maintenance-agreement', [ISupportController::class, 'maintenanceAgreementIndex'])->name('tab-isupport-service.maintenance-agreement.index');
 // REPORT (TAB)
 Route::get('/tab-report/index', [ReportController::class, 'index'])->name('tab-report.index');
