@@ -18,7 +18,7 @@
 
         <div class="table-btn-container">
             <a class="btn btn-success" href="#" role="button" target="_blank">Print</a>
-            <a class="btn btn-primary" href="#" role="button">New
+            <a class="btn btn-primary" href="{{ route('tab-isupport-service.maintenance-agreement.create') }}" role="button">New
                 Project/Opportunity</a>
         </div>
 

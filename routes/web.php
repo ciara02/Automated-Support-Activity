@@ -30,12 +30,15 @@ Route::post('/tab-point-system/edit-merit-demerit', [PointSystemController::clas
 
 
 // ISUPPORT SERVICES
-// Implementation
+// Implementation menu
 Route::get('/tab-isupport-service/implementation', [ISupportController::class, 'implementationIndex'])->name('tab-isupport-service.implementation.index');
 Route::get('/tab-isupport-service/implementation/create', [ISupportController::class, 'implementationCreate'])->name('tab-isupport-service.implementation.create');
 Route::get('/tab-isupport-service/create/implementation/getEngineers', [ISupportController::class, 'getEngineers']);
 Route::get('/tab-isupport-service/implementation/print', [ISupportController::class, 'implementationPrint'])->name('tab-isupport-service.implementation.print');
 
+// Maintenance Agreement menu
 Route::get('/tab-isupport-service/maintenance-agreement', [ISupportController::class, 'maintenanceAgreementIndex'])->name('tab-isupport-service.maintenance-agreement.index');
+Route::get('/tab-isupport-service/maintenance-agreement/create', [ISupportController::class, 'maintenanceAgreementCreate'])->name('tab-isupport-service.maintenance-agreement.create');
+
 // REPORT (TAB)
 Route::get('/tab-report/index', [ReportController::class, 'index'])->name('tab-report.index');
