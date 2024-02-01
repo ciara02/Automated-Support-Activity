@@ -20,17 +20,21 @@ $(document).ready( function () {
         deferRender: true,
         scrollX: true,
         scrollCollapse: true,
-        fixedColumns: true    
+        fixedColumns: true  ,
+        "order": [[1, "desc"]],  
     });
   });
 
 //////////////////----update radio button value in merit demerit --//////////////////
 function updatePoints(level, points) {
-    document.getElementById("pointsDisplay1").innerText = `(${level}.00)points`;
-    document.getElementById(
-        "pointsDisplay2"
-    ).innerText = `(${points}.00)amount`;
+    document.getElementById('hiddenSeverity').value = level;
+    document.getElementById('hiddenPoints').value = points;
+
+    document.getElementById('pointsDisplay1').innerText = `(${level}.00) points`;
+    document.getElementById('pointsDisplay2').innerText = `(${points}.00) amount`;
 }
+
+////////////////////////////////////////////-clickable row-//////////////////////////////
 
 $(document).ready(function () {
     $(".clickable-row").click(function () {
@@ -82,3 +86,33 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 
+//////////////////////////////////////show engineers////////////////////////////////
+$(document).ready(function () {
+    // Initialize Select2 for the engineers dropdown
+    $('#engineers').select2({
+        width: '100%',
+        // minimumInputLength: 1, // Minimum characters to start searching
+        tags: true, // Allow custom values not available in the dropdown
+        ajax: {
+            url: '/tab-activity/create-activity/getEngineers',
+            dataType: 'json',
+            delay: 250, // Delay in milliseconds before making the request
+            data: function (params) {
+                return {
+                    term: params.term, // Pass the search term to the server
+                };
+            },
+            processResults: function (data) {
+                return {
+                    results: $.map(data.data, function (item) {
+                        return {
+                            id: item,
+                            text: item
+                        };
+                    })
+                };
+            }
+        },
+  
+    });
+  });
