@@ -9,3 +9,26 @@
     left: 7.3rem;
     z-index: 100;
 }
+
+ .custom-background{
+    background-color:#D3E4E0;
+    height: 50px;
+    border: solid #00bc90 2px;
+    font-weight: bold;
+    font-size: 20px;
+
+}
+
+.custom-style{
+    font-size: 18px;
+}
+
+.custom-box-size{
+    height: 210px;
+    
+}
+
+.custom-def{
+    padding: 0%;
+    padding-left: 10px;
+}

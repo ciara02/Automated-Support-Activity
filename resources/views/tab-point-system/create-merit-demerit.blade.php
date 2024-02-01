@@ -1,17 +1,28 @@
 @extends('layouts.base')
 @section('content')
     <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/tab-point-system/point_system.css') }}" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
     <div class="container" style="margin-top: 5%;">
+
+        @if (session()->has('status'))
+            <div class="alert alert-success alert-dismissible">
+                {{ session()->get('status') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
         <div class="card">
-            <div class="card-header">
+
+            <div class="card-header custom-background">
                 MERIT AND DEMERIT FORM
             </div>
 
-            <form method="POST" action="{{ route('tab-point-system.store') }}" required>
+            <form method="POST" action="{{ route('tab-point-system.store') }}" required class="custom-style">
 
                 @csrf
-                <div class="card-body">
+                <div class="card-body  ">
                     <div class="row">
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="validationServer10" class="form-label">Author:</label>
@@ -45,17 +56,17 @@
 
                         <div class="card-body">
                             <div class="row">
-                                <div class="form-group">
+                                <div class="form-group d-flex gap-2">
                                     <label for="exampleFormControlTextarea1"> Details:</label>
-                                    <textarea class="form-control" name="details" id="detailsTextarea" rows="3" required></textarea>
+                                    <textarea class="form-control custom-box-size" name="details" id="detailsTextarea" rows="3" required></textarea>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="card-body-radio">
-                        <label for="pointSystemradiobutn" class="pointSystemradiobutn">Severity:</label>
+                        <label for="pointSystemradiobutn" class="pointSystemradiobutn col-md-1 ">Severity:</label>
                         <div class="card-body-custom">
-                            <div class="card-body-custom2">
+                            <div class="card-body-custom2 ">
                                 <div class="form-check">
                                     <input class="form-check-input" type="radio" name="severity" id="exampleRadios1"
                                         required value="1" onclick="updatePoints(1, 50)">
@@ -94,11 +105,11 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="card-body">
+                        <div class="card-body custom-def col-md">
                             <div class="row">
-                                <div class="form-group">
-                                    <label for="exampleFormControlTextarea1"> Defense:</label>
-                                    <textarea class="form-control" name="defense" id="defenseTextArea" rows="3" required></textarea>
+                                <div class="form-group d-flex gap-2">
+                                    <label for="defenseTextArea"> Defense:</label>
+                                    <textarea class="form-control custom-box-size" name="defense" id="defenseTextArea" rows="3" required></textarea>
                                 </div>
                             </div>
                         </div>
@@ -111,7 +122,7 @@
 
 
                 <div>
-                    <div class="col-md-4 d-flex align-items-center gap-2" style="margin-top: 2%;">
+                    <div class="align-items-center gap-4" style="margin-top: 2%;">
                         <label for="validationServer10" class="form-label">Status:</label>
                         <h1 style="font-size: 15px; font-weight: bold;"></h1>
                     </div>
@@ -121,7 +132,8 @@
     </div>
     <div class="row mt-3 cancel justify-content-center d-flex gap-2">
 
-        <button class="btn btn-danger" style="width: fit-content" type="button">Cancel</button>
+        <a href="{{ route('tab-point-system.index') }}" class="btn btn-danger" style="width: fit-content"
+            type="button">Cancel</a>
 
         <button class="btn btn-primary" style="width: fit-content" id="saveData"type="submit">Submit
             form</button>
@@ -131,7 +143,12 @@
     </form>
 
 
-
+    @if (session('error'))
+        <div class="alert alert-danger alert-dismissible">
+            {{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
 
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
