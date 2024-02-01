@@ -17,28 +17,29 @@
 
         <p class="title">Merit / Demerit View - All</p>
         <div class="row d-flex flex-row justify-content-center align-items-center">
-            <div class="col-2 d-flex p-2 align-items-center">
+            <div class="col-2 d-flex p-1 align-items-center">
 
-                <select class="form-select form-select mb-3" id="pointSystemDropdown" aria-haspopup="true"
+                <select class="form-select form-select mb-2" id="pointSystemDropdown" aria-haspopup="true"
                     aria-expanded="false" style="width: 200px;">
                     <option value="" selected disabled>TYPE </option>
-                    <option value="Merit">MERIT</option>
-                    <option value="Demerit">DEMERIT</option>
+                    <option value="1">MERIT</option>
+                    <option value="0">DEMERIT</option>
                 </select>
             </div>
 
-            <div class="col-2 d-flex p-2 align-items-center">
+            <div class="col-2 d-flex p-1 align-items-center">
 
-                <select class="form-select form-select mb-3" id="statusDropdown" aria-haspopup="true" aria-expanded="false"
+                <select class="form-select form-select mb-2" id="statusDropdown" aria-haspopup="true" aria-expanded="false"
                     style="width: 200px;">
                     <option value="" selected disabled>STATUS</option>
-                    <option value="Merit">For Approval</option>
-                    <option value="Demerit">Approval</option>
+                    <option value="forApproval">FOR APPROVAL</option>
+                    <option value="approved">APPROVED</option>
                 </select>
             </div>
 
-            <div class="col-1 p-2">
-                <input type="submit" value="Filter" name="search" class="btn btn-primary" />
+            <div class="col-1 p-1 mb-2">
+                <input type="submit" value="FILTER" name="search" class="btn btn-outline-secondary icon-input">
+
             </div>
 
         </div>
@@ -48,7 +49,7 @@
 
             <a class="btn btn-secondary" href="{{ route('tab-point-system.print-merit-demerit') }}" role="button"> <i
                     class="bi bi-download"></i> Print</a>
-            <a class="btn btn-secondary" href="{{ route('tab-point-system.createMeritDemerit') }}" role="button"><i
+            <a class="btn btn-secondary" href="{{ route('tab-point-system.create-merit-demerit') }}" role="button"><i
                     class="bi bi-plus"></i>New Merit/Demerit Form</a>
 
         </div>
