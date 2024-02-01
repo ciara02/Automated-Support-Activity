@@ -83,7 +83,7 @@
                         <ul class="dropdown-menu sub-menu">
                             <li><a class="dropdown-item" href="{{ route('tab-isupport-service.implementation.index') }}">Implementation</a></li>
                             <li><a class="dropdown-item" href="{{ route('tab-isupport-service.maintenance-agreement.index') }}">Maintenance Agreement</a></li>
-                            <li><a class="dropdown-item" href="#">Project Sign-off</a></li>
+                            <li><a class="dropdown-item" href="{{ route('tab-isupport-service.project-sign-off.index') }}">Project Sign-off</a></li>
                             <li>
                                 <hr class="dropdown-divider">
                             </li>

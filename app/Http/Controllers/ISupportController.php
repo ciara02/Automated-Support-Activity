@@ -7,7 +7,8 @@ use App\Models\tbl_engineers;
 use App\Models\tbl_project_list;
 
 class ISupportController extends Controller
-{
+{   
+    // IMPLEMENTATION MENU
     public function fetchImplementationProjects()
     {
         return tbl_project_list::with('businessUnit', 'financial_status', 'project_signoff')
@@ -89,7 +90,7 @@ class ISupportController extends Controller
         return response()->json(['data' => $engineers]);
     }
 
-    // MAINTENANCE AGREEMENT
+    // MAINTENANCE AGREEMENT MENU
     public function maintenanceAgreementIndex()
     {
         $implementationProjects = $this->fetchImplementationProjects();
@@ -107,5 +108,11 @@ class ISupportController extends Controller
         $implementationProjects = $this->fetchImplementationProjects();
 
         return view('tab-isupport-service.maintenance-agreement.print', compact('implementationProjects'));
+    }
+
+    // PROJECT SIGN-OFF MENU
+    public function projectSignOffIndex()
+    {
+        return view('tab-isupport-service.project-sign-off.index');
     }
 }
