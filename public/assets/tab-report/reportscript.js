@@ -4,6 +4,13 @@ $(document).ready( function () {
         scrollX: true,     
     });
   });
+
+
+  $(document).ready( function () {
+    $('#datatable4').DataTable({
+        scrollX: true,     
+    });
+  });
   
  // /////////////////////// -- Report Analysis -- //////////////////////
 
