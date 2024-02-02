@@ -32,4 +32,12 @@ class tbl_project_list extends Model
     public function doer_engineers(){
         return $this->hasMany(tbl_projectMember::class, 'project_id', 'id');
     }
+
+    public function getproj_member() {
+        return $this->hasOne(tbl_projectMember::class, 'project_id', 'id');
+    }
+
+    public function get_project_signoff() {
+        return $this->hasOne(tbl_projectSignOff::class, 'project_id', 'id');
+    }
 }

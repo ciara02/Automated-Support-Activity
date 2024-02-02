@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\tbl_engineers;
 use App\Models\tbl_project_list;
+use App\Models\tbl_projectSignOff;
+use Illuminate\Support\Facades\DB;
 
 class ISupportController extends Controller
-{   
+{
     // IMPLEMENTATION MENU
     public function fetchImplementationProjects()
     {
@@ -114,5 +116,38 @@ class ISupportController extends Controller
     public function projectSignOffIndex()
     {
         return view('tab-isupport-service.project-sign-off.index');
+    }
+
+    public function projectSignOffSearch(Request $request)
+    {
+        $dateFrom = $request->input('dateFrom');
+        $dateTo = $request->input('dateTo');
+        $engineers = $request->input('engineers');
+
+        $projects = tbl_projectSignOff::select(
+            'tbl_project_list.*',
+            'tbl_business_unit.business_unit',
+            'tbl_projectSignoff.date_created',
+            \DB::raw("STUFF((SELECT ', ' + eng_name
+                FROM tbl_projectMember
+                WHERE project_id = tbl_project_list.id
+                FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 2, ' ') AS ProjectMember"),
+            'tbl_projectSignoff.status'
+        )
+            ->join('tbl_project_list', 'tbl_project_list.id', '=', 'tbl_projectSignoff.project_id')
+            ->join('tbl_business_unit', 'tbl_project_list.business_unit_id', '=', 'tbl_business_unit.id')
+            ->when($dateFrom && $dateTo, function ($query) use ($dateFrom, $dateTo) {
+                $query->whereBetween('tbl_projectSignoff.date_created', [$dateFrom, $dateTo]);
+            })
+            ->when($engineers, function ($query) use ($engineers) {
+                $query->whereIn('tbl_projectSignoff.project_id', function ($subquery) use ($engineers) {
+                    $subquery->select('project_id')
+                        ->from('tbl_projectMember')
+                        ->whereIn('eng_name', $engineers);
+                });
+            })
+            ->get();
+
+        return view('tab-isupport-service.project-sign-off.index', compact('projects'));
     }
 }
