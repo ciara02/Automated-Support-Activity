@@ -67,6 +67,8 @@
                         <th>Details</th>
                         <th>Author</th>
                         <th>Counter Explanation</th>
+                        <th>Amount</th>
+
 
                     </tr>
                 </thead>
@@ -76,7 +78,7 @@
                     @if (isset($records))
                         @foreach ($records as $record)
                             <tr class="clickable-row"
-                                data-href="{{ route('tab-point-system.editMeritDemerit', ['id' => $record->id]) }}">
+                                data-href="{{ route('tab-point-system.edit', ['id' => $record->id]) }}">
                                 <td>{{ $record->engineer }}</td>
                                 <td>{{ $record->created_date }}</td>
                                 <td>{{ $record->status }}</td>
@@ -87,6 +89,7 @@
                                 <td>{{ $record->details }}</td>
                                 <td>{{ $record->author }}</td>
                                 <td>{{ $record->defense }}</td>
+                                <td>{{ $record->amount }}</td>
 
                             </tr>
                         @endforeach
