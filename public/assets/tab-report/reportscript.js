@@ -5,13 +5,6 @@ $(document).ready( function () {
     });
   });
 
-
-  $(document).ready( function () {
-    $('#datatable4').DataTable({
-        scrollX: true,     
-    });
-  });
-  
  // /////////////////////// -- Report Analysis -- //////////////////////
 
  //////////////////////////Enable/Disable New Project/Opportunity Button/////////////////////////////

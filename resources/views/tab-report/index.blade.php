@@ -294,14 +294,29 @@
                                 <td>{{ $project->endUser }}</td>
                                 <td>{{ $project->manday }}</td>
                                 <td>{{ optional($project->financial_status)->payment_status }}</td>
+                                <td>{{ number_format($project->totalMandays, 2) }}</td>
 
-                                <td>{{ $project->totalMandays }}</td>
-
-                                <td>
+                                {{-- <td>
                                     @foreach ($project->stored_values as $storedValue)
                                         {{ $storedValue['engName'] }} - {{ $storedValue['projId'] }}<br><br>
                                     @endforeach
+
+                                    @foreach ($project->engProjData as $engProj)
+                                        {{ $engProj->engr_name }} - {{ $engProj->ar_project }} -
+                                        {{ $engProj->Eng_mandays }}<br><br>
+                                    @endforeach
+
+                                </td> --}}
+
+                                <td>
+                                    @foreach ($project->stored_values as $storedValue)
+                                        {{ $storedValue['engName'] }} - 
+                                        @foreach ($project->engProjData->where('engr_name', $storedValue['engName'])->unique('Eng_mandays') as $uniqueEngManday)
+                                            {{number_format( $uniqueEngManday->Eng_mandays , 4) }}<br><br>
+                                        @endforeach
+                                    @endforeach
                                 </td>
+                                
 
                                 <td>{{ $project->signoff }}</td>
                                 <td>{!! nl2br($project->special_instruction) !!}</td>
@@ -313,40 +328,6 @@
 
             </table>
         </div>
-
-
-        <div class="table-responsive">
-            <table id="datatable4" class="table table-striped" style="width:100%">
-
-                <thead>
-                    <tr>
-                        <th>Ar_Project</th>
-                        <th>Time Reported</th>
-                        <th>Time Exited </th>
-                        <th>Engineer </th>
-                        <th>Mandays</th>
-                    </tr>
-                </thead>
-        
-                <tbody>
-                    @foreach ($projects as $project)
-                        @if ($project->getEngProj !== null && $project->getEngProj->isNotEmpty())
-                            @foreach ($project->getEngProj as $getdata)
-                                <tr>
-                                    <td>{{ $getdata->ar_project }}</td>
-                                    <td>{{ $getdata->ar_timeReported }}</td>
-                                    <td>{{ $getdata->ar_timeExited }}</td>
-                                    <td>{{ $getdata->engr_name}}</td>
-                                    <td>{{ number_format($getdata->Mandays, 2) }}</td>
-                                </tr>
-                            @endforeach
-                        @endif
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
-
-
     </div>
 
 
