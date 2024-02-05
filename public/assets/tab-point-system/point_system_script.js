@@ -140,7 +140,12 @@ $(document).ready(function() {
                     // Scroll to the top of the page
                     $('html, body').animate({ scrollTop: 0 }, 'slow');
 
-                   
+                    $('#editform :input').attr('disabled', true);
+                    
+                    $('#save-merit').attr('disabled', true);
+
+                    // Enable the "Edit" button
+                    $('#edit-merit').removeAttr('disabled');
             
                     // You can redirect or perform additional actions here
                 } else if (response.status === 'info') {
