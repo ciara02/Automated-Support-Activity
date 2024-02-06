@@ -17,6 +17,31 @@ class PointSystemController extends Controller
         return view('tab-point-system.merit-demerit', compact('records'));
     }
 
+    public function searchSystem(Request $request)
+    {
+        $data = tbl_pointSystem::select('*');
+
+        // Filter based on meritdemeritDropdown
+        $meritdemeritValue = $request->input('meritdemeritDropdown');
+        if ($meritdemeritValue !== null) {
+            $data->where('type', $meritdemeritValue);
+        }
+
+        // Filter based on approvalDropdown
+        $approvalValue = $request->input('approvalDropdown');
+        if ($approvalValue !== null) {
+            if ($approvalValue == 'For Approval' || $approvalValue == 'approved') {
+                $data->where('status', $approvalValue);
+            }
+        }
+
+        // Fetch the filtered data
+        $records = $data->get();
+
+        // dd($approvalValue); // Debugging to check the filtered data
+        return view('tab-point-system.merit-demerit', compact('records'));
+    }
+
     public function create()
     {
         return view('tab-point-system.create-merit-demerit');

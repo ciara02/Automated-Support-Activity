@@ -13,61 +13,66 @@
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/tab-point-system/point_system.css') }}" rel="stylesheet">
-    <div class="allbody">
+    <div class="pscontainer p-5">
 
         <p class="title">Merit / Demerit View - All</p>
-        <div class="row d-flex flex-row justify-content-center align-items-center">
-            <div class="col-2 d-flex p-1 align-items-center">
 
-                <select class="form-select form-select mb-2" id="pointSystemDropdown" aria-haspopup="true"
-                    aria-expanded="false" style="width: 200px;">
-                    <option value="" selected disabled>TYPE </option>
-                    <option value="1">MERIT</option>
-                    <option value="0">DEMERIT</option>
-                </select>
+        <form id="pointSystemSearch" method="get" enctype="multipart/form-data"
+            action="{{ route('tab-point-system.searchSystem') }}">
+            <div class="row d-flex flex-row justify-content-center align-items-center">
+                <div class="col-2 d-flex p-1 align-items-center">
+
+                    <select class="form-select form-select mb-2 text-center" id="meritdemeritDropdown" aria-haspopup="true"
+                        aria-expanded="false" style="width: 200px;" name="meritdemeritDropdown">
+                        <option value="" selected disabled>TYPE </option>
+                        <option value="1">MERIT</option>
+                        <option value="0">DEMERIT</option>
+                    </select>
+                </div>
+
+                <div class="col-2 d-flex p-1 align-items-center">
+
+                    <select class="form-select form-select mb-2 text-center" id="approvalDropdown" aria-haspopup="true"
+                        aria-expanded="false" style="width: 200px;" name="approvalDropdown">
+                        <option value="" selected disabled>STATUS</option>
+                        <option value="forApproval">FOR APPROVAL</option>
+                        <option value="approved">APPROVED</option>
+                    </select>
+                </div>
+
+                <div class="col-1 p-1 mb-2">
+                    <input type="submit" value="FILTER" name="searchSystem" class="btn btn-outline-secondary icon-input">
+
+                </div>
+
             </div>
-
-            <div class="col-2 d-flex p-1 align-items-center">
-
-                <select class="form-select form-select mb-2" id="statusDropdown" aria-haspopup="true" aria-expanded="false"
-                    style="width: 200px;">
-                    <option value="" selected disabled>STATUS</option>
-                    <option value="forApproval">FOR APPROVAL</option>
-                    <option value="approved">APPROVED</option>
-                </select>
-            </div>
-
-            <div class="col-1 p-1 mb-2">
-                <input type="submit" value="FILTER" name="search" class="btn btn-outline-secondary icon-input">
-
-            </div>
-
-        </div>
-
+        </form>
 
         <div class="merit-demerit-table-btn">
 
-            <a class="btn btn-secondary" href="{{ route('tab-point-system.print-merit-demerit') }}" role="button"> <i
-                    class="bi bi-download"></i> Print</a>
-            <a class="btn btn-secondary" href="{{ route('tab-point-system.create-merit-demerit') }}" role="button"><i
-                    class="bi bi-plus"></i>New Merit/Demerit Form</a>
+            <a class="btn btn-secondary custom-button" href="{{ route('tab-point-system.print-merit-demerit') }}"
+                role="button">
+                <i class="bi bi-download"></i> Print</a>
+            <a class="btn btn-secondary custom-button" href="{{ route('tab-point-system.create-merit-demerit') }}"
+                role="button"><i class="bi bi-plus"></i>New
+                Merit/Demerit Form</a>
 
         </div>
 
         <div class="table-responsive">
-            <table id="meritdemeritTable" class="table table-striped" style="width:100%; overflow-x: auto;">
+            <table id="meritdemeritTable" class="cell-border table table-striped " style="width:100%; overflow-x: auto;">
                 <thead>
                     <tr>
 
-                        <th>Engineer</th>
-                        <th>Date</th>
-                        <th>Status</th>
+                        <th style="width:10%">Engineer</th>
+                        <th style="width:10%">Date</th>
+                        <th style="width:10%">Status</th>
                         <th>Type</th>
                         <th>Points</th>
                         <th>Details</th>
-                        <th>Author</th>
+                        <th style="width:10%">Author</th>
                         <th>Counter Explanation</th>
-                        <th>Amount</th>
+
 
 
                     </tr>
@@ -89,7 +94,6 @@
                                 <td>{{ $record->details }}</td>
                                 <td>{{ $record->author }}</td>
                                 <td>{{ $record->defense }}</td>
-                                <td>{{ $record->amount }}</td>
 
                             </tr>
                         @endforeach
@@ -100,6 +104,7 @@
             </table>
         </div>
     </div>
+
 
     <!-- Include jQuery before other scripts -->
 
