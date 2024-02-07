@@ -89,7 +89,7 @@ $(document).ready(function () {
         // minimumInputLength: 1, // Minimum characters to start searching
         tags: true, // Allow custom values not available in the dropdown
         ajax: {
-            url: '/tab-activity/create-activity/getEngineers',
+            url: '/tab-point-system/create-merit-demerit/getEngineers',
             dataType: 'json',
             delay: 250, // Delay in milliseconds before making the request
             data: function (params) {
@@ -108,9 +108,8 @@ $(document).ready(function () {
                 };
             }
         },
-  
     });
-  });
+});
 //////////////////////////(/////-ajax success message-/////////////////////////////
 $(document).ready(function() {
     $('#editform').submit(function (e) {
@@ -159,6 +158,7 @@ $(document).ready(function() {
     });
 });
 
+//////////////////////////////////refresh button////////////////////////////////////
 document.getElementById('removeButton').addEventListener('click', function() {
     document.getElementById('meritdemeritDropdown').selectedIndex = 0;
     document.getElementById('approvalDropdown').selectedIndex = 0;
