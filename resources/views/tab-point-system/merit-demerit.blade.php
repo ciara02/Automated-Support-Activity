@@ -23,18 +23,20 @@
                 <div class="col-2 d-flex p-1 align-items-center">
                     <select class="form-select form-select mb-2 text-center" id="meritdemeritDropdown" aria-haspopup="true"
                         aria-expanded="false" style="width: 200px;" name="meritdemeritDropdown">
-                        <option value="" selected disabled>TYPE </option>
-                        <option value="1">MERIT</option>
-                        <option value="0">DEMERIT</option>
+                        <option value="" disabled>TYPE</option>
+                        <option value="1" {{ session('selectedType') == '1' ? 'selected' : '' }}>MERIT</option>
+                        <option value="0" {{ session('selectedType') == '0' ? 'selected' : '' }}>DEMERIT</option>
                     </select>
                 </div>
 
                 <div class="col-2 d-flex p-1 align-items-center">
                     <select class="form-select form-select mb-2 text-center" id="approvalDropdown" aria-haspopup="true"
                         aria-expanded="false" style="width: 200px;" name="approvalDropdown">
-                        <option value="" selected disabled>STATUS</option>
-                        <option value="For Approval">FOR APPROVAL</option>
-                        <option value="Approved">APPROVED</option>
+                        <option value="" disabled>STATUS</option>
+                        <option value="For Approval" {{ session('selectedApproval') == 'For Approval' ? 'selected' : '' }}>
+                            FOR APPROVAL</option>
+                        <option value="Approved" {{ session('selectedApproval') == 'Approved' ? 'selected' : '' }}>APPROVED
+                        </option>
                     </select>
                 </div>
 
@@ -43,6 +45,7 @@
                 </div>
             </div>
         </form>
+
 
         <div class="merit-demerit-table-btn">
 
