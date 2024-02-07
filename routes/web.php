@@ -27,3 +27,4 @@ Route::get('/tab-point-system/create-merit-demerit', [PointSystemController::cla
 
 // REPORT (TAB)
 Route::get('/tab-report/index', [ReportController::class, 'index'])->name('tab-report.index');
+Route::get('/tab-report/get_reports_data', [ReportController::class, 'get_reports_data'])->name('tab-report.get_reports_data');

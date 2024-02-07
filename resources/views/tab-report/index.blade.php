@@ -318,7 +318,7 @@
 
         
         <div class="row mt-4  cancel justify-content-start d-flex gap-2 mb-3">
-            <a class="btn btn-success" href="#" style="width: fit-content" role="button">Load More</a>
+            <a class="btn btn-success" href="{{ route('tab-report.get_reports_data') }}" style="width: fit-content" role="button">Load More</a>
         </div>
 
     </div>
