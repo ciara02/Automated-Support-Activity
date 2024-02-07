@@ -158,3 +158,8 @@ $(document).ready(function() {
         });
     });
 });
+
+document.getElementById('removeButton').addEventListener('click', function() {
+    document.getElementById('meritdemeritDropdown').selectedIndex = 0;
+    document.getElementById('approvalDropdown').selectedIndex = 0;
+});
