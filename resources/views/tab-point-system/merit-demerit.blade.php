@@ -21,7 +21,6 @@
             action="{{ route('tab-point-system.searchSystem') }}">
             <div class="row d-flex flex-row justify-content-center align-items-center">
                 <div class="col-2 d-flex p-1 align-items-center">
-
                     <select class="form-select form-select mb-2 text-center" id="meritdemeritDropdown" aria-haspopup="true"
                         aria-expanded="false" style="width: 200px;" name="meritdemeritDropdown">
                         <option value="" selected disabled>TYPE </option>
@@ -31,20 +30,17 @@
                 </div>
 
                 <div class="col-2 d-flex p-1 align-items-center">
-
                     <select class="form-select form-select mb-2 text-center" id="approvalDropdown" aria-haspopup="true"
                         aria-expanded="false" style="width: 200px;" name="approvalDropdown">
                         <option value="" selected disabled>STATUS</option>
-                        <option value="forApproval">FOR APPROVAL</option>
-                        <option value="approved">APPROVED</option>
+                        <option value="For Approval">FOR APPROVAL</option>
+                        <option value="Approved">APPROVED</option>
                     </select>
                 </div>
 
                 <div class="col-1 p-1 mb-2">
                     <input type="submit" value="FILTER" name="searchSystem" class="btn btn-outline-secondary icon-input">
-
                 </div>
-
             </div>
         </form>
 
