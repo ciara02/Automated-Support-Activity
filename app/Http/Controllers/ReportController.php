@@ -5,14 +5,16 @@ namespace App\Http\Controllers;
 use App\Models\tbl_project_list;
 use App\Models\tbl_activityReport;
 use Illuminate\Support\Facades\DB;
-
-
 use Illuminate\Http\Request;
 
 class ReportController extends Controller
 {
 
-    public function index()
+public function index(){
+    return view('tab-report.index');
+}
+
+    public function get_reports_data()
     {
 
         $projects = tbl_project_list::with('businessUnit', 'financial_status', 'project_signoff', 'doer_engineers')
@@ -58,17 +60,6 @@ class ReportController extends Controller
                 ];
             });
 
-
-            // $getEngProj = $this->getEngProj($project->stored_values);
-
-            // $totalMandays = $getEngProj ? $getEngProj->sum('Mandays') : 0;
-
-            // $project->getEngProj = $getEngProj;
-            // $project->totalMandays = $totalMandays;
-
-
-            // return $project;
-
              // Call the private function and store the result
         $project->engProjData = $this->getEngProj($project->stored_values);
 
@@ -98,9 +89,6 @@ class ReportController extends Controller
         // Check if either $projIds or $engNames is not empty
         if (!empty($projIds) && !empty($engNames)) {
             $getEngProj = tbl_activityReport::select(
-                'tbl_activityReport.ar_project',
-                'tbl_activityReport.ar_timeExited',
-                'tbl_activityReport.ar_timeReported',
                 'tbl_engineers.engr_name',
                 DB::raw('(t4.key_timestamp - t3.key_timestamp) / 8 AS Mandays'),
                 DB::raw('SUM((t4.key_timestamp - t3.key_timestamp) / 8) OVER (PARTITION BY tbl_activityReport.ar_project, tbl_engineers.engr_name) AS Eng_mandays')
@@ -113,7 +101,6 @@ class ReportController extends Controller
             ->orderBy('tbl_activityReport.ar_id', 'ASC')
             ->get();
         
-
             // Check if there are matching records
             if ($getEngProj->isNotEmpty()) {
                 return $getEngProj;
