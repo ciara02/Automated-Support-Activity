@@ -10,16 +10,19 @@ class tbl_pointSystem extends Model
     use HasFactory;
 
     protected $table = 'tbl_pointSystem';
+    public $timestamps = true;
 
     protected $fillable = [
-    'engineer',
-    'details',
-    'points',
-    'amount',
-    'defense',
-    'status',
-    'type'
-];
-    
-   
+        'engineer',
+        'details',
+        'points',
+        'amount',
+        'defense',
+        'status',
+        'type',
+        'created_date',
+        'author'
+
+
+    ];
 }
