@@ -295,19 +295,6 @@
                                 <td>{{ $project->manday }}</td>
                                 <td>{{ optional($project->financial_status)->payment_status }}</td>
                                 <td>{{ number_format($project->totalMandays, 2) }}</td>
-
-                                {{-- <td>
-                                    @foreach ($project->stored_values as $storedValue)
-                                        {{ $storedValue['engName'] }} - {{ $storedValue['projId'] }}<br><br>
-                                    @endforeach
-
-                                    @foreach ($project->engProjData as $engProj)
-                                        {{ $engProj->engr_name }} - {{ $engProj->ar_project }} -
-                                        {{ $engProj->Eng_mandays }}<br><br>
-                                    @endforeach
-
-                                </td> --}}
-
                                 <td>
                                     @foreach ($project->stored_values as $storedValue)
                                         {{ $storedValue['engName'] }} - 
@@ -328,6 +315,12 @@
 
             </table>
         </div>
+
+        
+        <div class="row mt-4  cancel justify-content-start d-flex gap-2 mb-3">
+            <a class="btn btn-success" href="#" style="width: fit-content" role="button">Load More</a>
+        </div>
+
     </div>
 
 
