@@ -107,15 +107,38 @@ class PointSystemController extends Controller
             $updatedValues = $record->fresh()->getAttributes();
 
             // Check if any attribute has changed
+            $changesMade = false;
             foreach ($originalValues as $key => $originalValue) {
                 if ($originalValue != $updatedValues[$key]) {
-                    return redirect()->back()->with('status', 'You have successfully updated a merit and demerit request. Kindly wait for approval. Thank you');
+                    $changesMade = true;
+                    break;
                 }
             }
 
-            return response()->json(['message' => 'No changes were made. Request not saved.']);
+            // If changes were made, show a Bootstrap alert
+            if ($changesMade) {
+                // If it's an Ajax request, return a JSON response
+                if ($request->ajax()) {
+                    return response()->json(['status' => 'success', 'message' => 'You have successfully updated a merit and demerit request. Kindly wait for approval. Thank you']);
+                }
+                // If it's a regular request, redirect back with a session message
+                return redirect()->back()->with('status', 'You have successfully updated a merit and demerit request. Kindly wait for approval. Thank you');
+            }
+
+            // If it's an Ajax request and no changes were made, return a JSON response
+            if ($request->ajax()) {
+                return response()->json(['status' => 'info', 'message' => 'No changes were made. Request not saved.']);
+            }
+
+            // If it's a regular request and no changes were made, show a Bootstrap alert
+            return redirect()->back()->with('status', 'No changes were made. Request not saved.');
         } catch (\Exception $e) {
             // Handle exceptions, you may want to log or display an error message
+            // If it's an Ajax request, return a JSON response with an error message
+            if ($request->ajax()) {
+                return response()->json(['status' => 'error', 'message' => $e->getMessage()]);
+            }
+            // If it's a regular request, you can handle the error as needed (e.g., redirect to an error page)
             dd($e->getMessage());
         }
     }

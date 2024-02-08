@@ -116,3 +116,45 @@ $(document).ready(function () {
   
     });
   });
+//////////////////////////(/////-ajax success message-/////////////////////////////
+$(document).ready(function() {
+    $('#editform').submit(function (e) {
+        e.preventDefault();
+
+        // Make an Ajax request
+        $.ajax({
+            type: 'PUT', // Change to PUT since Laravel expects this for updates
+            url: $(this).attr('action'),
+            data: $('#editform').serialize(),
+            success: function (response) {
+                // Handle the response based on the status and show an alert
+                if (response.status === 'success') {
+                    // Create a success alert dynamically
+                    var alertHtml = '<div class="alert alert-success alert-dismissible">';
+                    alertHtml += response.message;
+                    alertHtml += '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
+            
+                    // Replace the existing alert in the HTML with the new one
+                    $('#alerts-container').html(alertHtml);
+            
+                    // Scroll to the top of the page
+                    $('html, body').animate({ scrollTop: 0 }, 'slow');
+
+                   
+            
+                    // You can redirect or perform additional actions here
+                } else if (response.status === 'info') {
+                    alert(response.message);
+                } else if (response.status === 'error') {
+                    alert('Error: ' + response.message);
+                }
+            },
+            
+            
+            error: function (xhr, status, error) {
+                // Handle the Ajax error if needed
+                console.error(xhr.responseText);
+            }
+        });
+    });
+});
