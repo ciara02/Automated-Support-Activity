@@ -10,15 +10,16 @@
 
     {{-- <title>@yield('title')</title> --}}
     <title>Automated Support Activity</title>
-    
-    <link rel="stylesheet"href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+    <link
+        rel="stylesheet"href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
     {{-- Bootstrap icons --}}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
-    
+
 </head>
 
 <body>
@@ -67,7 +68,6 @@
                             <li><a class="dropdown-item" href="{{ route('tab-isupport-service.implementation.index') }}">Implementation</a></li>
                             <li><a class="dropdown-item" href="{{ route('tab-isupport-service.maintenance-agreement.index') }}">Maintenance Agreement</a></li>
                             <li><a class="dropdown-item" href="{{ route('tab-isupport-service.project-sign-off.index') }}">Project Sign-off</a></li>
-                            <li>
                                 <hr class="dropdown-divider">
                             </li>
                             <li><a class="dropdown-item" href="#">Something else here</a></li>
@@ -79,19 +79,9 @@
                         <a class="nav-link" href="{{ route('tab-report.index') }}"><b>Reports</b></a>
                     </li>
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                            aria-expanded="false"><b>
-                                Certifications
-                            </b> </a>
-                        <ul class="dropdown-menu sub-menu">
-                            <li><a class="dropdown-item" href="#">Action</a></li>
-                            <li><a class="dropdown-item" href="#">Another action</a></li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <li><a class="dropdown-item" href="#">Something else here</a></li>
-                        </ul>
+                    <li class="nav-item ">
+                        <a class="nav-link"
+                            href="{{ route('tab-certifications.certification') }}"><b>Certifications</b></a>
                     </li>
 
                     <li class="nav-item dropdown">
@@ -113,7 +103,7 @@
                 <ul class="navbar-nav ml-auto">
                     <li class="nav-item account-btn dropdown">
                         <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown"
-                            aria-expanded="false"> 
+                            aria-expanded="false">
                             <i class="bi bi-person-fill"></i>
                         </a>
 

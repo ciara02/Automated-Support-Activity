@@ -1,0 +1,86 @@
+@extends('layouts.base')
+@section('content')
+    <!-- Include Bootstrap CSS -->
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+
+    <!-- Include DataTables CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+
+    <!-- Include DataTables Bootstrap 5 CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+
+    <!-- Include your custom CSS -->
+    <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/tab-certifications/certification.css') }}" rel="stylesheet">
+
+    <div class="pscontainer p-5">
+
+        <p class="title">CERTIFICATIONS</p>
+
+        <div class="certification-table-btn">
+
+
+        </div>
+
+        <div class="table-responsive">
+            <table id="certificationTable" class="cell-border table table-striped " style="width:100%; overflow-x: auto;">
+                <thead>
+                    <tr>
+
+                        <th style="width:10%">Engineer</th>
+                        <th style="width:10%">Date</th>
+                        <th style="width:10%">Type</th>
+                        <th style="width:10%">Product Line</th>
+                        <th>Title</th>
+                        <th style="width:10%">Exam Code</th>
+                        <th>Score</th>
+                        <th>Takes</th>
+                        <th style="width:10%">Exam Type</th>
+                        <th style="width:10%">Incentive Details</th>
+                        <th>Amount</th>
+                        <th style="width:10%">Incentive Status</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+
+                    </tr>
+
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <!-- Include jQuery before other scripts -->
+
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+    <!-- Include DataTables JavaScript -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+
+    <!-- Include your script.js file -->
+    <script src="{{ asset('assets/tab-certifications/cert-script.js') }}"></script>
+
+    <!-- DataTables Buttons Extension -->
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.colVis.min.js"></script>
+@endsection
