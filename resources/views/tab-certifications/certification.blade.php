@@ -23,7 +23,7 @@
                     <div class="col-2 d-flex p-1 align-items-center ">
                         <select class="form-select form-select mb-2 text-center" id="meritdemeritDropdown"
                             aria-haspopup="true" aria-expanded="false" style="width: 250px;" name="meritdemeritDropdown">
-                            <option value="" selected disabled>PER INCENTIVE STATUS</option>
+                            <option value="" selected>PER INCENTIVE STATUS</option>
                             <option value="">PER ENGINEER</option>
                             <option value="">PER PRODUCT LINE</option>
                         </select>
@@ -46,9 +46,9 @@
             <table id="certificationTable" class="cell-border table table-striped " style="width:100%; overflow-x: auto;">
                 <thead>
                     <tr>
-
-                        <th style="width:10%">Engineer</th>
+                        <th style="width:10%">Incentive Status</th>
                         <th style="width:10%">Date</th>
+                        <th style="width:10%">Engineer</th>
                         <th style="width:10%">Type</th>
                         <th style="width:10%">Product Line</th>
                         <th>Title</th>
@@ -64,21 +64,26 @@
                 </thead>
                 <tbody>
 
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
+                    @if (isset($incentives))
+                        @foreach ($incentives as $incentive)
+                            <tr>
+                                <td></td>
+                                <td>{{ $incentive->ar_activityDate }}</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
 
-                    </tr>
+                            </tr>
+                        @endforeach
+                    @endif
 
 
                 </tbody>
