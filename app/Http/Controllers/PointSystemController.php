@@ -10,11 +10,14 @@ use Yajra\DataTables\Facades\DataTables;
 
 use Illuminate\Support\Facades\Log;
 
+use Illuminate\Support\Facades\Session;
+
 class PointSystemController extends Controller
 {
     public function index()
     {
         $records = tbl_pointSystem::orderBy('created_at', 'desc')->get();
+        session()->forget(['selectedType', 'selectedApproval']);
 
         return view('tab-point-system.merit-demerit', compact('records'));
     }
