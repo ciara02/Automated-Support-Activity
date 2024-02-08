@@ -56,8 +56,13 @@
 
                             <div class="col-md-4 d-flex p-3 align-items-center gap-4">
                                 <label for="engineers" class="form-label">Who:</label>
-                                <input name="engineer" id="engineer" class="form-control" value="{{ $record->engineer }}"
-                                    required>
+                                <select name="engineer" id="engineers" class="form-control" required>
+                                    <!-- Option for existing engineer value -->
+                                    @if (isset($record->engineer))
+                                        <option value="{{ $record->engineer ?? '' }}" selected>{{ $record->engineer ?? '' }}
+                                        </option>
+                                    @endif
+                                </select>
                             </div>
 
                             <div class="card-body">

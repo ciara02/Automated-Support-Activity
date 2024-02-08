@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\Log;
 
 use Illuminate\Support\Facades\Session;
 
+use App\Models\tbl_engineers;
+
 class PointSystemController extends Controller
 {
     public function index()
@@ -186,5 +188,17 @@ class PointSystemController extends Controller
             // If it's a regular request, you can handle the error as needed (e.g., redirect to an error page)
             dd($e->getMessage());
         }
+    }
+
+    public function getEngineers(Request $request)
+    {
+        $term = $request->input('term'); // Get the search term from the request
+
+        $engineers = tbl_engineers::where('engr_name', 'like', "%$term%")
+            ->distinct()
+            ->orderBy('engr_name')
+            ->pluck('engr_name');
+
+        return response()->json(['data' => $engineers]);
     }
 }
