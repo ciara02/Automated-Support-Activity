@@ -23,6 +23,10 @@ $(document).ready( function () {
         fixedColumns: true  ,
         "order": [[1, "desc"]],  
     });
+    ////////////////////////////////////////////-clickable row-//////////////////////////////
+    $(document).on('click', '.clickable-row', function () {
+        window.location = $(this).data("href");
+    });
   });
 
 //////////////////----update radio button value in merit demerit --//////////////////
@@ -34,13 +38,9 @@ function updatePoints(level, points) {
     document.getElementById('pointsDisplay2').innerText = `(${points}.00) amount`;
 }
 
-////////////////////////////////////////////-clickable row-//////////////////////////////
 
-$(document).ready(function () {
-    $(".clickable-row").click(function () {
-        window.location = $(this).data("href");
-    });
-});
+
+
 
 ///////////////////////////////////////-fetch data-//////////////////////////////////
 $(document).ready(function () {

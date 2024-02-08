@@ -1,10 +1,21 @@
 @extends('layouts.base')
 @section('content')
-    <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">\
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <link href="{{ asset('assets/tab-point-system/point_system.css') }}" rel="stylesheet">
     <div class="container" style="margin-top: 5%;">
+
+        <div id="alerts-container">
+            @if (session()->has('status'))
+                <div class="alert alert-success alert-dismissible">
+                    {{ session()->get('status') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+        </div>
 
         <form id="editform" action="{{ route('tab-point-system.update', ['id' => $record->id]) }}" method="POST">
             @method('PUT')
@@ -27,14 +38,14 @@
                             <div class="col-md-4 d-flex align-items-center gap-4">
                                 <label for="validateCreateddate" class="form-label col-md-4">Created On:</label>
                                 <input type="text" class="form-control" id="validateCreateddate" name="createdDate"
-                                    value="{{ now()->format('Y-m-d') }}" readonly>
+                                    value="{{ $record->created_date }}" readonly>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
 
 
                                 <label for="pointSystemDropdown" class="me-2">Type:</label>
-                                <select class="form-select" id="pointSystemDropdown" data-bs-toggle="dropdown"
+                                <select class="form-select" id="pointSystemDropdown" data-bs-toggle="dropdown" required
                                     aria-haspopup="true" aria-expanded="false" style="width: 200px;" required
                                     name="type">
                                     <option value="1" {{ $record->type == 1 ? 'selected' : '' }}>MERIT</option>
@@ -45,7 +56,8 @@
 
                             <div class="col-md-4 d-flex p-3 align-items-center gap-4">
                                 <label for="engineers" class="form-label">Who:</label>
-                                <input name="engineer" id="" class="form-control" value="{{ $record->engineer }}">
+                                <input name="engineer" id="engineer" class="form-control" value="{{ $record->engineer }}"
+                                    required>
                             </div>
 
                             <div class="card-body">
@@ -63,7 +75,7 @@
                                 <div class="card-body-custom2">
                                     <div class="form-check">
                                         <input class="form-check-input" type="radio" name="severity" id="level1radio"
-                                            value="1" onclick="updatePoints(1, 50)"
+                                            value="1" onclick="updatePoints(1, 50)" required
                                             {{ $record->points == 1 ? 'checked' : '' }}>
                                         <label class="form-check-label" for="level1radio">
                                             Level 1
@@ -112,7 +124,7 @@
                                 <div class="row">
                                     <div class="form-group d-flex gap-2">
                                         <label for="defenseTextarea"> Defense:</label>
-                                        <textarea type="text" name="defense" class="form-control custom-box-size" value=""> {{ $record->defense }}</textarea>
+                                        <textarea name="defense" class="form-control custom-box-size">{{ $record->defense }}</textarea>
                                     </div>
                                 </div>
                             </div>
@@ -135,7 +147,7 @@
             <div class="row mt-3 justify-content-center d-flex gap-5">
 
                 <a href="{{ route('tab-point-system.index') }}" class="btn btn-danger col-md-1" id="cancel"
-                    type="button">Cancel</a>
+                    type="button">Back</a>
 
                 <button class="btn btn-primary col-md-1" id="edit-merit" type="button">Edit</button>
 
@@ -146,6 +158,15 @@
 
 
     </div>
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
 
@@ -158,4 +179,5 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
     <script src="{{ asset('assets/tab-point-system/point_system_script.js') }}"></script>
+
 @endsection

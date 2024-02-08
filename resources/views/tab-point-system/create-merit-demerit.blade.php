@@ -109,7 +109,7 @@
                             <div class="row">
                                 <div class="form-group d-flex gap-2">
                                     <label for="defenseTextArea"> Defense:</label>
-                                    <textarea class="form-control custom-box-size" name="defense" id="defenseTextArea" rows="3" required></textarea>
+                                    <textarea class="form-control custom-box-size" name="defense" id="defenseTextArea" rows="3"></textarea>
                                 </div>
                             </div>
                         </div>
