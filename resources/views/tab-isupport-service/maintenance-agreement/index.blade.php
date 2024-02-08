@@ -17,7 +17,7 @@
         <p class="title">Maintenance Agreement</p>
 
         <div class="table-btn-container">
-            <a class="btn btn-success" href="#" role="button" target="_blank">Print</a>
+            <a class="btn btn-success" href="{{ route('tab-isupport-service.maintenance-agreement.print') }}" role="button" target="_blank">Print</a>
             <a class="btn btn-primary" href="{{ route('tab-isupport-service.maintenance-agreement.create') }}" role="button">New
                 Project/Opportunity</a>
         </div>
