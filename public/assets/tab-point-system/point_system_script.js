@@ -1,33 +1,33 @@
 ////////////////// Point System /////////////////////////////////////////////////////
 
 /////////////////////////////////// Data Table ////////////////////
-$(document).ready( function () {
-   var table= $('#meritdemeritTable').DataTable({
-    dom: 'Bfrtip',
+$(document).ready(function () {
+    var table= $('#meritdemeritTable').DataTable({
+        dom: 'Bfrtip',
         buttons: [{
             text: '<i class="bi bi-download"></i> Excel',
             extend: 'excel',
-            className: 'btn btn-secondary .merit-demerit-table-btn',
-            filename: function(){
+            className: 'btn btn-secondary custom-excel',
+            filename: function () {
                 var currentDate = new Date();
-                    var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                return 'ASA_Merit-Demerit_Report_' + formattedDate;;
-        }
-    }
-
-        ],
+                var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                return 'ASA_Merit-Demerit_Report_' + formattedDate;
+            }
+        }],
         responsive: true,
         deferRender: true,
         scrollX: true,
         scrollCollapse: true,
-        fixedColumns: true  ,
-        "order": [[1, "desc"]],  
+        fixedColumns: true,
+        "order": [[1, "desc"]],
+        "processing": true,
+        "serverSide": false, // We're handling pagination, searching, and sorting on client side
     });
-    ////////////////////////////////////////////-clickable row-//////////////////////////////
+ ////////////////////////////////////////////-clickable row-//////////////////////////////
     $(document).on('click', '.clickable-row', function () {
         window.location = $(this).data("href");
     });
-  });
+});
 
 //////////////////----update radio button value in merit demerit --//////////////////
 function updatePoints(level, points) {
@@ -37,11 +37,6 @@ function updatePoints(level, points) {
     document.getElementById('pointsDisplay1').innerText = `(${level}.00) points`;
     document.getElementById('pointsDisplay2').innerText = `(${points}.00) amount`;
 }
-
-
-
-
-
 ///////////////////////////////////////-fetch data-//////////////////////////////////
 $(document).ready(function () {
 

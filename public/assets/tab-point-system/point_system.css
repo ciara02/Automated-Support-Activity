@@ -1,13 +1,26 @@
-.clickable-row:hover {
-    background-color: #f5f5f5; /* Change the background color on hover */
+.clickable-row:hover td:hover{
     cursor: pointer; /* Change cursor to pointer on hover to indicate interactivity */
+    text-decoration:underline;
     /* Add any other styles you want for the hover effect */
 }
 
 .merit-demerit-table-btn{
-    position: absolute;
-    left: 7.3rem;
+    position: absolute;   
+    left: 9rem;
     z-index: 100;
+    margin-top: 42px;
+}
+.custom-excel{
+    padding-bottom: 7px;
+    /* margin-left: 20px; */
+    margin-top: 41px;
+}
+.custom-button{
+    margin-left: 5px;
+}
+
+#meritdemeritTable tbody td {
+    height: 50px; /* Adjust the height value as needed */
 }
 
  .custom-background{
@@ -32,3 +45,7 @@
     padding: 0%;
     padding-left: 10px;
 }
+
+.pscontainer {
+    width: 100%;
+  }

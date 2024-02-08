@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 
 use Yajra\DataTables\Facades\DataTables;
 
+use Illuminate\Support\Facades\Log;
+
 class PointSystemController extends Controller
 {
     public function index()
@@ -16,6 +18,34 @@ class PointSystemController extends Controller
 
         return view('tab-point-system.merit-demerit', compact('records'));
     }
+
+    public function searchSystem(Request $request)
+    {
+        $data = tbl_pointSystem::select('*');
+
+        // Filter based on meritdemeritDropdown
+        $meritdemeritValue = $request->input('meritdemeritDropdown');
+        if ($meritdemeritValue !== null) {
+            $data->where('type', $meritdemeritValue);
+        }
+
+        // Filter based on approvalDropdown
+        $approvalValue = $request->input('approvalDropdown');
+        if ($approvalValue !== null) {
+            if ($approvalValue == 'For Approval') {
+                $data->where('status', 'For Approval');
+            } elseif ($approvalValue == 'Approved') {
+                $data->where('status', 'Approved');
+            }
+        }
+
+        // Fetch the filtered data
+        $records = $data->get();
+        Log::info($data->toSql()); // Log the SQL query
+
+        return view('tab-point-system.merit-demerit', compact('records'));
+    }
+
 
     public function create()
     {

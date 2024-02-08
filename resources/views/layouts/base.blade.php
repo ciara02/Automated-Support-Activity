@@ -54,25 +54,8 @@
                         </ul>
                     </li>
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                            aria-expanded="false"><b>
-                                Point System
-                            </b></a>
-                        <ul class="dropdown-menu sub-menu">
-                            <li><a class="dropdown-item"
-                                    href="{{ route('tab-point-system.index') }}">Merit/Demerit
-                                    View All</a>
-                            </li>
-                            <li><a class="dropdown-item" href="#">For Approval</a></li>
-                            <li><a class="dropdown-item" href="#">Approved Merit</a></li>
-                            <li><a class="dropdown-item" href="#">Approved Demerit</a></li>
-                            <li><a class="dropdown-item" href="#">For Export</a></li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <li><a class="dropdown-item" href="#">Something else here</a></li>
-                        </ul>
+                    <li class="nav-item ">
+                        <a class="nav-link" href="{{ route('tab-point-system.index') }}"><b>Point System</b></a>
                     </li>
 
                     <li class="nav-item dropdown">
