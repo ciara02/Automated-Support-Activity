@@ -46,8 +46,8 @@
 
         <div class="merit-demerit-table-btn">
 
-            <a class="btn btn-secondary" href="#" role="button"> <i class="bi bi-download"></i> CSV</a>
-            <a class="btn btn-secondary" href="#" role="button"> <i class="bi bi-download"></i> Print</a>
+            <a class="btn btn-secondary" href="{{ route('tab-point-system.print-merit-demerit') }}" role="button"> <i
+                    class="bi bi-download"></i> Print</a>
             <a class="btn btn-secondary" href="{{ route('tab-point-system.createMeritDemerit') }}" role="button"><i
                     class="bi bi-plus"></i>New Merit/Demerit Form</a>
 

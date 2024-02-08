@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\tbl_pointSystem;
 
 use Illuminate\Http\Request;
@@ -11,9 +12,8 @@ class PointSystemController extends Controller
     {
         $records = tbl_pointSystem::get();
         // return view('tab-point-system.merit-demerit');
-       
-        return view('tab-point-system.merit-demerit' , compact('records'));
 
+        return view('tab-point-system.merit-demerit', compact('records'));
     }
 
     public function createMeritDemerit()
@@ -21,26 +21,31 @@ class PointSystemController extends Controller
         return view('tab-point-system.create-merit-demerit');
     }
 
-   
+    public function meritdemeritPrint()
+    {
+        $records = tbl_pointSystem::all();
+
+        return view('tab-point-system.print-merit-demerit', compact('records'));
+    }
 
     public function store(Request $request)
-{
-    $request->validate([
-        'type' => 'required',
-        'details' => 'required',
-        'defense' => 'required',
-        'status' => 'required',
-    ]);
+    {
+        $request->validate([
+            'type' => 'required',
+            'details' => 'required',
+            'defense' => 'required',
+            'status' => 'required',
+        ]);
 
-    tbl_pointSystem::create([
-        'type' => $request->type ? 1 : 0,
-        'details' => $request->details,
-        'defense' => $request->defense,
-        'status' => $request->status,
-    ]);
+        tbl_pointSystem::create([
+            'type' => $request->type ? 1 : 0,
+            'details' => $request->details,
+            'defense' => $request->defense,
+            'status' => $request->status,
+        ]);
 
-    return redirect('tab-point-system.create-merit-demerit')->with('status', 'Category Created');
-}
+        return redirect('tab-point-system.create-merit-demerit')->with('status', 'Category Created');
+    }
 
     public function editMeritDemerit(int $id)
     {
@@ -56,14 +61,14 @@ class PointSystemController extends Controller
             'defense' => 'required',
             'status' => 'required',
         ]);
-    
+
         tbl_pointSystem::findOrFail($id)->update([
             'type' => $request->type ? 1 : 0,
             'details' => $request->details,
             'defense' => $request->defense,
             'status' => $request->status,
         ]);
-    
+
         return redirect()->back()->with('status', 'Category Updated');
     }
 }
