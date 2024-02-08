@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\tbl_engineers;
 use App\Models\tbl_activityReport;
 use Illuminate\Support\Facades\DB;
 
@@ -29,6 +28,10 @@ class CertificationController extends Controller
             ->leftJoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
             ->where('ar_activityType', 33)
             ->orWhere('ar_activityType', 34)
+            ->orderByRaw('YEAR(tbl_activityReport.ar_activityDate) DESC, 
+            tbl_productLine.ProductLine ASC,
+            MONTH(tbl_activityReport.ar_activityDate) DESC, 
+            DAY(tbl_activityReport.ar_activityDate) DESC')
             ->get();
 
         return view('tab-certifications.certification', compact('incentives'));
