@@ -162,7 +162,7 @@
     
   
     {{-- <table id="datatable1" class="table table-striped" style="width:100%"> --}}
-        <table id="datatable1" class="table table-striped" style="width:100%; overflow-x: auto;">
+        <table id="datatable1" class="table table-striped">
         <thead>
             <tr>
 

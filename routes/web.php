@@ -45,6 +45,7 @@ Route::get('/tab-isupport-service/maintenance-agreement/print', [ISupportControl
 
 // Project Sign-off
 Route::get('/tab-isupport-service/project-sign-off', [ISupportController::class, 'projectSignOffIndex'])->name('tab-isupport-service.project-sign-off.index');
+Route::get('/tab-isupport-service/project-sign-off/search', [ISupportController::class, 'projectSignOffSearch'])->name('tab-isupport-service.project-sign-off.search');
 
 // REPORT (TAB)
 Route::get('/tab-report/index', [ReportController::class, 'index'])->name('tab-report.index');
