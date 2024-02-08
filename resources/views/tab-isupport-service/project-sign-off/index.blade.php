@@ -44,7 +44,8 @@
         </form>
 
         <div class="table-btn-container">
-            <a class="btn btn-success" href="#" role="button" target="_blank">Print</a>
+            {{-- <a class="btn btn-success" href="#" role="button" target="_blank">Print</a> --}}
+            <a class="btn btn-success" href="{{ route('tab-isupport-service.project-sign-off.print', ['dateFrom' => request('dateFrom'), 'dateTo' => request('dateTo'), 'engineers' => request('engineers')]) }}" role="button" target="_blank">Print</a>
         </div>
 
         <table id="implementation-datatable" class="table table-striped">
