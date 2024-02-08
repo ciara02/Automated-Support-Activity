@@ -46,6 +46,8 @@ class PointSystemController extends Controller
                 $data->where('status', 'For Approval');
             } elseif ($selectedApproval == 'Approved') {
                 $data->where('status', 'Approved');
+            } elseif ($selectedApproval == 'Disapproved') {
+                $data->where('status', 'Disapproved');
             }
         }
 

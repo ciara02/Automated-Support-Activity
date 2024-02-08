@@ -37,6 +37,9 @@
                             FOR APPROVAL</option>
                         <option value="Approved" {{ session('selectedApproval') == 'Approved' ? 'selected' : '' }}>APPROVED
                         </option>
+                        <option value="Disapproved" {{ session('selectedApproval') == 'Disapproved' ? 'selected' : '' }}>
+                            DISAPPROVED
+                        </option>
                     </select>
                 </div>
 
