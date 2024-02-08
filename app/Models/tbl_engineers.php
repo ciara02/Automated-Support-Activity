@@ -10,15 +10,12 @@ class tbl_engineers extends Model
     protected $table = 'tbl_engineers';
     protected $primaryKey = 'engr_id';
     protected $fillable = ['engr_name'];
-    
     use HasFactory;
 
     public function engr()
     {
         return $this->hasOne(tbl_activityReport::class, 'ar_id', 'engr_ar_id');
     }
-
- 
 
 
 }

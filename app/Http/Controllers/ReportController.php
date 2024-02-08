@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\tbl_project_list;
 use App\Models\tbl_activityReport;
+use Illuminate\Support\Facades\DB;
+
 
 use Illuminate\Http\Request;
 
@@ -40,7 +42,7 @@ class ReportController extends Controller
             ->get();
         //-------------------------------------------------------------------------------
 
-        // Convert Project Sign Off "Status" into strings
+   
         $projects = $projects->map(function ($project) use (&$getEngProj) {
             $status = optional($project->project_signoff)->status ?? null;
             $project->signoff = $this->convertStatusToWord($status);
@@ -56,21 +58,22 @@ class ReportController extends Controller
                 ];
             });
 
-            // The extraction should be handled within getEngProj
-            $getEngProj = $this->getEngProj($project->stored_values);
+        
+             $getEngProj = $this->getEngProj($project->stored_values);
 
-            // Add the result to the project object
-            $project->getEngProj = $getEngProj;
+             // Sum the 'Mandays' column from the result and add it to the project object
+             $totalMandays = $getEngProj ? $getEngProj->sum('Mandays') : 0;
+
+             $project->getEngProj = $getEngProj;
+             $project->totalMandays = $totalMandays;
+
 
             return $project;
         });
-
-        // dd($projects, $getEngProj);
-
         return view('tab-report.index', compact('projects'));
     }
 
-    private function getEngProj($storedValues)
+private function getEngProj($storedValues)
 {
     // Extract 'engName' and 'projId' values from the collection
     $engNames = $storedValues->pluck('engName')->toArray();
@@ -78,14 +81,21 @@ class ReportController extends Controller
 
     // Check if either $projIds or $engNames is not empty
     if (!empty($projIds) && !empty($engNames)) {
-        // Query using the extracted values
-        $getEngProj = tbl_activityReport::select('tbl_activityReport.ar_project', 'tbl_activityReport.ar_timeExited', 'tbl_activityReport.ar_timeReported', 'tbl_engineers.engr_name')
-            ->leftJoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
-            ->whereIn('tbl_activityReport.ar_project', $projIds)
-            ->whereIn('tbl_engineers.engr_name', $engNames)
-            ->orderBy('tbl_activityReport.ar_id', 'ASC')
-            ->get();
-
+        $getEngProj = tbl_activityReport::select(
+            'tbl_activityReport.ar_project',
+            'tbl_activityReport.ar_timeExited',
+            'tbl_activityReport.ar_timeReported',
+            'tbl_engineers.engr_name',
+            DB::raw('(t4.key_timestamp - t3.key_timestamp) / 8 AS Mandays')
+        )
+        ->leftJoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
+        ->leftJoin('tbl_time_list as t3', 'tbl_activityReport.ar_timeReported', '=', 't3.key_id')
+        ->leftJoin('tbl_time_list as t4', 'tbl_activityReport.ar_timeExited', '=', 't4.key_id')
+        ->whereIn('tbl_activityReport.ar_project', $projIds)
+        ->whereIn('tbl_engineers.engr_name', $engNames)
+        ->orderBy('tbl_activityReport.ar_id', 'ASC')
+        ->get();
+    
         // Check if there are matching records
         if ($getEngProj->isNotEmpty()) {
             return $getEngProj;

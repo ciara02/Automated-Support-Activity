@@ -263,6 +263,7 @@
                         <th>End User</th>
                         <th>Project Manday</th>
                         <th>Financial Status</th>
+                        <th>Total Mandays</th>
                         <th>Doer & Engineers</th>
                         <th>Project Sign Off</th>
                         <th>Special Instruction</th>
@@ -294,6 +295,8 @@
                                 <td>{{ $project->manday }}</td>
                                 <td>{{ optional($project->financial_status)->payment_status }}</td>
 
+                                <td>{{ $project->totalMandays }}</td>
+
                                 <td>
                                     @foreach ($project->stored_values as $storedValue)
                                         {{ $storedValue['engName'] }} - {{ $storedValue['projId'] }}<br><br>
@@ -321,6 +324,7 @@
                         <th>Time Reported</th>
                         <th>Time Exited </th>
                         <th>Engineer </th>
+                        <th>Mandays</th>
                     </tr>
                 </thead>
         
@@ -333,6 +337,7 @@
                                     <td>{{ $getdata->ar_timeReported }}</td>
                                     <td>{{ $getdata->ar_timeExited }}</td>
                                     <td>{{ $getdata->engr_name}}</td>
+                                    <td>{{ number_format($getdata->Mandays, 2) }}</td>
                                 </tr>
                             @endforeach
                         @endif
