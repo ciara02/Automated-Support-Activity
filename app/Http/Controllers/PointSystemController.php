@@ -62,7 +62,7 @@ class PointSystemController extends Controller
 
             // Check if the save operation was successful
             if ($tbl_pointSystem) {
-                return redirect()->route('tab-point-system.create-merit-demerit')->with('status', 'You have Successfully created the merit and demrit request.Kindly wait for approval. Thank you');
+                return redirect()->route('tab-point-system.create-merit-demerit')->with('status', 'You have successfully created a merit and demerit request. Kindly wait for approval. Thank you');
             } else {
                 return redirect()->route('tab-point-system.create-merit-demerit')->with('status', 'Failed to Create Record');
             }
