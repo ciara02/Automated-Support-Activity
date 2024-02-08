@@ -25,8 +25,8 @@
                     <div class="col-md-4 d-flex align-items-center gap-2">
 
                         <label for="pointSystemDropdown" class="me-2">Type:</label>
-                        <select class="form-control" id="pointSystemDropdown" data-bs-toggle="dropdown" aria-haspopup="true"
-                            aria-expanded="false" style="width: 200px;">
+                        <select class="form-control" id="pointSystemDropdown" aria-haspopup="true" aria-expanded="false"
+                            style="width: 200px;">
                             <option value="" selected>--Select Type--</option>
                             <option value="Merit">MERIT</option>
                             <option value="Demerit">DEMERIT</option>
@@ -36,7 +36,7 @@
 
                     <div class="col-md-4 d-flex align-items-center gap-2">
                         <label for="engineers" class="form-label">Who:</label>
-                        <select class="form-control" id="engineers" name="engineers" multiple="multiple" required></select>
+                        <select class="form-control" id="engineers" name="engineers" required></select>
 
                     </div>
 

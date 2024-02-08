@@ -3,3 +3,9 @@
     cursor: pointer; /* Change cursor to pointer on hover to indicate interactivity */
     /* Add any other styles you want for the hover effect */
 }
+
+.merit-demerit-table-btn{
+    position: absolute;
+    left: 7.3rem;
+    z-index: 100;
+}
