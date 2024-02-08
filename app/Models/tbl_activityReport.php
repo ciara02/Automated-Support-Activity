@@ -9,6 +9,7 @@ class tbl_activityReport extends Model
 {
 
     protected $table = 'tbl_activityReport';
+    protected $primaryKey = 'ar_id';
     use HasFactory;
 
 
@@ -51,5 +52,9 @@ class tbl_activityReport extends Model
         return $this->belongsTo(tbl_status_list::class, 'ar_status', 'status_id');
     }
 
+    // public function getData()
+    // {
+    //     return $this->belongsTo(tbl_engineers::class, 'ar_id', 'engr_ar_id');
+    // }
     
 }

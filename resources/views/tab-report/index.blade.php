@@ -295,11 +295,9 @@
                                 <td>{{ optional($project->financial_status)->payment_status }}</td>
 
                                 <td>
-                                    @if ($project->doer_engineers && $project->doer_engineers->isNotEmpty())
-                                    {!! implode('<br><br>', $project->doer_engineers->pluck('eng_name')->toArray()) !!}
-                                    @else
-                                        No Doers/Engineers
-                                    @endif
+                                    @foreach ($project->stored_values as $storedValue)
+                                        {{ $storedValue['engName'] }} - {{ $storedValue['projId'] }}<br><br>
+                                    @endforeach
                                 </td>
 
                                 <td>{{ $project->signoff }}</td>
@@ -312,6 +310,38 @@
 
             </table>
         </div>
+
+
+        <div class="table-responsive">
+            <table id="datatable4" class="table table-striped" style="width:100%">
+
+                <thead>
+                    <tr>
+                        <th>Ar_Project</th>
+                        <th>Time Reported</th>
+                        <th>Time Exited </th>
+                        <th>Engineer </th>
+                    </tr>
+                </thead>
+        
+                <tbody>
+                    @foreach ($projects as $project)
+                        @if ($project->getEngProj !== null && $project->getEngProj->isNotEmpty())
+                            @foreach ($project->getEngProj as $getdata)
+                                <tr>
+                                    <td>{{ $getdata->ar_project }}</td>
+                                    <td>{{ $getdata->ar_timeReported }}</td>
+                                    <td>{{ $getdata->ar_timeExited }}</td>
+                                    <td>{{ $getdata->engr_name}}</td>
+                                </tr>
+                            @endforeach
+                        @endif
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+
+
     </div>
 
 
