@@ -38,13 +38,13 @@ class PointSystemController extends Controller
                 'engineer' => 'required',
                 'details' => 'required',
                 'defense' => 'required',
-                'severity' => 'required',
+                'amount' => 'required',
+                'points' => 'required',
                 'author' => 'required',
                 'createdDate' => 'required',
             ]);
 
             // Retrieve severity from the request
-            $severity = $request->input('severity');
 
             // Create a new tbl_pointSystem instance
             $tbl_pointSystem = new tbl_pointSystem();
@@ -52,7 +52,8 @@ class PointSystemController extends Controller
             $tbl_pointSystem->engineer = $validatedData['engineer'];
             $tbl_pointSystem->details = $validatedData['details'];
             $tbl_pointSystem->defense = $validatedData['defense'];
-            $tbl_pointSystem->points = $severity; // Use the retrieved severity value as an integer
+            $tbl_pointSystem->points = $validatedData['points']; // Use the retrieved severity value as an integer
+            $tbl_pointSystem->amount = $validatedData['amount']; // Use the retrieved severity value as an integer
             $tbl_pointSystem->author = $validatedData['author'];
             $tbl_pointSystem->created_date = $validatedData['createdDate'];
             $tbl_pointSystem->status = 'For Approval';
@@ -73,7 +74,7 @@ class PointSystemController extends Controller
     }
 
 
-    public function editMeritDemerit(int $id)
+    public function edit(int $id)
     {
         $record = tbl_pointSystem::findOrFail($id);
         return view('tab-point-system.edit-merit-demerit', compact('record'));
@@ -81,20 +82,41 @@ class PointSystemController extends Controller
 
     public function update(Request $request, int $id)
     {
-        $request->validate([
-            'type' => 'required',
-            'details' => 'required',
-            'defense' => 'required',
-            'status' => 'required',
-        ]);
+        try {
+            $record = tbl_pointSystem::findOrFail($id);
 
-        tbl_pointSystem::findOrFail($id)->update([
-            'type' => $request->type ? 1 : 0,
-            'details' => $request->details,
-            'defense' => $request->defense,
-            'status' => $request->status,
-        ]);
+            // Validate the request data
+            $request->validate([
+                'type' => 'required|in:0,1',
+                'engineer' => 'required',
+                'details' => 'required',
+                'defense' => 'required',
+                'amount' => 'required',
+                'points' => 'required',
+                'author' => 'required',
+                'createdDate' => 'required',
+            ]);
 
-        return redirect()->back()->with('status', 'Category Updated');
+            // Save the original values
+            $originalValues = $record->getAttributes();
+
+            // Update an existing tbl_pointSystem instance
+            $record->update($request->all());
+
+            // Retrieve the updated values
+            $updatedValues = $record->fresh()->getAttributes();
+
+            // Check if any attribute has changed
+            foreach ($originalValues as $key => $originalValue) {
+                if ($originalValue != $updatedValues[$key]) {
+                    return redirect()->back()->with('status', 'You have successfully updated a merit and demerit request. Kindly wait for approval. Thank you');
+                }
+            }
+
+            return response()->json(['message' => 'No changes were made. Request not saved.']);
+        } catch (\Exception $e) {
+            // Handle exceptions, you may want to log or display an error message
+            dd($e->getMessage());
+        }
     }
 }

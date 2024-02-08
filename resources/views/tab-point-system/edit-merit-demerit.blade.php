@@ -3,139 +3,147 @@
     <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">
 
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="{{ asset('assets/tab-point-system/point_system.css') }}" rel="stylesheet">
     <div class="container" style="margin-top: 5%;">
-        <div class="card">
-            <div class="card-header">
-                MERIT AND DEMERIT FORM
+
+        <form id="editform" action="{{ route('tab-point-system.update', ['id' => $record->id]) }}" method="POST">
+            @method('PUT')
+            @csrf
+
+            <div class="card">
+                <div class="card-header custom-background">
+                    MERIT AND DEMERIT EDIT FORM
+                </div>
+
+                <div class="card-body">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 d-flex align-items-center gap-2">
+                                <label for="validateAuthour" class="form-label">Author:</label>
+                                <input type="text" class="form-control" id="validateAuthour" name="author"
+                                    value="{{ Auth::user()->name }}" readonly>
+                            </div>
+
+                            <div class="col-md-4 d-flex align-items-center gap-4">
+                                <label for="validateCreateddate" class="form-label col-md-4">Created On:</label>
+                                <input type="text" class="form-control" id="validateCreateddate" name="createdDate"
+                                    value="{{ now()->format('Y-m-d') }}" readonly>
+                            </div>
+
+                            <div class="col-md-4 d-flex align-items-center gap-2">
+
+
+                                <label for="pointSystemDropdown" class="me-2">Type:</label>
+                                <select class="form-select" id="pointSystemDropdown" data-bs-toggle="dropdown"
+                                    aria-haspopup="true" aria-expanded="false" style="width: 200px;" required
+                                    name="type">
+                                    <option value="1" {{ $record->type == 1 ? 'selected' : '' }}>MERIT</option>
+                                    <option value="0" {{ $record->type == 0 ? 'selected' : '' }}>DEMERIT</option>
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-4 d-flex p-3 align-items-center gap-4">
+                                <label for="engineers" class="form-label">Who:</label>
+                                <input name="engineer" id="" class="form-control" value="{{ $record->engineer }}">
+                            </div>
+
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="form-group d-flex gap-2">
+                                        <label for="detailsTextarea"> Details:</label>
+                                        <textarea type="text" name="details" class="form-control custom-box-size " id="detailsTextarea" value="">{{ $record->details }} </textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body-radio">
+                            <label for="pointSystemradiobutn" class="pointSystemradiobutn">Severity:</label>
+                            <div class="card-body-custom">
+                                <div class="card-body-custom2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="severity" id="level1radio"
+                                            value="1" onclick="updatePoints(1, 50)"
+                                            {{ $record->points == 1 ? 'checked' : '' }}>
+                                        <label class="form-check-label" for="level1radio">
+                                            Level 1
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="severity" id="level2radio"
+                                            value="2" onclick="updatePoints(2, 100)"
+                                            {{ $record->points == 2 ? 'checked' : '' }}>
+                                        <label class="form-check-label" for="level2radio">
+                                            Level 2
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="severity" id="level3radio"
+                                            value="3" onclick="updatePoints(3, 150)"
+                                            {{ $record->points == 3 ? 'checked' : '' }}>
+                                        <label class="form-check-label" for="level3radio">
+                                            Level 3
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="severity" id="level4radio"
+                                            value="4" onclick="updatePoints(4, 200)"
+                                            {{ $record->points == 4 ? 'checked' : '' }}>
+                                        <label class="form-check-label" for="level4radio">
+                                            Level 4
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="card-body-custom2">
+                                    <div class="textradiobtn">
+                                        <h1 class="text-style" id="pointsDisplay1">({{ $record->points }}.00) points</h1>
+                                        <h1 class="text-style" id="pointsDisplay2">({{ $record->amount }}.00) amount</h1>
+                                        <input type="hidden" id="hiddenSeverity" name="points"
+                                            value="{{ $record->points }}">
+                                        <input type="hidden" id="hiddenPoints" name="amount"
+                                            value="{{ $record->amount }}">
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="card-body custom-def col-md">
+                                <div class="row">
+                                    <div class="form-group d-flex gap-2">
+                                        <label for="defenseTextarea"> Defense:</label>
+                                        <textarea type="text" name="defense" class="form-control custom-box-size" value=""> {{ $record->defense }}</textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div>
+                            <div class="col-md-4 d-flex align-items-center gap-2" style="margin-top: 2%;">
+                                <label for="statusvalidation" class="form-label">Status:</label>
+                                <h1 style="font-size: 15px; font-weight: bold;">{{ $record->status }}</h1>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
             </div>
-            <div class="card-body">
-                <form id="editform" action="{{ route('tab-point-system.editMeritDemerit', ['id' => $record->id]) }}"
-                    method="POST" onsubmit="return false;">
-                    @csrf
+            <div class="row mt-3 justify-content-center d-flex gap-5">
 
+                <a href="{{ route('tab-point-system.index') }}" class="btn btn-danger col-md-1" id="cancel"
+                    type="button">Cancel</a>
 
-                    <div class="row">
-                        <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="validationServer10" class="form-label">Author:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="{{ Auth::user()->name }}" required readonly>
-                        </div>
+                <button class="btn btn-primary col-md-1" id="edit-merit" type="button">Edit</button>
 
-                        <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="validationServer12" class="form-label">Created On:</label>
-                            <input type="text" class="form-control" id="validationServer12"
-                                value="{{ now()->format('Y-m-d') }}" required readonly>
-                        </div>
+                <button class="btn btn-success col-md-1" id="save-merit" type="submit" disabled>Save</button>
 
-                        <div class="col-md-4 d-flex align-items-center gap-2">
-
-
-                            <label for="pointSystemDropdown" class="me-2">Type:</label>
-                            <select class="form-select" id="pointSystemDropdown" data-bs-toggle="dropdown"
-                                aria-haspopup="true" aria-expanded="false" style="width: 200px;">
-                                <option value="Merit" {{ $record->type == 1 ? 'selected' : '' }}>MERIT</option>
-                                <option value="Demerit" {{ $record->type == 0 ? 'selected' : '' }}>DEMERIT</option>
-                            </select>
-
-                        </div>
-
-                        <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="engineers" class="form-label">Who:</label>
-                            <input name="engineers" class="form-control" value="{{ $record->engineer }}" multiple>
-                        </div>
-
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="form-group">
-                                    <label for="exampleFormControlTextarea1"> Details:</label>
-                                    <input type="text" name="details" class="form-control "
-                                        value="{{ $record->details }}">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-body-radio">
-                        <label for="pointSystemradiobutn" class="pointSystemradiobutn">Severity:</label>
-                        <div class="card-body-custom">
-                            <div class="card-body-custom2">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="radio" name="levels" id="exampleRadios1"
-                                        value="option1" onclick="updatePoints(1, 50)"
-                                        {{ $record->points == 1 ? 'checked' : '' }}>
-                                    <label class="form-check-label" for="exampleRadios1">
-                                        Level 1
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="radio" name="levels" id="exampleRadios2"
-                                        value="option2" onclick="updatePoints(2, 100)"
-                                        {{ $record->points == 2 ? 'checked' : '' }}>
-                                    <label class="form-check-label" for="exampleRadios2">
-                                        Level 2
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="radio" name="levels" id="exampleRadios3"
-                                        value="option3" onclick="updatePoints(3, 150)"
-                                        {{ $record->points == 3 ? 'checked' : '' }}>
-                                    <label class="form-check-label" for="exampleRadios3">
-                                        Level 3
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="radio" name="levels" id="exampleRadios4"
-                                        value="option4" onclick="updatePoints(4, 200)"
-                                        {{ $record->points == 4 ? 'checked' : '' }}>
-                                    <label class="form-check-label" for="exampleRadios4">
-                                        Level 4
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="card-body-custom2">
-                                <div class="textradiobtn">
-                                    <h1 class="text-style" id="pointsDisplay1">({{ $record->points }}.00) points</h1>
-                                    <h1 class="text-style" id="pointsDisplay2">({{ $record->amount }}.00) amount</h1>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="form-group">
-                                    <label for="exampleFormControlTextarea1"> Defense:</label>
-                                    <input type="text" name="defense" class="form-control custom-textarea"
-                                        value={{ $record->defense }}>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-
-                    <div>
-                        <div class="col-md-4 d-flex align-items-center gap-2" style="margin-top: 2%;">
-                            <label for="validationServer10" class="form-label">Status:</label>
-                            <h1 style="font-size: 15px; font-weight: bold;">{{ $record->status }}</h1>
-                        </div>
-                    </div>
-
-                    <div class="row mt-3 cancel justify-content-center d-flex gap-2">
-
-                        <button class="btn btn-danger" style="width: fit-content" id="cancel"
-                            type="button">Cancel</button>
-
-                        <button class="btn btn-primary" style="width: fit-content" id="edit-merit"
-                            type="button">Edit</button>
-
-                        <button class="btn btn-primary" style="width: fit-content" id="save-merit" type="submit"
-                            target="" disabled>Save</button>
-
-                    </div>
-                </form>
             </div>
+        </form>
 
-        </div>
 
     </div>
     <!-- Include jQuery before other scripts -->
