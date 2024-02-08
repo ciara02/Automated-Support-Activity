@@ -21,30 +21,40 @@ class PointSystemController extends Controller
 
     public function searchSystem(Request $request)
     {
+        // Retrieve the selected value for TYPE dropdown from the form submission
+        $selectedType = $request->input('meritdemeritDropdown');
+
+        // Store the selected value for TYPE in the session
+        session(['selectedType' => $selectedType]);
+
+        // Retrieve the selected value for Approval dropdown from the form submission
+        $selectedApproval = $request->input('approvalDropdown');
+
+        // Store the selected value for Approval in the session
+        session(['selectedApproval' => $selectedApproval]);
+
         $data = tbl_pointSystem::select('*');
 
         // Filter based on meritdemeritDropdown
-        $meritdemeritValue = $request->input('meritdemeritDropdown');
-        if ($meritdemeritValue !== null) {
-            $data->where('type', $meritdemeritValue);
+        if ($selectedType !== null) {
+            $data->where('type', $selectedType);
         }
 
         // Filter based on approvalDropdown
-        $approvalValue = $request->input('approvalDropdown');
-        if ($approvalValue !== null) {
-            if ($approvalValue == 'For Approval') {
+        if ($selectedApproval !== null) {
+            if ($selectedApproval == 'For Approval') {
                 $data->where('status', 'For Approval');
-            } elseif ($approvalValue == 'Approved') {
+            } elseif ($selectedApproval == 'Approved') {
                 $data->where('status', 'Approved');
             }
         }
 
         // Fetch the filtered data
         $records = $data->get();
-        Log::info($data->toSql()); // Log the SQL query
 
         return view('tab-point-system.merit-demerit', compact('records'));
     }
+
 
 
     public function create()
