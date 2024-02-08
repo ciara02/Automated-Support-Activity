@@ -1,0 +1,193 @@
+@extends('layouts.base')
+@section('content')
+    <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <div class="container">
+        <p class="title">Implementation</p>
+
+        <form action="#" >
+            <div class="card">
+                <div class="card-header">
+                    Add Project/Opportunity
+                </div>
+    
+                <div class="card-body">
+                    <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="projectCode" class="form-label">Project Code:</label>
+                            <input type="text" name="projectCode" id="projectCode" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <div class="col-md-6 d-flex align-items-center gap-2">
+                                <label for="projectPeriodFrom" class="form-label">Project Period:</label>
+                                <input type="date" name="projectPeriodFrom" id="projectPeriodFrom" class="form-control">
+                            </div>
+                            <div class="col-md-6 d-flex align-items-center gap-2">
+                                <label for="projectPeriodTo" class="form-label">To:</label>
+                                <input type="date" name="projectPeriodTo" id="projectPeriodTo" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="projectType" class="form-label">Project Types:</label>
+                            <input type="text" name="projectType" id="projectType" class="form-control">
+                        </div>
+    
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="productName" class="form-label">Project Name:</label>
+                            <input type="text" name="productName" id="productName" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="serviceCategory" class="form-label">Service Category:</label>
+                            <input type="text" name="serviceCategory" id="serviceCategory" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="projectManager" class="form-label">Project Manager:</label>
+                            <input type="text" name="projectManager" id="projectManager" class="form-control">
+                        </div>
+    
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="productTypes" class="form-label">Product Type:</label>
+                            <input type="text" name="productTypes" id="productTypes" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="addMember" class="form-label">Add Member:</label>
+                            <select class="form-control" id="engineers" name="engineers" multiple="multiple" required></select>
+                        </div>
+                    </div>
+                    
+                    <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="businessUnit" class="form-label">Business Unit:</label>
+                            <input type="text" name="businessUnit" id="businessUnit" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="or" class="form-label">OR:</label>
+                            <input type="text" name="or" id="or" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="inv" class="form-label">INV:</label>
+                            <input type="text" name="inv" id="inv" class="form-control">
+                        </div>
+    
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="productLine" class="form-label">Product Line:</label>
+                            <input type="text" name="productLine" id="productLine" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="mbs" class="form-label">MBS:</label>
+                            <input type="text" name="mbs" id="mbs" class="form-control">
+                        </div>
+                    </div>
+    
+                    <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="projectMandays" class="form-label">Project Manday/s:</label>
+                            <input type="text" name="projectMandays" id="projectMandays" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="projectAmountGross" class="form-label">Project Amount (Gross):</label>
+                            <input type="text" name="projectAmountGross" id="projectAmountGross" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="poNumber" class="form-label">PO #:</label>
+                            <input type="text" name="poNumber" id="poNumber" class="form-control">
+                        </div>
+    
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="perMondayCost" class="form-label">Per Monday's Cost:</label>
+                            <input type="text" name="perMondayCost" id="perMondayCost" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="projectAmountNet" class="form-label">Project Amount (Net):</label>
+                            <input type="text" name="projectAmountNet" id="projectAmountNet" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="soNumber" class="form-label">SO #:</label>
+                            <input type="text" name="soNumber" id="soNumber" class="form-control">
+                        </div>
+    
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="mondayUsed" class="form-label">Monday/s Used:</label>
+                            <input type="text" name="mondayUsed" id="mondayUsed" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="cashAdvance" class="form-label">Cash Advance:</label>
+                            <input type="text" name="cashAdvance" id="cashAdvance" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="ftNumber" class="form-label">FT #:</label>
+                            <input type="text" name="ftNumber" id="ftNumber" class="form-control">
+                        </div>
+                    </div>
+    
+                    <div class="mb-3" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
+                        <div class="form-group">
+                            <label for="specialInstruction">Special Instruction:</label>
+                            <textarea class="form-control" name="specialInstruction" id="specialInstruction" rows="3"></textarea>
+                        </div>
+                    </div>
+    
+                    <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="resellers" class="form-label">Resellers:</label>
+                            <input type="text" name="resellers" id="resellers" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="resellers Contact" class="form-label">Resellers Contact:</label>
+                            <input type="text" name="resellers Contact" id="resellers Contact" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="resellerPhoneEmail" class="form-label">Phone/Email:</label>
+                            <input type="text" name="resellerPhoneEmail" id="resellerPhoneEmail" class="form-control">
+                        </div>
+                    </div>
+    
+                    <div class="row">
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="endUser" class="form-label">End User:</label>
+                            <input type="text" name="endUser" id="endUser" class="form-control" placeholder="MSI if Internal Project">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="endUserContactNumber" class="form-label">End User Contact #:</label>
+                            <input type="text" name="endUserContactNumber" id="endUserContactNumber" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="endUserPhoneEmail" class="form-label">Phone/Email:</label>
+                            <input type="text" name="endUserPhoneEmail" id="endUserPhoneEmail" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="endUserLocation" class="form-label">Phone/Email:</label>
+                            <input type="text" name="endUserLocation" id="endUserLocation" class="form-control">
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="row mt-3">
+                <div class="col-md-4">
+                    <label for="implementationSupportingDocument" class="form-label">Attach Supporting Documents Here:</label>
+                    <input class="form-control" type="file" name="implementationSupportingDocument" id="implementationSupportingDocument" multiple>
+                </div>
+            </div>
+    
+            <div class="row mt-3 cancel justify-content-center d-flex gap-2">
+                <button class="btn btn-danger" style="width: fit-content" type="submit">Cancel</button>
+                <button class="btn btn-primary" style="width: fit-content" id="save" type="submit">Submit form</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Include jQuery before other scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+
+    <!-- Include DataTables JavaScript -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+
+    <!-- Include DataTables Bootstrap 5 Integration -->
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script src="{{ asset('assets/tab-isupport-service/script.js') }}"></script>
+@endsection

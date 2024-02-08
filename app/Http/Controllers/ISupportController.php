@@ -96,4 +96,9 @@ class ISupportController extends Controller
 
         return view('tab-isupport-service.maintenance-agreement.index', compact('implementationProjects'));
     }
+
+    public function maintenanceAgreementCreate()
+    {
+        return view('tab-isupport-service.maintenance-agreement.create');
+    }
 }
