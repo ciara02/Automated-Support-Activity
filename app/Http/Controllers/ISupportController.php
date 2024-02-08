@@ -88,4 +88,12 @@ class ISupportController extends Controller
 
         return response()->json(['data' => $engineers]);
     }
+
+    // MAINTENANCE AGREEMENT
+    public function maintenanceAgreementIndex()
+    {
+        $implementationProjects = $this->fetchImplementationProjects();
+
+        return view('tab-isupport-service.maintenance-agreement.index', compact('implementationProjects'));
+    }
 }
