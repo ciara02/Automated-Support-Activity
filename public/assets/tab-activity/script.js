@@ -340,7 +340,7 @@ $(document).ready(function () {
 
     // Fetch project data dynamically using AJAX
     $.ajax({
-      url: '/getprojectname', // Replace with your Laravel route
+      url: '/tab-activity/create-activity/getProjectName', // Replace with your Laravel route
       method: 'GET',
       data: { projectType: projectType },
       success: function (response) {
@@ -377,7 +377,7 @@ $(document).ready(function () {
 
     // Fetch project data dynamically using AJAX
     $.ajax({
-      url: '/getprojectname', 
+      url: '/tab-activity/create-activity/getProjectName', 
       method: 'GET',
       data: { projectType: projectType },
       success: function (response) {
