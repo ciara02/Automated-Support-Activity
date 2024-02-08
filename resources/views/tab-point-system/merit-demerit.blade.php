@@ -48,7 +48,7 @@
                         name="searchSystem" class="btn btn-outline-secondary btn-md icon-input"><i
                             class="bi bi-arrow-clockwise"></i></a>
                     <button type="submit" class="btn btn-outline-secondary  btn-md icon-input">
-                        <i class="bi bi-funnel"></i> FILTER
+                        <i class="bi bi-funnel-fill"></i> FILTER
                     </button>
                 </div>
             </div>

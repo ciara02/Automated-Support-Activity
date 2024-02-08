@@ -17,10 +17,29 @@
     <div class="pscontainer p-5">
 
         <p class="title">CERTIFICATIONS</p>
+        <div class="row d-flex flex-row justify-content-center align-items-center">
+            <form id="" method="get" enctype="multipart/form-data" action="">
+                <div class="row d-flex flex-row justify-content-center align-items-center">
+                    <div class="col-2 d-flex p-1 align-items-center ">
+                        <select class="form-select form-select mb-2 text-center" id="meritdemeritDropdown"
+                            aria-haspopup="true" aria-expanded="false" style="width: 250px;" name="meritdemeritDropdown">
+                            <option value="" selected disabled>PER INCENTIVE STATUS</option>
+                            <option value="">PER ENGINEER</option>
+                            <option value="">PER PRODUCT LINE</option>
+                        </select>
+                    </div>
 
+                    <div class="col-2 p-1 mb-2">
+                        <a href="" type="button" id="removeButton" value="Remove" name="searchSystem"
+                            class="btn btn-outline-secondary btn-md icon-input"><i class="bi bi-arrow-clockwise"></i></a>
+                        <button type="submit" class="btn btn-outline-secondary  btn-md icon-input">
+                            <i class="bi bi-funnel-fill"></i> FILTER
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
         <div class="certification-table-btn">
-
-
         </div>
 
         <div class="table-responsive">
