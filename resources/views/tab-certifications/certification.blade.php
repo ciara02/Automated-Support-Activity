@@ -69,7 +69,7 @@
                             <tr>
                                 <td></td>
                                 <td>{{ $incentive->ar_activityDate }}</td>
-                                <td></td>
+                                <td>{{ $incentive->engr_name }}</td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
