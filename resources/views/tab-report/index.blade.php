@@ -239,7 +239,7 @@
 
 
         <div class="table-responsive">
-            <table id="datatable2" class="table table-striped" style="width:100%">
+            <table id="project-table" class="table table-striped" style="width:100%" data-last-loaded-index="{{ $lastLoadedIndex ?? 0 }}">
 
                 <thead>
                     <tr>
@@ -263,7 +263,6 @@
                         <th>End User</th>
                         <th>Project Manday</th>
                         <th>Financial Status</th>
-                        <th>Total Mandays</th>
                         <th>Doer & Engineers</th>
                         <th>Project Sign Off</th>
                         <th>Special Instruction</th>
@@ -293,18 +292,14 @@
                                 <td>{{ $project->reseller }}</td>
                                 <td>{{ $project->endUser }}</td>
                                 <td>{{ $project->manday }}</td>
-                                <td>{{ optional($project->financial_status)->payment_status }}</td>
-                                <td>{{ number_format($project->totalMandays, 2) }}</td>
+                                <td>{{ optional($project->financial_status)->payment_status }}</td>            
                                 <td>
-                                    @foreach ($project->stored_values as $storedValue)
-                                        {{ $storedValue['engName'] }} - 
-                                        @foreach ($project->engProjData->where('engr_name', $storedValue['engName'])->unique('Eng_mandays') as $uniqueEngManday)
-                                            {{number_format( $uniqueEngManday->Eng_mandays , 4) }}<br><br>
-                                        @endforeach
-                                    @endforeach
+                                    @if ($project->doer_engineers && $project->doer_engineers->isNotEmpty())
+                                    {!! implode('<br><br>', $project->doer_engineers->pluck('eng_name')->toArray()) !!}
+                                    @else
+                                        No Doers/Engineers
+                                    @endif
                                 </td>
-                                
-
                                 <td>{{ $project->signoff }}</td>
                                 <td>{!! nl2br($project->special_instruction) !!}</td>
                             </tr>
@@ -315,11 +310,7 @@
 
             </table>
         </div>
-
-        
-        <div class="row mt-4  cancel justify-content-start d-flex gap-2 mb-3">
-            <a class="btn btn-success" href="{{ route('tab-report.get_reports_data') }}" style="width: fit-content" role="button">Load More</a>
-        </div>
+    </div>
 
     </div>
 

@@ -1,9 +1,10 @@
 
 $(document).ready( function () {
-    $('#datatable2').DataTable({
+    $('#project-table').DataTable({
         scrollX: true,     
     });
   });
+
 
  // /////////////////////// -- Report Analysis -- //////////////////////
 
@@ -23,7 +24,5 @@ $(document).ready( function () {
     });
   });
 
-
-  
 
 

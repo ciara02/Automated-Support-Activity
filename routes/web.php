@@ -55,7 +55,5 @@ Route::get('/tab-isupport-service/project-sign-off/print', [ISupportController::
 // REPORT (TAB)
 Route::get('/tab-report/index', [ReportController::class, 'index'])->name('tab-report.index');
 
-Route::get('/tab-report/get_reports_data', [ReportController::class, 'get_reports_data'])->name('tab-report.get_reports_data');
-
 // Certification
 Route::get('/tab-certifications/certifications', [CertificationController::class, 'index'])->name('tab-certifications.certification');
