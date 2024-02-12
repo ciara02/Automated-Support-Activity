@@ -76,18 +76,19 @@
                                 <td>{{ $incentive->type_name }}</td>
                                 <td>{{ $incentive->exam_name }}</td>
                                 <td>{{ $incentive->incDetails_name }}</td>
-                                <td></td>
+                                <td>
+                                    {{ empty($incentive->ar_incAmount) ? 0 : $incentive->ar_incAmount }}
+
+                                </td>
                                 <td style="height: 50px; white-space: pre-wrap;"> {{ $incentive->ProductLine }}</td>
                                 <td style="width: 10%; max-width: 100px; white-space: normal;">{{ $incentive->ar_title }}
                                 </td>
                                 <td style="width: 10%;">{{ $incentive->ar_examName }}</td>
                                 <td>{{ $incentive->ar_score }}</td>
                                 <td>
-                                    @if ($incentive->ar_takeStatus < 2)
-                                        {{ $incentive->ar_takeStatus }} take
-                                    @elseif ($incentive->ar_takeStatus > 1)
-                                        {{ $incentive->ar_takeStatus }} takes
-                                    @endif
+                                    {{ $incentive->ar_takeStatus }}
+                                    {{ $incentive->ar_takeStatus == 1 ? 'take' : 'takes' }}
+
                                 </td>
 
                             </tr>

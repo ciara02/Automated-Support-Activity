@@ -25,6 +25,7 @@ class CertificationController extends Controller
             'ar_incStatus',
             'engr_ar_id',
             'ProductLine',
+            'ar_incAmount'
 
         )
             ->leftJoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
