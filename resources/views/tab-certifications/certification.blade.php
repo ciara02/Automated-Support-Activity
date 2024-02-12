@@ -73,7 +73,7 @@
                                 <td>{{ $incentive->type_name }}</td>
                                 <td>{{ $incentive->exam_name }}</td>
                                 <td>{{ $incentive->ar_title }}</td>
-                                <td></td>
+                                <td>{{ $incentive->ar_examName }}</td>
                                 <td></td>
                                 <td></td>
                                 <td></td>

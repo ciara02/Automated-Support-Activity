@@ -16,7 +16,7 @@ class CertificationController extends Controller
             'ar_examType',
             'engr_name',
             'ar_title',
-            'exam_name',
+            'ar_examName',
             'type_name',
             'ar_score',
             'ar_takeStatus',
