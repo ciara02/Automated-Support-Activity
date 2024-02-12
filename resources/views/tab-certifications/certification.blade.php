@@ -43,22 +43,24 @@
         </div>
 
         <div class="table-responsive">
-            <table id="certificationTable" class="cell-border table table-striped " style="width:100%; overflow-x: auto;">
+            <table id="certificationTable" class="cell-border table table-striped "style="max-width: 100px">
                 <thead>
                     <tr>
+                        <th style="width:10%">Release Status</th>
                         <th style="width:10%">Incentive Status</th>
                         <th style="width:10%">Date</th>
                         <th style="width:10%">Engineer</th>
                         <th style="width:10%">Type</th>
                         <th style="width:10%">Exam Type</th>
-                        <th>Title</th>
-                        <th style="width:10%">Exam Code</th>
-                        <th>Score</th>
-                        <th>Takes</th>
-                        <th style="width:10%">Product Line</th>
                         <th style="width:10%">Incentive Details</th>
                         <th>Amount</th>
-                        <th style="width:10%">Incentive Status</th>
+                        <th style="width:10%">Product Line</th>
+                        <th>Title</th>
+                        <th> Exam Code</th>
+                        <th>Score</th>
+                        <th>Takes</th>
+
+
 
                     </tr>
                 </thead>
@@ -68,12 +70,17 @@
                         @foreach ($incentives as $incentive)
                             <tr>
                                 <td></td>
+                                <td></td>
                                 <td>{{ $incentive->ar_activityDate }}</td>
                                 <td>{{ $incentive->engr_name }}</td>
                                 <td>{{ $incentive->type_name }}</td>
                                 <td>{{ $incentive->exam_name }}</td>
-                                <td>{{ $incentive->ar_title }}</td>
-                                <td>{{ $incentive->ar_examName }}</td>
+                                <td></td>
+                                <td></td>
+                                <td style="height: 50px; white-space: pre-wrap;"> {{ $incentive->ProductLine }}</td>
+                                <td style="width: 10%; max-width: 100px; white-space: normal;">{{ $incentive->ar_title }}
+                                </td>
+                                <td style="width: 10%;">{{ $incentive->ar_examName }}</td>
                                 <td>{{ $incentive->ar_score }}</td>
                                 <td>
                                     @if ($incentive->ar_takeStatus < 2)
@@ -82,10 +89,6 @@
                                         {{ $incentive->ar_takeStatus }} takes
                                     @endif
                                 </td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
 
                             </tr>
                         @endforeach
