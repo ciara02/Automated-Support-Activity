@@ -21,7 +21,7 @@ class CertificationController extends Controller
             'type_name',
             'ar_score',
             'ar_takeStatus',
-            'ar_incDetails',
+            'incDetails_name',
             'ar_incStatus',
             'engr_ar_id',
             'ProductLine',
@@ -31,6 +31,7 @@ class CertificationController extends Controller
             ->leftJoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
             ->leftJoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id ')
             ->leftJoin('tbl_exam_list', 'tbl_activityReport.ar_examType', '=', 'tbl_exam_list.exam_id ')
+            ->leftJoin('tbl_incentives_details', 'tbl_activityReport.ar_incDetails', '=', 'tbl_incentives_details.incDetails_id ')
             ->where('ar_activityType', 33)
             ->orWhere('ar_activityType', 34)
             ->orderByRaw('YEAR(tbl_activityReport.ar_activityDate) DESC, 
@@ -39,7 +40,7 @@ class CertificationController extends Controller
             DAY(tbl_activityReport.ar_activityDate) DESC')
             ->get();
 
-        // Process the incentives data to merge product lines for the same date and name
+
         // Process the incentives data to merge product lines for the same date and name
         $processedIncentives = [];
         foreach ($incentives as $incentive) {

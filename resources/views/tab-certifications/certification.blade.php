@@ -43,7 +43,7 @@
         </div>
 
         <div class="table-responsive">
-            <table id="certificationTable" class="cell-border table table-striped "style="max-width: 100px">
+            <table id="certificationTable" class="cell-border table table-striped "style="max-width: 100px;">
                 <thead>
                     <tr>
                         <th style="width:10%">Release Status</th>
@@ -52,11 +52,11 @@
                         <th style="width:10%">Engineer</th>
                         <th style="width:10%">Type</th>
                         <th style="width:10%">Exam Type</th>
-                        <th style="width:10%">Incentive Details</th>
+                        <th>Incentive Details</th>
                         <th>Amount</th>
                         <th style="width:10%">Product Line</th>
                         <th>Title</th>
-                        <th> Exam Code</th>
+                        <th>Exam Code</th>
                         <th>Score</th>
                         <th>Takes</th>
 
@@ -75,7 +75,7 @@
                                 <td>{{ $incentive->engr_name }}</td>
                                 <td>{{ $incentive->type_name }}</td>
                                 <td>{{ $incentive->exam_name }}</td>
-                                <td></td>
+                                <td>{{ $incentive->incDetails_name }}</td>
                                 <td></td>
                                 <td style="height: 50px; white-space: pre-wrap;"> {{ $incentive->ProductLine }}</td>
                                 <td style="width: 10%; max-width: 100px; white-space: normal;">{{ $incentive->ar_title }}
