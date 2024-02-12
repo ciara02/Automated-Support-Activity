@@ -50,7 +50,7 @@
             Quick Add Project/Opportunity
         </button>
 
-        <!-- Modal -->
+        <!-- Add Quick Activity Modal -->
         <div class="modal fade" id="add_quick_activity" tabindex="-1" aria-labelledby="add_quick_activity"
             aria-hidden="true">
             <div class="modal-dialog  modal-xl">
@@ -229,6 +229,45 @@
             </div>
         </div>
 
+        <!-- Click DataTable Row Modal -->
+        <div class="modal fade" id="edit_datatable_row" tabindex="-1" aria-labelledby="edit_datatable_row"
+            aria-hidden="true">
+            <div class="modal-dialog  modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="edit_datatable_row"> Project/Opportunity Form</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="card" id="quick_addActivity">
+                            <div class="card-header">
+                                Edit Project
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4 align-items-center gap-2 mb-2">
+                                        <label for="project_code" class="form-label">Project Code</label>
+                                        <input type="text" class="form-control" id="project_code" value=""
+                                            required>
+                                    </div>
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="project_name" class="form-label">Project Name:</label>
+                                        <input type="text" class="form-control" id="project_name" value=""
+                                            required readonly>
+                                    </div>
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="validationServer10" class="form-label">Date Filed:</label>
+                                        <input type="date" class="form-control" id="date_filed" value=""
+                                            required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="row mt-4  cancel justify-content-start d-flex gap-2 mb-3">
             <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a>
             <a class="btn btn-success" href="#" style="width: fit-content" role="button">Excel</a>
@@ -239,7 +278,7 @@
 
 
         <div class="table-responsive">
-            <table id="project-table" class="table table-striped" style="width:100%" data-last-loaded-index="{{ $lastLoadedIndex ?? 0 }}">
+            <table id="project-table" class="table table-striped" style="width:100%">
 
                 <thead>
                     <tr>
@@ -292,10 +331,10 @@
                                 <td>{{ $project->reseller }}</td>
                                 <td>{{ $project->endUser }}</td>
                                 <td>{{ $project->manday }}</td>
-                                <td>{{ optional($project->financial_status)->payment_status }}</td>            
+                                <td>{{ optional($project->financial_status)->payment_status }}</td>
                                 <td>
                                     @if ($project->doer_engineers && $project->doer_engineers->isNotEmpty())
-                                    {!! implode('<br><br>', $project->doer_engineers->pluck('eng_name')->toArray()) !!}
+                                        {!! implode('<br><br>', $project->doer_engineers->pluck('eng_name')->toArray()) !!}
                                     @else
                                         No Doers/Engineers
                                     @endif
