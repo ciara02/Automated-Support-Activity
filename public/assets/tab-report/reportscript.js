@@ -1,13 +1,20 @@
-
+ // /////////////////////// -- Calling DataTable -- //////////////////////
 $(document).ready( function () {
     $('#project-table').DataTable({
         scrollX: true,     
     });
   });
 
+ // /////////////////////// -- Clickable Datatable -- //////////////////////
+  $(document).ready(function() {
+    $('#project-table').DataTable();
 
- // /////////////////////// -- Report Analysis -- //////////////////////
-
+    $('#project-table tbody').on('click', 'tr', function() {
+      var rowIndex = $(this).index();
+      var cellContent = $(this).find('td:eq(1)').text();
+      alert("Row Index: " + rowIndex +"\n"+ "Project Name: " + cellContent);
+    });
+});
  //////////////////////////Enable/Disable New Project/Opportunity Button/////////////////////////////
 
  $(document).ready(function() {
