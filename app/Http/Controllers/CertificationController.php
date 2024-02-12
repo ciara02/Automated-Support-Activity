@@ -22,7 +22,7 @@ class CertificationController extends Controller
             'ar_score',
             'ar_takeStatus',
             'incDetails_name',
-            'ar_incStatus',
+            'incStatus_name',
             'engr_ar_id',
             'ProductLine',
             'ar_incAmount'
@@ -33,6 +33,7 @@ class CertificationController extends Controller
             ->leftJoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id ')
             ->leftJoin('tbl_exam_list', 'tbl_activityReport.ar_examType', '=', 'tbl_exam_list.exam_id ')
             ->leftJoin('tbl_incentives_details', 'tbl_activityReport.ar_incDetails', '=', 'tbl_incentives_details.incDetails_id ')
+            ->leftJoin('tbl_incentives_status', 'tbl_activityReport.ar_incStatus', '=', 'tbl_incentives_status.incStatus_id ')
             ->where('ar_activityType', 33)
             ->orWhere('ar_activityType', 34)
             ->orderByRaw('YEAR(tbl_activityReport.ar_activityDate) DESC, 
