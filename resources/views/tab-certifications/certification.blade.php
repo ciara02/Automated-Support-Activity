@@ -75,7 +75,13 @@
                                 <td>{{ $incentive->ar_title }}</td>
                                 <td>{{ $incentive->ar_examName }}</td>
                                 <td>{{ $incentive->ar_score }}</td>
-                                <td></td>
+                                <td>
+                                    @if ($incentive->ar_takeStatus < 2)
+                                        {{ $incentive->ar_takeStatus }} take
+                                    @elseif ($incentive->ar_takeStatus > 1)
+                                        {{ $incentive->ar_takeStatus }} takes
+                                    @endif
+                                </td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
