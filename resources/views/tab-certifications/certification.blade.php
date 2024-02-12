@@ -50,12 +50,12 @@
                         <th style="width:10%">Date</th>
                         <th style="width:10%">Engineer</th>
                         <th style="width:10%">Type</th>
-                        <th style="width:10%">Product Line</th>
+                        <th style="width:10%">Exam Type</th>
                         <th>Title</th>
                         <th style="width:10%">Exam Code</th>
                         <th>Score</th>
                         <th>Takes</th>
-                        <th style="width:10%">Exam Type</th>
+                        <th style="width:10%">Product Line</th>
                         <th style="width:10%">Incentive Details</th>
                         <th>Amount</th>
                         <th style="width:10%">Incentive Status</th>
@@ -71,7 +71,7 @@
                                 <td>{{ $incentive->ar_activityDate }}</td>
                                 <td>{{ $incentive->engr_name }}</td>
                                 <td>{{ $incentive->type_name }}</td>
-                                <td></td>
+                                <td>{{ $incentive->exam_name }}</td>
                                 <td></td>
                                 <td></td>
                                 <td></td>

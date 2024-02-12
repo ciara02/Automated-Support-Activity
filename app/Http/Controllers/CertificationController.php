@@ -16,17 +16,19 @@ class CertificationController extends Controller
             'ar_examType',
             'engr_name',
             'ar_title',
-            'ar_examName',
+            'exam_name',
             'type_name',
             'ar_score',
             'ar_takeStatus',
             'ar_incDetails',
             'ar_incStatus',
-            'engr_ar_id'
+            'engr_ar_id',
+
         )
             ->leftJoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
             ->leftJoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
             ->leftJoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id ')
+            ->leftJoin('tbl_exam_list', 'tbl_activityReport.ar_examType', '=', 'tbl_exam_list.exam_id ')
             ->where('ar_activityType', 33)
             ->orWhere('ar_activityType', 34)
             ->orderByRaw('YEAR(tbl_activityReport.ar_activityDate) DESC, 
