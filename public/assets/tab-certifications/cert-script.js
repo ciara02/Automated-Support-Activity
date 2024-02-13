@@ -7,4 +7,8 @@ $(document).ready(function () {
        scrollCollapse: true,
        fixedColumns: true,
    });
+
+   $(document).on('click', '.clickable-row', function () {
+    window.location = $(this).data("href");
+});
 });

@@ -68,7 +68,7 @@
 
                     @if (isset($incentives))
                         @foreach ($incentives as $incentive)
-                            <tr>
+                            <tr class="clickable-row" data-href="">
                                 <td></td>
                                 <td>{{ $incentive->incStatus_name }}</td>
                                 <td>{{ $incentive->ar_activityDate }}</td>
