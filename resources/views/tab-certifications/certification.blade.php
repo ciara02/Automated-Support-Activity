@@ -14,7 +14,7 @@
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/tab-certifications/certification.css') }}" rel="stylesheet">
 
-    <div class="pscontainer p-5">
+    <div class="cert-container p-5">
 
         <p class="title">CERTIFICATIONS</p>
         <div class="row d-flex flex-row justify-content-center align-items-center">
@@ -40,6 +40,65 @@
             </form>
         </div>
         <div class="certification-table-btn">
+            <div class="table-responsive">
+                <table id="certificationTable" class="cell-border table table-striped "style="max-width: 100px;">
+                    <thead>
+                        <tr>
+                            <th style="width:10%">Release Status</th>
+                            <th style="width:10%">Incentive Status</th>
+                            <th style="width:10%">Date</th>
+                            <th style="width:10%">Engineer</th>
+                            <th style="width:10%">Type</th>
+                            <th style="width:10%">Exam Type</th>
+                            <th>Incentive Details</th>
+                            <th>Amount</th>
+                            <th style="width:10%">Product Line</th>
+                            <th>Title</th>
+                            <th>Exam Code</th>
+                            <th>Score</th>
+                            <th>Takes</th>
+
+
+
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        @if (isset($incentives))
+                            @foreach ($incentives as $incentive)
+                                <tr class="clickable-row" data-toggle="modal"
+                                    data-target="#certificationModal{{ $incentive->id }}">
+                                    <td></td>
+                                    <td>{{ $incentive->incStatus_name }}</td>
+                                    <td>{{ $incentive->ar_activityDate }}</td>
+                                    <td>{{ $incentive->engr_name }}</td>
+                                    <td>{{ $incentive->type_name }}</td>
+                                    <td>{{ $incentive->exam_name }}</td>
+                                    <td>{{ $incentive->incDetails_name }}</td>
+                                    <td>
+                                        {{ empty($incentive->ar_incAmount) ? 0 : $incentive->ar_incAmount }}
+
+                                    </td>
+                                    <td style="height: 50px; white-space: pre-wrap;"> {{ $incentive->ProductLine }}</td>
+                                    <td style="width: 10%; max-width: 100px; white-space: normal;">
+                                        {{ $incentive->ar_title }}
+                                    </td>
+                                    <td style="width: 10%;">{{ $incentive->ar_examName }}</td>
+                                    <td>{{ $incentive->ar_score }}</td>
+                                    <td>
+                                        {{ $incentive->ar_takeStatus }}
+                                        {{ $incentive->ar_takeStatus == 1 ? 'take' : 'takes' }}
+
+                                    </td>
+
+                                </tr>
+                            @endforeach
+                        @endif
+
+
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <!-- Modal -->
@@ -352,69 +411,8 @@
                 </form>
             </div>
         </div>
+
     </div>
-
-    <div class="table-responsive">
-        <table id="certificationTable" class="cell-border table table-striped "style="max-width: 100px;">
-            <thead>
-                <tr>
-                    <th style="width:10%">Release Status</th>
-                    <th style="width:10%">Incentive Status</th>
-                    <th style="width:10%">Date</th>
-                    <th style="width:10%">Engineer</th>
-                    <th style="width:10%">Type</th>
-                    <th style="width:10%">Exam Type</th>
-                    <th>Incentive Details</th>
-                    <th>Amount</th>
-                    <th style="width:10%">Product Line</th>
-                    <th>Title</th>
-                    <th>Exam Code</th>
-                    <th>Score</th>
-                    <th>Takes</th>
-
-
-
-                </tr>
-            </thead>
-            <tbody>
-
-                @if (isset($incentives))
-                    @foreach ($incentives as $incentive)
-                        <tr class="clickable-row" data-toggle="modal"
-                            data-target="#certificationModal{{ $incentive->id }}">
-                            <td></td>
-                            <td>{{ $incentive->incStatus_name }}</td>
-                            <td>{{ $incentive->ar_activityDate }}</td>
-                            <td>{{ $incentive->engr_name }}</td>
-                            <td>{{ $incentive->type_name }}</td>
-                            <td>{{ $incentive->exam_name }}</td>
-                            <td>{{ $incentive->incDetails_name }}</td>
-                            <td>
-                                {{ empty($incentive->ar_incAmount) ? 0 : $incentive->ar_incAmount }}
-
-                            </td>
-                            <td style="height: 50px; white-space: pre-wrap;"> {{ $incentive->ProductLine }}</td>
-                            <td style="width: 10%; max-width: 100px; white-space: normal;">
-                                {{ $incentive->ar_title }}
-                            </td>
-                            <td style="width: 10%;">{{ $incentive->ar_examName }}</td>
-                            <td>{{ $incentive->ar_score }}</td>
-                            <td>
-                                {{ $incentive->ar_takeStatus }}
-                                {{ $incentive->ar_takeStatus == 1 ? 'take' : 'takes' }}
-
-                            </td>
-
-                        </tr>
-                    @endforeach
-                @endif
-
-
-            </tbody>
-        </table>
-    </div>
-    </div>
-
 
     <!-- Include jQuery before other scripts -->
 
