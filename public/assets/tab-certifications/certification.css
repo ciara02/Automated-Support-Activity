@@ -16,3 +16,34 @@
     text-decoration:underline;
     /* Add any other styles you want for the hover effect */
 }
+
+.vst-logo{
+    width:300%;
+    max-width:300px;
+
+}
+
+.custom-close-btn {
+    background-color: transparent;
+    border: none;
+    font-size: 1.5rem;
+    color: rgb(77, 77, 77); /* Change color as needed */
+    outline: none;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 95%;
+    position: absolute;
+}
+
+.custom-close-btn:hover {
+    color: rgb(0, 0, 0); /* Change hover color as needed */
+}
+
+.modal-footer{
+    justify-content: center;
+}
+
+.card-custom{
+
+    margin-left:20%
+}

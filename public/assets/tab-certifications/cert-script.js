@@ -9,6 +9,8 @@ $(document).ready(function () {
    });
 
    $(document).on('click', '.clickable-row', function () {
-    window.location = $(this).data("href");
+    // Get data from the clicked row
+    var rowData = $(this).data('row-data');
+
 });
 });
