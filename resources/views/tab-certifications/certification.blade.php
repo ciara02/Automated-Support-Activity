@@ -192,8 +192,7 @@
                                                 <div class="input-group-prepend">
                                                     <div class="input-group-text">Activity</div>
                                                 </div>
-                                                <input type="text" class="form-control" id="inlineFormInputGroup"
-                                                    disabled>
+                                                <input type="text" class="form-control" id="activityTitle" disabled>
                                             </div>
                                         </div>
 
