@@ -6,6 +6,9 @@
     <!-- Include DataTables Bootstrap 5 CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
 
+      {{-- Select2 CDN --}}
+      <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
 
@@ -13,11 +16,11 @@
         
         <div class="row d-flex flex-row justify-content-center align-items-center">
             <div class="col-2 d-flex p-2 align-items-center">
-                <input type="text" class="form-control" name="engineername" placeholder="Enter Project Name" id="projname" value=""/>
+                <select class="form-control" id="projname" name="projname[]" multiple="multiple" required></select>
             </div>
 
             <div class="col-2 d-flex p-2 align-items-center">
-                <input type="text" class="form-control" name="engineername" placeholder="Enter Engineer's Name" id="engineername" value=""/>
+                <select class="form-control" id="engineername" name="engineers[]" multiple="multiple" required></select>
             </div>
 
             <div class="col-1 p-2">
@@ -88,7 +91,9 @@
     <!-- Include DataTables Bootstrap 5 Integration -->
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
 
-    <!-- Include your script.js file -->
+    {{-- Include Select2 script cdn --}}
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
+    <!-- Include your script.js file -->
     <script src="{{ asset('assets/tab-manday/manday_script.js') }}"></script>
 @endsection
