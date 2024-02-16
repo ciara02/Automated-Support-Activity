@@ -7,8 +7,14 @@ $(document).ready(function () {
        scrollCollapse: true,
        fixedColumns: true,
    });
+
     // Handle click event on table row
     $(document).on('click', '.clickable-row', function() {
+
+        var refNo = $(this).data('refno'); 
+        console.log('Clicked row reference number:', refNo);
+        $('#refNo').text('Reference No: ' + refNo);
+
         // Get data from the clicked row
         var releaseStatus = $(this).find("td:eq(0)").text().trim();
         var incentiveStatus = $(this).find("td:eq(1)").text().trim();
