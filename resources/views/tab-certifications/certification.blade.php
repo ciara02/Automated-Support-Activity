@@ -70,7 +70,7 @@
                         @foreach ($incentives as $incentive)
                             <tr>
                                 <td></td>
-                                <td></td>
+                                <td>{{ $incentive->incStatus_name }}</td>
                                 <td>{{ $incentive->ar_activityDate }}</td>
                                 <td>{{ $incentive->engr_name }}</td>
                                 <td>{{ $incentive->type_name }}</td>
