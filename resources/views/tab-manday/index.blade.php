@@ -6,21 +6,24 @@
     <!-- Include DataTables Bootstrap 5 CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
 
-      {{-- Select2 CDN --}}
-      <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    {{-- Select2 CDN --}}
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
 
-    <form id="searchMethod" method="get" enctype="multipart/form-data" action="#"  style="margin-top: 20px;">
-        
+    <form id="searchMethod" method="get" enctype="multipart/form-data" action="{{ route('search.get') }}"
+        style="margin-top: 20px; ">
+
         <div class="row d-flex flex-row justify-content-center align-items-center">
             <div class="col-2 d-flex p-2 align-items-center">
-                <select class="form-control" id="projname" name="projname[]" multiple="multiple" required></select>
+                <select class="form-control" id="projname" name="projname[]" 
+                   required></select>
             </div>
 
             <div class="col-2 d-flex p-2 align-items-center">
-                <select class="form-control" id="engineername" name="engineers[]" multiple="multiple" required></select>
+                <select class="form-control" id="engineername" name="engineers[]" 
+                   required></select>
             </div>
 
             <div class="col-1 p-2">
@@ -30,56 +33,59 @@
         </div>
     </form>
 
-    
-        <div class="row d-flex flex-row justify-content-center align-items-center mt-2 ps-3 pe-3">
-            <div class="table-responsive">
-                <table id="manday-table" class="table table-striped" style="width:100%">
 
-                    <thead>
-                        <tr>
-                            <th>Project Id</th>
-                            <th>Project Name</th>
-                            <th>Time Reported</th>
-                            <th>Time Exited</th>
-                            <th>Engineer Name</th>
-                            <th>Manday</th>
-                        </tr>
-                    </thead>
-                    <tbody>
+    <div class="row d-flex flex-row justify-content-center align-items-center mt-2 ps-3 pe-3">
+        <div class="table-responsive">
+            <table id="manday-table" class="table table-striped" style="width:100%">
 
-                        @if (isset($totalMandays))
-                            @foreach ($totalMandays as $totalManday)
-                                <tr>
-                                    <td>{{ $totalManday->ar_project }}</td>
-                                    <td>{{ optional($totalManday->projectname)->proj_name }}</td>
-                                    <td>{{ optional($totalManday->MandaytimeFrom)->key_time }}</td>
-                                    <td>{{ optional($totalManday->MandaytimeTo)->key_time }}</td>
-                                    <td>{{ optional($totalManday->MandayEngr)->engr_name }}</td>
-                                    <td>{{ htmlspecialchars($totalManday->durationInDays) }}</td>
-                                </tr>
-                            @endforeach
-                        @endif
-                    </tbody>
-                </table>
-            </div>
+                <thead>
+                    <tr>
+                        <th>Project Id</th>
+                        <th>Project Name</th>
+                        <th>Time Reported</th>
+                        <th>Time Exited</th>
+                        <th>Engineer Name</th>
+                        <th>Manday</th>
+                    </tr>
+                </thead>
+                <tbody>
 
-            @foreach ($totalMandays->engineerMandays as $engineerName => $mandays)
+                    @if (isset($getTotalManday))
+                        @foreach ($getTotalManday as $totalManday)
+                            <tr>
+                                <td>{{ $totalManday->ar_project }}</td>
+                                <td>{{ optional($totalManday->projectname)->proj_name }}</td>
+                                <td>{{ optional($totalManday->MandaytimeFrom)->key_time }}</td>
+                                <td>{{ optional($totalManday->MandaytimeTo)->key_time }}</td>
+                                <td>{{ optional($totalManday->MandayEngr)->engr_name }}</td>
+                                <td>{{ htmlspecialchars($totalManday->durationInDays) }}</td>
+                            </tr>
+                        @endforeach
+                    @endif
+                </tbody>
+            </table>
+        </div>
+
+        @if (isset($getTotalManday))
+            @foreach ($getTotalManday->engineerMandays as $engineerName => $mandays)
                 <tr>
                     <td colspan="5">{{ $engineerName }} Total Mandays:</td>
                     <td>{{ $mandays }}</td>
                 </tr>
                 <tr>
                     <td colspan="6"><br></td>
-                </tr> 
+                </tr>
             @endforeach
 
             <tr>
                 <td colspan="5">Total Mandays (All Engineers):</td>
-                <td>{{ $totalMandays->totalMandaysAll }}</td>
+                <td>{{ $getTotalManday->totalMandaysAll }}</td>
             </tr>
-        </div>
-    
-  
+        @endif
+
+    </div>
+
+
 
 
     <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="

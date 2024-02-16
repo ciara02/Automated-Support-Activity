@@ -59,7 +59,7 @@ Route::get('/tab-report/index', [ReportController::class, 'index'])->name('tab-r
 Route::get('/tab-manday/index', [MandaysController::class, 'index'])->name('tab-manday.index');
 Route::get('/tab-manday/getEngineers', [MandaysController::class, 'GetEngineers'])->name('Engineers.get');
 Route::get('/tab-manday/getProjname', [MandaysController::class, 'GetProjName'])->name('Project-Name.get');
-
+Route::get('/tab-manday/search', [MandaysController::class, 'getTotalMandays'])->name('search.get');
 
 // Certification
 Route::get('/tab-certifications/certifications', [CertificationController::class, 'index'])->name('tab-certifications.certification');
