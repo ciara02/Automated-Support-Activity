@@ -250,6 +250,7 @@
                                         <input type="text" class="form-control" id="project_code" value=""
                                             required>
                                     </div>
+
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
                                         <label for="project_name" class="form-label">Project Name:</label>
                                         <input type="text" class="form-control" id="project_name" value=""
@@ -259,6 +260,148 @@
                                         <label for="validationServer10" class="form-label">Date Filed:</label>
                                         <input type="date" class="form-control" id="date_filed" value=""
                                             required>
+                                    </div>
+                                    
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="business_unit" class="form-label">Business Unit:</label>
+                                        <input type="text" class="form-control" id="business_unit" value=""
+                                            required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="product_line" class="form-label">Product Line:</label>
+                                        <input type="text" class="form-control" id="product_line"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="serv_category" class="form-label">Service Category:</label>
+                                        <input type="text" class="form-control" id="serv_category"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="orig_receipt" class="form-label">OR:</label>
+                                        <input type="text" class="form-control" id="orig_receipt"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="inv" class="form-label">INV:</label>
+                                        <input type="text" class="form-control" id="inv"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="mbs" class="form-label">MBS:</label>
+                                        <input type="text" class="form-control" id="mbs"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="po" class="form-label">PO:</label>
+                                        <input type="text" class="form-control" id="po"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="so" class="form-label">SO:</label>
+                                        <input type="text" class="form-control" id="so"
+                                            value="" required>
+                                    </div>
+
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="ft" class="form-label">FT:</label>
+                                        <input type="text" class="form-control" id="ft"
+                                            value="" required>
+                                    </div>
+
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="start_date" class="form-label">Start Date:</label>
+                                        <input type="date" class="form-control" id="start_date"
+                                            value="" required>
+                                    </div>
+
+
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="end_date" class="form-label">End Date:</label>
+                                        <input type="date" class="form-control" id="end_date"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="proj_amount" class="form-label">Project Amount:</label>
+                                        <input type="text" class="form-control" id="proj_amount"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="completed" class="form-label">Completed:</label>
+                                        <input type="text" class="form-control" id="completed"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="reseller" class="form-label">Reseller:</label>
+                                        <input type="text" class="form-control" id="reseller"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="end_user" class="form-label">End User:</label>
+                                        <input type="text" class="form-control" id="end_user"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="proj_manday" class="form-label">Project Manday:</label>
+                                        <input type="text" class="form-control" id="proj_manday"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="financial_status" class="form-label">Financial Status:</label>
+                                        <input type="text" class="form-control" id="financial_status"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="sign-off_status" class="form-label">Sign-off Status:</label>
+                                        <input type="text" class="form-control" id="sign-off_status"
+                                            value="" required>
+                                    </div>
+
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="special_instruction" class="form-label">Special Instruction:</label>
+                                        <input type="text" class="form-control" id="special_instruction"
+                                            value="" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-body">
+                            <div class="card" id="quick_addActivity">
+                                <div class="card-header">
+                                    Project Mandays
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6 align-items-center gap-2 mb-2">
+                                            <label for="doer_engineer" class="form-label">Doer & Engineer</label>
+                                            <input type="text" class="form-control" id="doer_engineer" value="" required>
+                                        </div>
+                                        <div class="col-md-6 align-items-center gap-2 mb-2">
+                                            <label for="engr_manday" class="form-label">Engineer Manday:</label>
+                                            <input type="text" class="form-control" id="engr_manday" value="" required readonly>
+                                        </div>
+                                        <div class="col-md-4 align-items-center gap-2 mb-2">
+                                            <label for="total_manday" class="form-label">Total Manday:</label>
+                                            <input type="text" class="form-control" id="total_manday" value="" required readonly>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -270,7 +413,7 @@
                             <button type="button" class="btn btn-success">Save changes</button>
                         </div>
 
-                    </div>
+                    </div>   
                 </div>
             </div>
         </div>
