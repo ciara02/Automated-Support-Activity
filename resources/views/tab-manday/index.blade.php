@@ -1,0 +1,51 @@
+@extends('layouts.base')
+@section('content')
+    <!-- Include DataTables CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+
+    <!-- Include DataTables Bootstrap 5 CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+
+    <!-- Include your custom CSS -->
+    <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
+
+    <div class="row d-flex flex-row justify-content-center align-items-center mt-2">
+
+        <div class="table-responsive">
+            <table id="manday-table" class="table table-striped" style="width:100%">
+
+                <thead>
+                    <tr>
+                        <th>Project Id</th>
+                        <th>Project Name</th>
+                        <th>Time Reported</th>
+                        <th>Time Exited</th>
+                        <th>Engineer Name</th>
+                        <th>Manday</th>
+
+                    </tr>
+                </thead>
+
+                <tbody>
+                   
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    </div>
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+        crossorigin="anonymous"></script>
+
+    <!-- Include DataTables JavaScript -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+
+    <!-- Include DataTables Bootstrap 5 Integration -->
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+
+    <!-- Include your script.js file -->
+
+    <script src="{{ asset('assets/tab-manday/manday_script.js') }}"></script>
+@endsection

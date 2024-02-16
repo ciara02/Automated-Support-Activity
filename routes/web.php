@@ -9,7 +9,7 @@ use App\Http\Controllers\PointSystemController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ISupportController;
 use App\Http\Controllers\CertificationController;
-
+use App\Http\Controllers\MandaysController;
 
 Route::get('/', [AzureController::class, 'handleRedirect'])->name('azure-auth');
 Route::get('login/azure/callback', [AzureController::class, 'handleCallBack']);
@@ -54,6 +54,9 @@ Route::get('/tab-isupport-service/project-sign-off/print', [ISupportController::
 
 // REPORT (TAB)
 Route::get('/tab-report/index', [ReportController::class, 'index'])->name('tab-report.index');
+
+// Manday (TAB)
+Route::get('/tab-manday/index', [MandaysController::class, 'index'])->name('tab-manday.index');
 
 // Certification
 Route::get('/tab-certifications/certifications', [CertificationController::class, 'index'])->name('tab-certifications.certification');
