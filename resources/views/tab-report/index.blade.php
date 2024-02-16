@@ -374,10 +374,9 @@
                                             value="" required>
                                     </div>
 
-                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                    <div class="col-md-12  align-items-center gap-2 mb-2">
                                         <label for="special_instruction" class="form-label">Special Instruction:</label>
-                                        <input type="text" class="form-control" id="special_instruction"
-                                            value="" required>
+                                        <textarea class="form-control" id="special_instruction" rows="3" required></textarea>
                                     </div>
                                 </div>
                             </div>
@@ -386,7 +385,7 @@
                         <div class="modal-body">
                             <div class="card" id="quick_addActivity">
                                 <div class="card-header">
-                                    Project Mandays
+                                    Mandays Contribution
                                 </div>
                                 <div class="card-body">
                                     <div class="row">
@@ -398,7 +397,7 @@
                                             <label for="engr_manday" class="form-label">Engineer Manday:</label>
                                             <input type="text" class="form-control" id="engr_manday" value="" required readonly>
                                         </div>
-                                        <div class="col-md-4 align-items-center gap-2 mb-2">
+                                        <div class="col-md-4 offset-md-4 align-items-center gap-2 mb-2">
                                             <label for="total_manday" class="form-label">Total Manday:</label>
                                             <input type="text" class="form-control" id="total_manday" value="" required readonly>
                                         </div>

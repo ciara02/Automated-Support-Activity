@@ -15,12 +15,50 @@ $(document).ready(function() {
       var projectCode = $(this).find('td:eq(0)').text();
       var projectName = $(this).find('td:eq(1)').text();
       var datefiled = $(this).find('td:eq(2)').text();
+      var b_unit = $(this).find('td:eq(3)').text();
+      var p_line = $(this).find('td:eq(4)').text();
+      var service_cat = $(this).find('td:eq(5)').text();
+      var or = $(this).find('td:eq(6)').text();
+      var inv = $(this).find('td:eq(7)').text();
+      var mbs = $(this).find('td:eq(8)').text();
+      var po = $(this).find('td:eq(9)').text();
+      var so = $(this).find('td:eq(10)').text();
+      var ft = $(this).find('td:eq(11)').text();
+      var start_date = $(this).find('td:eq(12)').text();
+      var end_date = $(this).find('td:eq(13)').text();
+      var proj_amount = $(this).find('td:eq(14)').text();
+      var completed = $(this).find('td:eq(15)').text();
+      var reseller = $(this).find('td:eq(16)').text();
+      var end_user = $(this).find('td:eq(17)').text();
+      var p_manday = $(this).find('td:eq(18)').text();
+      var f_status = $(this).find('td:eq(19)').text();
+      var signoff_status = $(this).find('td:eq(21)').text();
+      var special_ins = $(this).find('td:eq(22)').text();
 
       // Populate the modal with the captured project code and name
       $('#project_code').val(projectCode);
       $('#project_name').val(projectName);
       $('#date_filed').val(datefiled);
-     
+      $('#business_unit').val(b_unit);
+      $('#product_line').val(p_line);
+      $('#serv_category').val(service_cat);
+      $('#orig_receipt').val(or);
+      $('#inv').val(inv);
+      $('#mbs').val(mbs);
+      $('#po').val(po);
+      $('#so').val(so);
+      $('#ft').val(ft);
+      $('#start_date').val(start_date);
+      $('#end_date').val(end_date);
+      $('#proj_amount').val(proj_amount);
+      $('#completed').val(completed);
+      $('#reseller').val(reseller);
+      $('#end_user').val(end_user); 
+      $('#proj_manday').val(p_manday);
+      $('#financial_status').val(f_status);
+      $('#sign-off_status').val(signoff_status);
+      $('#special_instruction').val(special_ins);
+
       // Activate the modal
       $('#edit_datatable_row').modal('show');
   });
