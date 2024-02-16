@@ -51,7 +51,6 @@ class ReportController extends Controller
         $project->stored_values = $doerEngineers->map(function ($engineer) {
             return [
                 'engName' => $engineer->eng_name,
-                'projId' => $engineer->project_id,
             ];
         });
 
