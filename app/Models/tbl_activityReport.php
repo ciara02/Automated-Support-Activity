@@ -30,10 +30,10 @@ class tbl_activityReport extends Model
     }
 
 
-    public function category(){
-       
+    public function category()
+    {
+
         return $this->belongsTo(tbl_report_list::class, 'ar_report', 'report_id');
-    
     }
 
     public function activitytype()
@@ -41,10 +41,10 @@ class tbl_activityReport extends Model
         return $this->belongsTo(tbl_activityType_list::class, 'ar_activityType', 'type_id');
     }
 
-    public function prod_line(){
+    public function prod_line()
+    {
 
         return $this->belongsTo(tbl_productLine::class, 'ar_id', 'ar_id');
-
     }
 
     public function statustype()
@@ -52,9 +52,8 @@ class tbl_activityReport extends Model
         return $this->belongsTo(tbl_status_list::class, 'ar_status', 'status_id');
     }
 
-    // public function getData()
-    // {
-    //     return $this->belongsTo(tbl_engineers::class, 'ar_id', 'engr_ar_id');
-    // }
-    
+    public function productLines()
+    {
+        return $this->hasMany(tbl_productLine::class, 'ar_id', 'ar_id');
+    }
 }

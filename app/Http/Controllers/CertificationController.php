@@ -24,6 +24,7 @@ class CertificationController extends Controller
             'ar_incDetails',
             'ar_incStatus',
             'engr_ar_id',
+            'ProductLine',
 
         )
             ->leftJoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
@@ -38,6 +39,32 @@ class CertificationController extends Controller
             DAY(tbl_activityReport.ar_activityDate) DESC')
             ->get();
 
+        // Process the incentives data to merge product lines for the same date and name
+        // Process the incentives data to merge product lines for the same date and name
+        $processedIncentives = [];
+        foreach ($incentives as $incentive) {
+            $key = $incentive->ar_activityDate . '|' . $incentive->engr_name;
+            if (!isset($processedIncentives[$key])) {
+                // Initialize the ProductLine as an array to store unique values
+                $processedIncentives[$key] = $incentive;
+                $processedIncentives[$key]->ProductLines = [];
+            }
+
+            // Split the product lines and remove duplicates
+            $productLines = explode(', ', $incentive->ProductLine);
+            $processedIncentives[$key]->ProductLines = array_unique(array_merge($processedIncentives[$key]->ProductLines, $productLines));
+        }
+
+        // Concatenate the unique product lines into a single string
+        foreach ($processedIncentives as $key => $incentive) {
+            $processedIncentives[$key]->ProductLine = implode(', ', $incentive->ProductLines);
+            unset($processedIncentives[$key]->ProductLines); // Remove the temporary array
+        }
+
+        // Convert the processed incentives array into a simple array
+        $incentives = array_values($processedIncentives);
+
+        // Pass the data to the view
         return view('tab-certifications.certification', compact('incentives'));
     }
 }
