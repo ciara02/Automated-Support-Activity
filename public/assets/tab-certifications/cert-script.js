@@ -11,10 +11,24 @@ $(document).ready(function () {
     // Handle click event on table row
     $(document).on('click', '.clickable-row', function() {
 
-        var refNo = $(this).data('refno'); 
-        console.log('Clicked row reference number:', refNo);
+        var data = $(this).data('refno').split('|');
+        console.log('Data extracted:', data); // Verify the data extracted
+    
+        var refNo = data[0];
+        var productCodes = data[1].split(', '); // Split multiple product codes by comma and space
+    
+        // Update modal content with reference number
         $('#refNo').text('Reference No: ' + refNo);
-
+    
+        // Update product code textarea if product codes are available
+        if (productCodes.length > 0) {
+            var productCodesString = productCodes.join('\n'); // Join product codes into a single string separated by newline
+            $('#productCodes').val(productCodesString);
+        } else {
+            // Handle case where no product codes are available
+            $('#productCodes').val('N/A');
+        }
+        
         // Get data from the clicked row
         var releaseStatus = $(this).find("td:eq(0)").text().trim();
         var incentiveStatus = $(this).find("td:eq(1)").text().trim();

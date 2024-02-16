@@ -27,7 +27,8 @@ class CertificationController extends Controller
             'ProductLine',
             'ar_incAmount',
             'ar_productCode',
-            'ar_refNo'
+            'ar_refNo',
+            'ProductCode'
 
         )
             ->leftJoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
@@ -46,24 +47,34 @@ class CertificationController extends Controller
 
 
         // Process the incentives data to merge product lines for the same date and name
+        // Process the incentives data to merge product lines and product codes for the same date and name
         $processedIncentives = [];
         foreach ($incentives as $incentive) {
             $key = $incentive->ar_activityDate . '|' . $incentive->engr_name;
             if (!isset($processedIncentives[$key])) {
-                // Initialize the ProductLine as an array to store unique values
+                // Initialize the arrays to store unique values
                 $processedIncentives[$key] = $incentive;
                 $processedIncentives[$key]->ProductLines = [];
+                $processedIncentives[$key]->ProductCodes = [];
             }
 
             // Split the product lines and remove duplicates
             $productLines = explode(', ', $incentive->ProductLine);
             $processedIncentives[$key]->ProductLines = array_unique(array_merge($processedIncentives[$key]->ProductLines, $productLines));
+
+            // Split the product codes and remove duplicates
+            $productCodes = explode(', ', $incentive->ProductCode);
+            $processedIncentives[$key]->ProductCodes = array_unique(array_merge($processedIncentives[$key]->ProductCodes, $productCodes));
         }
 
         // Concatenate the unique product lines into a single string
         foreach ($processedIncentives as $key => $incentive) {
             $processedIncentives[$key]->ProductLine = implode(', ', $incentive->ProductLines);
             unset($processedIncentives[$key]->ProductLines); // Remove the temporary array
+
+            // Concatenate the unique product codes into a single string
+            $processedIncentives[$key]->ProductCode = implode(', ', $incentive->ProductCodes);
+            unset($processedIncentives[$key]->ProductCodes); // Remove the temporary array
         }
 
         // Convert the processed incentives array into a simple array

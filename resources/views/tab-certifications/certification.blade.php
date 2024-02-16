@@ -66,7 +66,8 @@
 
                         @if (isset($incentives))
                             @foreach ($incentives as $incentive)
-                                <tr class="clickable-row" data-toggle="modal" data-refNo="{{ $incentive->ar_refNo }}"
+                                <tr class="clickable-row" data-toggle="modal"
+                                    data-refNo="{{ $incentive->ar_refNo . '|' . $incentive->ProductCode }}"
                                     data-ar-take-status="{{ $incentive->ar_takeStatus }}"
                                     data-target="#certificationModal{{ $incentive->id }}">
                                     <td></td>
@@ -238,7 +239,7 @@
                                                 <div class="input-group-prepend">
                                                     <div class="input-group-text">Product Code:</div>
                                                 </div>
-                                                <input type="text" class="form-control" value="" disabled>
+                                                <textarea id="productCodes" class="form-control" rows="3" disabled></textarea>
 
                                             </div>
                                         </div>
