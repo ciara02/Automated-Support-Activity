@@ -10,3 +10,9 @@
     /* margin-left: 20px; */
     margin-top: 41px;
 }
+
+.clickable-row:hover td:hover{
+    cursor: pointer; /* Change cursor to pointer on hover to indicate interactivity */
+    text-decoration:underline;
+    /* Add any other styles you want for the hover effect */
+}
