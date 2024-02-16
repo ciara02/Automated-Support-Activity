@@ -381,50 +381,6 @@
                             </div>
                         </div>
 
-
-
-                        <div class="accordion  mt-2" id="show/hideMandays">
-                            <div class="accordion-item">
-                                <h2 class="accordion-header">
-                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#flush-collapseOne" aria-expanded="false"
-                                        aria-controls="flush-collapseOne">
-                                        Expand to show Engineers Manday
-                                    </button>
-                                </h2>
-                                <div id="flush-collapseOne" class="accordion-collapse collapse"
-                                    data-bs-parent="#show/hideMandays">
-                                    <div class="accordion-body">
-                                        <div class="modal-body">
-                                                <div class="card-body">
-                                                    <div class="row">
-                                                        <div class="col-md-6 align-items-center gap-2 mb-2">
-                                                            <label for="doer_engineer" class="form-label">Doer &
-                                                                Engineer</label>
-                                                            <input type="text" class="form-control" id="doer_engineer"
-                                                                value="" required>
-                                                        </div>
-                                                        <div class="col-md-6 align-items-center gap-2 mb-2">
-                                                            <label for="engr_manday" class="form-label">Engineer
-                                                                Manday:</label>
-                                                            <input type="text" class="form-control" id="engr_manday"
-                                                                value="" required readonly>
-                                                        </div>
-                                                        <div class="col-md-4 offset-md-4 align-items-center gap-2 mb-2">
-                                                            <label for="total_manday" class="form-label">Total
-                                                                Manday:</label>
-                                                            <input type="text" class="form-control" id="total_manday"
-                                                                value="" required readonly>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                             <button type="button" class="btn btn-primary">Edit</button>
