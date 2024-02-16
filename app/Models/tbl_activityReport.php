@@ -52,8 +52,34 @@ class tbl_activityReport extends Model
         return $this->belongsTo(tbl_status_list::class, 'ar_status', 'status_id');
     }
 
+
+
     public function productLines()
     {
         return $this->hasMany(tbl_productLine::class, 'ar_id', 'ar_id');
     }
+
+    // Mandays Relationship
+    public function projectname()
+    {
+        return $this->belongsTo(tbl_project_list::class, 'ar_project', 'id');
+    }
+
+    public function MandayEngr()
+    {
+        return $this->belongsTo(tbl_engineers::class, 'ar_id', 'engr_ar_id');
+    }
+    
+    public function MandaytimeFrom()
+    {
+        return $this->belongsTo(tbl_time_list::class, 'ar_timeReported', 'key_id');
+    }
+
+    public function MandaytimeTo()
+    {
+        return $this->belongsTo(tbl_time_list::class, 'ar_timeExited', 'key_id');
+    }
+
+
+    
 }

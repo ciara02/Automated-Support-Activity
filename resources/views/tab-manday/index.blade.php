@@ -9,31 +9,57 @@
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
 
-    <div class="row d-flex flex-row justify-content-center align-items-center mt-2">
+    
+        <div class="row d-flex flex-row justify-content-center align-items-center mt-2 ps-3 pe-3">
+            <div class="table-responsive">
+                <table id="manday-table" class="table table-striped" style="width:100%">
 
-        <div class="table-responsive">
-            <table id="manday-table" class="table table-striped" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Project Id</th>
+                            <th>Project Name</th>
+                            <th>Time Reported</th>
+                            <th>Time Exited</th>
+                            <th>Engineer Name</th>
+                            <th>Manday</th>
+                        </tr>
+                    </thead>
+                    <tbody>
 
-                <thead>
-                    <tr>
-                        <th>Project Id</th>
-                        <th>Project Name</th>
-                        <th>Time Reported</th>
-                        <th>Time Exited</th>
-                        <th>Engineer Name</th>
-                        <th>Manday</th>
+                        @if (isset($totalMandays))
+                            @foreach ($totalMandays as $totalManday)
+                                <tr>
+                                    <td>{{ $totalManday->ar_project }}</td>
+                                    <td>{{ optional($totalManday->projectname)->proj_name }}</td>
+                                    <td>{{ optional($totalManday->MandaytimeFrom)->key_time }}</td>
+                                    <td>{{ optional($totalManday->MandaytimeTo)->key_time }}</td>
+                                    <td>{{ optional($totalManday->MandayEngr)->engr_name }}</td>
+                                    <td>{{ htmlspecialchars($totalManday->durationInDays) }}</td>
+                                </tr>
+                            @endforeach
+                        @endif
+                    </tbody>
+                </table>
+            </div>
 
-                    </tr>
-                </thead>
+            @foreach ($totalMandays->engineerMandays as $engineerName => $mandays)
+                <tr>
+                    <td colspan="5">{{ $engineerName }} Total Mandays:</td>
+                    <td>{{ $mandays }}</td>
+                </tr>
+                <tr>
+                    <td colspan="6"><br></td>
+                </tr> <!-- New line after each engineer -->
+            @endforeach
 
-                <tbody>
-                   
-                </tbody>
-            </table>
+            {{-- Display total mandays for all engineers --}}
+            <tr>
+                <td colspan="5">Total Mandays (All Engineers):</td>
+                <td>{{ $totalMandays->totalMandaysAll }}</td>
+            </tr>
         </div>
-    </div>
-
-    </div>
+    
+  
 
 
     <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
