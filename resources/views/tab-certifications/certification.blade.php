@@ -67,7 +67,7 @@
                         @if (isset($incentives))
                             @foreach ($incentives as $incentive)
                                 <tr class="clickable-row" data-toggle="modal"
-                                    data-refNo="{{ $incentive->ar_refNo . '|' . $incentive->ProductCode }}"
+                                    data-refNo="{{ $incentive->ar_refNo . '|' . $incentive->ProductCode . '|' . $incentive->program_name }} "
                                     data-ar-take-status="{{ $incentive->ar_takeStatus }}"
                                     data-target="#certificationModal{{ $incentive->id }}">
                                     <td></td>
@@ -279,8 +279,8 @@
                                                 <select class="form-select  " id="programDropdown" disabled
                                                     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
                                                     style="width: 300px;" required name="type">
-                                                    <option value="1">VSTECS Experience Center</option>
-                                                    <option value="2">None</option>
+                                                    <option value="experience">VSTECS Experience Center</option>
+                                                    <option value="none">None</option>
                                                 </select>
 
                                             </div>
