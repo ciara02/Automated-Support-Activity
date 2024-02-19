@@ -16,7 +16,7 @@ $(document).ready(function () {
     
         var refNo = data[0];
         var productCodes = data[1].split(', '); // Split multiple product codes by comma and space
-    
+        var programName = data[2].trim();
         // Update modal content with reference number
         $('#refNo').text('Reference No: ' + refNo);
     
@@ -28,7 +28,28 @@ $(document).ready(function () {
             // Handle case where no product codes are available
             $('#productCodes').val('N/A');
         }
+
+        var dropdownValue = programName.trim(); // Remove leading and trailing whitespace
+        var optionProgram;
         
+        switch (dropdownValue) {
+            case "VSTECS Experience Center":
+                optionProgram = "experience";
+                break;
+            case "None":
+                optionProgram = "none";
+                break;
+            default:
+                console.log('Unknown program name:', dropdownValue); // Debugging statement
+                // Set a default option value in case of unknown program name
+                optionProgram = ""; // You can set it to any default value as needed
+                break;
+        }
+        
+        console.log('Dropdown value:', optionProgram); // Debugging statement
+        $('#programDropdown').val(optionProgram);
+        
+
         // Get data from the clicked row
         var releaseStatus = $(this).find("td:eq(0)").text().trim();
         var incentiveStatus = $(this).find("td:eq(1)").text().trim();
