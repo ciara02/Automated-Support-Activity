@@ -31,7 +31,7 @@
     outline: none;
     cursor: pointer;
     padding: 0;
-    margin-left: 95%;
+    margin-left: 97%;
     position: absolute;
 }
 
@@ -45,5 +45,13 @@
 
 .card-custom{
 
-    margin-left:20%
+    margin-left:10%
+}
+
+.refNo{
+    margin-top: 10px; 
+    font-weight:bold;
+    position:relative; 
+    width:300px;
+    margin-bottom: 10px;
 }

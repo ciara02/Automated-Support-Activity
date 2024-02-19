@@ -67,6 +67,7 @@
                         @if (isset($incentives))
                             @foreach ($incentives as $incentive)
                                 <tr class="clickable-row" data-toggle="modal"
+                                    data-ar-take-status="{{ $incentive->ar_takeStatus }}"
                                     data-target="#certificationModal{{ $incentive->id }}">
                                     <td></td>
                                     <td>{{ $incentive->incStatus_name }}</td>
@@ -85,7 +86,7 @@
                                     </td>
                                     <td style="width: 10%;">{{ $incentive->ar_examName }}</td>
                                     <td>{{ $incentive->ar_score }}</td>
-                                    <td>
+                                    <td id="takeStatus">
                                         {{ $incentive->ar_takeStatus }}
                                         {{ $incentive->ar_takeStatus == 1 ? 'take' : 'takes' }}
 
@@ -102,315 +103,332 @@
         </div>
 
         <!-- Modal -->
-        <div class="modal fade" id="certificationModal" tabindex="-1" role="dialog"
-            aria-labelledby="certificationModalLabel" aria-hidden="true">
-            <div class="modal-dialog  modal-xl" role="document">
-                <div class="modal-content">
+        <form>
+            <div class="modal fade" id="certificationModal" tabindex="-1" role="dialog"
+                aria-labelledby="certificationModalLabel" aria-hidden="true">
+                <div class="modal-dialog  modal-xl" role="document">
+                    <div class="modal-content">
 
-                    <button type="button" class="close custom-close-btn" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                        <button type="button" class="close custom-close-btn" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
 
-                    <div class="modal-header ">
-                        <div><img src="{{ asset('assets/img/official-logo.png') }}" class="vst-logo ">
-                            <p style="margin-top: 10px; font-weight:bold;">Reference No: </p>
-                        </div>
-                        <div class="card card-custom">
-                            <div class = "row gap-2 p-3">
-                                <div class="col-md-5 d-flex align-items-center gap-2">
-                                    <label for="reportDropdown" class="me-2">Report:</label>
-                                    <select class="form-select" id="reportDropdown" data-bs-toggle="dropdown" disabled
-                                        aria-haspopup="true" aria-expanded="false" style="width: 200px;" required
-                                        name="type">
-                                        <option value="1">Support Request</option>
-                                        <option value="2">iSupport Services</option>
-                                        <option value="3">Client Calls</option>
-                                        <option value="4">Internal Enablement</option>
-                                        <option value="5">Partner Enablement/Recruitment</option>
-                                        <option value="6">Supporting Activity</option>
-                                        <option value="7">Skills Development</option>
-                                        <option value="8">Others</option>
-                                    </select>
-
-                                </div>
-
-                                <div class="col-md-4 d-flex align-items-center gap-2">
-                                    <label for="statusDropdown" class="me-2">Status:</label>
-                                    <select class="form-select" id="statusDropdown" data-bs-toggle="dropdown" disabled
-                                        aria-haspopup="true" aria-expanded="false" style="width: 200px;" required
-                                        name="type">
-                                        <option value="pending">Pending</option>
-                                        <option value="cancelled">Cancelled</option>
-                                        <option value="activity_created">Activity Report being created</option>
-                                        <option value="completed">Completed</option>
-                                    </select>
-
-                                </div>
-                                <div class="w-100"></div>
-                                <div class="col-md-5 d-flex align-items-center gap-2">
-                                    <label for="projectTypesDropdown" class="me-2">Project Types:</label>
-                                    <select class="form-select" id="rprojectTypesDropdown" data-bs-toggle="dropdown"
-                                        disabled aria-haspopup="true" aria-expanded="false" style="width: 200px;"
-                                        required name="type">
-                                        <option value="implementation">Implementation</option>
-                                        <option value="maintenance">Maintenance Agreement</option>
-                                    </select>
-
-                                </div>
-
-                                <div class="col-md-4 d-flex align-items-center gap-2">
-                                    <label for="projectDropdown" class="me-2">Project:</label>
-                                    <select class="form-select" id="projectDropdown" data-bs-toggle="dropdown" disabled
-                                        aria-haspopup="true" aria-expanded="false" style="width: 200px;" required
-                                        name="type">
-                                        <option value="pending">Pending</option>
-                                        <option value="cancelled">Cancelled</option>
-                                        <option value="activity_created">Activity Report being created</option>
-                                        <option value="completed">Completed</option>
-                                    </select>
-
-                                </div>
-
-
+                        <div class="modal-header "style="margin-bottom:20px;">
+                            <div><img src="{{ asset('assets/img/official-logo.png') }}" class="vst-logo ">
+                                <p class="refNo" id="refNo">Reference No: </p>
                             </div>
-                        </div>
+                            <div class="card card-custom">
+                                <div class = "row gap-2 p-3">
+                                    <div class="col-md-5 d-flex align-items-center gap-2">
+                                        <label for="reportDropdown" class="me-2">Report:</label>
+                                        <select class="form-select" id="reportDropdown" data-bs-toggle="dropdown" disabled
+                                            aria-haspopup="true" aria-expanded="false" style="width: 200px;" required
+                                            name="type">
+                                            <option value="1">Support Request</option>
+                                            <option value="2">iSupport Services</option>
+                                            <option value="3">Client Calls</option>
+                                            <option value="4">Internal Enablement</option>
+                                            <option value="5">Partner Enablement/Recruitment</option>
+                                            <option value="6">Supporting Activity</option>
+                                            <option value="7">Skills Development</option>
+                                            <option value="8">Others</option>
+                                        </select>
 
-                    </div>
-
-                    <div class="modal-body">
-                        <div class="card">
-                            <div class="card-header">
-                                View/Edit Certification
-                            </div>
-                            <div class="card-body">
-                                <div class="">
-
-                                    <div class="col  align-items-center gap-2 mb-2">
-                                        <div class="input-group mb-2">
-                                            <div class="input-group-prepend">
-                                                <div class="input-group-text">Activity</div>
-                                            </div>
-                                            <input type="text" class="form-control" id="inlineFormInputGroup"
-                                                disabled>
-                                        </div>
                                     </div>
 
-                                    <div class="col-md-4  align-items-center gap-2 mb-2" style="margin-top: 15px;">
-                                        <div class="input-group mb-2">
-                                            <div class="input-group-prepend">
-                                                <div class="input-group-text">Activity Date:</div>
-                                            </div>
-                                            <input type="date" class="form-control" id="date_filed" value="">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
+                                    <div class="col-md-4 d-flex align-items-center gap-2">
+                                        <label for="statusDropdown" class="me-2">Status:</label>
+                                        <select class="form-select" id="statusDropdown" data-bs-toggle="dropdown"
+                                            disabled aria-haspopup="true" aria-expanded="false" style="width: 200px;"
+                                            required name="type">
+                                            <option value="pending">Pending</option>
+                                            <option value="cancelled">Cancelled</option>
+                                            <option value="activity_created">Activity Report being created</option>
+                                            <option value="completed">Completed</option>
+                                        </select>
 
-                                    <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
-                                        <div class="input-group
-                                        mb-2">
-                                            <div class="input-group-prepend">
-                                                <div class="input-group-text">Product Line:</div>
-                                            </div>
-                                            <input type="text" class="form-control" id="inlineFormInputGroup">
-                                        </div>
                                     </div>
-
-                                    <div class="col align-items-center gap-2 mb-2 " style="margin-top: 15px;">
-                                        <div class="input-group
-                                        mb-2">
-                                            <div class="input-group-prepend">
-                                                <div class="input-group-text">Engineer:</div>
-                                            </div>
-                                            <input type="text" class="form-control" id="inlineFormInputGroup">
-                                        </div>
-                                    </div>
-
                                     <div class="w-100"></div>
+                                    <div class="col-md-5 d-flex align-items-center gap-2">
+                                        <label for="projectTypesDropdown" class="me-2">Project Types:</label>
+                                        <select class="form-select" id="rprojectTypesDropdown" data-bs-toggle="dropdown"
+                                            disabled aria-haspopup="true" aria-expanded="false" style="width: 200px;"
+                                            required name="type">
+                                            <option value="implementation">Implementation</option>
+                                            <option value="maintenance">Maintenance Agreement</option>
+                                        </select>
 
-                                    <div class="col  align-items-center gap-2 mb-2">
-                                        <div class="input-group mb-2">
-                                            <div class="input-group-prepend">
-                                                <div class="input-group-text">Product Code:</div>
-                                            </div>
-                                            <input type="text" class="form-control" id="inlineFormInputGroup">
-                                        </div>
-                                    </div>
-                                    <div class="col align-items-center gap-2 mb-2">
-                                        <div class="input-group mb-2">
-                                            <div class="input-group-prepend">
-                                                <div class="input-group-text">Send Copy To:</div>
-                                            </div>
-                                            <input type="text" class="form-control" id="inlineFormInputGroup">
-                                        </div>
                                     </div>
 
+                                    <div class="col-md-4 d-flex align-items-center gap-2">
+                                        <label for="projectDropdown" class="me-2">Project:</label>
+                                        <select class="form-select" id="projectDropdown" data-bs-toggle="dropdown"
+                                            disabled aria-haspopup="true" aria-expanded="false" style="width: 200px;"
+                                            required name="type">
+                                            <option value="pending">Pending</option>
+                                            <option value="cancelled">Cancelled</option>
+                                            <option value="activity_created">Activity Report being created</option>
+                                            <option value="completed">Completed</option>
+                                        </select>
+
+                                    </div>
+
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="modal-body">
+                            <div class="card  ">
+                                <div class="card-header">
+                                    View/Edit Certification
+                                </div>
+                                <div class="card-body">
+                                    <div class="">
+
+                                        <div class="col  align-items-center gap-2 mb-2">
+                                            <div class="input-group mb-2">
+                                                <div class="input-group-prepend">
+                                                    <div class="input-group-text">Activity</div>
+                                                </div>
+                                                <input type="text" class="form-control" id="inlineFormInputGroup"
+                                                    disabled>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                                            <div class="input-group mb-2">
+                                                <div class="input-group-prepend">
+                                                    <div class="input-group-text">Activity Date:</div>
+                                                </div>
+                                                <input type="date" class="form-control" id="date" value=""
+                                                    disabled>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="row">
 
-                                        <div class=" d-flex align-items-center gap-3">
-                                            <label for="activityTypeDropdown" class="me-2">Activity Type:</label>
-                                            <select class="form-select " id="activityTypeDropdown"
-                                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                                style="width: 300px;" required name="type">
-                                                <option value="1">Technical Certification</option>
-                                                <option value="2">iSupport Services</option>
-                                                <option value="3">Client Calls</option>
-                                                <option value="4">Internal Enablement</option>
-                                                <option value="5">Partner Enablement/Recruitment</option>
-                                                <option value="6">Supporting Activity</option>
-                                                <option value="7">Skills Development</option>
-                                                <option value="8">Others</option>
-                                            </select>
-
-                                        </div>
-
-                                        <div class=" p-3 d-flex align-items-center gap-5">
-                                            <label for="programDropdown" class="me-2">Program:</label>
-                                            <select class="form-select  " id="programDropdown" data-bs-toggle="dropdown"
-                                                aria-haspopup="true" aria-expanded="false" style="width: 300px;" required
-                                                name="type">
-                                                <option value="1">VSTECS Experience Center</option>
-                                                <option value="2">None</option>
-                                            </select>
-
-                                        </div>
-
-
                                         <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
-                                            <div class="input-group mb-2">
+                                            <div class="input-group
+                                        mb-2">
                                                 <div class="input-group-prepend">
-                                                    <div class="input-group-text">Title:</div>
+                                                    <div class="input-group-text">Product Line:</div>
                                                 </div>
-                                                <input type="text" class="form-control" id="inlineFormInputGroup">
+                                                <input type="text" class="form-control" id="productLine" multiple
+                                                    disabled>
                                             </div>
                                         </div>
+
+                                        <div class="col align-items-center gap-2 mb-2 " style="margin-top: 15px;">
+                                            <div class="input-group
+                                        mb-2">
+                                                <div class="input-group-prepend">
+                                                    <div class="input-group-text">Engineer:</div>
+                                                </div>
+                                                <input type="text" class="form-control" id="engineer" disabled>
+                                            </div>
+                                        </div>
+
                                         <div class="w-100"></div>
-                                        <div class="col-md-5 align-items-center gap-2 mb-2 " style="margin-top: 15px;">
+
+                                        <div class="col  align-items-center gap-2 mb-2">
                                             <div class="input-group mb-2">
                                                 <div class="input-group-prepend">
-                                                    <div class="input-group-text">Exam Code/Name:</div>
+                                                    <div class="input-group-text">Product Code:</div>
                                                 </div>
-                                                <input type="text" class="form-control" id="inlineFormInputGroup">
+                                                <input type="text" class="form-control" value="" disabled>
+
+                                            </div>
+                                        </div>
+                                        <div class="col align-items-center gap-2 mb-2">
+                                            <div class="input-group mb-2">
+                                                <div class="input-group-prepend">
+                                                    <div class="input-group-text">Send Copy To:</div>
+                                                </div>
+                                                <input type="text" class="form-control" id="inlineFormInputGroup"
+                                                    disabled>
                                             </div>
                                         </div>
 
+                                        <div class="row">
 
-                                        <div class="col-md-4 d-flex align-items-center gap-4">
-                                            <label for="takeStatusDropdown" class="col-md-4">Take Status:</label>
-                                            <select class="form-select " id="takeStatusDropdown"
-                                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                                style="width: 300px;" required name="type">
-                                                <option value="1">Take 1 </option>
-                                                <option value="2">Take 2 </option>
-                                                <option value="3">Nth Take</option>
-                                            </select>
+                                            <div class=" d-flex align-items-center gap-3">
+                                                <label for="activityTypeDropdown" class="me-2">Activity
+                                                    Type:</label>
+                                                <select class="form-select " id="activityTypeDropdown" disabled
+                                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                                    style="width: 300px;" required name="type">
+                                                    <option value="techCert">Technical Certification</option>
+                                                    <option value="sales">Sales Certification</option>
+                                                    <option value="technology">Technology or Product Skills Devt</option>
+                                                    <option value="vendor">Vendor Training</option>
+                                                    <option value="bootcamp">Bootcamp Attended</option>
+                                                    <option value="tct">TCT (Technology Cross Training) - Attended
+                                                    </option>
+                                                    <option value="tps">TPS Led Softskills Training</option>
+                                                    <option value="hr">HR-Led Training</option>
+                                                </select>
 
-                                        </div>
-
-                                        <div class="col-md-3 d-flex align-items-center gap-2">
-                                            <label for="scoreDropdown" class="me-2">Score:</label>
-                                            <select class="form-select " id="scoreDropdown" data-bs-toggle="dropdown"
-                                                aria-haspopup="true" aria-expanded="false" style="width: 300px;" required
-                                                name="type">
-                                                <option value="passed">Passed</option>
-                                                <option value="failed">Failed</option>
-                                            </select>
-
-                                        </div>
-                                        <div class="col-md-5 d-flex align-items-center gap-3" style="margin-top: 15px;">
-                                            <label for="examTypeDropdown" class="col-md-3">Exam Type:</label>
-                                            <select class="form-select " id="examTypeDropdown" data-bs-toggle="dropdown"
-                                                aria-haspopup="true" aria-expanded="false" style="width: 300px;" required
-                                                name="type">
-                                                <option value="1">Prometric Technical Exam</option>
-                                                <option value="2">Prometric Sales Exam</option>
-                                                <option value="3">Online Technical Exams</option>
-                                                <option value="4">Online Sales Exam</option>
-                                            </select>
-
-                                        </div>
-                                        <div class="col-md-5 d-flex align-items-center" style="margin-top: 15px;">
-                                            <label for="incentiveStatusDropdown" class="col-md-5">Incentive
-                                                Status:</label>
-                                            <select class="form-select " id="incentiveStatusDropdown"
-                                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                                style="width: 300px;" required name="type">
-                                                <option value="1">For HR Request</option>
-                                                <option value="2">Collected</option>
-                                                <option value="3">No Incentive</option>
-                                            </select>
-
-                                        </div>
-
-                                        <div class="col-md-7 d-flex align-items-center " style="margin-top: 15px;">
-                                            <label for="incentiveDetailsDropdown" class="col-md-3  ">Incentive
-                                                Details:</label>
-                                            <select class="form-select" id="incentiveDetailsDropdown"
-                                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                                required name="type">
-                                                <option value="1">Preferred - Complex (1 exam track) => P5000</option>
-                                                <option value="2">Preferred - Complex (2 or more exams track) =>
-                                                    P10000
-                                                </option>
-                                                <option value="3">Preferred - Simple (1 exam track) => P3000</option>
-                                                <option value="4">Preferred - Simple (2 or more exams track) => P5000
-                                                </option>
-                                                <option value="5">Supplemental - Complex (1 exam track) => P2000
-                                                </option>
-                                                <option value="6">Supplemental - Complex (2 or more exams track) =>
-                                                    P3000
-                                                </option>
-                                                <option value="7">Supplemental - Simple (1 exam track) => P500
-                                                </option>
-                                                <option value="8">Supplemental - Simple (2 or more exams track) =>
-                                                    P1000
-                                                </option>
-                                            </select>
-
-                                        </div>
-
-                                        <div class="col-md-5  align-items-center gap-2 mb-2" style="margin-top: 30px;">
-                                            <div class="input-group mb-2">
-                                                <div class="input-group-prepend">
-                                                    <div class="input-group-text">Incentive Amount:</div>
-                                                </div>
-                                                <input type="text" class="form-control" id="inlineFormInputGroup">
                                             </div>
-                                        </div>
 
+                                            <div class=" p-3 d-flex align-items-center gap-5">
+                                                <label for="programDropdown" class="me-2">Program:</label>
+                                                <select class="form-select  " id="programDropdown" disabled
+                                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                                    style="width: 300px;" required name="type">
+                                                    <option value="1">VSTECS Experience Center</option>
+                                                    <option value="2">None</option>
+                                                </select>
+
+                                            </div>
+
+
+                                            <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                                                <div class="input-group mb-2">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">Title:</div>
+                                                    </div>
+                                                    <input type="text" class="form-control" id="title" disabled>
+                                                </div>
+                                            </div>
+                                            <div class="w-100"></div>
+                                            <div class="col align-items-center gap-2 mb-2 " style="margin-top: 15px;">
+                                                <div class="input-group mb-2">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">Exam Code/Name:</div>
+                                                    </div>
+                                                    <input type="text" class="form-control" id="examCode" disabled>
+                                                </div>
+                                            </div>
+
+                                            <div class="w-100"></div>
+                                            <div class="col-md-4 d-flex align-items-center gap-4">
+                                                <label for="takeStatusDropdown" class="col-md-4">Take Status:</label>
+                                                <select class="form-select" id="takeStatusDropdown" disabled
+                                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                                    style="width: 300px;" required name="type"
+                                                    data-ar-take-status="{{ $incentive->ar_takeStatus }}">
+                                                    <option value="take1">Take 1 </option>
+                                                    <option value="take2">Take 2 </option>
+                                                    <option value="ntTake">Nth Take</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="col-md-3 d-flex align-items-center gap-2">
+                                                <label for="scoreDropdown" class="me-2">Score:</label>
+                                                <select class="form-select " id="scoreDropdown" data-bs-toggle="dropdown"
+                                                    disabled aria-haspopup="true" aria-expanded="false"
+                                                    style="width: 300px;" required name="type">
+                                                    <option value="passed">Passed</option>
+                                                    <option value="failed">Failed</option>
+                                                </select>
+
+                                            </div>
+                                            <div class="col-md-5 d-flex align-items-center gap-3">
+                                                <label for="examTypeDropdown" class="col-md-3">Exam Type:</label>
+                                                <select class="form-select " id="examTypeDropdown"
+                                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                                    style="width: 300px;" required name="type" disabled>
+                                                    <option value="promTech">Prometric Technical Exam</option>
+                                                    <option value="promSales">Prometric Sales Exam</option>
+                                                    <option value="olTech">Online Technical Exam</option>
+                                                    <option value="olSales">Online Sales Exam</option>
+                                                </select>
+
+                                            </div>
+                                            <div class="col-md-5 d-flex align-items-center" style="margin-top: 15px;">
+                                                <label for="incentiveStatusDropdown" class="col-md-5">Incentive
+                                                    Status:</label>
+                                                <select class="form-select " id="incentiveStatusDropdown"
+                                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                                    style="width: 300px;" required name="type" disabled>
+                                                    <option value="request">For HR Request</option>
+                                                    <option value="collected">Collected</option>
+                                                    <option value="noIncentive">No Incentive</option>
+                                                </select>
+
+                                            </div>
+
+                                            <div class="col-md-7 d-flex align-items-center " style="margin-top: 15px;">
+                                                <label for="incentiveDetailsDropdown" class="col-md-3  ">Incentive
+                                                    Details:</label>
+                                                <select class="form-select" id="incentiveDetailsDropdown" disabled
+                                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                                    required name="type">
+                                                    <option value="complex1">Preferred - Complex (1 exam track) => P5000
+                                                    </option>
+                                                    <option value="complex2">Preferred - Complex (2 or more exams track) =>
+                                                        P10000
+                                                    </option>
+                                                    <option value="simple1">Preferred - Simple (1 exam track) => P3000
+                                                    </option>
+                                                    <option value="simple2">Preferred - Simple (2 or more exams track) =>
+                                                        P5000
+                                                    </option>
+                                                    <option value="suppComp1">Supplemental - Complex (1 exam track) =>
+                                                        P2000
+                                                    </option>
+                                                    <option value="suppComp2">Supplemental - Complex (2 or more exams
+                                                        track) => P3000
+                                                    </option>
+                                                    <option value="suppSimp1">Supplemental - Simple (1 exam track) =>
+                                                        P500
+                                                    </option>
+                                                    <option value="suppSimp2">Supplemental - Simple (2 or more exams
+                                                        track)
+                                                        =>
+                                                        P1000
+                                                    </option>
+                                                </select>
+
+                                            </div>
+
+                                            <div class="col-md-5  align-items-center gap-2 mb-2"
+                                                style="margin-top: 15px;">
+                                                <div class="input-group mb-2">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">Incentive Amount:</div>
+                                                    </div>
+                                                    <input type="text" class="form-control" id="amount" disabled>
+                                                </div>
+                                            </div>
+
+
+                                        </div>
 
                                     </div>
+                                    <div class="col-md-4 d-flex align-items-center gap-3 " style="margin-top:10px">
+                                        <label class="form-label" for="customFile">Attachments:</label>
+                                    </div>
 
-                                </div>
-                                <div class="col-md-4 d-flex align-items-center gap-3 " style="margin-top:10px">
-                                    <label class="form-label" for="customFile">Attachments:</label>
+                                    <div class="col-md-5 d-flex align-items-center gap-6" style="margin-top: 10px;">
+                                        <label class="form-label col-md-4" for="customFile">Add Attachments:</label>
+                                        <input type="file" class="form-control" id="customFile" disabled>
+                                    </div>
                                 </div>
 
-                                <div class="col-md-5 d-flex align-items-center gap-6" style="margin-top: 10px;">
-                                    <label class="form-label col-md-4" for="customFile">Add Attachments:</label>
-                                    <input type="file" class="form-control" id="customFile" disabled>
-                                </div>
+
                             </div>
 
+                            <div class="d-flex justify-content-center gap-2 " style="margin-top:10px">
+                                <button type="button" class="btn btn-danger" data-dismiss="modal">Edit</button>
+                                <button type="button" class="btn btn-primary">Forward</button>
+                                <button type="button" class="btn btn-success">Clone</button>
 
+                            </div>
+                            <div class="modal-footer" style="margin-top:20px">
+                                <p class="text-center">© 2018 Copyright MSI-ECS Phils. All rights
+                                    reserved.
+                                </p>
+                            </div>
                         </div>
 
-                        <div class="d-flex justify-content-center gap-2 " style="margin-top:10px">
-                            <button type="button" class="btn btn-danger" data-dismiss="modal">Edit</button>
-                            <button type="button" class="btn btn-primary">Forward</button>
-                            <button type="button" class="btn btn-success">Clone</button>
-
-                        </div>
-                        <div class="modal-footer" style="margin-top:20px">
-                            <p class="text-center">© 2018 Copyright MSI-ECS Phils. All rights
-                                reserved.
-                            </p>
-                        </div>
                     </div>
                 </div>
-                </form>
-            </div>
-        </div>
+        </form>
+    </div>
+    </div>
 
     </div>
 

@@ -7,10 +7,170 @@ $(document).ready(function () {
        scrollCollapse: true,
        fixedColumns: true,
    });
+    // Handle click event on table row
+    $(document).on('click', '.clickable-row', function() {
+        // Get data from the clicked row
+        var releaseStatus = $(this).find("td:eq(0)").text().trim();
+        var incentiveStatus = $(this).find("td:eq(1)").text().trim();
+        console.log("Incentive Status:", incentiveStatus);
+        var optionValue;
+            switch (incentiveStatus) {
+                case "For HR Request":
+                    optionValue = "request";
+                    break;
+                case "Collected":
+                    optionValue = "collected";
+                    break;
+                case "No Incentive":
+                    optionValue = "noIncentive";
+                    break;
+                default:
+                    optionValue = ""; // Handle unknown values
+                    break;
+            }
+        var date = $(this).find("td:eq(2)").text().trim();
+        var engineer = $(this).find("td:eq(3)").text().trim();
+        var activityType = $(this).find("td:eq(4)").text().trim();
+         // Define a variable to hold the mapped option value
+         var activityTypeDropdownOption;
 
-   $(document).on('click', '.clickable-row', function () {
-    // Get data from the clicked row
-    var rowData = $(this).data('row-data');
+         // Switch case to map the selected activity type value to its corresponding option
+            switch (activityType) {
+                case "Technical Certification":
+                    activityTypeDropdownOption = "techCert";
+                    break;
+                case "Sales Certification":
+                    activityTypeDropdownOption = "sales";
+                    break;
+                case "Technology or Product Skills Devt":
+                    activityTypeDropdownOption = "technology";
+                    break;
+                case "Vendor Training":
+                    activityTypeDropdownOption = "vendor";
+                    break;
+                case "Bootcamp Attended":
+                    activityTypeDropdownOption = "bootcamp";
+                    break;
+                case "TCT (Technology Cross Training) - Attended":
+                    activityTypeDropdownOption = "tct";
+                    break;
+                case "TPS Led Softskills Training":
+                    activityTypeDropdownOption = "tps";
+                    break;
+                case "HR-Led Training":
+                    activityTypeDropdownOption = "hr";
+                    break;
+                default:
+                    activityTypeDropdownOption = ""; // Handle unknown values
+                    break;
+            }
+ 
+         // Use the mapped option value as needed
+         console.log("Mapped activity type:", activityTypeDropdownOption);
+ 
+        var examType = $(this).find("td:eq(5)").text().trim();
+        var examTypeOption;
 
+         switch (examType) {
+         case "Prometric Technical Exam":
+             examTypeOption = "promTech";
+             break;
+        case "Prometric Sales Exam":
+             examTypeOption = "promSales";
+             break;
+        case "Online Technical Exam":
+             examTypeOption = "olTech";
+             break;
+        case "Online Sales Exam":
+            examTypeOption = "olSales";
+             break;
+         default:
+              examTypeOption = "";
+            }
+        var incentiveDetails = $(this).find("td:eq(6)").text().trim();
+        var optionDetails;
+        switch (incentiveDetails) {
+            case "Preferred - Complex (1 exam track) => P5000":
+                optionDetails = "complex1";
+                break;
+            case "Preferred - Complex (2 or more exams track) => P10000":
+                optionDetails = "complex2";
+                break;
+            case "Preferred - Simple (1 exam track) => P3000":
+                optionDetails = "simple1";
+                break;
+            case "Preferred - Simple (2 or more exams track) => P5000":
+                optionDetails = "simple2";
+                break;
+            case "Supplemental - Complex (1 exam track) => P2000":
+                optionDetails = "suppComp1";
+                break;
+            case "Supplemental - Complex (2 or more exams track) => P3000":
+                optionDetails = "suppComp2";
+                break;
+            case "Supplemental - Simple (1 exam track) => P500":
+                optionDetails = "suppSimp1";
+                break;
+            case "Supplemental - Simple (2 or more exams track) => P1000":
+                optionDetails = "suppSimp2";
+                break;
+            default:
+                optionDetails = "";
+        }
+        var amount = $(this).find("td:eq(7)").text().trim();
+        if (amount === "0") {
+            amount = "NA";
+        }
+        var productLine = $(this).find("td:eq(8)").text().trim();
+        var title = $(this).find("td:eq(9)").text().trim();
+        var examCode = $(this).find("td:eq(10)").text().trim();
+        var score = $(this).find("td:eq(11)").text().trim();
+        var scoreOption;
+        switch (score) {
+        case "Passed":
+            scoreOption = "passed";
+            break;
+       case "Failed":
+        scoreOption = "failed";
+            break;
+        default:
+            scoreOption = "";
+           }
+        // Fetch the ar_takeStatus value
+        var ar_takeStatus = $(this).data("ar-take-status");
+        console.log("ar_takeStatus:", ar_takeStatus);
+
+        // Determine the takesOption based on ar_takeStatus
+        var takesOption;
+        if (ar_takeStatus === 1) {
+            takesOption = "take1";
+        } else if (ar_takeStatus === "Nth Take") {
+            takesOption = "ntTake";
+        } else if (parseInt(ar_takeStatus) > 1) {
+            takesOption = "take2";
+        } else {
+            takesOption = "";
+        }
+        console.log("Mapped value:", takesOption);
+
+
+       
+
+        // Populate modal with the data
+        $("#releaseStatus").val(releaseStatus);
+        $("#incentiveStatusDropdown").val(optionValue);
+        $("#date").val(date);
+        $("#engineer").val(engineer);
+        $("#activityTypeDropdown").val(activityTypeDropdownOption);
+        $("#examTypeDropdown").val(examTypeOption);
+        $("#incentiveDetailsDropdown").val(optionDetails);
+        $("#amount").val(amount);
+        $("#productLine").val(productLine);
+        $("#title").val(title);
+        $("#examCode").val(examCode);
+        $("#scoreDropdown").val(scoreOption);
+        $("#takeStatusDropdown").val(takesOption);
+        console.log("Dropdown value:", $("#takeStatusDropdown").val());
+    });
 });
-});
+
