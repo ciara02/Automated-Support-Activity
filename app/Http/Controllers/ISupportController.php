@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\DB;
 class ISupportController extends Controller
 {
     // IMPLEMENTATION MENU
-    public function fetchImplementationProjects()
+    public function fetchImplementationProjects($projTypeId)
     {
         return tbl_project_list::with('businessUnit', 'financial_status', 'project_signoff')
             ->select(
@@ -37,7 +37,7 @@ class ISupportController extends Controller
                 'id',
                 'special_instruction'
             )
-            ->where('proj_type_id', 1)
+            ->where('proj_type_id', $projTypeId)
             ->get()
             ->map(function ($project) {
                 $status = optional($project->project_signoff)->status ?? null;
@@ -64,14 +64,14 @@ class ISupportController extends Controller
 
     public function implementationIndex()
     {
-        $implementationProjects = $this->fetchImplementationProjects();
+        $implementationProjects = $this->fetchImplementationProjects(1);
 
         return view('tab-isupport-service.implementation.index', compact('implementationProjects'));
     }
 
     public function implementationPrint()
     {
-        $implementationProjects = $this->fetchImplementationProjects();
+        $implementationProjects = $this->fetchImplementationProjects(1);
 
         return view('tab-isupport-service.implementation.print', compact('implementationProjects'));
     }
@@ -96,7 +96,7 @@ class ISupportController extends Controller
     // MAINTENANCE AGREEMENT MENU
     public function maintenanceAgreementIndex()
     {
-        $implementationProjects = $this->fetchImplementationProjects();
+        $implementationProjects = $this->fetchImplementationProjects(2);
 
         return view('tab-isupport-service.maintenance-agreement.index', compact('implementationProjects'));
     }
@@ -108,7 +108,7 @@ class ISupportController extends Controller
 
     public function maintenanceAgreementPrint()
     {
-        $implementationProjects = $this->fetchImplementationProjects();
+        $implementationProjects = $this->fetchImplementationProjects(2);
 
         return view('tab-isupport-service.maintenance-agreement.print', compact('implementationProjects'));
     }
