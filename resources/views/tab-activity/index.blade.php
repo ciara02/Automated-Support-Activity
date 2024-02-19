@@ -153,7 +153,7 @@
         @endphp
         <a class="btn btn-success" href="{{ route('tab-activity.print', ['engineername' => $engineername]) }}"role="button"  target="_blank">Print</a>
     @else
-        <!-- Display a message or handle it in a way that makes sense for your application -->
+    
         <a class="btn btn-success disabled" href="#" role="button">Print</a>
     @endif
 

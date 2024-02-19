@@ -16,15 +16,24 @@ class MandaysController extends Controller
     public function index()
     {
         // Retrieve total mandays data
-        $totalMandays = $this->getTotalMandays();
+        // $totalMandays = $this->getTotalMandays();
 
-        return view('tab-manday.index', compact('totalMandays'));
+        return view('tab-manday.index');
     }
 
-    public function getTotalMandays()
+    public function getTotalMandays(Request $request)
     {
-        $projectName = 'HPE Pointnext Simplivity Deployment for Prudential Guarantee';
-        $projectId = tbl_project_list::where('proj_name', 'like', '%' . $projectName . '%')->pluck('id')->first();
+        $engineerNames = $request->input('engineers');
+        $projectName =  $request->input('projname');
+    
+        // Define and fetch project IDs before using them in the query
+        $projectIds = tbl_project_list::select('id')
+            ->where(function ($query) use ($projectName) {
+                foreach ($projectName as $name) {
+                    $query->orWhere('proj_name', 'like', '%' . $name . '%');
+                }
+            })
+            ->pluck('id');
 
         $getTotalManday = tbl_activityReport::with('projectname', 'MandayEngr', 'MandaytimeFrom', 'MandaytimeTo')
             ->select(
@@ -33,12 +42,14 @@ class MandaysController extends Controller
                 'ar_timeExited',
                 'ar_timeReported'
             )
-            ->whereHas('MandayEngr', function ($query) {
-                $query->whereIn('engr_name', ['Den Mercado', 'Bryan Bajal']);
+            ->where(function ($query) use ($engineerNames) {
+                $query->whereHas('MandayEngr', function ($subquery) use ($engineerNames) {
+                    $subquery->whereIn('engr_name', $engineerNames);
+                });
             })
-            ->whereIn('ar_project', [$projectId])
+            ->whereIn('ar_project', $projectIds->toArray())
             ->get();
-
+        
         $totalMandaysAll = 0; // Total mandays for all engineers
         $engineerMandays = []; // Total mandays for each engineer
 
@@ -71,7 +82,7 @@ class MandaysController extends Controller
         // Add a property to store the total mandays for each engineer
         $getTotalManday->engineerMandays = $engineerMandays;
 
-        return $getTotalManday;
+        return view('tab-manday.index', compact('getTotalManday'));
     }
 
 
