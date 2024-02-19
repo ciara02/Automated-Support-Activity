@@ -128,7 +128,7 @@ class ISupportController extends Controller
             'tbl_project_list.*',
             'tbl_business_unit.business_unit',
             'tbl_projectSignoff.date_created',
-            \DB::raw("STUFF((SELECT ', ' + eng_name
+            DB::raw("STUFF((SELECT ', ' + eng_name
                 FROM tbl_projectMember
                 WHERE project_id = tbl_project_list.id
                 FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 2, ' ') AS ProjectMember"),
@@ -161,7 +161,7 @@ class ISupportController extends Controller
             'tbl_project_list.*',
             'tbl_business_unit.business_unit',
             'tbl_projectSignoff.date_created',
-            \DB::raw("STUFF((SELECT ', ' + eng_name
+            DB::raw("STUFF((SELECT ', ' + eng_name
                 FROM tbl_projectMember
                 WHERE project_id = tbl_project_list.id
                 FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 2, ' ') AS ProjectMember"),

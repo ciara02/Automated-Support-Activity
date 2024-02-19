@@ -9,6 +9,24 @@
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
 
+    <form id="searchMethod" method="get" enctype="multipart/form-data" action="#"  style="margin-top: 20px;">
+        
+        <div class="row d-flex flex-row justify-content-center align-items-center">
+            <div class="col-2 d-flex p-2 align-items-center">
+                <input type="text" class="form-control" name="engineername" placeholder="Enter Project Name" id="projname" value=""/>
+            </div>
+
+            <div class="col-2 d-flex p-2 align-items-center">
+                <input type="text" class="form-control" name="engineername" placeholder="Enter Engineer's Name" id="engineername" value=""/>
+            </div>
+
+            <div class="col-1 p-2">
+                <input type="submit" value="Filter" name="search" class="btn btn-primary" />
+            </div>
+
+        </div>
+    </form>
+
     
         <div class="row d-flex flex-row justify-content-center align-items-center mt-2 ps-3 pe-3">
             <div class="table-responsive">
@@ -49,10 +67,9 @@
                 </tr>
                 <tr>
                     <td colspan="6"><br></td>
-                </tr> <!-- New line after each engineer -->
+                </tr> 
             @endforeach
 
-            {{-- Display total mandays for all engineers --}}
             <tr>
                 <td colspan="5">Total Mandays (All Engineers):</td>
                 <td>{{ $totalMandays->totalMandaysAll }}</td>
