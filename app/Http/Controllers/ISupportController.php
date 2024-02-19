@@ -37,6 +37,7 @@ class ISupportController extends Controller
                 'id',
                 'special_instruction'
             )
+            ->where('proj_type_id', 1)
             ->get()
             ->map(function ($project) {
                 $status = optional($project->project_signoff)->status ?? null;
