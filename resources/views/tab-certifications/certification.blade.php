@@ -66,7 +66,7 @@
 
                         @if (isset($incentives))
                             @foreach ($incentives as $incentive)
-                                <tr class="clickable-row" data-toggle="modal"
+                                <tr class="clickable-row" data-toggle="modal" data-refNo="{{ $incentive->ar_refNo }}"
                                     data-ar-take-status="{{ $incentive->ar_takeStatus }}"
                                     data-target="#certificationModal{{ $incentive->id }}">
                                     <td></td>
@@ -115,7 +115,9 @@
 
                         <div class="modal-header "style="margin-bottom:20px;">
                             <div><img src="{{ asset('assets/img/official-logo.png') }}" class="vst-logo ">
-                                <p class="refNo" id="refNo">Reference No: </p>
+
+                                <p class="refNo" id="refNo">Reference No:</p>
+
                             </div>
                             <div class="card card-custom">
                                 <div class = "row gap-2 p-3">
