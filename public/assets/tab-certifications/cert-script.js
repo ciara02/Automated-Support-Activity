@@ -17,6 +17,8 @@ $(document).ready(function () {
         var refNo = data[0];
         var productCodes = data[1].split(', '); // Split multiple product codes by comma and space
         var programName = data[2].trim();
+        var reportName = data[3].trim();
+
         // Update modal content with reference number
         $('#refNo').text('Reference No: ' + refNo);
     
@@ -50,6 +52,41 @@ $(document).ready(function () {
         $('#programDropdown').val(optionProgram);
         
 
+        var reportdropdownOption;
+        switch (reportName) {
+            case "Support Request":
+                reportdropdownOption = "suppReq";
+                break;
+            case "iSupport Services":
+                reportdropdownOption = "suppSer";
+                break;
+            case "Client Calls":
+                reportdropdownOption = "client";
+                break;
+            case "Internal Enablement":
+                reportdropdownOption = "internal";
+                break;
+            case "Partner Enablement/Recruitment":
+                reportdropdownOption = "partner";
+                break;
+            case "Supporting Activity":
+                reportdropdownOption = "suppAct";
+                break;
+            case "Skills Development":
+                reportdropdownOption = "skillDev";
+                break;
+            case "Others":
+                reportdropdownOption = "others";
+                break;
+            default:
+                console.log('Unknown report name:', reportName); // Debugging statement
+                // Set a default option value in case of unknown report name
+                reportdropdownOption = ""; // You can set it to any default value as needed
+                break;
+        }
+        
+        console.log('Dropdown value:', reportdropdownOption); // Corrected the variable name
+        $('#reportDropdown').val(reportdropdownOption);
         // Get data from the clicked row
         var releaseStatus = $(this).find("td:eq(0)").text().trim();
         var incentiveStatus = $(this).find("td:eq(1)").text().trim();

@@ -67,7 +67,7 @@
                         @if (isset($incentives))
                             @foreach ($incentives as $incentive)
                                 <tr class="clickable-row" data-toggle="modal"
-                                    data-refNo="{{ $incentive->ar_refNo . '|' . $incentive->ProductCode . '|' . $incentive->program_name }} "
+                                    data-refNo="{{ $incentive->ar_refNo . '|' . $incentive->ProductCode . '|' . $incentive->program_name . '|' . $incentive->report_name }} "
                                     data-ar-take-status="{{ $incentive->ar_takeStatus }}"
                                     data-target="#certificationModal{{ $incentive->id }}">
                                     <td></td>
@@ -122,28 +122,26 @@
                             </div>
                             <div class="card card-custom">
                                 <div class = "row gap-2 p-3">
-                                    <div class="col-md-5 d-flex align-items-center gap-2">
+                                    <div class="col-md-6 d-flex align-items-center gap-2">
                                         <label for="reportDropdown" class="me-2">Report:</label>
                                         <select class="form-select" id="reportDropdown" data-bs-toggle="dropdown" disabled
-                                            aria-haspopup="true" aria-expanded="false" style="width: 200px;" required
-                                            name="type">
-                                            <option value="1">Support Request</option>
-                                            <option value="2">iSupport Services</option>
-                                            <option value="3">Client Calls</option>
-                                            <option value="4">Internal Enablement</option>
-                                            <option value="5">Partner Enablement/Recruitment</option>
-                                            <option value="6">Supporting Activity</option>
-                                            <option value="7">Skills Development</option>
-                                            <option value="8">Others</option>
+                                            aria-haspopup="true" aria-expanded="false" required name="type">
+                                            <option value="suppReq">Support Request</option>
+                                            <option value="suppSer">iSupport Services</option>
+                                            <option value="client">Client Calls</option>
+                                            <option value="internal">Internal Enablement</option>
+                                            <option value="partner">Partner Enablement/Recruitment</option>
+                                            <option value="suppAct">Supporting Activity</option>
+                                            <option value="skillDev">Skills Development</option>
+                                            <option value="others">Others</option>
                                         </select>
 
                                     </div>
 
-                                    <div class="col-md-4 d-flex align-items-center gap-2">
+                                    <div class="col-md-5 d-flex align-items-center gap-2">
                                         <label for="statusDropdown" class="me-2">Status:</label>
                                         <select class="form-select" id="statusDropdown" data-bs-toggle="dropdown"
-                                            disabled aria-haspopup="true" aria-expanded="false" style="width: 200px;"
-                                            required name="type">
+                                            disabled aria-haspopup="true" aria-expanded="false" required name="type">
                                             <option value="pending">Pending</option>
                                             <option value="cancelled">Cancelled</option>
                                             <option value="activity_created">Activity Report being created</option>
@@ -152,22 +150,20 @@
 
                                     </div>
                                     <div class="w-100"></div>
-                                    <div class="col-md-5 d-flex align-items-center gap-2">
-                                        <label for="projectTypesDropdown" class="me-2">Project Types:</label>
+                                    <div class="col-md-6 d-flex align-items-center gap-2">
+                                        <label for="projectTypesDropdown" class="col-md-5">Project Types:</label>
                                         <select class="form-select" id="rprojectTypesDropdown" data-bs-toggle="dropdown"
-                                            disabled aria-haspopup="true" aria-expanded="false" style="width: 200px;"
-                                            required name="type">
+                                            disabled aria-haspopup="true" aria-expanded="false" required name="type">
                                             <option value="implementation">Implementation</option>
                                             <option value="maintenance">Maintenance Agreement</option>
                                         </select>
 
                                     </div>
 
-                                    <div class="col-md-4 d-flex align-items-center gap-2">
+                                    <div class="col-md-5 d-flex align-items-center gap-2">
                                         <label for="projectDropdown" class="me-2">Project:</label>
                                         <select class="form-select" id="projectDropdown" data-bs-toggle="dropdown"
-                                            disabled aria-haspopup="true" aria-expanded="false" style="width: 200px;"
-                                            required name="type">
+                                            disabled aria-haspopup="true" aria-expanded="false" required name="type">
                                             <option value="pending">Pending</option>
                                             <option value="cancelled">Cancelled</option>
                                             <option value="activity_created">Activity Report being created</option>
