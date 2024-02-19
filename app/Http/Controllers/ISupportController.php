@@ -13,7 +13,7 @@ class ISupportController extends Controller
     // IMPLEMENTATION MENU
     public function fetchImplementationProjects($projTypeId)
     {
-        return tbl_project_list::with('businessUnit', 'financial_status', 'project_signoff')
+        return tbl_project_list::with('businessUnit', 'financial_status', 'project_signoff', 'doer_engineers')
             ->select(
                 'proj_code',
                 'proj_name',
@@ -42,6 +42,15 @@ class ISupportController extends Controller
             ->map(function ($project) {
                 $status = optional($project->project_signoff)->status ?? null;
                 $project->signoff = $this->convertStatusToWord($status);
+
+                // Inserting the new query here
+                $doerEngineers = $project->doer_engineers ?? collect([]);
+                $project->stored_values = $doerEngineers->map(function ($engineer) {
+                    return [
+                        'engName' => $engineer->eng_name,
+                    ];
+                });
+
                 return $project;
             });
     }

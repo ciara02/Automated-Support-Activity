@@ -44,12 +44,8 @@
                     <th>Reseller</th>
                     <th>End User</th>
                     <th>Project Manday</th>
-
-                    {{-- leave empty for now --}}
-                    <th>Mandays</th>
-                    <th>Doer & Engineers</th>
-
                     <th>Finance Status</th>
+                    <th>Doer & Engineers</th>
                     <th>Sign-off Status</th>
                     <th>Special Instruction</th>
                 </tr>
@@ -78,9 +74,14 @@
                             <td>{{ $project->reseller }}</td>
                             <td>{{ $project->endUser }}</td>
                             <td>{{ $project->manday }}</td>
-                            <td></td>
-                            <td></td>
                             <td>{{ optional($project->financial_status)->payment_status }}</td>
+                            <td>
+                                @if ($project->doer_engineers && $project->doer_engineers->isNotEmpty())
+                                {!! implode('<br><br>', $project->doer_engineers->pluck('eng_name')->toArray()) !!}
+                            @else
+                                No Doers/Engineers
+                            @endif
+                            </td>
                             <td>{{ $project->signoff }}</td>
                             <td>{!! nl2br($project->special_instruction) !!}</td>
                         </tr>
