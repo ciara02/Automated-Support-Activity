@@ -171,6 +171,7 @@ $(document).ready(function () {
         $("#scoreDropdown").val(scoreOption);
         $("#takeStatusDropdown").val(takesOption);
         console.log("Dropdown value:", $("#takeStatusDropdown").val());
+        $("#activityTitle").val(title);
     });
 });
 
