@@ -1,12 +1,12 @@
 //Get Datatable
-$(document).ready( function () {
+$(document).ready(function () {
     $('#manday-table').DataTable({
-        scrollX: true,     
+        scrollX: true,
     });
-  });
+});
 
-  // Get Engineer
-  $(document).ready(function () {
+// Get Engineer
+$(document).ready(function () {
     $('#engineername').select2({
         width: '100%',
         multiple: true,
