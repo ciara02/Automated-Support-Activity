@@ -61,24 +61,25 @@
                                     data-refNo="{{ $incentive->ar_refNo . '|' . $incentive->ProductCode . '|' . $incentive->program_name . '|' . $incentive->report_name . '|' . $incentive->status_name }} "
                                     data-ar-take-status="{{ $incentive->ar_takeStatus }}"
                                     data-target="#certificationModal{{ $incentive->id }}">
-                                    <td></td>
-                                    <td>{{ $incentive->incStatus_name }}</td>
-                                    <td>{{ $incentive->ar_activityDate }}</td>
-                                    <td>{{ $incentive->engr_name }}</td>
-                                    <td>{{ $incentive->type_name }}</td>
-                                    <td>{{ $incentive->exam_name }}</td>
-                                    <td>{{ $incentive->incDetails_name }}</td>
-                                    <td>
+                                    <td class="release-status"></td>
+                                    <td class="incentive-status">{{ $incentive->incStatus_name }}</td>
+                                    <td class="date">{{ $incentive->ar_activityDate }}</td>
+                                    <td class="engr">{{ $incentive->engr_name }}</td>
+                                    <td class="type">{{ $incentive->type_name }}</td>
+                                    <td class="exam_type">{{ $incentive->exam_name }}</td>
+                                    <td class="incentive-details">{{ $incentive->incDetails_name }}</td>
+                                    <td class="amt">
                                         {{ empty($incentive->ar_incAmount) ? 0 : $incentive->ar_incAmount }}
 
                                     </td>
-                                    <td style="height: 50px; white-space: pre-wrap;"> {{ $incentive->ProductLine }}</td>
-                                    <td style="width: 10%; max-width: 100px; white-space: normal;">
+                                    <td class="prod_Line" style="height: 50px; white-space: pre-wrap;">
+                                        {{ $incentive->ProductLine }}</td>
+                                    <td class="inc_title" style="width: 10%; max-width: 100px; white-space: normal;">
                                         {{ $incentive->ar_title }}
                                     </td>
-                                    <td style="width: 10%;">{{ $incentive->ar_examName }}</td>
-                                    <td>{{ $incentive->ar_score }}</td>
-                                    <td id="takeStatus">
+                                    <td class="exam_code" style="width: 10%;">{{ $incentive->ar_examName }}</td>
+                                    <td class="score">{{ $incentive->ar_score }}</td>
+                                    <td class="takes" id="takeStatus">
                                         {{ $incentive->ar_takeStatus }}
                                         {{ $incentive->ar_takeStatus == 1 ? 'take' : 'takes' }}
 
