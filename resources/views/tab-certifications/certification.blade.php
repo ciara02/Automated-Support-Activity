@@ -7,8 +7,6 @@
     <!-- Include DataTables CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
 
-    <!-- Include DataTables Bootstrap 5 CSS -->
-    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
 
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">

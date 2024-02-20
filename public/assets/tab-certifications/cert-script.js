@@ -1,6 +1,16 @@
 $(document).ready(function () {
     var table = $('#certificationTable').DataTable({
-      
+        dom: 'Bfrtip',
+        buttons: [{
+            text: '<i class="bi bi-download"></i> Excel',
+            extend: 'excel',
+            className: 'btn btn-secondary custom-excel',
+            filename: function () {
+                var currentDate = new Date();
+                var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                return 'ASA_Certification_Report_' + formattedDate;
+            }
+        }],
        responsive: true,
        deferRender: true,
        scrollX: true,
