@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\Models\tbl_engineers;
 use App\Models\tbl_project_type_list;
 use App\Models\tbl_time_list;
+use App\Models\tbl_activityAcceptance;
+use App\Models\tbl_activityReport;
 
 
 
@@ -31,7 +33,7 @@ class ActivityController extends Controller
         $asaNumber = $formattedDate . '-' . $randomNumber;
         return $asaNumber;
     }
-    
+
     public function createActivity()
     {
         $asaNumber = $this->generateASAnumber();
@@ -130,15 +132,26 @@ class ActivityController extends Controller
 
     //------------------------------ ACTIVITY COMPLETION ACCEPTANCE -------------------------------------
 
-    public function ActCompletionAcceptanceIndex (){
+    public function ActCompletionAcceptanceIndex()
+    {
 
-        return view ('tab-activity.act-completion-accept');
+        return view('tab-activity.act-completion-accept');
     }
 
-
-
-
+    public function getSearch()
+    {
+        $reports = tbl_activityReport::with('ActCompletionEngr', 'ActCompletioncategory')
+        ->select(
+                'ar_id',
+                'ar_report',
+                'ar_activityDate',
+                'ar_refNo',
+                'ar_resellers',
+                'ar_activity',
+                'ar_endUser',
+            )
+            ->where('ar_refNo', '20210803-100216')
+            ->get();
+        return view('tab-activity.act-completion-accept', compact('reports'));
+    }
 }
-
-
-
