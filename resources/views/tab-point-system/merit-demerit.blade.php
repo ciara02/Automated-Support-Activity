@@ -24,8 +24,8 @@
                     <select class="form-select form-select mb-2 text-center" id="meritdemeritDropdown" aria-haspopup="true"
                         aria-expanded="false" style="width: 200px;" name="meritdemeritDropdown">
                         <option value="" selected disabled>TYPE</option>
-                        <option value="1" {{ session('selectedType') == '1' ? 'selected' : '' }}>MERIT</option>
-                        <option value="0" {{ session('selectedType') == '0' ? 'selected' : '' }}>DEMERIT</option>
+                        <option value="1">MERIT</option>
+                        <option value="0">DEMERIT</option>
                     </select>
                 </div>
 
@@ -33,23 +33,17 @@
                     <select class="form-select form-select mb-2 text-center" id="approvalDropdown" aria-haspopup="true"
                         aria-expanded="false" style="width: 200px;" name="approvalDropdown">
                         <option value="" selected disabled>STATUS</option>
-                        <option value="For Approval" {{ session('selectedApproval') == 'For Approval' ? 'selected' : '' }}>
-                            FOR APPROVAL</option>
-                        <option value="Approved" {{ session('selectedApproval') == 'Approved' ? 'selected' : '' }}>APPROVED
-                        </option>
-                        <option value="Disapproved" {{ session('selectedApproval') == 'Disapproved' ? 'selected' : '' }}>
-                            DISAPPROVED
-                        </option>
+                        <option value="For Approval"> FOR APPROVAL</option>
+                        <option value="Approved">APPROVED </option>
+                        <option value="Disapproved">DISAPPROVED </option>
                     </select>
                 </div>
 
                 <div class="col-2 p-1 mb-2">
                     <a href="{{ route('tab-point-system.index') }}" type="button" id="removeButton" value="Remove"
                         name="searchSystem" class="btn btn-outline-secondary btn-md icon-input"><i
-                            class="bi bi-arrow-clockwise"></i></a>
-                    <button type="submit" class="btn btn-outline-secondary  btn-md icon-input">
-                        <i class="bi bi-funnel-fill"></i> FILTER
-                    </button>
+                            class="bi bi-arrow-clockwise"></i> Clear</a>
+
                 </div>
             </div>
         </form>
