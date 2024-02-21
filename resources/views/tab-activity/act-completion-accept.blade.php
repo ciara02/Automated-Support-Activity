@@ -54,10 +54,10 @@
                         <th>Reseller</th>
                         <th>End User</th>
                         <th>Category</th>
+                        <th>Activity Type</th>
                     </tr>
                 </thead>
                 <tbody>
-
                     @if (isset($reports))
                         @foreach ($reports as $report)
                             <tr>
@@ -68,6 +68,7 @@
                                 <td>{{$report->ar_resellers}}</td>
                                 <td>{{$report->ar_endUser}}</td>
                                 <td>{{$report->ActCompletioncategory->report_name}}</td>
+                                <td>{{$report->ActCompletionActivityType->type_name}}</td>
                             </tr>
                         @endforeach
                     @endif

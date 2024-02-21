@@ -92,6 +92,11 @@ class tbl_activityReport extends Model
         return $this->belongsTo(tbl_report_list::class, 'ar_report', 'report_id');
     }
 
+    public function ActCompletionActivityType()
+    {
+        return $this->belongsTo(tbl_activityType_list::class, 'ar_activityType', 'type_id');
+    }
+
 
 
 
