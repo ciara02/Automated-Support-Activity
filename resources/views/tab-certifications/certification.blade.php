@@ -96,13 +96,14 @@
         </div>
 
         <!-- Modal -->
-        <form>
+        <form id="editform">
             <div class="modal fade" id="certificationModal" tabindex="-1" role="dialog"
                 aria-labelledby="certificationModalLabel" aria-hidden="true">
                 <div class="modal-dialog  modal-xl" role="document">
                     <div class="modal-content">
 
-                        <button type="button" class="close custom-close-btn" data-dismiss="modal" aria-label="Close">
+                        <button type="button" id="closeBtn" class="close custom-close-btn" data-dismiss="modal"
+                            aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
 
@@ -404,7 +405,7 @@
                             </div>
 
                             <div class="d-flex justify-content-center gap-2 " style="margin-top:10px">
-                                <button type="button" class="btn btn-danger" data-dismiss="modal">Edit</button>
+                                <button type="button" class="btn btn-danger" id="editCert">Edit</button>
                                 <button type="button" class="btn btn-primary">Forward</button>
                                 <button type="button" class="btn btn-success">Clone</button>
 
