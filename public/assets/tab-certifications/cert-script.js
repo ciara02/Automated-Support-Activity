@@ -390,3 +390,40 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     
 });
+
+
+ ///////////////////Select Engineers//////////////////////////////////
+ $(document).ready(function() {
+    $('#certificationModal').on('shown.bs.modal', function () {
+        $('#engineers').select2({
+            width: '80%',
+            dropdownParent: $('#certificationModal .modal-content'),
+            dropdownCssClass: 'custom-select2-dropdown',
+            ajax: {
+                url: '/tab-activity/create-activity/getEngineers',
+                dataType: 'json',
+                delay: 250,
+                processResults: function(response) {
+                    // Check if response is an array
+                    if (Array.isArray(response.data)) {
+                        // Map the array data to Select2 format
+                        return {
+                            results: response.data.map(function(engineer) {
+                                return {
+                                    id: engineer,
+                                    text: engineer
+                                };
+                            })
+                        };
+                    } else {
+                        console.error('Response data is not an array:', response.data);
+                        return { results: [] };
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error fetching engineers:', error);
+                }
+            }
+        });
+    });
+});
