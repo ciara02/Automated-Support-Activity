@@ -55,6 +55,7 @@
                         <th>End User</th>
                         <th>Category</th>
                         <th>Activity Type</th>
+                        <th>Product Line</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -69,6 +70,7 @@
                                 <td>{{$report->ar_endUser}}</td>
                                 <td>{{$report->ActCompletioncategory->report_name}}</td>
                                 <td>{{$report->ActCompletionActivityType->type_name}}</td>
+                                <td>{{$report->ActCompletionproductLines->ProductLine}}</td>
                             </tr>
                         @endforeach
                     @endif
