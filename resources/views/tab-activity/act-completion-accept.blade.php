@@ -64,15 +64,15 @@
                         @foreach ($reports as $report)
                             <tr>
                                 <td>{{$report->ar_activityDate }}</td>
-                                <td>{{$report->ActCompletionEngr->engr_name}}</td>
+                                <td>{{optional($report->ActCompletionEngr)->engr_name}}</td>
                                 <td>{{$report->ar_refNo }}</td>
                                 <td>{{$report->ar_activity }}</td>
                                 <td>{{$report->ar_resellers}}</td>
                                 <td>{{$report->ar_endUser}}</td>
-                                <td>{{$report->ActCompletioncategory->report_name}}</td>
-                                <td>{{$report->ActCompletionActivityType->type_name}}</td>
-                                <td>{{$report->ActCompletionproductLines->ProductLine}}</td>
-                                <td>{{$report->ActCompletionStatus->aa_status}}</td>
+                                <td>{{optional($report->ActCompletioncategory)->report_name}}</td>
+                                <td>{{optional($report->ActCompletionActivityType)->type_name}}</td>
+                                <td>{{optional($report->ActCompletionproductLines)->ProductLine}}</td>
+                                <td>{{optional($report->ActCompletionStatus)->aa_status}}</td>
                             </tr>
                         @endforeach
                     @endif

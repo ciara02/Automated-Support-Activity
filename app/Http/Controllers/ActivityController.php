@@ -140,8 +140,10 @@ class ActivityController extends Controller
 
     public function getSearch(Request $request)
     {
+        $dateFrom = $request->input('StartDate');
+        $dateTo = $request->input('EndDate');
         $engineers = $request->input('engineers');
-
+    
         $reports = tbl_activityReport::with('ActCompletionEngr', 'ActCompletioncategory', 'ActCompletionActivityType', 'ActCompletionproductLines', 'ActCompletionStatus')
             ->select(
                 'ar_id',
@@ -152,14 +154,26 @@ class ActivityController extends Controller
                 'ar_resellers',
                 'ar_activity',
                 'ar_endUser',
-            )
-            ->whereHas('ActCompletionEngr', function ($query)  use ($engineers) {
-                $query->whereIn('engr_name', $engineers);
-            })
-            ->whereHas('ActCompletionStatus')
-            ->get();
+            );
 
+            if (!empty($engineers)) {
+                $reports = $reports
+                    ->whereHas('ActCompletionEngr', function ($query)  use ($engineers) {
+                        $query->whereIn('engr_name', $engineers);
+                    })
+                    ->whereHas('ActCompletionStatus');
+            }
+
+           if (!empty($dateFrom) && !empty($dateTo)) {
+                $reports = $reports->whereBetween('ar_activityDate', [$dateFrom, $dateTo]);
+            }
+
+            $reports = $reports->whereHas('ActCompletionStatus', function ($query) {
+                $query->whereNotNull('aa_activity_report');
+            });
             
+            $reports = $reports->get();
+
         foreach ($reports as $report) {
             $report->ActCompletionStatus->aa_status = $this->convertStatusToString($report->ActCompletionStatus->aa_status);
         }
