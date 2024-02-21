@@ -40,6 +40,7 @@ $(document).ready(function () {
         table.colReorder.order(columnOrder);
 });
 
+//clickable row
     // Handle click event on table row
     $(document).on('click', '.clickable-row', function() {
         var row = $(this).closest('tr');
@@ -179,7 +180,17 @@ $(document).ready(function () {
                     break;
             }
         var date = row.find(dateClass).text().trim();
+    
         var engineer = row.find(engineerClass).text().trim();
+    console.log("Engineer name:", engineer);
+    var engineersDropdown = $('#engineers');
+    // Remove existing options (if any)
+    engineersDropdown.empty();
+    // Add the new engineer option
+    engineersDropdown.append(new Option(engineer, engineer, true, true));
+    // Trigger change event to update Select2 dropdown
+    engineersDropdown.trigger('change');
+
         var activityType = row.find(typeClass).text().trim();
          // Define a variable to hold the mapped option value
          var activityTypeDropdownOption;
@@ -377,5 +388,5 @@ document.addEventListener("DOMContentLoaded", function () {
             editCertModal.textContent = 'Edit';
         });
     }
-
+    
 });
