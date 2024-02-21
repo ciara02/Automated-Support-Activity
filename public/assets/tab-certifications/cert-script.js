@@ -334,14 +334,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Enable the form on "Edit" button click
     var editCertModal = document.getElementById('editCert');
-    
     if (editCertModal) {
         editCertModal.addEventListener('click', function () {
-            formElements.forEach(function (element) {
-                element.removeAttribute('disabled');
-            });
-            document.getElementById('editCert').removeAttribute('disabled');
-            this.setAttribute('disabled', true); // Disable the "Edit" button
+            var isEditMode = editCertModal.textContent.trim().toLowerCase() === 'edit';
+            
+            if (isEditMode) {
+                // Enable form elements for editing
+                formElements.forEach(function (element) {
+                    element.removeAttribute('disabled');
+                });
+                editCertModal.textContent = 'Save'; // Change button text to "Save"
+            } else {
+                // Save functionality here
+                // You can put your save logic here
+                // After saving, you can disable form elements and change button text back to "Edit"
+                formElements.forEach(function (element) {
+                    element.setAttribute('disabled', true);
+                });
+                editCertModal.textContent = 'Edit'; // Change button text back to "Edit"
+            }
         });
     }
     var modalElement = document.getElementById('editform'); // Replace 'editform' with the actual ID of your modal
@@ -354,6 +365,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     element.setAttribute('disabled', true);
                 });
                 editCertModal.removeAttribute('disabled');
+                editCertModal.textContent = 'Edit';
             }
         });
         
@@ -362,6 +374,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 element.setAttribute('disabled', true);
             });
             editCertModal.removeAttribute('disabled');
+            editCertModal.textContent = 'Edit';
         });
     }
 
