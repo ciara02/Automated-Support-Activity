@@ -150,11 +150,11 @@
 <div class="table-btn-container">
     {{-- <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a> --}}
 
-    @if(request()->has('engineername'))
+    @if(request()->has('engineers'))
         @php
-            $engineername = request('engineername');
+            $engineername = request('engineers');
         @endphp
-        <a class="btn btn-success" href="{{ route('tab-activity.print', ['engineername' => $engineername]) }}"role="button"  target="_blank">Print</a>
+        <a class="btn btn-success" href="{{ route('tab-activity.print', ['engineers' => $engineername]) }}"role="button"  target="_blank">Print</a>
     @else
     
         <a class="btn btn-success disabled" href="#" role="button">Print</a>
@@ -181,37 +181,31 @@
                 <th>Reseller</th>
                 <th>Venue</th>
                 <th>Status</th>    
-               
             </tr>
         </thead>
         <tbody>
 
    
-        @if(isset($user_list))
-            @foreach ($user_list as $user)
+        @if(isset($act_report))
+            @foreach ($act_report as $act_reports)
                 <tr>
-                    <td>{{ $user->engr->ar_activityDate}}</td>
-                    <td>{{ $user->engr->ar_refNo }}</td>
-                    <td>{{ $user->engr_name }}</td>
-                     <td>{{ $user->engr->timeFrom->key_time ?? '' }}</td>
-                     <td>{{ $user->engr->timeTo->key_time ?? '' }}</td>
-                     <td>{{ $user->engr->category->report_name ?? '' }}</td>
-                     <td>{{ $user->engr->activitytype->type_name ?? '' }}</td>
-
-                     <td>{{ $user->engr->prod_line->ProductLine ?? '' }}</td> 
-  
-                     <td>{{ $user->engr->ar_activity }}</td>
-                     <td>{{ $user->engr->ar_resellers }}</td>
-                     <td>{{ $user->engr->ar_venue }}</td>
-                     <td>{{ $user->engr->statustype->status_name }}</td> 
+                     <td>{{ $act_reports->ar_activityDate}}</td>
+                     <td>{{ $act_reports->ar_refNo }}</td>
+                     <td>{{ optional($act_reports->act_reportEngr)->engr_name }}</td>
+                     <td>{{ optional ($act_reports->timeFrom)->key_time }}</td>
+                     <td>{{ optional($act_reports->timeTo)->key_time }}</td>
+                     <td>{{ optional($act_reports->category)->report_name }}</td>
+                     <td>{{ optional($act_reports->activitytype)->type_name}}</td>
+                     <td>{{ optional($act_reports->prod_line)->ProductLine}}</td> 
+                     <td>{{ $act_reports->ar_activity }}</td>
+                     <td>{{ $act_reports->ar_resellers }}</td>
+                     <td>{{ $act_reports->ar_venue }}</td>
+                     <td>{{ optional($act_reports->statustype)->status_name }}</td> 
  
                 </tr>
             @endforeach
         @endif 
-       
         {{-- ==================================================================== --}}
-
-
         </tbody>
     </table>
 </div>

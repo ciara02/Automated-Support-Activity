@@ -47,16 +47,31 @@ class ActivityController extends Controller
 
     public function search(Request $request)
     {
-        $engineername = $request->input('engineername');
+        $engineers = $request->input('engineers');
 
-        $user_list = tbl_engineers::when($request->has('engineername'), function ($query) use ($request) {
-            $query->where('engr_name', 'like', '%' . $request->input('engineername') . '%');
-        })
+        $act_report = tbl_activityReport::with('act_reportEngr','timeFrom','timeTo','category','activitytype','prod_line','statustype')
+        ->select(
+            'ar_id',
+            'ar_activityType',
+            'ar_report',
+            'ar_activityDate',
+            'ar_refNo',
+            'ar_resellers',
+            'ar_activity',
+            'ar_endUser',
+            'ar_venue',
+        );
 
-            ->with(['engr.timeFrom', 'engr.timeTo', 'engr.category', 'engr.activitytype', 'engr.prod_line', 'engr.statustype'])
-            ->get();
+        if (!empty($engineers)) {
+            $act_report = $act_report
+                ->whereHas('act_reportEngr', function ($query)  use ($engineers) {
+                    $query->whereIn('engr_name', $engineers);
+                });
+        }
 
-        return view('tab-activity.index', compact('user_list', 'engineername'));
+        $act_report = $act_report->get(); 
+
+        return view('tab-activity.index', compact('act_report'));
     }
 
     public function getProjectName(Request $request)

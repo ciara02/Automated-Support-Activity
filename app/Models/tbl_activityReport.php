@@ -12,6 +12,13 @@ class tbl_activityReport extends Model
     protected $primaryKey = 'ar_id';
     use HasFactory;
 
+    //Activity Report Engineer
+    public function act_reportEngr()
+    {
+        return $this->belongsTo(tbl_engineers::class, 'ar_id', 'engr_ar_id');
+    }
+     //End of Activity Report Engineer
+
 
     public function engr()
     {
