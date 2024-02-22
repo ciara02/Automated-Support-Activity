@@ -13,26 +13,28 @@
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
 
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
 <div class="allbody">
-
-    <p class="title">Activity Reports</p>
-
 
     <form id="searchMethod" method="get" enctype="multipart/form-data" action="{{ route('tab-activity.search') }}">
         
         <div class="row d-flex flex-row justify-content-center align-items-center">
+
+            <p class="title">ACTIVITY REPORTS</p>
+
             <div class="col-2 d-flex p-2 align-items-center">
                 <label class="pe-2"><b>From</b></label>
-                <input type="date" class="form-control" name="StartDate" id="datepicker" />
+                <input type="date" class="form-control" name="StartDate" id="dateFrom" />
             </div>
 
             <div class="col-2 d-flex p-2 align-items-center">
                 <label class="pe-2"><b>To</b></label>
-                <input type="date" class="form-control" name="EndDate" id="datepicker" />
+                <input type="date" class="form-control" name="EndDate" id="dateTo" />
             </div>
 
-            <div class="col-2 p-2">
-                <input type="text" class="form-control" name="engineername" placeholder="Enter Engineer's Name" id="engineername" value="{{ request('engineername') }}"/>
+            <div class="col-2 d-flex p-2 align-items-center">
+                <select class="form-control" id="engineername" name="engineers[]"></select>
             </div>
 
             <div class="col-1 p-2">
@@ -40,6 +42,7 @@
             </div>
 
         </div>
+
     </form>
 
  <!-- Button trigger modal -->
@@ -222,7 +225,10 @@
     <!-- Include DataTables Bootstrap 5 Integration -->
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
 
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
     <!-- Include your script.js file -->
+    <script src="{{ asset('assets/tab-activity/act-report-engr-script.js') }}"></script>
     <script src="{{ asset('assets/tab-activity/script.js') }}"></script>
 
     <!-- DataTables Buttons Extension -->
