@@ -367,11 +367,12 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
     var modalElement = document.getElementById('editform'); // Replace 'editform' with the actual ID of your modal
-    var closeBtn = document.getElementById('closeBtn');
-    if (modalElement && closeBtn) {
+    var closeButn = document.getElementById('closeButtn');
+    if (modalElement && closeButn) {
         // Detect clicks outside the modal
         document.body.addEventListener('click', function (event) {
-            if (!modalElement.contains(event.target)) {
+            // Exclude clicks on elements with the class select2-selection__choice__remove
+            if (!modalElement.contains(event.target) && event.target !== closeButn && !event.target.closest('.select2-selection__choice__remove')) {
                 formElements.forEach(function (element) {
                     element.setAttribute('disabled', true);
                 });
@@ -380,7 +381,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
         
-        closeBtn.addEventListener('click', function () {
+        closeButn.addEventListener('click', function () {
             formElements.forEach(function (element) {
                 element.setAttribute('disabled', true);
             });
@@ -388,17 +389,18 @@ document.addEventListener("DOMContentLoaded", function () {
             editCertModal.textContent = 'Edit';
         });
     }
-    
 });
 
 
+
  ///////////////////Select Engineers//////////////////////////////////
- $(document).ready(function() {
+$(document).ready(function() {
     $('#certificationModal').on('shown.bs.modal', function () {
         $('#engineers').select2({
             width: '80%',
             dropdownParent: $('#certificationModal .modal-content'),
             dropdownCssClass: 'custom-select2-dropdown',
+            multiple: true,
             ajax: {
                 url: '/tab-activity/create-activity/getEngineers',
                 dataType: 'json',

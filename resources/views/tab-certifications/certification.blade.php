@@ -106,8 +106,8 @@
                 <div class="modal-dialog  modal-xl" role="document">
                     <div class="modal-content">
 
-                        <button type="button" id="closeBtn" class="close custom-close-btn" data-dismiss="modal"
-                            aria-label="Close">
+                        <button type="button" id="closeButtn" class="close custom-close-btn" data-dismiss="modal"
+                            aria-label="closeButtn">
                             <span aria-hidden="true">&times;</span>
                         </button>
 
@@ -153,7 +153,8 @@
                                     <div class="col-md-6 d-flex align-items-center gap-2">
                                         <label for="statusDropdown" class="me-2">Status:</label>
                                         <select class="form-select" id="statusDropdown" data-bs-toggle="dropdown"
-                                            disabled aria-haspopup="true" aria-expanded="false" required name="type">
+                                            disabled aria-haspopup="true" aria-expanded="false" required
+                                            name="statusDropdown">
                                             <option value="pending">Pending</option>
                                             <option value="cancelled">Cancelled</option>
                                             <option value="activity_created">Activity Report being created</option>
@@ -164,7 +165,8 @@
                                     <div class="col-md-5 d-flex align-items-center gap-2">
                                         <label for="projectDropdown" class="me-2">Project:</label>
                                         <select class="form-select" id="projectDropdown" data-bs-toggle="dropdown"
-                                            disabled aria-haspopup="true" aria-expanded="false" required name="type">
+                                            disabled aria-haspopup="true" aria-expanded="false" required
+                                            name="projectDropdown">
                                             <option value="" selected></option>
 
                                         </select>
@@ -275,7 +277,7 @@
                                                 <label for="programDropdown" class="me-2">Program:</label>
                                                 <select class="form-select  " id="programDropdown" disabled
                                                     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                                    style="width: 300px;" required name="type">
+                                                    style="width: 300px;" required name="programDropdown">
                                                     <option value="experience">VSTECS Experience Center</option>
                                                     <option value="none">None</option>
                                                 </select>
@@ -306,7 +308,7 @@
                                                 <label for="takeStatusDropdown" class="col-md-4">Take Status:</label>
                                                 <select class="form-select" id="takeStatusDropdown" disabled
                                                     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                                    style="width: 300px;" required name="type"
+                                                    style="width: 300px;" required name="takeStatusDropdown"
                                                     data-ar-take-status="{{ $incentive->ar_takeStatus }}">
                                                     <option value="take1">Take 1 </option>
                                                     <option value="take2">Take 2 </option>
@@ -328,7 +330,7 @@
                                                 <label for="examTypeDropdown" class="col-md-3">Exam Type:</label>
                                                 <select class="form-select " id="examTypeDropdown"
                                                     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                                    style="width: 300px;" required name="type" disabled>
+                                                    style="width: 300px;" required name="examTypeDropdown" disabled>
                                                     <option value="promTech">Prometric Technical Exam</option>
                                                     <option value="promSales">Prometric Sales Exam</option>
                                                     <option value="olTech">Online Technical Exam</option>
@@ -341,7 +343,8 @@
                                                     Status:</label>
                                                 <select class="form-select " id="incentiveStatusDropdown"
                                                     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                                    style="width: 300px;" required name="type" disabled>
+                                                    style="width: 300px;" required name="incentiveStatusDropdown"
+                                                    disabled>
                                                     <option value="request">For HR Request</option>
                                                     <option value="collected">Collected</option>
                                                     <option value="noIncentive">No Incentive</option>
@@ -354,7 +357,7 @@
                                                     Details:</label>
                                                 <select class="form-select" id="incentiveDetailsDropdown" disabled
                                                     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                                    required name="type">
+                                                    required name="incentiveDetailsDropdown">
                                                     <option value="complex1">Preferred - Complex (1 exam track) => P5000
                                                     </option>
                                                     <option value="complex2">Preferred - Complex (2 or more exams track) =>
