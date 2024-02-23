@@ -4,11 +4,15 @@
     <link rel="stylesheet" type="text/css"
         href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
 
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
     <!-- Include DataTables CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
 
     <!-- Include DataTables Bootstrap 5 CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
@@ -213,15 +217,17 @@
                                             </div>
                                         </div>
 
-                                        <div class="col align-items-center gap-2 mb-2 " style="margin-top: 15px;">
-                                            <div class="input-group
-                                        mb-2">
+                                        <div class="col align-items-center mb-2" style="margin-top: 15px;">
+                                            <div class="input-group mb-3">
                                                 <div class="input-group-prepend">
                                                     <div class="input-group-text">Engineer:</div>
                                                 </div>
-                                                <input type="text" class="form-control" id="engineer" disabled>
+                                                <select class="custom-select-lg" id="engineers" name="engineers"
+                                                    disabled></select>
                                             </div>
                                         </div>
+
+
 
                                         <div class="w-100"></div>
 
@@ -446,5 +452,6 @@
     <!-- Include DataTables ColReorder extension -->
     <script src="https://cdn.datatables.net/colreorder/1.7.0/js/dataTables.colReorder.min.js"></script>
 
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
 @endsection
