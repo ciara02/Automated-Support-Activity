@@ -37,7 +37,7 @@
                                     <td>{{ $experience->engr_name }}</td>
                                     <td>{{ $experience->ProductLine }}</td>
                                     <td>{{ $experience->ar_resellers }}</td>
-                                    <td></td>
+                                    <td>{{ $experience->ar_activity }}</td>
                                     <td></td>
 
                                 </tr>
