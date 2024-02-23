@@ -65,6 +65,7 @@ class AzureController extends Controller
         Auth::guard()->logout();
         $request->session()->flush();
         $azureLogoutUrl = Socialite::driver('azure')->getLogoutUrl(route('azure-auth'));
-        return redirect($azureLogoutUrl);
+        // return redirect($azureLogoutUrl);
+        return view('tab-login.login');
     }
 }
