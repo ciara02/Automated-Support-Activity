@@ -15,10 +15,12 @@ class ExperienceCenterController extends Controller
             'ar_refNo',
             'program_name',
             'ar_program',
-            'ar_resellers'
+            'ar_resellers',
+            'ProductLine'
         )
             ->leftJoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
             ->leftJoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
+            ->leftJoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
             ->where('tbl_activityReport.ar_program', 2)
             ->orderByRaw('YEAR(tbl_activityReport.ar_activityDate) DESC, 
             MONTH(tbl_activityReport.ar_activityDate) DESC, 

@@ -21,7 +21,6 @@
                             <th style="width:10%">Date</th>
                             <th style="width:10%">Reference #</th>
                             <th style="width:10%">Engineer</th>
-                            <th style="width:10%">Type</th>
                             <th style="width:10%">Product Line</th>
                             <th style="width:10%">Reseller</th>
                             <th style="width:10%">Activity Details</th>
@@ -36,8 +35,7 @@
                                     <td>{{ $experience->ar_activityDate }}</td>
                                     <td>{{ $experience->ar_refNo }}</td>
                                     <td>{{ $experience->engr_name }}</td>
-                                    <td></td>
-                                    <td></td>
+                                    <td>{{ $experience->ProductLine }}</td>
                                     <td></td>
                                     <td></td>
                                     <td></td>
