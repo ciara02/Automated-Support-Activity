@@ -20,8 +20,13 @@
             <p class="title">ACTIVITY COMPLETION ACCEPTANCE</p>
 
             <div class="col-2 d-flex p-2 align-items-center">
-                <select class="form-control" id="projname" name="projname[]" 
-                   required></select>
+                <label class="pe-2"><b>From</b></label>
+                <input type="date" class="form-control" name="StartDate" id="datepicker" />
+            </div>
+
+            <div class="col-2 d-flex p-2 align-items-center">
+                <label class="pe-2"><b>To</b></label>
+                <input type="date" class="form-control" name="EndDate" id="datepicker" />
             </div>
 
             <div class="col-2 d-flex p-2 align-items-center">
@@ -43,12 +48,16 @@
 
                 <thead>
                     <tr>
-                        <th>Project Id</th>
-                        <th>Project Name</th>
-                        <th>Time Reported</th>
-                        <th>Time Exited</th>
-                        <th>Engineer Name</th>
-                        <th>Manday</th>
+                        <th>Date</th>
+                        <th>Engineer</th>
+                        <th>Activity Reference #</th>
+                        <th>Activity Details</th>
+                        <th>Reseller</th>
+                        <th>End User</th>
+                        <th>Category</th>
+                        <th>Activity Type</th>
+                        <th>Product Line</th>
+                        <th>Status</th>
                     </tr>
                 </thead>
                 <tbody>

@@ -1,9 +1,9 @@
 //Get Datatable
-$(document).ready( function () {
+$(document).ready(function () {
     $('#manday-table').DataTable({
-        scrollX: true,     
+        scrollX: true,
     });
-  });
+});
 
     //Highlight clicked row
     $('#manday-table td').on('click', function() {
@@ -15,8 +15,8 @@ $(document).ready( function () {
         $(this).parent('tr').addClass("highlight");
     });
 
-  // Get Engineer
-  $(document).ready(function () {
+// Get Engineer
+$(document).ready(function () {
     $('#engineername').select2({
         width: '100%',
         multiple: true,
