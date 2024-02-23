@@ -8,6 +8,16 @@ $(document).ready(function () {
        fixedColumns: true,
    });
 
+    //Highlight clicked row
+    $('#certificationTable td').on('click', function() {
+            
+        // Remove previous highlight class
+        $(this).closest('table').find('tr.highlight').removeClass('highlight');
+        
+        // add highlight to the parent tr of the clicked td
+        $(this).parent('tr').addClass("highlight");
+    });
+
     // Handle click event on table row
     $(document).on('click', '.clickable-row', function() {
 

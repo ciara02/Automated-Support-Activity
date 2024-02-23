@@ -27,6 +27,16 @@ $(document).ready(function () {
     $(document).on('click', '.clickable-row', function () {
         window.location = $(this).data("href");
     });
+
+    //Highlight clicked row
+	$('#meritdemeritTable td').on('click', function() {
+            
+		// Remove previous highlight class
+		$(this).closest('table').find('tr.highlight').removeClass('highlight');
+		
+		// add highlight to the parent tr of the clicked td
+		$(this).parent('tr').addClass("highlight");
+	});
 });
 
 //////////////////----update radio button value in merit demerit --//////////////////

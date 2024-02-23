@@ -137,6 +137,10 @@ table.table-for-print {
     white-space: normal;
 }
 
+.dataTables_wrapper tbody .highlight td {
+    background-color: var(--accent-color);
+}
+
 /* PRINT */
 .print-btn {
     margin: auto;

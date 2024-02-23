@@ -16,6 +16,16 @@ $(document).ready(function () {
         fixedColumns: true
     });
 
+    //Highlight clicked row
+	$('#implementation-datatable td').on('click', function() {
+            
+		// Remove previous highlight class
+		$(this).closest('table').find('tr.highlight').removeClass('highlight');
+		
+		// add highlight to the parent tr of the clicked td
+		$(this).parent('tr').addClass("highlight");
+	});
+
     // ENGINEER SELECTION
     // Initialize Select2 for the engineers dropdown
     $('#engineers').select2({

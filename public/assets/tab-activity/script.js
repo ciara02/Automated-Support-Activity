@@ -149,6 +149,16 @@ $(document).ready(function () {
       { "data": "statustype.status_name", "defaultContent": "" },
     ]
   });
+
+	//Highlight clicked row
+	$('#datatable1 td').on('click', function() {
+            
+		// Remove previous highlight class
+		$(this).closest('table').find('tr.highlight').removeClass('highlight');
+		
+		// add highlight to the parent tr of the clicked td
+		$(this).parent('tr').addClass("highlight");
+	});
 });
 
 ///////////////////////--Show/Hides Forms--//////////////////////////////////////////////
