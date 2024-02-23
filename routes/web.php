@@ -11,8 +11,9 @@ use App\Http\Controllers\ISupportController;
 use App\Http\Controllers\CertificationController;
 use App\Http\Controllers\MandaysController;
 
+Route::get('/tab-login/login', [AzureController::class, 'login'])->name('login.page');
 Route::get('/', [AzureController::class, 'handleRedirect'])->name('azure-auth');
-Route::get('login/azure/callback', [AzureController::class, 'handleCallBack']);
+Route::get('login/azure/callback', [AzureController::class, 'handleCallBack'])->name('azure.login');
 Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout');
 
 // ACTIVITY REPORT
