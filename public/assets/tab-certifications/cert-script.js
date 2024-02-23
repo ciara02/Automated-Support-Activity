@@ -1,12 +1,34 @@
 $(document).ready(function () {
-    $('#certificationTable').DataTable({
+    var table = $('#certificationTable').DataTable({
       
        responsive: true,
        deferRender: true,
        scrollX: true,
        scrollCollapse: true,
        fixedColumns: true,
+       colReorder: true // Enable ColReorder extension
    });
+   var originalColumnOrder = table.colReorder.order();
+
+    $('#perCertDropdown').on('change', function () {
+        var filterValue = $(this).val();
+        console.log("Dropdown value selected:", filterValue);
+        
+        // Define column orders for each filter value
+        var columnOrder;
+        if (filterValue === "inc_Status") {
+            // Restore the original column order
+            table.colReorder.order(originalColumnOrder);
+        } else if (filterValue === "per_Engr") {
+            columnOrder = [3, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12]; // Define the order of columns for 'per_Engr'
+        } else if (filterValue === "per_Product") {
+            columnOrder = [8, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12]; // Define the order of columns for 'per_Product'
+        }
+
+        // Reorder table columns based on the selected filter value
+        table.colReorder.reset();
+        table.colReorder.order(columnOrder);
+});
 
     //Highlight clicked row
     $('#certificationTable td').on('click', function() {
