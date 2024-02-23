@@ -10,6 +10,7 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ISupportController;
 use App\Http\Controllers\CertificationController;
 use App\Http\Controllers\MandaysController;
+use App\Http\Controllers\ExperienceCenterController;
 
 Route::get('/', [AzureController::class, 'handleRedirect'])->name('azure-auth');
 Route::get('login/azure/callback', [AzureController::class, 'handleCallBack']);
@@ -67,3 +68,6 @@ Route::get('/tab-manday/search', [MandaysController::class, 'getTotalMandays'])-
 
 // Certification
 Route::get('/tab-certifications/certifications', [CertificationController::class, 'index'])->name('tab-certifications.certification');
+
+//Experience Center
+Route::get('/tab-experience-center/experience-center', [ExperienceCenterController::class, 'dashboard'])->name('tab-experience-center.experience-center');
