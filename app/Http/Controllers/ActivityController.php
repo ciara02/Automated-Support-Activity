@@ -131,7 +131,8 @@ class ActivityController extends Controller
     //------------------------------ ACTIVITY COMPLETION ACCEPTANCE -------------------------------------
 
     public function ActCompletionAcceptanceIndex (){
-        
+
+        return view ('tab-activity.act-completion-accept');
     }
 
 
