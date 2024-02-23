@@ -335,3 +335,44 @@ $(document).ready(function () {
     });
 });
 
+document.addEventListener("DOMContentLoaded", function () {
+    // Disable form elements
+    var formElements = document.querySelectorAll('#editform input, #editform select, #editform textarea');
+    formElements.forEach(function (element) {
+        element.setAttribute('disabled', true);
+    });
+
+    // Enable the form on "Edit" button click
+    var editCertModal = document.getElementById('editCert');
+    
+    if (editCertModal) {
+        editCertModal.addEventListener('click', function () {
+            formElements.forEach(function (element) {
+                element.removeAttribute('disabled');
+            });
+            document.getElementById('editCert').removeAttribute('disabled');
+            this.setAttribute('disabled', true); // Disable the "Edit" button
+        });
+    }
+    var modalElement = document.getElementById('editform'); // Replace 'editform' with the actual ID of your modal
+    var closeBtn = document.getElementById('closeBtn');
+    if (modalElement && closeBtn) {
+        // Detect clicks outside the modal
+        document.body.addEventListener('click', function (event) {
+            if (!modalElement.contains(event.target)) {
+                formElements.forEach(function (element) {
+                    element.setAttribute('disabled', true);
+                });
+                editCertModal.removeAttribute('disabled');
+            }
+        });
+        
+        closeBtn.addEventListener('click', function () {
+            formElements.forEach(function (element) {
+                element.setAttribute('disabled', true);
+            });
+            editCertModal.removeAttribute('disabled');
+        });
+    }
+
+});
