@@ -42,6 +42,19 @@ $(document).ready(function () {
 
     // Handle click event on table row
     $(document).on('click', '.clickable-row', function() {
+        var row = $(this).closest('tr');
+        var releaseStatusClass = ".release-status";
+        var incentiveStatusClass = ".incentive-status";
+        var dateClass = ".date";
+        var engineerClass = ".engr";
+        var typeClass = ".type";
+        var examTypeClass = ".exam_type";
+        var incentiveDetailsClass = ".incentive-details";
+        var amountClass = ".amt";
+        var productLineClass = ".prod_Line";
+        var titleClass = ".inc_title";
+        var examCodeClass = ".exam_code";
+        var scoreClass = ".score";
 
         var data = $(this).data('refno').split('|');
         console.log('Data extracted:', data); // Verify the data extracted
@@ -147,8 +160,8 @@ $(document).ready(function () {
 
         
         // Get data from the clicked row
-        var releaseStatus = $(this).find("td:eq(0)").text().trim();
-        var incentiveStatus = $(this).find("td:eq(1)").text().trim();
+        var releaseStatus = row.find(releaseStatusClass).text().trim();
+        var incentiveStatus = row.find(incentiveStatusClass).text().trim();
         console.log("Incentive Status:", incentiveStatus);
         var optionValue;
             switch (incentiveStatus) {
@@ -165,9 +178,9 @@ $(document).ready(function () {
                     optionValue = ""; // Handle unknown values
                     break;
             }
-        var date = $(this).find("td:eq(2)").text().trim();
-        var engineer = $(this).find("td:eq(3)").text().trim();
-        var activityType = $(this).find("td:eq(4)").text().trim();
+        var date = row.find(dateClass).text().trim();
+        var engineer = row.find(engineerClass).text().trim();
+        var activityType = row.find(typeClass).text().trim();
          // Define a variable to hold the mapped option value
          var activityTypeDropdownOption;
 
@@ -205,7 +218,7 @@ $(document).ready(function () {
          // Use the mapped option value as needed
          console.log("Mapped activity type:", activityTypeDropdownOption);
  
-        var examType = $(this).find("td:eq(5)").text().trim();
+        var examType = row.find(examTypeClass).text().trim();
         var examTypeOption;
 
          switch (examType) {
@@ -224,7 +237,7 @@ $(document).ready(function () {
          default:
               examTypeOption = "";
             }
-        var incentiveDetails = $(this).find("td:eq(6)").text().trim();
+        var incentiveDetails = row.find(incentiveDetailsClass).text().trim();
         var optionDetails;
         switch (incentiveDetails) {
             case "Preferred - Complex (1 exam track) => P5000":
@@ -254,14 +267,14 @@ $(document).ready(function () {
             default:
                 optionDetails = "";
         }
-        var amount = $(this).find("td:eq(7)").text().trim();
+        var amount = row.find(amountClass).text().trim();
         if (amount === "0") {
             amount = "NA";
         }
-        var productLine = $(this).find("td:eq(8)").text().trim();
-        var title = $(this).find("td:eq(9)").text().trim();
-        var examCode = $(this).find("td:eq(10)").text().trim();
-        var score = $(this).find("td:eq(11)").text().trim();
+        var productLine = row.find(productLineClass).text().trim();
+        var title = row.find(titleClass).text().trim();
+        var examCode = row.find(examCodeClass).text().trim();
+        var score = row.find(scoreClass).text().trim();
         var scoreOption;
         switch (score) {
         case "Passed":
