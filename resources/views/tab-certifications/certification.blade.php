@@ -67,7 +67,7 @@
                         @if (isset($incentives))
                             @foreach ($incentives as $incentive)
                                 <tr class="clickable-row" data-toggle="modal"
-                                    data-refNo="{{ $incentive->ar_refNo . '|' . $incentive->ProductCode . '|' . $incentive->program_name . '|' . $incentive->report_name }} "
+                                    data-refNo="{{ $incentive->ar_refNo . '|' . $incentive->ProductCode . '|' . $incentive->program_name . '|' . $incentive->report_name . '|' . $incentive->status_name }} "
                                     data-ar-take-status="{{ $incentive->ar_takeStatus }}"
                                     data-target="#certificationModal{{ $incentive->id }}">
                                     <td></td>
@@ -138,7 +138,22 @@
 
                                     </div>
 
+
+
                                     <div class="col-md-5 d-flex align-items-center gap-2">
+                                        <label for="projectTypesDropdown" class="col-md-6">Project Types:</label>
+                                        <select class="form-select " id="rprojectTypesDropdown" data-bs-toggle="dropdown"
+                                            disabled aria-haspopup="true" aria-expanded="false" required name="type">
+                                            <option value="" selected></option>
+                                            <option value="implementation">Implementation</option>
+                                            <option value="maintenance">Maintenance Agreement</option>
+                                        </select>
+
+                                    </div>
+
+                                    <div class="w-100"></div>
+
+                                    <div class="col-md-6 d-flex align-items-center gap-2">
                                         <label for="statusDropdown" class="me-2">Status:</label>
                                         <select class="form-select" id="statusDropdown" data-bs-toggle="dropdown"
                                             disabled aria-haspopup="true" aria-expanded="false" required name="type">
@@ -149,25 +164,12 @@
                                         </select>
 
                                     </div>
-                                    <div class="w-100"></div>
-                                    <div class="col-md-6 d-flex align-items-center gap-2">
-                                        <label for="projectTypesDropdown" class="col-md-5">Project Types:</label>
-                                        <select class="form-select" id="rprojectTypesDropdown" data-bs-toggle="dropdown"
-                                            disabled aria-haspopup="true" aria-expanded="false" required name="type">
-                                            <option value="implementation">Implementation</option>
-                                            <option value="maintenance">Maintenance Agreement</option>
-                                        </select>
-
-                                    </div>
-
                                     <div class="col-md-5 d-flex align-items-center gap-2">
                                         <label for="projectDropdown" class="me-2">Project:</label>
                                         <select class="form-select" id="projectDropdown" data-bs-toggle="dropdown"
                                             disabled aria-haspopup="true" aria-expanded="false" required name="type">
-                                            <option value="pending">Pending</option>
-                                            <option value="cancelled">Cancelled</option>
-                                            <option value="activity_created">Activity Report being created</option>
-                                            <option value="completed">Completed</option>
+                                            <option value="" selected></option>
+
                                         </select>
 
                                     </div>

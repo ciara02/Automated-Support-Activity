@@ -18,6 +18,7 @@ $(document).ready(function () {
         var productCodes = data[1].split(', '); // Split multiple product codes by comma and space
         var programName = data[2].trim();
         var reportName = data[3].trim();
+        var status_report= data[4].trim();
 
         // Update modal content with reference number
         $('#refNo').text('Reference No: ' + refNo);
@@ -87,6 +88,32 @@ $(document).ready(function () {
         
         console.log('Dropdown value:', reportdropdownOption); // Corrected the variable name
         $('#reportDropdown').val(reportdropdownOption);
+        
+        var statusdropdownOption;
+        switch (status_report) {
+            case "Pending":
+                statusdropdownOption = "pending";
+                break;
+            case "Cancelled":
+                statusdropdownOption = "cancelled";
+                break;
+            case "Activity Report being created":
+                statusdropdownOption = "activity_created";
+                break;
+            case "Completed":
+                statusdropdownOption = "completed";
+                break;
+            default:
+                console.log('Unknown status:', status_report); // Debugging statement
+                // Set a default option value in case of unknown status
+                statusdropdownOption = ""; // You can set it to any default value as needed
+                break;
+        }
+        
+        console.log('Dropdown value:', statusdropdownOption); // Debugging statement
+        $('#statusDropdown').val(statusdropdownOption);
+
+        
         // Get data from the clicked row
         var releaseStatus = $(this).find("td:eq(0)").text().trim();
         var incentiveStatus = $(this).find("td:eq(1)").text().trim();
