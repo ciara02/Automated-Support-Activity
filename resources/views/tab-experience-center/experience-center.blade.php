@@ -35,7 +35,7 @@
                                     <td>{{ $experience->program_name }}</td>
                                     <td>{{ $experience->ar_activityDate }}</td>
                                     <td>{{ $experience->ar_refNo }}</td>
-                                    <td></td>
+                                    <td>{{ $experience->engr_name }}</td>
                                     <td></td>
                                     <td></td>
                                     <td></td>
