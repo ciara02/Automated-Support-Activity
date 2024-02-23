@@ -26,6 +26,7 @@ Route::get('/tab-activity/print/{engineername?}', [ActivityController::class, 'p
 
 // ACTIVITY COMPLETION ACCEPTANCE
 Route::get('/tab-activity/act-completion-accept', [ActivityController::class, 'ActCompletionAcceptanceIndex'])->name('tab-activity-completion-acceptance.index');
+Route::get('/tab-activity/getSearch', [ActivityController::class, 'getSearch'])->name('act-completion-accept.search');
 
 // POINT SYSTEM
 Route::get('/tab-point-system/merit-demerit', [PointSystemController::class, 'index'])->name('tab-point-system.index');

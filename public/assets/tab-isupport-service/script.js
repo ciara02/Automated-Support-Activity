@@ -27,16 +27,15 @@ $(document).ready(function () {
 	});
 
     // ENGINEER SELECTION
-    // Initialize Select2 for the engineers dropdown
     $('#engineers').select2({
         width: '100%',
         multiple: true,
-        // minimumInputLength: 1, // Minimum characters to start searching
-        tags: true, // Allow custom values not available in the dropdown
+
+        tags: true, 
         ajax: {
             url: '/tab-isupport-service/create/implementation/getEngineers',
             dataType: 'json',
-            delay: 250, // Delay in milliseconds before making the request
+            delay: 250,
             data: function (params) {
                 return {
                     term: params.term, // Pass the search term to the server

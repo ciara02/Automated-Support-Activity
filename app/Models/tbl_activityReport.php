@@ -80,6 +80,21 @@ class tbl_activityReport extends Model
         return $this->belongsTo(tbl_time_list::class, 'ar_timeExited', 'key_id');
     }
 
+    //Activity Completion Acceptance Relationship
+
+    public function ActCompletionEngr()
+    {
+        return $this->belongsTo(tbl_engineers::class, 'ar_id', 'engr_ar_id');
+    }
+
+    public function ActCompletioncategory()
+    {
+        return $this->belongsTo(tbl_report_list::class, 'ar_report', 'report_id');
+    }
+
+
+
+
 
     
 }

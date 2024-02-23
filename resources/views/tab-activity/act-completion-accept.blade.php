@@ -12,8 +12,8 @@
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
 
-    <form id="searchMethod" method="get" enctype="multipart/form-data" action="#"
-        style="margin-top: 20px; ">
+    <form id="searchMethod" method="get" enctype="multipart/form-data"
+        action="{{ route('act-completion-accept.search') }}" style="margin-top: 20px; ">
 
         <div class="row d-flex flex-row justify-content-center align-items-center">
 
@@ -21,17 +21,16 @@
 
             <div class="col-2 d-flex p-2 align-items-center">
                 <label class="pe-2"><b>From</b></label>
-                <input type="date" class="form-control" name="StartDate" id="datepicker" />
+                <input type="date" class="form-control" name="StartDate" id="dateFrom" />
             </div>
 
             <div class="col-2 d-flex p-2 align-items-center">
                 <label class="pe-2"><b>To</b></label>
-                <input type="date" class="form-control" name="EndDate" id="datepicker" />
+                <input type="date" class="form-control" name="EndDate" id="dateTo" />
             </div>
 
             <div class="col-2 d-flex p-2 align-items-center">
-                <select class="form-control" id="engineername" name="engineers[]" 
-                   required></select>
+                <select class="form-control" id="engineername" name="engineers[]"></select>
             </div>
 
             <div class="col-1 p-2">
@@ -55,22 +54,20 @@
                         <th>Reseller</th>
                         <th>End User</th>
                         <th>Category</th>
-                        <th>Activity Type</th>
-                        <th>Product Line</th>
-                        <th>Status</th>
                     </tr>
                 </thead>
                 <tbody>
 
-                    @if (isset($getTotalManday))
-                        @foreach ($getTotalManday as $totalManday)
+                    @if (isset($reports))
+                        @foreach ($reports as $report)
                             <tr>
-                                <td>{{ $totalManday->ar_project }}</td>
-                                <td>{{ optional($totalManday->projectname)->proj_name }}</td>
-                                <td>{{ optional($totalManday->MandaytimeFrom)->key_time }}</td>
-                                <td>{{ optional($totalManday->MandaytimeTo)->key_time }}</td>
-                                <td>{{ optional($totalManday->MandayEngr)->engr_name }}</td>
-                                <td>{{ htmlspecialchars($totalManday->durationInDays) }}</td>
+                                <td>{{$report->ar_activityDate }}</td>
+                                <td>{{$report->ActCompletionEngr->engr_name}}</td>
+                                <td>{{$report->ar_refNo }}</td>
+                                <td>{{$report->ar_activity }}</td>
+                                <td>{{$report->ar_resellers}}</td>
+                                <td>{{$report->ar_endUser}}</td>
+                                <td>{{$report->ActCompletioncategory->report_name}}</td>
                             </tr>
                         @endforeach
                     @endif
