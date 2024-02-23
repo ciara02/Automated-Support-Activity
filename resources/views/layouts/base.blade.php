@@ -46,6 +46,7 @@
                                 Activity
                             </b> </a>
                         <ul class="dropdown-menu sub-menu">
+                            <li><a class="dropdown-item" href="#">Activity Reports</a></li>
                             <li><a class="dropdown-item" href="{{ route('tab-activity-completion-acceptance.index') }}">Activity Completion Acceptance</a></li>
                         </ul>
                     </li>
