@@ -8,9 +8,7 @@ use App\Models\tbl_project_type_list;
 use App\Models\tbl_time_list;
 use App\Models\tbl_activityAcceptance;
 use App\Models\tbl_activityReport;
-
-
-
+use Illuminate\Database\QueryException;
 
 
 class ActivityController extends Controller
@@ -47,20 +45,23 @@ class ActivityController extends Controller
 
     public function search(Request $request)
     {
+       
+        $dateFrom = $request->input('StartDate');
+        $dateTo = $request->input('EndDate');
         $engineers = $request->input('engineers');
 
-        $act_report = tbl_activityReport::with('act_reportEngr','timeFrom','timeTo','category','activitytype','prod_line','statustype')
-        ->select(
-            'ar_id',
-            'ar_activityType',
-            'ar_report',
-            'ar_activityDate',
-            'ar_refNo',
-            'ar_resellers',
-            'ar_activity',
-            'ar_endUser',
-            'ar_venue',
-        );
+        $act_report = tbl_activityReport::with('act_reportEngr', 'timeFrom', 'timeTo', 'category', 'activitytype', 'prod_line', 'statustype')
+            ->select(
+                'ar_id',
+                'ar_activityType',
+                'ar_report',
+                'ar_activityDate',
+                'ar_refNo',
+                'ar_resellers',
+                'ar_activity',
+                'ar_endUser',
+                'ar_venue',
+            );
 
         if (!empty($engineers)) {
             $act_report = $act_report
@@ -69,7 +70,11 @@ class ActivityController extends Controller
                 });
         }
 
-        $act_report = $act_report->get(); 
+        if (!empty($dateFrom) && !empty($dateTo)) {
+            $act_report = $act_report->whereBetween('ar_activityDate', [$dateFrom, $dateTo]);
+        }
+
+        $act_report = $act_report->get();
 
         return view('tab-activity.index', compact('act_report'));
     }
@@ -158,7 +163,7 @@ class ActivityController extends Controller
         $dateFrom = $request->input('StartDate');
         $dateTo = $request->input('EndDate');
         $engineers = $request->input('engineers');
-    
+
         $reports = tbl_activityReport::with('ActCompletionEngr', 'ActCompletioncategory', 'ActCompletionActivityType', 'ActCompletionproductLines', 'ActCompletionStatus')
             ->select(
                 'ar_id',
@@ -171,23 +176,23 @@ class ActivityController extends Controller
                 'ar_endUser',
             );
 
-            if (!empty($engineers)) {
-                $reports = $reports
-                    ->whereHas('ActCompletionEngr', function ($query)  use ($engineers) {
-                        $query->whereIn('engr_name', $engineers);
-                    })
-                    ->whereHas('ActCompletionStatus');
-            }
+        if (!empty($engineers)) {
+            $reports = $reports
+                ->whereHas('ActCompletionEngr', function ($query)  use ($engineers) {
+                    $query->whereIn('engr_name', $engineers);
+                })
+                ->whereHas('ActCompletionStatus');
+        }
 
-           if (!empty($dateFrom) && !empty($dateTo)) {
-                $reports = $reports->whereBetween('ar_activityDate', [$dateFrom, $dateTo]);
-            }
+        if (!empty($dateFrom) && !empty($dateTo)) {
+            $reports = $reports->whereBetween('ar_activityDate', [$dateFrom, $dateTo]);
+        }
 
-            $reports = $reports->whereHas('ActCompletionStatus', function ($query) {
-                $query->whereNotNull('aa_activity_report');
-            });
-            
-            $reports = $reports->get();
+        $reports = $reports->whereHas('ActCompletionStatus', function ($query) {
+            $query->whereNotNull('aa_activity_report');
+        });
+
+        $reports = $reports->get();
 
         foreach ($reports as $report) {
             $report->ActCompletionStatus->aa_status = $this->convertStatusToString($report->ActCompletionStatus->aa_status);
@@ -198,7 +203,7 @@ class ActivityController extends Controller
 
     private function convertStatusToString($statusCode)
     {
-    
+
         switch ($statusCode) {
             case 1:
                 return 'Draft';
