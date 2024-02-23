@@ -36,7 +36,7 @@
                                     <td>{{ $experience->ar_refNo }}</td>
                                     <td>{{ $experience->engr_name }}</td>
                                     <td>{{ $experience->ProductLine }}</td>
-                                    <td></td>
+                                    <td>{{ $experience->ar_resellers }}</td>
                                     <td></td>
                                     <td></td>
 
