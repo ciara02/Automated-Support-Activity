@@ -56,6 +56,7 @@
                         <th>Category</th>
                         <th>Activity Type</th>
                         <th>Product Line</th>
+                        <th>Status</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -71,6 +72,7 @@
                                 <td>{{$report->ActCompletioncategory->report_name}}</td>
                                 <td>{{$report->ActCompletionActivityType->type_name}}</td>
                                 <td>{{$report->ActCompletionproductLines->ProductLine}}</td>
+                                <td>{{$report->ActCompletionStatus->aa_status}}</td>
                             </tr>
                         @endforeach
                     @endif

@@ -140,8 +140,8 @@ class ActivityController extends Controller
 
     public function getSearch()
     {
-        $reports = tbl_activityReport::with('ActCompletionEngr', 'ActCompletioncategory', 'ActCompletionActivityType','ActCompletionproductLines')
-        ->select(
+        $reports = tbl_activityReport::with('ActCompletionEngr', 'ActCompletioncategory', 'ActCompletionActivityType', 'ActCompletionproductLines', 'ActCompletionStatus')
+            ->select(
                 'ar_id',
                 'ar_activityType',
                 'ar_report',
@@ -151,8 +151,30 @@ class ActivityController extends Controller
                 'ar_activity',
                 'ar_endUser',
             )
-            ->where('ar_refNo', '20210803-100216')
+            ->where('ar_refNo', '20220331-131736')
             ->get();
+
+        foreach ($reports as $report) {
+            $report->ActCompletionStatus->aa_status = $this->convertStatusToString($report->ActCompletionStatus->aa_status);
+        }
+
         return view('tab-activity.act-completion-accept', compact('reports'));
+    }
+
+    private function convertStatusToString($statusCode)
+    {
+    
+        switch ($statusCode) {
+            case 1:
+                return 'Draft';
+            case 2:
+                return 'For Approval';
+            case 3:
+                return 'Approved';
+            case 4:
+                return 'Disapproved';
+            default:
+                return 'Unknown Status';
+        }
     }
 }

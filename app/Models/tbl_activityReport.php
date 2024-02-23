@@ -102,6 +102,11 @@ class tbl_activityReport extends Model
         return $this->belongsTo(tbl_productLine::class, 'ar_id', 'ar_id');
     }
 
+    public function ActCompletionStatus(){
+
+        return $this->belongsTo(tbl_activityAcceptance::class, 'ar_id', 'aa_activity_report');
+    }
+
 
 
 
