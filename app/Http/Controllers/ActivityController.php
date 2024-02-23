@@ -11,7 +11,7 @@ use App\Models\tbl_activityReport;
 
 
 
-use Illuminate\Support\Facades\DB;
+
 
 class ActivityController extends Controller
 {
@@ -138,8 +138,10 @@ class ActivityController extends Controller
         return view('tab-activity.act-completion-accept');
     }
 
-    public function getSearch()
+    public function getSearch(Request $request)
     {
+        $engineers = $request->input('engineers');
+
         $reports = tbl_activityReport::with('ActCompletionEngr', 'ActCompletioncategory', 'ActCompletionActivityType', 'ActCompletionproductLines', 'ActCompletionStatus')
             ->select(
                 'ar_id',
@@ -151,9 +153,13 @@ class ActivityController extends Controller
                 'ar_activity',
                 'ar_endUser',
             )
-            ->where('ar_refNo', '20220331-131736')
+            ->whereHas('ActCompletionEngr', function ($query)  use ($engineers) {
+                $query->whereIn('engr_name', $engineers);
+            })
+            ->whereHas('ActCompletionStatus')
             ->get();
 
+            
         foreach ($reports as $report) {
             $report->ActCompletionStatus->aa_status = $this->convertStatusToString($report->ActCompletionStatus->aa_status);
         }
