@@ -29,6 +29,22 @@
                         </tr>
                     </thead>
                     <tbody>
+                        @if (isset($experience))
+                            @foreach ($experience as $experience)
+                                <tr>
+                                    <td>{{ $experience->program_name }}</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+
+                                </tr>
+                            @endforeach
+                        @endif
                     </tbody>
                 </table>
             </div>
