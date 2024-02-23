@@ -38,7 +38,7 @@
                                     <td>{{ $experience->ProductLine }}</td>
                                     <td>{{ $experience->ar_resellers }}</td>
                                     <td>{{ $experience->ar_activity }}</td>
-                                    <td></td>
+                                    <td>{{ $experience->status_name }}</td>
 
                                 </tr>
                             @endforeach
