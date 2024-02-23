@@ -140,7 +140,7 @@ class ActivityController extends Controller
 
     public function getSearch()
     {
-        $reports = tbl_activityReport::with('ActCompletionEngr', 'ActCompletioncategory', 'ActCompletionActivityType')
+        $reports = tbl_activityReport::with('ActCompletionEngr', 'ActCompletioncategory', 'ActCompletionActivityType','ActCompletionproductLines')
         ->select(
                 'ar_id',
                 'ar_activityType',
