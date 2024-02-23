@@ -132,22 +132,6 @@ $(document).ready(function () {
           scrollX: true,
           scrollCollapse: true,
           fixedColumns: true,
-
-    "columns": [
-
-      { "data": "engr.ar_activityDate", "defaultContent": "" },
-      { "data": "engr.ar_refNo", "defaultContent": "" },
-      { "data": "engr_name" },
-      { "data": "timeFrom.key_time", "defaultContent": "" },
-      { "data": "timeTo.key_time", "defaultContent": "" },
-      { "data": "category.report_name", "defaultContent": "" },
-      { "data": "activitytype.type_name", "defaultContent": "" },
-      { "data": "prod_line.ProductLine", "defaultContent": "" },
-      { "data": "engr.ar_activity", "defaultContent": "" },
-      { "data": "engr.ar_resellers", "defaultContent": "" },
-      { "data": "engr.ar_venue", "defaultContent": "" },
-      { "data": "statustype.status_name", "defaultContent": "" },
-    ]
   });
 
 	//Highlight clicked row
