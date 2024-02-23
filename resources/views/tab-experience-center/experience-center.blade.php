@@ -33,7 +33,7 @@
                             @foreach ($experience as $experience)
                                 <tr>
                                     <td>{{ $experience->program_name }}</td>
-                                    <td></td>
+                                    <td>{{ $experience->ar_activityDate }}</td>
                                     <td></td>
                                     <td></td>
                                     <td></td>
