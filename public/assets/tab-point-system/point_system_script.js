@@ -23,6 +23,35 @@ $(document).ready(function () {
         "processing": true,
         "serverSide": false, // We're handling pagination, searching, and sorting on client side
     });
+    function applyFilters() {
+        var selectedType = $('#meritdemeritDropdown').val();
+        var selectedApproval = $('#approvalDropdown').val();
+    
+        console.log("Selected Type:", selectedType);
+        console.log("Selected Approval:", selectedApproval);
+    
+        // Construct filter expression for the "Type" dropdown
+        var typeFilterExpression = '';
+        if (selectedType === "1" || selectedType === "0" || selectedType !== null) {
+            typeFilterExpression += '^' + (selectedType === "1" ? 'Merit' : 'Demerit') + '$';
+        }
+    
+        // Construct filter expression for the "Approval" dropdown
+        var approvalFilterExpression = '';
+        if (selectedApproval === "For Approval" || selectedApproval === "Approved" || selectedApproval === "Disapproved") {
+            approvalFilterExpression += '^' + (selectedApproval === "For Approval" ? 'FOR APPROVAL' : (selectedApproval === "Disapproved" ? 'DISAPPROVED' : selectedApproval.toUpperCase())) + '$';
+        }
+    
+        // Apply filter expression to the "Type" column
+        table.column(3).search(typeFilterExpression, true, false).draw();
+    
+        // Apply filter expression to the "Approval" column
+        table.column(2).search(approvalFilterExpression, true, false).draw();
+    }
+    
+    $('#meritdemeritDropdown, #approvalDropdown').on('change', applyFilters);
+    
+    
  ////////////////////////////////////////////-clickable row-//////////////////////////////
     $(document).on('click', '.clickable-row', function () {
         window.location = $(this).data("href");
