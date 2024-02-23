@@ -1,5 +1,16 @@
 $(document).ready(function () {
     $('#expCenterTable').DataTable({
+        dom: 'Bfrtip',
+        buttons: [{
+            text: '<i class="bi bi-download"></i> Excel',
+            extend: 'excel',
+            className: 'btn btn-secondary custom-excel',
+            filename: function () {
+                var currentDate = new Date();
+                var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                return 'ASA_Experience-Center_Report_' + formattedDate;
+            }
+        }],
        responsive: true,
        deferRender: true,
        scrollCollapse: true,
