@@ -127,4 +127,17 @@ class ActivityController extends Controller
             return redirect()->back()->with('error', 'Engineer name not provided.');
         }
     }
+
+    //------------------------------ ACTIVITY COMPLETION ACCEPTANCE -------------------------------------
+
+    public function ActCompletionAcceptanceIndex (){
+        
+    }
+
+
+
+
 }
+
+
+
