@@ -1,10 +1,10 @@
-$(document).ready( function () {
+$(document).ready(function () {
     $('#activity-accept-table').DataTable({
-        scrollX: true,     
+        scrollX: true,
     });
-  });
+});
 
-  // Get Engineer
+// Get Engineer
 $(document).ready(function () {
     $('#engineername').select2({
         width: '100%',
@@ -30,5 +30,34 @@ $(document).ready(function () {
                 };
             }
         }
+    });
+});
+
+
+// /////////////////////// -- Clickable Datatable -- //////////////////////
+
+
+$(document).ready(function () {
+    // $('#project-table').DataTable();
+
+    $('#activity-accept-table tbody').on('click', 'tr', function () {
+        // Get the column data
+        var Date = $(this).find('td:eq(0)').text();
+        var engr = $(this).find('td:eq(1)').text();
+        //Here lies the Activity Ref. No #
+        var activ_details = $(this).find('td:eq(3)').text();
+        var Reseller = $(this).find('td:eq(4)').text();
+        var End_User = $(this).find('td:eq(5)').text();
+        
+
+        // Populate the modal with the captured project code and name
+        $('#date').val(Date);
+        $('#engineer').val(engr);
+        $('#activity_details').val(activ_details);
+        $('#reseller').val(Reseller);
+        $('#end_user').val(End_User);
+
+        // Activate the modal
+        $('#edit_datatable_row').modal('show');
     });
 });

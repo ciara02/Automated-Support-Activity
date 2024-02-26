@@ -63,16 +63,16 @@
                     @if (isset($reports))
                         @foreach ($reports as $report)
                             <tr>
-                                <td>{{$report->ar_activityDate }}</td>
-                                <td>{{optional($report->ActCompletionEngr)->engr_name}}</td>
-                                <td>{{$report->ar_refNo }}</td>
-                                <td>{{$report->ar_activity }}</td>
-                                <td>{{$report->ar_resellers}}</td>
-                                <td>{{$report->ar_endUser}}</td>
-                                <td>{{optional($report->ActCompletioncategory)->report_name}}</td>
-                                <td>{{optional($report->ActCompletionActivityType)->type_name}}</td>
-                                <td>{{optional($report->ActCompletionproductLines)->ProductLine}}</td>
-                                <td>{{optional($report->ActCompletionStatus)->aa_status}}</td>
+                                <td>{{ $report->ar_activityDate }}</td>
+                                <td>{{ optional($report->ActCompletionEngr)->engr_name }}</td>
+                                <td>{{ $report->ar_refNo }}</td>
+                                <td>{{ $report->ar_activity }}</td>
+                                <td>{{ $report->ar_resellers }}</td>
+                                <td>{{ $report->ar_endUser }}</td>
+                                <td>{{ optional($report->ActCompletioncategory)->report_name }}</td>
+                                <td>{{ optional($report->ActCompletionActivityType)->type_name }}</td>
+                                <td>{{ optional($report->ActCompletionproductLines)->ProductLine }}</td>
+                                <td>{{ optional($report->ActCompletionStatus)->aa_status }}</td>
                             </tr>
                         @endforeach
                     @endif
@@ -81,6 +81,115 @@
         </div>
     </div>
 
+
+    <!-- Click DataTable Row Modal -->
+    <div class="modal fade" id="edit_datatable_row" tabindex="-1" aria-labelledby="edit_datatable_row" aria-hidden="true">
+        <div class="modal-dialog  modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="edit_datatable_row"> ACTIVITY COMPLETION ACCEPTANCE </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="card" id="quick_addActivity">
+                        <div class="card-header">
+                            Activity Summary Report Completion Acceptance
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4 d-flex align-items-center gap-2">
+                                    <label for="validationServer10" class="form-label">Date Created:</label>
+                                    <input type="text" class="form-control" id="date" required>
+                                </div>
+
+                                <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                    <label for="product_line" class="form-label">Created By:</label>
+                                    <input type="text" class="form-control" id="product_line" placeholder=""
+                                        value="" required>
+                                </div>
+
+                                <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                    <label for="prod_code" class="form-label">Project Name:</label>
+                                    <input type="text" class="form-control" id="prod_code" placeholder="" value=""
+                                        required>
+                                </div>
+
+                                <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                    <label for="reseller" class="form-label">Reseller:</label>
+                                    <input type="text" class="form-control" id="reseller" placeholder="" value=""
+                                        required>
+                                </div>
+
+                                <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                    <label for="prod_code" class="form-label">Reseller Contact:</label>
+                                    <input type="text" class="form-control" id="prod_code" placeholder="" value=""
+                                        required>
+                                </div>
+
+                                <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                    <label for="prod_code" class="form-label">Activity Date:</label>
+                                    <input type="text" class="form-control" id="prod_code" placeholder=""
+                                        value="" required>
+                                </div>
+
+                                <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                    <label for="end_user" class="form-label">End User:</label>
+                                    <input type="text" class="form-control" id="end_user" placeholder=""
+                                        value="" required>
+                                </div>
+
+                                <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                    <label for="prod_code" class="form-label">End User Contact</label>
+                                    <input type="text" class="form-control" id="prod_code" placeholder=""
+                                        value="" required>
+                                </div>
+
+                                <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                    <label for="engineer" class="form-label">Engineers:</label>
+                                    <input type="text" class="form-control" id="engineer" placeholder=""
+                                        value="" required>
+                                </div>
+
+                                <div class="col-md-12 d-flex align-items-center gap-2  mt-2">
+                                    <label for="activity_details"> Activity Details:</label>
+                                    <textarea class="form-control" id="activity_details" rows="2"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="card mt-2" id="act_done">
+                        <div class="card-header">
+                            Activity Done
+                        </div>
+
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="form-group">
+                                    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+            <div class="card mt-2" id="MultiParticipant">
+                <div class="card-header">
+                    Approvers
+                </div>
+            </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Edit</button>
+                        <button type="button" class="btn btn-success">Save changes</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
 
 
 
