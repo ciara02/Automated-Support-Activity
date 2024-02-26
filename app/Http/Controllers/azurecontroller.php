@@ -23,7 +23,7 @@ class AzureController extends Controller
     {
         // Check if the user is already authenticated
         if (Auth::check()) {
-            // return view('Activity_Report');
+           
             return redirect()->route('tab-activity.index');
         }
 
@@ -47,13 +47,6 @@ class AzureController extends Controller
                 return redirect()->route('tab-activity.index');
             }
 
-
-
-            // $view = view('Activity_Report');
-
-            // // Return the view instance
-            //  return $view;
-
         } catch (\Throwable $th) {
             Log::error('Azure Callback Error: ' . $th->getMessage());
             dd('Something went wrong!' . $th->getMessage());
@@ -64,8 +57,13 @@ class AzureController extends Controller
     {
         Auth::guard()->logout();
         $request->session()->flush();
-        $azureLogoutUrl = Socialite::driver('azure')->getLogoutUrl(route('azure-auth'));
-        // return redirect($azureLogoutUrl);
-        return view('tab-login.login');
+        $azureLogoutUrl = Socialite::driver('azure')->getLogoutUrl(route('login.page'));
+        return redirect($azureLogoutUrl);
+    }
+
+    public function login(){
+
+        return view ('tab-login.login');
+
     }
 }
