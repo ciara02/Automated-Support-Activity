@@ -55,7 +55,7 @@ class ActivityController extends Controller
         $engineers = $request->input('engineers');
 
         // Handle empty dates
-        if (empty($dateFrom) || empty($dateTo)) {
+        if ((empty($dateFrom) || empty($dateTo)) && empty($engineers)) {
             if ($request->ajax()) {
                 return response()->json(['status' => 'error', 'message' => 'Please provide both start and end dates.']);
             }
