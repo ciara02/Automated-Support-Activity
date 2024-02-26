@@ -9,12 +9,17 @@ use App\Models\tbl_time_list;
 use App\Models\tbl_activityAcceptance;
 use App\Models\tbl_activityReport;
 use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\Validator;
+use Carbon\Carbon;
+
+
 
 
 class ActivityController extends Controller
 {
     public function index()
     {
+
         return view('tab-activity.index');
     }
 
@@ -45,11 +50,30 @@ class ActivityController extends Controller
 
     public function search(Request $request)
     {
-       
         $dateFrom = $request->input('StartDate');
         $dateTo = $request->input('EndDate');
         $engineers = $request->input('engineers');
 
+        // Handle empty dates
+        if (empty($dateFrom) || empty($dateTo)) {
+            if ($request->ajax()) {
+                return response()->json(['status' => 'error', 'message' => 'Please provide both start and end dates.']);
+            }
+            return back()->withErrors(['message' => 'Please provide both start and end dates.']);
+        }
+
+        // Calculate the difference between the dates in days
+        $dateDifference = Carbon::parse($dateFrom)->diffInDays(Carbon::parse($dateTo));
+
+        // Check date range
+        if ($dateDifference > 365) {
+            if ($request->ajax()) {
+                return response()->json(['status' => 'info', 'message' => 'Date range must be limited to exactly one year']);
+            }
+            return back()->withErrors(['message' => 'Date range must be limited to exactly one year']);
+        }
+
+        // If it's not an Ajax request, return the view with the data
         $act_report = tbl_activityReport::with('act_reportEngr', 'timeFrom', 'timeTo', 'category', 'activitytype', 'prod_line', 'statustype')
             ->select(
                 'ar_id',
@@ -65,7 +89,7 @@ class ActivityController extends Controller
 
         if (!empty($engineers)) {
             $act_report = $act_report
-                ->whereHas('act_reportEngr', function ($query)  use ($engineers) {
+                ->whereHas('act_reportEngr', function ($query) use ($engineers) {
                     $query->whereIn('engr_name', $engineers);
                 });
         }
@@ -76,8 +100,13 @@ class ActivityController extends Controller
 
         $act_report = $act_report->get();
 
-        return view('tab-activity.index', compact('act_report'));
+        if ($request->ajax()) {
+            return response()->json(['status' => 'success', 'data' => $act_report]);
+        } else {
+            return view('tab-activity.index', compact('act_report'));
+        }
     }
+
 
     public function getProjectName(Request $request)
     {
