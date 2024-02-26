@@ -12,8 +12,8 @@ use App\Http\Controllers\CertificationController;
 use App\Http\Controllers\MandaysController;
 use App\Http\Controllers\ExperienceCenterController;
 
-Route::get('/tab-login/login', [AzureController::class, 'login'])->name('login.page');
-Route::get('/', [AzureController::class, 'handleRedirect'])->name('azure-auth');
+Route::get('/', [AzureController::class, 'login'])->name('login.page');
+Route::get('/azure', [AzureController::class, 'handleRedirect'])->name('azure-auth');
 Route::get('login/azure/callback', [AzureController::class, 'handleCallBack'])->name('azure.login');
 Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout');
 
