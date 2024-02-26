@@ -11,13 +11,28 @@ $(document).ready(function () {
             dataType: 'json', 
             success: function (response) {
                 if (response.status === 'success') {
-                    console.log(response.data);
-                    var url = '/tab-activity.index?data=' + encodeURIComponent(JSON.stringify(response.data));
-                    // Redirect to the desired view
-                    window.location.href = url;
-                    
-                    // Store the data in localStorage
-                    localStorage.setItem('act_report_data', JSON.stringify(response.data));
+                    // Clear existing table rows
+                    $('#datatable1 tbody').empty();
+
+                    // Populate table with received data
+                    $.each(response.data, function(index, item) {
+                        $('#datatable1 tbody').append(`
+                            <tr>
+                                <td>${item.ar_activityDate}</td>
+                                <td>${item.ar_refNo}</td>
+                                <td>${item.act_reportEngr ? item.act_reportEngr.engr_name : ''}</td>
+                                <td>${item.timeFrom ? item.timeFrom.key_time : ''}</td>
+                                <td>${item.timeTo ? item.timeTo.key_time : ''}</td>
+                                <td>${item.category ? item.category.report_name : ''}</td>
+                                <td>${item.activitytype ? item.activitytype.type_name : ''}</td>
+                                <td>${item.prod_line ? item.prod_line.ProductLine : ''}</td>
+                                <td>${item.ar_activity}</td>
+                                <td>${item.ar_resellers}</td>
+                                <td>${item.ar_venue}</td>
+                                <td>${item.statustype ? item.statustype.status_name : ''}</td>
+                            </tr>
+                        `);
+                    });
                 } else if (response.status === 'info') {
                     window.alert(response.message);
                 }
