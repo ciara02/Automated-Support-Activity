@@ -50,6 +50,7 @@ $(document).ready(function () {
         var End_User = $(this).find('td:eq(5)').text();
         var Created_By = $(this).find('td:eq(10)').text();
         var proj_list = $(this).find('td:eq(11)').text();
+        var Reseller_Contact = $(this).find('td:eq(12)').text();
         
 
         // Populate the modal with the captured project code and name
@@ -61,6 +62,7 @@ $(document).ready(function () {
         $('#end_user').val(End_User);
         $('#created_by').val(Created_By);
         $('#Proj_Name').val(proj_list);
+        $('#reseller_contact').val(Reseller_Contact);
 
         // Activate the modal
         $('#edit_datatable_row').modal('show');
