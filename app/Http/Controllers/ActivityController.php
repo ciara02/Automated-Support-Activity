@@ -164,9 +164,10 @@ class ActivityController extends Controller
         $dateTo = $request->input('EndDate');
         $engineers = $request->input('engineers');
 
-        $reports = tbl_activityReport::with('ActCompletionEngr', 'ActCompletioncategory', 'ActCompletionActivityType', 'ActCompletionproductLines', 'ActCompletionStatus')
+        $reports = tbl_activityReport::with('ActCompletionEngr', 'ActCompletioncategory', 'ActCompletionActivityType', 'ActCompletionproductLines', 'ActCompletionStatus', 'ActCompletionProjectList')
             ->select(
                 'ar_id',
+                'ar_project',
                 'ar_activityType',
                 'ar_report',
                 'ar_activityDate',
@@ -197,7 +198,7 @@ class ActivityController extends Controller
         foreach ($reports as $report) {
             $report->ActCompletionStatus->aa_status = $this->convertStatusToString($report->ActCompletionStatus->aa_status);
         }
-
+        
         return view('tab-activity.act-completion-accept', compact('reports'));
     }
 

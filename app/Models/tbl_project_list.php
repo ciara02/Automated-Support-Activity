@@ -8,8 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class tbl_project_list extends Model
 {
     protected $table = 'tbl_project_list';
-    protected $primaryKey = 'id';
-
+    
     use HasFactory;
 
     public function proj_type()
