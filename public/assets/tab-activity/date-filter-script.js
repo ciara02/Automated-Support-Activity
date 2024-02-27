@@ -35,6 +35,8 @@ $(document).ready(function () {
                     });
                 } else if (response.status === 'info') {
                     window.alert(response.message);
+                }else if(response.status === 'error'){
+                    window.alert(response.message);
                 }
             },
             error: function (xhr, message, error) {
