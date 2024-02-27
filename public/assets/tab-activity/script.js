@@ -116,24 +116,7 @@ $(document).ready(function () {
 });
 
 
-$(document).ready(function () {
-  ///////////////////////--Show Data in Activity Report Dashboard--//////////////////////////////////////////////
-  $('#datatable1').DataTable({
-	dom: 'Bfrtip',
-        	buttons: [{
-                    text: '<span>Excel</span>',
-                    extend: 'excel',
-                    className: 'link-excel btn btn-success'
-                },
 
-        	],
-          responsive: true,
-          deferRender: true,
-          scrollCollapse: true,
-          fixedColumns: true,
-  });
-
-});
 
 ///////////////////////--Show/Hides Forms--//////////////////////////////////////////////
 
