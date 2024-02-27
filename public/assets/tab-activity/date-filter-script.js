@@ -16,6 +16,15 @@ $(document).ready(function () {
         fixedColumns: true,
     });
 
+       // Delegate click event handling to parent element
+       $('#datatable1').on('click', 'tbody td', function () {
+        // Remove previous highlight class
+        $(this).closest('table').find('tr.highlight').removeClass('highlight');
+
+        // Add highlight to the parent tr of the clicked td
+        $(this).closest('tr').addClass("highlight");
+    });
+
     $('#searchMethod').submit(function (e) {
         e.preventDefault();
 
