@@ -97,8 +97,14 @@
                         </div>
                         <div class="card-body">
                             <div class="row">
+
                                 <div class="col-md-4 d-flex align-items-center gap-2">
-                                    <label for="validationServer10" class="form-label">Date Created:</label>
+                                    <label for="refno" class="form-label">Reference No:</label>
+                                    <input type="text" class="form-control" id="refno" required>
+                                </div>
+
+                                <div class="col-md-4 d-flex align-items-center gap-2">
+                                    <label for="date" class="form-label">Date Created:</label>
                                     <input type="text" class="form-control" id="date" required>
                                 </div>
 
@@ -150,9 +156,9 @@
                                         value="" required>
                                 </div>
 
-                                <div class="col-md-12 d-flex align-items-center gap-2  mt-2">
+                                <div class="col-md-8 d-flex align-items-center gap-2  mt-2">
                                     <label for="activity_details"> Activity Details:</label>
-                                    <textarea class="form-control" id="activity_details" rows="2"></textarea>
+                                    <textarea class="form-control" id="activity_details" rows="3"></textarea>
                                 </div>
                             </div>
                         </div>

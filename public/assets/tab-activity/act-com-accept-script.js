@@ -44,7 +44,7 @@ $(document).ready(function () {
         // Get the column data
         var Date = $(this).find('td:eq(0)').text();
         var engr = $(this).find('td:eq(1)').text();
-        //Here lies the Activity Ref. No #
+        var Ref_No = $(this).find('td:eq(2)').text();
         var activ_details = $(this).find('td:eq(3)').text();
         var Reseller = $(this).find('td:eq(4)').text();
         var End_User = $(this).find('td:eq(5)').text();
@@ -53,6 +53,7 @@ $(document).ready(function () {
         // Populate the modal with the captured project code and name
         $('#date').val(Date);
         $('#engineer').val(engr);
+        $('#refno').val(Ref_No);
         $('#activity_details').val(activ_details);
         $('#reseller').val(Reseller);
         $('#end_user').val(End_User);
