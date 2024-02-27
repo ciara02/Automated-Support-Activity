@@ -116,33 +116,7 @@ $(document).ready(function () {
 });
 
 
-$(document).ready(function () {
-  ///////////////////////--Show Data in Activity Report Dashboard--//////////////////////////////////////////////
-  $('#datatable1').DataTable({
-	dom: 'Bfrtip',
-        	buttons: [{
-                    text: '<span>Excel</span>',
-                    extend: 'excel',
-                    className: 'link-excel btn btn-success'
-                },
 
-        	],
-          responsive: true,
-          deferRender: true,
-          scrollCollapse: true,
-          fixedColumns: true,
-  });
-
-	//Highlight clicked row
-	$('#datatable1 td').on('click', function() {
-            
-		// Remove previous highlight class
-		$(this).closest('table').find('tr.highlight').removeClass('highlight');
-		
-		// add highlight to the parent tr of the clicked td
-		$(this).parent('tr').addClass("highlight");
-	});
-});
 
 ///////////////////////--Show/Hides Forms--//////////////////////////////////////////////
 
