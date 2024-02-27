@@ -114,9 +114,4 @@ class tbl_activityReport extends Model
         return $this->belongsTo(tbl_activityAcceptance::class, 'ar_id', 'aa_activity_report');
     }
 
-
-
-
-
-    
 }

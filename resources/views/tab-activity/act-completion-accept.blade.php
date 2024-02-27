@@ -57,6 +57,7 @@
                         <th>Activity Type</th>
                         <th>Product Line</th>
                         <th>Status</th>
+                        <th>Created By</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -73,6 +74,7 @@
                                 <td>{{ optional($report->ActCompletionActivityType)->type_name }}</td>
                                 <td>{{ optional($report->ActCompletionproductLines)->ProductLine }}</td>
                                 <td>{{ optional($report->ActCompletionStatus)->aa_status }}</td>
+                                <td>{{ optional($report->ActCompletionStatus)->aa_created_by }}</td>
                             </tr>
                         @endforeach
                     @endif
@@ -109,8 +111,8 @@
                                 </div>
 
                                 <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                    <label for="product_line" class="form-label">Created By:</label>
-                                    <input type="text" class="form-control" id="product_line" placeholder=""
+                                    <label for="created_by" class="form-label">Created By:</label>
+                                    <input type="text" class="form-control" id="created_by" placeholder=""
                                         value="" required>
                                 </div>
 
