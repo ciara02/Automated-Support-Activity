@@ -58,17 +58,21 @@ $(document).ready(function () {
                         ]).draw();
                     });
 
-                    $('#datefrom').text('Date From: ' + response.dateFrom);
-                    $('#dateto').text('Date To: ' + response.dateTo);
-                    $('#selected-engineers').text('Engineers: ' + response.engineers);
-
                     var newHref = "/tab-activity/print"
                         + "?dateFrom=" + response.dateFrom
                         + "&dateTo=" + response.dateTo
                         + "&engineers=" + response.engineers;
 
                     console.log(newHref);
-                    document.querySelector('.btn-print').setAttribute('href', newHref);
+
+                    var printButton = document.querySelector('.btn-print');
+                    if (newHref) {
+                        printButton.setAttribute('href', newHref);
+                        printButton.classList.remove('disabled');
+                    } else {
+                        printButton.setAttribute('href', '');
+                        printButton.classList.add('disabled');
+                    }
 
                 } else if (response.status === 'info') {
                     window.alert(response.message);

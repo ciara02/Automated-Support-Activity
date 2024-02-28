@@ -151,16 +151,9 @@
 
         <div class="table-btn-container">
             {{-- <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a> --}}
-            <a class="btn btn-success btn-print" href="" role="button" target="_blank">Print</a>
+            <a class="btn btn-success btn-print disabled" href="" role="button" target="_blank">Print</a>
             <a class="btn btn-success" href="{{ route('tab-activity.create') }}" role="button">New Activity</a>
         </div>
-
-        <div style="margin-top: 1rem">
-            <p id="datefrom"></p>
-            <p id="dateto"></p>
-            <p id="selected-engineers"></p>
-        </div>
-
 
         {{-- <table id="datatable1" class="table table-striped" style="width:100%"> --}}
         <table id="datatable1" class="table table-striped">

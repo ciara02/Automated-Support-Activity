@@ -186,14 +186,14 @@ class ActivityController extends Controller
             );
 
         // Filter by engineers if provided
-        if (!empty($engineersArray)) {
+        if (!empty($engineersArray) && $engineersArray[0] !== "null") {
             $act_report = $act_report->whereHas('act_reportEngr', function ($query) use ($engineersArray) {
                 $query->whereIn('engr_name', $engineersArray);
             });
-        }
+        }        
 
         // Filter by date range if provided
-        if (!empty($dateFrom) && !empty($dateTo)) {
+        if ($dateFrom !== "null" && $dateTo !== "null") {
             $dateFrom = Carbon::parse($dateFrom)->startOfDay();
             $dateTo = Carbon::parse($dateTo)->endOfDay();
             $act_report = $act_report->whereBetween('ar_activityDate', [$dateFrom, $dateTo]);
