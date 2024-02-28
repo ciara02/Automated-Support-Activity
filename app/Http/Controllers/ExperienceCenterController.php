@@ -39,7 +39,7 @@ class ExperienceCenterController extends Controller
         // Process the experiences data to merge product lines and product codes for the same date and name
         $processedExperiences = [];
         foreach ($experience as $experience) {
-            $key = $experience->ar_project . '|' . $experience->ar_timeReported .  '|' . $experience->ar_resellers . '|' . $experience->ar_report . '|' . $experience->ar_timeExited . '|' . $experience->ProductLine;
+            $key = $experience->ar_project . '|' . $experience->ar_timeReported . '|' . $experience->ar_timeExited . '|' . $experience->ar_activity;
             if (!isset($processedExperiences[$key])) {
                 $processedExperiences[$key] = $experience;
                 $processedExperiences[$key]->Activity = [];

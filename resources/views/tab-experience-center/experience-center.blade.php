@@ -9,7 +9,7 @@
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/tab-exp-center/exp-center.css') }}" rel="stylesheet">
-    <div class="cert-container p-5">
+    <div class="exp-container p-5">
         <p class="title ">EXPERIENCE CENTER </p>
 
         <div class="exp-center-table-btn">
@@ -34,10 +34,13 @@
                                     <td>{{ $experience->program_name }}</td>
                                     <td>{{ $experience->ar_activityDate }}</td>
                                     <td>{{ $experience->ar_refNo }}</td>
-                                    <td>{{ $experience->engr_name }}</td>
-                                    <td>{{ $experience->ProductLine }}</td>
+                                    <td style="width:10%; height: 50px; white-space: normal;">{{ $experience->engr_name }}
+                                    </td>
+                                    <td style="width:10%; height: 50px; white-space: normal;">{{ $experience->ProductLine }}
+                                    </td>
                                     <td>{{ $experience->ar_resellers }}</td>
-                                    <td>{{ $experience->ar_activity }}</td>
+                                    <td style="width:10%; height: 50px; white-space: normal;">{{ $experience->ar_activity }}
+                                    </td>
                                     <td>{{ $experience->status_name }}</td>
 
                                 </tr>
