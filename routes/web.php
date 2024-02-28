@@ -24,7 +24,9 @@ Route::get('/tab-activity/create-activity', [ActivityController::class, 'createA
 Route::get('/tab-activity/create-activity/getProjectName', [ActivityController::class, 'getProjectName'])->name('tab-activity.getProjectName');
 Route::get('/tab-activity/create-activity/getEngineers', [ActivityController::class, 'getEngineers']);
 Route::get('/tab-activity/create-activity/getTime', [ActivityController::class, 'getTime']);
-Route::get('/tab-activity/print/{engineername?}', [ActivityController::class, 'print'])->name('tab-activity.print');
+// Route::get('/tab-activity/print/{engineername?}', [ActivityController::class, 'print'])->name('tab-activity.print');
+// Route::get('/tab-activity/print/{dateFrom?}/{dateTo?}/{engineers?}', [ActivityController::class, 'print'])->name('tab-activity.print');
+Route::get('tab-activity/print', [ActivityController::class, 'print']);
 
 // ACTIVITY COMPLETION ACCEPTANCE
 Route::get('/tab-activity/act-completion-accept', [ActivityController::class, 'ActCompletionAcceptanceIndex'])->name('tab-activity-completion-acceptance.index');
