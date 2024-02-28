@@ -1,6 +1,12 @@
+
 :root {
     --base-color: #FEFEFF;
     --accent-color: #D3E4E0;
+}
+
+textarea#Act_Done {
+    line-height: 0.5; /* Adjust this value as needed */
+    height: 200px;
 }
 
 /* BODY */
