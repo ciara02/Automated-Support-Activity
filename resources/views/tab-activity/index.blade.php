@@ -156,7 +156,7 @@
         </div>
 
         {{-- <table id="datatable1" class="table table-striped" style="width:100%"> --}}
-        <table id="datatable1" class="table table-striped">
+        <table id="datatable1" class="table table-striped" style="white-space: nowrap">
             <thead>
                 <tr>
 

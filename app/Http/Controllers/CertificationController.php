@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 
 class CertificationController extends Controller
 {
-    public function index()
+    public function fetchIncentives()
     {
         $incentives = tbl_activityReport::select(
             'ar_activityDate',
@@ -89,6 +89,21 @@ class CertificationController extends Controller
         $incentives = array_values($processedIncentives);
 
         // Pass the data to the view
+        // return view('tab-certifications.certification', compact('incentives'));
+        return $incentives;
+    }
+
+    public function index() {
+        $incentives = $this->fetchIncentives();
         return view('tab-certifications.certification', compact('incentives'));
     }
+
+    public function print($columnOrder = null) {
+        $incentives = $this->fetchIncentives();
+        // Assuming $columnOrder is a comma-separated string, convert it to an array
+        $columnOrderArray = explode(',', $columnOrder);
+        // dd($columnOrderArray);
+        return view('tab-certifications.print', compact('incentives', 'columnOrderArray'));
+    }    
+    
 }

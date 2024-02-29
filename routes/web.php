@@ -71,6 +71,8 @@ Route::get('/tab-manday/search', [MandaysController::class, 'getTotalMandays'])-
 
 // Certification
 Route::get('/tab-certifications/certifications', [CertificationController::class, 'index'])->name('tab-certifications.certification');
+// Route::get('/tab-certifications/print', [CertificationController::class, 'print'])->name('tab-certifications.print');
+Route::get('/tab-certifications/print/{columnOrder?}', [CertificationController::class, 'print'])->name('tab-certifications.print');
 
 //Experience Center
 Route::get('/tab-experience-center/experience-center', [ExperienceCenterController::class, 'dashboard'])->name('tab-experience-center.experience-center');
