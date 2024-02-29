@@ -59,6 +59,7 @@
                         <th>Status</th>
                         <th>Created By</th>
                         <th>Project Name</th>
+                        <th>Reseller Contact</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -77,6 +78,7 @@
                                 <td>{{ optional($report->ActCompletionStatus)->aa_status }}</td>
                                 <td>{{ optional($report->ActCompletionStatus)->aa_created_by }}</td>
                                 <td>{{ optional($report->ActCompletionProjectList)->proj_name }}</td>
+                                <td>{{ optional($report->ActCompletionProjectList)->rs_contact }}</td>
                             </tr>
                         @endforeach
                     @endif
@@ -131,8 +133,8 @@
                                 </div>
 
                                 <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                    <label for="prod_code" class="form-label">Reseller Contact:</label>
-                                    <input type="text" class="form-control" id="prod_code" placeholder="" value=""
+                                    <label for="reseller_contact" class="form-label">Reseller Contact:</label>
+                                    <input type="text" class="form-control" id="reseller_contact" placeholder="" value=""
                                         required>
                                 </div>
 
