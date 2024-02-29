@@ -44,23 +44,21 @@
             </tr>
         </thead>
         <tbody>
-            @if (isset($user_list))
-                @foreach ($user_list as $user)
+            @if (isset($act_report))
+                @foreach ($act_report as $report)
                     <tr>
-                        <td>{{ $user->engr->ar_activityDate }}</td>
-                        <td>{{ $user->engr->ar_refNo }}</td>
-                        <td>{{ $user->engr_name }}</td>
-                        <td>{{ $user->engr->timeFrom->key_time ?? '' }}</td>
-                        <td>{{ $user->engr->timeTo->key_time ?? '' }}</td>
-                        <td>{{ $user->engr->category->report_name ?? '' }}</td>
-                        <td>{{ $user->engr->activitytype->type_name ?? '' }}</td>
-
-                        <td>{{ $user->engr->prod_line->ProductLine ?? '' }}</td>
-
-                        <td>{{ $user->engr->ar_activity }}</td>
-                        <td>{{ $user->engr->ar_resellers }}</td>
-                        <td>{{ $user->engr->ar_venue }}</td>
-                        <td>{{ $user->engr->statustype->status_name }}</td>
+                        <td>{{ $report->ar_activityDate }}</td>
+                        <td>{{ $report->ar_refNo }}</td>
+                        <td>{{ $report->act_reportEngr ? $report->act_reportEngr->engr_name : '' }}</td>
+                        <td>{{ $report->timeFrom ? $report->timeFrom->key_time : '' }}</td>
+                        <td>{{ $report->timeTo ? $report->timeTo->key_time : '' }}</td>
+                        <td>{{ $report->category ? $report->category->report_name : '' }}</td>
+                        <td>{{ $report->activitytype ? $report->activitytype->type_name : '' }}</td>
+                        <td>{{ $report->prod_line ? $report->prod_line->ProductLine : '' }}</td>
+                        <td>{{ $report->ar_activity }}</td>
+                        <td>{{ $report->ar_resellers }}</td>
+                        <td>{{ $report->ar_venue }}</td>
+                        <td>{{ $report->statustype ? $report->statustype->status_name : '' }}</td>
                     </tr>
                 @endforeach
             @endif

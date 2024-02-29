@@ -9,12 +9,17 @@ use App\Models\tbl_time_list;
 use App\Models\tbl_activityAcceptance;
 use App\Models\tbl_activityReport;
 use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\Validator;
+use Carbon\Carbon;
+
+
 
 
 class ActivityController extends Controller
 {
     public function index()
     {
+
         return view('tab-activity.index');
     }
 
@@ -45,11 +50,30 @@ class ActivityController extends Controller
 
     public function search(Request $request)
     {
-
         $dateFrom = $request->input('StartDate');
         $dateTo = $request->input('EndDate');
         $engineers = $request->input('engineers');
 
+        // Handle empty dates
+        if ((empty($dateFrom) || empty($dateTo)) && empty($engineers)) {
+            if ($request->ajax()) {
+                return response()->json(['status' => 'error', 'message' => 'Please provide both start and end dates.', 'dateFrom' => $dateFrom, 'dateTo' => $dateTo, 'engineers' => $engineers]);
+            }
+            return back()->withErrors(['message' => 'Please provide both start and end dates.']);
+        }
+
+        // Calculate the difference between the dates in days
+        $dateDifference = Carbon::parse($dateFrom)->diffInDays(Carbon::parse($dateTo));
+
+        // Check date range
+        if ($dateDifference > 365) {
+            if ($request->ajax()) {
+                return response()->json(['status' => 'info', 'message' => 'Date range must be limited to exactly one year', 'dateFrom' => $dateFrom, 'dateTo' => $dateTo, 'engineers' => $engineers]);
+            }
+            return back()->withErrors(['message' => 'Date range must be limited to exactly one year']);
+        }
+
+        // If it's not an Ajax request, return the view with the data
         $act_report = tbl_activityReport::with('act_reportEngr', 'timeFrom', 'timeTo', 'category', 'activitytype', 'prod_line', 'statustype')
             ->select(
                 'ar_id',
@@ -65,7 +89,7 @@ class ActivityController extends Controller
 
         if (!empty($engineers)) {
             $act_report = $act_report
-                ->whereHas('act_reportEngr', function ($query)  use ($engineers) {
+                ->whereHas('act_reportEngr', function ($query) use ($engineers) {
                     $query->whereIn('engr_name', $engineers);
                 });
         }
@@ -76,8 +100,13 @@ class ActivityController extends Controller
 
         $act_report = $act_report->get();
 
-        return view('tab-activity.index', compact('act_report'));
+        if ($request->ajax()) {
+            return response()->json(['status' => 'success', 'data' => $act_report, 'dateFrom' => $dateFrom, 'dateTo' => $dateTo, 'engineers' => $engineers]);
+        } else {
+            return view('tab-activity.index', compact('act_report'));
+        }
     }
+
 
     public function getProjectName(Request $request)
     {
@@ -134,20 +163,46 @@ class ActivityController extends Controller
         return response()->json(['data' => $get_time]);
     }
 
-    public function print($engineername)
+    public function print(Request $request)
     {
-        if ($engineername) {
-            $user_list = tbl_engineers::when($engineername, function ($query) use ($engineername) {
-                $query->where('engr_name', 'like', '%' . $engineername . '%');
-            })
-                ->with(['engr.timeFrom', 'engr.timeTo', 'engr.category', 'engr.activitytype', 'engr.prod_line', 'engr.statustype'])
-                ->get();
+        $dateFrom = $request->input('dateFrom');
+        $dateTo = $request->input('dateTo');
+        $engineers = $request->input('engineers');
 
-            return view('tab-activity.print', compact('user_list'));
-        } else {
-            // If $engineername is not provided, handle it accordingly
-            return redirect()->back()->with('error', 'Engineer name not provided.');
+        // Split the $engineers string into an array of individual names
+        $engineersArray = explode(',', $engineers);
+
+        $act_report = tbl_activityReport::with('act_reportEngr', 'timeFrom', 'timeTo', 'category', 'activitytype', 'prod_line', 'statustype')
+            ->select(
+                'ar_id',
+                'ar_activityType',
+                'ar_report',
+                'ar_activityDate',
+                'ar_refNo',
+                'ar_resellers',
+                'ar_activity',
+                'ar_endUser',
+                'ar_venue',
+            );
+
+        // Filter by engineers if provided
+        if (!empty($engineersArray) && $engineersArray[0] !== "null") {
+            $act_report = $act_report->whereHas('act_reportEngr', function ($query) use ($engineersArray) {
+                $query->whereIn('engr_name', $engineersArray);
+            });
+        }        
+
+        // Filter by date range if provided
+        if ($dateFrom !== "null" && $dateTo !== "null") {
+            $dateFrom = Carbon::parse($dateFrom)->startOfDay();
+            $dateTo = Carbon::parse($dateTo)->endOfDay();
+            $act_report = $act_report->whereBetween('ar_activityDate', [$dateFrom, $dateTo]);
         }
+
+        // Retrieve the filtered results
+        $act_report = $act_report->get();
+
+        return view('tab-activity.print', compact('act_report'));
     }
 
     //------------------------------ ACTIVITY COMPLETION ACCEPTANCE -------------------------------------

@@ -17,8 +17,8 @@
 
     <div class="allbody">
 
-        <form id="searchMethod" method="get" enctype="multipart/form-data" action="{{ route('tab-activity.search') }}">
-
+        <form id="searchMethod" method="GET" enctype="multipart/form-data" action="{{ route('tab-activity.search') }}">
+            @csrf
             <div class="row d-flex flex-row justify-content-center align-items-center">
 
                 <p class="title">ACTIVITY REPORTS</p>
@@ -151,21 +151,9 @@
 
         <div class="table-btn-container">
             {{-- <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a> --}}
-
-            @if (request()->has('engineers'))
-                @php
-                    $engineername = request('engineers');
-                @endphp
-                <a class="btn btn-success"
-                    href="{{ route('tab-activity.print', ['engineers' => $engineername]) }}"role="button"
-                    target="_blank">Print</a>
-            @else
-                <a class="btn btn-success disabled" href="#" role="button">Print</a>
-            @endif
-
+            <a class="btn btn-success btn-print disabled" href="" role="button" target="_blank">Print</a>
             <a class="btn btn-success" href="{{ route('tab-activity.create') }}" role="button">New Activity</a>
         </div>
-
 
         {{-- <table id="datatable1" class="table table-striped" style="width:100%"> --}}
         <table id="datatable1" class="table table-striped">
@@ -212,7 +200,11 @@
             </tbody>
         </table>
     </div>
-
+    @if ($errors->any())
+        <script>
+            window.alert("{{ $errors->first('message') }}");
+        </script>
+    @endif
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
 
@@ -227,6 +219,7 @@
     <!-- Include your script.js file -->
     <script src="{{ asset('assets/tab-activity/act-report-engr-script.js') }}"></script>
     <script src="{{ asset('assets/tab-activity/script.js') }}"></script>
+    <script src="{{ asset('assets/tab-activity/date-filter-script.js') }}"></script>
 
     <!-- DataTables Buttons Extension -->
     <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>

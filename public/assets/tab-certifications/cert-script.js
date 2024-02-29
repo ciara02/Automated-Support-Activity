@@ -77,6 +77,106 @@ $(document).ready(function () {
         var reportName = data[3].trim();
         var status_report= data[4].trim();
 
+
+///////////////////////////////////////////FETCH FILE /////////////////////////////////////////////////////////////////////
+
+// Clear the contents of #fetchFile
+$('#fetchFile').empty();
+
+// Your existing code for extracting attachment name and file type
+var attachments = data[5].trim();
+var attachmentParts = attachments.split('.');
+var attachmentName = attachmentParts.slice(0, -1).join('.'); // Join all parts except the last one
+var fileType = attachmentParts.slice(-1)[0];
+
+// Map file extensions to MIME types
+var mimeTypes = {
+    'pdf': 'application/pdf',
+    'png': 'image/png',
+    'jpg': 'image/jpeg',
+    'xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    'svg': 'image/svg+xml',
+    'doc': 'application/msword',
+    'txt': 'text/plain'
+    // Add more file types as needed
+};
+
+// Map file types to their corresponding image paths
+var imagePaths = {
+    'png': '/assets/img/jpg.png',
+    'pdf': '/assets/img/pdf.png',
+    'jpg': '/assets/img/jpg.png',
+    'xlsx': '/assets/img/excel.png',
+    'svg':'/assets/img/jpg.png',
+    'doc':'/assets/img/doc.png',
+    'txt':'/assets/img/txt.png'
+    // Add more file types and image paths as needed
+};
+var attachmentText = document.createElement("strong")
+var emptyAttachmentText = document.createElement("strong");
+attachmentText.textContent = "Attachment: ";
+
+
+// Determine MIME type based on file type
+var mimeType = mimeTypes[fileType] || 'application/octet-stream';
+
+// Create a Blob object representing the data to be downloaded
+var blob = new Blob([""], { type: mimeType });
+
+// Create a temporary URL for the Blob object
+var url = URL.createObjectURL(blob);
+
+// Create a download link
+var downloadLink = document.createElement("a");
+
+if (fileType in imagePaths) {
+    // Create an image element
+    var imageElement = document.createElement("img");
+
+    // Set the source (URL) of the image based on the file type
+    imageElement.src = imagePaths[fileType]; // Set the image source based on file type
+
+    // Set the width and height of the image
+    imageElement.style.width = "50px"; // Adjust the width as needed
+    imageElement.style.height = "50px"; // Adjust the height as needed
+
+    // Append the image element to the download link
+    downloadLink.appendChild(imageElement);
+
+
+// Set download link attributes
+downloadLink.href = url;
+downloadLink.download =  attachmentName  // Set the file name
+// Apply CSS styles to the download link
+downloadLink.style.display = "block"; // Make it a block-level element
+downloadLink.style.textAlign = "center"; // Center-align the contents
+downloadLink.style.marginBottom = "10px"; // Add some margin below the link
+
+// Append the text node to #fetchFile
+$('#fetchFile').append(attachmentText);
+// Append the download link to #fetchFile
+$('#fetchFile').append(downloadLink);
+
+// Create a span element for the attachment name
+var attachmentSpan = document.createElement("span");
+attachmentSpan.textContent = attachmentName + "." + fileType;
+
+// Apply CSS styles to the attachment span
+attachmentSpan.style.display = "inline-block"; // Make it behave like a block element
+attachmentSpan.style.maxWidth = "300px" // Allow the name to wrap onto the next line
+attachmentSpan.style.verticalAlign = "middle"; // Align vertically to the middle
+attachmentSpan.style.fontSize = "inherit"; // Inherit font size from parent (same size as image)
+
+
+// Append the attachment name to #fetchFile
+$('#fetchFile').append(attachmentSpan);
+} else {
+    // Set link text for other file types
+    emptyAttachmentText.textContent = "Attachment: ";
+    $('#fetchFile').append(emptyAttachmentText);
+}
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
         // Update modal content with reference number
         $('#refNo').text('Reference No: ' + refNo);
     
@@ -170,7 +270,7 @@ $(document).ready(function () {
         console.log('Dropdown value:', statusdropdownOption); // Debugging statement
         $('#statusDropdown').val(statusdropdownOption);
 
-        
+
         // Get data from the clicked row
         var releaseStatus = row.find(releaseStatusClass).text().trim();
         var incentiveStatus = row.find(incentiveStatusClass).text().trim();
@@ -316,7 +416,7 @@ $(document).ready(function () {
         var takesOption;
         if (ar_takeStatus === 1) {
             takesOption = "take1";
-        } else if (ar_takeStatus === "Nth Take") {
+        } else if (ar_takeStatus === "nth") {
             takesOption = "ntTake";
         } else if (parseInt(ar_takeStatus) > 1) {
             takesOption = "take2";

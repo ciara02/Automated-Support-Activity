@@ -12,8 +12,9 @@ use App\Http\Controllers\CertificationController;
 use App\Http\Controllers\MandaysController;
 use App\Http\Controllers\ExperienceCenterController;
 
-Route::get('/', [AzureController::class, 'handleRedirect'])->name('azure-auth');
-Route::get('login/azure/callback', [AzureController::class, 'handleCallBack']);
+Route::get('/', [AzureController::class, 'login'])->name('login.page');
+Route::get('/azure', [AzureController::class, 'handleRedirect'])->name('azure-auth');
+Route::get('login/azure/callback', [AzureController::class, 'handleCallBack'])->name('azure.login');
 Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout');
 
 // ACTIVITY REPORT
@@ -23,7 +24,9 @@ Route::get('/tab-activity/create-activity', [ActivityController::class, 'createA
 Route::get('/tab-activity/create-activity/getProjectName', [ActivityController::class, 'getProjectName'])->name('tab-activity.getProjectName');
 Route::get('/tab-activity/create-activity/getEngineers', [ActivityController::class, 'getEngineers']);
 Route::get('/tab-activity/create-activity/getTime', [ActivityController::class, 'getTime']);
-Route::get('/tab-activity/print/{engineername?}', [ActivityController::class, 'print'])->name('tab-activity.print');
+// Route::get('/tab-activity/print/{engineername?}', [ActivityController::class, 'print'])->name('tab-activity.print');
+// Route::get('/tab-activity/print/{dateFrom?}/{dateTo?}/{engineers?}', [ActivityController::class, 'print'])->name('tab-activity.print');
+Route::get('tab-activity/print', [ActivityController::class, 'print']);
 
 // ACTIVITY COMPLETION ACCEPTANCE
 Route::get('/tab-activity/act-completion-accept', [ActivityController::class, 'ActCompletionAcceptanceIndex'])->name('tab-activity-completion-acceptance.index');

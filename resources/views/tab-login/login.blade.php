@@ -16,6 +16,16 @@
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
         integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous">
     </script>
+
+<style>
+    body {
+        background-image: url('{{ asset('assets/img/login-bg.png') }}');
+        background-repeat: no-repeat;
+        background-size: cover;
+
+    }
+</style>
+
 </head>
 
 <body>
@@ -30,15 +40,15 @@
                             <div class="d-flex flex-column align-items-center">
                                 <h2>Automated Support Activity System</h2>
                                 <p>Note: Please use your Azure AD to login</p>
-                                <div class="myform-button">
-                                    <button class="myform-btn"><b>Login</b></button>
-                                </div>
+
+                                <a class="btn btn-dark" href="{{ route('azure-auth') }}" role="button" style="width:75%;">Login</a>
+
                             </div>
 
                         </div>
 
                         <div class="form-input">
-                            <img src="assets/img/official-logo.png" alt="logo">
+                            <img src="{{ asset('assets/img/official-logo.png') }}" alt="logo">
                         </div>
                     </div>
                 </div>
