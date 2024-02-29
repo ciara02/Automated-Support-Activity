@@ -61,6 +61,7 @@
                         <th>Project Name</th>
                         <th>Reseller Contact</th>
                         <th>End User Contact</th>
+                        <th>Date Created</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -81,6 +82,13 @@
                                 <td>{{ optional($report->ActCompletionProjectList)->proj_name }}</td>
                                 <td>{{ optional($report->ActCompletionProjectList)->rs_contact }}</td>
                                 <td>{{ optional($report->ActCompletionProjectList)->eu_contact }}</td>
+                              
+                                {{-- <td>
+                                    {{ optional($report->ActCompletionStatus)->aa_date_created ? date('H:i:s', strtotime(optional($report->ActCompletionStatus)->aa_date_created)) : '' }}
+                                </td> --}}
+                                <td>
+                                    {{ optional($report->ActCompletionStatus)->aa_date_created ? date('Y-m-d', strtotime(optional($report->ActCompletionStatus)->aa_date_created)) : '' }}
+                                </td>
                             </tr>
                         @endforeach
                     @endif
@@ -141,8 +149,8 @@
                                 </div>
 
                                 <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                    <label for="prod_code" class="form-label">Activity Date:</label>
-                                    <input type="text" class="form-control" id="prod_code" placeholder=""
+                                    <label for="activity_date" class="form-label">Activity Date:</label>
+                                    <input type="text" class="form-control" id="activity_date" placeholder=""
                                         value="" required>
                                 </div>
 

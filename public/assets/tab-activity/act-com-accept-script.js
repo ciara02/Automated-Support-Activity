@@ -42,7 +42,7 @@ $(document).ready(function () {
 
     $('#activity-accept-table tbody').on('click', 'tr', function () {
         // Get the column data
-        var Date = $(this).find('td:eq(0)').text();
+        var ActivityDate = $(this).find('td:eq(0)').text();
         var engr = $(this).find('td:eq(1)').text();
         var Ref_No = $(this).find('td:eq(2)').text();
         var activ_details = $(this).find('td:eq(3)').text();
@@ -52,10 +52,11 @@ $(document).ready(function () {
         var proj_list = $(this).find('td:eq(11)').text();
         var Reseller_Contact = $(this).find('td:eq(12)').text();
         var EndUser_Contact = $(this).find('td:eq(13)').text();
+        var Date_Created = $(this).find('td:eq(14)').text();
         
 
         // Populate the modal with the captured project code and name
-        $('#date').val(Date);
+        $('#activity_date').val(ActivityDate);
         $('#engineer').val(engr);
         $('#refno').val(Ref_No);
         $('#activity_details').val(activ_details);
@@ -65,6 +66,7 @@ $(document).ready(function () {
         $('#Proj_Name').val(proj_list);
         $('#reseller_contact').val(Reseller_Contact);
         $('#EU_Contact').val(EndUser_Contact);
+        $('#date').val(Date_Created);
 
         // Activate the modal
         $('#edit_datatable_row').modal('show');
