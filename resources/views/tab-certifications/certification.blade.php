@@ -52,6 +52,8 @@
                             <th>Exam Code</th>
                             <th>Score</th>
                             <th>Takes</th>
+                            <th>attachment</th>
+
 
 
 
@@ -62,7 +64,7 @@
                         @if (isset($incentives))
                             @foreach ($incentives as $incentive)
                                 <tr class="clickable-row" data-toggle="modal"
-                                    data-refNo="{{ $incentive->ar_refNo . '|' . $incentive->ProductCode . '|' . $incentive->program_name . '|' . $incentive->report_name . '|' . $incentive->status_name }} "
+                                    data-refNo="{{ $incentive->ar_refNo . '|' . $incentive->ProductCode . '|' . $incentive->program_name . '|' . $incentive->report_name . '|' . $incentive->status_name . '|' . $incentive->att_name }}  "
                                     data-ar-take-status="{{ $incentive->ar_takeStatus }}"
                                     data-target="#certificationModal{{ $incentive->id }}">
                                     <td class="release-status"></td>
@@ -88,7 +90,7 @@
                                         {{ $incentive->ar_takeStatus == 1 ? 'take' : 'takes' }}
 
                                     </td>
-
+                                    <td>{{ $incentive->att_name }}</td>
                                 </tr>
                             @endforeach
                         @endif
@@ -400,12 +402,13 @@
                                         </div>
 
                                     </div>
-                                    <div class="col-md-4 d-flex align-items-center gap-3 " style="margin-top:10px">
-                                        <label class="form-label" for="customFile">Attachments:</label>
+                                    <div class="col d-flex align-items-center gap-3 " style="margin-top:10px">
+                                        <label class="form-label" for="fetchFile"
+                                            id="fetchFile"><b>Attachments:<b></label>
                                     </div>
 
                                     <div class="col-md-5 d-flex align-items-center gap-6" style="margin-top: 10px;">
-                                        <label class="form-label col-md-4" for="customFile">Add Attachments:</label>
+                                        <label class="form-label col-md-5" for="customFile"><b>Add Attachments:<b></label>
                                         <input type="file" class="form-control" id="customFile" disabled>
                                     </div>
                                 </div>
