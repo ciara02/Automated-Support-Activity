@@ -201,6 +201,17 @@
                 <div class="card-header">
                     Approvers
                 </div>
+
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                            <label for="approver_name" class="form-label">Approver Name:</label>
+                            <input type="text" class="form-control" id="approver_name" placeholder=""
+                                value="" required>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
                     <div class="modal-footer">
