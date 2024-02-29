@@ -101,9 +101,19 @@ var mimeTypes = {
     // Add more file types as needed
 };
 
-
+// Map file types to their corresponding image paths
+var imagePaths = {
+    'png': '/assets/img/jpg.png',
+    'pdf': '/assets/img/pdf.png',
+    'jpg': '/assets/img/jpg.png',
+    'xlsx': '/assets/img/excel.png',
+    'svg':'/assets/img/jpg.png',
+    'doc':'/assets/img/doc.png',
+    'txt':'/assets/img/txt.png'
+    // Add more file types and image paths as needed
+};
 var attachmentText = document.createElement("strong")
-
+var emptyAttachmentText = document.createElement("strong");
 attachmentText.textContent = "Attachment: ";
 
 
@@ -119,6 +129,19 @@ var url = URL.createObjectURL(blob);
 // Create a download link
 var downloadLink = document.createElement("a");
 
+if (fileType in imagePaths) {
+    // Create an image element
+    var imageElement = document.createElement("img");
+
+    // Set the source (URL) of the image based on the file type
+    imageElement.src = imagePaths[fileType]; // Set the image source based on file type
+
+    // Set the width and height of the image
+    imageElement.style.width = "50px"; // Adjust the width as needed
+    imageElement.style.height = "50px"; // Adjust the height as needed
+
+    // Append the image element to the download link
+    downloadLink.appendChild(imageElement);
 
 
 // Set download link attributes
@@ -147,7 +170,11 @@ attachmentSpan.style.fontSize = "inherit"; // Inherit font size from parent (sam
 
 // Append the attachment name to #fetchFile
 $('#fetchFile').append(attachmentSpan);
-
+} else {
+    // Set link text for other file types
+    emptyAttachmentText.textContent = "Attachment: ";
+    $('#fetchFile').append(emptyAttachmentText);
+}
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         // Update modal content with reference number
