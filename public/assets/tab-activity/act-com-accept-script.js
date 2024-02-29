@@ -48,6 +48,7 @@ $(document).ready(function () {
         var activ_details = $(this).find('td:eq(3)').text();
         var Reseller = $(this).find('td:eq(4)').text();
         var End_User = $(this).find('td:eq(5)').text();
+        var Created_By = $(this).find('td:eq(10)').text();
         
 
         // Populate the modal with the captured project code and name
@@ -57,8 +58,15 @@ $(document).ready(function () {
         $('#activity_details').val(activ_details);
         $('#reseller').val(Reseller);
         $('#end_user').val(End_User);
+        $('#created_by').val(Created_By);
 
         // Activate the modal
         $('#edit_datatable_row').modal('show');
     });
 });
+
+
+
+
+
+    
