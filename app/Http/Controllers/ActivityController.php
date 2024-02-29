@@ -200,6 +200,7 @@ class ActivityController extends Controller
                 'ar_activityType',
                 'ar_report',
                 'ar_activityDate',
+                'ar_activityDone',
                 'ar_refNo',
                 'ar_resellers',
                 'ar_activity',

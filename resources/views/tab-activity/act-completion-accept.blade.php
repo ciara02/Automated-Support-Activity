@@ -62,6 +62,7 @@
                         <th>Reseller Contact</th>
                         <th>End User Contact</th>
                         <th>Date Created</th>
+                        <th>Activity Done</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -82,13 +83,10 @@
                                 <td>{{ optional($report->ActCompletionProjectList)->proj_name }}</td>
                                 <td>{{ optional($report->ActCompletionProjectList)->rs_contact }}</td>
                                 <td>{{ optional($report->ActCompletionProjectList)->eu_contact }}</td>
-                              
-                                {{-- <td>
-                                    {{ optional($report->ActCompletionStatus)->aa_date_created ? date('H:i:s', strtotime(optional($report->ActCompletionStatus)->aa_date_created)) : '' }}
-                                </td> --}}
                                 <td>
                                     {{ optional($report->ActCompletionStatus)->aa_date_created ? date('Y-m-d', strtotime(optional($report->ActCompletionStatus)->aa_date_created)) : '' }}
                                 </td>
+                                <td style="line-height: 1;">{!! nl2br(e(str_replace('<br />', "\n", $report->ar_activityDone))) !!}</td>
                             </tr>
                         @endforeach
                     @endif
@@ -188,7 +186,7 @@
                         <div class="card-body">
                             <div class="row">
                                 <div class="form-group">
-                                    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                                    <textarea class="form-control" id="Act_Done"></textarea>
                                 </div>
                             </div>
                         </div>
