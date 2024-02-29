@@ -16,8 +16,8 @@ $(document).ready(function () {
         fixedColumns: true,
     });
 
-       // Delegate click event handling to parent element
-       $('#datatable1').on('click', 'tbody td', function () {
+    // Delegate click event handling to parent element
+    $('#datatable1').on('click', 'tbody td', function () {
         // Remove previous highlight class
         $(this).closest('table').find('tr.highlight').removeClass('highlight');
 
@@ -57,6 +57,23 @@ $(document).ready(function () {
                             item.statustype ? item.statustype.status_name : ''
                         ]).draw();
                     });
+
+                    var newHref = "/tab-activity/print"
+                        + "?dateFrom=" + response.dateFrom
+                        + "&dateTo=" + response.dateTo
+                        + "&engineers=" + response.engineers;
+
+                    console.log(newHref);
+
+                    var printButton = document.querySelector('.btn-print');
+                    if (newHref) {
+                        printButton.setAttribute('href', newHref);
+                        printButton.classList.remove('disabled');
+                    } else {
+                        printButton.setAttribute('href', '');
+                        printButton.classList.add('disabled');
+                    }
+
                 } else if (response.status === 'info') {
                     window.alert(response.message);
                 } else if (response.status === 'error') {

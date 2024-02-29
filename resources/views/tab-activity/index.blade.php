@@ -151,21 +151,9 @@
 
         <div class="table-btn-container">
             {{-- <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a> --}}
-
-            @if (request()->has('engineers'))
-                @php
-                    $engineername = request('engineers');
-                @endphp
-                <a class="btn btn-success"
-                    href="{{ route('tab-activity.print', ['engineers' => $engineername]) }}"role="button"
-                    target="_blank">Print</a>
-            @else
-                <a class="btn btn-success disabled" href="#" role="button">Print</a>
-            @endif
-
+            <a class="btn btn-success btn-print disabled" href="" role="button" target="_blank">Print</a>
             <a class="btn btn-success" href="{{ route('tab-activity.create') }}" role="button">New Activity</a>
         </div>
-
 
         {{-- <table id="datatable1" class="table table-striped" style="width:100%"> --}}
         <table id="datatable1" class="table table-striped">
