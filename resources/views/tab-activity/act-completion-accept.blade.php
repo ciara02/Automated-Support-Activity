@@ -60,6 +60,7 @@
                         <th>Created By</th>
                         <th>Project Name</th>
                         <th>Reseller Contact</th>
+                        <th>End User Contact</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -79,6 +80,7 @@
                                 <td>{{ optional($report->ActCompletionStatus)->aa_created_by }}</td>
                                 <td>{{ optional($report->ActCompletionProjectList)->proj_name }}</td>
                                 <td>{{ optional($report->ActCompletionProjectList)->rs_contact }}</td>
+                                <td>{{ optional($report->ActCompletionProjectList)->eu_contact }}</td>
                             </tr>
                         @endforeach
                     @endif
@@ -151,8 +153,8 @@
                                 </div>
 
                                 <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                    <label for="prod_code" class="form-label">End User Contact</label>
-                                    <input type="text" class="form-control" id="prod_code" placeholder=""
+                                    <label for="EU_Contact" class="form-label">End User Contact</label>
+                                    <input type="text" class="form-control" id="EU_Contact" placeholder=""
                                         value="" required>
                                 </div>
 
@@ -169,7 +171,6 @@
                             </div>
                         </div>
                     </div>
-
 
                     <div class="card mt-2" id="act_done">
                         <div class="card-header">
