@@ -98,13 +98,14 @@ $(document).ready(function () {
 
                 // Checking if response contains expected data
                 if (response.activity_acceptance && response.activity_acceptance.approver) {
-                    // Get the approver name
+                    // Get the approver 
                     let companyName = response.activity_acceptance.approver.aaa_company;
                     let approverName = response.activity_acceptance.approver.aaa_name;
-
-                    // Set the approver name
+                    let positionName = response.activity_acceptance.approver.aaa_position;
+                    
                     $('#company_name').val(companyName);
                     $('#approver_name').val(approverName);
+                    $('#position').val(positionName);
                 }
 
             },
