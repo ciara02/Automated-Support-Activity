@@ -75,55 +75,23 @@ $(document).ready(function() {
 
  //////////////////////////Enable/Disable New Project/Opportunity Button/////////////////////////////
 
- $(document).ready(function() {
-    $(".projcategory").change(function () {
-      var projcatdropdown = $("#projectcategorydropdown").val();
+//  $(document).ready(function() {
+//     $(".projcategory").change(function () {
+//       var projcatdropdown = $("#projectcategorydropdown").val();
      
-      var newproj_opportunitybtn = $("#newproj_opportunity");
+//       var newproj_opportunitybtn = $("#newproj_opportunity");
   
-      if (projcatdropdown === "Maintain Projects") {
-        newproj_opportunitybtn.prop('disabled', false).removeClass('disabled');
-      } else {
-        newproj_opportunitybtn.prop('disabled', true).addClass('disabled');
-      }
-    });
-  });
-
-
- ////////////////////////// Get Project Name use as parameters /////////////////////////////
-  
-// $(document).ready(function () {
-
-//   $('#project-table tbody').on('click', 'tr', function () {
-
-//       var projectName = $(this).find('td:eq(1)').text();
-
-//       $.ajaxSetup({
-//           headers: {
-//               'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-//           }
-//       });
-
-//       $.ajax({
-//           url: '/tab-activity/getProjName',
-//           method: 'POST',
-//           data: {
-//               projName: projectName
-//           },
-//           success: function (response) {
-
-//             console.log('Success', response);
-              
-
-//           },
-//           error: function (xhr, status, error) {
-//               console.error('Error:', xhr.responseText);
-//           }
-//       });
+//       if (projcatdropdown === "Maintain Projects") {
+//         newproj_opportunitybtn.prop('disabled', false).removeClass('disabled');
+//       } else {
+//         newproj_opportunitybtn.prop('disabled', true).addClass('disabled');
+//       }
+//     });
 //   });
-// });
 
 
+//  ////////////////////////// Get Project Name use as parameters /////////////////////////////
+  
 $(document).ready(function () {
   $('#project-table tbody').on('click', 'tr', function () {
       var projectName = $(this).find('td:eq(1)').text();
@@ -141,29 +109,32 @@ $(document).ready(function () {
               projName: projectName
           },
           success: function (response) {
-              console.log('Success', response);
-              
-              // empty the container first
-              $("#engineerInputsContainer").empty();
+          console.log('Success', response);
 
-              response.forEach(function(project) {
-                  project.eng_names.forEach(function(eng_name){
-                      var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-2">\
-                      <label for="engr_name" class="form-label">Engineer Name:</label>\
-                      <input type="text" class="form-control engr_name" placeholder=""\
-                          value="'+eng_name+'" required>\
-                      <label for="man_day" class="form-label">Man-day:</label>\
-                      <input type="text" class="form-control man_day" placeholder="" required>\
-                  </div>';
-                      
-                      // Append it to the container
-                      $("#engineerInputsContainer").append(inputHTML);
-                  });
+          // empty the container first
+          $("#engineerInputsContainer").empty();
+
+          response.forEach(function (project) {
+              project.eng_names.forEach(function (eng_name, index) {
+                  var projectId = project.project_ids[index]; // get corresponding project_id
+
+                  var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-2">\
+                  <label for="engr_name" class="form-label">Engineer Name:</label>\
+                  <input type="text" class="form-control engr_name" placeholder=""\
+                      value="' + eng_name + '" required>\
+                  <label for="man_day" class="form-label">Project Id:</label>\
+                  <input type="text" class="form-control man_day" placeholder=""\
+                      value="' + projectId + '" required>\ </div>';
+
+                  // Append it to the container
+                  $("#engineerInputsContainer").append(inputHTML);
               });
-          },
+          });
+      },
           error: function (xhr, status, error) {
               console.error('Error:', xhr.responseText);
           }
       });
   });
 });
+
