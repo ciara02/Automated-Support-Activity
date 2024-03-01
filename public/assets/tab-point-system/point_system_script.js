@@ -2,7 +2,7 @@
 
 /////////////////////////////////// Data Table ////////////////////
 $(document).ready(function () {
-    var table= $('#meritdemeritTable').DataTable({
+    var table = $('#meritdemeritTable').DataTable({
         dom: 'Bfrtip',
         buttons: [{
             text: '<i class="bi bi-download"></i> Excel',
@@ -23,49 +23,56 @@ $(document).ready(function () {
         "processing": true,
         "serverSide": false, // We're handling pagination, searching, and sorting on client side
     });
+
     function applyFilters() {
         var selectedType = $('#meritdemeritDropdown').val();
         var selectedApproval = $('#approvalDropdown').val();
-    
+
         console.log("Selected Type:", selectedType);
         console.log("Selected Approval:", selectedApproval);
-    
+
         // Construct filter expression for the "Type" dropdown
         var typeFilterExpression = '';
         if (selectedType === "1" || selectedType === "0" || selectedType !== null) {
             typeFilterExpression += '^' + (selectedType === "1" ? 'Merit' : 'Demerit') + '$';
         }
-    
+
         // Construct filter expression for the "Approval" dropdown
         var approvalFilterExpression = '';
         if (selectedApproval === "For Approval" || selectedApproval === "Approved" || selectedApproval === "Disapproved") {
             approvalFilterExpression += '^' + (selectedApproval === "For Approval" ? 'FOR APPROVAL' : (selectedApproval === "Disapproved" ? 'DISAPPROVED' : selectedApproval.toUpperCase())) + '$';
         }
-    
+
         // Apply filter expression to the "Type" column
         table.column(3).search(typeFilterExpression, true, false).draw();
-    
+
         // Apply filter expression to the "Approval" column
         table.column(2).search(approvalFilterExpression, true, false).draw();
+
+        // Update the href attribute of the <a> tag with the current values
+        var printLink = "/tab-point-system/print-merit-demerit?type=" + selectedType + "&approval=" + selectedApproval;
+        $('#printButton').attr('href', printLink);
     }
-    
+
+    var printLink = "/tab-point-system/print-merit-demerit?type=" + null + "&approval=" + null;
+        $('#printButton').attr('href', printLink);
+        
     $('#meritdemeritDropdown, #approvalDropdown').on('change', applyFilters);
-    
-    
- ////////////////////////////////////////////-clickable row-//////////////////////////////
+
+    ////////////////////////////////////////////-clickable row-//////////////////////////////
     $(document).on('click', '.clickable-row', function () {
         window.location = $(this).data("href");
     });
 
     //Highlight clicked row
-	$('#meritdemeritTable td').on('click', function() {
-            
-		// Remove previous highlight class
-		$(this).closest('table').find('tr.highlight').removeClass('highlight');
-		
-		// add highlight to the parent tr of the clicked td
-		$(this).parent('tr').addClass("highlight");
-	});
+    $('#meritdemeritTable td').on('click', function () {
+
+        // Remove previous highlight class
+        $(this).closest('table').find('tr.highlight').removeClass('highlight');
+
+        // add highlight to the parent tr of the clicked td
+        $(this).parent('tr').addClass("highlight");
+    });
 });
 
 //////////////////----update radio button value in merit demerit --//////////////////
@@ -108,7 +115,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Enable the form on "Edit" button click
     var editMeritButton = document.getElementById('edit-merit');
-    
+
     if (editMeritButton) {
         editMeritButton.addEventListener('click', function () {
             formElements.forEach(function (element) {
@@ -150,7 +157,7 @@ $(document).ready(function () {
     });
 });
 //////////////////////////(/////-ajax success message-/////////////////////////////
-$(document).ready(function() {
+$(document).ready(function () {
     $('#editform').submit(function (e) {
         e.preventDefault();
 
@@ -166,20 +173,20 @@ $(document).ready(function() {
                     var alertHtml = '<div class="alert alert-success alert-dismissible">';
                     alertHtml += response.message;
                     alertHtml += '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
-            
+
                     // Replace the existing alert in the HTML with the new one
                     $('#alerts-container').html(alertHtml);
-            
+
                     // Scroll to the top of the page
                     $('html, body').animate({ scrollTop: 0 }, 'slow');
 
                     $('#editform :input').attr('disabled', true);
-                    
+
                     $('#save-merit').attr('disabled', true);
 
                     // Enable the "Edit" button
                     $('#edit-merit').removeAttr('disabled');
-            
+
                     // You can redirect or perform additional actions here
                 } else if (response.status === 'info') {
                     alert(response.message);
@@ -187,8 +194,8 @@ $(document).ready(function() {
                     alert('Error: ' + response.message);
                 }
             },
-            
-            
+
+
             error: function (xhr, status, error) {
                 // Handle the Ajax error if needed
                 console.error(xhr.responseText);
@@ -198,7 +205,7 @@ $(document).ready(function() {
 });
 
 //////////////////////////////////refresh button////////////////////////////////////
-document.getElementById('removeButton').addEventListener('click', function() {
+document.getElementById('removeButton').addEventListener('click', function () {
     document.getElementById('meritdemeritDropdown').selectedIndex = 0;
     document.getElementById('approvalDropdown').selectedIndex = 0;
 });

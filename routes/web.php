@@ -40,7 +40,7 @@ Route::post('/tab-point-system/create-merit-demerit', [PointSystemController::cl
 Route::get('/tab-point-system/create-merit-demerit/getEngineers', [PointSystemController::class, 'getEngineers']);
 Route::get('/tab-point-system/edit-merit-demerit/edit/{id}', [PointSystemController::class, 'edit'])->name('tab-point-system.edit');
 Route::put('/tab-point-system/edit-merit-demerit/edit/{id}', [PointSystemController::class, 'update'])->name('tab-point-system.update');
-Route::get('/tab-point-system/print-merit-demerit', [PointSystemController::class, 'meritdemeritPrint'])->name('tab-point-system.print-merit-demerit');
+Route::get('/tab-point-system/print-merit-demerit/', [PointSystemController::class, 'meritdemeritPrint']);
 
 
 // ISUPPORT SERVICES
