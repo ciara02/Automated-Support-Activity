@@ -52,7 +52,6 @@
                             <th>Exam Code</th>
                             <th>Score</th>
                             <th>Takes</th>
-                            <th>attachment</th>
 
 
 
@@ -90,7 +89,6 @@
                                         {{ $incentive->ar_takeStatus == 1 ? 'take' : 'takes' }}
 
                                     </td>
-                                    <td>{{ $incentive->att_name }}</td>
                                 </tr>
                             @endforeach
                         @endif
