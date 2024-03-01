@@ -148,13 +148,6 @@ $(document).ready(function () {
 
               response.forEach(function(project) {
                   project.eng_names.forEach(function(eng_name){
-                      // Create new div for each engineer
-                      // var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-2">\
-                      //                     <label for="engr_name" class="form-label">Engineer Name:</label>\
-                      //                     <input type="text" class="form-control" class="engr_name" placeholder=""\
-                      //                         value="'+eng_name+'" required>\
-                      //                 </div>';
-
                       var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-2">\
                       <label for="engr_name" class="form-label">Engineer Name:</label>\
                       <input type="text" class="form-control engr_name" placeholder=""\
