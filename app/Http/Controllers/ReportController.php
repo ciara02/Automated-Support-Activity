@@ -75,4 +75,40 @@ class ReportController extends Controller
                 return 'Unknown Status';
         }
     }
+
+
+    // public function ProjName(Request $request)
+    // {
+    //     $projName = $request->projName;
+
+    //     $getEngrName = tbl_project_list::with('getProjMember')
+    //     ->where('proj_name', '=', trim($projName))
+    //     ->first();
+
+    //      return response()->json($getEngrName);
+
+    // }
+
+    public function ProjName(Request $request)
+{
+    $projName = $request->projName;
+
+    $getEngrNames = tbl_project_list::with('getProjMember')
+        ->where('proj_name', '=', trim($projName))
+        ->get();
+
+    $resultArray = [];
+
+    foreach ($getEngrNames as $project) {
+        $projectData = [
+            'proj_name' => $project->proj_name,
+            'eng_names' => $project->getProjMember->pluck('eng_name')
+        ];
+
+        $resultArray[] = $projectData;
+    }
+
+    return response()->json($resultArray);
+}
+
 }

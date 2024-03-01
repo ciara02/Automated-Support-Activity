@@ -90,4 +90,87 @@ $(document).ready(function() {
   });
 
 
+ ////////////////////////// Get Project Name use as parameters /////////////////////////////
+  
+// $(document).ready(function () {
 
+//   $('#project-table tbody').on('click', 'tr', function () {
+
+//       var projectName = $(this).find('td:eq(1)').text();
+
+//       $.ajaxSetup({
+//           headers: {
+//               'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+//           }
+//       });
+
+//       $.ajax({
+//           url: '/tab-activity/getProjName',
+//           method: 'POST',
+//           data: {
+//               projName: projectName
+//           },
+//           success: function (response) {
+
+//             console.log('Success', response);
+              
+
+//           },
+//           error: function (xhr, status, error) {
+//               console.error('Error:', xhr.responseText);
+//           }
+//       });
+//   });
+// });
+
+
+$(document).ready(function () {
+  $('#project-table tbody').on('click', 'tr', function () {
+      var projectName = $(this).find('td:eq(1)').text();
+
+      $.ajaxSetup({
+          headers: {
+              'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+          }
+      });
+
+      $.ajax({
+          url: '/tab-activity/getProjName',
+          method: 'POST',
+          data: {
+              projName: projectName
+          },
+          success: function (response) {
+              console.log('Success', response);
+              
+              // empty the container first
+              $("#engineerInputsContainer").empty();
+
+              response.forEach(function(project) {
+                  project.eng_names.forEach(function(eng_name){
+                      // Create new div for each engineer
+                      // var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-2">\
+                      //                     <label for="engr_name" class="form-label">Engineer Name:</label>\
+                      //                     <input type="text" class="form-control" class="engr_name" placeholder=""\
+                      //                         value="'+eng_name+'" required>\
+                      //                 </div>';
+
+                      var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-2">\
+                      <label for="engr_name" class="form-label">Engineer Name:</label>\
+                      <input type="text" class="form-control engr_name" placeholder=""\
+                          value="'+eng_name+'" required>\
+                      <label for="man_day" class="form-label">Man-day:</label>\
+                      <input type="text" class="form-control man_day" placeholder="" required>\
+                  </div>';
+                      
+                      // Append it to the container
+                      $("#engineerInputsContainer").append(inputHTML);
+                  });
+              });
+          },
+          error: function (xhr, status, error) {
+              console.error('Error:', xhr.responseText);
+          }
+      });
+  });
+});
