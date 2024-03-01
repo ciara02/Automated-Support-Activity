@@ -17,7 +17,7 @@ class tbl_activityReport extends Model
     {
         return $this->belongsTo(tbl_engineers::class, 'ar_id', 'engr_ar_id');
     }
-     //End of Activity Report Engineer
+    //End of Activity Report Engineer
 
 
     public function engr()
@@ -76,7 +76,7 @@ class tbl_activityReport extends Model
     {
         return $this->belongsTo(tbl_engineers::class, 'ar_id', 'engr_ar_id');
     }
-    
+
     public function MandaytimeFrom()
     {
         return $this->belongsTo(tbl_time_list::class, 'ar_timeReported', 'key_id');
@@ -109,13 +109,38 @@ class tbl_activityReport extends Model
         return $this->belongsTo(tbl_productLine::class, 'ar_id', 'ar_id');
     }
 
-    public function ActCompletionStatus(){
+    public function ActCompletionStatus()
+    {
 
         return $this->belongsTo(tbl_activityAcceptance::class, 'ar_id', 'aa_activity_report');
     }
 
-    public function actCompletionProjectList(){
+    public function actCompletionProjectList()
+    {
         return $this->belongsTo(tbl_project_list::class, 'ar_project', 'id');
     }
 
+    ///Experience Center
+
+    public function engr_ExpCenter()
+    {
+        return $this->belongsTo(tbl_engineers::class, 'ar_id', 'engr_ar_id');
+    }
+
+    public function program_ExpCenter()
+    {
+        return $this->belongsTo(tbl_program_list::class, 'ar_program', 'program_id');
+    }
+    public function productLine_ExpCenter()
+    {
+        return $this->belongsTo(tbl_productLine::class, 'ar_id', 'ar_id');
+    }
+    public function status_ExpCenter()
+    {
+        return $this->belongsTo(tbl_status_list::class, 'ar_status', 'status_id');
+    }
+    public function multiple_engineers()
+    {
+        return $this->hasMany(tbl_engineers::class);
+    }
 }
