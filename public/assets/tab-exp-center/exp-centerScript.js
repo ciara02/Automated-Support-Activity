@@ -22,8 +22,14 @@ $(document).ready(function () {
 
 $(document).ready(function() {
     $('#expCenterTable').DataTable();
-
+    
     $('#expCenterTable tbody').on('click', 'tr', function() {
         $('#experienceModal').modal('show');
+        
+        var data = $(this).data('refno').split('|');
+        console.log('Data extracted:', data); // Verify the data extracted
+        var refNo = data[0];
+    
+        $('#refNo').text('Reference No: ' + refNo);
     });
 });
