@@ -124,7 +124,8 @@ $(document).ready(function () {
                       value="' + eng_name + '" required>\
                   <label for="man_day" class="form-label">Project Id:</label>\
                   <input type="text" class="form-control man_day" placeholder=""\
-                      value="' + projectId + '" required>\ </div>';
+                      value="' + projectId + '" required>\
+                  <button type="button" class="btn btn-info">Manday</button></div>'; 
 
                   // Append it to the container
                   $("#engineerInputsContainer").append(inputHTML);
