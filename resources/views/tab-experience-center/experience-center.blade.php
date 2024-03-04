@@ -32,16 +32,17 @@
                             @foreach ($experience as $exp)
                                 <tr class="clickable-row" data-toggle="modal"
                                     data-target="#experienceModal{{ $exp->id }}">
-                                    <td>{{ optional($exp->program_ExpCenter)->program_name }}</td>
-                                    <td>{{ $exp->ar_activityDate }}</td>
+                                    <td class="program_ExpCenter">{{ optional($exp->program_ExpCenter)->program_name }}</td>
+                                    <td class="ar_activityDate">{{ $exp->ar_activityDate }}</td>
                                     <td class="ar_refNo">{{ $exp->ar_refNo }}</td>
-                                    <td style="width:10%; height: 50px; white-space: normal;">
+                                    <td class="engr_ExpCenter" style="width:10%; height: 50px; white-space: normal;">
                                         {{ optional($exp->engr_ExpCenter)->engr_name }}</td>
-                                    <td style="width:10%; height: 50px; white-space: normal;">
+                                    <td class="productLine_ExpCenter" style="width:10%; height: 50px; white-space: normal;">
                                         {{ optional($exp->productLine_ExpCenter)->ProductLine }}</td>
-                                    <td>{{ $exp->ar_resellers }}</td>
-                                    <td style="width:10%; height: 50px; white-space: normal;">{{ $exp->ar_activity }}</td>
-                                    <td>{{ optional($exp->status_ExpCenter)->status_name }}</td>
+                                    <td class="ar_resellers">{{ $exp->ar_resellers }}</td>
+                                    <td class="ar_activity" style="width:10%; height: 50px; white-space: normal;">
+                                        {{ $exp->ar_activity }}</td>
+                                    <td class="status_ExpCenter">{{ optional($exp->status_ExpCenter)->status_name }}</td>
 
                                 </tr>
                             @endforeach
