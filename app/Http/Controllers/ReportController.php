@@ -46,7 +46,7 @@ class ReportController extends Controller
 
             //-------------------------------------------------------------------------------
 
-            // Store eng_name and project_id in the project object
+            // Store eng_name in the project object
             $doerEngineers = $project->doer_engineers ?? collect([]);
             $project->stored_values = $doerEngineers->map(function ($engineer) {
                 return [
