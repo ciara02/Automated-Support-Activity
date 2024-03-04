@@ -15,25 +15,19 @@ class MandaysController extends Controller
 
     public function index()
     {
-        // Retrieve total mandays data
-        // $totalMandays = $this->getTotalMandays();
-
+   
         return view('tab-manday.index');
     }
 
     public function getTotalMandays(Request $request)
     {
         $engineerNames = $request->input('engineers');
-        $projectName =  $request->input('projname');
-    
-        // Define and fetch project IDs before using them in the query
-        $projectIds = tbl_project_list::select('id')
-            ->where(function ($query) use ($projectName) {
-                foreach ($projectName as $name) {
-                    $query->orWhere('proj_name', 'like', '%' . $name . '%');
-                }
-            })
-            ->pluck('id');
+        $ProjId = $request->input('proj_id');
+
+        // Convert $ProjId to an array if it's not already one
+        if (!is_array($ProjId)) {
+            $ProjId = [$ProjId];
+        }
 
         $getTotalManday = tbl_activityReport::with('projectname', 'MandayEngr', 'MandaytimeFrom', 'MandaytimeTo')
             ->select(
@@ -47,11 +41,15 @@ class MandaysController extends Controller
                     $subquery->whereIn('engr_name', $engineerNames);
                 });
             })
-            ->whereIn('ar_project', $projectIds->toArray())
+            // Check if $ProjId is not empty before passing it to whereIn
+            ->when(!empty($ProjId), function ($query) use ($ProjId) {
+                $query->whereIn('ar_project', $ProjId);
+            })
             ->get();
-        
-        $totalMandaysAll = 0; // Total mandays for all engineers
-        $engineerMandays = []; // Total mandays for each engineer
+
+
+        $totalMandaysAll = 0; 
+        $engineerMandays = []; 
 
         foreach ($getTotalManday as $manday) {
             $MandaytimeFrom = $manday->MandaytimeFrom->key_timestamp;
