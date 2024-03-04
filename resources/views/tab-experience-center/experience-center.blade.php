@@ -30,11 +30,11 @@
                     <tbody>
                         @if (isset($experience))
                             @foreach ($experience as $exp)
-                                <tr class="clickable-row" data-toggle="modal" data-refNo="{{ $exp->ar_refNo }}"
+                                <tr class="clickable-row" data-toggle="modal"
                                     data-target="#experienceModal{{ $exp->id }}">
                                     <td>{{ optional($exp->program_ExpCenter)->program_name }}</td>
                                     <td>{{ $exp->ar_activityDate }}</td>
-                                    <td>{{ $exp->ar_refNo }}</td>
+                                    <td class="ar_refNo">{{ $exp->ar_refNo }}</td>
                                     <td style="width:10%; height: 50px; white-space: normal;">
                                         {{ optional($exp->engr_ExpCenter)->engr_name }}</td>
                                     <td style="width:10%; height: 50px; white-space: normal;">

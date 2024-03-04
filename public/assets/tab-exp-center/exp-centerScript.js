@@ -25,11 +25,12 @@ $(document).ready(function() {
     
     $('#expCenterTable tbody').on('click', 'tr', function() {
         $('#experienceModal').modal('show');
-        
-        var data = $(this).data('refno').split('|');
-        console.log('Data extracted:', data); // Verify the data extracted
-        var refNo = data[0];
     
-        $('#refNo').text('Reference No: ' + refNo);
+        var row = $(this).closest('tr');
+        var refNoClass = ".ar_refNo";
+    
+        var refNoValue = row.find(refNoClass).text().trim();
+        $("#refNo").text("Reference No: " + refNoValue);
+
     });
 });
