@@ -32,7 +32,8 @@ $(document).ready(function() {
         var resellerClass = ".ar_resellers";
         var activityDateClass = ".ar_activityDate";
         var productLineClass = ".productLine_ExpCenter";
-        
+        var EngrNameClass = ".engr_ExpCenter";
+
         var refNoValue = row.find(refNoClass).text().trim();
         $("#refNo").text("Reference No: " + refNoValue);
 
@@ -47,5 +48,8 @@ $(document).ready(function() {
 
         var prodLineValue = row.find(productLineClass).text().trim();
         $("#productLine").val(prodLineValue);
+
+        var EngrNameValue = row.find(EngrNameClass).text().trim();
+        $("#engr").val(EngrNameValue);
     });
 });
