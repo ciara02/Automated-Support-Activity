@@ -70,7 +70,8 @@ $(document).ready(function() {
         var timeExpected = data[9];
         var venue = data[10];
         var productCode = data[11];
-
+        var participant = data[12];
+        var position = data[13];
 
         $('#resellers_contact').val(reseller_Contact);
         $('#endUser_contact').val(endUser);
@@ -84,6 +85,8 @@ $(document).ready(function() {
         $('#timeExpectedby_Client').val(timeExpected);
         $('#venue').val(venue);
         $('#productCode').val(productCode);
+        $('#participant').val(participant);
+        $('#position').val(position);
 
 
     });
