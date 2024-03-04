@@ -139,10 +139,7 @@ class tbl_activityReport extends Model
     {
         return $this->belongsTo(tbl_status_list::class, 'ar_status', 'status_id');
     }
-    public function multiple_engineers()
-    {
-        return $this->hasMany(tbl_engineers::class);
-    }
+
     public function activity_report_ExpCenter()
     {
         return $this->belongsTo(tbl_activityType_list::class, 'ar_activityType', 'type_id');
@@ -162,5 +159,13 @@ class tbl_activityReport extends Model
     public function participants_ExpCenter()
     {
         return $this->belongsTo(tbl_participants::class, 'ar_id', 'ar_id');
+    }
+    public function productLineList()
+    {
+        return $this->hasMany(tbl_productLine::class, 'ar_id', 'ar_id');
+    }
+    public function manyEngineers()
+    {
+        return $this->hasMany(tbl_engineers::class, 'engr_ar_id', 'ar_id');
     }
 }

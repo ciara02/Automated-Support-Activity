@@ -37,9 +37,10 @@
                                     <td class="ar_activityDate">{{ $exp->ar_activityDate }}</td>
                                     <td class="ar_refNo">{{ $exp->ar_refNo }}</td>
                                     <td class="engr_ExpCenter" style="width:10%; height: 50px; white-space: normal;">
-                                        {{ optional($exp->engr_ExpCenter)->engr_name }}</td>
+                                        {{ implode(', ', $exp->engineers) }}</td>
                                     <td class="productLine_ExpCenter" style="width:10%; height: 50px; white-space: normal;">
-                                        {{ optional($exp->productLine_ExpCenter)->ProductLine }}</td>
+                                        {{ implode(', ', $exp->productLines) }}
+                                    </td>
                                     <td class="ar_resellers">{{ $exp->ar_resellers }}</td>
                                     <td class="ar_activity" style="width:10%; height: 50px; white-space: normal;">
                                         {{ $exp->ar_activity }}</td>

@@ -16,7 +16,4 @@ class tbl_engineers extends Model
     {
         return $this->hasOne(tbl_activityReport::class, 'ar_id', 'engr_ar_id');
     }
-
-
 }
-
