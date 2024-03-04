@@ -28,7 +28,13 @@ class ExperienceCenterController extends Controller
             'ar_title',
             'ar_takeStatus',
             'ar_activityType',
-            'ar_incDetails'
+            'ar_incDetails',
+            'ar_resellers_contact',
+            'ar_endUser',
+            'ar_endUser_contact',
+            'ar_endUser_loc',
+            'ar_resellers_phoneEmail',
+            'ar_endUser_phoneEmail'
 
         )
             ->where('ar_program', 2)
