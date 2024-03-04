@@ -49,7 +49,8 @@ class ExperienceCenterController extends Controller
             $productLines = $exp->productLineList->pluck('ProductLine')->toArray();
             $exp->productLines = $productLines;
 
-
+            $productCodes = $exp->productLineList->pluck('ProductCode')->toArray();
+            $exp->productCodes = $productCodes;
 
             $engineers = $exp->manyEngineers->pluck('engr_name')->toArray();
             $exp->engineers = $engineers;
