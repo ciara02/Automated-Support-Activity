@@ -56,7 +56,7 @@ $(document).ready(function() {
         var ProgramNameValue = row.find(ProgramNameClass).text().trim();
         $("#program_Name").val(ProgramNameValue);
 
-        var data = $(this).data('refno').split("|");
+        var data = $(this).data('refno').split('|');
         console.log('Data extracted:', data);
         var reseller_Contact = data[0];
         var endUser = data[1];
@@ -64,6 +64,13 @@ $(document).ready(function() {
         var resellerPhone = data[3];
         var endUserPhone = data[4];
         var endUserInternal = data[5];
+        var activityType = data[6];
+        var timeReported = data[7];
+        var timeExited = data[8];
+        var timeExpected = data[9];
+        var venue = data[10];
+        var productCode = data[11];
+
 
         $('#resellers_contact').val(reseller_Contact);
         $('#endUser_contact').val(endUser);
@@ -71,6 +78,12 @@ $(document).ready(function() {
         $('#reseller_phone_email').val(resellerPhone);
         $('#endUser_phone_email').val(endUserPhone);
         $('#endUserInternal').val(endUserInternal);
+        $('#activity_Type').val(activityType);
+        $('#timeReportedto_Client').val(timeReported);
+        $('#timeExitedto_Client').val(timeExited);
+        $('#timeExpectedby_Client').val(timeExpected);
+        $('#venue').val(venue);
+        $('#productCode').val(productCode);
 
 
     });

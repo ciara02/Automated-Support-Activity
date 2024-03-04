@@ -31,7 +31,7 @@
                         @if (isset($experience))
                             @foreach ($experience as $exp)
                                 <tr class="clickable-row" data-toggle="modal" data-target="#experienceModal"
-                                    data-refNo="{{ $exp->ar_resellers_contact . '|' . $exp->ar_endUser_contact . '|' . $exp->ar_endUser_loc . '|' . $exp->ar_resellers_phoneEmail . '|' . $exp->ar_endUser_phoneEmail . '|' . $exp->ar_endUser }} ">
+                                    data-refNo="{{ $exp->ar_resellers_contact . '|' . $exp->ar_endUser_contact . '|' . $exp->ar_endUser_loc . '|' . $exp->ar_resellers_phoneEmail . '|' . $exp->ar_endUser_phoneEmail . '|' . $exp->ar_endUser . '|' . optional($exp->activity_report_ExpCenter)->type_name . '|' . optional($exp->timeReported_ExpCenter)->key_time . '|' . optional($exp->timeExited_ExpCenter)->key_time . '|' . optional($exp->timeExpected_ExpCenter)->key_time . '|' . $exp->ar_venue . '|' . optional($exp->productLine_ExpCenter)->ProductCode }} ">
                                     <td class="program_ExpCenter">{{ optional($exp->program_ExpCenter)->program_name }}</td>
                                     <td class="ar_activityDate">{{ $exp->ar_activityDate }}</td>
                                     <td class="ar_refNo">{{ $exp->ar_refNo }}</td>
@@ -43,7 +43,6 @@
                                     <td class="ar_activity" style="width:10%; height: 50px; white-space: normal;">
                                         {{ $exp->ar_activity }}</td>
                                     <td class="status_ExpCenter">{{ optional($exp->status_ExpCenter)->status_name }}</td>
-
                                 </tr>
                             @endforeach
                         @endif
