@@ -29,11 +29,15 @@ $(document).ready(function() {
         var row = $(this).closest('tr');
         var refNoClass = ".ar_refNo";
         var activityClass = ".ar_activity";
-    
+        var resellerClass = ".ar_resellers";
+        
         var refNoValue = row.find(refNoClass).text().trim();
         $("#refNo").text("Reference No: " + refNoValue);
 
         var activityValue = row.find(activityClass).text().trim();
         $("#activityTitle").val(activityValue);
+
+        var resellerValue = row.find(resellerClass).text().trim();
+        $("#resellers").val(resellerValue);
     });
 });
