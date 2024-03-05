@@ -4,3 +4,66 @@
     margin-top: 50px;
     margin-bottom: 50px;
 }
+/* //////modal */
+.vst-logo{
+    width:300%;
+    max-width:300px;
+
+}
+.custom-close-btn {
+    background-color: transparent;
+    border: none;
+    font-size: 1.5rem;
+    color: rgb(77, 77, 77); /* Change color as needed */
+    outline: none;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 97%;
+    position: absolute;
+}
+
+.custom-close-btn:hover {
+    color: rgb(0, 0, 0); /* Change hover color as needed */
+}
+
+.modal-footer{
+    justify-content: center;
+}
+
+.card-custom{
+
+    margin-left:10%
+}
+
+.refNo{
+    margin-top: 10px; 
+    font-weight:bold;
+    position:relative; 
+    width:300px;
+    margin-bottom: 10px;
+}
+
+.small-text {
+    font-size: smaller;
+}
+
+.add-field, .remove-field {
+    height: 40px; /* Set your desired height here */
+    line-height: 1.5; /* Optionally adjust line height for vertical centering */
+    margin-top: 31px;
+}
+
+.custom-header-bg{
+    background-color:#2D718C;
+    color: white;
+    font-size: large;
+}
+
+.custom-bg{
+    background-color: #2D718C;
+    color: white;
+}
+
+.custom-position{
+    margin-top: 15px; 
+}
