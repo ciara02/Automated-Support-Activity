@@ -22,8 +22,15 @@ $(document).ready(function () {
 
 $(document).ready(function() {
     $('#expCenterTable').DataTable();
-
+    
     $('#expCenterTable tbody').on('click', 'tr', function() {
         $('#experienceModal').modal('show');
+    
+        var row = $(this).closest('tr');
+        var refNoClass = ".ar_refNo";
+    
+        var refNoValue = row.find(refNoClass).text().trim();
+        $("#refNo").text("Reference No: " + refNoValue);
+
     });
 });
