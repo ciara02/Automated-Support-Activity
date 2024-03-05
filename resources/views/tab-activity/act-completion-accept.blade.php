@@ -90,7 +90,6 @@
                                 <td style="line-height: 1;">{!! nl2br(e(str_replace('<br />', "\n", $report->ar_activityDone))) !!}</td>
 
                                 <td>{{ optional($report->ActCompletionStatus->Approval)->aaa_name }}</td>
-
                             </tr>
                         @endforeach
                     @endif
@@ -204,6 +203,13 @@
 
                 <div class="card-body">
                     <div class="row">
+
+                        <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                            <label for="company_name" class="form-label">Company Name:</label>
+                            <input type="text" class="form-control" id="company_name" placeholder=""
+                                value="" required>
+                        </div>
+
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="approver_name" class="form-label">Approver Name:</label>
                             <input type="text" class="form-control" id="approver_name" placeholder=""
