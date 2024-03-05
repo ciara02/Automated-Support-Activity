@@ -126,6 +126,30 @@ class tbl_activityReport extends Model
         return $this->belongsTo(tbl_activityAcceptance::class, 'ar_id', 'aa_activity_report');
     }
 
+    // Reports Manday
+
+        // Mandays Relationship
+
+        public function Getprojectname()
+        {
+            return $this->belongsTo(tbl_project_list::class, 'ar_project', 'id');
+        }
+    
+        public function GetMandayEngr()
+        {
+            return $this->belongsTo(tbl_engineers::class, 'ar_id', 'engr_ar_id');
+        }
+        
+        public function GetMandaytimeFrom()
+        {
+            return $this->belongsTo(tbl_time_list::class, 'ar_timeReported', 'key_id');
+        }
+    
+        public function GetMandaytimeTo()
+        {
+            return $this->belongsTo(tbl_time_list::class, 'ar_timeExited', 'key_id');
+        }
+
 
 
 }
