@@ -219,7 +219,8 @@ class ActivityController extends Controller
         $dateTo = $request->input('EndDate');
         $engineers = $request->input('engineers');
 
-        $reports = tbl_activityReport::with('ActCompletionEngr', 'ActCompletioncategory', 'ActCompletionActivityType', 'ActCompletionproductLines', 'ActCompletionStatus', 'ActCompletionProjectList')
+        $reports = tbl_activityReport::with('ActCompletionEngr', 'ActCompletioncategory', 'ActCompletionActivityType',
+         'ActCompletionproductLines', 'ActCompletionStatus', 'ActCompletionProjectList', 'ActCompletionStatus.Approval')
             ->select(
                 'ar_id',
                 'ar_project',

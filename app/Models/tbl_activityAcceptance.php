@@ -9,4 +9,9 @@ class tbl_activityAcceptance extends Model
 {
     protected $table = 'tbl_activityAcceptance';
     use HasFactory;
+
+    public function Approval()
+    {
+        return $this->belongsTo(tbl_activityAcceptanceApproval::class, 'aa_id', 'aaa_activityAcceptance');
+    }
 }

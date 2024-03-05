@@ -63,6 +63,7 @@
                         <th>End User Contact</th>
                         <th>Date Created</th>
                         <th>Activity Done</th>
+                        <th>Approver Name</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -87,6 +88,9 @@
                                     {{ optional($report->ActCompletionStatus)->aa_date_created ? date('Y-m-d', strtotime(optional($report->ActCompletionStatus)->aa_date_created)) : '' }}
                                 </td>
                                 <td style="line-height: 1;">{!! nl2br(e(str_replace('<br />', "\n", $report->ar_activityDone))) !!}</td>
+
+                                <td>{{ optional($report->ActCompletionStatus->Approval)->aaa_name }}</td>
+
                             </tr>
                         @endforeach
                     @endif
