@@ -40,4 +40,10 @@ class tbl_project_list extends Model
     public function get_project_signoff() {
         return $this->hasOne(tbl_projectSignOff::class, 'project_id', 'id');
     }
+
+    ////////////// Report Engineer Name ////////////////////////
+
+    public function getProjMember(){
+        return $this->hasMany(tbl_projectMember::class, 'project_id', 'id');
+    }
 }

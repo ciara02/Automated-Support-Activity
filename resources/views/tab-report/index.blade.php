@@ -218,7 +218,6 @@
                                 </div>
                             </div>
                         </div>
-
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -381,6 +380,35 @@
                             </div>
                         </div>
 
+                        {{-- <div class="card mt-2" id="EngrMandayForm">
+                            <div class="card-header">
+                                Engineer Man-day
+                            </div>
+            
+                            <div class="card-body">
+                                <div class="row">
+            
+                                    <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                        <label for="engr_name" class="form-label">Engineer Name:</label>
+                                        <input type="text" class="form-control" id="engr_name" placeholder=""
+                                            value="" required>
+                                    </div>
+            
+                                </div>
+                            </div>
+                        </div> --}}
+
+                        <div class="card mt-2" id="EngrMandayForm">
+                            <div class="card-header">
+                                Engineer Man-day
+                            </div>
+                            <div class="card-body">
+                                <div id="engineerInputsContainer" class="row">
+                                    <!-- Dynamic engineer name fields will be appended here -->
+                                </div>
+                            </div>
+                        </div>
+                        
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                             <button type="button" class="btn btn-primary">Edit</button>

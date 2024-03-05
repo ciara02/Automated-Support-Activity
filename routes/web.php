@@ -63,6 +63,7 @@ Route::get('/tab-isupport-service/project-sign-off/print', [ISupportController::
 
 // REPORT (TAB)
 Route::get('/tab-report/index', [ReportController::class, 'index'])->name('tab-report.index');
+Route::post('/tab-activity/getProjName', [ReportController::class, 'ProjName']);
 
 // Manday (TAB)
 Route::get('/tab-manday/index', [MandaysController::class, 'index'])->name('tab-manday.index');
