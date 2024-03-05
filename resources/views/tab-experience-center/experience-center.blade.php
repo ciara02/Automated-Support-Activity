@@ -30,8 +30,7 @@
                     <tbody>
                         @if (isset($experience))
                             @foreach ($experience as $exp)
-                                <tr class="clickable-row" data-toggle="modal"
-                                    data-target="#experienceModal{{ $exp->id }}">
+                                <tr class="clickable-row" data-toggle="modal" data-target="#experienceModal">
                                     <td class="program_ExpCenter">{{ optional($exp->program_ExpCenter)->program_name }}</td>
                                     <td class="ar_activityDate">{{ $exp->ar_activityDate }}</td>
                                     <td class="ar_refNo">{{ $exp->ar_refNo }}</td>
@@ -289,19 +288,19 @@
                                                         <input type="text" class="form-control" id="engr">
                                                     </div>
                                                 </div>
-                                                <div class="col-md-4 align-items-center mb-2" style="margin-top: 15px;">
+                                                <div class="col align-items-center mb-2" style="margin-top: 15px;">
                                                     <div class="input-group mb-3">
                                                         <div class="input-group-prepend">
                                                             <div class="input-group-text">Activity Type: </div>
                                                         </div>
-                                                        <input type="text" class="form-control" id="engr">
+                                                        <input type="text" class="form-control" id="activity_Type">
                                                     </div>
 
-                                                    <div class="input-group mb-3">
+                                                    <div class="col input-group mb-3">
                                                         <div class="input-group-prepend">
                                                             <div class="input-group-text">Program: </div>
                                                         </div>
-                                                        <input type="text" class="form-control" id="engr">
+                                                        <input type="text" class="form-control" id="program_Name">
                                                     </div>
                                                 </div>
                                             </div>

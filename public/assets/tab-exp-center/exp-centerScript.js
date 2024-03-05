@@ -33,6 +33,7 @@ $(document).ready(function() {
         var activityDateClass = ".ar_activityDate";
         var productLineClass = ".productLine_ExpCenter";
         var EngrNameClass = ".engr_ExpCenter";
+        var ProgramNameClass = ".program_ExpCenter";
 
         var refNoValue = row.find(refNoClass).text().trim();
         $("#refNo").text("Reference No: " + refNoValue);
@@ -51,5 +52,8 @@ $(document).ready(function() {
 
         var EngrNameValue = row.find(EngrNameClass).text().trim();
         $("#engr").val(EngrNameValue);
+
+        var ProgramNameValue = row.find(ProgramNameClass).text().trim();
+        $("#program_Name").val(ProgramNameValue);
     });
 });
