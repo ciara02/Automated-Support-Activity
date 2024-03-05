@@ -11,7 +11,7 @@ class ExperienceCenterController extends Controller
 {
     public function dashboard()
     {
-        $experience = tbl_activityReport::with('engr_ExpCenter', 'program_ExpCenter', 'productLine_ExpCenter', 'status_ExpCenter', 'activity_report_ExpCenter', 'timeReported_ExpCenter', 'timeExited_ExpCenter', 'timeExpected_ExpCenter', 'participants_ExpCenter')->select(
+        $experience = tbl_activityReport::with('engr_ExpCenter', 'program_ExpCenter', 'productLine_ExpCenter', 'status_ExpCenter', 'activity_report_ExpCenter', 'timeReported_ExpCenter', 'timeExited_ExpCenter', 'timeExpected_ExpCenter', 'participants_ExpCenter', 'productLineList', 'manyEngineers')->select(
             'ar_activityDate',
             'ar_id',
             'ar_refNo',
@@ -44,7 +44,19 @@ class ExperienceCenterController extends Controller
              MONTH(ar_activityDate) DESC, 
              DAY(ar_activityDate) DESC')->get();
 
+        $experience = $experience->map(function ($exp) {
+            // Extract product lines for each activity report
+            $productLines = $exp->productLineList->pluck('ProductLine')->toArray();
+            $exp->productLines = $productLines;
 
+
+
+            $engineers = $exp->manyEngineers->pluck('engr_name')->toArray();
+            $exp->engineers = $engineers;
+            // If you have more transformations or data preparation, you can do it here
+
+            return $exp;
+        });
 
         return view('tab-experience-center.experience-center', compact('experience'));
     }
