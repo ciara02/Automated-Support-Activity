@@ -18,12 +18,16 @@
         <div class="row d-flex flex-row justify-content-center align-items-center">
             <div class="col-2 d-flex p-2 align-items-center">
                 <select class="form-control" id="projname" name="projname[]" 
-                   required></select>
+                   ></select>
+            </div>
+
+            <div class="col-2 d-flex p-2 align-items-center">
+                <input type="text" class="form-control" id="proj_id" name="proj_id[]">
             </div>
 
             <div class="col-2 d-flex p-2 align-items-center">
                 <select class="form-control" id="engineername" name="engineers[]" 
-                   required></select>
+                   ></select>
             </div>
 
             <div class="col-1 p-2">
