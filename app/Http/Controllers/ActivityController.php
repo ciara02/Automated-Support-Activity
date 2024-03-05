@@ -283,20 +283,8 @@ class ActivityController extends Controller
         }
     }
 
-
-
-
     public function getRefNumber(Request $request)
     {
-        // $refNumber = $request->refNumber;
-
-        // $getAr_Id = tbl_activityReport::with("ActivityAcceptance.Approver")
-        // ->select('ar_id')
-        //     ->where('ar_refNo', '=', $refNumber)
-        //     ->first();
-
-        //     echo $getAr_Id;
-
         $refNumber = $request->refNumber;
 
         $getAr_Id = tbl_activityReport::with('ActivityAcceptance.Approver')

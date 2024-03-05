@@ -89,24 +89,31 @@ $(document).ready(function () {
         });
 
         $.ajax({
-            url: '/tab-activity/getRefNumber', 
-            method: 'POST', 
+            url: '/tab-activity/getRefNumber',
+            method: 'POST',
             data: {
-              refNumber: Ref_No
+                refNumber: Ref_No
             },
-            success: function(response) {
- 
-                console.log('Success to get:', response);
+            success: function (response) {
+
+                // Checking if response contains expected data
+                if (response.activity_acceptance && response.activity_acceptance.approver) {
+                    // Get the approver name
+                    let approverName = response.activity_acceptance.approver.aaa_name;
+
+                    // Set the approver name
+                    $('#approver_name').val(approverName);
+                }
+
             },
-            error: function(xhr, status, error) {
+            error: function (xhr, status, error) {
                 console.error('Error:', xhr.responseText);
             }
-          });
-  
-
+        });
     });
 });
 
 
 
-    
+
+
