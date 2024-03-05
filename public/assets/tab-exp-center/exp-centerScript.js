@@ -30,6 +30,7 @@ $(document).ready(function() {
         var refNoClass = ".ar_refNo";
         var activityClass = ".ar_activity";
         var resellerClass = ".ar_resellers";
+        var activityDateClass = ".ar_activityDate";
         
         var refNoValue = row.find(refNoClass).text().trim();
         $("#refNo").text("Reference No: " + refNoValue);
@@ -39,5 +40,8 @@ $(document).ready(function() {
 
         var resellerValue = row.find(resellerClass).text().trim();
         $("#resellers").val(resellerValue);
+
+        var actDateValue = row.find(activityDateClass).text().trim();
+        $("#date").val(actDateValue);
     });
 });
