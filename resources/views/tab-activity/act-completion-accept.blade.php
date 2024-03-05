@@ -215,6 +215,13 @@
                             <input type="text" class="form-control" id="approver_name" placeholder=""
                                 value="" required>
                         </div>
+
+                        <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                            <label for="position" class="form-label">Position:</label>
+                            <input type="text" class="form-control" id="position" placeholder=""
+                                value="" required>
+                        </div>
+
                     </div>
                 </div>
 
