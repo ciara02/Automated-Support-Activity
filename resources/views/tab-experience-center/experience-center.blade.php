@@ -30,7 +30,8 @@
                     <tbody>
                         @if (isset($experience))
                             @foreach ($experience as $exp)
-                                <tr class="clickable-row" data-toggle="modal" data-target="#experienceModal">
+                                <tr class="clickable-row" data-toggle="modal" data-target="#experienceModal"
+                                    data-refNo="{{ $exp->ar_resellers_contact . '|' . $exp->ar_endUser_contact . '|' . $exp->ar_endUser_loc . '|' . $exp->ar_resellers_phoneEmail . '|' . $exp->ar_endUser_phoneEmail . '|' . $exp->ar_endUser }} ">
                                     <td class="program_ExpCenter">{{ optional($exp->program_ExpCenter)->program_name }}</td>
                                     <td class="ar_activityDate">{{ $exp->ar_activityDate }}</td>
                                     <td class="ar_refNo">{{ $exp->ar_refNo }}</td>
@@ -167,7 +168,8 @@
                                                         <div class="input-group-prepend">
                                                             <div class="input-group-text">Phone/Email: </div>
                                                         </div>
-                                                        <input type="text" class="form-control" id="phone_email">
+                                                        <input type="text" class="form-control"
+                                                            id="reseller_phone_email">
                                                     </div>
                                                 </div>
                                                 <div class="col-md-4 align-items-center mb-2" style="margin-top: 15px;">
@@ -178,7 +180,7 @@
                                                                 EndUser:
                                                             </div>
                                                         </div>
-                                                        <input type="text" class="form-control" id="endUser">
+                                                        <input type="text" class="form-control" id="endUserInternal">
                                                     </div>
                                                 </div>
                                                 <div class="col-md-4 align-items-center mb-2" style="margin-top: 15px;">
@@ -194,7 +196,7 @@
                                                             <div class="input-group-text"> EndUser Location:
                                                             </div>
                                                         </div>
-                                                        <input type="text" class="form-control" id="endUser_contact">
+                                                        <input type="text" class="form-control" id="endUser_Location">
                                                     </div>
                                                 </div>
                                                 <div class="col-md-4 align-items-center mb-2" style="margin-top: 15px;">
@@ -202,7 +204,8 @@
                                                         <div class="input-group-prepend">
                                                             <div class="input-group-text">Phone/Email: </div>
                                                         </div>
-                                                        <input type="text" class="form-control" id="phone_email">
+                                                        <input type="text" class="form-control"
+                                                            id="endUser_phone_email">
                                                     </div>
                                                 </div>
                                             </div>

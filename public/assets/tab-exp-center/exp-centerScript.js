@@ -23,7 +23,7 @@ $(document).ready(function () {
 $(document).ready(function() {
     $('#expCenterTable').DataTable();
     
-    $('#expCenterTable tbody').on('click', 'tr', function() {
+    $('#expCenterTable tbody').on('click', '.clickable-row', function() {
         $('#experienceModal').modal('show');
     
         var row = $(this).closest('tr');
@@ -55,5 +55,23 @@ $(document).ready(function() {
 
         var ProgramNameValue = row.find(ProgramNameClass).text().trim();
         $("#program_Name").val(ProgramNameValue);
+
+        var data = $(this).data('refno').split("|");
+        console.log('Data extracted:', data);
+        var reseller_Contact = data[0];
+        var endUser = data[1];
+        var endUserLoc = data[2];
+        var resellerPhone = data[3];
+        var endUserPhone = data[4];
+        var endUserInternal = data[5];
+
+        $('#resellers_contact').val(reseller_Contact);
+        $('#endUser_contact').val(endUser);
+        $('#endUser_Location').val(endUserLoc);
+        $('#reseller_phone_email').val(resellerPhone);
+        $('#endUser_phone_email').val(endUserPhone);
+        $('#endUserInternal').val(endUserInternal);
+
+
     });
 });
