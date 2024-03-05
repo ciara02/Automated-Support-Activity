@@ -2,58 +2,72 @@ $(document).ready(function () {
     var table = $('#certificationTable').DataTable({
         dom: 'Bfrtip',
         buttons: [{
-            text: '<i class="bi bi-download"></i> Excel',
+            text: '<span>Excel</span>',
             extend: 'excel',
-            className: 'btn btn-secondary custom-excel',
+            className: 'link-excel btn btn-success',
             filename: function () {
                 var currentDate = new Date();
                 var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
                 return 'ASA_Certification_Report_' + formattedDate;
             }
         }],
-       responsive: true,
-       deferRender: true,
-       scrollX: true,
-       scrollCollapse: true,
-       fixedColumns: true,
-       colReorder: true // Enable ColReorder extension
-   });
-   var originalColumnOrder = table.colReorder.order();
+        responsive: true,
+        deferRender: true,
+        scrollX: true,
+        scrollCollapse: true,
+        fixedColumns: true,
+        colReorder: true // Enable ColReorder extension
+    });
+    var originalColumnOrder = table.colReorder.order();
 
     $('#perCertDropdown').on('change', function () {
         var filterValue = $(this).val();
         console.log("Dropdown value selected:", filterValue);
-        
+
         // Define column orders for each filter value
         var columnOrder;
         if (filterValue === "inc_Status") {
             // Restore the original column order
             table.colReorder.order(originalColumnOrder);
+            columnOrder = originalColumnOrder;
         } else if (filterValue === "per_Engr") {
-            columnOrder = [3, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12]; // Define the order of columns for 'per_Engr'
+            columnOrder = [3, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0]; // Define the order of columns for 'per_Engr'
         } else if (filterValue === "per_Product") {
-            columnOrder = [8, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12]; // Define the order of columns for 'per_Product'
+            columnOrder = [8, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 0]; // Define the order of columns for 'per_Product'
         }
 
         // Reorder table columns based on the selected filter value
         table.colReorder.reset();
         table.colReorder.order(columnOrder);
-});
+
+        var href = "/tab-certifications/print/";
+        if (columnOrder) {
+            href += columnOrder.join(',');
+        }
+        $('.btn-print').attr('href', href);
+    });
+
+    // Initialize the href attribute on page load with the original column order
+    var initialHref = "/tab-certifications/print/";
+    if (originalColumnOrder) {
+        initialHref += originalColumnOrder.join(',');
+    }
+    $('.btn-print').attr('href', initialHref);
 
 
     //Highlight clicked row
-    $('#certificationTable td').on('click', function() {
-            
+    $('#certificationTable td').on('click', function () {
+
         // Remove previous highlight class
         $(this).closest('table').find('tr.highlight').removeClass('highlight');
-        
+
         // add highlight to the parent tr of the clicked td
         $(this).parent('tr').addClass("highlight");
     });
 
-//clickable row
+    //clickable row
     // Handle click event on table row
-    $(document).on('click', '.clickable-row', function() {
+    $(document).on('click', '.clickable-row', function () {
         var row = $(this).closest('tr');
         var releaseStatusClass = ".release-status";
         var incentiveStatusClass = ".incentive-status";
@@ -70,12 +84,12 @@ $(document).ready(function () {
 
         var data = $(this).data('refno').split('|');
         console.log('Data extracted:', data); // Verify the data extracted
-    
+
         var refNo = data[0];
         var productCodes = data[1].split(', '); // Split multiple product codes by comma and space
         var programName = data[2].trim();
         var reportName = data[3].trim();
-        var status_report= data[4].trim();
+        var status_report = data[4].trim();
 
 
 ///////////////////////////////////////////FETCH FILE /////////////////////////////////////////////////////////////////////
@@ -179,7 +193,7 @@ $('#fetchFile').append(attachmentSpan);
 
         // Update modal content with reference number
         $('#refNo').text('Reference No: ' + refNo);
-    
+
         // Update product code textarea if product codes are available
         if (productCodes.length > 0) {
             var productCodesString = productCodes.join('\n'); // Join product codes into a single string separated by newline
@@ -191,7 +205,7 @@ $('#fetchFile').append(attachmentSpan);
 
         var dropdownValue = programName.trim(); // Remove leading and trailing whitespace
         var optionProgram;
-        
+
         switch (dropdownValue) {
             case "VSTECS Experience Center":
                 optionProgram = "experience";
@@ -205,10 +219,10 @@ $('#fetchFile').append(attachmentSpan);
                 optionProgram = ""; // You can set it to any default value as needed
                 break;
         }
-        
+
         console.log('Dropdown value:', optionProgram); // Debugging statement
         $('#programDropdown').val(optionProgram);
-        
+
 
         var reportdropdownOption;
         switch (reportName) {
@@ -242,10 +256,10 @@ $('#fetchFile').append(attachmentSpan);
                 reportdropdownOption = ""; // You can set it to any default value as needed
                 break;
         }
-        
+
         console.log('Dropdown value:', reportdropdownOption); // Corrected the variable name
         $('#reportDropdown').val(reportdropdownOption);
-        
+
         var statusdropdownOption;
         switch (status_report) {
             case "Pending":
@@ -266,7 +280,7 @@ $('#fetchFile').append(attachmentSpan);
                 statusdropdownOption = ""; // You can set it to any default value as needed
                 break;
         }
-        
+
         console.log('Dropdown value:', statusdropdownOption); // Debugging statement
         $('#statusDropdown').val(statusdropdownOption);
 
@@ -276,89 +290,89 @@ $('#fetchFile').append(attachmentSpan);
         var incentiveStatus = row.find(incentiveStatusClass).text().trim();
         console.log("Incentive Status:", incentiveStatus);
         var optionValue;
-            switch (incentiveStatus) {
-                case "For HR Request":
-                    optionValue = "request";
-                    break;
-                case "Collected":
-                    optionValue = "collected";
-                    break;
-                case "No Incentive":
-                    optionValue = "noIncentive";
-                    break;
-                default:
-                    optionValue = ""; // Handle unknown values
-                    break;
-            }
+        switch (incentiveStatus) {
+            case "For HR Request":
+                optionValue = "request";
+                break;
+            case "Collected":
+                optionValue = "collected";
+                break;
+            case "No Incentive":
+                optionValue = "noIncentive";
+                break;
+            default:
+                optionValue = ""; // Handle unknown values
+                break;
+        }
         var date = row.find(dateClass).text().trim();
-    
+
         var engineer = row.find(engineerClass).text().trim();
-    console.log("Engineer name:", engineer);
-    var engineersDropdown = $('#engineers');
-    // Remove existing options (if any)
-    engineersDropdown.empty();
-    // Add the new engineer option
-    engineersDropdown.append(new Option(engineer, engineer, true, true));
-    // Trigger change event to update Select2 dropdown
-    engineersDropdown.trigger('change');
+        console.log("Engineer name:", engineer);
+        var engineersDropdown = $('#engineers');
+        // Remove existing options (if any)
+        engineersDropdown.empty();
+        // Add the new engineer option
+        engineersDropdown.append(new Option(engineer, engineer, true, true));
+        // Trigger change event to update Select2 dropdown
+        engineersDropdown.trigger('change');
 
         var activityType = row.find(typeClass).text().trim();
-         // Define a variable to hold the mapped option value
-         var activityTypeDropdownOption;
+        // Define a variable to hold the mapped option value
+        var activityTypeDropdownOption;
 
-         // Switch case to map the selected activity type value to its corresponding option
-            switch (activityType) {
-                case "Technical Certification":
-                    activityTypeDropdownOption = "techCert";
-                    break;
-                case "Sales Certification":
-                    activityTypeDropdownOption = "sales";
-                    break;
-                case "Technology or Product Skills Devt":
-                    activityTypeDropdownOption = "technology";
-                    break;
-                case "Vendor Training":
-                    activityTypeDropdownOption = "vendor";
-                    break;
-                case "Bootcamp Attended":
-                    activityTypeDropdownOption = "bootcamp";
-                    break;
-                case "TCT (Technology Cross Training) - Attended":
-                    activityTypeDropdownOption = "tct";
-                    break;
-                case "TPS Led Softskills Training":
-                    activityTypeDropdownOption = "tps";
-                    break;
-                case "HR-Led Training":
-                    activityTypeDropdownOption = "hr";
-                    break;
-                default:
-                    activityTypeDropdownOption = ""; // Handle unknown values
-                    break;
-            }
- 
-         // Use the mapped option value as needed
-         console.log("Mapped activity type:", activityTypeDropdownOption);
- 
+        // Switch case to map the selected activity type value to its corresponding option
+        switch (activityType) {
+            case "Technical Certification":
+                activityTypeDropdownOption = "techCert";
+                break;
+            case "Sales Certification":
+                activityTypeDropdownOption = "sales";
+                break;
+            case "Technology or Product Skills Devt":
+                activityTypeDropdownOption = "technology";
+                break;
+            case "Vendor Training":
+                activityTypeDropdownOption = "vendor";
+                break;
+            case "Bootcamp Attended":
+                activityTypeDropdownOption = "bootcamp";
+                break;
+            case "TCT (Technology Cross Training) - Attended":
+                activityTypeDropdownOption = "tct";
+                break;
+            case "TPS Led Softskills Training":
+                activityTypeDropdownOption = "tps";
+                break;
+            case "HR-Led Training":
+                activityTypeDropdownOption = "hr";
+                break;
+            default:
+                activityTypeDropdownOption = ""; // Handle unknown values
+                break;
+        }
+
+        // Use the mapped option value as needed
+        console.log("Mapped activity type:", activityTypeDropdownOption);
+
         var examType = row.find(examTypeClass).text().trim();
         var examTypeOption;
 
-         switch (examType) {
-         case "Prometric Technical Exam":
-             examTypeOption = "promTech";
-             break;
-        case "Prometric Sales Exam":
-             examTypeOption = "promSales";
-             break;
-        case "Online Technical Exam":
-             examTypeOption = "olTech";
-             break;
-        case "Online Sales Exam":
-            examTypeOption = "olSales";
-             break;
-         default:
-              examTypeOption = "";
-            }
+        switch (examType) {
+            case "Prometric Technical Exam":
+                examTypeOption = "promTech";
+                break;
+            case "Prometric Sales Exam":
+                examTypeOption = "promSales";
+                break;
+            case "Online Technical Exam":
+                examTypeOption = "olTech";
+                break;
+            case "Online Sales Exam":
+                examTypeOption = "olSales";
+                break;
+            default:
+                examTypeOption = "";
+        }
         var incentiveDetails = row.find(incentiveDetailsClass).text().trim();
         var optionDetails;
         switch (incentiveDetails) {
@@ -399,15 +413,15 @@ $('#fetchFile').append(attachmentSpan);
         var score = row.find(scoreClass).text().trim();
         var scoreOption;
         switch (score) {
-        case "Passed":
-            scoreOption = "passed";
-            break;
-       case "Failed":
-        scoreOption = "failed";
-            break;
-        default:
-            scoreOption = "";
-           }
+            case "Passed":
+                scoreOption = "passed";
+                break;
+            case "Failed":
+                scoreOption = "failed";
+                break;
+            default:
+                scoreOption = "";
+        }
         // Fetch the ar_takeStatus value
         var ar_takeStatus = $(this).data("ar-take-status");
         console.log("ar_takeStatus:", ar_takeStatus);
@@ -426,7 +440,7 @@ $('#fetchFile').append(attachmentSpan);
         console.log("Mapped value:", takesOption);
 
 
-       
+
 
         // Populate modal with the data
         $("#releaseStatus").val(releaseStatus);
@@ -459,7 +473,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (editCertModal) {
         editCertModal.addEventListener('click', function () {
             var isEditMode = editCertModal.textContent.trim().toLowerCase() === 'edit';
-            
+
             if (isEditMode) {
                 // Enable form elements for editing
                 formElements.forEach(function (element) {
@@ -491,7 +505,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 editCertModal.textContent = 'Edit';
             }
         });
-        
+
         closeButn.addEventListener('click', function () {
             formElements.forEach(function (element) {
                 element.setAttribute('disabled', true);
@@ -504,8 +518,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
- ///////////////////Select Engineers//////////////////////////////////
-$(document).ready(function() {
+///////////////////Select Engineers//////////////////////////////////
+$(document).ready(function () {
     $('#certificationModal').on('shown.bs.modal', function () {
         $('#engineers').select2({
             width: '80%',
@@ -516,12 +530,12 @@ $(document).ready(function() {
                 url: '/tab-activity/create-activity/getEngineers',
                 dataType: 'json',
                 delay: 250,
-                processResults: function(response) {
+                processResults: function (response) {
                     // Check if response is an array
                     if (Array.isArray(response.data)) {
                         // Map the array data to Select2 format
                         return {
-                            results: response.data.map(function(engineer) {
+                            results: response.data.map(function (engineer) {
                                 return {
                                     id: engineer,
                                     text: engineer
@@ -533,7 +547,7 @@ $(document).ready(function() {
                         return { results: [] };
                     }
                 },
-                error: function(xhr, status, error) {
+                error: function (xhr, status, error) {
                     console.error('Error fetching engineers:', error);
                 }
             }
