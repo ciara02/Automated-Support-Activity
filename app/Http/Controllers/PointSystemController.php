@@ -24,56 +24,29 @@ class PointSystemController extends Controller
         return view('tab-point-system.merit-demerit', compact('records'));
     }
 
-    public function searchSystem(Request $request)
+    public function meritdemeritPrint(Request $request)
     {
-        // Retrieve the selected value for TYPE dropdown from the form submission
-        $selectedType = $request->input('meritdemeritDropdown');
+        $type = $request->input('type', null);
+        $approval = $request->input('approval', null);
 
-        // Store the selected value for TYPE in the session
-        session(['selectedType' => $selectedType]);
+        $query = tbl_pointSystem::query();
 
-        // Retrieve the selected value for Approval dropdown from the form submission
-        $selectedApproval = $request->input('approvalDropdown');
-
-        // Store the selected value for Approval in the session
-        session(['selectedApproval' => $selectedApproval]);
-
-        $data = tbl_pointSystem::select('*');
-
-        // Filter based on meritdemeritDropdown
-        if ($selectedType !== null) {
-            $data->where('type', $selectedType);
+        if ($type !== "null" && $type !== null) {
+            $query->where('type', $type);
         }
 
-        // Filter based on approvalDropdown
-        if ($selectedApproval !== null) {
-            if ($selectedApproval == 'For Approval') {
-                $data->where('status', 'For Approval');
-            } elseif ($selectedApproval == 'Approved') {
-                $data->where('status', 'Approved');
-            } elseif ($selectedApproval == 'Disapproved') {
-                $data->where('status', 'Disapproved');
-            }
+        if ($approval !== "null" && $approval !== null) {
+            $query->where('status', $approval);
         }
 
-        // Fetch the filtered data
-        $records = $data->get();
+        $records = $query->orderBy('created_at', 'desc')->get();
 
-        return view('tab-point-system.merit-demerit', compact('records'));
+        return view('tab-point-system.print-merit-demerit', compact('records'));
     }
-
-
 
     public function create()
     {
         return view('tab-point-system.create-merit-demerit');
-    }
-
-    public function meritdemeritPrint()
-    {
-        $records = tbl_pointSystem::all();
-
-        return view('tab-point-system.print-merit-demerit', compact('records'));
     }
 
     public function store(Request $request)

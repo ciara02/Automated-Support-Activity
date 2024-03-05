@@ -16,44 +16,36 @@
     <div class="pscontainer p-5">
 
         <p class="title">Merit / Demerit View - All</p>
-
-        <form id="pointSystemSearch" method="get" enctype="multipart/form-data"
-            action="{{ route('tab-point-system.searchSystem') }}">
-            <div class="row d-flex flex-row justify-content-center align-items-center">
-                <div class="col-2 d-flex p-1 align-items-center">
-                    <select class="form-select form-select mb-2 text-center" id="meritdemeritDropdown" aria-haspopup="true"
-                        aria-expanded="false" style="width: 200px;" name="meritdemeritDropdown">
-                        <option value="" selected disabled>TYPE</option>
-                        <option value="1">MERIT</option>
-                        <option value="0">DEMERIT</option>
-                    </select>
-                </div>
-
-                <div class="col-2 d-flex p-1 align-items-center">
-                    <select class="form-select form-select mb-2 text-center" id="approvalDropdown" aria-haspopup="true"
-                        aria-expanded="false" style="width: 200px;" name="approvalDropdown">
-                        <option value="" selected disabled>STATUS</option>
-                        <option value="For Approval"> FOR APPROVAL</option>
-                        <option value="Approved">APPROVED </option>
-                        <option value="Disapproved">DISAPPROVED </option>
-                    </select>
-                </div>
-
-                <div class="col-2 p-1 mb-2">
-                    <a href="{{ route('tab-point-system.index') }}" type="button" id="removeButton" value="Remove"
-                        name="searchSystem" class="btn btn-outline-secondary btn-md icon-input"><i
-                            class="bi bi-arrow-clockwise"></i> Clear</a>
-
-                </div>
+        <div class="row d-flex flex-row justify-content-center align-items-center">
+            <div class="col-2 d-flex p-1 align-items-center">
+                <select class="form-select form-select mb-2 text-center" id="meritdemeritDropdown" aria-haspopup="true"
+                    aria-expanded="false" style="width: 200px;" name="meritdemeritDropdown">
+                    <option value="" selected disabled>TYPE</option>
+                    <option value="1">MERIT</option>
+                    <option value="0">DEMERIT</option>
+                </select>
             </div>
-        </form>
 
+            <div class="col-2 d-flex p-1 align-items-center">
+                <select class="form-select form-select mb-2 text-center" id="approvalDropdown" aria-haspopup="true"
+                    aria-expanded="false" style="width: 200px;" name="approvalDropdown">
+                    <option value="" selected disabled>STATUS</option>
+                    <option value="For Approval"> FOR APPROVAL</option>
+                    <option value="Approved">APPROVED </option>
+                    <option value="Disapproved">DISAPPROVED </option>
+                </select>
+            </div>
+
+            <div class="col-2 p-1 mb-2">
+                <a href="{{ route('tab-point-system.index') }}" type="button" id="removeButton" value="Remove"
+                    name="searchSystem" class="btn btn-outline-secondary btn-md icon-input"><i
+                        class="bi bi-arrow-clockwise"></i> Clear</a>
+
+            </div>
+        </div>
 
         <div class="merit-demerit-table-btn">
-
-            <a class="btn btn-secondary custom-button" href="{{ route('tab-point-system.print-merit-demerit') }}"
-                role="button">
-                <i class="bi bi-download"></i> Print</a>
+            <a id="printButton" class="btn btn-secondary custom-button" href="#" role="button" target="_blank">Print</a>
             <a class="btn btn-secondary custom-button" href="{{ route('tab-point-system.create-merit-demerit') }}"
                 role="button"><i class="bi bi-plus"></i>New
                 Merit/Demerit Form</a>
@@ -64,7 +56,6 @@
             <table id="meritdemeritTable" class="cell-border table table-striped " style="width:100%; overflow-x: auto;">
                 <thead>
                     <tr>
-
                         <th style="width:10%">Engineer</th>
                         <th style="width:10%">Date</th>
                         <th style="width:10%">Status</th>
@@ -73,14 +64,9 @@
                         <th>Details</th>
                         <th style="width:10%">Author</th>
                         <th>Counter Explanation</th>
-
-
-
                     </tr>
                 </thead>
                 <tbody>
-
-
                     @if (isset($records))
                         @foreach ($records as $record)
                             <tr class="clickable-row"
@@ -95,17 +81,13 @@
                                 <td>{{ $record->details }}</td>
                                 <td>{{ $record->author }}</td>
                                 <td>{{ $record->defense }}</td>
-
                             </tr>
                         @endforeach
                     @endif
-
-
                 </tbody>
             </table>
         </div>
     </div>
-
 
     <!-- Include jQuery before other scripts -->
 
@@ -122,6 +104,4 @@
     <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.colVis.min.js"></script>
-
-
 @endsection

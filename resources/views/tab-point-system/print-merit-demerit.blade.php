@@ -24,7 +24,6 @@
     <table class="table-for-print">
         <thead>
             <tr>
-
                 <th>Engineer</th>
                 <th>Date</th>
                 <th>Status</th>
@@ -33,12 +32,9 @@
                 <th>Details</th>
                 <th>Author</th>
                 <th>Counter Explanation</th>
-
             </tr>
         </thead>
         <tbody>
-
-
             @if (isset($records))
                 @foreach ($records as $record)
                     <tr>
@@ -52,15 +48,11 @@
                         <td>{{ $record->details }}</td>
                         <td>{{ $record->author }}</td>
                         <td>{{ $record->defense }}</td>
-
                     </tr>
                 @endforeach
             @endif
-
-
         </tbody>
     </table>
-
 </body>
 
 </html>
