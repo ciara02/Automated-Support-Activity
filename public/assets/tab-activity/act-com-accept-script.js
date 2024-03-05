@@ -1,6 +1,15 @@
 $(document).ready(function () {
     $('#activity-accept-table').DataTable({
-        scrollX: true,
+        dom: 'Bfrtip',
+        buttons: [{
+            text: '<span>Excel</span>',
+            extend: 'excel',
+            className: 'link-excel btn btn-success'
+        }],
+        responsive: true,
+        deferRender: true,
+        scrollCollapse: true,
+        fixedColumns: true,
     });
 });
 
@@ -48,7 +57,7 @@ $(document).ready(function () {
         var activ_details = $(this).find('td:eq(3)').text();
         var Reseller = $(this).find('td:eq(4)').text();
         var End_User = $(this).find('td:eq(5)').text();
-        
+
 
         // Populate the modal with the captured project code and name
         $('#date').val(Date);

@@ -31,6 +31,7 @@ Route::get('tab-activity/print', [ActivityController::class, 'print']);
 // ACTIVITY COMPLETION ACCEPTANCE
 Route::get('/tab-activity/act-completion-accept', [ActivityController::class, 'ActCompletionAcceptanceIndex'])->name('tab-activity-completion-acceptance.index');
 Route::get('/tab-activity/getSearch', [ActivityController::class, 'getSearch'])->name('act-completion-accept.search');
+Route::get('/tab-activity/act-completion-accept-print', [ActivityController::class, 'actCmpltAcptPrint']);
 
 // POINT SYSTEM
 Route::get('/tab-point-system/merit-demerit', [PointSystemController::class, 'index'])->name('tab-point-system.index');
