@@ -35,6 +35,13 @@
                 <th>Activity Type</th>
                 <th>Product Line</th>
                 <th>Status</th>
+                <th>Created By</th>
+                <th>Project Name</th>
+                <th>Reseller Contact</th>
+                <th>End User Contact</th>
+                <th>Date Created</th>
+                <th>Activity Done</th>
+                <th>Approver Name</th>
             </tr>
         </thead>
         <tbody>
@@ -51,6 +58,16 @@
                         <td>{{ optional($report->ActCompletionActivityType)->type_name }}</td>
                         <td>{{ optional($report->ActCompletionproductLines)->ProductLine }}</td>
                         <td>{{ optional($report->ActCompletionStatus)->aa_status }}</td>
+                        <td>{{ optional($report->ActCompletionStatus)->aa_created_by }}</td>
+                        <td>{{ optional($report->ActCompletionProjectList)->proj_name }}</td>
+                        <td>{{ optional($report->ActCompletionProjectList)->rs_contact }}</td>
+                        <td>{{ optional($report->ActCompletionProjectList)->eu_contact }}</td>
+                        <td>
+                            {{ optional($report->ActCompletionStatus)->aa_date_created ? date('Y-m-d', strtotime(optional($report->ActCompletionStatus)->aa_date_created)) : '' }}
+                        </td>
+                        <td style="line-height: 1;">{!! nl2br(e(str_replace('<br />', "\n", $report->ar_activityDone))) !!}</td>
+
+                        <td>{{ optional($report->ActCompletionStatus->Approval)->aaa_name }}</td>
                     </tr>
                 @endforeach
             @endif

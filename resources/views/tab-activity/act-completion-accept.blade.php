@@ -84,6 +84,13 @@
                     <th>Activity Type</th>
                     <th>Product Line</th>
                     <th>Status</th>
+                    <th>Created By</th>
+                    <th>Project Name</th>
+                    <th>Reseller Contact</th>
+                    <th>End User Contact</th>
+                    <th>Date Created</th>
+                    <th>Activity Done</th>
+                    <th>Approver Name</th>
                 </tr>
             </thead>
             <tbody>
@@ -100,6 +107,16 @@
                             <td>{{ optional($report->ActCompletionActivityType)->type_name }}</td>
                             <td>{{ optional($report->ActCompletionproductLines)->ProductLine }}</td>
                             <td>{{ optional($report->ActCompletionStatus)->aa_status }}</td>
+                            <td>{{ optional($report->ActCompletionStatus)->aa_created_by }}</td>
+                            <td>{{ optional($report->ActCompletionProjectList)->proj_name }}</td>
+                            <td>{{ optional($report->ActCompletionProjectList)->rs_contact }}</td>
+                            <td>{{ optional($report->ActCompletionProjectList)->eu_contact }}</td>
+                            <td>
+                                {{ optional($report->ActCompletionStatus)->aa_date_created ? date('Y-m-d', strtotime(optional($report->ActCompletionStatus)->aa_date_created)) : '' }}
+                            </td>
+                            <td style="line-height: 1;">{!! nl2br(e(str_replace('<br />', "\n", $report->ar_activityDone))) !!}</td>
+
+                            <td>{{ optional($report->ActCompletionStatus->Approval)->aaa_name }}</td>
                         </tr>
                     @endforeach
                 @endif
@@ -107,8 +124,7 @@
         </table>
 
         <!-- Click DataTable Row Modal -->
-        <div class="modal fade" id="edit_datatable_row" tabindex="-1" aria-labelledby="edit_datatable_row"
-            aria-hidden="true">
+        <div class="modal fade" id="edit_datatable_row" tabindex="-1" aria-labelledby="edit_datatable_row" aria-hidden="true">
             <div class="modal-dialog  modal-xl">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -122,65 +138,65 @@
                             </div>
                             <div class="card-body">
                                 <div class="row">
-
+    
                                     <div class="col-md-4 d-flex align-items-center gap-2">
                                         <label for="refno" class="form-label">Reference No:</label>
                                         <input type="text" class="form-control" id="refno" required>
                                     </div>
-
+    
                                     <div class="col-md-4 d-flex align-items-center gap-2">
                                         <label for="date" class="form-label">Date Created:</label>
                                         <input type="text" class="form-control" id="date" required>
                                     </div>
-
+    
                                     <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                        <label for="product_line" class="form-label">Created By:</label>
-                                        <input type="text" class="form-control" id="product_line" placeholder=""
+                                        <label for="created_by" class="form-label">Created By:</label>
+                                        <input type="text" class="form-control" id="created_by" placeholder=""
                                             value="" required>
                                     </div>
-
+    
                                     <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                        <label for="prod_code" class="form-label">Project Name:</label>
-                                        <input type="text" class="form-control" id="prod_code" placeholder=""
-                                            value="" required>
+                                        <label for="Proj_Name" class="form-label">Project Name:</label>
+                                        <input type="text" class="form-control" id="Proj_Name" placeholder="" value=""
+                                            required>
                                     </div>
-
+    
                                     <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                                         <label for="reseller" class="form-label">Reseller:</label>
-                                        <input type="text" class="form-control" id="reseller" placeholder=""
-                                            value="" required>
+                                        <input type="text" class="form-control" id="reseller" placeholder="" value=""
+                                            required>
                                     </div>
-
+    
                                     <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                        <label for="prod_code" class="form-label">Reseller Contact:</label>
-                                        <input type="text" class="form-control" id="prod_code" placeholder=""
-                                            value="" required>
+                                        <label for="reseller_contact" class="form-label">Reseller Contact:</label>
+                                        <input type="text" class="form-control" id="reseller_contact" placeholder="" value=""
+                                            required>
                                     </div>
-
+    
                                     <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                        <label for="prod_code" class="form-label">Activity Date:</label>
-                                        <input type="text" class="form-control" id="prod_code" placeholder=""
+                                        <label for="activity_date" class="form-label">Activity Date:</label>
+                                        <input type="text" class="form-control" id="activity_date" placeholder=""
                                             value="" required>
                                     </div>
-
+    
                                     <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                                         <label for="end_user" class="form-label">End User:</label>
                                         <input type="text" class="form-control" id="end_user" placeholder=""
                                             value="" required>
                                     </div>
-
+    
                                     <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                        <label for="prod_code" class="form-label">End User Contact</label>
-                                        <input type="text" class="form-control" id="prod_code" placeholder=""
+                                        <label for="EU_Contact" class="form-label">End User Contact</label>
+                                        <input type="text" class="form-control" id="EU_Contact" placeholder=""
                                             value="" required>
                                     </div>
-
+    
                                     <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                                         <label for="engineer" class="form-label">Engineers:</label>
                                         <input type="text" class="form-control" id="engineer" placeholder=""
                                             value="" required>
                                     </div>
-
+    
                                     <div class="col-md-8 d-flex align-items-center gap-2  mt-2">
                                         <label for="activity_details"> Activity Details:</label>
                                         <textarea class="form-control" id="activity_details" rows="3"></textarea>
@@ -188,35 +204,65 @@
                                 </div>
                             </div>
                         </div>
-
-
+    
                         <div class="card mt-2" id="act_done">
                             <div class="card-header">
                                 Activity Done
                             </div>
-
+    
                             <div class="card-body">
                                 <div class="row">
                                     <div class="form-group">
-                                        <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                                        <textarea class="form-control" id="Act_Done"></textarea>
                                     </div>
                                 </div>
                             </div>
                         </div>
-
-
-                        <div class="card mt-2" id="MultiParticipant">
-                            <div class="card-header">
-                                Approvers
+    
+                        
+                <div class="card mt-2" id="MultiParticipant">
+                    <div class="card-header">
+                        Approvers
+                    </div>
+    
+                    <div class="card-body">
+                        <div class="row">
+    
+                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                <label for="company_name" class="form-label">Company Name:</label>
+                                <input type="text" class="form-control" id="company_name" placeholder=""
+                                    value="" required>
                             </div>
+    
+                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                <label for="approver_name" class="form-label">Approver Name:</label>
+                                <input type="text" class="form-control" id="approver_name" placeholder=""
+                                    value="" required>
+                            </div>
+    
+                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                <label for="position" class="form-label">Position:</label>
+                                <input type="text" class="form-control" id="position" placeholder=""
+                                    value="" required>
+                            </div>
+    
+                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                <label for="email_add" class="form-label">Email:</label>
+                                <input type="text" class="form-control" id="email_add" placeholder=""
+                                    value="" required>
+                            </div>
+    
                         </div>
-
+                    </div>
+    
+                </div>
+    
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                             <button type="button" class="btn btn-primary">Edit</button>
                             <button type="button" class="btn btn-success">Save changes</button>
                         </div>
-
+    
                     </div>
                 </div>
             </div>
