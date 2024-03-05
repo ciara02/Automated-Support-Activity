@@ -176,6 +176,20 @@ class tbl_activityReport extends Model
     {
         return $this->hasMany(tbl_engineers::class);
     }
-
-
+    public function activity_report_ExpCenter()
+    {
+        return $this->belongsTo(tbl_activityType_list::class, 'ar_activityType', 'type_id');
+    }
+    public function timeReported_ExpCenter()
+    {
+        return $this->belongsTo(tbl_time_list::class, 'ar_timeReported', 'key_id');
+    }
+    public function timeExited_ExpCenter()
+    {
+        return $this->belongsTo(tbl_time_list::class, 'ar_timeExited', 'key_id');
+    }
+    public function timeExpected_ExpCenter()
+    {
+        return $this->belongsTo(tbl_time_list::class, 'ar_timeExpected', 'key_id');
+    }
 }

@@ -11,7 +11,7 @@ class ExperienceCenterController extends Controller
 {
     public function dashboard()
     {
-        $experience = tbl_activityReport::with('engr_ExpCenter', 'program_ExpCenter', 'productLine_ExpCenter', 'status_ExpCenter')->select(
+        $experience = tbl_activityReport::with('engr_ExpCenter', 'program_ExpCenter', 'productLine_ExpCenter', 'status_ExpCenter', 'activity_report_ExpCenter', 'timeReported_ExpCenter', 'timeExited_ExpCenter', 'timeExpected_ExpCenter')->select(
             'ar_activityDate',
             'ar_id',
             'ar_refNo',
@@ -22,6 +22,7 @@ class ExperienceCenterController extends Controller
             'ar_project',
             'ar_timeReported',
             'ar_timeExited',
+            'ar_timeExpected',
             'ar_report',
             'ar_requester',
             'ar_examName',
@@ -34,7 +35,8 @@ class ExperienceCenterController extends Controller
             'ar_endUser_contact',
             'ar_endUser_loc',
             'ar_resellers_phoneEmail',
-            'ar_endUser_phoneEmail'
+            'ar_endUser_phoneEmail',
+            'ar_venue'
 
         )
             ->where('ar_program', 2)
