@@ -102,10 +102,12 @@ $(document).ready(function () {
                     let companyName = response.activity_acceptance.approver.aaa_company;
                     let approverName = response.activity_acceptance.approver.aaa_name;
                     let positionName = response.activity_acceptance.approver.aaa_position;
+                    let emailName = response.activity_acceptance.approver.aaa_email;
                     
                     $('#company_name').val(companyName);
                     $('#approver_name').val(approverName);
                     $('#position').val(positionName);
+                    $('#email_add').val(emailName);
                 }
 
             },

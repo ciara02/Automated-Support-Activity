@@ -222,6 +222,12 @@
                                 value="" required>
                         </div>
 
+                        <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                            <label for="email_add" class="form-label">Email:</label>
+                            <input type="text" class="form-control" id="email_add" placeholder=""
+                                value="" required>
+                        </div>
+
                     </div>
                 </div>
 
