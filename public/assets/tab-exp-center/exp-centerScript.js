@@ -19,3 +19,11 @@ $(document).ready(function () {
 
    });
 });
+
+$(document).ready(function() {
+    $('#expCenterTable').DataTable();
+
+    $('#expCenterTable tbody').on('click', 'tr', function() {
+        $('#experienceModal').modal('show');
+    });
+});
