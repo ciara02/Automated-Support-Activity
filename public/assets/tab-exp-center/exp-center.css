@@ -67,3 +67,7 @@
 .custom-position{
     margin-top: 15px; 
 }
+
+textarea::placeholder {
+    font-style: italic;
+}
