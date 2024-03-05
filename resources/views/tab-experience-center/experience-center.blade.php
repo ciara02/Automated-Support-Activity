@@ -31,8 +31,9 @@
                         @if (isset($experience))
                             @foreach ($experience as $exp)
                                 <tr class="clickable-row" data-toggle="modal" data-target="#experienceModal"
-                                    data-refNo="{{ $exp->ar_resellers_contact . '|' . $exp->ar_endUser_contact . '|' . $exp->ar_endUser_loc . '|' . $exp->ar_resellers_phoneEmail . '|' . $exp->ar_endUser_phoneEmail . '|' . $exp->ar_endUser . '|' . optional($exp->activity_report_ExpCenter)->type_name . '|' . optional($exp->timeReported_ExpCenter)->key_time . '|' . optional($exp->timeExited_ExpCenter)->key_time . '|' . optional($exp->timeExpected_ExpCenter)->key_time . '|' . $exp->ar_venue . '|' . optional($exp->productLine_ExpCenter)->ProductCode }} ">
-                                    <td class="program_ExpCenter">{{ optional($exp->program_ExpCenter)->program_name }}</td>
+                                    data-refNo="{{ $exp->ar_resellers_contact . '|' . $exp->ar_endUser_contact . '|' . $exp->ar_endUser_loc . '|' . $exp->ar_resellers_phoneEmail . '|' . $exp->ar_endUser_phoneEmail . '|' . $exp->ar_endUser . '|' . optional($exp->activity_report_ExpCenter)->type_name . '|' . optional($exp->timeReported_ExpCenter)->key_time . '|' . optional($exp->timeExited_ExpCenter)->key_time . '|' . optional($exp->timeExpected_ExpCenter)->key_time . '|' . $exp->ar_venue . '|' . optional($exp->productLine_ExpCenter)->ProductCode . '|' . optional($exp->participants_ExpCenter)->participant . '|' . optional($exp->participants_ExpCenter)->position }}">
+                                    <td class="program_ExpCenter">
+                                        {{ optional($exp->program_ExpCenter)->program_name }}</td>
                                     <td class="ar_activityDate">{{ $exp->ar_activityDate }}</td>
                                     <td class="ar_refNo">{{ $exp->ar_refNo }}</td>
                                     <td class="engr_ExpCenter" style="width:10%; height: 50px; white-space: normal;">
@@ -321,7 +322,8 @@
                                                             class="form-label">Participant:</label>
                                                         <div class="input-group">
                                                             <input type="text" class="form-control email-input"
-                                                                placeholder="Enter Participant" value="" required>
+                                                                id="participant" placeholder="Enter Participant"
+                                                                value="" required>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -332,7 +334,8 @@
                                                             class="form-label">Position:</label>
                                                         <div class="input-group">
                                                             <input type="text" class="form-control email-input"
-                                                                placeholder="Enter Position" value="" required>
+                                                                id="position" placeholder="Enter Position"
+                                                                value="" required>
                                                         </div>
                                                     </div>
                                                 </div>

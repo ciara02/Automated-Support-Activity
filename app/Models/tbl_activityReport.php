@@ -192,4 +192,8 @@ class tbl_activityReport extends Model
     {
         return $this->belongsTo(tbl_time_list::class, 'ar_timeExpected', 'key_id');
     }
+    public function participants_ExpCenter()
+    {
+        return $this->belongsTo(tbl_participants::class, 'ar_id', 'ar_id');
+    }
 }
