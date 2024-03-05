@@ -29,25 +29,40 @@
                     </thead>
                     <tbody>
                         @if (isset($experience))
-                            @foreach ($experience as $experience)
-                                <tr>
-                                    <td>{{ $experience->program_name }}</td>
-                                    <td>{{ $experience->ar_activityDate }}</td>
-                                    <td>{{ $experience->ar_refNo }}</td>
-                                    <td style="width:10%; height: 50px; white-space: normal;">{{ $experience->engr_name }}
-                                    </td>
-                                    <td style="width:10%; height: 50px; white-space: normal;">{{ $experience->ProductLine }}
-                                    </td>
-                                    <td>{{ $experience->ar_resellers }}</td>
-                                    <td style="width:10%; height: 50px; white-space: normal;">{{ $experience->ar_activity }}
-                                    </td>
-                                    <td>{{ $experience->status_name }}</td>
+                            @foreach ($experience as $exp)
+                                <tr class="clickable-row" data-toggle="modal"
+                                    data-target="#experienceModal{{ $exp->id }}">
+                                    <td>{{ $exp->program_name }}</td>
+                                    <td>{{ $exp->ar_activityDate }}</td>
+                                    <td>{{ $exp->ar_refNo }}</td>
+                                    <td style="width:10%; height: 50px; white-space: normal;">{{ $exp->engr_name }}</td>
+                                    <td style="width:10%; height: 50px; white-space: normal;">{{ $exp->ProductLine }}</td>
+                                    <td>{{ $exp->ar_resellers }}</td>
+                                    <td style="width:10%; height: 50px; white-space: normal;">{{ $exp->ar_activity }}</td>
+                                    <td>{{ $exp->status_name }}</td>
 
                                 </tr>
                             @endforeach
                         @endif
                     </tbody>
                 </table>
+            </div>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="experienceModal" tabindex="-1" role="dialog" aria-labelledby="experienceModal"
+            aria-hidden="true">
+            <div class="modal-dialog  modal-xl" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        ...
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -67,4 +82,8 @@
 
     <!-- Include your script.js file -->
     <script src="{{ asset('assets/tab-exp-center/exp-centerScript.js') }}"></script>
+
+    <!-- Bootstrap JavaScript library -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
 @endsection
