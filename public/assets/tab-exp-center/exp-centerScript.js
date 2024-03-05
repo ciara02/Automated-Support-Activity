@@ -75,6 +75,8 @@ $(document).ready(function() {
         var custReqrments = data[14];
         var actDone = data[15];
         var agreements = data[16];
+        var startingDate = data[17];
+
 
         $('#resellers_contact').val(reseller_Contact);
         $('#endUser_contact').val(endUser);
@@ -92,8 +94,9 @@ $(document).ready(function() {
         $('#position').val(position);
         $('#customerRequirementsTextarea').val(custReqrments);
         $('#actDoneTextarea').val(actDone);
-        $('#actDoneTextarea').val(actDone);
         $('#AgreementsTextarea').val(agreements);
+        $('#startingDate').val(startingDate);
+        
 
     });
 });
