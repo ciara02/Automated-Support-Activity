@@ -219,8 +219,15 @@ class ActivityController extends Controller
         $dateTo = $request->input('EndDate');
         $engineers = $request->input('engineers');
 
-        $reports = tbl_activityReport::with('ActCompletionEngr', 'ActCompletioncategory', 'ActCompletionActivityType',
-         'ActCompletionproductLines', 'ActCompletionStatus', 'ActCompletionProjectList', 'ActCompletionStatus.Approval')
+        $reports = tbl_activityReport::with(
+            'ActCompletionEngr',
+            'ActCompletioncategory',
+            'ActCompletionActivityType',
+            'ActCompletionproductLines',
+            'ActCompletionStatus',
+            'ActCompletionProjectList',
+            'ActCompletionStatus.Approval'
+        )
             ->select(
                 'ar_id',
                 'ar_project',
@@ -255,7 +262,7 @@ class ActivityController extends Controller
         foreach ($reports as $report) {
             $report->ActCompletionStatus->aa_status = $this->convertStatusToString($report->ActCompletionStatus->aa_status);
         }
-        
+
         return view('tab-activity.act-completion-accept', compact('reports'));
     }
 
@@ -279,4 +286,24 @@ class ActivityController extends Controller
 
 
 
+    public function getRefNumber(Request $request)
+    {
+        // $refNumber = $request->refNumber;
+
+        // $getAr_Id = tbl_activityReport::with("ActivityAcceptance.Approver")
+        // ->select('ar_id')
+        //     ->where('ar_refNo', '=', $refNumber)
+        //     ->first();
+
+        //     echo $getAr_Id;
+
+        $refNumber = $request->refNumber;
+
+        $getAr_Id = tbl_activityReport::with('ActivityAcceptance.Approver')
+            ->where('ar_refNo', '=', $refNumber)
+            ->first();
+    
+        return response()->json($getAr_Id);
+
+    }
 }

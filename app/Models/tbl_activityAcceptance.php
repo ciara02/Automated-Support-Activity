@@ -14,4 +14,11 @@ class tbl_activityAcceptance extends Model
     {
         return $this->belongsTo(tbl_activityAcceptanceApproval::class, 'aa_id', 'aaa_activityAcceptance');
     }
+
+    //Activity Completion Acceptance Approver
+
+    public function Approver()
+    {
+        return $this->belongsTo(tbl_activityAcceptanceApproval::class, 'aa_id', 'aaa_activityAcceptance');
+    }
 }

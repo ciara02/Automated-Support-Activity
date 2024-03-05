@@ -76,6 +76,37 @@ $(document).ready(function () {
 
 
 
+$(document).ready(function () {
+
+    $('#activity-accept-table tbody').on('click', 'tr', function () {
+
+        var Ref_No = $(this).find('td:eq(2)').text();
+
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+
+        $.ajax({
+            url: '/tab-activity/getRefNumber', 
+            method: 'POST', 
+            data: {
+              refNumber: Ref_No
+            },
+            success: function(response) {
+ 
+                console.log('Success to get:', response);
+            },
+            error: function(xhr, status, error) {
+                console.error('Error:', xhr.responseText);
+            }
+          });
+  
+
+    });
+});
+
 
 
     
