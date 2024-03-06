@@ -31,7 +31,7 @@
                         @if (isset($experience))
                             @foreach ($experience as $exp)
                                 <tr class="clickable-row" data-toggle="modal" data-target="#experienceModal"
-                                    data-refNo="{{ $exp->ar_resellers_contact . '|' . $exp->ar_endUser_contact . '|' . $exp->ar_endUser_loc . '|' . $exp->ar_resellers_phoneEmail . '|' . $exp->ar_endUser_phoneEmail . '|' . $exp->ar_endUser . '|' . optional($exp->activity_report_ExpCenter)->type_name . '|' . optional($exp->timeReported_ExpCenter)->key_time . '|' . optional($exp->timeExited_ExpCenter)->key_time . '|' . optional($exp->timeExpected_ExpCenter)->key_time . '|' . $exp->ar_venue . '|' . implode(', ', $exp->productCodes) . '|' . optional($exp->participants_ExpCenter)->participant . '|' . optional($exp->participants_ExpCenter)->position . '|' . $exp->ar_custRequirements . '|' . $exp->ar_activityDone . '|' . $exp->ar_agreements . '|' . $exp->ar_targetDate }}">
+                                    data-refNo="{{ $exp->ar_resellers_contact . '|' . $exp->ar_endUser_contact . '|' . $exp->ar_endUser_loc . '|' . $exp->ar_resellers_phoneEmail . '|' . $exp->ar_endUser_phoneEmail . '|' . $exp->ar_endUser . '|' . optional($exp->activity_report_ExpCenter)->type_name . '|' . optional($exp->timeReported_ExpCenter)->key_time . '|' . optional($exp->timeExited_ExpCenter)->key_time . '|' . optional($exp->timeExpected_ExpCenter)->key_time . '|' . $exp->ar_venue . '|' . implode(', ', $exp->productCodes) . '|' . $exp->ar_custRequirements . '|' . $exp->ar_activityDone . '|' . $exp->ar_agreements . '|' . $exp->ar_targetDate }}">
                                     <td class="program_ExpCenter">
                                         {{ optional($exp->program_ExpCenter)->program_name }}</td>
                                     <td class="ar_activityDate">{{ $exp->ar_activityDate }}</td>
@@ -316,36 +316,17 @@
                                             Participants and Positions
                                         </div>
                                         <div class="card-body">
-                                            <div class="row  cloned-fields">
-                                                <div class="col-md-5">
-                                                    <div class="participant-container mb-3">
-                                                        <label for="validationServer12"
-                                                            class="form-label">Participant:</label>
-                                                        <div class="input-group">
-                                                            <input type="text" class="form-control email-input"
-                                                                id="participant" placeholder="Enter Participant"
-                                                                value="" required>
-                                                        </div>
-                                                    </div>
+                                            <div class="row">
+                                                <div class="col-md-5" style="font-weight:bold;">
+                                                    <label for="" class="form-label">PARTICIPANT</label>
                                                 </div>
 
-                                                <div class="col-md-5">
-                                                    <div class="position-container mb-3">
-                                                        <label for="validationServer12"
-                                                            class="form-label">Position:</label>
-                                                        <div class="input-group">
-                                                            <input type="text" class="form-control email-input"
-                                                                id="position" placeholder="Enter Position"
-                                                                value="" required>
-                                                        </div>
-                                                    </div>
+                                                <div class="col-md-5" style ="font-weight:bold;">
+                                                    <label for="validationServer12" class="form-label">POSITION</label>
                                                 </div>
-
-                                                <div class="col-md-2 d-flex justify-content-center gap-2">
-                                                    <button class="btn btn-success add-field" type="button">Add</button>
-                                                    <button class="btn btn-danger remove-field"
-                                                        type="button">Remove</button>
-                                                </div>
+                                            </div>
+                                            <div id="participantsInputsContainer" class="row">
+                                                <!-- Dynamic participant name fields will be appended here -->
                                             </div>
                                         </div>
 

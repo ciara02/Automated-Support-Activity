@@ -70,12 +70,10 @@ $(document).ready(function() {
         var timeExpected = data[9];
         var venue = data[10];
         var productCode = data[11];
-        var participant = data[12];
-        var position = data[13];
-        var custReqrments = data[14];
-        var actDone = data[15];
-        var agreements = data[16];
-        var startingDate = data[17];
+        var custReqrments = data[12];
+        var actDone = data[13];
+        var agreements = data[14];
+        var startingDate = data[15];
 
 
         $('#resellers_contact').val(reseller_Contact);
@@ -90,8 +88,6 @@ $(document).ready(function() {
         $('#timeExpectedby_Client').val(timeExpected);
         $('#venue').val(venue);
         $('#productCode').val(productCode);
-        $('#participant').val(participant);
-        $('#position').val(position);
         $('#customerRequirementsTextarea').val(custReqrments);
         $('#actDoneTextarea').val(actDone);
         $('#AgreementsTextarea').val(agreements);
@@ -99,4 +95,71 @@ $(document).ready(function() {
         
 
     });
+})
+
+$(document).ready(function() {
+    // Set up CSRF token for all AJAX requests
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+
+    $('#expCenterTable tbody').on('click', '.clickable-row', function() {
+        var row = $(this);
+        var refNoClass = ".ar_refNo";
+        var refNoValue = row.find(refNoClass).text()
+                
+        $.ajax({
+            url: '/tab-experience-center/getParticipantsName',
+            method: 'POST',
+            data: {
+                refNo: refNoValue
+            },
+          
+            success: function (response) {
+                console.log('Success', response);
+                console.log('RefNo: ', refNoValue);
+                // Empty the container first
+                $("#participantsInputsContainer").empty();
+                // Check if both participant and position arrays are empty
+                if (response.length === 1 && response[0].participant.length === 0 && response[0].position.length === 0) {
+                    // If both arrays are empty, display the default HTML structure
+                    var defaultHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-2">\
+                        <input type="text" class="form-control" placeholder="Enter Participant" value="" disabled>\
+                        <input type="text" class="form-control" placeholder="Enter Position" value="" disabled>\
+                        <button type="button" class="btn btn-info" disabled>Add</button> \
+                        <button type="button" class="btn btn-danger" disabled>Remove</button> \
+                        </div>';
+                    // Append default HTML to the container
+                    $("#participantsInputsContainer").append(defaultHTML);
+                } else {
+                    // If there is data, populate the container with participants
+                    // Append Participant and Position titles outside the loop
+                 
+                    // Loop through the response data to populate input fields
+                    response.forEach(function (participantData) {
+                        participantData.participant.forEach(function(participant, index) {
+                            var position = participantData.position[index];
+                            var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-2">\
+                                <input type="text" class="form-control" placeholder="Enter Participant"\
+                                value="' + participant + '" required>\
+                                <input type="text" class="form-control" placeholder="Enter Position"\
+                                    value="' + position + '" required>\
+                                <button type="button" class="btn btn-info" disabled>Add</button> \
+                                <button type="button" class="btn btn-danger" disabled>Remove</button> \
+                                </div>';
+                            // Append it to the container
+                            $("#participantsInputsContainer").append(inputHTML);
+                        });
+                    });
+                }
+            },
+            
+            error: function (xhr, status, error) {
+                console.error('Error:', xhr.responseText);
+            }
+        });
+    });
 });
+

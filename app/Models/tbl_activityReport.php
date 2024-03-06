@@ -122,35 +122,36 @@ class tbl_activityReport extends Model
 
     //Activity Completion Approver Relationship
 
-    
-    public function ActivityAcceptance(){
+
+    public function ActivityAcceptance()
+    {
 
         return $this->belongsTo(tbl_activityAcceptance::class, 'ar_id', 'aa_activity_report');
     }
 
     // Reports Manday
 
-        // Mandays Relationship
+    // Mandays Relationship
 
-        public function Getprojectname()
-        {
-            return $this->belongsTo(tbl_project_list::class, 'ar_project', 'id');
-        }
-    
-        public function GetMandayEngr()
-        {
-            return $this->belongsTo(tbl_engineers::class, 'ar_id', 'engr_ar_id');
-        }
-        
-        public function GetMandaytimeFrom()
-        {
-            return $this->belongsTo(tbl_time_list::class, 'ar_timeReported', 'key_id');
-        }
-    
-        public function GetMandaytimeTo()
-        {
-            return $this->belongsTo(tbl_time_list::class, 'ar_timeExited', 'key_id');
-        }
+    public function Getprojectname()
+    {
+        return $this->belongsTo(tbl_project_list::class, 'ar_project', 'id');
+    }
+
+    public function GetMandayEngr()
+    {
+        return $this->belongsTo(tbl_engineers::class, 'ar_id', 'engr_ar_id');
+    }
+
+    public function GetMandaytimeFrom()
+    {
+        return $this->belongsTo(tbl_time_list::class, 'ar_timeReported', 'key_id');
+    }
+
+    public function GetMandaytimeTo()
+    {
+        return $this->belongsTo(tbl_time_list::class, 'ar_timeExited', 'key_id');
+    }
 
 
     ///Experience Center
@@ -200,5 +201,10 @@ class tbl_activityReport extends Model
     public function manyEngineers()
     {
         return $this->hasMany(tbl_engineers::class, 'engr_ar_id', 'ar_id');
+    }
+
+    public function manyparticipants_ExpCenter()
+    {
+        return $this->hasMany(tbl_participants::class, 'ar_id', 'ar_id');
     }
 }
