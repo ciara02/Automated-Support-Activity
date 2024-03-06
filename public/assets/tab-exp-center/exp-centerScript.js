@@ -164,10 +164,14 @@ $(document).ready(function() {
         });
 
         $("#participantsInputsContainer").on("click", ".remove-button", function() {
-      
+            // Check if there's only one container
+            if ($("#participantsInputsContainer .col-md-12").length === 1) {
+                // Show a message instead of removing the container
+                alert("Cannot remove the only participant.");
+            } else {
                 // Remove the parent container of the clicked button
                 $(this).closest('.col-md-12').remove();
-           
+            }
         });
     },
             
