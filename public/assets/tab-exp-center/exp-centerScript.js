@@ -143,11 +143,11 @@ $(document).ready(function() {
                             var position = participantData.position[index];
                             var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-2">\
                                 <input type="text" class="form-control" placeholder="Enter Participant"\
-                                value="' + participant + '" required>\
+                                value="' + participant + '" required disabled>\
                                 <input type="text" class="form-control" placeholder="Enter Position"\
-                                    value="' + position + '" required>\
-                                <button type="button" class="btn btn-info add-button" >Add</button> \
-                                <button type="button" class="btn btn-danger remove-button" >Remove</button> \
+                                    value="' + position + '" required disabled>\
+                                <button type="button" class="btn btn-info add-button" disabled >Add</button> \
+                                <button type="button" class="btn btn-danger remove-button" disabled >Remove</button> \
                                 </div>';
                             // Append it to the container
                             $("#participantsInputsContainer").append(inputHTML);
