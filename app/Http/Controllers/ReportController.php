@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\tbl_project_list;
 use App\Models\tbl_activityReport;
+use App\Models\tbl_engineers;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
@@ -97,6 +98,30 @@ class ReportController extends Controller
             $resultArray[] = $projectData;
         }
         return response()->json($resultArray);
+    }
+
+    public function DigiKnowPerEngr(Request $request)
+    {
+
+        $startDate = $request->input('startDate');
+        $endDate = $request->input('endDate');
+
+        $DigiknowEngr = tbl_activityReport::join('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
+            ->select(
+                'ar_id',
+                'ar_activityDate',
+                'ar_productLine',
+                'ar_activity',
+            )
+            ->where('ar_activityType', 43);
+
+        if (!empty($startDate) && !empty($endDate)) {
+            $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
+        }
+
+        $DigiknowEngr = $DigiknowEngr->get();
+
+        return response()->json($DigiknowEngr);
 
     }
 

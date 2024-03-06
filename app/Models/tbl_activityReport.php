@@ -201,4 +201,11 @@ class tbl_activityReport extends Model
     {
         return $this->hasMany(tbl_engineers::class, 'engr_ar_id', 'ar_id');
     }
+
+    // DigiKnow Per Engineer
+    public function digiEngr(){
+        return $this->hasMany(tbl_engineers::class, 'engr_ar_id', 'ar_id');
+    }
+    
+
 }

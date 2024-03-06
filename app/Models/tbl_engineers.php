@@ -16,4 +16,10 @@ class tbl_engineers extends Model
     {
         return $this->hasOne(tbl_activityReport::class, 'ar_id', 'engr_ar_id');
     }
+
+    //DigiKnow Per Engr
+    public function Act_Report()
+    {
+        return $this->hasMany(tbl_activityReport::class, 'ar_id', 'engr_ar_id');
+    }
 }
