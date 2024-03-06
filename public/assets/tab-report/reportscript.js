@@ -158,9 +158,25 @@ $(document).ready(function () {
             },
             success: function (response) {
                 console.log('Success', response);
+
+                $('#project-table').DataTable().clear().destroy();
+                $('#project-table thead').empty();
+
+                var columns = [
+                    { title: "Activity Date", data: "ar_activityDate" },
+                    { title: "Product Line", data: "ar_productLine" },
+                    { title: "Activity Details", data: "ar_activity" }
+                ];
+                
+                $('#project-table').DataTable({
+                    data: response,
+                    columns: columns
+                });
+
             },
             error: function (xhr, status, error) {
-                console.error('Error:', xhr.responseText);            }
+                console.error('Error:', xhr.responseText);            
+            }
         });
     });
 });
