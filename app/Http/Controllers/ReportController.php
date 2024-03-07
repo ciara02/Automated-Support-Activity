@@ -113,6 +113,7 @@ class ReportController extends Controller
             ->join('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=' , 'tbl_activityType_list.type_id')
             ->join('tbl_status_list', 'tbl_activityReport.ar_status', '=' , 'tbl_status_list.status_id')
             ->select(
+                'engr_name',
                 'ar_activityDate',
                 'ProductLine',
                 'ar_activity',
