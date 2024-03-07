@@ -20,12 +20,16 @@ $(document).ready(function () {
    });
 });
 
+
 $(document).ready(function() {
     $('#expCenterTable').DataTable();
     
     $('#expCenterTable tbody').on('click', '.clickable-row', function() {
         $('#experienceModal').modal('show');
-    
+        $('#NotSRFirstPart').hide();
+        $('#SRFirstPart').hide();
+        $('#secondPart').hide();
+
         var row = $(this).closest('tr');
         var refNoClass = ".ar_refNo";
         var activityClass = ".ar_activity";
@@ -74,7 +78,8 @@ $(document).ready(function() {
         var actDone = data[13];
         var agreements = data[14];
         var startingDate = data[15];
-
+        var reportValue = data[16];
+        var statusValue = data[17];
 
         $('#resellers_contact').val(reseller_Contact);
         $('#endUser_contact').val(endUser);
@@ -94,8 +99,40 @@ $(document).ready(function() {
         $('#startingDate').val(startingDate);
         
 
+        if (reportValue == 1 && statusValue == 1) {
+            $("#SRFirstPart").show();
+            $('.resellerField').detach().appendTo('.SRresellerField');
+        } else if(reportValue == 1 && statusValue !=1){
+            $("#SRFirstPart").show();
+            $('.resellerField').detach().appendTo('.SRresellerField');
+            $('#addRemove').detach().appendTo('.extend');
+            $('#attachment').detach().appendTo('.extend');
+        }else if((reportValue == 2 || reportValue == 3 || reportValue == 4 || reportValue == 5 || reportValue == 6) && statusValue == 1){
+            if(reportValue != 4){
+                $('.resellerField').detach().appendTo('.notSRresellerField');
+            }
+            $('#NotSRFirstPart').show();
+            $('#pendingNotSR').detach().appendTo('.extendNotSR')
+        } else if((reportValue == 2 || reportValue == 3 || reportValue == 4 || reportValue == 5 || reportValue == 6) && statusValue != 1) { //For remaining that NOT PENDING
+            if(reportValue != 4){
+                $('.resellerField').detach().appendTo('.notSRresellerField'); 
+            }
+            $("#NotSRFirstPart").show();
+            $('#pendingNotSR').detach().appendTo('.extendNotSR');
+            $('#addRemove').detach().appendTo('.extendNotSR');
+            $('#attachment').detach().appendTo('.extendNotSR');
+        } else if(reportValue == 7) { //For Skills Development
+            $("#NotSRFirstPart").show();
+            $('#pendingSD').detach().appendTo('.extendNotSR');
+            $('#attachment').detach().appendTo('.extendNotSR');
+        } else if(reportValue == 8) { //For Others
+            $('#NotSRFirstPart').show();
+            $('#pendingNotSR').detach().appendTo('.extendNotSR');
+            $('#attachment').detach().appendTo('.extendNotSR');
+        }
+
     });
-})
+});
 
 $(document).ready(function() {
     // Set up CSRF token for all AJAX requests
