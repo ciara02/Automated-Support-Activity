@@ -11,7 +11,7 @@ class ExperienceCenterController extends Controller
 {
     public function dashboard()
     {
-        $experience = tbl_activityReport::with('engr_ExpCenter', 'program_ExpCenter', 'productLine_ExpCenter', 'status_ExpCenter', 'activity_report_ExpCenter', 'timeReported_ExpCenter', 'timeExited_ExpCenter', 'timeExpected_ExpCenter', 'participants_ExpCenter', 'productLineList', 'manyEngineers')->select(
+        $experience = tbl_activityReport::with('engr_ExpCenter', 'program_ExpCenter', 'productLine_ExpCenter', 'status_ExpCenter', 'activity_report_ExpCenter', 'timeReported_ExpCenter', 'timeExited_ExpCenter', 'timeExpected_ExpCenter', 'participants_ExpCenter', 'productLineList', 'manyEngineers', 'manyparticipants_ExpCenter')->select(
             'ar_activityDate',
             'ar_id',
             'ar_refNo',
@@ -58,11 +58,38 @@ class ExperienceCenterController extends Controller
 
             $engineers = $exp->manyEngineers->pluck('engr_name')->toArray();
             $exp->engineers = $engineers;
+
+            $position = $exp->manyparticipants_ExpCenter->pluck('position')->toArray();
+            $exp->position = $position;
+
+            $participant = $exp->manyparticipants_ExpCenter->pluck('participant')->toArray();
+            $exp->participant = $participant;
             // If you have more transformations or data preparation, you can do it here
 
             return $exp;
         });
 
         return view('tab-experience-center.experience-center', compact('experience'));
+    }
+
+    public function participantsName(Request $request)
+    {
+        $refNo = $request->refNo;
+
+
+        $getPositionName = tbl_activityReport::with('manyparticipants_ExpCenter')
+            ->where('ar_refNo', 'like', '%' . ($refNo) . '%')
+            ->get();
+
+        $resultArray = [];
+
+        foreach ($getPositionName as $participantData) {
+            $participantsData = [
+                'participant' => $participantData->manyparticipants_ExpCenter->pluck('participant'),
+                'position' => $participantData->manyparticipants_ExpCenter->pluck('position')
+            ];
+            $resultArray[] = $participantsData;
+        }
+        return response()->json($resultArray);
     }
 }
