@@ -58,15 +58,20 @@ $(document).ready(function() {
 
         var actDateValue = row.find(activityDateClass).text().trim();
         $("#date").val(actDateValue);
+        $("#pendingdate").val(actDateValue);
 
         var prodLineValue = row.find(productLineClass).text().trim();
         $("#productLine").val(prodLineValue);
+        $("#pendingproductLine").val(prodLineValue);
 
         var EngrNameValue = row.find(EngrNameClass).text().trim();
         $("#engr").val(EngrNameValue);
+        $("#pendingengr").val(EngrNameValue);
 
         var ProgramNameValue = row.find(ProgramNameClass).text().trim();
         $("#program_Name").val(ProgramNameValue);
+        $("#pendingprogram_Name").val(ProgramNameValue);
+
 
         var data = $(this).data('refno').split('|');
         console.log('Data extracted:', data);
@@ -96,11 +101,13 @@ $(document).ready(function() {
         $("#endUser_phone_email").val(endUserPhone);
         $("#endUserInternal").val(endUserInternal);
         $("#activity_Type").val(activityType);
+        $("#pendingactivity_Type").val(activityType);
         $("#timeReportedto_Client").val(timeReported);
         $("#timeExitedto_Client").val(timeExited);
         $("#timeExpectedby_Client").val(timeExpected);
         $("#venue").val(venue);
         $("#productCode").val(productCode);
+        $("#pendingproductCode").val(productCode);
         $("#customerRequirementsTextarea").val(custReqrments);
         $("#actDoneTextarea").val(actDone);
         $("#AgreementsTextarea").val(agreements);

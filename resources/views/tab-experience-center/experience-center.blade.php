@@ -574,7 +574,7 @@
                                                             <div class="input-group-prepend">
                                                                 <div class="input-group-text">Activity Date:</div>
                                                             </div>
-                                                            <input type="date" class="form-control" id="date"
+                                                            <input type="date" class="form-control" id="pendingdate"
                                                                 value="">
                                                         </div>
                                                     </div>
@@ -585,15 +585,15 @@
                                                             <div class="input-group-prepend">
                                                                 <div class="input-group-text">Product Line:</div>
                                                             </div>
-                                                            <input type="text" class="form-control" id="productLine"
-                                                                multiple>
+                                                            <input type="text" class="form-control"
+                                                                id="pendingproductLine" multiple>
                                                         </div>
                                                         <div class="input-group mb-3">
                                                             <div class="input-group-prepend">
                                                                 <div class="input-group-text">Product Code:</div>
                                                             </div>
-                                                            <input type="text" class="form-control" id="productCode2"
-                                                                multiple>
+                                                            <input type="text" class="form-control"
+                                                                id="pendingproductCode" multiple>
                                                         </div>
                                                     </div>
 
@@ -603,7 +603,7 @@
                                                             <div class="input-group-prepend">
                                                                 <div class="input-group-text">Engineer: </div>
                                                             </div>
-                                                            <input type="text" class="form-control" id="engr">
+                                                            <input type="text" class="form-control" id="pendingengr">
                                                         </div>
                                                     </div>
                                                     <div class="col align-items-center mb-2" style="margin-top: 15px;">
@@ -612,14 +612,15 @@
                                                                 <div class="input-group-text">Activity Type: </div>
                                                             </div>
                                                             <input type="text" class="form-control"
-                                                                id="activity_Type">
+                                                                id="pendingactivity_Type">
                                                         </div>
 
                                                         <div class="col input-group mb-3">
                                                             <div class="input-group-prepend">
                                                                 <div class="input-group-text">Program: </div>
                                                             </div>
-                                                            <input type="text" class="form-control" id="program_Name">
+                                                            <input type="text" class="form-control"
+                                                                id="pendingprogram_Name">
                                                         </div>
                                                     </div>
                                                 </div>
