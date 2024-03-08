@@ -31,7 +31,7 @@
                         @if (isset($experience))
                             @foreach ($experience as $exp)
                                 <tr class="clickable-row" data-toggle="modal" data-target="#experienceModal"
-                                    data-refNo="{{ $exp->ar_resellers_contact . '|' . $exp->ar_endUser_contact . '|' . $exp->ar_endUser_loc . '|' . $exp->ar_resellers_phoneEmail . '|' . $exp->ar_endUser_phoneEmail . '|' . $exp->ar_endUser . '|' . optional($exp->activity_report_ExpCenter)->type_name . '|' . optional($exp->timeReported_ExpCenter)->key_time . '|' . optional($exp->timeExited_ExpCenter)->key_time . '|' . optional($exp->timeExpected_ExpCenter)->key_time . '|' . $exp->ar_venue . '|' . implode(', ', $exp->productCodes) . '|' . optional($exp->participants_ExpCenter)->participant . '|' . optional($exp->participants_ExpCenter)->position }}">
+                                    data-refNo="{{ $exp->ar_resellers_contact . '|' . $exp->ar_endUser_contact . '|' . $exp->ar_endUser_loc . '|' . $exp->ar_resellers_phoneEmail . '|' . $exp->ar_endUser_phoneEmail . '|' . $exp->ar_endUser . '|' . optional($exp->activity_report_ExpCenter)->type_name . '|' . optional($exp->timeReported_ExpCenter)->key_time . '|' . optional($exp->timeExited_ExpCenter)->key_time . '|' . optional($exp->timeExpected_ExpCenter)->key_time . '|' . $exp->ar_venue . '|' . implode(', ', $exp->productCodes) . '|' . optional($exp->participants_ExpCenter)->participant . '|' . optional($exp->participants_ExpCenter)->position . '|' . $exp->ar_custRequirements }}">
                                     <td class="program_ExpCenter">
                                         {{ optional($exp->program_ExpCenter)->program_name }}</td>
                                     <td class="ar_activityDate">{{ $exp->ar_activityDate }}</td>
@@ -360,9 +360,10 @@
                                         <div class="card-body">
                                             <div class="row">
                                                 <div class="form-group">
-                                                    <label for="exampleFormControlTextarea1"> Enter Customer
+                                                    <label for="customerRequirementsTextarea">Customer
                                                         Requirements:</label>
-                                                    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                                                    <textarea class="form-control" id="customerRequirementsTextarea" rows="3"
+                                                        placeholder="Enter Customer Requirements"></textarea>
                                                 </div>
                                             </div>
                                         </div>
@@ -376,8 +377,8 @@
                                         <div class="card-body">
                                             <div class="row">
                                                 <div class="form-group">
-                                                    <label for="exampleFormControlTextarea1"> Enter Activity:</label>
-                                                    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                                                    <label for="exampleFormControlTextarea1">Activity:</label>
+                                                    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3" placeholder="Enter Activity"></textarea>
                                                 </div>
                                             </div>
                                         </div>
@@ -391,8 +392,8 @@
                                         <div class="card-body">
                                             <div class="row">
                                                 <div class="form-group">
-                                                    <label for="exampleFormControlTextarea1"> Enter Agreements:</label>
-                                                    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                                                    <label for="exampleFormControlTextarea1"> Agreements:</label>
+                                                    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3" placeholder="Enter Agreements"></textarea>
                                                 </div>
                                             </div>
                                         </div>

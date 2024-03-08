@@ -36,7 +36,8 @@ class ExperienceCenterController extends Controller
             'ar_endUser_loc',
             'ar_resellers_phoneEmail',
             'ar_endUser_phoneEmail',
-            'ar_venue'
+            'ar_venue',
+            'ar_custRequirements'
 
         )
             ->where('ar_program', 2)
