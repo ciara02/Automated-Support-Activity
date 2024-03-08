@@ -40,13 +40,16 @@ class ExperienceCenterController extends Controller
             'ar_custRequirements',
             'ar_activityDone',
             'ar_agreements',
-            'ar_targetDate'
+            'ar_targetDate',
+            'ar_details',
+            'ar_owner'
 
         )
             ->where('ar_program', 2)
             ->orderByRaw('YEAR(ar_activityDate) DESC, 
              MONTH(ar_activityDate) DESC, 
              DAY(ar_activityDate) DESC')->get();
+
 
         $experience = $experience->map(function ($exp) {
             // Extract product lines for each activity report

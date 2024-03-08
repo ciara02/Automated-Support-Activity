@@ -72,7 +72,6 @@ $(document).ready(function() {
         $("#program_Name").val(ProgramNameValue);
         $("#pendingprogram_Name").val(ProgramNameValue);
 
-
         var data = $(this).data('refno').split('|');
         console.log('Data extracted:', data);
         var reseller_Contact = data[0];
@@ -93,6 +92,8 @@ $(document).ready(function() {
         var startingDate = data[15];
         var reportValue = data[16];
         var statusValue = data[17];
+        var pendingDetailsValue = data[18];
+        var pendingOwnerValue = data[19];
 
         $("#resellers_contact").val(reseller_Contact);
         $("#endUser_contact").val(endUser);
@@ -112,6 +113,9 @@ $(document).ready(function() {
         $("#actDoneTextarea").val(actDone);
         $("#AgreementsTextarea").val(agreements);
         $("#startingDate").val(startingDate);
+        $("#detailsActionPlan").val(pendingDetailsValue);
+        $("#ownerActionPlan").val(pendingOwnerValue);
+
         
         
         if (reportValue == 1 && statusValue == 1) {

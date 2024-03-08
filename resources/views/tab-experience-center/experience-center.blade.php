@@ -31,7 +31,7 @@
                         @if (isset($experience))
                             @foreach ($experience as $exp)
                                 <tr class="clickable-row" data-toggle="modal" data-target="#experienceModal"
-                                    data-refNo="{{ $exp->ar_resellers_contact . '|' . $exp->ar_endUser_contact . '|' . $exp->ar_endUser_loc . '|' . $exp->ar_resellers_phoneEmail . '|' . $exp->ar_endUser_phoneEmail . '|' . $exp->ar_endUser . '|' . optional($exp->activity_report_ExpCenter)->type_name . '|' . optional($exp->timeReported_ExpCenter)->key_time . '|' . optional($exp->timeExited_ExpCenter)->key_time . '|' . optional($exp->timeExpected_ExpCenter)->key_time . '|' . $exp->ar_venue . '|' . implode(', ', $exp->productCodes) . '|' . $exp->ar_custRequirements . '|' . $exp->ar_activityDone . '|' . $exp->ar_agreements . '|' . $exp->ar_targetDate . '|' . $exp->ar_report . '|' . $exp->ar_status }}">
+                                    data-refNo="{{ $exp->ar_resellers_contact . '|' . $exp->ar_endUser_contact . '|' . $exp->ar_endUser_loc . '|' . $exp->ar_resellers_phoneEmail . '|' . $exp->ar_endUser_phoneEmail . '|' . $exp->ar_endUser . '|' . optional($exp->activity_report_ExpCenter)->type_name . '|' . optional($exp->timeReported_ExpCenter)->key_time . '|' . optional($exp->timeExited_ExpCenter)->key_time . '|' . optional($exp->timeExpected_ExpCenter)->key_time . '|' . $exp->ar_venue . '|' . implode(', ', $exp->productCodes) . '|' . $exp->ar_custRequirements . '|' . $exp->ar_activityDone . '|' . $exp->ar_agreements . '|' . $exp->ar_targetDate . '|' . $exp->ar_report . '|' . $exp->ar_status . '|' . $exp->ar_details . '|' . $exp->ar_owner }}">
                                     <td class="program_ExpCenter">
                                         {{ optional($exp->program_ExpCenter)->program_name }}</td>
                                     <td class="ar_activityDate">{{ $exp->ar_activityDate }}</td>
@@ -539,7 +539,8 @@
                                                                 class="form-label">Details:</label>
                                                             <div class="input-group">
                                                                 <input type="text" class="form-control email-input"
-                                                                    placeholder="Enter Details" value="" required>
+                                                                    placeholder="Enter Details" value="" required
+                                                                    id="detailsActionPlan">
                                                             </div>
                                                         </div>
                                                     </div>
@@ -550,7 +551,8 @@
                                                                 class="form-label">Owner:</label>
                                                             <div class="input-group">
                                                                 <input type="text" class="form-control email-input"
-                                                                    placeholder="Enter Owner" value="" required>
+                                                                    placeholder="Enter Owner" value="" required
+                                                                    id="ownerActionPlan">
                                                             </div>
                                                         </div>
                                                     </div>
