@@ -25,10 +25,18 @@ $(document).ready(function() {
     $('#expCenterTable').DataTable();
     
     $('#expCenterTable tbody').on('click', '.clickable-row', function() {
+       
         $('#experienceModal').modal('show');
         $('#NotSRFirstPart').hide();
         $('#SRFirstPart').hide();
-        $('#secondPart').hide();
+        $('.resellerField').hide();
+        $("#addRemove").hide();
+        $("#pendingSD").hide();
+        $("#attachment").hide();
+        $("#NotSRFirstPart").hide();
+        $("#pendingNotSR").hide();
+        
+        
 
         var row = $(this).closest('tr');
         var refNoClass = ".ar_refNo";
@@ -81,54 +89,59 @@ $(document).ready(function() {
         var reportValue = data[16];
         var statusValue = data[17];
 
-        $('#resellers_contact').val(reseller_Contact);
-        $('#endUser_contact').val(endUser);
-        $('#endUser_Location').val(endUserLoc);
-        $('#reseller_phone_email').val(resellerPhone);
-        $('#endUser_phone_email').val(endUserPhone);
-        $('#endUserInternal').val(endUserInternal);
-        $('#activity_Type').val(activityType);
-        $('#timeReportedto_Client').val(timeReported);
-        $('#timeExitedto_Client').val(timeExited);
-        $('#timeExpectedby_Client').val(timeExpected);
-        $('#venue').val(venue);
-        $('#productCode').val(productCode);
-        $('#customerRequirementsTextarea').val(custReqrments);
-        $('#actDoneTextarea').val(actDone);
-        $('#AgreementsTextarea').val(agreements);
-        $('#startingDate').val(startingDate);
+        $("#resellers_contact").val(reseller_Contact);
+        $("#endUser_contact").val(endUser);
+        $("#endUser_Location").val(endUserLoc);
+        $("#reseller_phone_email").val(resellerPhone);
+        $("#endUser_phone_email").val(endUserPhone);
+        $("#endUserInternal").val(endUserInternal);
+        $("#activity_Type").val(activityType);
+        $("#timeReportedto_Client").val(timeReported);
+        $("#timeExitedto_Client").val(timeExited);
+        $("#timeExpectedby_Client").val(timeExpected);
+        $("#venue").val(venue);
+        $("#productCode").val(productCode);
+        $("#customerRequirementsTextarea").val(custReqrments);
+        $("#actDoneTextarea").val(actDone);
+        $("#AgreementsTextarea").val(agreements);
+        $("#startingDate").val(startingDate);
         
-
+        
         if (reportValue == 1 && statusValue == 1) {
             $("#SRFirstPart").show();
-            $('.resellerField').detach().appendTo('.SRresellerField');
+            $('.resellerField').show();
         } else if(reportValue == 1 && statusValue !=1){
             $("#SRFirstPart").show();
-            $('.resellerField').detach().appendTo('.SRresellerField');
-            $('#addRemove').detach().appendTo('.extend');
-            $('#attachment').detach().appendTo('.extend');
+            $('.resellerField').show();
+            $("#addRemove").show();
+            $("#attachment").show();
         }else if((reportValue == 2 || reportValue == 3 || reportValue == 4 || reportValue == 5 || reportValue == 6) && statusValue == 1){
-            if(reportValue != 4){
-                $('.resellerField').detach().appendTo('.notSRresellerField');
+            if(reportValue != 4 ){  
+             $('.resellerField').show();
             }
-            $('#NotSRFirstPart').show();
-            $('#pendingNotSR').detach().appendTo('.extendNotSR')
+            $("#NotSRFirstPart").show();
+            $("#pendingNotSR").show();
+            console.log("First condition: reportValue = " + reportValue + ", statusValue = " + statusValue);
         } else if((reportValue == 2 || reportValue == 3 || reportValue == 4 || reportValue == 5 || reportValue == 6) && statusValue != 1) { //For remaining that NOT PENDING
-            if(reportValue != 4){
-                $('.resellerField').detach().appendTo('.notSRresellerField'); 
+            if(reportValue != 4 ){
+               
+                $('.resellerField').show(); 
             }
             $("#NotSRFirstPart").show();
-            $('#pendingNotSR').detach().appendTo('.extendNotSR');
-            $('#addRemove').detach().appendTo('.extendNotSR');
-            $('#attachment').detach().appendTo('.extendNotSR');
-        } else if(reportValue == 7) { //For Skills Development
+            $("#pendingNotSR").show();
+            $("#addRemove").show();
+            $("#attachment").show();
+            console.log("First condition: reportValue = " + reportValue + ", statusValue = " + statusValue);
+        } else if(reportValue == 7 ) { //For Skills Development
             $("#NotSRFirstPart").show();
-            $('#pendingSD').detach().appendTo('.extendNotSR');
-            $('#attachment').detach().appendTo('.extendNotSR');
+            $("#pendingNotSR").hide();
+            $("#pendingSD").show();
+            $("#attachment").show();
+            console.log("First condition: reportValue = " + reportValue + ", statusValue = " + statusValue);
         } else if(reportValue == 8) { //For Others
-            $('#NotSRFirstPart').show();
-            $('#pendingNotSR').detach().appendTo('.extendNotSR');
-            $('#attachment').detach().appendTo('.extendNotSR');
+            $("#NotSRFirstPart").show();
+            $("#pendingNotSR").show();
+            $("#attachment").show();
         }
 
     });
