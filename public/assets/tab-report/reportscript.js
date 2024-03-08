@@ -164,13 +164,14 @@ $(document).ready(function () {
 
                 var columns = [
                     { title: "Activity Date", data: "ar_activityDate" },
-                    { title: "Product Line", data: "ar_productLine" },
+                    { title: "Product Line", data: "ProductLine" },
                     { title: "Activity Details", data: "ar_activity" },
                     { title: "Category", data: "report_name" },
                     { title: "Activity Type", data: "type_name" },
                     { title: "Reseller", data: "ar_resellers" },
                     { title: "End User", data: "ar_endUser" },
-                    { title: "Status", data: "status_name" }
+                    { title: "Status", data: "status_name" },
+                    { title: "Venue", data: "ar_venue" }
                 ];
                 
                 $('#project-table').DataTable({
