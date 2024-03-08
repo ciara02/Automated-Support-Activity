@@ -110,6 +110,7 @@ class ReportController extends Controller
             'tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
             ->join('tbl_report_list', 'tbl_activityReport.ar_report', '=' , 'tbl_report_list.report_id')
             ->join('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=' , 'tbl_activityType_list.type_id')
+            ->join('tbl_status_list', 'tbl_activityReport.ar_status', '=' , 'tbl_status_list.status_id')
             ->select(
                 'ar_id',
                 'ar_activityDate',
@@ -118,7 +119,8 @@ class ReportController extends Controller
                 'report_name',
                 'type_name',
                 'ar_resellers',
-                'ar_endUser'
+                'ar_endUser',
+                'status_name'
             )
             ->where('ar_activityType', 43);
 
