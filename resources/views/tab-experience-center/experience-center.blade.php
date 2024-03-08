@@ -31,7 +31,7 @@
                         @if (isset($experience))
                             @foreach ($experience as $exp)
                                 <tr class="clickable-row" data-toggle="modal" data-target="#experienceModal"
-                                    data-refNo="{{ $exp->ar_resellers_contact . '|' . $exp->ar_endUser_contact . '|' . $exp->ar_endUser_loc . '|' . $exp->ar_resellers_phoneEmail . '|' . $exp->ar_endUser_phoneEmail . '|' . $exp->ar_endUser . '|' . optional($exp->activity_report_ExpCenter)->type_name . '|' . optional($exp->timeReported_ExpCenter)->key_time . '|' . optional($exp->timeExited_ExpCenter)->key_time . '|' . optional($exp->timeExpected_ExpCenter)->key_time . '|' . $exp->ar_venue . '|' . implode(', ', $exp->productCodes) . '|' . $exp->ar_custRequirements . '|' . $exp->ar_activityDone . '|' . $exp->ar_agreements . '|' . $exp->ar_targetDate }}">
+                                    data-refNo="{{ $exp->ar_resellers_contact . '|' . $exp->ar_endUser_contact . '|' . $exp->ar_endUser_loc . '|' . $exp->ar_resellers_phoneEmail . '|' . $exp->ar_endUser_phoneEmail . '|' . $exp->ar_endUser . '|' . optional($exp->activity_report_ExpCenter)->type_name . '|' . optional($exp->timeReported_ExpCenter)->key_time . '|' . optional($exp->timeExited_ExpCenter)->key_time . '|' . optional($exp->timeExpected_ExpCenter)->key_time . '|' . $exp->ar_venue . '|' . implode(', ', $exp->productCodes) . '|' . $exp->ar_custRequirements . '|' . $exp->ar_activityDone . '|' . $exp->ar_agreements . '|' . $exp->ar_targetDate . '|' . $exp->ar_report . '|' . $exp->ar_status }}">
                                     <td class="program_ExpCenter">
                                         {{ optional($exp->program_ExpCenter)->program_name }}</td>
                                     <td class="ar_activityDate">{{ $exp->ar_activityDate }}</td>
@@ -128,348 +128,563 @@
                                 View/Edit Certification
                             </div>
                             <div class="card-body">
-                                <div class="">
-
-                                    <div class="col  align-items-center gap-2 mb-2">
-                                        <div class="input-group mb-2">
-                                            <div class="input-group-prepend">
-                                                <div class="input-group-text">Activity</div>
-                                            </div>
-                                            <input type="text" class="form-control" id="activityTitle">
+                                <div class="col  align-items-center gap-2 mb-2" id="NotSRFirstPart">
+                                    <div class="input-group mb-2">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">Activity</div>
                                         </div>
+                                        <input type="text" class="form-control" id="activityTitle">
                                     </div>
-                                    {{-- contract Details --}}
-                                    <div class="card custom-position" id="contract_details">
+                                    <div class="extendNotSR">
+
+                                    </div>
+                                </div>
+                                {{-- SRFirstPart --}}
+                                <div id="SRFirstPart">
+                                    <div class="card custom-position">
                                         <div class="card-header custom-bg">
-                                            Contract Details
+                                            Activity Details
                                         </div>
+
                                         <div class="card-body">
                                             <div class="row">
-                                                <div class="col-md-4  align-items-center gap-2 mb-2"
-                                                    style="margin-top: 15px; ">
-                                                    <div class="input-group mb-2">
+                                                <div class="col-md-4 align-items-center mb-2" style="margin-top: 15px;">
+                                                    <div class="input-group mb-3">
                                                         <div class="input-group-prepend">
-                                                            <div class="input-group-text">Resellers: </div>
+                                                            <div class="input-group-text">Requester:
+                                                            </div>
                                                         </div>
-                                                        <input type="text" class="form-control" id="resellers">
+                                                        <input type="text" class="form-control" id="Requester">
                                                     </div>
                                                 </div>
 
                                                 <div class="col-md-4 align-items-center mb-2" style="margin-top: 15px;">
                                                     <div class="input-group mb-3">
                                                         <div class="input-group-prepend">
-                                                            <div class="input-group-text">Resellers Contact: </div>
+                                                            <div class="input-group-text">Product Engineer Only: </div>
                                                         </div>
-                                                        <input type="text" class="form-control"
-                                                            id="resellers_contact">
+                                                        <input type="text" class="form-control" id="prodEngr">
                                                     </div>
                                                 </div>
-                                                <div class="col-md-4 align-items-center mb-2" style="margin-top: 15px;">
-                                                    <div class="input-group mb-3">
-                                                        <div class="input-group-prepend">
-                                                            <div class="input-group-text">Phone/Email: </div>
-                                                        </div>
-                                                        <input type="text" class="form-control"
-                                                            id="reseller_phone_email">
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-4 align-items-center mb-2" style="margin-top: 15px;">
-                                                    <div class="input-group mb-3">
-                                                        <div class="input-group-prepend">
-                                                            <div class="input-group-text small-text">(MSI if internal
-                                                                Enablement)<br>
-                                                                EndUser:
-                                                            </div>
-                                                        </div>
-                                                        <input type="text" class="form-control" id="endUserInternal">
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-4 align-items-center mb-2" style="margin-top: 15px;">
-                                                    <div class="input-group mb-3">
-                                                        <div class="input-group-prepend">
-                                                            <div class="input-group-text"> EndUser Contact:
-                                                            </div>
-                                                        </div>
-                                                        <input type="text" class="form-control" id="endUser_contact">
-                                                    </div>
-                                                    <div class="input-group mb-3">
-                                                        <div class="input-group-prepend">
-                                                            <div class="input-group-text"> EndUser Location:
-                                                            </div>
-                                                        </div>
-                                                        <input type="text" class="form-control" id="endUser_Location">
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-4 align-items-center mb-2" style="margin-top: 15px;">
-                                                    <div class="input-group mb-3">
-                                                        <div class="input-group-prepend">
-                                                            <div class="input-group-text">Phone/Email: </div>
-                                                        </div>
-                                                        <input type="text" class="form-control"
-                                                            id="endUser_phone_email">
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    {{-- Activity Summary Report --}}
-                                    <div class="card custom-position" id="act_summary_report">
-                                        <div class="card-header custom-bg">
-                                            Activity Summary Report
-                                        </div>
-                                        <div class="card-body">
-                                            <div class="row">
+
                                                 <div class="col-md-4  align-items-center gap-2 mb-2"
                                                     style="margin-top: 15px;">
                                                     <div class="input-group mb-2">
                                                         <div class="input-group-prepend">
-                                                            <div class="input-group-text">Activity Date:</div>
+                                                            <div class="input-group-text">Date Filed:</div>
                                                         </div>
-                                                        <input type="date" class="form-control" id="date"
+                                                        <input type="date" class="form-control" id="dateFiled"
                                                             value="">
                                                     </div>
                                                 </div>
 
-                                                <div class="col-md-4 align-items-center mb-2" style="margin-top: 15px;">
-                                                    <div class="input-group mb-3">
-                                                        <div class="input-group-prepend">
-                                                            <div class="input-group-text">Time Reported <br> to Client:
-                                                            </div>
-                                                        </div>
-                                                        <input type="text" class="form-control"
-                                                            id="timeReportedto_Client">
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-4 align-items-center mb-2" style="margin-top: 15px;">
-                                                    <div class="input-group mb-3">
-                                                        <div class="input-group-prepend">
-                                                            <div class="input-group-text">Time Exited <br> to Client:
-                                                            </div>
-                                                        </div>
-                                                        <input type="text" class="form-control"
-                                                            id="timeExitedto_Client">
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-4 align-items-center gap-2 mb-2"
+                                                <div class="col-md-4  align-items-center gap-2 mb-2"
                                                     style="margin-top: 15px;">
-                                                    <div class="input-group mb-3">
+                                                    <div class="input-group mb-2">
                                                         <div class="input-group-prepend">
-                                                            <div class="input-group-text">Product Line:</div>
+                                                            <div class="input-group-text">Copy To:</div>
                                                         </div>
-                                                        <input type="text" class="form-control" id="productLine"
-                                                            multiple>
-                                                    </div>
-                                                    <div class="input-group mb-3">
-                                                        <div class="input-group-prepend">
-                                                            <div class="input-group-text">Product Code:</div>
-                                                        </div>
-                                                        <input type="text" class="form-control" id="productCode"
-                                                            multiple>
+                                                        <input type="text" class="form-control" id="copyTo"
+                                                            value="">
                                                     </div>
                                                 </div>
-                                                <div class="col-md-4 align-items-center mb-2" style="margin-top: 15px;">
-                                                    <div class="input-group mb-3">
+
+                                                <div class="col-md-4  align-items-center gap-2 mb-2"
+                                                    style="margin-top: 15px;">
+                                                    <div class="input-group mb-2">
                                                         <div class="input-group-prepend">
-                                                            <div class="input-group-text">Time Expected <br> by Client:
-                                                            </div>
+                                                            <div class="input-group-text">Date Needed:</div>
+                                                        </div>
+                                                        <input type="date" class="form-control" id="dateNeeded"
+                                                            value="">
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-4  align-items-center gap-2 mb-2"
+                                                    style="margin-top: 15px;">
+                                                    <div class="input-group mb-2">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Activity:</div>
+                                                        </div>
+                                                        <input type="text" class="form-control" id="activityType"
+                                                            value="">
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-4  align-items-center gap-2 mb-2"
+                                                    style="margin-top: 15px;">
+                                                    <div class="input-group mb-2">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Special Instruction:</div>
                                                         </div>
                                                         <input type="text" class="form-control"
-                                                            id="timeExpectedby_Client">
+                                                            id="specialInstruction" value="">
                                                     </div>
+                                                </div>
 
-                                                    <div class="input-group mb-3">
+                                                <div class="col-md-4  align-items-center gap-2 mb-2"
+                                                    style="margin-top: 15px;">
+                                                    <div class="input-group mb-2">
                                                         <div class="input-group-prepend">
-                                                            <div class="input-group-text">Venue: </div>
+                                                            <div class="input-group-text">Reference Number:</div>
                                                         </div>
-                                                        <input type="text" class="form-control" id="venue">
+                                                        <input type="text" class="form-control" id="referenceNo"
+                                                            value="">
                                                     </div>
                                                 </div>
-                                                <div class="col-md-4 align-items-center mb-2" style="margin-top: 15px;">
-                                                    <div class="input-group mb-3">
-                                                        <div class="input-group-prepend">
-                                                            <div class="input-group-text">Engineer: </div>
-                                                        </div>
-                                                        <input type="text" class="form-control" id="engr">
-                                                    </div>
-                                                </div>
-                                                <div class="col align-items-center mb-2" style="margin-top: 15px;">
-                                                    <div class="input-group mb-3">
-                                                        <div class="input-group-prepend">
-                                                            <div class="input-group-text">Activity Type: </div>
-                                                        </div>
-                                                        <input type="text" class="form-control" id="activity_Type">
-                                                    </div>
 
-                                                    <div class="col input-group mb-3">
-                                                        <div class="input-group-prepend">
-                                                            <div class="input-group-text">Program: </div>
-                                                        </div>
-                                                        <input type="text" class="form-control" id="program_Name">
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    {{-- Partcipants & Position --}}
-                                    <div class="card custom-position" id="participants_position">
-                                        <div class="card-header custom-bg">
-                                            Participants and Positions
-                                        </div>
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="col-md-5" style="font-weight:bold;">
-                                                    <label for="" class="form-label">PARTICIPANT</label>
-                                                </div>
-
-                                                <div class="col-md-5" style ="font-weight:bold;">
-                                                    <label for="validationServer12" class="form-label">POSITION</label>
-                                                </div>
-                                            </div>
-                                            <div id="participantsInputsContainer" class="row">
-                                                <!-- Dynamic participant name fields will be appended here -->
-                                            </div>
-                                        </div>
-
-                                    </div>
-
-
-                                    <div class="card custom-position" id="customer_req">
-                                        <div class="card-header custom-bg">
-                                            I. Customer Requirements
-                                        </div>
-
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="form-group">
-                                                    <label for="customerRequirementsTextarea">Customer
-                                                        Requirements:</label>
-                                                    <textarea class="form-control" id="customerRequirementsTextarea" rows="3"
-                                                        placeholder="Enter Customer Requirements"></textarea>
-                                                </div>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div class="card custom-position" id="act_done">
-                                        <div class="card-header custom-bg">
-                                            II. Activity Done
-                                        </div>
-
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="form-group">
-                                                    <label for="actDoneTextarea">Activity Done:</label>
-                                                    <textarea class="form-control" id="actDoneTextarea" rows="3" placeholder="Enter Activity"></textarea>
-                                                </div>
-                                            </div>
-                                        </div>
+                                    <div class="SRresellerField">
                                     </div>
-
-                                    <div class="card custom-position" id="agreements">
-                                        <div class="card-header custom-bg">
-                                            III. Agreements
-                                        </div>
-
-                                        <div class="card-body">
-                                            <div class="row">
-                                                <div class="form-group">
-                                                    <label for="AgreementsTextarea"> Agreements:</label>
-                                                    <textarea class="form-control" id="AgreementsTextarea" rows="3" placeholder="Enter Agreements"></textarea>
-                                                </div>
+                                    <div class="extend"></div>
+                                </div>
+                                {{-- Activity Summary Report --}}
+                                <div id="secondPart">
+                                    <div class="addRemove" id="addRemove">
+                                        <div id="pendingNotSR">
+                                            <div class="notSRresellerField">
                                             </div>
-                                        </div>
-                                    </div>
+                                            <div class="card custom-position">
+                                                <div class="card-header custom-bg">
+                                                    Activity Summary Report
+                                                </div>
+                                                <div class="card-body">
 
-                                    <div class="card custom-position" id="act_plan_recommendation">
-                                        <div class="card-header custom-bg">
-                                            IV. Action Plan / Recommendation
-                                        </div>
+                                                    <div class="row">
+                                                        <div class="col-md-4  align-items-center gap-2 mb-2"
+                                                            style="margin-top: 15px;">
+                                                            <div class="input-group mb-2">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Activity Date:</div>
+                                                                </div>
+                                                                <input type="date" class="form-control" id="date"
+                                                                    value="">
+                                                            </div>
+                                                        </div>
 
-                                        <div class="card-body">
-                                            <div class="row  cloned-action-plan-recommendation">
-                                                <div class="col-md-3">
-                                                    <div class="participant-container mb-3">
-                                                        <label for="validationServer12" class="form-label">Starting
-                                                            Date:</label>
-                                                        <div class="input-group">
-                                                            <input type="text" class="form-control email-input"
-                                                                id="startingDate" placeholder="Enter Starting Date"
-                                                                value="" required>
+                                                        <div class="col-md-4 align-items-center mb-2"
+                                                            style="margin-top: 15px;">
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Time Reported <br> to
+                                                                        Client:
+                                                                    </div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="timeReportedto_Client">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-4 align-items-center mb-2"
+                                                            style="margin-top: 15px;">
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Time Exited <br> to
+                                                                        Client:
+                                                                    </div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="timeExitedto_Client">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-4 align-items-center gap-2 mb-2"
+                                                            style="margin-top: 15px;">
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Product Line:</div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="productLine" multiple>
+                                                            </div>
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Product Code:</div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="productCode" multiple>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-4 align-items-center mb-2"
+                                                            style="margin-top: 15px;">
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Time Expected <br> by
+                                                                        Client:
+                                                                    </div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="timeExpectedby_Client">
+                                                            </div>
+
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Venue: </div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="venue">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-4 align-items-center mb-2"
+                                                            style="margin-top: 15px;">
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Engineer: </div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="engr">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col align-items-center mb-2"
+                                                            style="margin-top: 15px;">
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Activity Type: </div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="activity_Type">
+                                                            </div>
+
+                                                            <div class="col input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Program: </div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="program_Name">
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
+                                            </div>
+                                        </div>
 
-                                                <div class="col-md-4">
-                                                    <div class="position-container mb-3">
+                                        {{-- Partcipants & Position --}}
+                                        <div class="card custom-position" id="participants_position">
+                                            <div class="card-header custom-bg">
+                                                Participants and Positions
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div class="col-md-5" style="font-weight:bold;">
+                                                        <label for="" class="form-label">PARTICIPANT</label>
+                                                    </div>
+
+                                                    <div class="col-md-5" style ="font-weight:bold;">
                                                         <label for="validationServer12"
-                                                            class="form-label">Details:</label>
-                                                        <div class="input-group">
-                                                            <input type="text" class="form-control email-input"
-                                                                placeholder="Enter Details" value="" required>
-                                                        </div>
+                                                            class="form-label">POSITION</label>
                                                     </div>
                                                 </div>
+                                                <div id="participantsInputsContainer" class="row">
+                                                    <!-- Dynamic participant name fields will be appended here -->
+                                                </div>
+                                            </div>
 
-                                                <div class="col-md-3">
-                                                    <div class="position-container mb-3">
-                                                        <label for="validationServer12" class="form-label">Owner:</label>
-                                                        <div class="input-group">
-                                                            <input type="text" class="form-control email-input"
-                                                                placeholder="Enter Owner" value="" required>
-                                                        </div>
+                                        </div>
+
+                                        {{-- Customer requirements --}}
+                                        <div class="card custom-position" id="">
+                                            <div class="card-header custom-bg">
+                                                I. Customer Requirements
+                                            </div>
+
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div class="form-group">
+                                                        <label for="customerRequirementsTextarea">Customer
+                                                            Requirements:</label>
+                                                        <textarea class="form-control" id="customerRequirementsTextarea" rows="3"
+                                                            placeholder="Enter Customer Requirements"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {{-- Activity Done --}}
+                                        <div class="card custom-position" id="">
+                                            <div class="card-header custom-bg">
+                                                II. Activity Done
+                                            </div>
+
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div class="form-group">
+                                                        <label for="actDoneTextarea">Activity Done:</label>
+                                                        <textarea class="form-control" id="actDoneTextarea" rows="3" placeholder="Enter Activity"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {{-- Agreements --}}
+                                        <div class="card custom-position" id="">
+                                            <div class="card-header custom-bg">
+                                                III. Agreements
+                                            </div>
+
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div class="form-group">
+                                                        <label for="AgreementsTextarea"> Agreements:</label>
+                                                        <textarea class="form-control" id="AgreementsTextarea" rows="3" placeholder="Enter Agreements"></textarea>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
 
-                                    </div>
-                                    <div class="col d-flex align-items-center gap-3 custom-position">
-                                        <label class="form-label" for="fetchFile"
-                                            id="fetchFile"><b>Attachments:<b></label>
-                                    </div>
+                                        {{-- Action Plan --}}
+                                        <div class="card custom-position" id="">
+                                            <div class="card-header custom-bg">
+                                                IV. Action Plan / Recommendation
+                                            </div>
 
-                                    <div class="col-md-5 d-flex align-items-center gap-6" style="margin-top: 10px;">
-                                        <label class="form-label col-md-5" for="customFile"><b>Add
-                                                Attachments:<b></label>
-                                        <input type="file" class="form-control" id="customFile">
+                                            <div class="card-body">
+                                                <div class="row  cloned-action-plan-recommendation">
+                                                    <div class="col-md-3">
+                                                        <div class="participant-container mb-3">
+                                                            <label for="validationServer12" class="form-label">Starting
+                                                                Date:</label>
+                                                            <div class="input-group">
+                                                                <input type="text" class="form-control email-input"
+                                                                    id="startingDate" placeholder="Enter Starting Date"
+                                                                    value="" required>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="position-container mb-3">
+                                                            <label for="validationServer12"
+                                                                class="form-label">Details:</label>
+                                                            <div class="input-group">
+                                                                <input type="text" class="form-control email-input"
+                                                                    placeholder="Enter Details" value="" required>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-3">
+                                                        <div class="position-container mb-3">
+                                                            <label for="validationServer12"
+                                                                class="form-label">Owner:</label>
+                                                            <div class="input-group">
+                                                                <input type="text" class="form-control email-input"
+                                                                    placeholder="Enter Owner" value="" required>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
                                     </div>
-                                </div>
+                                    <div id="tempDiv">
+                                        <div class = "resellerField"> {{-- contract Details --}}
+                                            <div class="card custom-position">
+                                                <div class="card-header custom-bg">
+                                                    Contract Details
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="row">
+                                                        <div class="col-md-4  align-items-center gap-2 mb-2"
+                                                            style="margin-top: 15px; ">
+                                                            <div class="input-group mb-2">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Resellers: </div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="resellers">
+                                                            </div>
+                                                        </div>
 
-                                <div class="d-flex justify-content-center gap-2 custom-position">
-                                    <button type="button" class="btn btn-danger" id="editCert">Edit</button>
-                                    <button type="button" class="btn btn-primary">Forward</button>
-                                    <button type="button" class="btn btn-warning">Clone</button>
+                                                        <div class="col-md-4 align-items-center mb-2"
+                                                            style="margin-top: 15px;">
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Resellers Contact: </div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="resellers_contact">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-4 align-items-center mb-2"
+                                                            style="margin-top: 15px;">
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Phone/Email: </div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="reseller_phone_email">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-4 align-items-center mb-2"
+                                                            style="margin-top: 15px;">
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text small-text">(MSI if
+                                                                        internal
+                                                                        Enablement)<br>
+                                                                        EndUser:
+                                                                    </div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="endUserInternal">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-4 align-items-center mb-2"
+                                                            style="margin-top: 15px;">
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text"> EndUser Contact:
+                                                                    </div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="endUser_contact">
+                                                            </div>
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text"> EndUser Location:
+                                                                    </div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="endUser_Location">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-4 align-items-center mb-2"
+                                                            style="margin-top: 15px;">
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Phone/Email: </div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="endUser_phone_email">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div id="pendingSD">
+                                            <div class="card custom-position">
+                                                <div class="card-body">
+                                                    <div class="row">
+                                                        <div class="col-md-4  align-items-center gap-2 mb-2"
+                                                            style="margin-top: 15px;">
+                                                            <div class="input-group mb-2">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Activity Date:</div>
+                                                                </div>
+                                                                <input type="date" class="form-control" id="date"
+                                                                    value="">
+                                                            </div>
+                                                        </div>
 
+                                                        <div class="col-md-4 align-items-center gap-2 mb-2"
+                                                            style="margin-top: 15px;">
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Product Line:</div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="productLine" multiple>
+                                                            </div>
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Product Code:</div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="productCode2" multiple>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-md-4 align-items-center mb-2"
+                                                            style="margin-top: 15px;">
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Engineer: </div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="engr">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col align-items-center mb-2"
+                                                            style="margin-top: 15px;">
+                                                            <div class="input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Activity Type: </div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="activity_Type">
+                                                            </div>
+
+                                                            <div class="col input-group mb-3">
+                                                                <div class="input-group-prepend">
+                                                                    <div class="input-group-text">Program: </div>
+                                                                </div>
+                                                                <input type="text" class="form-control"
+                                                                    id="program_Name">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div id = "attachment">
+                                            <div class="col d-flex align-items-center gap-3 custom-position">
+                                                <label class="form-label" for="fetchFile"
+                                                    id="fetchFile"><b>Attachments:<b></label>
+                                            </div>
+
+                                            <div class="col-md-5 d-flex align-items-center gap-6"
+                                                style="margin-top: 10px;" id="addAttachment">
+                                                <label class="form-label col-md-5" for="customFile"><b>Add
+                                                        Attachments:<b></label>
+                                                <input type="file" class="form-control" id="customFile">
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
 
 
                             </div>
-                            <div class="modal-footer">
-                                <p class="text-center">
-                                    © 2018 Copyright MSI-ECS Phils. All rights reserved.
-                                </p>
-                            </div>
+
                         </div>
+
                     </div>
 
+                    <div class="d-flex justify-content-center gap-2 custom-position">
+                        <button type="button" class="btn btn-danger" id="editCert">Edit</button>
+                        <button type="button" class="btn btn-primary">Forward</button>
+                        <button type="button" class="btn btn-warning">Clone</button>
+
+                    </div>
+                    <div class="modal-footer">
+                        <p class="text-center">
+                            © 2018 Copyright MSI-ECS Phils. All rights reserved.
+                        </p>
+                    </div>
 
                 </div>
 
+            </div>
+        </div>
 
 
-                <!-- Include jQuery before other scripts -->
+    </div>
 
-                <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 
-                <!-- Include DataTables JavaScript -->
-                <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
 
-                <!-- DataTables Buttons Extension -->
-                <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
-                <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
-                <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-                <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.colVis.min.js"></script>
+    <!-- Include jQuery before other scripts -->
 
-                <!-- Include your script.js file -->
-                <script src="{{ asset('assets/tab-exp-center/exp-centerScript.js') }}"></script>
-            @endsection
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+    <!-- Include DataTables JavaScript -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+
+    <!-- DataTables Buttons Extension -->
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.colVis.min.js"></script>
+
+    <!-- Include your script.js file -->
+    <script src="{{ asset('assets/tab-exp-center/exp-centerScript.js') }}"></script>
+@endsection
