@@ -75,19 +75,19 @@ $(document).ready(function() {
 
  //////////////////////////Enable/Disable New Project/Opportunity Button/////////////////////////////
 
-//  $(document).ready(function() {
-//     $(".projcategory").change(function () {
-//       var projcatdropdown = $("#projectcategorydropdown").val();
+ $(document).ready(function() {
+    $(".projcategory").change(function () {
+      var projcatdropdown = $("#projectcategorydropdown").val();
      
-//       var newproj_opportunitybtn = $("#newproj_opportunity");
+      var newproj_opportunitybtn = $("#newproj_opportunity");
   
-//       if (projcatdropdown === "Maintain Projects") {
-//         newproj_opportunitybtn.prop('disabled', false).removeClass('disabled');
-//       } else {
-//         newproj_opportunitybtn.prop('disabled', true).addClass('disabled');
-//       }
-//     });
-//   });
+      if (projcatdropdown === "Maintain Projects") {
+        newproj_opportunitybtn.prop('disabled', false).removeClass('disabled');
+      } else {
+        newproj_opportunitybtn.prop('disabled', true).addClass('disabled');
+      }
+    });
+  });
 
 
 //  ////////////////////////// Get Project Name use as parameters /////////////////////////////
@@ -139,3 +139,28 @@ $(document).ready(function () {
   });
 });
 
+//////////////////////////// Report Filter /////////////////////////////
+
+$(document).ready(function () {
+    $('#filterButton').click(function () {
+
+        var startDate = $('#startDate').val();
+        var endDate = $('#endDate').val();     
+        var projectCategory = $('#projectcategorydropdown').val();
+
+        $.ajax({
+            url: '/tab-report/DigiKnowEngr',
+            type: "GET",
+            data: {
+                startDate: startDate,
+                endDate: endDate,
+                projectCategory: projectCategory
+            },
+            success: function (response) {
+                console.log('Success', response);
+            },
+            error: function (xhr, status, error) {
+                console.error('Error:', xhr.responseText);            }
+        });
+    });
+});

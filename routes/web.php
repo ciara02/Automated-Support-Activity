@@ -64,6 +64,8 @@ Route::get('/tab-isupport-service/project-sign-off/print', [ISupportController::
 // REPORT (TAB)
 Route::get('/tab-report/index', [ReportController::class, 'index'])->name('tab-report.index');
 Route::post('/tab-activity/getProjName', [ReportController::class, 'ProjName']);
+Route::get('/tab-report/DigiKnowEngr', [ReportController::class, 'DigiKnowPerEngr'])->name('DigiKnow.Engineer');
+
 
 // Manday (TAB)
 Route::get('/tab-manday/index', [MandaysController::class, 'index'])->name('tab-manday.index');
