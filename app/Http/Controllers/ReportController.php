@@ -116,7 +116,8 @@ class ReportController extends Controller
                 'ar_productLine',
                 'ar_activity',
                 'report_name',
-                'type_name'
+                'type_name',
+                'ar_resellers'
             )
             ->where('ar_activityType', 43);
 
