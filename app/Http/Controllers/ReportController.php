@@ -107,12 +107,9 @@ class ReportController extends Controller
         $endDate = $request->input('endDate');
         $projectCategory = $request->input('projectCategory');
 
-        $DigiknowEngr = tbl_activityReport::join(
-            'tbl_engineers',
-            'tbl_activityReport.ar_id',
-            '=',
-            'tbl_engineers.engr_ar_id'
-        )
+        if ($projectCategory == 'DigiKnow Per Product Line' && $projectCategory == 'DigiKnow Per Engineer') {
+
+        $DigiknowEngr = tbl_activityReport::join('tbl_engineers','tbl_activityReport.ar_id','=','tbl_engineers.engr_ar_id')
             ->join('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
             ->join('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
             ->join('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
@@ -128,19 +125,31 @@ class ReportController extends Controller
                 'ar_endUser',
                 'status_name',
                 'ar_venue'
-            );
+            )
+           ->where('ar_activityType', 43);
 
-        if ($projectCategory == 'DigiKnow Per Product Line' && $projectCategory == 'DigiKnow Per Engineer') {
-            $DigiknowEngr->where('ar_activityType', 43);
+            // Apply date range condition if both start date and end date are provided
+        if (!empty($startDate) && !empty($endDate)) {
+            $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
+            }
         }
 
         elseif ($projectCategory == 'Ongoing Projects') {
-            $DigiknowEngr->where('status_name', 'Pending');
-        }
+            $DigiknowEngr = tbl_project_list::select(
+                'proj_name',
+                'proj_startDate',
+                'proj_endDate',
+                'proj_amount',
+                'status',
+                'approved_date',
+                'reseller',
+                'endUser'
+            )   
+            ->where('status', 'On Going');  
 
-        // Apply date range condition if both start date and end date are provided
-        if (!empty($startDate) && !empty($endDate)) {
-            $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
+            if (!empty($startDate) && !empty($endDate)) {
+                $DigiknowEngr = $DigiknowEngr->whereBetween('proj_endDate', [$startDate, $endDate]);
+                }  
         }
 
         // Execute the query

@@ -196,16 +196,14 @@ $(document).ready(function () {
 
                 if (projectCategory === "Ongoing Projects") {
                     columns = [
-                        { title: "Status", data: "status_name" },
-                        { title: "Engineer Name", data: "engr_name" },
-                        { title: "Activity Date", data: "ar_activityDate" },
-                        { title: "Product Line", data: "ProductLine" },
-                        { title: "Activity Details", data: "ar_activity" },
-                        { title: "Category", data: "report_name" },
-                        { title: "Activity Type", data: "type_name" },
-                        { title: "Reseller", data: "ar_resellers" },
-                        { title: "End User", data: "ar_endUser" },
-                        { title: "Venue", data: "ar_venue" }
+                        { title: "Project Name", data: "proj_name" },
+                        { title: "Start Date", data: "proj_startDate" },
+                        { title: "End Date", data: "proj_endDate" },
+                        { title: "Project Amount", data: "proj_amount" },
+                        { title: "Status", data: "status" },
+                        { title: "Completed", data: "approved_date" },
+                        { title: "Reseller", data: "reseller" },
+                        { title: "End User", data: "endUser" },
                     ];
                 }
 
