@@ -168,7 +168,8 @@ $(document).ready(function () {
                     { title: "Activity Details", data: "ar_activity" },
                     { title: "Category", data: "report_name" },
                     { title: "Activity Type", data: "type_name" },
-                    { title: "Reseller", data: "ar_resellers" }
+                    { title: "Reseller", data: "ar_resellers" },
+                    { title: "End User", data: "ar_endUser" }
                 ];
                 
                 $('#project-table').DataTable({
