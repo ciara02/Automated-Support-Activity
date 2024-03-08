@@ -128,8 +128,8 @@ $(document).ready(function() {
                     var defaultHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-2">\
                         <input type="text" class="form-control" placeholder="Enter Participant" value="" disabled>\
                         <input type="text" class="form-control" placeholder="Enter Position" value="" disabled>\
-                        <button type="button" class="btn btn-info" disabled>Add</button> \
-                        <button type="button" class="btn btn-danger" disabled>Remove</button> \
+                        <button type="button" class="btn btn-info add-button" disabled>Add</button> \
+                        <button type="button" class="btn btn-danger remove-button" disabled>Remove</button> \
                         </div>';
                     // Append default HTML to the container
                     $("#participantsInputsContainer").append(defaultHTML);
@@ -146,15 +146,30 @@ $(document).ready(function() {
                                 value="' + participant + '" required>\
                                 <input type="text" class="form-control" placeholder="Enter Position"\
                                     value="' + position + '" required>\
-                                <button type="button" class="btn btn-info" disabled>Add</button> \
-                                <button type="button" class="btn btn-danger" disabled>Remove</button> \
+                                <button type="button" class="btn btn-info add-button" >Add</button> \
+                                <button type="button" class="btn btn-danger remove-button" >Remove</button> \
                                 </div>';
                             // Append it to the container
                             $("#participantsInputsContainer").append(inputHTML);
                         });
                     });
                 }
-            },
+
+ // Add event listeners to the dynamically created "Add" and "Remove" buttons
+        $("#participantsInputsContainer").on("click", ".add-button", function() {
+            // Clone the last input fields and append them to the container
+            var clonedFields = $(this).closest('.col-md-12').clone();
+            clonedFields.find('input[type="text"]').val(''); // Clear input values
+            $("#participantsInputsContainer").append(clonedFields);
+        });
+
+        $("#participantsInputsContainer").on("click", ".remove-button", function() {
+      
+                // Remove the parent container of the clicked button
+                $(this).closest('.col-md-12').remove();
+           
+        });
+    },
             
             error: function (xhr, status, error) {
                 console.error('Error:', xhr.responseText);
