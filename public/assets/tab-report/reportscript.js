@@ -194,6 +194,19 @@ $(document).ready(function () {
                     ];
                 }
 
+                if (projectCategory === "Ongoing Projects") {
+                    columns = [
+                        { title: "Project Name", data: "proj_name" },
+                        { title: "Start Date", data: "proj_startDate" },
+                        { title: "End Date", data: "proj_endDate" },
+                        { title: "Project Amount", data: "proj_amount" },
+                        { title: "Status", data: "status" },
+                        { title: "Completed", data: "approved_date" },
+                        { title: "Reseller", data: "reseller" },
+                        { title: "End User", data: "endUser" },
+                    ];
+                }
+
                 $('#project-table').DataTable({
                     data: response,
                     columns: columns
