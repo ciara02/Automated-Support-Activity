@@ -106,12 +106,17 @@ class ReportController extends Controller
         $startDate = $request->input('startDate');
         $endDate = $request->input('endDate');
 
-        $DigiknowEngr = tbl_activityReport::join('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
+        $DigiknowEngr = tbl_activityReport::join(
+            'tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
+            ->join('tbl_report_list', 'tbl_activityReport.ar_report', '=' , 'tbl_report_list.report_id')
+            ->join('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=' , 'tbl_activityType_list.type_id')
             ->select(
                 'ar_id',
                 'ar_activityDate',
                 'ar_productLine',
                 'ar_activity',
+                'report_name',
+                'type_name'
             )
             ->where('ar_activityType', 43);
 
