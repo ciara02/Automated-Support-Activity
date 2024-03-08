@@ -73,6 +73,7 @@ $(document).ready(function() {
         var participant = data[12];
         var position = data[13];
         var custReqrments = data[14];
+        var actDone = data[15];
 
         $('#resellers_contact').val(reseller_Contact);
         $('#endUser_contact').val(endUser);
@@ -89,6 +90,7 @@ $(document).ready(function() {
         $('#participant').val(participant);
         $('#position').val(position);
         $('#customerRequirementsTextarea').val(custReqrments);
+        $('#actDoneTextarea').val(actDone);
 
     });
 });
