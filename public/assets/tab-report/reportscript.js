@@ -163,6 +163,7 @@ $(document).ready(function () {
                 $('#project-table thead').empty();
 
                 var columns = [
+                    { title: "Engineer Name", data: "engr_name" },
                     { title: "Activity Date", data: "ar_activityDate" },
                     { title: "Product Line", data: "ProductLine" },
                     { title: "Activity Details", data: "ar_activity" },
