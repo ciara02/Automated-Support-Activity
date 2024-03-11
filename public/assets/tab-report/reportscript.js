@@ -216,6 +216,7 @@ $(document).ready(function () {
                         { title: "Date From", data: "reported_key_time" },
                         { title: "Date To", data: "exited_key_time" },
                         { title: "Category", data: "report_name" },
+                        { title: "Activity Type", data: "type_name" },
                     ];
                 }
 
