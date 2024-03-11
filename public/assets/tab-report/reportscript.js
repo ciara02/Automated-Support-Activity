@@ -212,6 +212,7 @@ $(document).ready(function () {
                     columns = [
                         { title: "Activity Date", data: "ar_activityDate" },
                         { title: "Status", data: "status_name" },
+                        { title: "Activity Details", data: "ar_activity" },
                     ];
                 }
 
