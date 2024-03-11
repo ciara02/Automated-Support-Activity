@@ -160,12 +160,16 @@ class ReportController extends Controller
         elseif ($projectCategory == 'Project Progress Report') {
             $DigiknowEngr = tbl_activityReport::
             join('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+            ->join('tbl_time_list as reported_time', 'tbl_activityReport.ar_timeReported', '=', 'reported_time.key_id')
+            ->join('tbl_time_list as exited_time', 'tbl_activityReport.ar_timeExited', '=', 'exited_time.key_id')
             ->select(
                 'ar_activityDate',
                 'ar_status',
                 'ar_project',
                 'status_name',
-                'ar_activity'
+                'ar_activity',
+                'reported_time.key_time as reported_key_time',
+                'exited_time.key_time as exited_key_time'
             )
             ->orderByRaw('YEAR(ar_activityDate) DESC')
             ->orderByRaw('MONTH(ar_activityDate) DESC')

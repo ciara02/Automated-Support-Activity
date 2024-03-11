@@ -213,6 +213,8 @@ $(document).ready(function () {
                         { title: "Activity Date", data: "ar_activityDate" },
                         { title: "Status", data: "status_name" },
                         { title: "Activity Details", data: "ar_activity" },
+                        { title: "Date From", data: "reported_key_time" },
+                        { title: "Date To", data: "exited_key_time" },
                     ];
                 }
 
