@@ -42,7 +42,12 @@ class ExperienceCenterController extends Controller
             'ar_agreements',
             'ar_targetDate',
             'ar_details',
-            'ar_owner'
+            'ar_owner',
+            'ar_requester',
+            'ar_date_filed',
+            'ar_date_needed',
+            'ar_instruction',
+            'ar_sendCopyTo'
 
         )
             ->where('ar_program', 2)

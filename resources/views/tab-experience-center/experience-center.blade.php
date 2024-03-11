@@ -31,7 +31,7 @@
                         @if (isset($experience))
                             @foreach ($experience as $exp)
                                 <tr class="clickable-row" data-toggle="modal" data-target="#experienceModal"
-                                    data-refNo="{{ $exp->ar_resellers_contact . '|' . $exp->ar_endUser_contact . '|' . $exp->ar_endUser_loc . '|' . $exp->ar_resellers_phoneEmail . '|' . $exp->ar_endUser_phoneEmail . '|' . $exp->ar_endUser . '|' . optional($exp->activity_report_ExpCenter)->type_name . '|' . optional($exp->timeReported_ExpCenter)->key_time . '|' . optional($exp->timeExited_ExpCenter)->key_time . '|' . optional($exp->timeExpected_ExpCenter)->key_time . '|' . $exp->ar_venue . '|' . implode(', ', $exp->productCodes) . '|' . $exp->ar_custRequirements . '|' . $exp->ar_activityDone . '|' . $exp->ar_agreements . '|' . $exp->ar_targetDate . '|' . $exp->ar_report . '|' . $exp->ar_status . '|' . $exp->ar_details . '|' . $exp->ar_owner }}">
+                                    data-refNo="{{ $exp->ar_resellers_contact . '|' . $exp->ar_endUser_contact . '|' . $exp->ar_endUser_loc . '|' . $exp->ar_resellers_phoneEmail . '|' . $exp->ar_endUser_phoneEmail . '|' . $exp->ar_endUser . '|' . optional($exp->activity_report_ExpCenter)->type_name . '|' . optional($exp->timeReported_ExpCenter)->key_time . '|' . optional($exp->timeExited_ExpCenter)->key_time . '|' . optional($exp->timeExpected_ExpCenter)->key_time . '|' . $exp->ar_venue . '|' . implode(', ', $exp->productCodes) . '|' . $exp->ar_custRequirements . '|' . $exp->ar_activityDone . '|' . $exp->ar_agreements . '|' . $exp->ar_targetDate . '|' . $exp->ar_report . '|' . $exp->ar_status . '|' . $exp->ar_details . '|' . $exp->ar_owner . '|' . $exp->ar_requester . '|' . $exp->ar_instruction . '|' . $exp->ar_sendCopyTo . '|' . $exp->ar_date_filed . '|' . $exp->ar_date_needed }}">
                                     <td class="program_ExpCenter">
                                         {{ optional($exp->program_ExpCenter)->program_name }}</td>
                                     <td class="ar_activityDate">{{ $exp->ar_activityDate }}</td>
@@ -244,21 +244,7 @@
                                                         </div>
                                                         <input type="text" class="form-control" id="prodEngr">
                                                     </div>
-                                                </div>
 
-                                                <div class="col-md-4  align-items-center gap-2 mb-2"
-                                                    style="margin-top: 15px;">
-                                                    <div class="input-group mb-2">
-                                                        <div class="input-group-prepend">
-                                                            <div class="input-group-text">Date Filed:</div>
-                                                        </div>
-                                                        <input type="date" class="form-control" id="dateFiled"
-                                                            value="">
-                                                    </div>
-                                                </div>
-
-                                                <div class="col-md-4  align-items-center gap-2 mb-2"
-                                                    style="margin-top: 15px;">
                                                     <div class="input-group mb-2">
                                                         <div class="input-group-prepend">
                                                             <div class="input-group-text">Copy To:</div>
@@ -268,8 +254,14 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="col-md-4  align-items-center gap-2 mb-2"
-                                                    style="margin-top: 15px;">
+                                                <div class="col-md-4  align-items-center mb-2" style="margin-top: 15px;">
+                                                    <div class="input-group mb-3">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Date Filed:</div>
+                                                        </div>
+                                                        <input type="date" class="form-control" id="dateFiled"
+                                                            value="">
+                                                    </div>
                                                     <div class="input-group mb-2">
                                                         <div class="input-group-prepend">
                                                             <div class="input-group-text">Date Needed:</div>
@@ -277,6 +269,7 @@
                                                         <input type="date" class="form-control" id="dateNeeded"
                                                             value="">
                                                     </div>
+
                                                 </div>
 
                                                 <div class="col-md-4  align-items-center gap-2 mb-2"
@@ -285,7 +278,7 @@
                                                         <div class="input-group-prepend">
                                                             <div class="input-group-text">Activity:</div>
                                                         </div>
-                                                        <input type="text" class="form-control" id="activityType"
+                                                        <input type="text" class="form-control" id="activityName"
                                                             value="">
                                                     </div>
                                                 </div>
@@ -305,7 +298,7 @@
                                                     style="margin-top: 15px;">
                                                     <div class="input-group mb-2">
                                                         <div class="input-group-prepend">
-                                                            <div class="input-group-text">Reference Number:</div>
+                                                            <div class="input-group-text">Reference<br> Number:</div>
                                                         </div>
                                                         <input type="text" class="form-control" id="referenceNo"
                                                             value="">
@@ -412,7 +405,7 @@
                                                         </div>
                                                         <div class="col align-items-center mb-2"
                                                             style="margin-top: 15px;">
-                                                            <div class="input-group mb-3">
+                                                            <div class="input-group mb-3" id = "activitytypeModalshow">
                                                                 <div class="input-group-prepend">
                                                                     <div class="input-group-text">Activity Type: </div>
                                                                 </div>
@@ -433,7 +426,70 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <div class="card custom-position" id="pendingSD">
+                                        <div class="card-header custom-bg">
+                                            Activity Summary Report
+                                        </div>
+                                        <div class="card-body ">
+                                            <div class="row">
+                                                <div class="col-md-4  align-items-center gap-2 mb-2"
+                                                    style="margin-top: 15px;">
+                                                    <div class="input-group mb-2">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Activity Date:</div>
+                                                        </div>
+                                                        <input type="date" class="form-control" id="pendingdate"
+                                                            value="">
+                                                    </div>
+                                                </div>
 
+                                                <div class="col-md-4 align-items-center gap-2 mb-2"
+                                                    style="margin-top: 15px;">
+                                                    <div class="input-group mb-3">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Product Line:</div>
+                                                        </div>
+                                                        <input type="text" class="form-control"
+                                                            id="pendingproductLine" multiple>
+                                                    </div>
+                                                    <div class="input-group mb-3">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Product Code:</div>
+                                                        </div>
+                                                        <input type="text" class="form-control"
+                                                            id="pendingproductCode" multiple>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-4 align-items-center mb-2" style="margin-top: 15px;">
+                                                    <div class="input-group mb-3">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Engineer: </div>
+                                                        </div>
+                                                        <input type="text" class="form-control" id="pendingengr">
+                                                    </div>
+                                                </div>
+                                                <div class="col align-items-center mb-2" style="margin-top: 15px;">
+                                                    <div class="input-group mb-3">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Activity Type: </div>
+                                                        </div>
+                                                        <input type="text" class="form-control"
+                                                            id="pendingactivity_Type">
+                                                    </div>
+
+                                                    <div class="col input-group mb-3">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Program: </div>
+                                                        </div>
+                                                        <input type="text" class="form-control"
+                                                            id="pendingprogram_Name">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
                                     <div class="addRemove" id="addRemove">
                                         {{-- Partcipants & Position --}}
                                         <div class="card custom-position">
@@ -555,73 +611,6 @@
                                         </div>
                                     </div>
                                     <div id="tempDiv">
-
-
-                                        <div class="card custom-position" id="pendingSD">
-                                            <div class="card-header custom-bg">
-                                                Activity Summary Report
-                                            </div>
-                                            <div class="card-body ">
-                                                <div class="row">
-                                                    <div class="col-md-4  align-items-center gap-2 mb-2"
-                                                        style="margin-top: 15px;">
-                                                        <div class="input-group mb-2">
-                                                            <div class="input-group-prepend">
-                                                                <div class="input-group-text">Activity Date:</div>
-                                                            </div>
-                                                            <input type="date" class="form-control" id="pendingdate"
-                                                                value="">
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="col-md-4 align-items-center gap-2 mb-2"
-                                                        style="margin-top: 15px;">
-                                                        <div class="input-group mb-3">
-                                                            <div class="input-group-prepend">
-                                                                <div class="input-group-text">Product Line:</div>
-                                                            </div>
-                                                            <input type="text" class="form-control"
-                                                                id="pendingproductLine" multiple>
-                                                        </div>
-                                                        <div class="input-group mb-3">
-                                                            <div class="input-group-prepend">
-                                                                <div class="input-group-text">Product Code:</div>
-                                                            </div>
-                                                            <input type="text" class="form-control"
-                                                                id="pendingproductCode" multiple>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="col-md-4 align-items-center mb-2"
-                                                        style="margin-top: 15px;">
-                                                        <div class="input-group mb-3">
-                                                            <div class="input-group-prepend">
-                                                                <div class="input-group-text">Engineer: </div>
-                                                            </div>
-                                                            <input type="text" class="form-control" id="pendingengr">
-                                                        </div>
-                                                    </div>
-                                                    <div class="col align-items-center mb-2" style="margin-top: 15px;">
-                                                        <div class="input-group mb-3">
-                                                            <div class="input-group-prepend">
-                                                                <div class="input-group-text">Activity Type: </div>
-                                                            </div>
-                                                            <input type="text" class="form-control"
-                                                                id="pendingactivity_Type">
-                                                        </div>
-
-                                                        <div class="col input-group mb-3">
-                                                            <div class="input-group-prepend">
-                                                                <div class="input-group-text">Program: </div>
-                                                            </div>
-                                                            <input type="text" class="form-control"
-                                                                id="pendingprogram_Name">
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                        </div>
 
                                         <div>
                                             <div id = "attachment">
