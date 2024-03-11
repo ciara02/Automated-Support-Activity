@@ -28,7 +28,7 @@ $(document).ready(function() {
        
         $('#experienceModal').modal('show');
         $('#NotSRFirstPart').hide();
-        $('#SRFirstPart').hide();
+        $('.SRFirstPart').hide();
         $('.resellerField').hide();
         $("#addRemove").hide();
         $("#pendingSD").hide();
@@ -44,6 +44,7 @@ $(document).ready(function() {
         var resellerClass = ".ar_resellers";
         var activityDateClass = ".ar_activityDate";
         var productLineClass = ".productLine_ExpCenter";
+        var pendingproductLineClass = ".productLine_ExpCenter";
         var EngrNameClass = ".engr_ExpCenter";
         var ProgramNameClass = ".program_ExpCenter";
 
@@ -62,7 +63,9 @@ $(document).ready(function() {
 
         var prodLineValue = row.find(productLineClass).text().trim();
         $("#productLine").val(prodLineValue);
-        $("#pendingproductLine").val(prodLineValue);
+
+        var pendingproductLine = row.find(pendingproductLineClass).text().trim();
+        $("#pendingproductLine").val(pendingproductLine);
 
         var EngrNameValue = row.find(EngrNameClass).text().trim();
         $("#engr").val(EngrNameValue);
@@ -119,10 +122,11 @@ $(document).ready(function() {
         
         
         if (reportValue == 1 && statusValue == 1) {
-            $("#SRFirstPart").show();
+            $(".SRFirstPart").show();
             $('.resellerField').show();
         } else if(reportValue == 1 && statusValue !=1){
-            $("#SRFirstPart").show();
+            $(".SRFirstPart").show();
+             $("#pendingSD").show();
             $('.resellerField').show();
             $("#addRemove").show();
             $("#attachment").show();
@@ -132,6 +136,8 @@ $(document).ready(function() {
             }
             $("#NotSRFirstPart").show();
             $("#pendingNotSR").show();
+
+
             console.log("First condition: reportValue = " + reportValue + ", statusValue = " + statusValue);
         } else if((reportValue == 2 || reportValue == 3 || reportValue == 4 || reportValue == 5 || reportValue == 6) && statusValue != 1) { //For remaining that NOT PENDING
             if(reportValue != 4 ){
@@ -145,7 +151,6 @@ $(document).ready(function() {
             console.log("First condition: reportValue = " + reportValue + ", statusValue = " + statusValue);
         } else if(reportValue == 7 ) { //For Skills Development
             $("#NotSRFirstPart").show();
-            $("#pendingNotSR").hide();
             $("#pendingSD").show();
             $("#attachment").show();
             console.log("First condition: reportValue = " + reportValue + ", statusValue = " + statusValue);
