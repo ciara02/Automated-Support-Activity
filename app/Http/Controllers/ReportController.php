@@ -174,7 +174,10 @@ class ReportController extends Controller
                 'exited_time.key_time as exited_key_time',
                 'report_name',
                 'type_name',
-                'ar_productLine'
+                'ar_productLine',
+                'ar_resellers',
+                'ar_endUser',
+                'ar_venue'
             )
             ->orderByRaw('YEAR(ar_activityDate) DESC')
             ->orderByRaw('MONTH(ar_activityDate) DESC')
