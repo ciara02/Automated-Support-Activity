@@ -277,6 +277,20 @@ $(document).ready(function () {
                             }
                         },
 
+                        { 
+                            title: "Category", 
+                            data: "report_name",
+                            render: function(data, type, row) {
+                                // Split the engineer names into an array
+                                var category = data.split(',');
+                                
+                                // Remove duplicate engineer names by converting the array to a Set
+                                var uniquecategory = [...new Set(category)];
+                                
+                                // Join the unique engineer names back into a single string
+                                return uniquecategory.join(', ');
+                            }
+                        },
 
 
                     ];

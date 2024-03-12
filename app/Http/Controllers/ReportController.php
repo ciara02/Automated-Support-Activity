@@ -208,11 +208,13 @@ class ReportController extends Controller
         elseif ($projectCategory == 'Solution Center') {
             $DigiknowEngr = tbl_activityReport::leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
                 ->leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
+                ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
                 ->select(
                     'ar_activityDate',
                     'ProductLine',
                     'engr_name',
-                    'ar_activity'
+                    'ar_activity',
+                    'report_name'
                 )
                 ->orderByRaw('ar_activityDate DESC')
                 ->where('ar_program', 2)
@@ -224,12 +226,14 @@ class ReportController extends Controller
                 $productLines = $group->pluck('ProductLine')->implode(', ');
                 $engineerNames = $group->pluck('engr_name')->implode(',');
                 $Activity = $group->pluck('ar_activity')->implode(',');
+                $Category = $group->pluck('report_name')->implode(',');
 
                 return [
                     'ar_activityDate' => $group[0]->ar_activityDate,
                     'ProductLine' => $productLines,
                     'engr_name' => $engineerNames,
                     'ar_activity' => $Activity,
+                    'report_name' => $Category,
                 ];
             });
 
