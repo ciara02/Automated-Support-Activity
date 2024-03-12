@@ -260,7 +260,25 @@ $(document).ready(function () {
                                 // Join the unique engineer names back into a single string
                                 return uniqueEngineerNames.join(', ');
                             }
-                        }
+                        },
+
+                        { 
+                            title: "Activity Details", 
+                            data: "ar_activity",
+                            render: function(data, type, row) {
+                                // Split the engineer names into an array
+                                var Activity = data.split(',');
+                                
+                                // Remove duplicate engineer names by converting the array to a Set
+                                var uniqueActivity = [...new Set(Activity)];
+                                
+                                // Join the unique engineer names back into a single string
+                                return uniqueActivity.join(', ');
+                            }
+                        },
+
+
+
                     ];
                 }
 
