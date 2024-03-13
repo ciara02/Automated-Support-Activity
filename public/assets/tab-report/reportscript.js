@@ -338,6 +338,21 @@ $(document).ready(function () {
                             }
                         },
 
+                        { 
+                            title: "Status", 
+                            data: "status_name",
+                            render: function(data, type, row) {
+                                // Split the engineer names into an array
+                                var Status = data.split(',');
+                                
+                                // Remove duplicate engineer names by converting the array to a Set
+                                var uniqueStatus = [...new Set(Status)];
+                                
+                                // Join the unique engineer names back into a single string
+                                return uniqueStatus.join(', ');
+                            }
+                        },
+
 
                     ];
                 }

@@ -185,31 +185,12 @@ class ReportController extends Controller
             }
         }
 
-        //     elseif ($projectCategory == 'Solution Center') {
-        //         $DigiknowEngr = tbl_activityReport::
-        //         leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
-        //         ->leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
-        //         ->select(
-        //             'ar_activityDate',
-        //             'ProductLine',
-        //             'engr_name'
-        //         )
-        //         ->orderByRaw('ar_activityDate DESC')
-        //         ->WHERE('ar_program', 2)
-        //         ->groupBy('ar_activityDate', 'ProductLine', 'engr_name');
-        //     }
-
-        //     // Execute the query
-        //     $DigiknowEngr = $DigiknowEngr->get();
-
-        //     return response()->json($DigiknowEngr);
-        // }
-
         elseif ($projectCategory == 'Solution Center') {
             $DigiknowEngr = tbl_activityReport::leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
                 ->leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
                 ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
                 ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
+                ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
 
                 ->select(
                     'ar_activityDate',
@@ -219,7 +200,8 @@ class ReportController extends Controller
                     'report_name',
                     'type_name',
                     'ar_resellers',
-                    'ar_endUser'
+                    'ar_endUser',
+                    'status_name'
                 )
                 ->orderByRaw('ar_activityDate DESC')
                 ->where('ar_program', 2)
@@ -235,6 +217,7 @@ class ReportController extends Controller
                 $ActivityType = $group->pluck('type_name')->implode(',');
                 $Reseller = $group->pluck('ar_resellers')->implode(',');
                 $EndUser = $group->pluck('ar_endUser')->implode(',');
+                $Status = $group->pluck('status_name')->implode(',');
 
                 return [
                     'ar_activityDate' => $group[0]->ar_activityDate,
@@ -245,6 +228,7 @@ class ReportController extends Controller
                     'type_name' => $ActivityType,
                     'ar_resellers' => $Reseller,
                     'ar_endUser' => $EndUser,
+                    'status_name' => $Status,
                 ];
             });
 
