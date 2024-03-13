@@ -353,6 +353,21 @@ $(document).ready(function () {
                             }
                         },
 
+                        { 
+                            title: "Venue", 
+                            data: "ar_venue",
+                            render: function(data, type, row) {
+                                // Split the engineer names into an array
+                                var Venue = data.split(',');
+                                
+                                // Remove duplicate engineer names by converting the array to a Set
+                                var uniqueVenue = [...new Set(Venue)];
+                                
+                                // Join the unique engineer names back into a single string
+                                return uniqueVenue.join(', ');
+                            }
+                        },
+
 
                     ];
                 }
