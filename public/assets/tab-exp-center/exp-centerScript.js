@@ -90,15 +90,15 @@ $(document).ready(function() {
         var endUserPhone = data[4];
         var endUserInternal = data[5];
         var activityTypeName = data[6];
-        var timeReported = data[7];
-        var timeExited = data[8];
-        var timeExpected = data[9];
+        var timeReported = data[7].trim();
+        var timeExited = data[8].trim();
+        var timeExpected = data[9].trim();
         var venue = data[10];
         var productCode = data[11];
         var custReqrments = data[12];
         var actDone = data[13];
         var agreements = data[14];
-        var startingDate = data[15];
+        var startingDate = data[15].trim();
         var reportValue = data[16];
         var statusValue = data[17];
         var pendingDetailsValue = data[18];
@@ -106,10 +106,14 @@ $(document).ready(function() {
         var requester = data[20];
         var instruction = data[21];
         var copyTo = data[22];
-        var dateFiled = data[23];
-        var dateNeeded = data[24];
+        var dateFiled = data[23].trim();
+        var dateNeeded = data[24].trim();
         var artakeStatus = data[25]
         var ar_activityTypeValue = data[26];
+        var ar_POCproductModel = data[27];
+        var ar_POCassetOrCode = data[28];
+        var ar_POCdateStart = data[29].trim();
+        var ar_POCdateEnd = data[30].trim();
 
 
 
@@ -143,6 +147,10 @@ $(document).ready(function() {
         $("#copyTo").val(copyTo);
         $("#dateFiled").val(dateFiled);
         $("#dateNeeded").val(dateNeeded);
+        $("#prodModel").val(ar_POCproductModel);
+        $("#assetCode").val(ar_POCassetOrCode);
+        $("#dateStart").val(ar_POCdateStart);
+        $("#dateEndPOC").val(ar_POCdateEnd);
         
         
         if (reportValue == 1 && statusValue == 1) {
