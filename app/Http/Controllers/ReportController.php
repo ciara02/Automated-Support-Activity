@@ -217,20 +217,22 @@ class ReportController extends Controller
                     'engr_name',
                     'ar_activity',
                     'report_name',
-                    'type_name'
+                    'type_name',
+                    'ar_resellers'
                 )
                 ->orderByRaw('ar_activityDate DESC')
                 ->where('ar_program', 2)
                 ->distinct()
                 ->get();
 
-            // Group the results by activity date and concatenate product lines and engineer names
+            // Group the results by activity date and concatenate 
             $activities = $DigiknowEngr->groupBy('ar_activityDate')->map(function ($group) {
                 $productLines = $group->pluck('ProductLine')->implode(', ');
                 $engineerNames = $group->pluck('engr_name')->implode(',');
                 $Activity = $group->pluck('ar_activity')->implode(',');
                 $Category = $group->pluck('report_name')->implode(',');
                 $ActivityType = $group->pluck('type_name')->implode(',');
+                $Reseller = $group->pluck('ar_resellers')->implode(',');
 
                 return [
                     'ar_activityDate' => $group[0]->ar_activityDate,
@@ -239,6 +241,7 @@ class ReportController extends Controller
                     'ar_activity' => $Activity,
                     'report_name' => $Category,
                     'type_name' => $ActivityType,
+                    'ar_resellers' => $Reseller,
                 ];
             });
 

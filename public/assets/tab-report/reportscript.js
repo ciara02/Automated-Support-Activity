@@ -307,6 +307,22 @@ $(document).ready(function () {
                             }
                         },
 
+                        
+                        { 
+                            title: "Reseller", 
+                            data: "ar_resellers",
+                            render: function(data, type, row) {
+                                // Split the engineer names into an array
+                                var Reseller = data.split(',');
+                                
+                                // Remove duplicate engineer names by converting the array to a Set
+                                var uniqueReseller = [...new Set(Reseller)];
+                                
+                                // Join the unique engineer names back into a single string
+                                return uniqueReseller.join(', ');
+                            }
+                        },
+
 
                     ];
                 }
