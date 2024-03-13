@@ -543,8 +543,7 @@
                                                             <div class="input-group-prepend">
                                                                 <div class="input-group-text">Title: </div>
                                                             </div>
-                                                            <input type="text" class="form-control"
-                                                                id="type1_Title">
+                                                            <input type="text" class="form-control" id="type1_Title">
                                                         </div>
                                                     </div>
 
@@ -553,103 +552,212 @@
                                                             <div class="input-group-prepend">
                                                                 <div class="input-group-text">Exam Name: </div>
                                                             </div>
-                                                            <input type="text" class="form-control"
-                                                                id="type1_Exam">
+                                                            <input type="text" class="form-control" id="type1_Exam">
                                                         </div>
                                                     </div>
                                                     <div class="w-100"></div>
-                                                    <div class="col-md-4 d-flex align-items-center gap-4 mb-3 custom-position">
-                                                        <label for="takeStatusDropdown" class="col-md-4">Take Status:</label>
+                                                    <div
+                                                        class="col-md-4 d-flex align-items-center gap-4 mb-3 custom-position">
+                                                        <label for="takeStatusDropdown" class="col-md-4">Take
+                                                            Status:</label>
                                                         <select class="form-select" id="takeStatusDropdown" disabled
-                                                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                                            style="width: 300px;" required name="takeStatusDropdown">
+                                                            data-bs-toggle="dropdown" aria-haspopup="true"
+                                                            aria-expanded="false" style="width: 300px;" required
+                                                            name="takeStatusDropdown">
                                                             <option value="take1">Take 1 </option>
                                                             <option value="take2">Take 2 </option>
                                                             <option value="ntTake">Nth Take</option>
                                                         </select>
                                                     </div>
 
-                                                    <div class="col-md-3 d-flex align-items-center gap-2 mb-3 custom-position">
+                                                    <div
+                                                        class="col-md-3 d-flex align-items-center gap-2 mb-3 custom-position">
                                                         <label for="scoreDropdown" class="me-2">Score:</label>
-                                                        <select class="form-select " id="scoreDropdown" data-bs-toggle="dropdown"
-                                                            disabled aria-haspopup="true" aria-expanded="false"
-                                                            style="width: 300px;" required name="type">
+                                                        <select class="form-select " id="scoreDropdown"
+                                                            data-bs-toggle="dropdown" disabled aria-haspopup="true"
+                                                            aria-expanded="false" style="width: 300px;" required
+                                                            name="type">
                                                             <option value="passed">Passed</option>
                                                             <option value="failed">Failed</option>
                                                         </select>
-        
+
                                                     </div>
-                                                    <div class="col-md-5 d-flex align-items-center gap-3 mb-3 custom-position">
+                                                    <div
+                                                        class="col-md-5 d-flex align-items-center gap-3 mb-3 custom-position">
                                                         <label for="examTypeDropdown" class="col-md-3">Exam Type:</label>
                                                         <select class="form-select " id="examTypeDropdown"
-                                                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                                            style="width: 300px;" required name="examTypeDropdown" disabled>
+                                                            data-bs-toggle="dropdown" aria-haspopup="true"
+                                                            aria-expanded="false" style="width: 300px;" required
+                                                            name="examTypeDropdown" disabled>
                                                             <option value="promTech">Prometric Technical Exam</option>
                                                             <option value="promSales">Prometric Sales Exam</option>
                                                             <option value="olTech">Online Technical Exam</option>
                                                             <option value="olSales">Online Sales Exam</option>
                                                         </select>
-        
+
                                                     </div>
                                                     <div class="col-md-5 d-flex align-items-center mb-3 custom-position">
                                                         <label for="incentiveStatusDropdown" class="col-md-5">Incentive
                                                             Status:</label>
                                                         <select class="form-select " id="incentiveStatusDropdown"
-                                                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                                            style="width: 300px;" required name="incentiveStatusDropdown"
-                                                            disabled>
+                                                            data-bs-toggle="dropdown" aria-haspopup="true"
+                                                            aria-expanded="false" style="width: 300px;" required
+                                                            name="incentiveStatusDropdown" disabled>
                                                             <option value="request">For HR Request</option>
                                                             <option value="collected">Collected</option>
                                                             <option value="noIncentive">No Incentive</option>
                                                         </select>
-        
+
                                                     </div>
-        
+
                                                     <div class="col-md-7 d-flex align-items-center mb-3 custom-position">
                                                         <label for="incentiveDetailsDropdown" class="col-md-3  ">Incentive
                                                             Details:</label>
                                                         <select class="form-select" id="incentiveDetailsDropdown" disabled
-                                                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                                            required name="incentiveDetailsDropdown">
-                                                            <option value="complex1">Preferred - Complex (1 exam track) => P5000
-                                                            </option>
-                                                            <option value="complex2">Preferred - Complex (2 or more exams track) =>
-                                                                P10000
-                                                            </option>
-                                                            <option value="simple1">Preferred - Simple (1 exam track) => P3000
-                                                            </option>
-                                                            <option value="simple2">Preferred - Simple (2 or more exams track) =>
+                                                            data-bs-toggle="dropdown" aria-haspopup="true"
+                                                            aria-expanded="false" required
+                                                            name="incentiveDetailsDropdown">
+                                                            <option value="complex1">Preferred - Complex (1 exam track) =>
                                                                 P5000
                                                             </option>
-                                                            <option value="suppComp1">Supplemental - Complex (1 exam track) =>
+                                                            <option value="complex2">Preferred - Complex (2 or more exams
+                                                                track) =>
+                                                                P10000
+                                                            </option>
+                                                            <option value="simple1">Preferred - Simple (1 exam track) =>
+                                                                P3000
+                                                            </option>
+                                                            <option value="simple2">Preferred - Simple (2 or more exams
+                                                                track) =>
+                                                                P5000
+                                                            </option>
+                                                            <option value="suppComp1">Supplemental - Complex (1 exam track)
+                                                                =>
                                                                 P2000
                                                             </option>
-                                                            <option value="suppComp2">Supplemental - Complex (2 or more exams
+                                                            <option value="suppComp2">Supplemental - Complex (2 or more
+                                                                exams
                                                                 track) => P3000
                                                             </option>
-                                                            <option value="suppSimp1">Supplemental - Simple (1 exam track) =>
+                                                            <option value="suppSimp1">Supplemental - Simple (1 exam track)
+                                                                =>
                                                                 P500
                                                             </option>
-                                                            <option value="suppSimp2">Supplemental - Simple (2 or more exams
+                                                            <option value="suppSimp2">Supplemental - Simple (2 or more
+                                                                exams
                                                                 track)
                                                                 =>
                                                                 P1000
                                                             </option>
                                                         </select>
-        
+
                                                     </div>
-        
+
                                                     <div class="col-md-5  align-items-center gap-2 mb-3 custom-position"
                                                         style="margin-top: 15px;">
                                                         <div class="input-group mb-2">
                                                             <div class="input-group-prepend">
                                                                 <div class="input-group-text">Incentive Amount:</div>
                                                             </div>
-                                                            <input type="text" class="form-control" id="amount" disabled>
+                                                            <input type="text" class="form-control" id="amount"
+                                                                disabled>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
+                                            <div class="row">
+                                                <div id="type2">
+                                                    <div class="card col-md-7 custom-position">
+                                                        <div class="card-body ">
+                                                            <div class="col align-items-center mb-2"
+                                                                style="margin-top: 15px;">
+                                                                <div class="input-group mb-3">
+                                                                    <div class="input-group-prepend">
+                                                                        <div class="input-group-text">Technology/ Product
+                                                                            Learned: </div>
+                                                                    </div>
+                                                                    <input type="text" class="form-control"
+                                                                        id="techProdLearned">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div id="type3">
+                                                    <div class="card custom-position">
+                                                        <div class="card-body row">
+                                                            <div class="col-md-7 align-items-center mb-2"
+                                                                style="margin-top: 15px;">
+                                                                <div class="input-group mb-3">
+                                                                    <div class="input-group-prepend">
+                                                                        <div class="input-group-text">Training Name: </div>
+                                                                    </div>
+                                                                    <input type="text" class="form-control"
+                                                                        id="trainingName">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-5 align-items-center mb-2"
+                                                                style="margin-top: 15px;">
+                                                                <div class="input-group mb-3">
+                                                                    <div class="input-group-prepend">
+                                                                        <div class="input-group-text"> Location: </div>
+                                                                    </div>
+                                                                    <input type="text" class="form-control"
+                                                                        id="location">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-7 align-items-center mb-2"
+                                                                style="margin-top: 15px;  font-weight: bold;">
+                                                                <div class="input-group mb-3">
+                                                                    <div class="input-group-prepend">
+                                                                        <div class="input-group-text">Speaker/s: </div>
+                                                                    </div>
+                                                                    <input type="text" class="form-control"
+                                                                        id="speaker">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-5 align-items-center mb-2 "
+                                                                style="margin-top: 15px;">
+                                                                <div class="form-control">
+                                                                    <label for="Attendees" class="form-label"
+                                                                        style="font-weight: bold;"> Attendees:</label>
+                                                                    <div class="col-lg-10" style="font-size: 17px;">
+                                                                        <div class="form-check form-check-inline">
+                                                                            <input class="form-check-input"
+                                                                                type="checkbox" value="1"
+                                                                                id="chbBPs" name="chbBPs">
+                                                                            <label class="form-check-label "
+                                                                                for="chbBPs">
+                                                                                BPs
+                                                                            </label>
+                                                                        </div>
+                                                                        <div class="form-check  form-check-inline">
+                                                                            <input class="form-check-input"
+                                                                                type="checkbox" value="1"
+                                                                                id="chbEUs" name="chbEUs">
+                                                                            <label class="form-check-label"
+                                                                                for="chbEUs">
+                                                                                EUs
+                                                                            </label>
+                                                                        </div>
+                                                                        <div class="form-check form-check-inline">
+                                                                            <input class="form-check-input"
+                                                                                type="checkbox" value="1"
+                                                                                id="chbMSI" name="chbMSI">
+                                                                            <label class="form-check-label"
+                                                                                for="chbMSI">
+                                                                                MSI
+                                                                            </label>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
                                         </div>
 
                                     </div>
