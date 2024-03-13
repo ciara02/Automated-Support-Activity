@@ -246,7 +246,32 @@ class ReportController extends Controller
             return response()->json($DigiknowEngr);
         }
 
-
+        elseif ($projectCategory == 'Solution Center per Product Line') {
+            $DigiknowEngr = tbl_activityReport::leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
+                ->leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
+                ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
+                ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
+                ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+                ->select(
+                    'ar_activityDate',
+                    'ProductLine',
+                    'engr_name',
+                    'ar_activity',
+                    'report_name',
+                    'type_name',
+                    'ar_resellers',
+                    'ar_endUser',
+                    'status_name',
+                    'ar_venue'
+                )
+                ->orderByRaw('ar_activityDate DESC')
+                ->where('ar_program', 2);
+        
+            if (!empty($startDate) && !empty($endDate)) {
+                $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
+            }
+        }
+        
         $DigiknowEngr = $DigiknowEngr->get();
 
         return response()->json($DigiknowEngr);
