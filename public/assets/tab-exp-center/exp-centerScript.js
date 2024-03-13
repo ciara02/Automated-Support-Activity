@@ -117,6 +117,10 @@ $(document).ready(function() {
         var ar_title = data[31];
         var ar_examName = data[32];
         var ar_score = data[33].trim();
+        var ar_examType = data[34].trim();
+        var incentiveStatus = data[35].trim();
+        var incentiveDetails = data[36].trim();
+        var amount = data[37].trim();
 
 
 
@@ -168,7 +172,7 @@ $(document).ready(function() {
             takesOption = "";
         }
         console.log("Mapped value:", takesOption);
-        $("#takeStatusDropdown").val(takesOption);
+        
         
 
         var scoreOption;
@@ -182,11 +186,87 @@ $(document).ready(function() {
             default:
                 scoreOption = "";
         }
+        
+
+        // exam Type
+        var examTypeOption;
+
+        switch (ar_examType) {
+            case "1":
+                examTypeOption = "promTech";
+                break;
+            case "2":
+                examTypeOption = "promSales";
+                break;
+            case "3":
+                examTypeOption = "olTech";
+                break;
+            case "4":
+                examTypeOption = "olSales";
+                break;
+            default:
+                examTypeOption = "";
+        }
+       
+
+        // Incentive
+         var optionValue;
+        switch (incentiveStatus) {
+            case "1":
+                optionValue = "request";
+                break;
+            case "2":
+                optionValue = "collected";
+                break;
+            case "3":
+                optionValue = "noIncentive";
+                break;
+            default:
+                optionValue = ""; // Handle unknown values
+                break;
+        }
+        var optionDetails;
+        switch (incentiveDetails) {
+            case "1":
+                optionDetails = "complex1";
+                break;
+            case "2":
+                optionDetails = "complex2";
+                break;
+            case "3":
+                optionDetails = "simple1";
+                break;
+            case "4":
+                optionDetails = "simple2";
+                break;
+            case "5":
+                optionDetails = "suppComp1";
+                break;
+            case "6":
+                optionDetails = "suppComp2";
+                break;
+            case "7":
+                optionDetails = "suppSimp1";
+                break;
+            case "8":
+                optionDetails = "suppSimp2";
+                break;
+            default:
+                optionDetails = "";
+        }
+
+        // amount
+        if (amount === "0") {
+            amount = "NA";
+        }
+
+        // dropdown result
+        $("#amount").val(amount);
+        $("#takeStatusDropdown").val(takesOption);
         $("#scoreDropdown").val(scoreOption);
-
-
-
-
+        $("#examTypeDropdown").val(examTypeOption);
+        $("#incentiveStatusDropdown").val(optionValue);
+        $("#incentiveDetailsDropdown").val(optionDetails);
 
         // condition for modal show 
         if (reportValue == 1 && statusValue == 1) {
