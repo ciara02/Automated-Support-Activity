@@ -292,6 +292,21 @@ $(document).ready(function () {
                             }
                         },
 
+                        { 
+                            title: "Activity Type", 
+                            data: "type_name",
+                            render: function(data, type, row) {
+                                // Split the engineer names into an array
+                                var ActivityType = data.split(',');
+                                
+                                // Remove duplicate engineer names by converting the array to a Set
+                                var uniqueActivityType = [...new Set(ActivityType)];
+                                
+                                // Join the unique engineer names back into a single string
+                                return uniqueActivityType.join(', ');
+                            }
+                        },
+
 
                     ];
                 }
