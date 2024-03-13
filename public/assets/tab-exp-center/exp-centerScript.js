@@ -31,10 +31,10 @@ $(document).ready(function() {
         $('.SRFirstPart').hide();
         $('.resellerField').hide();
         $("#addRemove").hide();
-        $("#pendingSD").hide();
         $("#attachment").hide();
         $("#NotSRFirstPart").hide();
         $("#pendingNotSR").hide();
+        $("#sendTo").hide();
         $("#clientCallTypePOC").hide();
         $('#type1').hide();
         $('#type2').hide();
@@ -324,7 +324,11 @@ $(document).ready(function() {
             console.log("First condition: reportValue = " + reportValue + ", statusValue = " + statusValue);
         } else if(reportValue == 7 ) { //For Skills Development
             $("#NotSRFirstPart").show();
-            $("#pendingSD").show();
+            $("#actSummaryHeader").hide();
+             $("#pendingNotSR").show();
+             $("#timeReported").hide();
+             $("#timeExited").hide();
+             $("#timeVenue").hide();
             $("#attachment").show();
             console.log("First condition: reportValue = " + reportValue + ", statusValue = " + statusValue);
         } else if(reportValue == 8) { //For Others
