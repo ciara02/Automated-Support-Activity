@@ -28,6 +28,7 @@ class ExperienceCenterController extends Controller
             'ar_examName',
             'ar_title',
             'ar_takeStatus',
+            'ar_score',
             'ar_activityType',
             'ar_incDetails',
             'ar_resellers_contact',
