@@ -297,6 +297,7 @@ $(document).ready(function() {
         } else if(reportValue == 1 && statusValue !=1){
             $(".SRFirstPart").show();
              $("#pendingNotSR").show();
+             $("#actSummaryHeader").show();
              $("#timeReported").show();
              $("#timeExited").show();
              $("#timeVenue").show();
@@ -309,6 +310,7 @@ $(document).ready(function() {
             }
             $("#NotSRFirstPart").show();
             $("#pendingNotSR").show();
+            $("#actSummaryHeader").show();
             $("#timeReported").show();
             $("#timeExited").show();
             $("#timeVenue").show();
@@ -321,6 +323,7 @@ $(document).ready(function() {
             }
             $("#NotSRFirstPart").show();
             $("#pendingNotSR").show();
+            $("#actSummaryHeader").show();
             $("#timeReported").show();
             $("#timeExited").show();
             $("#timeVenue").show();
@@ -339,6 +342,7 @@ $(document).ready(function() {
         } else if(reportValue == 8) { //For Others
             $("#NotSRFirstPart").show();
             $("#pendingNotSR").show();
+            $("#actSummaryHeader").show();
             $("#timeReported").show();
             $("#timeExited").show();
             $("#timeVenue").show();
