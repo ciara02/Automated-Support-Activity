@@ -164,7 +164,8 @@ class ReportController extends Controller
                 'ar_activityDate',
                 'ar_status',
                 'ar_project',
-                'status_name'
+                'status_name',
+                'ar_activity'
             )
             ->orderByRaw('YEAR(ar_activityDate) DESC')
             ->orderByRaw('MONTH(ar_activityDate) DESC')
