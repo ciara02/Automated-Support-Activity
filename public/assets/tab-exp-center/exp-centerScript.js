@@ -114,7 +114,9 @@ $(document).ready(function() {
         var ar_POCassetOrCode = data[28];
         var ar_POCdateStart = data[29].trim();
         var ar_POCdateEnd = data[30].trim();
-
+        var ar_title = data[31];
+        var ar_examName = data[32];
+        var ar_score = data[33].trim();
 
 
 
@@ -151,8 +153,42 @@ $(document).ready(function() {
         $("#assetCode").val(ar_POCassetOrCode);
         $("#dateStart").val(ar_POCdateStart);
         $("#dateEndPOC").val(ar_POCdateEnd);
+        $("#type1_Title").val(ar_title);
+        $("#type1_Exam").val(ar_examName);
+
+        // takestatus
+        var takesOption;
+        if (artakeStatus == 1) {
+            takesOption = "take1";
+        } else if (artakeStatus == "nth") {
+            takesOption = "ntTake";
+        } else if (parseInt(artakeStatus) > 1) {
+            takesOption = "take2";
+        } else {
+            takesOption = "";
+        }
+        console.log("Mapped value:", takesOption);
+        $("#takeStatusDropdown").val(takesOption);
         
-        
+
+        var scoreOption;
+        switch (ar_score) {
+            case "Passed":
+                scoreOption = "passed";
+                break;
+            case "Failed":
+                scoreOption = "failed";
+                break;
+            default:
+                scoreOption = "";
+        }
+        $("#scoreDropdown").val(scoreOption);
+
+
+
+
+
+        // condition for modal show 
         if (reportValue == 1 && statusValue == 1) {
             $(".SRFirstPart").show();
             $('.resellerField').show();
