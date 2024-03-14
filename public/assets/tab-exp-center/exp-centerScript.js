@@ -171,7 +171,18 @@ $(document).ready(function() {
         $("#location").val(ar_location);
         $("#speaker").val(ar_speakers);
 
-        
+        // attendees
+        if (ar_attendeesBPs === "1") {
+            document.getElementById("chbBPs").checked = true;
+        }
+            
+        if (ar_attendeesEUs === "1") {
+            document.getElementById("chbEUs").checked = true;
+        }
+            
+        if (ar_attendeesMSI === "1") {
+            document.getElementById("chbMSI").checked = true;
+        }
 
 
         // takestatus
