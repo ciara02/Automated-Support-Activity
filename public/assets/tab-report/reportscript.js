@@ -225,6 +225,46 @@ $(document).ready(function () {
                     ];
                 }
 
+                if (projectCategory === "Solution Center") {
+                    columns = [
+                       
+                        { title: "Activity Date", data: "ar_activityDate" },
+                        { 
+                            title: "Product Line", 
+                            data: "ProductLine",
+                            render: function(data, type, row) {
+                                console.log("Original Product Line: ", data);
+                                
+                                var productLines = data.split(',').map(function(item) {
+                                    return item.trim();
+                                });
+                                
+                                // Remove duplicate product lines by converting the array to a Set
+                                var uniqueProductLines = [...new Set(productLines)];
+                          
+                                // Join the unique product lines back into a single string
+                                return uniqueProductLines.join(', ');
+                            }
+                        },
+
+                        { 
+                            title: "Engineer Name", 
+                            data: "engr_name",
+                            render: function(data, type, row) {
+                                // Split the engineer names into an array
+                                var engineerNames = data.split(',');
+                                
+                                // Remove duplicate engineer names by converting the array to a Set
+                                var uniqueEngineerNames = [...new Set(engineerNames)];
+                                
+                                // Join the unique engineer names back into a single string
+                                return uniqueEngineerNames.join(', ');
+                            }
+                        }
+                    ];
+                }
+
+
                 $('#project-table').DataTable({
                     data: response,
                     columns: columns
