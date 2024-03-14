@@ -179,7 +179,7 @@ $(document).ready(function () {
                     ];
                 }
 
-                 if(projectCategory === "DigiKnow Per Engineer") {
+                if (projectCategory === "DigiKnow Per Engineer") {
                     columns = [
                         { title: "Engineer Name", data: "engr_name" },
                         { title: "Activity Date", data: "ar_activityDate" },
@@ -194,7 +194,7 @@ $(document).ready(function () {
                     ];
                 }
 
-                 if (projectCategory === "Ongoing Projects") {
+                if (projectCategory === "Ongoing Projects") {
                     columns = [
                         { title: "Project Name", data: "proj_name" },
                         { title: "Start Date", data: "proj_startDate" },
@@ -207,8 +207,8 @@ $(document).ready(function () {
                     ];
                 }
 
-                
-                 if (projectCategory === "Project Progress Report") {
+
+                if (projectCategory === "Project Progress Report") {
                     columns = [
                         { title: "Project Name", data: "proj_name" },
                         { title: "Activity Date", data: "ar_activityDate" },
@@ -225,144 +225,143 @@ $(document).ready(function () {
                     ];
                 }
 
-                 if (projectCategory === "Solution Center") {
+                if (projectCategory === "Solution Center") {
                     columns = [
-                       
+
                         { title: "Activity Date", data: "ar_activityDate" },
-                        { 
-                            title: "Product Line", 
+                        {
+                            title: "Product Line",
                             data: "ProductLine",
-                            render: function(data, type, row) {
-                                console.log("Original Product Line: ", data);
-                                
-                                var productLines = data.split(',').map(function(item) {
+                            render: function (data, type, row) {
+
+                                var productLines = data.split(',').map(function (item) {
                                     return item.trim();
                                 });
-                                
+
                                 // Remove duplicate product lines by converting the array to a Set
                                 var uniqueProductLines = [...new Set(productLines)];
-                          
+
                                 // Join the unique product lines back into a single string
                                 return uniqueProductLines.join(', ');
                             }
                         },
 
-                        { 
-                            title: "Engineer Name", 
+                        {
+                            title: "Engineer Name",
                             data: "engr_name",
-                            render: function(data, type, row) {
+                            render: function (data, type, row) {
                                 // Split the engineer names into an array
                                 var engineerNames = data.split(',');
-                                
+
                                 // Remove duplicate engineer names by converting the array to a Set
                                 var uniqueEngineerNames = [...new Set(engineerNames)];
-                                
+
                                 // Join the unique engineer names back into a single string
                                 return uniqueEngineerNames.join(', ');
                             }
                         },
 
-                        { 
-                            title: "Activity Details", 
+                        {
+                            title: "Activity Details",
                             data: "ar_activity",
-                            render: function(data, type, row) {
+                            render: function (data, type, row) {
                                 // Split the engineer names into an array
                                 var Activity = data.split(',');
-                                
+
                                 // Remove duplicate engineer names by converting the array to a Set
                                 var uniqueActivity = [...new Set(Activity)];
-                                
+
                                 // Join the unique engineer names back into a single string
                                 return uniqueActivity.join(', ');
                             }
                         },
 
-                        { 
-                            title: "Category", 
+                        {
+                            title: "Category",
                             data: "report_name",
-                            render: function(data, type, row) {
+                            render: function (data, type, row) {
                                 // Split the engineer names into an array
                                 var category = data.split(',');
-                                
+
                                 // Remove duplicate engineer names by converting the array to a Set
                                 var uniquecategory = [...new Set(category)];
-                                
+
                                 // Join the unique engineer names back into a single string
                                 return uniquecategory.join(', ');
                             }
                         },
 
-                        { 
-                            title: "Activity Type", 
+                        {
+                            title: "Activity Type",
                             data: "type_name",
-                            render: function(data, type, row) {
+                            render: function (data, type, row) {
                                 // Split the engineer names into an array
                                 var ActivityType = data.split(',');
-                                
+
                                 // Remove duplicate engineer names by converting the array to a Set
                                 var uniqueActivityType = [...new Set(ActivityType)];
-                                
+
                                 // Join the unique engineer names back into a single string
                                 return uniqueActivityType.join(', ');
                             }
                         },
 
-                        
-                        { 
-                            title: "Reseller", 
+
+                        {
+                            title: "Reseller",
                             data: "ar_resellers",
-                            render: function(data, type, row) {
+                            render: function (data, type, row) {
                                 // Split the engineer names into an array
                                 var Reseller = data.split(',');
-                                
+
                                 // Remove duplicate engineer names by converting the array to a Set
                                 var uniqueReseller = [...new Set(Reseller)];
-                                
+
                                 // Join the unique engineer names back into a single string
                                 return uniqueReseller.join(', ');
                             }
                         },
 
-                        { 
-                            title: "End User", 
+                        {
+                            title: "End User",
                             data: "ar_endUser",
-                            render: function(data, type, row) {
+                            render: function (data, type, row) {
                                 // Split the engineer names into an array
                                 var EndUser = data.split(',');
-                                
+
                                 // Remove duplicate engineer names by converting the array to a Set
                                 var uniqueEndUser = [...new Set(EndUser)];
-                                
+
                                 // Join the unique engineer names back into a single string
                                 return uniqueEndUser.join(', ');
                             }
                         },
 
-                        { 
-                            title: "Status", 
+                        {
+                            title: "Status",
                             data: "status_name",
-                            render: function(data, type, row) {
+                            render: function (data, type, row) {
                                 // Split the engineer names into an array
                                 var Status = data.split(',');
-                                
+
                                 // Remove duplicate engineer names by converting the array to a Set
                                 var uniqueStatus = [...new Set(Status)];
-                                
+
                                 // Join the unique engineer names back into a single string
                                 return uniqueStatus.join(', ');
                             }
                         },
 
-                        { 
-                            title: "Venue", 
+                        {
+                            title: "Venue",
                             data: "ar_venue",
-                            render: function(data, type, row) {
+                            render: function (data, type, row) {
                                 // Split the engineer names into an array
                                 var Venue = data.split(',');
-                                
+
                                 // Remove duplicate engineer names by converting the array to a Set
                                 var uniqueVenue = [...new Set(Venue)];
-                                
+
                                 // Join the unique engineer names back into a single string
                                 return uniqueVenue.join(', ');
                             }
@@ -372,14 +371,31 @@ $(document).ready(function () {
                     ];
                 }
 
+                        
+                if (projectCategory === "Solution Center per Product Line") {
+                    columns = [
+                       
+                        { title: "Activity Date", data: "ar_activityDate" },
+                        { title: "Product Line", data: "ProductLine" },
+                        { title: "Engineer Name", data: "engr_name" },
+                        { title: "Activity Details", data: "ar_activity" },
+                        { title: "Category", data: "report_name" },
+                        { title: "Activity Type", data: "type_name" },
+                        { title: "Reseller", data: "ar_resellers" },
+                        { title: "End User", data: "ar_endUser" },
+                        { title: "Status", data: "status_name" },
+                        { title: "Venue", data: "ar_venue" },
+                    ];
+                }
+
 
                 $('#project-table').DataTable(
                     {
-                    scrollX: true,
-                    data: response,
-                    columns: columns
-                });
-                
+                        scrollX: true,
+                        data: response,
+                        columns: columns
+                    });
+
 
             },
             error: function (xhr, status, error) {
