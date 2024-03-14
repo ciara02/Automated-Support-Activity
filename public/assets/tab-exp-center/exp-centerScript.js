@@ -31,10 +31,10 @@ $(document).ready(function() {
         $('.SRFirstPart').hide();
         $('.resellerField').hide();
         $("#addRemove").hide();
-        $("#pendingSD").hide();
         $("#attachment").hide();
         $("#NotSRFirstPart").hide();
         $("#pendingNotSR").hide();
+        $("#sendTo").hide();
         $("#clientCallTypePOC").hide();
         $('#type1').hide();
         $('#type2').hide();
@@ -138,17 +138,14 @@ $(document).ready(function() {
         $("#endUser_phone_email").val(endUserPhone);
         $("#endUserInternal").val(endUserInternal);
         $("#activity_Type").val(activityTypeName);
-        $("#activityType").val(activityTypeName);
         if(activityTypeName === ''){
             $("#activitytypeModalshow").hide();
         }
-        $("#pendingactivity_Type").val(activityTypeName);
         $("#timeReportedto_Client").val(timeReported);
         $("#timeExitedto_Client").val(timeExited);
         $("#timeExpectedby_Client").val(timeExpected);
         $("#venue").val(venue);
         $("#productCode").val(productCode);
-        $("#pendingproductCode").val(productCode);
         $("#customerRequirementsTextarea").val(custReqrments);
         $("#actDoneTextarea").val(actDone);
         $("#AgreementsTextarea").val(agreements);
@@ -300,6 +297,10 @@ $(document).ready(function() {
         } else if(reportValue == 1 && statusValue !=1){
             $(".SRFirstPart").show();
              $("#pendingNotSR").show();
+             $("#actSummaryHeader").show();
+             $("#timeReported").show();
+             $("#timeExited").show();
+             $("#timeVenue").show();
             $('.resellerField').show();
             $("#addRemove").show();
             $("#attachment").show();
@@ -309,7 +310,10 @@ $(document).ready(function() {
             }
             $("#NotSRFirstPart").show();
             $("#pendingNotSR").show();
-
+            $("#actSummaryHeader").show();
+            $("#timeReported").show();
+            $("#timeExited").show();
+            $("#timeVenue").show();
 
             console.log("First condition: reportValue = " + reportValue + ", statusValue = " + statusValue);
         } else if((reportValue == 2 || reportValue == 3 || reportValue == 4 || reportValue == 5 || reportValue == 6) && statusValue != 1) { //For remaining that NOT PENDING
@@ -319,17 +323,29 @@ $(document).ready(function() {
             }
             $("#NotSRFirstPart").show();
             $("#pendingNotSR").show();
+            $("#actSummaryHeader").show();
+            $("#timeReported").show();
+            $("#timeExited").show();
+            $("#timeVenue").show();
             $("#addRemove").show();
             $("#attachment").show();
             console.log("First condition: reportValue = " + reportValue + ", statusValue = " + statusValue);
         } else if(reportValue == 7 ) { //For Skills Development
             $("#NotSRFirstPart").show();
-            $("#pendingSD").show();
+            $("#actSummaryHeader").hide();
+             $("#pendingNotSR").show();
+             $("#timeReported").hide();
+             $("#timeExited").hide();
+             $("#timeVenue").hide();
             $("#attachment").show();
             console.log("First condition: reportValue = " + reportValue + ", statusValue = " + statusValue);
         } else if(reportValue == 8) { //For Others
             $("#NotSRFirstPart").show();
             $("#pendingNotSR").show();
+            $("#actSummaryHeader").show();
+            $("#timeReported").show();
+            $("#timeExited").show();
+            $("#timeVenue").show();
             $("#attachment").show();
         }
         
