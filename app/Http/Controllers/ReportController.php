@@ -106,14 +106,15 @@ class ReportController extends Controller
         $startDate = $request->input('startDate');
         $endDate = $request->input('endDate');
         $projectCategory = $request->input('projectCategory');
-
-        if ($projectCategory == 'DigiKnow Per Product Line' && $projectCategory == 'DigiKnow Per Engineer') {
+        
+        if ($projectCategory == 'DigiKnow Per Product Line' || $projectCategory == 'DigiKnow Per Engineer') {
 
         $DigiknowEngr = tbl_activityReport::join('tbl_engineers','tbl_activityReport.ar_id','=','tbl_engineers.engr_ar_id')
             ->join('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
             ->join('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
             ->join('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
             ->join('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+            ->join('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
             ->select(
                 'engr_name',
                 'ar_activityDate',
@@ -124,7 +125,11 @@ class ReportController extends Controller
                 'ar_resellers',
                 'ar_endUser',
                 'status_name',
-                'ar_venue'
+                'ar_venue',
+                'ar_status',
+                'ar_timeReported',
+                'ar_timeExited',
+
             )
            ->where('ar_activityType', 43);
 
@@ -150,6 +155,21 @@ class ReportController extends Controller
             if (!empty($startDate) && !empty($endDate)) {
                 $DigiknowEngr = $DigiknowEngr->whereBetween('proj_endDate', [$startDate, $endDate]);
                 }  
+        }
+
+        elseif ($projectCategory == 'Project Progress Report') {
+            $DigiknowEngr = tbl_activityReport::
+            join('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+            ->select(
+                'ar_activityDate',
+                'ar_status',
+                'ar_project',
+                'status_name'
+            )
+            ->orderByRaw('YEAR(ar_activityDate) DESC')
+            ->orderByRaw('MONTH(ar_activityDate) DESC')
+            ->orderByRaw('DAY(ar_activityDate) DESC')
+            ->take(100);
         }
 
         // Execute the query

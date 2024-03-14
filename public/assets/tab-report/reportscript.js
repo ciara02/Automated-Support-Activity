@@ -207,6 +207,14 @@ $(document).ready(function () {
                     ];
                 }
 
+                
+                if (projectCategory === "Project Progress Report") {
+                    columns = [
+                        { title: "Activity Date", data: "ar_activityDate" },
+                        { title: "Status", data: "status_name" },
+                    ];
+                }
+
                 $('#project-table').DataTable({
                     data: response,
                     columns: columns
