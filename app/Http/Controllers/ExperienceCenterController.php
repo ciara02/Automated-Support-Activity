@@ -54,8 +54,14 @@ class ExperienceCenterController extends Controller
             'ar_POCproductModel',
             'ar_POCassetOrCode',
             'ar_POCdateStart',
-            'ar_POCdateEnd'
-
+            'ar_POCdateEnd',
+            'ar_prodLearned',
+            'ar_trainingName',
+            'ar_location',
+            'ar_speakers',
+            'ar_attendeesBPs',
+            'ar_attendeesEUs',
+            'ar_attendeesMSI'
 
         )
             ->where('ar_program', 2)

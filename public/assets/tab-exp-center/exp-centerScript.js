@@ -121,9 +121,16 @@ $(document).ready(function() {
         var incentiveStatus = data[35].trim();
         var incentiveDetails = data[36].trim();
         var amount = data[37].trim();
+        var ar_prodLearned = data[38].trim();
+        var ar_trainingName = data[39].trim();
+        var ar_location = data[40].trim();
+        var ar_speakers = data[41].trim();
+        var ar_attendeesBPs = data[42].trim();
+        var ar_attendeesEUs = data[43].trim();
+        var ar_attendeesMSI = data[44].trim();
 
 
-
+        //input results
         $("#resellers_contact").val(reseller_Contact);
         $("#endUser_contact").val(endUser);
         $("#endUser_Location").val(endUserLoc);
@@ -159,6 +166,13 @@ $(document).ready(function() {
         $("#dateEndPOC").val(ar_POCdateEnd);
         $("#type1_Title").val(ar_title);
         $("#type1_Exam").val(ar_examName);
+        $("#techProdLearned").val(ar_prodLearned);
+        $("#trainingName").val(ar_trainingName);
+        $("#location").val(ar_location);
+        $("#speaker").val(ar_speakers);
+
+        
+
 
         // takestatus
         var takesOption;
