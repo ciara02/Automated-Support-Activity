@@ -163,6 +163,7 @@ class ReportController extends Controller
             ->leftjoin('tbl_time_list as reported_time', 'tbl_activityReport.ar_timeReported', '=', 'reported_time.key_id')
             ->leftjoin('tbl_time_list as exited_time', 'tbl_activityReport.ar_timeExited', '=', 'exited_time.key_id')
             ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
+            ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
             ->select(
                 'ar_activityDate',
                 'ar_status',
@@ -171,7 +172,8 @@ class ReportController extends Controller
                 'ar_activity',
                 'reported_time.key_time as reported_key_time',
                 'exited_time.key_time as exited_key_time',
-                'report_name'
+                'report_name',
+                'type_name'
             )
             ->orderByRaw('YEAR(ar_activityDate) DESC')
             ->orderByRaw('MONTH(ar_activityDate) DESC')
