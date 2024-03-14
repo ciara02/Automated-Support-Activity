@@ -217,6 +217,10 @@ $(document).ready(function () {
                         { title: "Date To", data: "exited_key_time" },
                         { title: "Category", data: "report_name" },
                         { title: "Activity Type", data: "type_name" },
+                        { title: "Product Line", data: "ar_productLine" },
+                        { title: "Resellers", data: "ar_resellers" },
+                        { title: "End User", data: "ar_endUser" },
+                        { title: "Venue", data: "ar_venue" },
                     ];
                 }
 
