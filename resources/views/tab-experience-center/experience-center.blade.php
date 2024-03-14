@@ -422,14 +422,59 @@
                                                             </div>
                                                         </div>
                                                     </div>
+                                                    <div class ="card" id="clientCallTypePOC">
+                                                        <div class="card-body">
+                                                            <div class="row">
+                                                                <div class="col align-items-center mb-2"
+                                                                    style="margin-top: 15px;">
+                                                                    <div class="input-group mb-3">
+                                                                        <div class="input-group-prepend">
+                                                                            <div class="input-group-text">Product Model: </div>
+                                                                        </div>
+                                                                        <input type="text" class="form-control"
+                                                                            id="prodModel">
+                                                                    </div>
+    
+                                                                    <div class="input-group mb-3">
+                                                                        <div class="input-group-prepend">
+                                                                            <div class="input-group-text">Asset or Code: </div>
+                                                                        </div>
+                                                                        <input type="text" class="form-control"
+                                                                            id="assetCode">
+                                                                    </div>
+    
+                                                                </div>
+    
+                                                                <div class="col align-items-center mb-2"
+                                                                    style="margin-top: 15px;">
+                                                                    <div class="input-group mb-3">
+                                                                        <div class="input-group-prepend">
+                                                                            <div class="input-group-text">Date Start:</div>
+                                                                        </div>
+                                                                        <input type="date" class="form-control"
+                                                                            id="dateStart" value="">
+                                                                    </div>
+    
+                                                                    <div class="input-group mb-2">
+                                                                        <div class="input-group-prepend">
+                                                                            <div class="input-group-text">Date End:</div>
+                                                                        </div>
+                                                                        <input type="date" class="form-control"
+                                                                            id="dateEnd" value="">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        
+
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+
+                                    {{-- Pending SD --}}
                                     <div class="card custom-position" id="pendingSD">
-                                        <div class="card-header custom-bg">
-                                            Activity Summary Report
-                                        </div>
                                         <div class="card-body ">
                                             <div class="row">
                                                 <div class="col-md-4  align-items-center gap-2 mb-2"
@@ -643,7 +688,7 @@
                         <button type="button" class="btn btn-warning">Clone</button>
 
                     </div>
-                    <div class="modal-footer">
+                    <div class="modal-footer custom-position">
                         <p class="text-center">
                             © 2018 Copyright MSI-ECS Phils. All rights reserved.
                         </p>
