@@ -211,7 +211,8 @@ class ReportController extends Controller
                 ->select(
                     'ar_activityDate',
                     'ProductLine',
-                    'engr_name'
+                    'engr_name',
+                    'ar_activity'
                 )
                 ->orderByRaw('ar_activityDate DESC')
                 ->where('ar_program', 2)
@@ -222,11 +223,13 @@ class ReportController extends Controller
             $activities = $DigiknowEngr->groupBy('ar_activityDate')->map(function ($group) {
                 $productLines = $group->pluck('ProductLine')->implode(', ');
                 $engineerNames = $group->pluck('engr_name')->implode(',');
+                $Activity = $group->pluck('ar_activity')->implode(',');
 
                 return [
                     'ar_activityDate' => $group[0]->ar_activityDate,
                     'ProductLine' => $productLines,
                     'engr_name' => $engineerNames,
+                    'ar_activity' => $Activity,
                 ];
             });
 
