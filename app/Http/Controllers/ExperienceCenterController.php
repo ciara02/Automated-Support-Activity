@@ -46,7 +46,12 @@ class ExperienceCenterController extends Controller
             'ar_date_filed',
             'ar_date_needed',
             'ar_instruction',
-            'ar_sendCopyTo'
+            'ar_sendCopyTo',
+            'ar_POCproductModel',
+            'ar_POCassetOrCode',
+            'ar_POCdateStart',
+            'ar_POCdateEnd'
+
 
         )
             ->where('ar_program', 2)
