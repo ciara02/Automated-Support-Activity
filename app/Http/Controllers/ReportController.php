@@ -159,12 +159,14 @@ class ReportController extends Controller
 
         elseif ($projectCategory == 'Project Progress Report') {
             $DigiknowEngr = tbl_activityReport::
-            leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+             leftjoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
+            ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
             ->leftjoin('tbl_time_list as reported_time', 'tbl_activityReport.ar_timeReported', '=', 'reported_time.key_id')
             ->leftjoin('tbl_time_list as exited_time', 'tbl_activityReport.ar_timeExited', '=', 'exited_time.key_id')
             ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
             ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
             ->select(
+                'proj_name',
                 'ar_activityDate',
                 'ar_status',
                 'ar_project',
@@ -181,8 +183,11 @@ class ReportController extends Controller
             )
             ->orderByRaw('YEAR(ar_activityDate) DESC')
             ->orderByRaw('MONTH(ar_activityDate) DESC')
-            ->orderByRaw('DAY(ar_activityDate) DESC')
-            ->take(100);
+            ->orderByRaw('DAY(ar_activityDate) DESC');
+
+            if (!empty($startDate) && !empty($endDate)) {
+                $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
+                }  
         }
 
         // Execute the query
