@@ -179,7 +179,7 @@ $(document).ready(function () {
                     ];
                 }
 
-                if (projectCategory === "DigiKnow Per Engineer") {
+                 if(projectCategory === "DigiKnow Per Engineer") {
                     columns = [
                         { title: "Engineer Name", data: "engr_name" },
                         { title: "Activity Date", data: "ar_activityDate" },
@@ -194,7 +194,7 @@ $(document).ready(function () {
                     ];
                 }
 
-                if (projectCategory === "Ongoing Projects") {
+                 if (projectCategory === "Ongoing Projects") {
                     columns = [
                         { title: "Project Name", data: "proj_name" },
                         { title: "Start Date", data: "proj_startDate" },
@@ -208,7 +208,7 @@ $(document).ready(function () {
                 }
 
                 
-                if (projectCategory === "Project Progress Report") {
+                 if (projectCategory === "Project Progress Report") {
                     columns = [
                         { title: "Project Name", data: "proj_name" },
                         { title: "Activity Date", data: "ar_activityDate" },
@@ -225,7 +225,7 @@ $(document).ready(function () {
                     ];
                 }
 
-                if (projectCategory === "Solution Center") {
+                 if (projectCategory === "Solution Center") {
                     columns = [
                        
                         { title: "Activity Date", data: "ar_activityDate" },
@@ -373,10 +373,13 @@ $(document).ready(function () {
                 }
 
 
-                $('#project-table').DataTable({
+                $('#project-table').DataTable(
+                    {
+                    scrollX: true,
                     data: response,
                     columns: columns
                 });
+                
 
             },
             error: function (xhr, status, error) {

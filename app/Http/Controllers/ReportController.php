@@ -109,12 +109,13 @@ class ReportController extends Controller
 
         if ($projectCategory == 'DigiKnow Per Product Line' || $projectCategory == 'DigiKnow Per Engineer') {
 
-            $DigiknowEngr = tbl_activityReport::join('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
-                ->join('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
-                ->join('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
-                ->join('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
-                ->join('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
-                ->join('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
+
+            $DigiknowEngr = tbl_activityReport::leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
+                ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
+                ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
+                ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
+                ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+                ->leftjoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
                 ->select(
                     'engr_name',
                     'ar_activityDate',
@@ -129,7 +130,6 @@ class ReportController extends Controller
                     'ar_status',
                     'ar_timeReported',
                     'ar_timeExited',
-
                 )
                 ->where('ar_activityType', 43);
 
@@ -209,8 +209,13 @@ class ReportController extends Controller
                 ->distinct()
                 ->get();
 
+                
+            if (!empty($startDate) && !empty($endDate)) {
+                $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
+            }
+
             // Group the results by activity date and concatenate 
-            $activities = $DigiknowEngr->groupBy('ar_activityDate')->map(function ($group) {
+            $DigiknowEngr = $DigiknowEngr->groupBy('ar_activityDate')->map(function ($group) {
                 $productLines = $group->pluck('ProductLine')->implode(', ');
                 $engineerNames = $group->pluck('engr_name')->implode(',');
                 $Activity = $group->pluck('ar_activity')->implode(',');
@@ -235,10 +240,16 @@ class ReportController extends Controller
                 ];
             });
 
-            // If you want to convert it back to an array
-            $activities = $activities->values()->toArray();
+    
+            $DigiknowEngr = $DigiknowEngr->values()->toArray();
 
-            return response()->json($activities);
+            return response()->json($DigiknowEngr);
         }
+
+
+        $DigiknowEngr = $DigiknowEngr->get();
+
+        return response()->json($DigiknowEngr);
+
     }
 }
