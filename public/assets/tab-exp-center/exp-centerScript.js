@@ -50,9 +50,11 @@ $(document).ready(function() {
 
         var refNoValue = row.find(refNoClass).text().trim();
         $("#refNo").text("Reference No: " + refNoValue);
+        $("#referenceNo").val(refNoValue);
 
         var activityValue = row.find(activityClass).text().trim();
         $("#activityTitle").val(activityValue);
+       $('#activityName').val(activityValue);
 
         var resellerValue = row.find(resellerClass).text().trim();
         $("#resellers").val(resellerValue);
@@ -97,6 +99,13 @@ $(document).ready(function() {
         var statusValue = data[17];
         var pendingDetailsValue = data[18];
         var pendingOwnerValue = data[19];
+        var requester = data[20];
+        var instruction = data[21];
+        var copyTo = data[22];
+        var dateFiled = data[23];
+        var dateNeeded = data[23];
+
+
 
         $("#resellers_contact").val(reseller_Contact);
         $("#endUser_contact").val(endUser);
@@ -105,6 +114,10 @@ $(document).ready(function() {
         $("#endUser_phone_email").val(endUserPhone);
         $("#endUserInternal").val(endUserInternal);
         $("#activity_Type").val(activityType);
+        $("#activityType").val(activityType);
+        if(activityType === ''){
+            $("#activitytypeModalshow").hide();
+        }
         $("#pendingactivity_Type").val(activityType);
         $("#timeReportedto_Client").val(timeReported);
         $("#timeExitedto_Client").val(timeExited);
@@ -118,7 +131,11 @@ $(document).ready(function() {
         $("#startingDate").val(startingDate);
         $("#detailsActionPlan").val(pendingDetailsValue);
         $("#ownerActionPlan").val(pendingOwnerValue);
-
+        $("#Requester").val(requester);
+        $("#specialInstruction").val(instruction);
+        $("#copyTo").val(copyTo);
+        $("#dateFiled").val(dateFiled);
+        $("#dateNeeded").val(dateNeeded);
         
         
         if (reportValue == 1 && statusValue == 1) {
@@ -126,7 +143,7 @@ $(document).ready(function() {
             $('.resellerField').show();
         } else if(reportValue == 1 && statusValue !=1){
             $(".SRFirstPart").show();
-             $("#pendingSD").show();
+             $("#pendingNotSR").show();
             $('.resellerField').show();
             $("#addRemove").show();
             $("#attachment").show();
