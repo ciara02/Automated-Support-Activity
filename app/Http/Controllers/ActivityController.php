@@ -190,7 +190,7 @@ class ActivityController extends Controller
             $act_report = $act_report->whereHas('act_reportEngr', function ($query) use ($engineersArray) {
                 $query->whereIn('engr_name', $engineersArray);
             });
-        }        
+        }
 
         // Filter by date range if provided
         if ($dateFrom !== "null" && $dateTo !== "null") {
@@ -209,15 +209,21 @@ class ActivityController extends Controller
 
     public function ActCompletionAcceptanceIndex()
     {
-
         return view('tab-activity.act-completion-accept');
     }
 
     public function getSearch(Request $request)
     {
+        $reports = $this->fetchReports($request);
+        return view('tab-activity.act-completion-accept', compact('reports'));
+    }
+
+    // This holds a common/reusable query for this page. (used in index and report page)
+    public function fetchReports(Request $request)
+    {
         $dateFrom = $request->input('StartDate');
         $dateTo = $request->input('EndDate');
-        $engineers = $request->input('engineers');
+        $engineers = (array) $request->input('engineers'); // Ensure engineers is always an array
 
         $reports = tbl_activityReport::with(
             'ActCompletionEngr',
@@ -263,7 +269,8 @@ class ActivityController extends Controller
             $report->ActCompletionStatus->aa_status = $this->convertStatusToString($report->ActCompletionStatus->aa_status);
         }
 
-        return view('tab-activity.act-completion-accept', compact('reports'));
+        // Return variable instead of page view
+        return $reports;
     }
 
     private function convertStatusToString($statusCode)
@@ -292,6 +299,10 @@ class ActivityController extends Controller
             ->first();
     
         return response()->json($getAr_Id);
-
+    }
+    public function actCmpltAcptPrint(Request $request)
+    {
+        $reports = $this->fetchReports($request);
+        return view('tab-activity.act-completion-accept-print', compact('reports'));
     }
 }
