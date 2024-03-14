@@ -207,7 +207,7 @@ class tbl_activityReport extends Model
         return $this->hasMany(tbl_participants::class, 'ar_id', 'ar_id');
     }
     public function actionPlan_ExpCenter(){
-        return $this->belongsTo(tbl_actionPlan::class, 'ar_id', 'PlanId');
+        return $this->belongsTo(tbl_actionPlan::class, 'ar_id', 'ar_id');
     }
 
     // DigiKnow Per Engineer
