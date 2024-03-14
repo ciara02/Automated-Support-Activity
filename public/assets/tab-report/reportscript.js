@@ -323,6 +323,21 @@ $(document).ready(function () {
                             }
                         },
 
+                        { 
+                            title: "End User", 
+                            data: "ar_endUser",
+                            render: function(data, type, row) {
+                                // Split the engineer names into an array
+                                var EndUser = data.split(',');
+                                
+                                // Remove duplicate engineer names by converting the array to a Set
+                                var uniqueEndUser = [...new Set(EndUser)];
+                                
+                                // Join the unique engineer names back into a single string
+                                return uniqueEndUser.join(', ');
+                            }
+                        },
+
 
                     ];
                 }

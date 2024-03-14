@@ -218,7 +218,8 @@ class ReportController extends Controller
                     'ar_activity',
                     'report_name',
                     'type_name',
-                    'ar_resellers'
+                    'ar_resellers',
+                    'ar_endUser'
                 )
                 ->orderByRaw('ar_activityDate DESC')
                 ->where('ar_program', 2)
@@ -233,6 +234,7 @@ class ReportController extends Controller
                 $Category = $group->pluck('report_name')->implode(',');
                 $ActivityType = $group->pluck('type_name')->implode(',');
                 $Reseller = $group->pluck('ar_resellers')->implode(',');
+                $EndUser = $group->pluck('ar_endUser')->implode(',');
 
                 return [
                     'ar_activityDate' => $group[0]->ar_activityDate,
@@ -242,6 +244,7 @@ class ReportController extends Controller
                     'report_name' => $Category,
                     'type_name' => $ActivityType,
                     'ar_resellers' => $Reseller,
+                    'ar_endUser' => $EndUser,
                 ];
             });
 
