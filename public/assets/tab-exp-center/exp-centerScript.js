@@ -35,6 +35,10 @@ $(document).ready(function() {
         $("#attachment").hide();
         $("#NotSRFirstPart").hide();
         $("#pendingNotSR").hide();
+        $("#clientCallTypePOC").hide();
+        $('#type1').hide();
+        $('#type2').hide();
+        $('#type3').hide();
         
         
 
@@ -85,7 +89,7 @@ $(document).ready(function() {
         var resellerPhone = data[3];
         var endUserPhone = data[4];
         var endUserInternal = data[5];
-        var activityType = data[6];
+        var activityTypeName = data[6];
         var timeReported = data[7];
         var timeExited = data[8];
         var timeExpected = data[9];
@@ -103,7 +107,10 @@ $(document).ready(function() {
         var instruction = data[21];
         var copyTo = data[22];
         var dateFiled = data[23];
-        var dateNeeded = data[23];
+        var dateNeeded = data[24];
+        var artakeStatus = data[25]
+        var ar_activityTypeValue = data[26];
+
 
 
 
@@ -113,12 +120,12 @@ $(document).ready(function() {
         $("#reseller_phone_email").val(resellerPhone);
         $("#endUser_phone_email").val(endUserPhone);
         $("#endUserInternal").val(endUserInternal);
-        $("#activity_Type").val(activityType);
-        $("#activityType").val(activityType);
-        if(activityType === ''){
+        $("#activity_Type").val(activityTypeName);
+        $("#activityType").val(activityTypeName);
+        if(activityTypeName === ''){
             $("#activitytypeModalshow").hide();
         }
-        $("#pendingactivity_Type").val(activityType);
+        $("#pendingactivity_Type").val(activityTypeName);
         $("#timeReportedto_Client").val(timeReported);
         $("#timeExitedto_Client").val(timeExited);
         $("#timeExpectedby_Client").val(timeExpected);
@@ -176,7 +183,19 @@ $(document).ready(function() {
             $("#pendingNotSR").show();
             $("#attachment").show();
         }
+        
+        if(reportValue == 3 && ar_activityTypeValue == 9) {
+            $("#clientCallTypePOC").show(); 
+            console.log("First condition: reportValue = " + reportValue + ", activityType = " + ar_activityTypeValue);
+        }
 
+        if(ar_activityTypeValue == 33 || ar_activityTypeValue == 34) {
+            $('#type1').show();
+        } else if(ar_activityTypeValue == 35) {
+            $('#type2').show();
+        } else if(ar_activityTypeValue >= 36 && ar_activityTypeValue <= 42) {
+            $('#type3').show();
+        }
     });
 });
 

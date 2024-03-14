@@ -32,7 +32,7 @@
                             @foreach ($experience as $exp)
                                 <tr class="clickable-row" data-toggle="modal" data-target="#experienceModal"
                                     data-refNo="{{ $exp->ar_resellers_contact . '|' . $exp->ar_endUser_contact . '|' . $exp->ar_endUser_loc . '|' . $exp->ar_resellers_phoneEmail . '|' . $exp->ar_endUser_phoneEmail . '|' . $exp->ar_endUser . '|' . optional($exp->activity_report_ExpCenter)->type_name . '|' . optional($exp->timeReported_ExpCenter)->key_time . '|' . optional($exp->timeExited_ExpCenter)->key_time . '|' . optional($exp->timeExpected_ExpCenter)->key_time . '|' . $exp->ar_venue . '|' . implode(', ', $exp->productCodes) . '|' . $exp->ar_custRequirements . '|' . $exp->ar_activityDone . '|' . $exp->ar_agreements . '|' . optional($exp->actionPlan_ExpCenter)->PlanTargetDate . '|' . $exp->ar_report . '|' . $exp->ar_status . '|' . optional($exp->actionPlan_ExpCenter)->PlanDetails . '|' . optional($exp->actionPlan_ExpCenter)->PlanOwner . '|' . $exp->ar_requester . '|' . $exp->ar_instruction . '|' . $exp->ar_sendCopyTo . '|' . $exp->ar_date_filed . '|' . $exp->ar_date_needed 
-                                     . '|' . $exp->ar_takeStatus}}" >
+                                     . '|' . $exp->ar_takeStatus . '|' . $exp->ar_activityType}} " >
                                     <td class="program_ExpCenter">
                                         {{ optional($exp->program_ExpCenter)->program_name }}</td>
                                     <td class="ar_activityDate">{{ $exp->ar_activityDate }}</td>
