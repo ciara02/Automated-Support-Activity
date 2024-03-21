@@ -71,3 +71,13 @@
 textarea::placeholder {
     font-style: italic;
 }
+
+.select2-search__field {
+    display: none !important;
+}
+
+.select2-selection__choice__remove {
+    background-color: transparent; /* Make the background transparent */
+    border: none; /* Remove the border */
+    cursor: pointer; /* Change cursor to pointer on hover */
+}
