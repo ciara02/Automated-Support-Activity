@@ -12,11 +12,17 @@ use App\Http\Controllers\CertificationController;
 use App\Http\Controllers\MandaysController;
 use App\Http\Controllers\ExperienceCenterController;
 
+//Log Out
+Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout');
+
+Route::group(['middleware'=>['AuthExisted']], function(){
 Route::get('/', [AzureController::class, 'login'])->name('login.page');
 Route::get('/azure', [AzureController::class, 'handleRedirect'])->name('azure-auth');
 Route::get('login/azure/callback', [AzureController::class, 'handleCallBack'])->name('azure.login');
-Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout');
+});
 
+
+Route::group(['middleware'=>['AuthCheck']], function(){
 // ACTIVITY REPORT
 Route::get('/tab-activity', [ActivityController::class, 'index'])->name('tab-activity.index');
 Route::get('/tab-activity/index/search', [ActivityController::class, 'search'])->name('tab-activity.search');
@@ -24,8 +30,6 @@ Route::get('/tab-activity/create-activity', [ActivityController::class, 'createA
 Route::get('/tab-activity/create-activity/getProjectName', [ActivityController::class, 'getProjectName'])->name('tab-activity.getProjectName');
 Route::get('/tab-activity/create-activity/getEngineers', [ActivityController::class, 'getEngineers']);
 Route::get('/tab-activity/create-activity/getTime', [ActivityController::class, 'getTime']);
-// Route::get('/tab-activity/print/{engineername?}', [ActivityController::class, 'print'])->name('tab-activity.print');
-// Route::get('/tab-activity/print/{dateFrom?}/{dateTo?}/{engineers?}', [ActivityController::class, 'print'])->name('tab-activity.print');
 Route::get('tab-activity/print', [ActivityController::class, 'print']);
 
 // ACTIVITY COMPLETION ACCEPTANCE
@@ -76,9 +80,10 @@ Route::get('/tab-manday/search', [MandaysController::class, 'getTotalMandays'])-
 
 // Certification
 Route::get('/tab-certifications/certifications', [CertificationController::class, 'index'])->name('tab-certifications.certification');
-// Route::get('/tab-certifications/print', [CertificationController::class, 'print'])->name('tab-certifications.print');
 Route::get('/tab-certifications/print/{columnOrder?}', [CertificationController::class, 'print'])->name('tab-certifications.print');
 
 //Experience Center
 Route::get('/tab-experience-center/experience-center', [ExperienceCenterController::class, 'dashboard'])->name('tab-experience-center.experience-center');
 Route::post('/tab-experience-center/getParticipantsName', [ExperienceCenterController::class, 'participantsName']);
+
+});
