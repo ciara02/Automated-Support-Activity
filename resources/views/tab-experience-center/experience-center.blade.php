@@ -879,11 +879,41 @@
                 </button>
                   </div>
                   <div class="modal-body">
-                   ..
+                    <div class="col align-items-center gap-2 mb-2">
+                            <div class="input-group mb-4">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">To:</div>
+                                </div>
+                                <input type="text" class="form-control" id="sendToEmail" style="font-style: italic;" placeholder="Required" required title="This field is required">
+                            </div>
+                            <div class="input-group mb-4">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">CC:</div>
+                                </div>
+                                <input type="text" class="form-control" id="sendCC" style="font-style: italic;" placeholder="Optional">
+                            </div>
+                            <div class="input-group mb-4">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">BCC:</div>
+                                </div>
+                                <input type="text" class="form-control" id="sendBCC" style="font-style: italic;" placeholder="Optional">
+                            </div>
+                            <div class="input-group mb-4">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">Subject:</div>
+                                </div>
+                                <input type="text" class="form-control" id="sendSubject" style="font-style: italic;" placeholder="Subject of the email">
+                            </div>
+
+                            <div class="form-group">                                 
+                                <label for="messageTextarea">Message:</label>
+                                <textarea class="form-control" id="messageTextarea" rows="3" ></textarea>
+                            </div>
+                    </div>
                   </div>
                   <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary">Save changes</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Send</button>
                   </div>
                 </div>
                 </div>
