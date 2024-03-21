@@ -53,9 +53,10 @@
                 </table>
             </div>
         </div>
-        <!-- Modal -->
+
+        <!-- Experience Modal -->
         <div class="modal fade" id="experienceModal" tabindex="-1" role="dialog" aria-labelledby="experienceModal"
-            aria-hidden="true">
+            aria-hidden="true" >
             <div class="modal-dialog  modal-xl" role="document">
                 <div class="modal-content">
                     <button type="button" id="closeButtn" class="close custom-close-btn" data-bs-dismiss="modal"
@@ -866,6 +867,27 @@
             </div>
 
         </div>
+
+         {{-- Forward Modal --}}
+         <div class="modal fade" id="forwardFormModal" tabindex="-1" role="dialog" aria-labelledby="forwardFormModal"
+         aria-hidden="true" >
+             <div class="modal-dialog  modal-dialog-centered" role="document">
+                <div class="modal-content">
+                 <div class="modal-header">
+                    <h5 class="modal-title">Sending Form</h5>
+                   
+                </button>
+                  </div>
+                  <div class="modal-body">
+                   ..
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                  </div>
+                </div>
+                </div>
+            </div>
     </div>
 
 
@@ -885,6 +907,10 @@
     <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.colVis.min.js"></script>
+
+    {{-- tooltip --}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.3/umd/popper.min.js"></script>
+
 
     <!-- Include your script.js file -->
     <script src="{{ asset('assets/tab-exp-center/exp-centerScript.js') }}"></script>

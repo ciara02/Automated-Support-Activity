@@ -395,7 +395,22 @@ $(document).ready(function() {
             // Show the button again after the cloning is complete
               $(this).show();
         });
+
+        
     });
+
+    $('#ForwardExpbtn').click(function() {
+        // Show the forwardFormModal
+        $('#forwardFormModal').modal('show');
+    
+        // Adjust the z-index of the existing modal to be behind the overlay
+        $('#experienceModal').css('z-index', '1039'); // Adjust the z-index value as needed
+    });
+    $('#forwardFormModal').on('hidden.bs.modal', function () {
+        // Reset the z-index of the existing modal
+        $('#experienceModal').css('z-index', ''); // Reset to default
+    });
+    
 });
 
 $(document).ready(function() {
