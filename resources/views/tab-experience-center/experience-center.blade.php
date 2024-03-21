@@ -847,8 +847,10 @@
 
                     </div>
                     <div class="d-flex justify-content-center gap-2 custom-position">
-                        <button type="button" class="btn btn-danger" id="editCert">Edit</button>
-                        <button type="button" class="btn btn-primary">Forward</button>
+                        <button type="button" class="btn btn-danger" id="editExpbtn">Edit</button>
+                        <button type="button" class="btn btn-success" id="saveExpbtn">Save</button>
+                        <button type="button" class="btn btn-danger" id="cancelExpbtn">Cancel</button>
+                        <button type="button" class="btn btn-primary" id="ForwardExpbtn">Forward</button>
                         <button type="button" class="btn btn-warning" id="cloneExpModal">Clone</button>
 
                     </div>
