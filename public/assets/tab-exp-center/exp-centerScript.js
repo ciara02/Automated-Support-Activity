@@ -400,55 +400,41 @@ $(document).ready(function() {
 
         if(statusValue == 5 && (reportValue!= 7 && reportValue != 8)){
             $('#completionExpbtn').show();
-        }
-        $('#cloneExpModal').click(function() {
-            // Remove any previously cloned modals
-            $('.cloned-modal').remove();
-            $(this).hide();
-            $('#NotSRFirstPart, .SRFirstPart, .resellerField, #addRemove, #attachment, #pendingNotSR, #sendTo, #clientCallTypePOC, #type1, #type2, #type3,  #saveExpbtn, #cancelExpbtn').hide();
-            // Your conditions
-            if (reportValue == 1 && statusValue == 1) {
-                $(".SRFirstPart, .resellerField").show();
-            } else if (reportValue == 1 && statusValue != 1) {
-                $(".SRFirstPart, #pendingNotSR, #actSummaryHeader, #timeReported, #timeExited, #timeVenue, .resellerField, #addRemove, #attachment").show();
-            } else if ((reportValue >= 2 && reportValue <= 6) && statusValue == 1) {
-                if (reportValue != 4) {
-                    $('.resellerField').show();
-                }
-                $("#NotSRFirstPart, #pendingNotSR, #actSummaryHeader, #timeReported, #timeExited, #timeVenue").show();
-            } else if ((reportValue >= 2 && reportValue <= 6) && statusValue != 1) {
-                if (reportValue != 4) {
-                    $('.resellerField').show();
-                }
-                $("#NotSRFirstPart, #pendingNotSR, #actSummaryHeader, #timeReported, #timeExited, #timeVenue, #addRemove, #attachment").show();
-            } else if (reportValue == 7) {
-                $("#NotSRFirstPart, #pendingNotSR, #attachment").show();
-            } else if (reportValue == 8) {
-                $("#NotSRFirstPart, #pendingNotSR, #actSummaryHeader, #timeReported, #timeExited, #timeVenue, #attachment").show();
-            }
-        
-            if (reportValue == 3 && ar_activityTypeValue == 9) {
-                $("#clientCallTypePOC").show();
-            }
-        
-            if (ar_activityTypeValue == 33 || ar_activityTypeValue == 34) {
-                $('#type1').show();
-            } else if (ar_activityTypeValue == 35) {
-                $('#type2').show();
-            } else if (ar_activityTypeValue >= 36 && ar_activityTypeValue <= 42) {
-                $('#type3').show();
-            }
-        
-            // Clone and show the modal
-            var clonedModal = $('#experienceModal').clone().attr('id', 'clonedModal').addClass('cloned-modal');
-            $('body').append(clonedModal);
-            $('#clonedModal').modal('show');
-            // Show the button again after the cloning is complete
-              $(this).show();
-        });
-
-        
+        }   
     });
+         function cloneModal() {
+        // Get selected values from original modal dropdowns
+        var reportValue = $('#reportDropdown').val();
+        var statusValue = $('#statusDropdown').val();
+    
+        // Clone modal content including header
+        var clonedModal = $('#experienceModal').clone();
+    
+        // Append cloned modal to the body
+        $('body').append(clonedModal);
+    
+    
+            // Set selected values in cloned modal dropdowns
+            clonedModal.find('#reportDropdown').val(reportValue);
+            clonedModal.find('#statusDropdown').val(statusValue);
+        
+            // Show the cloned modal
+            clonedModal.modal('show');
+        
+            clonedModal.on('hidden.bs.modal', function () {
+                // Show the buttons when the modal is closed
+                $('#saveExpbtn, #cancelExpbtn').hide();
+                $('#completionExpbtn,#ForwardExpbtn,#editExpbtn, #cloneExpModal').show();
+            });
+        }
+        
+        // Bind click event handler for the "Clone" button outside of the row click event handler
+        $('#experienceModal').on('click', '#cloneExpModal', function() {
+            // Call the cloneModal function when the "Clone" button is clicked
+            cloneModal();
+            $('#saveExpbtn, #cancelExpbtn').show();
+            $('#completionExpbtn,#ForwardExpbtn,#editExpbtn, #cloneExpModal').hide();
+        });
 
     $('#ForwardExpbtn').click(function() {
         // Show the forwardFormModal
