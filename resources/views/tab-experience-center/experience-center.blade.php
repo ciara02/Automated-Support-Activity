@@ -852,7 +852,8 @@
                         <button type="button" class="btn btn-success" id="saveExpbtn">Save</button>
                         <button type="button" class="btn btn-danger" id="cancelExpbtn">Cancel</button>
                         <button type="button" class="btn btn-primary" id="ForwardExpbtn">Forward</button>
-                        <button type="button" class="btn btn-warning" id="cloneExpModal">Clone</button>
+                        <button type="button" class="btn btn-success" id="cloneExpModal">Clone</button>
+                        <button type="button" class="btn btn-warning" id="completionExpbtn">Completion Acceptance</button>
 
                     </div>
                     <div class="modal-footer custom-position">
