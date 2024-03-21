@@ -27,7 +27,7 @@ $(document).ready(function() {
     $('#expCenterTable tbody').on('click', '.clickable-row', function() {
        
         $('#experienceModal').modal('show');
-        $('#NotSRFirstPart, .SRFirstPart, .resellerField, #addRemove, #attachment, #pendingNotSR, #sendTo, #clientCallTypePOC, #type1, #type2, #type3, #saveExpbtn, #cancelExpbtn').hide();
+        $('#NotSRFirstPart, .SRFirstPart, .resellerField, #addRemove, #attachment, #pendingNotSR, #sendTo, #clientCallTypePOC, #type1, #type2, #type3, #saveExpbtn, #cancelExpbtn, #completionExpbtn').hide();
         
 
         var row = $(this).closest('tr');
@@ -398,6 +398,9 @@ $(document).ready(function() {
             $('#type3').show();
         }
 
+        if(statusValue == 5 && (reportValue!= 7 && reportValue != 8)){
+            $('#completionExpbtn').show();
+        }
         $('#cloneExpModal').click(function() {
             // Remove any previously cloned modals
             $('.cloned-modal').remove();
