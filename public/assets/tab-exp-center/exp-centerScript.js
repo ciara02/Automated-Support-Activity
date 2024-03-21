@@ -265,6 +265,36 @@ $(document).ready(function() {
                 optionDetails = "";
         }
 
+        var optionReport;
+        switch (reportValue) {
+            case "1":
+                optionReport = "suppReq";
+                break;
+            case "2":
+                optionReport = "suppSer";
+                break;
+            case "3":
+                optionReport = "client";
+                break;
+            case "4":
+                optionReport = "internal";
+                break;
+            case "5":
+                optionReport = "partner";
+                break;
+            case "6":
+                optionReport = "suppAct";
+                break;
+            case "7":
+                optionDetails = "skillDev";
+                break;
+            case "8":
+                optionReport = "others";
+                break;
+            default:
+                optionReport = "";
+        }
+
         // amount
         if (amount === "0") {
             amount = "NA";
@@ -277,6 +307,7 @@ $(document).ready(function() {
         $("#examTypeDropdown").val(examTypeOption);
         $("#incentiveStatusDropdown").val(optionValue);
         $("#incentiveDetailsDropdown").val(optionDetails);
+        $("#reportDropdown").val(optionReport);
 
         // condition for modal show 
         if (reportValue == 1 && statusValue == 1) {
