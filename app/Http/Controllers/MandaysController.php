@@ -16,10 +16,14 @@ class MandaysController extends Controller
 {
 
 
-    public function index()
+    public function index(Request $request)
     {
-   
-        return view('tab-manday.index');
+        $engName = $request->query('engName');
+        $projectId = $request->query('projectId');
+
+       
+        // return view('tab-manday.index', ['engName' => $engName, 'projectId' => $projectId]);
+        return view('tab-manday.index', compact('engName', 'projectId'));
     }
 
     public function getTotalMandays(Request $request)

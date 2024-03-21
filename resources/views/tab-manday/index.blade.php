@@ -17,17 +17,17 @@
 
         <div class="row d-flex flex-row justify-content-center align-items-center">
             <div class="col-2 d-flex p-2 align-items-center">
-                <select class="form-control" id="projname" name="projname[]" 
-                   ></select>
+                <label class="pe-2" style="width: 180px;"><b>Project Id</b></label>
+                <input type="text" class="form-control" id="proj_id" name="proj_id[]" value="{{ isset($projectId) ? $projectId : '' }}">
             </div>
 
-            <div class="col-2 d-flex p-2 align-items-center">
-                <input type="text" class="form-control" id="proj_id" name="proj_id[]">
-            </div>
-
-            <div class="col-2 d-flex p-2 align-items-center">
-                <select class="form-control" id="engineername" name="engineers[]" 
-                   ></select>
+            <div class="col-2 d-flex p-2 align-items-center">     
+                <label class="pe-2"><b>Engineer</b></label>
+                <select class="form-control" id="engineername" name="engineers[]">
+                    @isset($engName)
+                    <option value="{{ $engName }}">{{ $engName }}</option>
+                    @endisset
+                </select>
             </div>
 
             <div class="col-1 p-2">
@@ -36,7 +36,6 @@
 
         </div>
     </form>
-
 
     <div class="row d-flex flex-row justify-content-center align-items-center mt-2 ps-3 pe-3">
         <div class="table-responsive">
@@ -88,9 +87,6 @@
         @endif
 
     </div>
-
-
-
 
     <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
         crossorigin="anonymous"></script>

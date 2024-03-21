@@ -90,7 +90,7 @@ $(document).ready(function () {
 });
 
 
-//  ////////////////////////// Get Project Name use as parameters /////////////////////////////
+ ////////////////////////// Get Project Name use as parameters /////////////////////////////
 
 $(document).ready(function () {
     $('#project-table tbody').on('click', 'tr', function () {
@@ -125,7 +125,7 @@ $(document).ready(function () {
                   <label for="man_day" class="form-label">Project Id:</label>\
                   <input type="text" class="form-control man_day" placeholder=""\
                       value="' + projectId + '" required>\
-                      <a href="/tab-manday/index" class="btn btn-info">Manday</a></div>';
+                      <a href="/tab-manday/index?engName=' + encodeURIComponent(eng_name) + '&projectId=' + encodeURIComponent(projectId) + '" class="btn btn-info">Manday</a></div>';
 
                         // Append it to the container
                         $("#engineerInputsContainer").append(inputHTML);
