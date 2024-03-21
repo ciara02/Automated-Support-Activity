@@ -27,19 +27,7 @@ $(document).ready(function() {
     $('#expCenterTable tbody').on('click', '.clickable-row', function() {
        
         $('#experienceModal').modal('show');
-        $('#NotSRFirstPart').hide();
-        $('.SRFirstPart').hide();
-        $('.resellerField').hide();
-        $("#addRemove").hide();
-        $("#attachment").hide();
-        $("#NotSRFirstPart").hide();
-        $("#pendingNotSR").hide();
-        $("#sendTo").hide();
-        $("#clientCallTypePOC").hide();
-        $('#type1').hide();
-        $('#type2').hide();
-        $('#type3').hide();
-        
+        $('#NotSRFirstPart, .SRFirstPart, .resellerField, #addRemove, #attachment, #pendingNotSR, #sendTo, #clientCallTypePOC, #type1, #type2, #type3').hide();
         
 
         var row = $(this).closest('tr');
@@ -361,6 +349,52 @@ $(document).ready(function() {
         } else if(ar_activityTypeValue >= 36 && ar_activityTypeValue <= 42) {
             $('#type3').show();
         }
+
+        $('#cloneExpModal').click(function() {
+            // Remove any previously cloned modals
+            $('.cloned-modal').remove();
+            $(this).hide();
+            $('#NotSRFirstPart, .SRFirstPart, .resellerField, #addRemove, #attachment, #pendingNotSR, #sendTo, #clientCallTypePOC, #type1, #type2, #type3').hide();
+            // Your conditions
+            if (reportValue == 1 && statusValue == 1) {
+                $(".SRFirstPart, .resellerField").show();
+            } else if (reportValue == 1 && statusValue != 1) {
+                $(".SRFirstPart, #pendingNotSR, #actSummaryHeader, #timeReported, #timeExited, #timeVenue, .resellerField, #addRemove, #attachment").show();
+            } else if ((reportValue >= 2 && reportValue <= 6) && statusValue == 1) {
+                if (reportValue != 4) {
+                    $('.resellerField').show();
+                }
+                $("#NotSRFirstPart, #pendingNotSR, #actSummaryHeader, #timeReported, #timeExited, #timeVenue").show();
+            } else if ((reportValue >= 2 && reportValue <= 6) && statusValue != 1) {
+                if (reportValue != 4) {
+                    $('.resellerField').show();
+                }
+                $("#NotSRFirstPart, #pendingNotSR, #actSummaryHeader, #timeReported, #timeExited, #timeVenue, #addRemove, #attachment").show();
+            } else if (reportValue == 7) {
+                $("#NotSRFirstPart, #pendingNotSR, #attachment").show();
+            } else if (reportValue == 8) {
+                $("#NotSRFirstPart, #pendingNotSR, #actSummaryHeader, #timeReported, #timeExited, #timeVenue, #attachment").show();
+            }
+        
+            if (reportValue == 3 && ar_activityTypeValue == 9) {
+                $("#clientCallTypePOC").show();
+            }
+        
+            if (ar_activityTypeValue == 33 || ar_activityTypeValue == 34) {
+                $('#type1').show();
+            } else if (ar_activityTypeValue == 35) {
+                $('#type2').show();
+            } else if (ar_activityTypeValue >= 36 && ar_activityTypeValue <= 42) {
+                $('#type3').show();
+            }
+        
+            // Clone and show the modal
+            var clonedModal = $('#experienceModal').clone().attr('id', 'clonedModal').addClass('cloned-modal');
+            $('body').append(clonedModal);
+            $('#clonedModal').modal('show');
+            // Show the button again after the cloning is complete
+              $(this).show();
+        });
     });
 });
 

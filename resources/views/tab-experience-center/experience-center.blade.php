@@ -849,7 +849,7 @@
                     <div class="d-flex justify-content-center gap-2 custom-position">
                         <button type="button" class="btn btn-danger" id="editCert">Edit</button>
                         <button type="button" class="btn btn-primary">Forward</button>
-                        <button type="button" class="btn btn-warning">Clone</button>
+                        <button type="button" class="btn btn-warning" id="cloneExpModal">Clone</button>
 
                     </div>
                     <div class="modal-footer custom-position">
