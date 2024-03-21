@@ -523,9 +523,9 @@ $(document).ready(function() {
 
         $('#editExpbtn').click(function() {
             enableInputs();
-            $('#saveExpbtn').show(); // Show the "Save" button
-            $('#cancelExpbtn').show(); // Show the "Cancel" button
+            $('#cancelExpbtn,#sendTo, #saveExpbtn').show(); // Show the "Cancel" button
             $('#completionExpbtn, #ForwardExpbtn, #editExpbtn, #cloneExpModal').hide(); // Hide other buttons
+
         });
         
         $('#cancelExpbtn').click(function() {
