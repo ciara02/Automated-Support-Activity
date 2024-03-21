@@ -160,9 +160,34 @@ $(document).ready(function() {
         if(activityTypeName === ''){
             $("#activitytypeModalshow").hide();
         }
+
+        var timeReportedtoDropdown = $('#timeReportedto_Client');
+        // Remove existing options (if any)
+        timeReportedtoDropdown.empty();
+        // Add the new engineer option
+        timeReportedtoDropdown.append(new Option(timeReported, timeReported, true, true));
+        // Trigger change event to update Select2 dropdown
+        timeReportedtoDropdown.trigger('change');
         $("#timeReportedto_Client").val(timeReported);
+
+        var timeExitedDropdown = $('#timeExitedto_Client');
+        // Remove existing options (if any)
+        timeExitedDropdown.empty();
+        // Add the new engineer option
+        timeExitedDropdown.append(new Option(timeExited, timeExited, true, true));
+        // Trigger change event to update Select2 dropdown
+        timeExitedDropdown.trigger('change');
         $("#timeExitedto_Client").val(timeExited);
+
+        var timeExpectedDropdown = $('#timeExpectedby_Client');
+        // Remove existing options (if any)
+        timeExpectedDropdown.empty();
+        // Add the new engineer option
+        timeExpectedDropdown.append(new Option(timeExpected, timeExpected, true, true));
+        // Trigger change event to update Select2 dropdown
+        timeExpectedDropdown.trigger('change');
         $("#timeExpectedby_Client").val(timeExpected);
+
         $("#venue").val(venue);
         $("#productCode").val(productCode);
         $("#customerRequirementsTextarea").val(custReqrments);
@@ -646,7 +671,7 @@ $(document).ready(function () {
     $('#experienceModal').on('shown.bs.modal', function () {
         $('#engineers').select2({
             minimumResultsForSearch: Infinity,
-            width: '80%',
+            width: '60%',
             dropdownParent: $('#experienceModal .modal-content'),
             dropdownCssClass: 'custom-select2-dropdown',
             multiple: true,
@@ -677,4 +702,42 @@ $(document).ready(function () {
             }
         });
     });
+});
+
+$(document).ready(function () {
+    $('#experienceModal').on('shown.bs.modal', function () {
+    // Initialize Select2 for the engineers dropdown
+    $('.get_time').select2({
+        minimumResultsForSearch: Infinity,
+            width: '50%',
+            dropdownParent: $('#experienceModal .modal-content'),
+            dropdownCssClass: 'custom-select2-dropdown',
+            multiple: true,
+        ajax: {
+            url: '/tab-activity/create-activity/getTime',
+            dataType: 'json',
+            // delay: 250, // Delay in milliseconds before making the request
+            data: function (params) {
+                return {
+                    term: params.term, // Pass the search term to the server
+                };
+            },
+            processResults: function (response) {
+                // Check if response is an array
+                if (Array.isArray(response.data)) {
+                    // Map the array data to Select2 format
+                    return {
+                        results: response.data.map(function (getTime) {
+                            return {
+                                id: getTime,
+                                text: getTime
+                            };
+                        })
+                    };
+                }
+            }
+        },
+  
+    });
+  });
 });
