@@ -35,7 +35,7 @@
                             @foreach ($experience as $exp)
                                 <tr class="clickable-row" data-toggle="modal" data-target="#experienceModal"
                                     data-refNo="{{ $exp->ar_resellers_contact . '|' . $exp->ar_endUser_contact . '|' . $exp->ar_endUser_loc . '|' . $exp->ar_resellers_phoneEmail . '|' . $exp->ar_endUser_phoneEmail . '|' . $exp->ar_endUser . '|' . optional($exp->activity_report_ExpCenter)->type_name . '|' . optional($exp->timeReported_ExpCenter)->key_time . '|' . optional($exp->timeExited_ExpCenter)->key_time . '|' . optional($exp->timeExpected_ExpCenter)->key_time . '|' . $exp->ar_venue . '|' . implode(', ', $exp->productCodes) . '|' . $exp->ar_custRequirements . '|' . $exp->ar_activityDone . '|' . $exp->ar_agreements . '|' . optional($exp->actionPlan_ExpCenter)->PlanTargetDate . '|' . $exp->ar_report . '|' . $exp->ar_status . '|' . optional($exp->actionPlan_ExpCenter)->PlanDetails . '|' . optional($exp->actionPlan_ExpCenter)->PlanOwner . '|' . $exp->ar_requester . '|' . $exp->ar_instruction . '|' . $exp->ar_sendCopyTo . '|' . $exp->ar_date_filed . '|' . $exp->ar_date_needed 
-                                     . '|' . $exp->ar_takeStatus . '|' . $exp->ar_activityType . '|' . $exp->ar_POCproductModel . '|' . $exp->ar_POCassetOrCode . '|' . $exp->ar_POCdateStart . '|' . $exp->ar_POCdateEnd . '|' . $exp->ar_title . '|' . $exp->ar_examName . '|' . $exp->ar_score . '|' . $exp->ar_examType . '|' . $exp->ar_incStatus . '|' . $exp->ar_incDetails . '|' . $exp->ar_incAmount . '|' . $exp->ar_prodLearned . '|' . $exp->ar_trainingName . '|' . $exp->ar_location . '|' . $exp->ar_speakers . '|' . $exp->ar_attendeesBPs. '|' . $exp->ar_attendeesEUs. '|' . $exp->ar_attendeesMSI }} " >
+                                     . '|' . $exp->ar_takeStatus . '|' . $exp->ar_activityType . '|' . $exp->ar_POCproductModel . '|' . $exp->ar_POCassetOrCode . '|' . $exp->ar_POCdateStart . '|' . $exp->ar_POCdateEnd . '|' . $exp->ar_title . '|' . $exp->ar_examName . '|' . $exp->ar_score . '|' . $exp->ar_examType . '|' . $exp->ar_incStatus . '|' . $exp->ar_incDetails . '|' . $exp->ar_incAmount . '|' . $exp->ar_prodLearned . '|' . $exp->ar_trainingName . '|' . $exp->ar_location . '|' . $exp->ar_speakers . '|' . $exp->ar_attendeesBPs. '|' . $exp->ar_attendeesEUs. '|' . $exp->ar_attendeesMSI  . '|' . optional($exp->attachment_ExpCenter)->att_name}} " >
                                     <td class="program_ExpCenter">
                                         {{ optional($exp->program_ExpCenter)->program_name }}</td>
                                     <td class="ar_activityDate">{{ $exp->ar_activityDate }}</td>
@@ -48,7 +48,7 @@
                                     <td class="ar_resellers">{{ $exp->ar_resellers }}</td>
                                     <td class="ar_activity" style="width:10%; height: 50px; white-space: normal;">
                                         {{ $exp->ar_activity }}</td>
-                                    <td class="status_ExpCenter">{{ optional($exp->status_ExpCenter)->status_name }}</td>
+                                    <td class="status_ExpCenter">{{ optional($exp->status_ExpCenter)->status_name }}</td>  
                                 </tr>
                             @endforeach
                         @endif
@@ -831,13 +831,13 @@
                                         <div>
                                             <div id = "attachment">
                                                 <div class="col d-flex align-items-center gap-3 custom-position">
-                                                    <label class="form-label" for="fetchFile"
+                                                    <label class="form-label " for="fetchFile"
                                                         id="fetchFile"><b>Attachments:<b></label>
                                                 </div>
 
                                                 <div class="col-md-5 d-flex align-items-center gap-6"
                                                     style="margin-top: 10px;" id="addAttachment">
-                                                    <label class="form-label col-md-5" for="customFile"><b>Add
+                                                    <label class="form-label attachment col-md-5" for="customFile"><b>Add
                                                             Attachments:<b></label>
                                                     <input type="file" class="form-control" id="customFile">
                                                 </div>
