@@ -4,7 +4,7 @@ $(document).ready(function () {
         multiple: true,
         tags: true,
         ajax: {
-            url: '/tab-activity/create-activity/getEngineers',
+            url: '/ldap',
             dataType: 'json',
             delay: 250, // Delay in milliseconds before making the request
             data: function (params) {
@@ -25,3 +25,6 @@ $(document).ready(function () {
         }
     });
   });
+
+
+

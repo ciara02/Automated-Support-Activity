@@ -13,28 +13,59 @@ $(document).ready(function () {
     });
 });
 
-// Get Engineer
+// // Get Engineer
+// $(document).ready(function () {
+//     $('#engineername').select2({
+//         width: '100%',
+//         multiple: true,
+//         tags: true,
+//         ajax: {
+//             url: '/ldap',
+//             dataType: 'json',
+//             delay: 250, // Delay in milliseconds before making the request
+//             data: function (params) {
+//                 return {
+//                     term: params.term, // Pass the search term to the server
+//                 };
+//             },
+//             processResults: function (data) {
+//                 return {
+//                     results: $.map(data.data, function (item) {
+//                         return {
+//                             id: item,
+//                             text: item
+//                         };
+//                     })
+//                 };
+//             }
+//         }
+//     });
+// });
+
 $(document).ready(function () {
     $('#engineername').select2({
         width: '100%',
         multiple: true,
         tags: true,
         ajax: {
-            url: '/tab-activity/create-activity/getEngineers',
+            url: '/ldap',
             dataType: 'json',
-            delay: 250, // Delay in milliseconds before making the request
+            delay: 50,
             data: function (params) {
                 return {
-                    term: params.term, // Pass the search term to the server
+                    search: params.term // Search term
                 };
             },
             processResults: function (data) {
                 return {
-                    results: $.map(data.data, function (item) {
+                    results: $.map(data, function (item) { // Adjust based on the actual response format
                         return {
-                            id: item,
-                            text: item
+                            id: item.engineer, // Use the engineer's name as the id
+                            text: item.engineer // And display text
                         };
+                    }).sort(function(a, b) {
+                        // Compare the engineer names (text) to sort them alphabetically
+                        return a.text.localeCompare(b.text);
                     })
                 };
             }
