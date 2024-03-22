@@ -527,28 +527,26 @@ $(document).ready(function () {
             dropdownCssClass: 'custom-select2-dropdown',
             multiple: true,
             ajax: {
-                url: '/tab-activity/create-activity/getEngineers',
+                url: '/ldap',
                 dataType: 'json',
-                delay: 250,
-                processResults: function (response) {
-                    // Check if response is an array
-                    if (Array.isArray(response.data)) {
-                        // Map the array data to Select2 format
-                        return {
-                            results: response.data.map(function (engineer) {
-                                return {
-                                    id: engineer,
-                                    text: engineer
-                                };
-                            })
-                        };
-                    } else {
-                        console.error('Response data is not an array:', response.data);
-                        return { results: [] };
-                    }
+                delay: 50,
+                data: function (params) {
+                    return {
+                        search: params.term // Search term
+                    };
                 },
-                error: function (xhr, status, error) {
-                    console.error('Error fetching engineers:', error);
+                processResults: function (data) {
+                    return {
+                        results: $.map(data, function (item) { 
+                            return {
+                                id: item.engineer, // Use the engineer's name as the id
+                                text: item.engineer // And display text
+                            };
+                        }).sort(function(a, b) {
+                            // Compare the engineer names (text) to sort them alphabetically
+                            return a.text.localeCompare(b.text);
+                        })
+                    };
                 }
             }
         });

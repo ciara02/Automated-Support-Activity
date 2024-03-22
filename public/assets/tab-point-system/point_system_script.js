@@ -129,33 +129,36 @@ document.addEventListener("DOMContentLoaded", function () {
 
 //////////////////////////////////////show engineers////////////////////////////////
 $(document).ready(function () {
-    // Initialize Select2 for the engineers dropdown
     $('#engineers').select2({
         width: '100%',
-        // minimumInputLength: 1, // Minimum characters to start searching
-        tags: true, // Allow custom values not available in the dropdown
+        multiple: true,
+        tags: true,
         ajax: {
-            url: '/tab-point-system/create-merit-demerit/getEngineers',
+            url: '/ldap',
             dataType: 'json',
-            delay: 250, // Delay in milliseconds before making the request
+            delay: 50,
             data: function (params) {
                 return {
-                    term: params.term, // Pass the search term to the server
+                    search: params.term // Search term
                 };
             },
             processResults: function (data) {
                 return {
-                    results: $.map(data.data, function (item) {
+                    results: $.map(data, function (item) { 
                         return {
-                            id: item,
-                            text: item
+                            id: item.engineer, // Use the engineer's name as the id
+                            text: item.engineer // And display text
                         };
+                    }).sort(function(a, b) {
+                        // Compare the engineer names (text) to sort them alphabetically
+                        return a.text.localeCompare(b.text);
                     })
                 };
             }
-        },
+        }
     });
-});
+  });
+
 //////////////////////////(/////-ajax success message-/////////////////////////////
 $(document).ready(function () {
     $('#editform').submit(function (e) {
