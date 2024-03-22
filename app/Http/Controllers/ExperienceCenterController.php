@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\tbl_activityReport;
+use App\Services\ProductLineQuery;
 use App\Models\tbl_engineers;
 use App\Models\tbl_time_list;
 use Illuminate\Support\Arr;
@@ -92,7 +93,8 @@ class ExperienceCenterController extends Controller
 
             return $exp;
         });
-
+        
+        
         return view('tab-experience-center.experience-center', compact('experience'));
     }
 
@@ -116,4 +118,16 @@ class ExperienceCenterController extends Controller
         }
         return response()->json($resultArray);
     }
+
+    public function getProductline(Request $request)
+    {
+        $term = $request->input('term');
+
+        // Assuming `ProductLineQuery` class has a method to retrieve product lines
+        $productLineQuery = new ProductLineQuery();
+        $productLines = $productLineQuery->searchProductLines($term); // Assuming you have a method like this
+    
+        return response()->json(['data' => $productLines]);
+    }
+   
 }

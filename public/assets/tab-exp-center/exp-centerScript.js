@@ -80,7 +80,22 @@ $(document).ready(function() {
         $("#pendingdate").val(actDateValue);
 
         var prodLineValue = row.find(productLineClass).text().trim();
-        $("#productLine").val(prodLineValue);
+        var prodLineDropdown = $('#productLine');
+        
+        // Remove existing options (if any)
+        prodLineDropdown.empty();
+        
+        // Split the fetched value into an array of individual values
+        var prodLineValues = prodLineValue.split(',');
+        console.log("prodLineValues:", prodLineValues);
+        // Add options for each value
+        prodLineValues.forEach(function(value) {
+            prodLineDropdown.append(new Option(value.trim(), value.trim(), true, true));
+        });
+        
+        // Trigger change event to update Select2 dropdown
+        prodLineDropdown.trigger('change');
+        $("#productLine").val(prodLineValues);
 
         var pendingproductLine = row.find(pendingproductLineClass).text().trim();
         $("#pendingproductLine").val(pendingproductLine);
@@ -89,11 +104,13 @@ $(document).ready(function() {
         var engineersDropdown = $('#engineers');
         // Remove existing options (if any)
         engineersDropdown.empty();
-        // Add the new engineer option
-        engineersDropdown.append(new Option(EngrNameValue, EngrNameValue, true, true));
+        var engineerName = EngrNameValue.split(',');
+        engineerName.forEach(function(value) {
+            engineersDropdown.append(new Option(value.trim(), value.trim(), true, true));
+               });
         // Trigger change event to update Select2 dropdown
         engineersDropdown.trigger('change');
-        $("#engineers").val(EngrNameValue);
+        $("#engineers").val(engineerName);
         $("#pendingengr").val(EngrNameValue);
 
         var ProgramNameValue = row.find(ProgramNameClass).text().trim();
@@ -311,7 +328,6 @@ $(document).ready(function() {
         $("#techProdLearned").val(ar_prodLearned);
         $("#trainingName").val(ar_trainingName);
         $("#location").val(ar_location);
-        $("#speaker").val(ar_speakers);
         $("#speaker").val(ar_speakers);
 
         // attendees
@@ -809,4 +825,45 @@ $(document).ready(function () {
   
     });
   });
+});
+
+$(document).ready(function () {
+    $('#experienceModal').on('shown.bs.modal', function () {
+    $('.getproductLine').select2({
+        width: '100%',
+        dropdownParent: $('#experienceModal .modal-content'),
+        dropdownCssClass: 'custom-select2-dropdown',
+        multiple: true,
+        ajax: {
+            url: '/tab-experience-center/productLine/getProductline', // URL to your Laravel route that handles product line search
+            dataType: 'json',
+            delay: 250,
+            data: function (params) {
+                return {
+                    term: params.term // Term entered by the user
+                };
+            },
+            processResults: function (response) {
+                // Check if response is an array
+                if (Array.isArray(response.data)) {
+                    // Map the array data to Select2 format
+                    return {
+                        results: response.data.map(function (getProductline) {
+                            return {
+                                id: getProductline.flex_value_id, // Assuming 'flex_value_id' is the id
+                                text: getProductline.description
+                            };
+                        })
+                    };
+                } else {
+                    console.error('Response data is not an array:', response.data);
+                    return { results: [] };
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error fetching product lines:', error);
+            }
+        }
+    });
+});
 });
