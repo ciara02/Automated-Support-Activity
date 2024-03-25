@@ -346,8 +346,9 @@
                                                                         Client:
                                                                     </div>
                                                                 </div>
-                                                                <input type="text" class="form-control"
-                                                                    id="timeReportedto_Client">
+                                                                <select class="form-select get_time" id="timeReportedto_Client" 
+                                                                required>
+                                                                </select>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-4 align-items-center mb-2"
@@ -358,8 +359,9 @@
                                                                         Client:
                                                                     </div>
                                                                 </div>
-                                                                <input type="text" class="form-control"
-                                                                    id="timeExitedto_Client">
+                                                                <select class="form-select get_time" id="timeExitedto_Client"
+                                                                required>
+                                                                </select>
                                                             </div>
                                                         </div>
 
@@ -388,8 +390,9 @@
                                                                         Client:
                                                                     </div>
                                                                 </div>
-                                                                <input type="text" class="form-control"
-                                                                    id="timeExpectedby_Client">
+                                                                <select class="custom-select-lg get_time" id="timeExpectedby_Client" 
+                                                                required>
+                                                                </select>
                                                             </div>
 
                                                             <div class="input-group mb-3">
