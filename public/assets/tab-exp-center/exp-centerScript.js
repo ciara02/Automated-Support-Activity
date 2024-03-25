@@ -86,7 +86,14 @@ $(document).ready(function() {
         $("#pendingproductLine").val(pendingproductLine);
 
         var EngrNameValue = row.find(EngrNameClass).text().trim();
-        $("#engr").val(EngrNameValue);
+        var engineersDropdown = $('#engineers');
+        // Remove existing options (if any)
+        engineersDropdown.empty();
+        // Add the new engineer option
+        engineersDropdown.append(new Option(EngrNameValue, EngrNameValue, true, true));
+        // Trigger change event to update Select2 dropdown
+        engineersDropdown.trigger('change');
+        $("#engineers").val(EngrNameValue);
         $("#pendingengr").val(EngrNameValue);
 
         var ProgramNameValue = row.find(ProgramNameClass).text().trim();
@@ -516,9 +523,9 @@ $(document).ready(function() {
 
         $('#editExpbtn').click(function() {
             enableInputs();
-            $('#saveExpbtn').show(); // Show the "Save" button
-            $('#cancelExpbtn').show(); // Show the "Cancel" button
+            $('#cancelExpbtn,#sendTo, #saveExpbtn').show(); // Show the "Cancel" button
             $('#completionExpbtn, #ForwardExpbtn, #editExpbtn, #cloneExpModal').hide(); // Hide other buttons
+
         });
         
         $('#cancelExpbtn').click(function() {
@@ -635,3 +642,39 @@ $(document).ready(function() {
     });
 });
 
+$(document).ready(function () {
+    $('#experienceModal').on('shown.bs.modal', function () {
+        $('#engineers').select2({
+            minimumResultsForSearch: Infinity,
+            width: '80%',
+            dropdownParent: $('#experienceModal .modal-content'),
+            dropdownCssClass: 'custom-select2-dropdown',
+            multiple: true,
+            ajax: {
+                url: '/tab-activity/create-activity/getEngineers',
+                dataType: 'json',
+                delay: 250,
+                processResults: function (response) {
+                    // Check if response is an array
+                    if (Array.isArray(response.data)) {
+                        // Map the array data to Select2 format
+                        return {
+                            results: response.data.map(function (EngrNameValue) {
+                                return {
+                                    id: EngrNameValue,
+                                    text: EngrNameValue
+                                };
+                            })
+                        };
+                    } else {
+                        console.error('Response data is not an array:', response.data);
+                        return { results: [] };
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching engineers:', error);
+                }
+            }
+        });
+    });
+});

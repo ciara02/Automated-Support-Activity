@@ -6,6 +6,9 @@
     <!-- Include DataTables Bootstrap 5 CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
 
+    <!-- Select2 CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/tab-exp-center/exp-center.css') }}" rel="stylesheet">
@@ -404,8 +407,8 @@
                                                                 <div class="input-group-prepend">
                                                                     <div class="input-group-text">Engineer: </div>
                                                                 </div>
-                                                                <input type="text" class="form-control"
-                                                                    id="engr">
+                                                                <select class="custom-select-lg" id="engineers" name="engineers"
+                                                               ></select>
                                                             </div>
                                                             <div id="sendTo">
                                                                 <div class="input-group mb-3">
@@ -945,4 +948,7 @@
 
     <!-- Include your script.js file -->
     <script src="{{ asset('assets/tab-exp-center/exp-centerScript.js') }}"></script>
+
+<!-- Select2 JS -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 @endsection
