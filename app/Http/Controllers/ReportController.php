@@ -297,6 +297,18 @@ class ReportController extends Controller
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
         }
+
+        
+        elseif ($projectCategory == 'Compiled Reports') {
+            $DigiknowEngr = tbl_activityReport::select(
+                    'ar_activityDate',
+                )
+                ->orderByRaw('ar_activityDate DESC');
+            
+            if (!empty($startDate) && !empty($endDate)) {
+                $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
+            }
+        }
         
         $DigiknowEngr = $DigiknowEngr->get();
 
