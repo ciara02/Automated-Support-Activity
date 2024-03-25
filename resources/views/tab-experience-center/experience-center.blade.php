@@ -53,9 +53,10 @@
                 </table>
             </div>
         </div>
-        <!-- Modal -->
+
+        <!-- Experience Modal -->
         <div class="modal fade" id="experienceModal" tabindex="-1" role="dialog" aria-labelledby="experienceModal"
-            aria-hidden="true">
+            aria-hidden="true" >
             <div class="modal-dialog  modal-xl" role="document">
                 <div class="modal-content">
                     <button type="button" id="closeButtn" class="close custom-close-btn" data-bs-dismiss="modal"
@@ -847,8 +848,10 @@
 
                     </div>
                     <div class="d-flex justify-content-center gap-2 custom-position">
-                        <button type="button" class="btn btn-danger" id="editCert">Edit</button>
-                        <button type="button" class="btn btn-primary">Forward</button>
+                        <button type="button" class="btn btn-danger" id="editExpbtn">Edit</button>
+                        <button type="button" class="btn btn-success" id="saveExpbtn">Save</button>
+                        <button type="button" class="btn btn-danger" id="cancelExpbtn">Cancel</button>
+                        <button type="button" class="btn btn-primary" id="ForwardExpbtn">Forward</button>
                         <button type="button" class="btn btn-warning" id="cloneExpModal">Clone</button>
 
                     </div>
@@ -864,6 +867,57 @@
             </div>
 
         </div>
+
+         {{-- Forward Modal --}}
+         <div class="modal fade" id="forwardFormModal" tabindex="-1" role="dialog" aria-labelledby="forwardFormModal"
+         aria-hidden="true" >
+             <div class="modal-dialog  modal-dialog-centered" role="document">
+                <div class="modal-content">
+                 <div class="modal-header">
+                    <h5 class="modal-title">Sending Form</h5>
+                   
+                </button>
+                  </div>
+                  <div class="modal-body">
+                    <div class="col align-items-center gap-2 mb-2">
+                            <div class="input-group mb-4">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">To:</div>
+                                </div>
+                                <input type="text" class="form-control" id="sendToEmail" style="font-style: italic;" placeholder="Required" required title="This field is required">
+                            </div>
+                            <div class="input-group mb-4">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">CC:</div>
+                                </div>
+                                <input type="text" class="form-control" id="sendCC" style="font-style: italic;" placeholder="Optional">
+                            </div>
+                            <div class="input-group mb-4">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">BCC:</div>
+                                </div>
+                                <input type="text" class="form-control" id="sendBCC" style="font-style: italic;" placeholder="Optional">
+                            </div>
+                            <div class="input-group mb-4">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">Subject:</div>
+                                </div>
+                                <input type="text" class="form-control" id="sendSubject" style="font-style: italic;" placeholder="Subject of the email">
+                            </div>
+
+                            <div class="form-group">                                 
+                                <label for="messageTextarea">Message:</label>
+                                <textarea class="form-control" id="messageTextarea" rows="3" ></textarea>
+                            </div>
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Send</button>
+                  </div>
+                </div>
+                </div>
+            </div>
     </div>
 
 
@@ -883,6 +937,10 @@
     <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.colVis.min.js"></script>
+
+    {{-- tooltip --}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.3/umd/popper.min.js"></script>
+
 
     <!-- Include your script.js file -->
     <script src="{{ asset('assets/tab-exp-center/exp-centerScript.js') }}"></script>
