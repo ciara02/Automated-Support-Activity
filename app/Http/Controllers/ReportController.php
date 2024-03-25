@@ -304,6 +304,7 @@ class ReportController extends Controller
             ->select(
                     'ar_activityDate',
                     'proj_name',
+                    'ar_refNo',
                 )
                 ->orderByRaw('ar_activityDate DESC');
             

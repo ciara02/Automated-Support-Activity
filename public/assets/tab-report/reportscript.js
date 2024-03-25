@@ -408,8 +408,8 @@ $(document).ready(function () {
                     columns = [
                        
                         { title: "Activity Date", data: "ar_activityDate" },
-                        { title: "proj_name", data: "proj_name" },
-                        // { title: "ar_refNo", data: "" },
+                        { title: "Project Name", data: "proj_name" },
+                        { title: "Reference #", data: "ar_refNo" },
                         // { title: "engr_name", data: "" },
                         // { title: "timeExpected", data: "" },
                         // { title: "timeReported", data: "" },
