@@ -37,7 +37,7 @@ $(document).ready(function() {
         $('#experienceModal .modal-header input[type="text"], #experienceModal .modal-header select').prop('disabled', true);
         
         // Disable text fields and dropdowns in modal body
-        $('#experienceModal .modal-body input[type="text"],#experienceModal .modal-body textarea, #experienceModal .modal-body input[type="file"], #experienceModal .modal-body input[type="radio"],#experienceModal .modal-body input[type="date"], #experienceModal .modal-body select').prop('disabled', true);
+        $('#experienceModal .modal-body input[type="text"], #experienceModal .modal-body input[type="button"], #experienceModal .modal-body textarea, #experienceModal .modal-body input[type="file"], #experienceModal .modal-body input[type="radio"],#experienceModal .modal-body input[type="date"], #experienceModal .modal-body select,  #experienceModal .modal-body #participantsInputsContainer input,  #experienceModal .modal-body #pactionRecommendInputsContainer input, #experienceModal .modal-body #participantsInputsContainer button,  #experienceModal .modal-body #pactionRecommendInputsContainer button').prop('disabled', true);
         }
 
     function enableInputs() {
@@ -45,7 +45,7 @@ $(document).ready(function() {
         $('#experienceModal .modal-header input[type="text"], #experienceModal .modal-header select').prop('disabled', false);
         
         // Enable text fields and dropdowns in modal body
-        $('#experienceModal .modal-body input[type="text"], #experienceModal .modal-body textarea, #experienceModal .modal-body input[type="file"], #experienceModal .modal-body input[type="radio"],#experienceModal .modal-body input[type="date"], #experienceModal .modal-body select').prop('disabled', false);
+        $('#experienceModal .modal-body input[type="text"], #experienceModal .modal-body input[type="button"], #experienceModal .modal-body textarea, #experienceModal .modal-body input[type="file"], #experienceModal .modal-body input[type="radio"],#experienceModal .modal-body input[type="date"], #experienceModal .modal-body select,  #experienceModal .modal-body #participantsInputsContainer input,  #experienceModal .modal-body #pactionRecommendInputsContainer input, #experienceModal .modal-body #participantsInputsContainer button,  #experienceModal .modal-body #pactionRecommendInputsContainer button').not('#productCode').prop('disabled', false);
     }
     $('#expCenterTable tbody').on('click', '.clickable-row', function() {
        
@@ -311,9 +311,9 @@ $(document).ready(function() {
         $("#customerRequirementsTextarea").val(custReqrments);
         $("#actDoneTextarea").val(actDone);
         $("#AgreementsTextarea").val(agreements);
-        $("#startingDate").val(startingDate);
-        $("#detailsActionPlan").val(pendingDetailsValue);
-        $("#ownerActionPlan").val(pendingOwnerValue);
+        // $("#startingDate").val(startingDate);
+        // $("#detailsActionPlan").val(pendingDetailsValue);
+        // $("#ownerActionPlan").val(pendingOwnerValue);
         $("#Requester").val(requester);
         $("#specialInstruction").val(instruction);
         $("#copyTo").val(copyTo);
@@ -651,6 +651,16 @@ $(document).ready(function() {
             }   
         });
 
+        $('#experienceModal').on('hidden.bs.modal', function () {
+            disableInputs();
+            // Restore the original state of the buttons
+            $('#saveExpbtn').hide();
+            $('#cancelExpbtn').hide();
+            $('#ForwardExpbtn').css('display', originalButtonsState.forwardButton);
+            $('#editExpbtn').css('display', originalButtonsState.editButton);
+            $('#cloneExpModal').css('display', originalButtonsState.cloneButton);
+        });
+
          $('#ForwardExpbtn').click(function() {
         // Show the forwardFormModal
         $('#forwardFormModal').modal('show');
@@ -716,14 +726,18 @@ $(document).ready(function() {
                                 value="' + participant + '" required disabled>\
                                 <input type="text" class="form-control" placeholder="Enter Position"\
                                     value="' + position + '" required disabled>\
-                                <button type="button" class="btn btn-info add-button" disabled >Add</button> \
-                                <button type="button" class="btn btn-danger remove-button" disabled >Remove</button> \
+                                <button type="button" class="btn btn-info add-button"  disabled>Add</button> \
+                                <button type="button" class="btn btn-danger remove-button"  disabled>Remove</button> \
                                 </div>';
                             // Append it to the container
                             $("#participantsInputsContainer").append(inputHTML);
+                    
                         });
                     });
+
+                   
                 }
+
              },
             
             error: function (xhr, status, error) {
@@ -750,6 +764,112 @@ $(document).ready(function() {
             $(this).closest('.col-md-12').remove();
         }
     });
+});
+
+$(document).ready(function() {
+    // Set up CSRF token for all AJAX requests
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+
+    $('#expCenterTable tbody').on('click', '.clickable-row', function() {
+        var row = $(this);
+        var refNoClass = ".ar_refNo";
+        var refNoValue = row.find(refNoClass).text()
+                
+        $.ajax({
+            url: '/tab-experience-center/actionPlanRecommendation',
+            method: 'POST',
+            data: {
+                refNo: refNoValue
+            },
+          
+            success: function(response) {
+                console.log('Success', response);
+                console.log('RefNo: ', refNoValue);
+                // Empty the container first
+                $("#pactionRecommendInputsContainer").empty();
+                // Check if response is empty
+                if (response.length === 1 && response[0].targetDate.length === 0 && response[0].planDetails.length === 0 && response[0].planOwner.length === 0) {
+                    // If response is empty, display the default HTML structure
+                    var defaultactionHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-2">\
+                        <input type="text" class="form-control" placeholder="Enter Starting Date" disable value="" >\
+                        <input type="text" class="form-control" placeholder="Enter Details" disabled value="" >\
+                        <input type="text" class="form-control" placeholder="Enter Owner" disabled value="" >\
+                        <button type="button" class="btn btn-info add-button" disabled >Add</button> \
+                        <button type="button" class="btn btn-danger remove-button" disabled >Remove</button> \
+                        </div>';
+                    // Append default HTML to the container
+                    $("#pactionRecommendInputsContainer").append(defaultactionHTML);
+
+                   
+
+                    
+                } else {
+                    // Loop through the response data to populate input fields
+                    response.forEach(function(activityReport) {
+                        activityReport.targetDate.forEach(function(targetDate, index) {
+                            var planDetails = activityReport.planDetails[index];
+                            var planOwner = activityReport.planOwner[index];
+
+                              // Check if planDetails, targetDate, and planOwner are null or empty
+                                if (!planDetails) {
+                                    planDetails = 'N/A';
+                                }
+                                if (!targetDate) {
+                                    targetDate = 'N/A';
+                                }
+                                if (!planOwner) {
+                                    planOwner = 'N/A';
+                                }
+
+                            var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-2 actionPlan">\
+                                <input type="text" class="form-control" placeholder="Enter Starting Date"\
+                                value="' + targetDate + '" required disabled>\
+                                <input type="text" class="form-control" placeholder="Enter Details"\
+                                    value="' + planDetails + '" required disabled>\
+                                <input type="text" class="form-control" placeholder="Enter Owner"\
+                                    value="' + planOwner + '" required disabled>\
+                                <button type="button" class="btn btn-info add-button"  disabled>Add</button> \
+                                <button type="button" class="btn btn-danger remove-button"  disabled>Remove</button> \
+                                </div>';
+                            // Append it to the container
+                            $("#pactionRecommendInputsContainer").append(inputHTML);
+
+                        });
+                    });
+                
+                }
+            },
+            
+            
+            error: function (xhr, status, error) {
+                console.error('Error:', xhr.responseText);
+            }
+        });
+    });
+
+      // Delegate the click event handling to a static parent element
+      $("#pactionRecommendInputsContainer").on("click", ".add-button", function() {
+        // Clone the last input fields and append them to the container
+        var clonedActionFields = $(this).closest('.actionPlan').clone();
+        clonedActionFields.find('input[type="text"]').val(''); // Clear input values
+        $("#pactionRecommendInputsContainer").append(clonedActionFields);
+    });
+
+    $("#pactionRecommendInputsContainer").on("click", ".remove-button", function() {
+        // Check if there's only one container
+        if ($("#pactionRecommendInputsContainer .actionPlan").length === 1) {
+            // Show a message instead of removing the container
+            alert("Cannot remove the only Recommendation/Action Plan.");
+        } else {
+            // Remove the parent container of the clicked button
+            $(this).closest('.actionPlan').remove();
+        }
+    });
+
 });
 
 $(document).ready(function () {

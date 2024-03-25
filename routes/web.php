@@ -89,4 +89,5 @@ Route::get('/tab-certifications/print/{columnOrder?}', [CertificationController:
 //Experience Center
 Route::get('/tab-experience-center/experience-center', [ExperienceCenterController::class, 'dashboard'])->name('tab-experience-center.experience-center');
 Route::post('/tab-experience-center/getParticipantsName', [ExperienceCenterController::class, 'participantsName']);
+Route::post('/tab-experience-center/actionPlanRecommendation', [ExperienceCenterController::class, 'actionPlanRecommendation']);
 Route::get('/tab-experience-center/productLine/getProductline', [ExperienceCenterController::class, 'getProductline']);

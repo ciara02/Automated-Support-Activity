@@ -784,45 +784,29 @@
                                             <div class="card-header custom-bg">
                                                 IV. Action Plan / Recommendation
                                             </div>
-
+                                            
                                             <div class="card-body">
-                                                <div class="row  cloned-action-plan-recommendation">
-                                                    <div class="col-md-3">
-                                                        <div class="participant-container mb-3">
-                                                            <label for="validationServer12" class="form-label">Starting
-                                                                Date:</label>
-                                                            <div class="input-group">
-                                                                <input type="text" class="form-control email-input"
-                                                                    id="startingDate" placeholder="Enter Starting Date"
-                                                                    value="" required>
-                                                            </div>
-                                                        </div>
-                                                    </div>
 
-                                                    <div class="col-md-4">
-                                                        <div class="position-container mb-3">
-                                                            <label for="validationServer12"
-                                                                class="form-label">Details:</label>
-                                                            <div class="input-group">
-                                                                <input type="text" class="form-control email-input"
-                                                                    placeholder="Enter Details" value="" required
-                                                                    id="detailsActionPlan">
-                                                            </div>
-                                                        </div>
+                                                <div class="row">
+                                                    <div class="col-md-3" style="font-weight:bold; margin-right:30px;">
+                                                        <label for="" class="form-label">Starting
+                                                            Date:</label>
                                                     </div>
-
-                                                    <div class="col-md-3">
-                                                        <div class="position-container mb-3">
-                                                            <label for="validationServer12"
-                                                                class="form-label">Owner:</label>
-                                                            <div class="input-group">
-                                                                <input type="text" class="form-control email-input"
-                                                                    placeholder="Enter Owner" value="" required
-                                                                    id="ownerActionPlan">
-                                                            </div>
-                                                        </div>
+    
+                                                    <div class="col-md-3" style ="font-weight:bold; margin-right:30px;">
+                                                        <label for="validationServer12"
+                                                            class="form-label">Details:</label>
+                                                    </div>
+    
+                                                    <div class="col-md-3" style ="font-weight:bold;">
+                                                        <label for="validationServer12"
+                                                            class="form-label">Owner:</label>
                                                     </div>
                                                 </div>
+
+                                                <div id="pactionRecommendInputsContainer" class="row">
+                                                    <!-- Dynamic participant name fields will be appended here -->
+                                                </div>                                                  
                                             </div>
 
                                         </div>
