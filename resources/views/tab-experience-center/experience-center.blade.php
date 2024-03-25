@@ -41,9 +41,9 @@
                                     <td class="ar_activityDate">{{ $exp->ar_activityDate }}</td>
                                     <td class="ar_refNo">{{ $exp->ar_refNo }}</td>
                                     <td class="engr_ExpCenter" style="width:10%; height: 50px; white-space: normal;">
-                                        {{ implode(', ', $exp->engineers) }}</td>
+                                        {{ implode(',', $exp->engineers) }}</td>
                                     <td class="productLine_ExpCenter" style="width:10%; height: 50px; white-space: normal;">
-                                        {{ implode(', ', $exp->productLines) }}
+                                        {{ implode(',', $exp->productLines) }}
                                     </td>
                                     <td class="ar_resellers">{{ $exp->ar_resellers }}</td>
                                     <td class="ar_activity" style="width:10%; height: 50px; white-space: normal;">
@@ -371,8 +371,9 @@
                                                                 <div class="input-group-prepend">
                                                                     <div class="input-group-text">Product Line:</div>
                                                                 </div>
-                                                                <input type="text" class="form-control"
-                                                                    id="productLine" multiple>
+                                                                <select class="form-select getproductLine" id="productLine"
+                                                                required multiple> 
+                                                                </select>
                                                             </div>
                                                             <div class="input-group mb-3">
                                                                 <div class="input-group-prepend">
@@ -410,7 +411,7 @@
                                                                 <div class="input-group-prepend">
                                                                     <div class="input-group-text">Engineer: </div>
                                                                 </div>
-                                                                <select class="custom-select-lg" id="engineers" name="engineers"
+                                                                <select class="custom-select-lg" id="engineers" name="engineers" multiple
                                                                ></select>
                                                             </div>
                                                             <div id="sendTo">
