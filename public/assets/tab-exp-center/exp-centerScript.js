@@ -295,6 +295,22 @@ $(document).ready(function() {
                 optionReport = "";
         }
 
+        var optionStatus;
+        switch (statusValue) {
+            case "1":
+                optionStatus = "pending";
+                break;
+            case "2":
+                optionStatus = "cancelled";
+                break;
+            case "4":
+                optionStatus = "activity_created";
+                break;
+            case "5":
+                optionStatus = "completed";
+                break;
+        }
+
         // amount
         if (amount === "0") {
             amount = "NA";
@@ -308,6 +324,7 @@ $(document).ready(function() {
         $("#incentiveStatusDropdown").val(optionValue);
         $("#incentiveDetailsDropdown").val(optionDetails);
         $("#reportDropdown").val(optionReport);
+        $("#statusDropdown").val(optionStatus);
 
         // condition for modal show 
         if (reportValue == 1 && statusValue == 1) {
