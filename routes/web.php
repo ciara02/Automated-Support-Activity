@@ -11,6 +11,7 @@ use App\Http\Controllers\ISupportController;
 use App\Http\Controllers\CertificationController;
 use App\Http\Controllers\MandaysController;
 use App\Http\Controllers\ExperienceCenterController;
+use App\Http\Controllers\LDAPController;
 
 //Log Out
 Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout');
@@ -23,6 +24,9 @@ Route::get('login/azure/callback', [AzureController::class, 'handleCallBack'])->
 
 
 Route::group(['middleware'=>['AuthCheck']], function(){
+//LDAP
+Route::get('/ldap', [LDAPController::class, 'LDAP_Engr']);
+
 // ACTIVITY REPORT
 Route::get('/tab-activity', [ActivityController::class, 'index'])->name('tab-activity.index');
 Route::get('/tab-activity/index/search', [ActivityController::class, 'search'])->name('tab-activity.search');

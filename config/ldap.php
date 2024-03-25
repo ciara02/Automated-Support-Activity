@@ -31,7 +31,7 @@ return [
         'default' => [
             'hosts' => [env('LDAP_HOST', '10.105.33.31')],
             'username' => env('LDAP_USERNAME', 'MSI\Administrator'),
-            'password' => env('LDAP_PASSWORD', 'msidcm@DMIM2019'),
+            'password' => env('LDAP_PASSWORD', 'msidcm@DMIN2019'),
             'port' => env('LDAP_PORT', 389),
             'base_dn' => env('LDAP_BASE_DN', 'DC=msi,DC=com'),
             'timeout' => env('LDAP_TIMEOUT', 5),
