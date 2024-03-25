@@ -751,7 +751,7 @@
                                                 <div class="row">
                                                     <div class="form-group">
                                                         <label for="actDoneTextarea">Activity Done:</label>
-                                                        <textarea class="form-control" id="actDoneTextarea" rows="3" placeholder="Enter Activity"></textarea>
+                                                        <textarea type="text" class="form-control" id="actDoneTextarea" rows="3" placeholder="Enter Activity"></textarea>
                                                     </div>
                                                 </div>
                                             </div>
@@ -766,7 +766,7 @@
                                                 <div class="row">
                                                     <div class="form-group">
                                                         <label for="AgreementsTextarea"> Agreements:</label>
-                                                        <textarea class="form-control" id="AgreementsTextarea" rows="3" placeholder="Enter Agreements"></textarea>
+                                                        <textarea type="text" class="form-control" id="AgreementsTextarea" rows="3" placeholder="Enter Agreements"></textarea>
                                                     </div>
                                                 </div>
                                             </div>

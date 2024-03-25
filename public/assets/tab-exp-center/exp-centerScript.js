@@ -23,10 +23,34 @@ $(document).ready(function () {
 
 $(document).ready(function() {
     $('#expCenterTable').DataTable();
-    
+    var originalButtonsState;
+    originalButtonsState = {
+        saveButton: $('#saveExpbtn').css('display'),
+        cancelButton: $('#cancelExpbtn').css('display'),
+        completionButton: $('#completionExpbtn').css('display'),
+        forwardButton: $('#ForwardExpbtn').css('display'),
+        editButton: $('#editExpbtn').css('display'),
+        cloneButton: $('#cloneExpModal').css('display')
+    };
+    function disableInputs() {
+        // Disable text fields and dropdowns in modal header
+        $('#experienceModal .modal-header input[type="text"], #experienceModal .modal-header select').prop('disabled', true);
+        
+        // Disable text fields and dropdowns in modal body
+        $('#experienceModal .modal-body input[type="text"],#experienceModal .modal-body textarea, #experienceModal .modal-body input[type="file"], #experienceModal .modal-body input[type="radio"],#experienceModal .modal-body input[type="date"], #experienceModal .modal-body select').prop('disabled', true);
+        }
+
+    function enableInputs() {
+        // Enable text fields and dropdowns in modal header
+        $('#experienceModal .modal-header input[type="text"], #experienceModal .modal-header select').prop('disabled', false);
+        
+        // Enable text fields and dropdowns in modal body
+        $('#experienceModal .modal-body input[type="text"], #experienceModal .modal-body textarea, #experienceModal .modal-body input[type="file"], #experienceModal .modal-body input[type="radio"],#experienceModal .modal-body input[type="date"], #experienceModal .modal-body select').prop('disabled', false);
+    }
     $('#expCenterTable tbody').on('click', '.clickable-row', function() {
        
         $('#experienceModal').modal('show');
+        disableInputs();
         $('#NotSRFirstPart, .SRFirstPart, .resellerField, #addRemove, #attachment, #pendingNotSR, #sendTo, #clientCallTypePOC, #type1, #type2, #type3, #saveExpbtn, #cancelExpbtn, #completionExpbtn').hide();
         
 
@@ -422,9 +446,62 @@ $(document).ready(function() {
             clonedModal.modal('show');
         
             clonedModal.on('hidden.bs.modal', function () {
-                // Show the buttons when the modal is closed
-                $('#saveExpbtn, #cancelExpbtn').hide();
-                $('#completionExpbtn,#ForwardExpbtn,#editExpbtn, #cloneExpModal').show();
+                disableInputs();
+                // Restore the original state of the buttons
+                $('#saveExpbtn').hide();
+                $('#cancelExpbtn').hide();
+                $('#ForwardExpbtn').css('display', originalButtonsState.forwardButton);
+                $('#editExpbtn').css('display', originalButtonsState.editButton);
+                $('#cloneExpModal').css('display', originalButtonsState.cloneButton);
+
+                            // Get the value of the report dropdown in the cloned modal
+                var clonedReportValue = clonedModal.find('#reportDropdown').val();
+
+                // Use the clonedReportValue in your switch case
+                switch (clonedReportValue) {
+                    case "suppReq":
+                        clonedReportValue = "1";
+                        break;
+                    case "suppSer":
+                        clonedReportValue = "2";
+                        break;
+                    case "client":
+                        clonedReportValue = "3";
+                        break;
+                    case "internal":
+                        clonedReportValue = "4";
+                        break;
+                    case "partner":
+                        clonedReportValue = "5";
+                        break;
+                    case "suppAct":
+                        clonedReportValue = "6";
+                        break;
+                    case "skillDev":
+                        clonedReportValue = "7";
+                        break;
+                    case "others":
+                        clonedReportValue = "8";
+                        break;
+                    default:
+                        clonedReportValue = "";
+                        break;
+                }
+
+                switch (statusValue) {
+                    case "completed":
+                        statusValue = "5";
+                        break;
+                }
+
+                 
+                if (statusValue == 5 && (clonedReportValue != 7 && clonedReportValue != 8)) {
+                    $('#completionExpbtn').css('display', originalButtonsState.completionButton);
+                    console.log("Showing completionExpbtn.");
+                }
+                else {
+                    console.log("Not showing completionExpbtn. Status:", statusValue, "Report:", clonedReportValue);
+                }
             });
         }
         
@@ -434,9 +511,30 @@ $(document).ready(function() {
             cloneModal();
             $('#saveExpbtn, #cancelExpbtn').show();
             $('#completionExpbtn,#ForwardExpbtn,#editExpbtn, #cloneExpModal').hide();
+            enableInputs();
         });
 
-    $('#ForwardExpbtn').click(function() {
+        $('#editExpbtn').click(function() {
+            enableInputs();
+            $('#saveExpbtn').show(); // Show the "Save" button
+            $('#cancelExpbtn').show(); // Show the "Cancel" button
+            $('#completionExpbtn, #ForwardExpbtn, #editExpbtn, #cloneExpModal').hide(); // Hide other buttons
+        });
+        
+        $('#cancelExpbtn').click(function() {
+            // Restore the original state of the buttons
+            $('#saveExpbtn').hide();
+            $('#cancelExpbtn').hide();
+            $('#ForwardExpbtn').css('display', originalButtonsState.forwardButton);
+            $('#editExpbtn').css('display', originalButtonsState.editButton);
+            $('#cloneExpModal').css('display', originalButtonsState.cloneButton);
+
+            if(statusValue == 5 && (reportValue!= 7 && reportValue != 8)){
+                $('#completionExpbtn').css('display', originalButtonsState.completionButton);
+            }   
+        });
+
+         $('#ForwardExpbtn').click(function() {
         // Show the forwardFormModal
         $('#forwardFormModal').modal('show');
     
@@ -447,6 +545,8 @@ $(document).ready(function() {
         // Reset the z-index of the existing modal
         $('#experienceModal').css('z-index', ''); // Reset to default
     });
+
+    
     
 });
 
