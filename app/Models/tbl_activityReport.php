@@ -209,7 +209,9 @@ class tbl_activityReport extends Model
     public function actionPlan_ExpCenter(){
         return $this->belongsTo(tbl_actionPlan::class, 'ar_id', 'ar_id');
     }
-
+    public function manyactionPlan_ExpCenter(){
+        return $this->hasMany(tbl_actionPlan::class, 'ar_id', 'ar_id');
+    }
     public function attachment_ExpCenter(){
      return $this->belongsTo(tbl_attachments::class, 'ar_id', 'att_ar_id');
     }
