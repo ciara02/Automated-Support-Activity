@@ -18,7 +18,8 @@
         "rap2hpoutre/laravel-log-viewer": "^2.3",
         "socialiteproviders/microsoft": "^4.2",
         "socialiteproviders/microsoft-azure": "^5.1",
-        "yajra/laravel-datatables-oracle": "^9.21"
+        "yajra/laravel-datatables-oracle": "^9.21",
+        "yajra/laravel-oci8": "^8.8"
     },
     "require-dev": {
         "facade/ignition": "^2.5",
