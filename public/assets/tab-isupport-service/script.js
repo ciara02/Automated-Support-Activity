@@ -25,33 +25,39 @@ $(document).ready(function () {
 		// add highlight to the parent tr of the clicked td
 		$(this).parent('tr').addClass("highlight");
 	});
-
-    // ENGINEER SELECTION
+    
+$(document).ready(function () {
     $('#engineers').select2({
         width: '100%',
         multiple: true,
-
-        tags: true, 
+        tags: true,
         ajax: {
-            url: '/tab-isupport-service/create/implementation/getEngineers',
+            url: '/ldap',
             dataType: 'json',
-            delay: 250,
+            delay: 50,
             data: function (params) {
                 return {
-                    term: params.term, // Pass the search term to the server
+                    search: params.term // Search term
                 };
             },
             processResults: function (data) {
                 return {
-                    results: $.map(data.data, function (item) {
+                    results: $.map(data, function (item) { 
                         return {
-                            id: item,
-                            text: item
+                            id: item.engineer, // Use the engineer's name as the id
+                            text: item.engineer // And display text
                         };
+                    }).sort(function(a, b) {
+                        // Compare the engineer names (text) to sort them alphabetically
+                        return a.text.localeCompare(b.text);
                     })
                 };
             }
-        },
-
+        }
     });
+  });
+
+
+
+
 });
