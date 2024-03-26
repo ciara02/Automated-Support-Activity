@@ -60,18 +60,18 @@
                     </li>
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        <a class="nav-link dropdown-toggle {{'tab-isupport-service/implementation' == request()->path() || 'tab-isupport-service/maintenance-agreement' == request()->path() ? 'active' : '' || 'tab-isupport-service/project-sign-off' == request()->path() ? 'active' : ''}}" href="#" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false"><b>
                                 <i class="bi bi-boxes h4"></i> iSupport Services
                             </b> </a>
                         <ul class="dropdown-menu sub-menu">
-                            <li><a class="dropdown-item"
+                            <li><a class="dropdown-item {{'tab-isupport-service/implementation' == request()->path() ? 'active' : ''}}" 
                                     href="{{ route('tab-isupport-service.implementation.index') }}">Implementation</a>
                             </li>
-                            <li><a class="dropdown-item"
+                            <li><a class="dropdown-item {{'tab-isupport-service/maintenance-agreement' == request()->path() ? 'active' : ''}}"
                                     href="{{ route('tab-isupport-service.maintenance-agreement.index') }}">Maintenance
                                     Agreement</a></li>
-                            <li><a class="dropdown-item"
+                            <li><a class="dropdown-item {{'tab-isupport-service/project-sign-off' == request()->path() ? 'active' : ''}}"
                                     href="{{ route('tab-isupport-service.project-sign-off.index') }}">Project
                                     Sign-off</a></li>
                         </ul>
