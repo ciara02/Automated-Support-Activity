@@ -304,7 +304,8 @@ class ReportController extends Controller
             ->leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id') 
             ->leftjoin('tbl_time_list as te', 'tbl_activityReport.ar_timeExpected', '=', 'te.key_id') 
             ->leftjoin('tbl_time_list as tr', 'tbl_activityReport.ar_timeReported', '=', 'tr.key_id') 
-            ->leftjoin('tbl_time_list as t_exited', 'tbl_activityReport.ar_timeExited', '=', 't_exited.key_id') 
+            ->leftjoin('tbl_time_list as t_exited', 'tbl_activityReport.ar_timeExited', '=', 't_exited.key_id')
+            ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id') 
             ->select(
                     'ar_activityDate',
                     'proj_name',
@@ -313,6 +314,7 @@ class ReportController extends Controller
                     'te.key_time as time_expected',
                     'tr.key_time as time_reported',
                     't_exited.key_time as time_exited',
+                    'report_name',
                 )
                 ->orderByRaw('ar_activityDate DESC');
 
