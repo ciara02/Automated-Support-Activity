@@ -321,7 +321,9 @@ class ReportController extends Controller
                     'report_name',
                     'ar_activity',
                     'program_name',
-                    'ProductLine'
+                    'ProductLine',
+                    'ProductCode',
+                    'ar_resellers',
                 )
                 ->orderByRaw('ar_activityDate DESC');
 
