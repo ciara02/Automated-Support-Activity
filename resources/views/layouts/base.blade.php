@@ -56,7 +56,7 @@
            
 
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ route('tab-point-system.index') }}"><b><i class="bi bi-star h4"></i> Point System</b></a>
+                        <a class="nav-link {{'tab-point-system/merit-demerit' == request()->path() ? 'active' : ''}}" href="{{ route('tab-point-system.index') }}"><b><i class="bi bi-star h4"></i> Point System</b></a>
                     </li>
 
                     <li class="nav-item dropdown">
