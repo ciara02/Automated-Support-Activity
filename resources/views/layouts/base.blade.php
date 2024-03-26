@@ -44,7 +44,7 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false"><b>
-                                Activity
+                                <i class="bi bi-file-earmark-text h4" ></i> Activity
                             </b> </a>
                         <ul class="dropdown-menu sub-menu">
                             <li><a class="dropdown-item" href="{{ route('tab-activity.index') }}">Activity Reports</a></li>
@@ -53,7 +53,7 @@
                     </li>
 
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ route('tab-point-system.index') }}"><b>Point System</b></a>
+                        <a class="nav-link" href="{{ route('tab-point-system.index') }}"><b></i> Point System</b></a>
                     </li>
 
                     <li class="nav-item dropdown">
