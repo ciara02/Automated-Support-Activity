@@ -430,6 +430,9 @@ $(document).ready(function () {
                         { title: "End User Phone/Email", data: "ar_endUser_phoneEmail" },
 
                         { title: "Customer Requirements", data: "ar_custRequirements" },
+
+                        { title: "Participants", data: "participant" },
+                        { title: "Position", data: "position" },
                     ];
                 }
 
