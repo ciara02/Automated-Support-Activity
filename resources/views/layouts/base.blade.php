@@ -87,7 +87,7 @@
                     </li>
 
                     <li class="nav-item ">
-                        <a class="nav-link"
+                        <a class="nav-link {{'tab-certifications/certifications' == request()->path() ? 'active' : ''}}"
                             href="{{ route('tab-certifications.certification') }}"><b><i class="bi bi-mortarboard h4"></i> Certifications</b></a>
                     </li>
 
