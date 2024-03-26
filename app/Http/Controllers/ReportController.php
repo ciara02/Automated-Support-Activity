@@ -315,6 +315,7 @@ class ReportController extends Controller
                     'tr.key_time as time_reported',
                     't_exited.key_time as time_exited',
                     'report_name',
+                    'ar_activity',
                 )
                 ->orderByRaw('ar_activityDate DESC');
 
