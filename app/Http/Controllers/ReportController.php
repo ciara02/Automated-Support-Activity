@@ -334,6 +334,10 @@ class ReportController extends Controller
                     'ar_custRequirements', 
                     'participant',
                     'position',
+                    
+                    'ar_activityDone',
+                    'ar_agreements',
+                    'ar_targetDate'
                 )
                 ->orderByRaw('ar_activityDate DESC');
 
