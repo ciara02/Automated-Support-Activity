@@ -51,21 +51,40 @@ body {
     width: 100%;
 }
 
+.navbar-brand{
+  margin-left: 1%;
+  margin-right: 2%;
+}
 .navbar-nav {
     gap: 1rem;
 }
-
-.nav-item .nav-link {
-    background-color: var(--base-color);
-    border: 1px solid #ccc;
+.nav-link{
+    position: relative;
     border-radius: 5px;
-    transition: background-color 0.3s ease; /* Add transition for smoother hover effect */
 }
-.nav-item .nav-link:hover {
-    background-color: #dcdada; /* Change to desired hover background color */
+
+.nav-item .nav-link:hover::after{
+    content: '';
+    height: 2px;
+    width: 100%;
+    background-color: #202020;
+    position:absolute;
+    bottom: 0;
+    left: 0;    
+    opacity: 0;
+    transition: all 0.2s;
+}
+
+.nav-item .nav-link:hover::after{
+
+    opacity: 2;
+    
+}
+.dropdown-menu {
+    z-index: 1000;
 }
 .nav-link.active {
-    background-color: var(--accent-color); /* Change to desired active background color */
+    background-color: #ffffff; /* Change to desired active background color */
 }
 
 .navbar-expand-sm .navbar-nav .account-btn .nav-link {

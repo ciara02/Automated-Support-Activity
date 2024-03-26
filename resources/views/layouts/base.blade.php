@@ -30,7 +30,7 @@
         <h1><b>Automated Support Activity Web System</b></h1>
     </div> --}}
 
-    <nav class="navbar navbar-expand-sm">
+    <nav class="navbar navbar-expand-sm" >
         <div class="container-fluid">
             <a class="navbar-brand" href="{{ route('tab-activity.index') }}"><b>ASA</b></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -41,16 +41,19 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                    <li class="nav-item dropdown ">
+                        <a class="nav-link dropdown-toggle {{'tab-activity' == request()->path() || 'tab-activity/act-completion-accept' == request()->path() ? 'active' : ''}}" href="#" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false"><b>
                                 <i class="bi bi-file-earmark-text h4" ></i> Activity
                             </b> </a>
                         <ul class="dropdown-menu sub-menu">
-                            <li><a class="dropdown-item" href="{{ route('tab-activity.index') }}">Activity Reports</a></li>
-                            <li><a class="dropdown-item" href="{{ route('tab-activity-completion-acceptance.index') }}">Activity Completion Acceptance</a></li>
+                            <li><a class="dropdown-item  {{'tab-activity' == request()->path() ? 'active' : ''}}" href="{{ route('tab-activity.index') }}">Activity Reports</a></li>
+                            <li><a class="dropdown-item {{'tab-activity/act-completion-accept' == request()->path() ? 'active' : ''}}" href="{{ route('tab-activity-completion-acceptance.index') }}">Activity Completion Acceptance</a></li>
                         </ul>
                     </li>
+                
+               
+           
 
                     <li class="nav-item ">
                         <a class="nav-link" href="{{ route('tab-point-system.index') }}"><b><i class="bi bi-star h4"></i> Point System</b></a>
@@ -94,8 +97,9 @@
                             </b></a>
                     </li>
                     </li>
+                    <div class="slider"></div>
                 </ul>
-
+                
                 <ul class="navbar-nav ml-auto">
                     <li class="nav-item account-btn dropdown">
                         <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown"
@@ -117,8 +121,9 @@
 
             </div>
         </div>
+       
     </nav>
-
+    
     @yield('content')
 
     <footer class="footer">
@@ -129,3 +134,5 @@
 </body>
 
 </html>
+ <!-- Include your script.js file -->
+ <script src="{{ asset('assets/tab-layout/stylebase_script.js') }}"></script>
