@@ -421,6 +421,8 @@ $(document).ready(function () {
                         { title: "Product Line", data: "ProductLine" },
                         { title: "Product Code", data: "ProductCode" },
                         { title: "Resellers", data: "ar_resellers" },
+                        { title: "Resellers Contact", data: "ar_resellers_contact" },
+                        { title: "Resellers Phone/Email", data: "ar_resellers_phoneEmail" },
                     ];
                 }
 
