@@ -350,7 +350,8 @@ class ReportController extends Controller
                     'ar_perfectAtt',
                     'ar_memoDetails',
                     'ar_memoIssued',
-
+                    'ar_feedbackEngr',
+                    'ar_rating',
                 )
                 ->orderByRaw('ar_activityDate DESC');
 

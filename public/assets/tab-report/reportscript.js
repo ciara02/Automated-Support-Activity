@@ -457,6 +457,9 @@ $(document).ready(function () {
                         { title: "Memo Details", data: "ar_memoDetails" },
                         { title: "Memo Issued Date", data: "ar_memoIssued" },
 
+                        { title: "Feedback On Engineer", data: "ar_feedbackEngr" },
+                        { title: "Feedback Rating", data: "ar_rating" },
+
 
 
                     ];
