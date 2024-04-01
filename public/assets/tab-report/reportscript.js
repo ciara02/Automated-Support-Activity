@@ -443,6 +443,7 @@ $(document).ready(function () {
                         { title: "Exam Take Status", data: "take_display" },
                         { title: "Exam Score", data: "ar_score" },
                         { title: "Exam Type", data: "exam_name" },
+                        { title: "Incentive Details", data: "incDetails_name" },
 
 
                     ];
