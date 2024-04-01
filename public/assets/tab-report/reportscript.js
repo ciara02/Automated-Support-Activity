@@ -447,6 +447,7 @@ $(document).ready(function () {
                         { title: "Incentive Amount", data: "ar_incAmount" },
                         { title: "Incentive Status", data: "incStatus_name" },
                         { title: "Technology/Product Learned", data: "ar_prodLearned" },
+                        { title: "Training Name", data: "ar_trainingName" },
 
 
                     ];
