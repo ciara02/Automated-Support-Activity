@@ -346,6 +346,7 @@ class ReportController extends Controller
                     'ar_location',
                     'ar_speakers',
                     'ar_projName',
+                    'ar_compPercent',
 
                 )
                 ->orderByRaw('ar_activityDate DESC');
