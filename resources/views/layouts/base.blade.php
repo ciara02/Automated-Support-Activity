@@ -79,7 +79,7 @@
 
 
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ route('tab-report.index') }}"><i class="bi bi-bar-chart-line h4"></i><b> Reports</b></a>
+                        <a class="nav-link {{'tab-report/index' == request()->path() ? 'active' : ''}}" href="{{ route('tab-report.index') }}"><i class="bi bi-bar-chart-line h4"></i><b> Reports</b></a>
                     </li>
 
                     <li class="nav-item ">
