@@ -305,8 +305,10 @@ class ReportController extends Controller
             ->leftjoin('tbl_time_list as te', 'tbl_activityReport.ar_timeExpected', '=', 'te.key_id') 
             ->leftjoin('tbl_time_list as tr', 'tbl_activityReport.ar_timeReported', '=', 'tr.key_id') 
             ->leftjoin('tbl_time_list as t_exited', 'tbl_activityReport.ar_timeExited', '=', 't_exited.key_id')
-            ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id') 
+            ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
+            ->leftjoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id') 
             ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id') 
+           
 
             ->select(
                     'ar_activityDate',
@@ -318,6 +320,7 @@ class ReportController extends Controller
                     't_exited.key_time as time_exited',
                     'report_name',
                     'ar_activity',
+                    'program_name',
                     'ProductLine'
                 )
                 ->orderByRaw('ar_activityDate DESC');
