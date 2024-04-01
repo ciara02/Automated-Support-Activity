@@ -343,6 +343,7 @@ class ReportController extends Controller
                     'incStatus_name',
                     'ar_prodLearned',
                     'ar_trainingName',
+                    'ar_location',
 
                 )
                 ->orderByRaw('ar_activityDate DESC');
