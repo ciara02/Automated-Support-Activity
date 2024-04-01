@@ -89,7 +89,7 @@
                     </li>
 
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ route('tab-experience-center.experience-center') }}"><b>Experience
+                        <a class="nav-link" href="{{ route('tab-experience-center.experience-center') }}"><i class="bi bi-briefcase h4"></i><b> Experience
                                 Center
                             </b></a>
                     </li>
