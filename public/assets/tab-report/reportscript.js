@@ -419,6 +419,8 @@ $(document).ready(function () {
                         { title: "Activity Details", data: "ar_activity" },
                         { title: "Program", data: "program_name" },
                         { title: "Product Line", data: "ProductLine" },
+                        { title: "Product Code", data: "ProductCode" },
+                        { title: "Resellers", data: "ar_resellers" },
                     ];
                 }
 
