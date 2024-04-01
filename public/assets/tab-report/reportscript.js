@@ -450,6 +450,7 @@ $(document).ready(function () {
                         { title: "Training Name", data: "ar_trainingName" },
                         { title: "Location", data: "ar_location" },
                         { title: "Speaker", data: "ar_speakers" },
+                        { title: "Project Name", data: "ar_projName" },
 
 
                     ];
