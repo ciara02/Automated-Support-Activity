@@ -40,13 +40,13 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-
-                    <li class="nav-item dropdown ">
-                        <a class="nav-link dropdown-toggle {{'tab-activity' == request()->path() || 'tab-activity/act-completion-accept' == request()->path() ? 'active' : ''}}" href="#" role="button" data-bs-toggle="dropdown"
+                    <div class="indicator"></div>
+                    <li class="nav-item dropdown " >
+                        <a class="nav-link dropdown-toggle {{'tab-activity' == request()->path() || 'tab-activity/act-completion-accept' == request()->path() ? 'active' : ''}}" href="#" role="button" data-bs-toggle="collapse" id="activity" 
                             aria-expanded="false"><b>
-                                <i class="bi bi-file-earmark-text h4" ></i> Activity
+                                <i class="bi bi-file-earmark-text h4"  ></i> Activity
                             </b> </a>
-                        <ul class="dropdown-menu sub-menu">
+                        <ul class="dropdown-menu">
                             <li><a class="dropdown-item  {{'tab-activity' == request()->path() ? 'active' : ''}}" href="{{ route('tab-activity.index') }}">Activity Reports</a></li>
                             <li><a class="dropdown-item {{'tab-activity/act-completion-accept' == request()->path() ? 'active' : ''}}" href="{{ route('tab-activity-completion-acceptance.index') }}">Activity Completion Acceptance</a></li>
                         </ul>
@@ -55,13 +55,13 @@
                
            
 
-                    <li class="nav-item ">
-                        <a class="nav-link {{'tab-point-system/merit-demerit' == request()->path() ? 'active' : ''}}" href="{{ route('tab-point-system.index') }}"><b><i class="bi bi-star h4"></i> Point System</b></a>
+                    <li class="nav-item " >
+                        <a class="nav-link {{'tab-point-system/merit-demerit' == request()->path() ? 'active' : ''}}" href="{{ route('tab-point-system.index') }}" id="pointSystem"><b><i class="bi bi-star h4"></i> Point System</b></a>
                     </li>
 
-                    <li class="nav-item dropdown">
+                    <li class="nav-item dropdown " >
                         <a class="nav-link dropdown-toggle {{'tab-isupport-service/implementation' == request()->path() || 'tab-isupport-service/maintenance-agreement' == request()->path() ? 'active' : '' || 'tab-isupport-service/project-sign-off' == request()->path() ? 'active' : ''}}" href="#" role="button" data-bs-toggle="dropdown"
-                            aria-expanded="false"><b>
+                            aria-expanded="false" id="iSupport" ><b>
                                 <i class="bi bi-boxes h4"></i> iSupport Services
                             </b> </a>
                         <ul class="dropdown-menu sub-menu">
@@ -79,25 +79,26 @@
 
 
                     <li class="nav-item ">
-                        <a class="nav-link {{'tab-report/index' == request()->path() ? 'active' : ''}}" href="{{ route('tab-report.index') }}"><i class="bi bi-bar-chart-line h4"></i><b> Reports</b></a>
+                        <a class="nav-link {{'tab-report/index' == request()->path() ? 'active' : ''}}" id="report" href="{{ route('tab-report.index') }}"><i class="bi bi-bar-chart-line h4"></i><b> Reports</b></a>
                     </li>
 
                     <li class="nav-item ">
-                        <a class="nav-link {{'tab-manday/index' == request()->path() ? 'active' : ''}}" href="{{ route('tab-manday.index') }}"><i class="bi bi-clock-history h4"></i><b> Manday</b></a>
+                        <a class="nav-link {{'tab-manday/index' == request()->path() ? 'active' : ''}}" id="manday" href="{{ route('tab-manday.index') }}"><i class="bi bi-clock-history h4"></i><b> Manday</b></a>
                     </li>
 
                     <li class="nav-item ">
-                        <a class="nav-link {{'tab-certifications/certifications' == request()->path() ? 'active' : ''}}"
+                        <a class="nav-link {{'tab-certifications/certifications' == request()->path() ? 'active' : ''}}" id="certification"
                             href="{{ route('tab-certifications.certification') }}"><b><i class="bi bi-mortarboard h4"></i> Certifications</b></a>
                     </li>
 
                     <li class="nav-item ">
-                        <a class="nav-link {{'tab-experience-center/experience-center' == request()->path() ? 'active' : ''}}" href="{{ route('tab-experience-center.experience-center') }}"><i class="bi bi-briefcase h4"></i><b> Experience
+                        <a class="nav-link {{'tab-experience-center/experience-center' == request()->path() ? 'active' : ''}}" id="experienceCenter" href="{{ route('tab-experience-center.experience-center') }}"><i class="bi bi-briefcase h4"></i><b> Experience
                                 Center
                             </b></a>
                     </li>
+                    
                     </li>
-                    <div class="slider"></div>
+                    
                 </ul>
                 
                 <ul class="navbar-nav ml-auto">
@@ -136,3 +137,4 @@
 </html>
  <!-- Include your script.js file -->
  <script src="{{ asset('assets/tab-layout/stylebase_script.js') }}"></script>
+
