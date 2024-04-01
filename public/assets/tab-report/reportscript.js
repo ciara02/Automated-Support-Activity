@@ -415,6 +415,7 @@ $(document).ready(function () {
                         { title: "Time Expected", data: "time_expected" },
                         { title: "Time Reported", data: "time_reported" },
                         { title: "Time Exited", data: "time_exited" },
+                        { title: "Category", data: "report_name" },
         
                        
     
