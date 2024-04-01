@@ -360,7 +360,8 @@ class ReportController extends Controller
                     'ar_topic',
                     'ar_dateStart',
                     'ar_dateEnd',
-
+                    'ar_venue',
+                    'ar_requester',
                 )
                 ->orderByRaw('ar_activityDate DESC');
 

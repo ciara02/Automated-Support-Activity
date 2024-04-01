@@ -468,6 +468,9 @@ $(document).ready(function () {
                         { title: "Topic (sTraCert)", data: "ar_topic" },
                         { title: "Start Date (sTraCert)", data: "ar_dateStart" },
                         { title: "End Date (sTraCert)", data: "ar_dateEnd" },
+
+                        { title: "Venue", data: "ar_venue" },
+                        { title: "Creator", data: "ar_requester" },
                     ];
                 }
 
