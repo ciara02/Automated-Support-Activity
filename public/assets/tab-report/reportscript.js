@@ -440,6 +440,8 @@ $(document).ready(function () {
                         { title: "Activity Type", data: "type_name" },
                         { title: "Title", data: "ar_title" },
                         { title: "Exam Name", data: "ar_examName" },
+                        { title: "Exam Status", data: "ar_takeStatus" },
+
                     ];
                 }
 
