@@ -444,6 +444,8 @@ $(document).ready(function () {
                         { title: "Exam Score", data: "ar_score" },
                         { title: "Exam Type", data: "exam_name" },
                         { title: "Incentive Details", data: "incDetails_name" },
+                        { title: "Incentive Amount", data: "ar_incAmount" },
+                        { title: "Incentive Status", data: "incStatus_name" },
 
 
                     ];
