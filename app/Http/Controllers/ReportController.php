@@ -309,6 +309,7 @@ class ReportController extends Controller
             ->leftjoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id') 
             ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id') 
             ->leftjoin('tbl_participants', 'tbl_activityReport.ar_id', '=', 'tbl_participants.ar_id') 
+            ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
            
 
             ->select(
@@ -340,6 +341,7 @@ class ReportController extends Controller
                     'ar_targetDate',
                     'ar_details',
                     'ar_owner',
+                    'type_name',
                 )
                 ->orderByRaw('ar_activityDate DESC');
 
