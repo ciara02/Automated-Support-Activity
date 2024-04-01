@@ -453,6 +453,11 @@ $(document).ready(function () {
                         { title: "Project Name", data: "ar_projName" },
                         { title: "Compliance Percentage", data: "ar_compPercent" },
 
+                        { title: "Perfect Attendance", data: "ar_perfectAtt" },
+                        { title: "Memo Details", data: "ar_memoDetails" },
+                        { title: "Memo Issued Date", data: "ar_memoIssued" },
+
+
 
                     ];
                 }
