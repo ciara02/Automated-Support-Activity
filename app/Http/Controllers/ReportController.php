@@ -301,7 +301,7 @@ class ReportController extends Controller
                 ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
                 ->leftjoin('tbl_participants', 'tbl_activityReport.ar_id', '=', 'tbl_participants.ar_id')
                 ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
-
+                ->leftjoin('tbl_exam_list', 'tbl_activityReport.ar_examType', '=', 'tbl_exam_list.exam_id')
 
                 ->select(
                     'ar_activityDate',
@@ -334,10 +334,9 @@ class ReportController extends Controller
                     'type_name',
                     'ar_title',
                     'ar_examName',
-
                     'ar_takeStatus',
-
                     'ar_score',
+                    'exam_name',
 
                 )
                 ->orderByRaw('ar_activityDate DESC');

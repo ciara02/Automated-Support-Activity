@@ -442,6 +442,8 @@ $(document).ready(function () {
                         { title: "Exam Name", data: "ar_examName" },
                         { title: "Exam Take Status", data: "take_display" },
                         { title: "Exam Score", data: "ar_score" },
+                        { title: "Exam Type", data: "exam_name" },
+
 
                     ];
                 }
