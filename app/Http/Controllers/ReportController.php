@@ -302,6 +302,7 @@ class ReportController extends Controller
                 ->leftjoin('tbl_participants', 'tbl_activityReport.ar_id', '=', 'tbl_participants.ar_id')
                 ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
                 ->leftjoin('tbl_exam_list', 'tbl_activityReport.ar_examType', '=', 'tbl_exam_list.exam_id')
+                ->leftjoin('tbl_incentives_details', 'tbl_activityReport.ar_incDetails', '=', 'tbl_incentives_details.incDetails_id')
 
                 ->select(
                     'ar_activityDate',
@@ -337,6 +338,7 @@ class ReportController extends Controller
                     'ar_takeStatus',
                     'ar_score',
                     'exam_name',
+                    'incDetails_name',
 
                 )
                 ->orderByRaw('ar_activityDate DESC');
