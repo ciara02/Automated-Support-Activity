@@ -339,6 +339,7 @@ class ReportController extends Controller
                     'ar_agreements',
                     'ar_targetDate',
                     'ar_details',
+                    'ar_owner',
                 )
                 ->orderByRaw('ar_activityDate DESC');
 

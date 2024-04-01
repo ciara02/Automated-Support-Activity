@@ -436,6 +436,7 @@ $(document).ready(function () {
                         { title: "Target Date", data: "ar_targetDate" },
 
                         { title: "Plan Details", data: "ar_details" },
+                        { title: "Owner", data: "ar_owner" },
                     ];
                 }
 
