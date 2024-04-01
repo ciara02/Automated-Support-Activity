@@ -423,16 +423,17 @@ $(document).ready(function () {
                         { title: "Resellers", data: "ar_resellers" },
                         { title: "Resellers Contact", data: "ar_resellers_contact" },
                         { title: "Resellers Phone/Email", data: "ar_resellers_phoneEmail" },
-
                         { title: "End User", data: "ar_endUser" },
                         { title: "End User Contact", data: "ar_endUser_contact" },
                         { title: "End User Location", data: "ar_endUser_loc" },
                         { title: "End User Phone/Email", data: "ar_endUser_phoneEmail" },
-
                         { title: "Customer Requirements", data: "ar_custRequirements" },
-
                         { title: "Participants", data: "participant" },
                         { title: "Position", data: "position" },
+
+                        { title: "Activity Done", data: "ar_activityDone" },
+                        { title: "Agreements", data: "ar_agreements" },
+                        { title: "Target Date", data: "ar_targetDate" },
                     ];
                 }
 
