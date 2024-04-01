@@ -85,7 +85,7 @@
 
                     <li class="nav-item ">
                         <a class="nav-link"
-                            href="{{ route('tab-certifications.certification') }}"><b>Certifications</b></a>
+                            href="{{ route('tab-certifications.certification') }}"><b><i class="bi bi-mortarboard h4"></i> Certifications</b></a>
                     </li>
 
                     <li class="nav-item ">
