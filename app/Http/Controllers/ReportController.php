@@ -308,6 +308,7 @@ class ReportController extends Controller
             ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
             ->leftjoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id') 
             ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id') 
+            ->leftjoin('tbl_participants', 'tbl_activityReport.ar_id', '=', 'tbl_participants.ar_id') 
            
 
             ->select(
@@ -326,15 +327,13 @@ class ReportController extends Controller
                     'ar_resellers',
                     'ar_resellers_contact',
                     'ar_resellers_phoneEmail',
-
                     'ar_endUser',
                     'ar_endUser_contact',
                     'ar_endUser_loc',
                     'ar_endUser_phoneEmail',
-                    'ar_custRequirements',
-
-
-
+                    'ar_custRequirements', 
+                    'participant',
+                    'position',
                 )
                 ->orderByRaw('ar_activityDate DESC');
 
