@@ -434,6 +434,8 @@ $(document).ready(function () {
                         { title: "Activity Done", data: "ar_activityDone" },
                         { title: "Agreements", data: "ar_agreements" },
                         { title: "Target Date", data: "ar_targetDate" },
+
+                        { title: "Plan Details", data: "ar_details" },
                     ];
                 }
 
