@@ -439,6 +439,7 @@ $(document).ready(function () {
                         { title: "Owner", data: "ar_owner" },
                         { title: "Activity Type", data: "type_name" },
                         { title: "Title", data: "ar_title" },
+                        { title: "Exam Name", data: "ar_examName" },
                     ];
                 }
 
