@@ -347,6 +347,9 @@ class ReportController extends Controller
                     'ar_speakers',
                     'ar_projName',
                     'ar_compPercent',
+                    'ar_perfectAtt',
+                    'ar_memoDetails',
+                    'ar_memoIssued',
 
                 )
                 ->orderByRaw('ar_activityDate DESC');
