@@ -416,9 +416,8 @@ $(document).ready(function () {
                         { title: "Time Reported", data: "time_reported" },
                         { title: "Time Exited", data: "time_exited" },
                         { title: "Category", data: "report_name" },
-        
-                       
-    
+                        { title: "Activity Details", data: "ar_activity" },
+                        { title: "Product Line", data: "ProductLine" },
                     ];
                 }
 
