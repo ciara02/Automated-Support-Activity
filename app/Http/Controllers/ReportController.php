@@ -327,6 +327,14 @@ class ReportController extends Controller
                     'ar_resellers_contact',
                     'ar_resellers_phoneEmail',
 
+                    'ar_endUser',
+                    'ar_endUser_contact',
+                    'ar_endUser_loc',
+                    'ar_endUser_phoneEmail',
+                    'ar_custRequirements',
+
+
+
                 )
                 ->orderByRaw('ar_activityDate DESC');
 
