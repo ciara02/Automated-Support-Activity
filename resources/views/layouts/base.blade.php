@@ -83,7 +83,7 @@
                     </li>
 
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ route('tab-manday.index') }}"><i class="bi bi-clock-history h4"></i><b> Manday</b></a>
+                        <a class="nav-link {{'tab-manday/index' == request()->path() ? 'active' : ''}}" href="{{ route('tab-manday.index') }}"><i class="bi bi-clock-history h4"></i><b> Manday</b></a>
                     </li>
 
                     <li class="nav-item ">
