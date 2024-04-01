@@ -352,6 +352,11 @@ class ReportController extends Controller
                     'ar_memoIssued',
                     'ar_feedbackEngr',
                     'ar_rating',
+                    
+                    'ar_POCproductModel',
+                    'ar_POCassetOrCode',
+                    'ar_POCdateStart',
+                    'ar_POCdateEnd',
                 )
                 ->orderByRaw('ar_activityDate DESC');
 
