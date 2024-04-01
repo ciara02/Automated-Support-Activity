@@ -44,45 +44,66 @@ body {
     z-index: 100;
 }
 
+/* navbar-hover */
+/* Apply styles to the dropdown menu when its parent is hovered */
+.nav-item.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* Apply styles to the dropdown items when hovered */
+.dropdown-item:hover {
+    background-color: #f8f9fa; /* Change to desired hover background color */
+}
+
 /* NAV */
 /* Navigation Bar width*/
 .navbar {
     background-color: var(--accent-color);
     width: 100%;
+    position: relative; /* Ensure indicator positioning relative to navbar */
 }
 
 .navbar-brand{
-  margin-left: 1%;
-  margin-right: 2%;
+  margin-left: 2%;
+  margin-right: 3%;
+  font-size: 24px;
 }
 .navbar-nav {
-    gap: 1rem;
+    gap: 2rem;
 }
 .nav-link{
     position: relative;
     border-radius: 5px;
 }
 
-.nav-item .nav-link:hover::after{
-    content: '';
-    height: 2px;
-    width: 100%;
-    background-color: #202020;
-    position:absolute;
+.indicator {
+    position: absolute;
     bottom: 0;
-    left: 0;    
-    opacity: 0;
-    transition: all 0.2s;
+    left: 0;
+    height: 2px;
+    background-color: #535353;
+    transition: transform 0.3s ease;
+  }
+  
+/* Animated hover effect */
+.nav-item .nav-link::after {
+    content: '';
+    height: 3px;
+    width: 0;
+    background-color: #413e3e;
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
 }
 
-.nav-item .nav-link:hover::after{
+.nav-item:hover .nav-link::after,
+.nav-item.dropdown.show .nav-link::after {
+    width: calc(100% - 20px); /* Adjust as needed */
+}
 
-    opacity: 2;
-    
-}
-.dropdown-menu {
-    z-index: 1000;
-}
+
 .nav-link.active {
     background-color: #ffffff; /* Change to desired active background color */
 }
@@ -103,6 +124,8 @@ body {
 /* Navigation position*/
 .navbar-expand-sm .navbar-nav .dropdown-menu{
     position: absolute;
+    left: 0; /* Adjust as needed */
+    z-index: 999; /* Ensure dropdown is above other elements */
     
 }
 
