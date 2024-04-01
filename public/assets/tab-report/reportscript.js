@@ -451,6 +451,7 @@ $(document).ready(function () {
                         { title: "Location", data: "ar_location" },
                         { title: "Speaker", data: "ar_speakers" },
                         { title: "Project Name", data: "ar_projName" },
+                        { title: "Compliance Percentage", data: "ar_compPercent" },
 
 
                     ];
