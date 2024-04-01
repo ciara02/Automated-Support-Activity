@@ -183,9 +183,7 @@ class ReportController extends Controller
             if (!empty($startDate) && !empty($endDate)) {
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
-        }
-
-        elseif ($projectCategory == 'Solution Center') {
+        } elseif ($projectCategory == 'Solution Center') {
             $DigiknowEngr = tbl_activityReport::leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
                 ->leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
                 ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
@@ -209,7 +207,7 @@ class ReportController extends Controller
                 ->distinct()
                 ->get();
 
-                
+
             if (!empty($startDate) && !empty($endDate)) {
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
@@ -240,13 +238,11 @@ class ReportController extends Controller
                 ];
             });
 
-    
+
             $DigiknowEngr = $DigiknowEngr->values()->toArray();
 
             return response()->json($DigiknowEngr);
-        }
-
-        elseif ($projectCategory == 'Solution Center per Product Line') {
+        } elseif ($projectCategory == 'Solution Center per Product Line') {
             $DigiknowEngr = tbl_activityReport::leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
                 ->leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
                 ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
@@ -266,13 +262,11 @@ class ReportController extends Controller
                 )
                 ->orderByRaw('ar_activityDate DESC')
                 ->where('ar_program', 2);
-        
+
             if (!empty($startDate) && !empty($endDate)) {
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
-        }
-
-        elseif ($projectCategory == 'sTraCert') {
+        } elseif ($projectCategory == 'sTraCert') {
             $DigiknowEngr = tbl_activityReport::leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
                 ->leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
                 ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
@@ -292,27 +286,24 @@ class ReportController extends Controller
                 )
                 ->orderByRaw('ar_activityDate DESC')
                 ->where('ar_program', 1);
-        
+
             if (!empty($startDate) && !empty($endDate)) {
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
-        }
-
-        
-        elseif ($projectCategory == 'Compiled Reports') {
+        } elseif ($projectCategory == 'Compiled Reports') {
             $DigiknowEngr = tbl_activityReport::leftjoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
-            ->leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id') 
-            ->leftjoin('tbl_time_list as te', 'tbl_activityReport.ar_timeExpected', '=', 'te.key_id') 
-            ->leftjoin('tbl_time_list as tr', 'tbl_activityReport.ar_timeReported', '=', 'tr.key_id') 
-            ->leftjoin('tbl_time_list as t_exited', 'tbl_activityReport.ar_timeExited', '=', 't_exited.key_id')
-            ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
-            ->leftjoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id') 
-            ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id') 
-            ->leftjoin('tbl_participants', 'tbl_activityReport.ar_id', '=', 'tbl_participants.ar_id') 
-            ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
-           
+                ->leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
+                ->leftjoin('tbl_time_list as te', 'tbl_activityReport.ar_timeExpected', '=', 'te.key_id')
+                ->leftjoin('tbl_time_list as tr', 'tbl_activityReport.ar_timeReported', '=', 'tr.key_id')
+                ->leftjoin('tbl_time_list as t_exited', 'tbl_activityReport.ar_timeExited', '=', 't_exited.key_id')
+                ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
+                ->leftjoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
+                ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
+                ->leftjoin('tbl_participants', 'tbl_activityReport.ar_id', '=', 'tbl_participants.ar_id')
+                ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
 
-            ->select(
+
+                ->select(
                     'ar_activityDate',
                     'proj_name',
                     'ar_refNo',
@@ -332,10 +323,9 @@ class ReportController extends Controller
                     'ar_endUser_contact',
                     'ar_endUser_loc',
                     'ar_endUser_phoneEmail',
-                    'ar_custRequirements', 
+                    'ar_custRequirements',
                     'participant',
                     'position',
-
                     'ar_activityDone',
                     'ar_agreements',
                     'ar_targetDate',
@@ -344,8 +334,11 @@ class ReportController extends Controller
                     'type_name',
                     'ar_title',
                     'ar_examName',
+
                     'ar_takeStatus',
-                    
+
+                    'ar_score',
+
                 )
                 ->orderByRaw('ar_activityDate DESC');
 
@@ -353,10 +346,28 @@ class ReportController extends Controller
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
         }
-        
+
         $DigiknowEngr = $DigiknowEngr->get();
 
-        return response()->json($DigiknowEngr);
+        // Iterate through each result and apply the display format
+        $DigiknowEngr->transform(function ($item, $key) {
+            $item->take_display = $this->getTakeStatusDisplay($item->ar_takeStatus);
+            return $item;
+        });
 
+
+        return response()->json($DigiknowEngr);
+    }
+
+    public function getTakeStatusDisplay($ar_takeStatus)
+    {
+        switch ($ar_takeStatus) {
+            case 1:
+                return "Take 1";
+            case 2:
+                return "Take 2";
+            default:
+                return "Take " . $ar_takeStatus;
+        }
     }
 }

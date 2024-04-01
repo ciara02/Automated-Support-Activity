@@ -438,9 +438,10 @@ $(document).ready(function () {
                         { title: "Plan Details", data: "ar_details" },
                         { title: "Owner", data: "ar_owner" },
                         { title: "Activity Type", data: "type_name" },
-                        { title: "Title", data: "ar_title" },
+                        { title: "Exam Title", data: "ar_title" },
                         { title: "Exam Name", data: "ar_examName" },
-                        { title: "Exam Status", data: "ar_takeStatus" },
+                        { title: "Exam Take Status", data: "take_display" },
+                        { title: "Exam Score", data: "ar_score" },
 
                     ];
                 }
