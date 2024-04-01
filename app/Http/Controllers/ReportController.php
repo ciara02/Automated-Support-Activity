@@ -300,8 +300,10 @@ class ReportController extends Controller
 
         
         elseif ($projectCategory == 'Compiled Reports') {
-            $DigiknowEngr = tbl_activityReport::select(
+            $DigiknowEngr = tbl_activityReport::leftjoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
+            ->select(
                     'ar_activityDate',
+                    'proj_name',
                 )
                 ->orderByRaw('ar_activityDate DESC');
             
