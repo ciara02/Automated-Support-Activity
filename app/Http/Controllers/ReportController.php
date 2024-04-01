@@ -304,6 +304,7 @@ class ReportController extends Controller
                 ->leftjoin('tbl_exam_list', 'tbl_activityReport.ar_examType', '=', 'tbl_exam_list.exam_id')
                 ->leftjoin('tbl_incentives_details', 'tbl_activityReport.ar_incDetails', '=', 'tbl_incentives_details.incDetails_id')
                 ->leftjoin('tbl_incentives_status', 'tbl_activityReport.ar_incStatus', '=', 'tbl_incentives_status.incStatus_id')
+                ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
                 ->select(
                     'ar_activityDate',
                     'proj_name',
@@ -352,7 +353,6 @@ class ReportController extends Controller
                     'ar_memoIssued',
                     'ar_feedbackEngr',
                     'ar_rating',
-
                     'ar_POCproductModel',
                     'ar_POCassetOrCode',
                     'ar_POCdateStart',
@@ -362,6 +362,8 @@ class ReportController extends Controller
                     'ar_dateEnd',
                     'ar_venue',
                     'ar_requester',
+                    'proj_code',
+                    'status_name',
                 )
                 ->orderByRaw('ar_activityDate DESC');
 

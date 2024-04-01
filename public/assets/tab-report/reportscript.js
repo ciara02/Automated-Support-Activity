@@ -471,6 +471,8 @@ $(document).ready(function () {
 
                         { title: "Venue", data: "ar_venue" },
                         { title: "Creator", data: "ar_requester" },
+                        { title: "Project Code", data: "proj_code" },
+                        { title: "Status", data: "status_name" },
                     ];
                 }
 
