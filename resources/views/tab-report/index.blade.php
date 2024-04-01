@@ -33,6 +33,7 @@
                 <option value="Solution Center">Solution Center</option>
                 <option value="Solution Center per Product Line">Solution Center per Product Line</option>
                 <option value="sTraCert">sTraCert</option>
+                <option value="Compiled Reports">Compiled Reports</option>
             </select>
         </div>
 
@@ -498,4 +499,6 @@
     <!-- Include your script.js file -->
 
     <script src="{{ asset('assets/tab-report/reportscript.js') }}"></script>
+
+    <script src="{{ asset('assets/tab-report/compiledreport.js') }}"></script>
 @endsection
