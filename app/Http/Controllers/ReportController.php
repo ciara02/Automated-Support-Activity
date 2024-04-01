@@ -301,15 +301,21 @@ class ReportController extends Controller
         
         elseif ($projectCategory == 'Compiled Reports') {
             $DigiknowEngr = tbl_activityReport::leftjoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
-            ->leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
+            ->leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id') 
+            ->leftjoin('tbl_time_list as te', 'tbl_activityReport.ar_timeExpected', '=', 'te.key_id') 
+            ->leftjoin('tbl_time_list as tr', 'tbl_activityReport.ar_timeReported', '=', 'tr.key_id') 
+            ->leftjoin('tbl_time_list as t_exited', 'tbl_activityReport.ar_timeExited', '=', 't_exited.key_id') 
             ->select(
                     'ar_activityDate',
                     'proj_name',
                     'ar_refNo',
                     'engr_name',
+                    'te.key_time as time_expected',
+                    'tr.key_time as time_reported',
+                    't_exited.key_time as time_exited',
                 )
                 ->orderByRaw('ar_activityDate DESC');
-            
+
             if (!empty($startDate) && !empty($endDate)) {
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }

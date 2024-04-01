@@ -411,6 +411,11 @@ $(document).ready(function () {
                         { title: "Project Name", data: "proj_name" },
                         { title: "Reference #", data: "ar_refNo" },
                         { title: "Engineer Name", data: "engr_name" },
+                        
+                        { title: "Time Expected", data: "time_expected" },
+                        { title: "Time Reported", data: "time_reported" },
+                        { title: "Time Exited", data: "time_exited" },
+        
                        
     
                     ];
