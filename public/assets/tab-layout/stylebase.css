@@ -59,6 +59,13 @@ body {
     background-color: var(--base-color);
     border: 1px solid #ccc;
     border-radius: 5px;
+    transition: background-color 0.3s ease; /* Add transition for smoother hover effect */
+}
+.nav-item .nav-link:hover {
+    background-color: #dcdada; /* Change to desired hover background color */
+}
+.nav-link.active {
+    background-color: var(--accent-color); /* Change to desired active background color */
 }
 
 .navbar-expand-sm .navbar-nav .account-btn .nav-link {
