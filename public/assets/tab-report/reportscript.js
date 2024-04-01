@@ -465,7 +465,9 @@ $(document).ready(function () {
                         { title: "Start Date (POC)", data: "ar_POCdateStart" },
                         { title: "End Date (POC)", data: "ar_POCdateEnd" },
 
-
+                        { title: "Topic (sTraCert)", data: "ar_topic" },
+                        { title: "Start Date (sTraCert)", data: "ar_dateStart" },
+                        { title: "End Date (sTraCert)", data: "ar_dateEnd" },
                     ];
                 }
 
