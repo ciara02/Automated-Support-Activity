@@ -460,6 +460,10 @@ $(document).ready(function () {
                         { title: "Feedback On Engineer", data: "ar_feedbackEngr" },
                         { title: "Feedback Rating", data: "ar_rating" },
 
+                        { title: "Product Model (POC)", data: "ar_POCproductModel" },
+                        { title: "Asset/Code (POC)", data: "ar_POCassetOrCode" },
+                        { title: "Start Date (POC)", data: "ar_POCdateStart" },
+                        { title: "End Date (POC)", data: "ar_POCdateEnd" },
 
 
                     ];
