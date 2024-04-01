@@ -438,6 +438,7 @@ $(document).ready(function () {
                         { title: "Plan Details", data: "ar_details" },
                         { title: "Owner", data: "ar_owner" },
                         { title: "Activity Type", data: "type_name" },
+                        { title: "Title", data: "ar_title" },
                     ];
                 }
 

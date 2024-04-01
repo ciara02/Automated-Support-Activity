@@ -342,6 +342,7 @@ class ReportController extends Controller
                     'ar_details',
                     'ar_owner',
                     'type_name',
+                    'ar_title',
                 )
                 ->orderByRaw('ar_activityDate DESC');
 
