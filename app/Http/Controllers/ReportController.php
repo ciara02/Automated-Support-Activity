@@ -344,6 +344,8 @@ class ReportController extends Controller
                     'type_name',
                     'ar_title',
                     'ar_examName',
+                    'ar_takeStatus',
+                    
                 )
                 ->orderByRaw('ar_activityDate DESC');
 
