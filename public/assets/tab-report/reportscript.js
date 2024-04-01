@@ -449,6 +449,7 @@ $(document).ready(function () {
                         { title: "Technology/Product Learned", data: "ar_prodLearned" },
                         { title: "Training Name", data: "ar_trainingName" },
                         { title: "Location", data: "ar_location" },
+                        { title: "Speaker", data: "ar_speakers" },
 
 
                     ];
