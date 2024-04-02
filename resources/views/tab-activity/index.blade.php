@@ -37,13 +37,23 @@
                     <select class="form-control" id="engineername" name="engineers[]"></select>
                 </div>
 
-                <div class="col-1 p-2">
+                <div class="col-1 p-2" id="filterContainer">
                     <input type="submit" value="Filter" name="search" class="btn btn-primary" />
-                </div>
 
+                    <div id="loading" style="display: none;">
+                        <div class="spinner-border text-dark" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+
+                    
+                </div>
+                
             </div>
 
         </form>
+
+       
 
         <!-- Button trigger modal -->
         <button type="button" class="btn btn-primary mb-2" id="quick_add_activitybtn" data-bs-toggle="modal"
