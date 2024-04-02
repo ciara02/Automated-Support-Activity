@@ -148,6 +148,9 @@ $(document).ready(function () {
         var endDate = $('#endDate').val();
         var projectCategory = $('#projectcategorydropdown').val();
 
+        // Show loading animation
+        $('#loading').show();
+
         $.ajax({
             url: '/tab-report/DigiKnowEngr',
             type: "GET",
@@ -158,6 +161,9 @@ $(document).ready(function () {
             },
             success: function (response) {
                 console.log('Success', response);
+
+                  // Hide loading animation when request is complete
+                  $('#loading').hide();
 
                 $('#project-table').DataTable().clear().destroy();
                 $('#project-table thead').empty();
@@ -488,6 +494,9 @@ $(document).ready(function () {
             },
             error: function (xhr, status, error) {
                 console.error('Error:', xhr.responseText);
+
+                 // Hide loading animation on error
+                 $('#loading').hide();
             }
         });
     });

@@ -37,8 +37,15 @@
             </select>
         </div>
 
-        <div class="col-1 p-2">
+        <div class="col-1 p-2" id="filterContainer">
             <button id="filterButton" class="btn btn-primary">Filter</button>
+
+            <div id="loading" style="display: none;">
+                <div class="spinner-border text-dark" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            
         </div>
     </div>
 
