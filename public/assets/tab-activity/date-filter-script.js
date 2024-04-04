@@ -14,6 +14,7 @@ $(document).ready(function () {
         deferRender: true,
         scrollCollapse: true,
         fixedColumns: true,
+        scrollX: true,
     });
 
     // Delegate click event handling to parent element
@@ -41,6 +42,8 @@ $(document).ready(function () {
             success: function (response) {
                 // Hide loading animation when request is complete
                 $('#loading').hide();
+                
+                console.log(response);
 
                 if (response.status === 'success') {
                     // Clear existing table rows

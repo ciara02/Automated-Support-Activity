@@ -85,6 +85,7 @@ class ActivityController extends Controller
                 'ar_activity',
                 'ar_endUser',
                 'ar_venue',
+                'ar_status',
             );
 
         if (!empty($engineers)) {

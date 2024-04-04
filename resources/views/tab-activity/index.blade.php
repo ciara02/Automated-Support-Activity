@@ -159,19 +159,26 @@
             </div>
         </div>
 
-        <!-- Modal -->
+        <!-- Display Modal -->
         <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModal" aria-hidden="true">
             <div class="modal-dialog  modal-xl">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="exampleModal">Add Activity Form</h1>
+                        <h1 class="modal-title fs-5" id="exampleModal">Activity Report</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
+
+                    <div class="Reports">
+                    <p class="report" id="report_category">Report: <span class="report"></span></p>
+                    <p class="status" id="report_status">Status: <span class="status"></span></p>
+                    <p class="proj_name" id="project">Project Name: <span class="proj_name"></span></p>
+                    <p class="proj_type" id="project_type">Project Type: <span class="proj_type"></span></p>
+                     </div>
 
                     <div class="modal-body">
                         <div class="card " id="quick_addActivity1">
                             <div class="card-header">
-                                Edit Project
+                                Activity
                             </div>
                             <div class="card-body">
                                 <div class="row">
@@ -229,14 +236,13 @@
 
                                     <div class="col-md-8 d-flex align-items-center gap-2 mt-2">
                                         <label for="validationServer12" class="form-label">Special Instruction:</label>
-                                        <input type="text" class="form-control" id="validationServer12"
-                                            placeholder="" value="" required>
+                                        <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
                                     </div>
 
                                     <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                                        <label for="validationServer12" class="form-label">Reference Number:</label>
+                                        <label for="Ref_No" class="form-label">Reference Number:</label>
 
-                                        <input type="text" class="form-control" id="validationServer12"
+                                        <input type="text" class="form-control" id="Ref_No"
                                             placeholder="" value="" required readonly>
                                     </div>
 
@@ -525,8 +531,6 @@
                             </div>
                         </div>
                         
-            
-            
                         <div class=" mt-3 mb-3 row input-note  align-items-center" id="Attachment mt-3">
         
                             <div class="col-md-5">
@@ -553,21 +557,15 @@
             </div>
         </div>
 
-
-
-
-
         <div class="table-btn-container">
             {{-- <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a> --}}
             <a class="btn btn-success btn-print disabled" href="" role="button" target="_blank">Print</a>
             <a class="btn btn-success" href="{{ route('tab-activity.create') }}" role="button">New Activity</a>
         </div>
 
-        {{-- <table id="datatable1" class="table table-striped" style="width:100%"> --}}
-        <table id="datatable1" class="table table-striped" style="white-space: nowrap">
+        <table id="datatable1" class="table table-striped" style="width:100%">
             <thead>
                 <tr>
-
                     <th>Date</th>
                     <th>Reference #</th>
                     <th>Engineer</th>
@@ -600,7 +598,6 @@
                             <td>{{ $act_reports->ar_resellers }}</td>
                             <td>{{ $act_reports->ar_venue }}</td>
                             <td>{{ optional($act_reports->statustype)->status_name }}</td>
-
                         </tr>
                     @endforeach
                 @endif

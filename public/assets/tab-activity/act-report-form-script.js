@@ -4,8 +4,19 @@ $(document).ready(function() {
 
     // Row click event
     $('#datatable1 tbody').on('click', 'tr', function() {
-        var id = $(this).data('id');
-   
+        var category = $(this).find('td').eq(5).text();
+        var status = $(this).find('td').eq(11).text();
+
+        var referenceNumber = $(this).find('td').eq(1).text();
+
+        // Set the reference number in the modal's input field
+        $('#report_category .report').text(category);
+        $('#report_status .status').text(status);
+
+
+        $('#Ref_No').val(referenceNumber);
+       
+
         $('#exampleModal').modal('show');
     });
 });

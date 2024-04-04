@@ -236,8 +236,14 @@ table.table-for-print {
     }
 }
 
-
+/* Display Form CSS in Modal */
 
 .lower-buttons {
     margin-top: 10px; 
+}
+
+.Reports {
+    text-align: right;
+    margin-top: 5px;
+    margin-right: 20px;
 }
