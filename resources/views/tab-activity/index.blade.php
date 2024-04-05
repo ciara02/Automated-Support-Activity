@@ -531,7 +531,7 @@
                             </div>
                         </div>
                         
-                        <div class=" mt-3 mb-3 row input-note  align-items-center" id="Attachment mt-3">
+                        <div class=" mt-3 mb-3 row input-note  align-items-center" id="Attachment">
         
                             <div class="col-md-5">
                                 <div class="input-group">
