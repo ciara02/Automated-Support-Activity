@@ -230,6 +230,8 @@
     <script src="{{ asset('assets/tab-activity/date-filter-script.js') }}"></script>
     <script src="{{ asset('assets/tab-activity/act-report-form-script.js') }}"></script>
 
+    <script src="{{ asset('assets/Modal/modal.js') }}"></script>
+
     <!-- DataTables Buttons Extension -->
     <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>

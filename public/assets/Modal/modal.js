@@ -1,0 +1,81 @@
+////////////////////////// Participant and Position Cloning //////////////////////////////////
+$(document).ready(function () {
+    $(".card-body").on("click", ".add-new-field", function () {
+        var newFields = $(".cloned-new-fields:first").clone();
+
+        // Show the "Remove" button and hide the "Add" button in the new clone
+        newFields.find('.remove-new-field').show();
+        newFields.find('.add-new-field').show();
+
+        // Append the new clone to the container
+        $(this).closest('.card-body').append(newFields);
+    });
+
+    $(".card-body").on("click", ".remove-new-field", function () {
+        $(this).closest('.cloned-new-fields').remove();
+    });
+});
+
+////////////////////////// Action Plan / Recommendation Cloning//////////////////////////////////
+
+$(document).ready(function () {
+    // Add new action plan/recommendation field
+    $(".card-body").on("click", ".add-field", function () {
+        var clonefields = $(".cloned-action-plan-recommendation:first").clone();
+        clonefields.find('input').val(''); // Reset input values
+        $(this).closest('.cloned-action-plan-recommendation').after(clonefields);
+        clonefields.find('.remove-field').show(); // Show the remove button in the new clone
+    });
+
+    // Remove action plan/recommendation field
+    $(".card-body").on("click", ".remove-field", function () {
+        $(this).closest('.cloned-action-plan-recommendation').remove();
+    });
+
+    // Initially hide the "Remove" button in the template
+    $(".cloned-action-plan-recommendation:first .remove-field").hide();
+});
+
+
+////////////////////////// Select2 Productline //////////////////////////////////
+
+$(document).ready(function () {
+    $('#exampleModal').on('shown.bs.modal', function () {
+    $('#product_line').select2({
+        width: '100%',
+        dropdownParent: $('#exampleModal .modal-content'),
+        multiple: true,
+        ajax: {
+            url: '/tab-experience-center/productLine/getProductline', // URL to your Laravel route that handles product line search
+            dataType: 'json',
+            delay: 250,
+            data: function (params) {
+                return {
+                    term: params.term // Term entered by the user
+                };
+            },
+            processResults: function (response) {
+                // Check if response is an array
+                if (Array.isArray(response.data)) {
+                    // Map the array data to Select2 format
+                    return {
+                        results: response.data.map(function (getProductline) {
+                            return {
+                                id: getProductline.flex_value_id, // Assuming 'flex_value_id' is the id
+                                text: getProductline.description
+                            };
+                        })
+                    };
+                } else {
+                    console.error('Response data is not an array:', response.data);
+                    return { results: [] };
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error fetching product lines:', error);
+            }
+        }
+    });
+});
+});
+
