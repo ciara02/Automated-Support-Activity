@@ -6,32 +6,28 @@ $(document).ready(function() {
     $('#datatable1 tbody').on('click', 'tr', function() {
         var category = $(this).find('td').eq(5).text();
         var status = $(this).find('td').eq(11).text();
-
         var referenceNumber = $(this).find('td').eq(1).text();
 
         // Set the reference number in the modal's input field
         $('#report_category .report').text(category);
         $('#report_status .status').text(status);
-
-
         $('#Ref_No').val(referenceNumber);
        
-
         $('#exampleModal').modal('show');
     });
 });
+
 ////////////////////////// Show/Hide Forms //////////////////////////////////
 
-document.addEventListener('DOMContentLoaded', function() {
-    // Define a function to check conditions and toggle visibility of cards
-    function checkConditionsAndToggleVisibility() {
+        document.addEventListener('DOMContentLoaded', function() {
+        // Define a function to check conditions and toggle visibility of cards
+        function checkConditionsAndToggleVisibility() {
         // Retrieve the text content from the span elements
         const category = document.querySelector('#report_category .report').textContent;
         const status = document.querySelector('#report_status .status').textContent;
         const attachmentSection = document.getElementById('Attachment');
 
         // Hide all cards first
-
         document.querySelectorAll('.modal-body .card').forEach(card => card.style.display = 'none');
         attachmentSection.style.display = 'none';
        
@@ -53,14 +49,14 @@ document.addEventListener('DOMContentLoaded', function() {
         attachmentSection.style.display = '';
          }
 
-         ///////////////////////////// iSupport Services //////////////////////////
+         ///////////////////////////// iSupport Services || Client Calls || Partner Enablement/Recruitment || Supporting Activity //////////////////////////
 
-         if (category === 'iSupport Services' && status === 'Pending') {
+         if ((category === 'iSupport Services' || category === 'Client Calls' || category === 'Partner Enablement/Recruitment' || category === 'Supporting Activity' ) && status === 'Pending') {
             document.getElementById('quick_addActivity1').style.display = '';
             document.getElementById('Contract_Details').style.display = '';
             document.getElementById('Act_summary_report').style.display = '';
         }
-        if (category === 'iSupport Services' && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
+        if ((category === 'iSupport Services' || category === 'Client Calls' || category === 'Partner Enablement/Recruitment' || category === 'Supporting Activity' ) && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
             document.getElementById('quick_addActivity1').style.display = '';
             document.getElementById('Contract_Details').style.display = '';
             document.getElementById('Act_summary_report').style.display = '';
@@ -70,28 +66,6 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('Agreements').style.display = '';
             document.getElementById('action_plan_recommendation').style.display = '';
             attachmentSection.style.display = '';
-            
-         }
-
-         ///////////////////////////// Client Calls //////////////////////////
-
-         if (category === 'Client Calls' && status === 'Pending') {
-            document.getElementById('quick_addActivity1').style.display = '';
-            document.getElementById('Contract_Details').style.display = '';
-            document.getElementById('Act_summary_report').style.display = '';
-        }
-
-        if (category === 'Client Calls' && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
-            document.getElementById('quick_addActivity1').style.display = '';
-            document.getElementById('Contract_Details').style.display = '';
-            document.getElementById('Act_summary_report').style.display = '';
-            document.getElementById('Participant_Position').style.display = '';
-            document.getElementById('customer_requirements').style.display = '';
-            document.getElementById('Activity_Done').style.display = '';
-            document.getElementById('Agreements').style.display = '';
-            document.getElementById('action_plan_recommendation').style.display = '';
-            attachmentSection.style.display = '';
-            
          }
 
              ///////////////////////////// Internal Enablement //////////////////////////
@@ -113,45 +87,6 @@ document.addEventListener('DOMContentLoaded', function() {
             
          }
 
-          ///////////////////////////// Partner Enablement/Recruitment //////////////////////////
-
-         if (category === 'Partner Enablement/Recruitment' && status === 'Pending') {
-            document.getElementById('quick_addActivity1').style.display = '';
-            document.getElementById('Contract_Details').style.display = '';
-            document.getElementById('Act_summary_report').style.display = '';
-        }
-
-        if (category === 'Partner Enablement/Recruitment' && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
-            document.getElementById('quick_addActivity1').style.display = '';
-            document.getElementById('Contract_Details').style.display = '';
-            document.getElementById('Act_summary_report').style.display = '';
-            document.getElementById('Participant_Position').style.display = '';
-            document.getElementById('customer_requirements').style.display = '';
-            document.getElementById('Activity_Done').style.display = '';
-            document.getElementById('Agreements').style.display = '';
-            document.getElementById('action_plan_recommendation').style.display = '';
-            attachmentSection.style.display = '';
-           
-         }
-
-         ///////////////////////////// Supporting Activity //////////////////////////
-         if (category === 'Supporting Activity' && status === 'Pending') {
-            document.getElementById('quick_addActivity1').style.display = '';
-            document.getElementById('Contract_Details').style.display = '';
-            document.getElementById('Act_summary_report').style.display = '';
-        }
-        if (category === 'Supporting Activity' && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
-            document.getElementById('quick_addActivity1').style.display = '';
-            document.getElementById('Contract_Details').style.display = '';
-            document.getElementById('Act_summary_report').style.display = '';
-            document.getElementById('Participant_Position').style.display = '';
-            document.getElementById('customer_requirements').style.display = '';
-            document.getElementById('Activity_Done').style.display = '';
-            document.getElementById('Agreements').style.display = '';
-            document.getElementById('action_plan_recommendation').style.display = '';
-            attachmentSection.style.display = '';
-          
-         }
          ///////////////////////////// Skills Development //////////////////////////
          if (category === 'Skills Development' && (status === 'Pending' || status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
             document.getElementById('quick_addActivity1').style.display = '';
