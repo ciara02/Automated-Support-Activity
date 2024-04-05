@@ -162,47 +162,6 @@ class ActivityController extends Controller
         return response()->json(['data' => $get_time]);
     }
 
-    public function print(Request $request)
-    {
-        $dateFrom = $request->input('dateFrom');
-        $dateTo = $request->input('dateTo');
-        $engineers = $request->input('engineers');
-
-        // Split the $engineers string into an array of individual names
-        $engineersArray = explode(',', $engineers);
-
-        $act_report = tbl_activityReport::with('act_reportEngr', 'timeFrom', 'timeTo', 'category', 'activitytype', 'prod_line', 'statustype')
-            ->select(
-                'ar_id',
-                'ar_activityType',
-                'ar_report',
-                'ar_activityDate',
-                'ar_refNo',
-                'ar_resellers',
-                'ar_activity',
-                'ar_endUser',
-                'ar_venue',
-            );
-
-        // Filter by engineers if provided
-        if (!empty($engineersArray) && $engineersArray[0] !== "null") {
-            $act_report = $act_report->whereHas('act_reportEngr', function ($query) use ($engineersArray) {
-                $query->whereIn('engr_name', $engineersArray);
-            });
-        }
-
-        // Filter by date range if provided
-        if ($dateFrom !== "null" && $dateTo !== "null") {
-            $dateFrom = Carbon::parse($dateFrom)->startOfDay();
-            $dateTo = Carbon::parse($dateTo)->endOfDay();
-            $act_report = $act_report->whereBetween('ar_activityDate', [$dateFrom, $dateTo]);
-        }
-
-        // Retrieve the filtered results
-        $act_report = $act_report->get();
-
-        return view('tab-activity.print', compact('act_report'));
-    }
 
     //------------------------------ ACTIVITY COMPLETION ACCEPTANCE -------------------------------------
 
@@ -296,7 +255,7 @@ class ActivityController extends Controller
         $getAr_Id = tbl_activityReport::with('ActivityAcceptance.Approver')
             ->where('ar_refNo', '=', $refNumber)
             ->first();
-    
+
         return response()->json($getAr_Id);
     }
     public function actCmpltAcptPrint(Request $request)
@@ -306,17 +265,62 @@ class ActivityController extends Controller
     }
 
     //////////// Activity Report Modal /////////////////////////
-    public function getProjName(Request $request){
+    public function getProjName(Request $request)
+    {
         $refNo = $request->refNo;
-    
+
         $getProject = tbl_activityReport::leftJoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
-        ->leftJoin('tbl_project_type_list', 'tbl_project_list.proj_type_id', '=', 'tbl_project_type_list.id')
-            ->select('proj_name','name')
-    
+            ->leftJoin('tbl_project_type_list', 'tbl_project_list.proj_type_id', '=', 'tbl_project_type_list.id')
+            ->select('proj_name', 'name')
+
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->first();
-    
-            return response()->json(['projectName' => $getProject->proj_name ?? '', 'projectTypeName' => $getProject->name ?? '']);
+
+        return response()->json(['projectName' => $getProject->proj_name ?? '', 'projectTypeName' => $getProject->name ?? '']);
     }
-    
+
+
+    public function searchActivityReport(Request $request)
+    {
+        $startDate = $request->input('startDate');
+        $endDate = $request->input('endDate');
+        $engineerName = $request->input('engineerName');
+
+        $DigiknowEngr = tbl_activityReport::leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
+        ->leftjoin('tbl_time_list as tr', 'tbl_activityReport.ar_timeReported', '=', 'tr.key_id')
+        ->leftjoin('tbl_time_list as t_exited', 'tbl_activityReport.ar_timeExited', '=', 't_exited.key_id')
+        ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
+        ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
+        ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
+        ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+        ->select(
+          'ar_activityDate',
+          'ar_refNo',
+           'engr_name',
+           'tr.key_time as time_reported',
+           't_exited.key_time as time_exited',
+           'report_name',
+           'type_name',
+           'ProductLine',
+           'ar_activity',
+           'ar_resellers',
+           'ar_venue',
+           'status_name',
+        )
+        ->orderByRaw('ar_activityDate DESC');
+        
+
+    if (!empty($startDate) && !empty($endDate)) {
+        $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
+    }
+    if (!empty($engineerName)) {
+        $DigiknowEngr = $DigiknowEngr->where('tbl_engineers.engr_name', 'like', '%' . $engineerName . '%');
+    }
+
+        $DigiknowEngr = $DigiknowEngr->get();
+
+        return response()->json($DigiknowEngr);
+    }
+
+
 }
