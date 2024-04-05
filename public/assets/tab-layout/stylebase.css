@@ -1,7 +1,6 @@
-
 :root {
     --base-color: #FEFEFF;
-    --accent-color: #D3E4E0;
+    --accent-color: #d3e4dc;
 }
 
 textarea#Act_Done {
@@ -66,7 +65,7 @@ body {
 .navbar-brand{
   margin-left: 2%;
   margin-right: 3%;
-  font-size: 24px;
+  font-size: 25px;
 }
 .navbar-nav {
     gap: 2rem;
@@ -105,7 +104,7 @@ body {
 
 
 .nav-link.active {
-    background-color: #ffffff; /* Change to desired active background color */
+    background-color: var(--base-color); /* Change to desired active background color */
 }
 
 .navbar-expand-sm .navbar-nav .account-btn .nav-link {
@@ -140,6 +139,12 @@ body {
     right: auto;
     left: 0;
 }
+  
+/* Override hover effect for active submenu items */
+.dropdown-menu .dropdown-item.active:hover {
+ background-color: #0073ff; /* Set background color for active submenu items on hover */
+ }
+  
 
 /* Bootstrap */
 div.dataTables_wrapper div.dataTables_length select {

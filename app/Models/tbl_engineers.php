@@ -7,9 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class tbl_engineers extends Model
 {
+    public $timestamps = false;
     protected $table = 'tbl_engineers';
     protected $primaryKey = 'engr_id';
-    protected $fillable = ['engr_name'];
+    protected $fillable = ['engr_name, engr_ar_id'];
     use HasFactory;
 
     public function engr()
