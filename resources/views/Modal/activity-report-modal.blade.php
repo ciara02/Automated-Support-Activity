@@ -150,9 +150,9 @@
                         <div class="card-body">
                             <div class="row">
                                 <div class="col-md-4 d-flex align-items-center gap-2">
-                                    <label for="validationServer10" class="form-label">Activity Date:</label>
-                                    <input type="text" class="form-control" id="validationServer10"
-                                        value="{{ now()->format('Y-m-d') }}" readonly required>
+                                    <label for="act_date" class="form-label">Activity Date:</label>
+                                    <input type="text" class="form-control" id="act_date"
+                                        value="" readonly required>
                                 </div>
 
                                 <div class="col-md-4 d-flex align-items-center gap-2">
