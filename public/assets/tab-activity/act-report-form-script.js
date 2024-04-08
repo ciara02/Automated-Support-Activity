@@ -1,6 +1,54 @@
 
 
 $(document).ready(function () {
+
+
+    function setEngineerName(clickedRow = null) {
+        var EngrNameValue;
+        if (clickedRow) {
+            // If a row is clicked in the DataTable
+            EngrNameValue = $(clickedRow).find('td').eq(2).text();
+        } else {
+            // Default to modal's context if no row is clicked
+            EngrNameValue = $('#exampleModal').find('td').eq(2).text();
+        }
+    
+        if (EngrNameValue) {
+            var engineerName = EngrNameValue.split(',');
+            var engineersDropdown = $('#Engineer');
+            engineersDropdown.empty(); // Clear existing options
+            engineerName.forEach(function(value) {
+                engineersDropdown.append(new Option(value.trim(), value.trim(), true, true));
+            });
+            engineersDropdown.trigger('change'); // Update the Select2 dropdown
+        }
+    }
+
+    function setTimeReported(clickedRow = null) {
+
+        var time_reportedvalue;
+        if (clickedRow) {
+            // If a row is clicked in the DataTable
+            time_reportedvalue = $(clickedRow).find('td').eq(3).text();
+        } else {
+            // Default to modal's context if no row is clicked
+            time_reportedvalue = $('#exampleModal').find('td').eq(3).text();
+        }
+    
+        if (time_reportedvalue) {
+            var reportedtime = time_reportedvalue.split(',');
+            var time_reported_dropdown = $('#time_reported');
+            time_reported_dropdown.empty(); // Clear existing options
+            reportedtime.forEach(function(value) {
+                time_reported_dropdown.append(new Option(value.trim(), value.trim(), true, true));
+            });
+            time_reported_dropdown.trigger('change'); // Update the Select2 dropdown
+        }
+        
+    }
+    
+
+
     // Initialize the DataTable
     $('#datatable1').DataTable();
 
@@ -41,23 +89,24 @@ $(document).ready(function () {
         prodLineDropdown.trigger('change');
         $("#product_line").val(prodLineValues);
       
-        ///////////////////////// Auto-Populate Engineer Dropdown //////////////////////////////
-        // var EngrNameValue = row.find(EngrNameClass).text().trim();
-        var EngrNameValue = $(this).find('td').eq(2).text();
-        var engineersDropdown = $('#Engineer');
+        ///////////////////////// Auto-Populate Callout Dropdown Functions //////////////////////////////
+
+        setEngineerName(this);
+        setTimeReported(this);
+
+         ///////////////////////// Auto-Populate Time Reported Dropdown //////////////////////////////
+    
+        var time_reportedvalue = $(this).find('td').eq(3).text();
+        var time_reported_dropdown = $('#time_reported');
         // Remove existing options (if any)
-        engineersDropdown.empty();
-        var engineerName = EngrNameValue.split(',');
-        engineerName.forEach(function(value) {
-            engineersDropdown.append(new Option(value.trim(), value.trim(), true, true));
+        time_reported_dropdown.empty();
+        var reportedtime = time_reportedvalue.split(',');
+        reportedtime.forEach(function(value) {
+            time_reported_dropdown.append(new Option(value.trim(), value.trim(), true, true));
                });
         // Trigger change event to update Select2 dropdown
-        engineersDropdown.trigger('change');
-        $("#Engineer").val(EngrNameValue);
-
-
-
-
+        time_reported_dropdown.trigger('change');
+        $("#time_reported").val(time_reportedvalue);
 
 
 
@@ -182,6 +231,21 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
+
+
+// function setEngineerName() {
+//     var EngrNameValue = $('#exampleModal').find('td').eq(2).text();
+//     if (EngrNameValue) {
+//         var engineerName = EngrNameValue.split(',');
+//         var engineersDropdown = $('#Engineer');
+//         // Remove existing options
+//         engineersDropdown.empty();
+//         engineerName.forEach(function(value) {
+//             engineersDropdown.append(new Option(value.trim(), value.trim(), true, true));
+//         });
+//         engineersDropdown.trigger('change');
+//     }
+// }
 
 
 

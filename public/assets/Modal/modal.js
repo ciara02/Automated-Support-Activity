@@ -112,16 +112,42 @@ $(document).ready(function () {
             }
         });
 
-        // Set the initial value if needed
-        var EngrNameValue = $(this).find('td').eq(2).text();
-        if (EngrNameValue) {
-            var engineerName = EngrNameValue.split(',');
-            var engineersDropdown = $('#Engineer');
-            engineerName.forEach(function (value) {
-                // Append without removing existing options
-                engineersDropdown.append(new Option(value.trim(), value.trim(), true, true));
-            });
-            engineersDropdown.trigger('change');
-        }
+        // setEngineerName();
     });
 });
+
+////////////////////////// Select2 Time Time Reported //////////////////////////////////
+
+$(document).ready(function () {
+    $('#exampleModal').on('shown.bs.modal', function () {
+        // Initialize Select2 for the engineers dropdown
+        $('#time_reported').select2({
+            width: '60%',
+            dropdownParent: $('#exampleModal .modal-content'),
+            multiple: true,
+            ajax: {
+                url: '/tab-activity/create-activity/getTime',
+                dataType: 'json',
+                data: function (params) {
+                    return {
+                        term: params.term, // Pass the search term to the server
+                    };
+                },
+                processResults: function (data) {
+                    return {
+                        results: $.map(data.data, function (item) {
+                            return {
+                                id: item,
+                                text: item
+                            };
+                        })
+                    };
+                }
+            }
+        });
+
+        // setTimeReported();
+
+    });
+});
+
