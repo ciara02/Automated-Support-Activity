@@ -24,6 +24,17 @@ class tbl_activityReport extends Model
         'ar_endUser',
         'ar_endUser_contact',
         'ar_endUser_loc',
+        'ar_activityDate',
+        'ar_timeReported',
+        'ar_timeExited',
+        'ar_productLine',
+        'ar_productCode',
+        'ar_timeExpected',
+        'ar_venue',
+        'ar_activityType',
+        'ar_program',
+        'ar_venue',
+
     ];
     protected $table = 'tbl_activityReport';
     protected $primaryKey = 'ar_id';
