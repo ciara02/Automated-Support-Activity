@@ -23,8 +23,8 @@
                         <div class="card-body">
                             <div class="row">
                                 <div class="col-md-12 align-items-center mb-2" class="activityForm" style="">
-                                    <label for="validationServer10" class="form-label ">Activity:</label>
-                                    <input type="text" class="form-control" class="activityinput" value=""
+                                    <label for="Activity_details" class="form-label ">Activity:</label>
+                                    <input type="text" class="form-control" class="Activity_details" id="Activity_details" value=""
                                         required>
                                 </div>
                             </div>
