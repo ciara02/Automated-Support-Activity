@@ -309,6 +309,7 @@ class ActivityController extends Controller
     {
         try {
         $validatedData = $request->validate([
+            'activityForm_Input'=>'nullable',
             'requester_Input'=> 'nullable',
             'activity_Input'=> 'nullable',
             'special_instruct_Input' => 'nullable',
@@ -338,9 +339,13 @@ class ActivityController extends Controller
         
         $productLines = $request->input('productLines');
         $productCodes = $request->input('productCodes');
-        // activity details        
-            $engr_name = $request->input('engineers_Input');
+        $engr_name = $request->input('engineers_Input');
+
+                
             $tbl_activityCreate = new tbl_activityReport();
+            
+            // activity details    
+            $tbl_activityCreate->ar_activity = $validatedData['activityForm_Input'] ;
             $tbl_activityCreate->ar_requester = $validatedData['requester_Input'] ;
             $tbl_activityCreate->$engr_name ;
             $tbl_activityCreate->ar_instruction = $validatedData['special_instruct_Input'] ;
