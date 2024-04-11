@@ -156,9 +156,9 @@
                                 </div>
 
                                 <div class="col-md-4 d-flex align-items-center gap-2">
-                                    <label for="validationServer04" class="form-label">Activity Type:</label>
-                                    <select class="form-select" id="validationServer04"
-                                        aria-describedby="validationServer04Feedback" required>
+                                    <label for="Activity_Type" class="form-label">Activity Type:</label>
+                                    <select class="form-select" id="Activity_Type"
+                                        aria-describedby="Activity_Type" required>
                                         <option selected disabled value="">Choose</option>
                                         <option>Partner Recruitment/Enablement</option>
                                         <option>iSupport Demand Gen</option>

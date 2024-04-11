@@ -82,7 +82,7 @@ $(document).ready(function () {
    
         var date = $(this).find('td').eq(0).text();
         var referenceNumber = $(this).find('td').eq(1).text();
-        // var act_engineers = $(this).find('td').eq(2).text();
+        var act_type = $(this).find('td').eq(6).text();
      
         // Set the reference number in the modal's input field
         $('#report_category .report').text(category);
@@ -90,7 +90,7 @@ $(document).ready(function () {
 
         $('#act_date').val(date);
         $('#Ref_No').val(referenceNumber);
-        // $('#Engineer').val(act_engineers);
+        $('#Activity_Type').val(act_type)
 
         /////////////////////////Auto-Populate ProductLine Dropdown//////////////////////////////
 
