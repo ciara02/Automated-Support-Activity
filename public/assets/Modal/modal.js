@@ -116,7 +116,42 @@ $(document).ready(function () {
     });
 });
 
-////////////////////////// Select2 Time Time Reported //////////////////////////////////
+////////////////////////// Select2 Time Reported //////////////////////////////////
+
+$(document).ready(function () {
+    $('#exampleModal').on('shown.bs.modal', function () {
+        // Initialize Select2 for the engineers dropdown
+        $('#time_exited').select2({
+            width: '60%',
+            dropdownParent: $('#exampleModal .modal-content'),
+            multiple: true,
+            ajax: {
+                url: '/tab-activity/create-activity/getTime',
+                dataType: 'json',
+                data: function (params) {
+                    return {
+                        term: params.term, // Pass the search term to the server
+                    };
+                },
+                processResults: function (data) {
+                    return {
+                        results: $.map(data.data, function (item) {
+                            return {
+                                id: item,
+                                text: item
+                            };
+                        })
+                    };
+                }
+            }
+        });
+
+        // setTimeReported();
+
+    });
+});
+
+////////////////////////// Select2 Time Exited //////////////////////////////////
 
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
