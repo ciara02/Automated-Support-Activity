@@ -249,16 +249,18 @@
                         </div>
 
 
-                        <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                            <label for="product_line" class="form-label">Product Line:</label>
-                            <select class="form-select" id="product_line" placeholder="" value="" name="prod_Line_Input" >  </select>
+                        <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
+                            <label for="product_line_select" class="form-label">Product Line:</label>
+                            <select class="form-select" id="product_line_select" placeholder="" value="" multiple></select>
                         </div>
-
-                        <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                        <input type="hidden" id="product_line_input" name="productLines">
+                        
+                        <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="prod_code" class="form-label">Product Code:</label>
-                            <input type="text" class="form-control" id="prod_code" placeholder="" value="" name="prod_code_Input"
-                                 disabled>
+                            <input type="text" class="form-control" id="prod_code" placeholder="" value="" disabled multiple>
                         </div>
+                        <input type="hidden" id="prod_code_input" name="productCodes">
+                        
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="time_expected" class="form-label">Time Expected From Client:</label>

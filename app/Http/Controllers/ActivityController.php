@@ -8,6 +8,7 @@ use App\Models\tbl_project_type_list;
 use App\Models\tbl_time_list;
 use App\Models\tbl_activityAcceptance;
 use App\Models\tbl_activityReport;
+use App\Models\tbl_productLine;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Validator;
 use Carbon\Carbon;
@@ -160,7 +161,7 @@ class ActivityController extends Controller
         return response()->json(['data' => $formattedData]);
     }
 
-
+   
     public function print(Request $request)
     {
         $dateFrom = $request->input('dateFrom');
@@ -327,15 +328,17 @@ class ActivityController extends Controller
             'act_date_Input' => 'nullable',
             'act_type_Input' => 'nullable',
             'program_Input' => 'nullable',
-            'prod_Line_Input'  => 'nullable',
-            // 'prod_code_Input' => 'nullable',
+            'productLines'  => 'nullable',
+            'productCodes' => 'nullable',
             'time_expected_Input' => 'nullable',
             'time_reported_Input' => 'nullable',
             'time_exited_Input' => 'nullable',
             'venue_Input' => 'nullable',
         ]);
         
-        // activity details
+        $productLines = $request->input('productLines');
+        $productCodes = $request->input('productCodes');
+        // activity details        
             $engr_name = $request->input('engineers_Input');
             $tbl_activityCreate = new tbl_activityReport();
             $tbl_activityCreate->ar_requester = $validatedData['requester_Input'] ;
@@ -359,8 +362,8 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_timeReported = isset($validatedData['time_reported_Input']) ? $validatedData['time_reported_Input'] : null;
             $tbl_activityCreate->ar_timeExited = isset($validatedData['time_exited_Input']) ? $validatedData['time_exited_Input'] : null;
             $tbl_activityCreate->ar_timeExpected = isset($validatedData['time_expected_Input']) ? $validatedData['time_expected_Input'] : null;
-            $tbl_activityCreate->ar_productLine = isset($validatedData['prod_Line_Input']) ? $validatedData['prod_Line_Input'] : null;
-            $tbl_activityCreate->ar_productCode = isset($validatedData['prod_code_Input']) ? $validatedData['prod_code_Input'] : null;
+            $tbl_activityCreate->ar_productLine = $productLines;
+            $tbl_activityCreate->ar_productCode = $productCodes;
             $tbl_activityCreate->ar_activityType = isset($validatedData['act_type_Input']) ? $validatedData['act_type_Input'] : null; 
             $tbl_activityCreate->ar_program = isset($validatedData['program_Input']) ? $validatedData['program_Input'] : null;
             $tbl_activityCreate->ar_venue = isset($validatedData['venue_Input']) ? $validatedData['venue_Input'] : null;
@@ -388,6 +391,7 @@ class ActivityController extends Controller
                 $engineer->save();
               
             }
+
             dd($request->all());
             return redirect()->route('tab-activity.create')->with('success', 'New activity created successfully');
         } catch (\Exception $e) {

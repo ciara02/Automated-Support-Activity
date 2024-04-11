@@ -406,27 +406,26 @@ $(document).ready(function () {
 
 
 $(document).ready(function () {
-  $('#product_line').select2({
+  $('#product_line_select').select2({
       width: '100%',
       multiple: true,
       ajax: {
-          url: '/tab-experience-center/productLine/getProductline', // URL to your Laravel route that handles product line search
+          url: '/tab-experience-center/productLine/getProductline',
           dataType: 'json',
           delay: 250,
           data: function (params) {
               return {
-                  term: params.term // Term entered by the user
+                  term: params.term
               };
           },
           processResults: function (response) {
-              // Check if response is an array
               if (Array.isArray(response.data)) {
-                  // Map the array data to Select2 format
                   return {
                       results: response.data.map(function (getProductline) {
                           return {
-                              id: getProductline.flex_value_id, // Assuming 'flex_value_id' is the id
-                              text: getProductline.description
+                              id: getProductline.flex_value_id,
+                              text: getProductline.description,
+                              code: getProductline.flex_value // Store the product code in a 'code' attribute
                           };
                       })
                   };
@@ -440,4 +439,46 @@ $(document).ready(function () {
           }
       }
   });
+
+  // Event listener for changes in the selected product lines
+  $('#product_line_select').on('select2:select', function (e) {
+      updateProductCode();
+      updateProductCodeAuto();
+  });
+
+  $('#product_line_select').on('change', function() {
+    updateProductLine();
 });
+
+//automatic productCode application
+function updateProductCodeAuto() {
+  var selectedProductLines = $('#product_line_select').select2('data');
+  var productCodes = selectedProductLines.map(function(productLine) {
+      return productLine.code; // Extract the product code from the 'code' attribute
+  }).join('; ');
+  
+  // Update the value of the 'prod_code' input field with the product codes of the selected product lines
+  $('#prod_code').val(productCodes);
+}
+
+//for passing data of productline and productCode
+function updateProductLine() {
+  var selectedProductLines = $('#product_line_select').select2('data');
+  var productLineDescriptions = selectedProductLines.map(function(productLine) {
+      return productLine.text; // Retrieve the description instead of the value
+  }).join(', ');
+  $('#product_line_input').val(productLineDescriptions);
+}
+
+  function updateProductCode() {
+      var selectedProductLines = $('#product_line_select').select2('data');
+      var productCodes = selectedProductLines.map(function(productLine) {
+          return productLine.code; // Extract the product code from the 'code' attribute
+      }).join(', ');
+      
+      // Update the value of the 'prod_code' input field with the product codes of the selected product lines
+      $('#prod_code_input').val(productCodes);
+
+  }
+});
+
