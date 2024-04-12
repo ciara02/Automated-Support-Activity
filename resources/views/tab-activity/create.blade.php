@@ -89,7 +89,7 @@
 
             <p style="text-align: right">ASA Reference Number: <span class="refno" >{{ $asaNumber }}</span></p>
             <input type="hidden" name="reference_No" value="{{ $asaNumber }}">
-            
+
             <div id="act_form">
                 <div class="col-md-12 d-flex align-items-center gap-3" id="activityForm" style="display: hidden">
                     <label for="validationServer10" class="form-label ">Activity:</label>
@@ -251,8 +251,7 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="product_line" class="form-label">Product Line:</label>
-                            <input type="text" class="form-control" id="product_line" placeholder="" value="" name="prod_Line_Input"
-                                >
+                            <select class="form-select" id="product_line" placeholder="" value="" name="prod_Line_Input" >  </select>
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">

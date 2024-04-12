@@ -405,3 +405,39 @@ $(document).ready(function () {
 
 
 
+$(document).ready(function () {
+  $('#product_line').select2({
+      width: '100%',
+      multiple: true,
+      ajax: {
+          url: '/tab-experience-center/productLine/getProductline', // URL to your Laravel route that handles product line search
+          dataType: 'json',
+          delay: 250,
+          data: function (params) {
+              return {
+                  term: params.term // Term entered by the user
+              };
+          },
+          processResults: function (response) {
+              // Check if response is an array
+              if (Array.isArray(response.data)) {
+                  // Map the array data to Select2 format
+                  return {
+                      results: response.data.map(function (getProductline) {
+                          return {
+                              id: getProductline.flex_value_id, // Assuming 'flex_value_id' is the id
+                              text: getProductline.description
+                          };
+                      })
+                  };
+              } else {
+                  console.error('Response data is not an array:', response.data);
+                  return { results: [] };
+              }
+          },
+          error: function (xhr, status, error) {
+              console.error('Error fetching product lines:', error);
+          }
+      }
+  });
+});
