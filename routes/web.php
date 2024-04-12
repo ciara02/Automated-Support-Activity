@@ -30,6 +30,9 @@ Route::get('/ldap', [LDAPController::class, 'LDAP_Engr']);
 // ACTIVITY REPORT
 Route::get('/tab-activity', [ActivityController::class, 'index'])->name('tab-activity.index');
 Route::get('/tab-activity/index/search', [ActivityController::class, 'search'])->name('tab-activity.search');
+
+Route::get('/tab-activity/index/searchActivityReport', [ActivityController::class, 'searchActivityReport'])->name('tab-activity.searchActivityReport');
+
 Route::get('/tab-activity/create-activity', [ActivityController::class, 'createActivity'])->name('tab-activity.create');
 Route::get('/tab-activity/create-activity/getProjectName', [ActivityController::class, 'getProjectName'])->name('tab-activity.getProjectName');
 Route::get('/tab-activity/create-activity/getEngineers', [ActivityController::class, 'getEngineers']);

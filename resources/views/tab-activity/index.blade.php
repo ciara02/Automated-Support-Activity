@@ -18,20 +18,20 @@
 
     <div class="allbody">
 
-        <form id="searchMethod" method="GET" enctype="multipart/form-data" action="{{ route('tab-activity.search') }}">
-            @csrf
+       
+        
             <div class="row d-flex flex-row justify-content-center align-items-center">
 
                 <p class="title">ACTIVITY REPORTS</p>
 
                 <div class="col-2 d-flex p-2 align-items-center">
                     <label class="pe-2"><b>From</b></label>
-                    <input type="date" class="form-control" name="StartDate" id="dateFrom" />
+                    <input type="date" class="form-control" name="StartDate" id="startDate" />
                 </div>
-
+        
                 <div class="col-2 d-flex p-2 align-items-center">
                     <label class="pe-2"><b>To</b></label>
-                    <input type="date" class="form-control" name="EndDate" id="dateTo" />
+                    <input type="date" class="form-control" name="EndDate" id="endDate" />
                 </div>
 
                 <div class="col-2 d-flex p-2 align-items-center">
@@ -52,7 +52,6 @@
 
             </div>
 
-        </form>
 
 
 
@@ -161,7 +160,6 @@
         </div>
 
         <div class="table-btn-container">
-            {{-- <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a> --}}
             <a class="btn btn-success btn-print disabled" href="" role="button" target="_blank">Print</a>
             <a class="btn btn-success" href="{{ route('tab-activity.create') }}" role="button">New Activity</a>
         </div>
@@ -185,26 +183,6 @@
             </thead>
             <tbody>
 
-
-                @if (isset($act_report))
-                    @foreach ($act_report as $act_reports)
-                        <tr>
-                            <td>{{ $act_reports->ar_activityDate }}</td>
-                            <td>{{ $act_reports->ar_refNo }}</td>
-                            <td>{{ optional($act_reports->act_reportEngr)->engr_name }}</td>
-                            <td>{{ optional($act_reports->timeFrom)->key_time }}</td>
-                            <td>{{ optional($act_reports->timeTo)->key_time }}</td>
-                            <td>{{ optional($act_reports->category)->report_name }}</td>
-                            <td>{{ optional($act_reports->activitytype)->type_name }}</td>
-                            <td>{{ optional($act_reports->prod_line)->ProductLine }}</td>
-                            <td>{{ $act_reports->ar_activity }}</td>
-                            <td>{{ $act_reports->ar_resellers }}</td>
-                            <td>{{ $act_reports->ar_venue }}</td>
-                            <td>{{ optional($act_reports->statustype)->status_name }}</td>
-                        </tr>
-                    @endforeach
-                @endif
-                {{-- ==================================================================== --}}
             </tbody>
         </table>
     </div>

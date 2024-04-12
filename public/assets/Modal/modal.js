@@ -79,3 +79,41 @@ $(document).ready(function () {
 });
 });
 
+////////////////////////// Select2 Engineer //////////////////////////////////
+
+$(document).ready(function () {
+    $('#experienceModal').on('shown.bs.modal', function () {
+    // Initialize Select2 for the engineers dropdown
+    $('.get_time').select2({
+        minimumResultsForSearch: Infinity,
+            width: '50%',
+            dropdownParent: $('#exampleModal .modal-content'),
+            multiple: true,
+        ajax: {
+            url: '/tab-activity/create-activity/getTime',
+            dataType: 'json',
+            // delay: 250, // Delay in milliseconds before making the request
+            data: function (params) {
+                return {
+                    term: params.term, // Pass the search term to the server
+                };
+            },
+            processResults: function (response) {
+                // Check if response is an array
+                if (Array.isArray(response.data)) {
+                    // Map the array data to Select2 format
+                    return {
+                        results: response.data.map(function (getTime) {
+                            return {
+                                id: getTime,
+                                text: getTime
+                            };
+                        })
+                    };
+                }
+            }
+        },
+  
+    });
+  });
+});

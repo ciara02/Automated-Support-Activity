@@ -52,9 +52,7 @@ body {
 
 /* BTN */
 .table-btn-container {
-    position: absolute;
-    left: 5.80rem;
-    z-index: 100;
+    margin-bottom: 1rem;
 }
 
 /* navbar-hover */

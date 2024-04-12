@@ -223,13 +223,9 @@
                                 </div>
 
                                 <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                    <label for="validationServer04" class="form-label">Engineer:</label>
-                                    <select class="form-select" id="validationServer04"
-                                        aria-describedby="validationServer04Feedback" required>
-                                        <option selected disabled value="">Choose</option>
-                                        <option>1</option>
-                                        <option>2</option>
-                                    </select>
+                                    <label for="Engineer" class="form-label">Engineer:</label>
+                                    <input type="text" class="form-control" id="Engineer" placeholder=""
+                                        value="" required>
                                 </div>
 
                                 <div class="col-md-8 d-flex align-items-center gap-2  mt-2">
