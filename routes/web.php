@@ -40,6 +40,9 @@ Route::get('/tab-activity/create-activity/getTime', [ActivityController::class, 
 Route::get('/tab-activity/index/getProjName', [ActivityController::class, 'getProjName']);
 Route::get('tab-activity/print', [ActivityController::class, 'print']);
 
+// Activity Report Activity Type Modal
+Route::get('/getActivityTypes/{category}', [ActivityController::class, 'getActivityTypes']);
+
 // ACTIVITY COMPLETION ACCEPTANCE
 Route::get('/tab-activity/act-completion-accept', [ActivityController::class, 'ActCompletionAcceptanceIndex'])->name('tab-activity-completion-acceptance.index');
 Route::get('/tab-activity/getSearch', [ActivityController::class, 'getSearch'])->name('act-completion-accept.search');
