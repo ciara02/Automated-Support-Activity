@@ -384,10 +384,11 @@
                         </div>
                     </div>
         
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <div class="d-flex justify-content-center gap-2 custom-position">
                         <button type="button" class="btn btn-primary">Edit</button>
-                        <button type="button" class="btn btn-success">Save changes</button>
+                        <button type="button" class="btn btn-warning">Forward</button>
+                        <button type="button" class="btn btn-info">Clone</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                     </div>
 
                 </div>
