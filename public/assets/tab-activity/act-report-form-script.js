@@ -102,7 +102,7 @@ $(document).ready(function () {
         
         /////////////////////////Auto-Populate ProductLine Dropdown//////////////////////////////
 
-        var prodLineValue = $(this).find('td').eq(7).text();
+        var prodLineValue = $(this).find('td').eq(7).text().trim();
         var prodLineDropdown = $('#product_line');
         
         // Remove existing options (if any)
