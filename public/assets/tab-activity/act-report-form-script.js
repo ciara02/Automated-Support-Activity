@@ -8,20 +8,42 @@ $(document).ready(function () {
     $('#datatable1 tbody').on('click', 'tr', function () {
         var category = $(this).find('td').eq(5).text();
         var status = $(this).find('td').eq(11).text();
-
+        // var productline = $(this).find('td').eq(7).text();
+     
         var referenceNumber = $(this).find('td').eq(1).text();
-        
+
         var date = $(this).find('td').eq(0).text();
     
         // Set the reference number in the modal's input field
         $('#report_category .report').text(category);
-        $('#report_status .status').text(status);
+        $('#report_status .status').text(status); 
+
 
         $('#Ref_No').val(referenceNumber);
-
         $('#act_date').val(date);
-       
 
+        /////////////////////////Auto-Populate ProductLine Dropdown//////////////////////////////
+
+        var prodLineValue = $(this).find('td').eq(7).text();
+        var prodLineDropdown = $('#product_line');
+        
+        // Remove existing options (if any)
+        prodLineDropdown.empty();
+        
+        // Split the fetched value into an array of individual values
+        var prodLineValues = prodLineValue.split(',');
+        console.log("prodLineValues:", prodLineValues);
+        // Add options for each value
+        prodLineValues.forEach(function(value) {
+            prodLineDropdown.append(new Option(value.trim(), value.trim(), true, true));
+        });
+        
+        // Trigger change event to update Select2 dropdown
+        prodLineDropdown.trigger('change');
+        $("#product_line").val(prodLineValues);
+      
+       
+        //////////////////////////////////// Get Project Name and Type ////////////////////////
         $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -49,7 +71,6 @@ $(document).ready(function () {
         $('#exampleModal').modal('show');
     });
 });
-
 
 ////////////////////////// Show/Hide Forms //////////////////////////////////
 
@@ -144,7 +165,6 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
-
 ////////////////////////// Participant and Position Cloning //////////////////////////////////
 $(document).ready(function () {
     $(".card-body").on("click", ".add-new-field", function () {
@@ -182,6 +202,55 @@ $(document).ready(function () {
     // Initially hide the "Remove" button in the template
     $(".cloned-action-plan-recommendation:first .remove-field").hide();
 });
+
+
+////////////////////////// Select2 Productline //////////////////////////////////
+
+$(document).ready(function () {
+    $('#exampleModal').on('shown.bs.modal', function () {
+    $('#product_line').select2({
+        width: '100%',
+        dropdownParent: $('#exampleModal .modal-content'),
+        multiple: true,
+        ajax: {
+            url: '/tab-experience-center/productLine/getProductline', // URL to your Laravel route that handles product line search
+            dataType: 'json',
+            delay: 250,
+            data: function (params) {
+                return {
+                    term: params.term // Term entered by the user
+                };
+            },
+            processResults: function (response) {
+                // Check if response is an array
+                if (Array.isArray(response.data)) {
+                    // Map the array data to Select2 format
+                    return {
+                        results: response.data.map(function (getProductline) {
+                            return {
+                                id: getProductline.flex_value_id, // Assuming 'flex_value_id' is the id
+                                text: getProductline.description
+                            };
+                        })
+                    };
+                } else {
+                    console.error('Response data is not an array:', response.data);
+                    return { results: [] };
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error fetching product lines:', error);
+            }
+        }
+    });
+});
+});
+
+
+
+
+
+
 
 
 

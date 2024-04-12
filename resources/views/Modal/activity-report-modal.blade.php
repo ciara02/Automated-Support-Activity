@@ -176,11 +176,11 @@
                                     </select>
                                 </div>
 
-
-                                <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                                     <label for="product_line" class="form-label">Product Line:</label>
-                                    <input type="text" class="form-control" id="product_line" placeholder=""
-                                        value="" required>
+                                    <select class="form-control" id="product_line" value="" required>
+                                        <!-- Options will be dynamically populated -->
+                                    </select>
                                 </div>
 
                                 <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
@@ -395,4 +395,6 @@
             </div>
         </div>
     </div>
+
+
     
