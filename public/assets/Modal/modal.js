@@ -41,79 +41,87 @@ $(document).ready(function () {
 
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
-    $('#product_line').select2({
-        width: '100%',
-        dropdownParent: $('#exampleModal .modal-content'),
-        multiple: true,
-        ajax: {
-            url: '/tab-experience-center/productLine/getProductline', // URL to your Laravel route that handles product line search
-            dataType: 'json',
-            delay: 250,
-            data: function (params) {
-                return {
-                    term: params.term // Term entered by the user
-                };
-            },
-            processResults: function (response) {
-                // Check if response is an array
-                if (Array.isArray(response.data)) {
-                    // Map the array data to Select2 format
+        $('#product_line').select2({
+            width: '100%',
+            dropdownParent: $('#exampleModal .modal-content'),
+            multiple: true,
+            ajax: {
+                url: '/tab-experience-center/productLine/getProductline', // URL to your Laravel route that handles product line search
+                dataType: 'json',
+                delay: 250,
+                data: function (params) {
                     return {
-                        results: response.data.map(function (getProductline) {
-                            return {
-                                id: getProductline.flex_value_id, // Assuming 'flex_value_id' is the id
-                                text: getProductline.description
-                            };
-                        })
+                        term: params.term // Term entered by the user
                     };
-                } else {
-                    console.error('Response data is not an array:', response.data);
-                    return { results: [] };
+                },
+                processResults: function (response) {
+                    // Check if response is an array
+                    if (Array.isArray(response.data)) {
+                        // Map the array data to Select2 format
+                        return {
+                            results: response.data.map(function (getProductline) {
+                                return {
+                                    id: getProductline.flex_value_id, // Assuming 'flex_value_id' is the id
+                                    text: getProductline.description
+                                };
+                            })
+                        };
+                    } else {
+                        console.error('Response data is not an array:', response.data);
+                        return { results: [] };
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching product lines:', error);
                 }
-            },
-            error: function (xhr, status, error) {
-                console.error('Error fetching product lines:', error);
             }
-        }
+        });
     });
-});
 });
 
 ////////////////////////// Select2 Engineer //////////////////////////////////
 
 $(document).ready(function () {
-    $('#experienceModal').on('shown.bs.modal', function () {
-    // Initialize Select2 for the engineers dropdown
-    $('.get_time').select2({
-        minimumResultsForSearch: Infinity,
-            width: '50%',
+    $('#exampleModal').on('shown.bs.modal', function () {
+        $('#Engineer').select2({
+            width: '60%',
             dropdownParent: $('#exampleModal .modal-content'),
             multiple: true,
-        ajax: {
-            url: '/tab-activity/create-activity/getTime',
-            dataType: 'json',
-            // delay: 250, // Delay in milliseconds before making the request
-            data: function (params) {
-                return {
-                    term: params.term, // Pass the search term to the server
-                };
-            },
-            processResults: function (response) {
-                // Check if response is an array
-                if (Array.isArray(response.data)) {
-                    // Map the array data to Select2 format
+            ajax: {
+                url: '/ldap',
+                dataType: 'json',
+                delay: 250,
+                data: function (params) {
                     return {
-                        results: response.data.map(function (getTime) {
+                        search: params.term // send the typed search term to the server
+                    };
+                },
+                processResults: function (data) {
+                    // processing data
+                    return {
+                        results: $.map(data, function (item) {
                             return {
-                                id: getTime,
-                                text: getTime
+                                id: item.engineer,
+                                text: item.engineer
                             };
+                        }).sort(function (a, b) {
+                            return a.text.localeCompare(b.text);
                         })
                     };
                 }
             }
-        },
-  
+        });
+
+        // Set the initial value if needed
+        var EngrNameValue = $(this).find('td').eq(2).text();
+        if (EngrNameValue) {
+            var engineerName = EngrNameValue.split(',');
+            var engineersDropdown = $('#Engineer');
+            engineerName.forEach(function (value) {
+                // Append without removing existing options
+                engineersDropdown.append(new Option(value.trim(), value.trim(), true, true));
+            });
+            engineersDropdown.trigger('change');
+        }
     });
-  });
 });

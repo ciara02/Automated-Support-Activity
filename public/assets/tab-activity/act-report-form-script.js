@@ -11,7 +11,7 @@ $(document).ready(function () {
    
         var date = $(this).find('td').eq(0).text();
         var referenceNumber = $(this).find('td').eq(1).text();
-        var act_engineers = $(this).find('td').eq(2).text();
+        // var act_engineers = $(this).find('td').eq(2).text();
      
         // Set the reference number in the modal's input field
         $('#report_category .report').text(category);
@@ -19,7 +19,7 @@ $(document).ready(function () {
 
         $('#act_date').val(date);
         $('#Ref_No').val(referenceNumber);
-        $('#Engineer').val(act_engineers);
+        // $('#Engineer').val(act_engineers);
 
         /////////////////////////Auto-Populate ProductLine Dropdown//////////////////////////////
 
@@ -41,7 +41,26 @@ $(document).ready(function () {
         prodLineDropdown.trigger('change');
         $("#product_line").val(prodLineValues);
       
-       
+        ///////////////////////// Auto-Populate Engineer Dropdown //////////////////////////////
+        // var EngrNameValue = row.find(EngrNameClass).text().trim();
+        var EngrNameValue = $(this).find('td').eq(2).text();
+        var engineersDropdown = $('#Engineer');
+        // Remove existing options (if any)
+        engineersDropdown.empty();
+        var engineerName = EngrNameValue.split(',');
+        engineerName.forEach(function(value) {
+            engineersDropdown.append(new Option(value.trim(), value.trim(), true, true));
+               });
+        // Trigger change event to update Select2 dropdown
+        engineersDropdown.trigger('change');
+        $("#Engineer").val(EngrNameValue);
+
+
+
+
+
+
+
         //////////////////////////////////// Get Project Name and Type ////////////////////////
         $.ajaxSetup({
             headers: {

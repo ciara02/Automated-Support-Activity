@@ -224,8 +224,8 @@
 
                                 <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                                     <label for="Engineer" class="form-label">Engineer:</label>
-                                    <input type="text" class="form-control" id="Engineer" placeholder=""
-                                        value="" required>
+                                    <select class="form-control" id="Engineer" name="Engineer" multiple="multiple"
+                                    required></select>
                                 </div>
 
                                 <div class="col-md-8 d-flex align-items-center gap-2  mt-2">
