@@ -7,7 +7,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class tbl_activityReport extends Model
 {
-
+    public $timestamps = false;
+    protected $fillable = [
+        // Add other fillable attributes here
+        'ar_id',
+        'ar_refNo',
+        'ar_requester',
+        'ar_date_filed',
+        'ar_date_needed',
+        'ar_activity',
+        'ar_instruction',
+        'ar_sendCopyTo',
+    ];
     protected $table = 'tbl_activityReport';
     protected $primaryKey = 'ar_id';
     use HasFactory;

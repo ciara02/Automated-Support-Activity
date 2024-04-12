@@ -7,7 +7,8 @@ use App\Models\tbl_engineers;
 use App\Models\tbl_project_type_list;
 use App\Models\tbl_time_list;
 use App\Models\tbl_activityReport;
-
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\Validator;
 use Carbon\Carbon;
 
 
@@ -323,4 +324,62 @@ class ActivityController extends Controller
     }
 
 
+
+    public function store(Request $request)
+    {
+        try {
+        $validatedData = $request->validate([
+            'requester_Input'=> 'nullable',
+            'activity_Input'=> 'nullable',
+            'special_instruct_Input' => 'nullable',
+            'ref_Input' => 'nullable',
+            'date_filed_Input' => 'nullable',
+            'date_needed_Input' => 'nullable',
+            'send_copy_to' => 'nullable'
+ 
+        ]);
+        
+            $engr_name = $request->input('engineers_Input');
+            $tbl_activityCreate = new tbl_activityReport();
+            $tbl_activityCreate->ar_requester = $validatedData['requester_Input'] ;
+            $tbl_activityCreate->$engr_name ;
+            $tbl_activityCreate->ar_activity = $validatedData['activity_Input'] ;
+            $tbl_activityCreate->ar_instruction = $validatedData['special_instruct_Input'] ;
+            $tbl_activityCreate->ar_refNo = $validatedData['ref_Input'] ;
+            $tbl_activityCreate->ar_date_filed = $validatedData['date_filed_Input'] ;
+            $tbl_activityCreate->ar_date_needed = $validatedData['date_needed_Input'] ;
+            $tbl_activityCreate->ar_sendCopyTo = $validatedData['send_copy_to'] ;
+
+       
+            $tbl_activityCreate->save();
+
+              // Assuming you have multiple engineers, and they are sent as an array
+                    // Check if the input is an array
+            if (is_array($engr_name)) {
+                // Iterate over the array of engineers
+                foreach ($engr_name as $engineerId) {
+                    $engineer = new tbl_engineers();
+                    $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                    $engineer->engr_name = $engineerId; // Assuming you have a field to store the engineer's id or name
+                    $engineer->save();
+                    
+                }
+            } else {
+                // If it's not an array (i.e., there's only one engineer selected)
+                $engineerId = $engr_name;
+                $engineer = new tbl_engineers();
+                $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                $engineer->engr_name = $engineerId; // Set the foreign key to the id of the newly created activity report
+                $engineer->save();
+              
+            }
+
+            // dd($request->all());
+    
+            return redirect()->route('tab-activity.create')->with('status', 'Record updated successfully');
+        } catch (\Exception $e) {
+            // Handle exceptions, you may want to log or display an error message
+            dd($e->getMessage());
+        }
+    }
 }

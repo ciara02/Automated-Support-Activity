@@ -1,9 +1,12 @@
 @extends('layouts.base')
 @section('content')
     <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">
-
+   
+<!-- CSS -->
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-
+<form id="updateForm" method="POST" action="{{ route('tab-activity.store') }}">
+    @csrf
+    
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-6 col-md-4 mb-3 mt-3">
@@ -78,7 +81,7 @@
             <div id="act_form">
                 <div class="col-md-12 d-flex align-items-center gap-3" id="activityForm" style="display: hidden">
                     <label for="validationServer10" class="form-label ">Activity:</label>
-                    <input type="text" class="form-control" id="activityinput" value="" required>
+                    <input type="text" class="form-control" id="activityinput" value="" name="activityForm_Input">
                 </div>
             </div>
 
@@ -91,52 +94,52 @@
                     <div class="row">
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="validationServer10" class="form-label">Requester:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                                value="{{ Auth::user()->name }}" required readonly>
+                            <input type="text" class="form-control" id="validationServer10" name="requester_Input"
+                                value="{{ Auth::user()->name }}"  readonly>
                         </div>
 
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="engineers" class="form-label">Product Engineers Only:</label>
-                            <select class="form-control" id="engineers" name="engineers" multiple="multiple"
-                                required></select>
+                            <select class="form-control" id="engineers" multiple="multiple" name="engineers_Input"
+                                ></select>
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="validationServer12" class="form-label">Date Filed:</label>
-                            <input type="text" class="form-control" id="validationServer12"
-                                value="{{ now()->format('Y-m-d') }}" required readonly>
+                            <input type="text" class="form-control" id="validationServer12" name="date_filed_Input"
+                                value="{{ now()->format('Y-m-d') }}"  readonly>
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">Activity:</label>
-                            <input type="text" class="form-control" id="validationServer12"
-                                placeholder="Enter MSI if Internal Enablement" value="" required>
+                            <input type="text" class="form-control" id="validationServer12" name="activity_Input"
+                                placeholder="Enter MSI if Internal Enablement" value="" > 
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="send_copy_to" class="form-label">Copy to:</label>
-                            <select class="form-control" id="send_copy_to" name="send_copy_to" multiple="multiple"
-                                required></select>
+                            <label for="send_copy_to" class="form-label">Copy to:</label> 
+                            <select class="form-control" id="send_copy_to" name="send_copy_to" multiple="multiple" 
+                                ></select>
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">Date Needed:</label>
-                            <input type="date" class="form-control" id="validationServer12" placeholder=""
-                                value="" required>
+                            <input type="date" class="form-control" id="validationServer12" placeholder="" name="date_needed_Input"
+                                value="" >
                         </div>
 
                         <div class="col-md-8 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">Special Instruction:</label>
-                            <input type="text" class="form-control" id="validationServer12" placeholder=""
-                                value="" required>
+                            <input type="text" class="form-control" id="validationServer12" placeholder="" name="special_instruct_Input"
+                                value="" >
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">Reference Number:</label>
 
-                            <input type="text" class="form-control" id="validationServer12" placeholder=""
-                                value="{{ $asaNumber }}" required readonly>
+                            <input type="text" class="form-control" id="validationServer12" placeholder="" name="ref_Input"
+                                value="{{ $asaNumber }}"  readonly>
                         </div>
 
                     </div>
@@ -144,7 +147,7 @@
             </div>
 
 
-
+        </form>
             {{-- ------------------------------------------------------------------------------------------ --}}
             <div class="card" id="contract_details">
                 <div class="card-header">
@@ -154,41 +157,41 @@
                     <div class="row">
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="validationServer10" class="form-label">Resellers:</label>
-                            <input type="text" class="form-control" id="validationServer10" value="" required>
+                            <input type="text" class="form-control" id="validationServer10" value="" name="resellers_Input">
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="validationServer11" class="form-label">Resellers Contact #:</label>
-                            <input type="text" class="form-control" id="validationServer11" value="" required>
+                            <input type="text" class="form-control" id="validationServer11" value="" name="resellers_contact_Input">
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="validationServer12" class="form-label">Resellers Email:</label>
-                            <input type="text" class="form-control" id="validationServer12" value="" required>
+                            <input type="text" class="form-control" id="validationServer12" value="" name="resellers_email_Input" >
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">End User:</label>
                             <input type="text" class="form-control" id="validationServer12"
-                                placeholder="Enter MSI if Internal Enablement" value="" required>
+                                placeholder="Enter MSI if Internal Enablement" value="" name="enduser_Input" >
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">End User Contact #:</label>
-                            <input type="text" class="form-control" id="validationServer12" placeholder=""
-                                value="" required>
+                            <input type="text" class="form-control" id="validationServer12" placeholder="" name="enduser_contact_Input"
+                                value="" >
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">End User Email:</label>
-                            <input type="text" class="form-control" id="validationServer12" placeholder=""
-                                value="" required>
+                            <input type="text" class="form-control" id="validationServer12" placeholder="" name="enduser_email_Input
+                                value="" >
                         </div>
 
                         <div class="col-md-12 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">End User Location:</label>
-                            <input type="text" class="form-control" id="validationServer12" placeholder=""
-                                value="" required>
+                            <input type="text" class="form-control" id="validationServer12" placeholder="" name="enduser_loc_Input
+                                value="" >
                         </div>
 
                     </div>
@@ -204,14 +207,14 @@
                     <div class="row">
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="validationServer10" class="form-label">Activity Date:</label>
-                            <input type="text" class="form-control" id="validationServer10"
-                            value="{{ now()->format('Y-m-d') }}" readonly required>
+                            <input type="text" class="form-control" id="validationServer10" name="act_date_Input"
+                            value="{{ now()->format('Y-m-d') }}" readonly >
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="validationServer04" class="form-label">Activity Type:</label>
-                            <select class="form-select" id="validationServer04"
-                                aria-describedby="validationServer04Feedback" required>
+                            <select class="form-select" id="validationServer04" name="act_type_Input"
+                                aria-describedby="validationServer04Feedback" >
                                 <option selected disabled value="">Choose</option>
                                 <option>Partner Recruitment/Enablement</option>
                                 <option>iSupport Demand Gen</option>
@@ -221,8 +224,8 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="validationServer04" class="form-label">Program:</label>
-                            <select class="form-select" id="validationServer04"
-                                aria-describedby="validationServer04Feedback" required>
+                            <select class="form-select" id="validationServer04" name="program_Input"
+                                aria-describedby="validationServer04Feedback" >
                                 <option selected disabled value="">Choose</option>
                                 <option>1</option>
                                 <option>2</option>
@@ -232,20 +235,20 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="product_line" class="form-label">Product Line:</label>
-                            <input type="text" class="form-control" id="product_line" placeholder="" value=""
-                                required>
+                            <input type="text" class="form-control" id="product_line" placeholder="" value="" name="prod_Line_Input"
+                                >
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="prod_code" class="form-label">Product Code:</label>
-                            <input type="text" class="form-control" id="prod_code" placeholder="" value=""
-                                required disabled>
+                            <input type="text" class="form-control" id="prod_code" placeholder="" value="" name="prod_code_Input"
+                                 disabled>
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="time_expected" class="form-label">Time Expected From Client:</label>
-                            <select class="form-select get_time" id="time_expected" aria-describedby="time_expected"
-                                required>
+                            <select class="form-select get_time" id="time_expected" aria-describedby="time_expected" name="time_expected_Input"
+                                >
 
                             </select>
                         </div>
@@ -253,8 +256,8 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="time_reported" class="form-label">Time Reported to Client:</label>
-                            <select class="form-select get_time" id="time_reported" aria-describedby="time_reported"
-                                required>
+                            <select class="form-select get_time" id="time_reported" aria-describedby="time_reported" name="time_reported_Input"
+                                >
 
 
                             </select>
@@ -263,8 +266,8 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="time_exited" class="form-label">Time Exited From Client:</label>
-                            <select class="form-select get_time" id="time_exited" aria-describedby="time_exited"
-                                required>
+                            <select class="form-select get_time" id="time_exited" aria-describedby="time_exited" name="time_exited_Input"
+                                >
 
                             </select>
                         </div>
@@ -273,14 +276,14 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="venue" class="form-label">Venue:</label>
-                            <input type="text" class="form-control" id="venue" placeholder="" value=""
-                                required>
+                            <input type="text" class="form-control" id="venue" placeholder="" value="" name="venue_Input"
+                                > 
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="validationServer04" class="form-label">Engineer:</label>
-                            <select class="form-select" id="validationServer04"
-                                aria-describedby="validationServer04Feedback" required>
+                            <select class="form-select" id="engineer" name="engineer_Input"
+                                aria-describedby="validationServer04Feedback" >
                                 <option selected disabled value="">Choose</option>
                                 <option>1</option>
                                 <option>2</option>
@@ -289,9 +292,9 @@
 
                         <div class="col-md-8 d-flex align-items-center gap-2  mt-2">
                             <label for="validationServer12" class="form-label">Send Copy To:</label>
-                            <input type="text" class="form-control" id="validationServer12"
+                            <input type="text" class="form-control" id="send_copy_To" name="send_copy_To"
                                 placeholder="Enter email addresses separated by comma, for internal and external contacts"
-                                value="" required>
+                                value="" >
                         </div>
 
                     </div>
@@ -311,8 +314,8 @@
                             <div class="participant-container mb-3">
                                 <label for="validationServer12" class="form-label">Participant:</label>
                                 <div class="input-group">
-                                    <input type="text" class="form-control email-input"
-                                        placeholder="Enter Participant" value="" required>
+                                    <input type="text" class="form-control email-input" id="participant" name="participant_Input"
+                                        placeholder="Enter Participant" value="" >
                                 </div>
                             </div>
                         </div>
@@ -321,8 +324,8 @@
                             <div class="position-container mb-3">
                                 <label for="validationServer12" class="form-label">Position:</label>
                                 <div class="input-group">
-                                    <input type="text" class="form-control email-input" placeholder="Enter Position"
-                                        value="" required>
+                                    <input type="text" class="form-control email-input" placeholder="Enter Position" id="position" name="position_Input"
+                                        value="" >
                                 </div>
                             </div>
                         </div>
@@ -343,8 +346,8 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="form-group">
-                            <label for="exampleFormControlTextarea1"> Enter Customer Requirements:</label>
-                            <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                            <label for="cust_requirementsTextarea"> Enter Customer Requirements:</label>
+                            <textarea class="form-control" id="cust_requirementsTextarea" rows="3" name="cust_requirements_Input"></textarea>
                         </div>
                     </div>
                 </div>
@@ -392,7 +395,7 @@
                                 <label for="validationServer12" class="form-label">Starting Date:</label>
                                 <div class="input-group">
                                     <input type="text" class="form-control email-input"
-                                        placeholder="Enter Starting Date" value="" required>
+                                        placeholder="Enter Starting Date" value="" >
                                 </div>
                             </div>
                         </div>
@@ -402,7 +405,7 @@
                                 <label for="validationServer12" class="form-label">Details:</label>
                                 <div class="input-group">
                                     <input type="text" class="form-control email-input" placeholder="Enter Details"
-                                        value="" required>
+                                        value="" >
                                 </div>
                             </div>
                         </div>
@@ -412,7 +415,7 @@
                                 <label for="validationServer12" class="form-label">Owner:</label>
                                 <div class="input-group">
                                     <input type="text" class="form-control email-input" placeholder="Enter Owner"
-                                        value="" required>
+                                        value="" >
                                 </div>
                             </div>
                         </div>
@@ -442,7 +445,7 @@
 
             <div class="row mt-3 cancel justify-content-center d-flex gap-2">
 
-                <button class="btn btn-danger" style="width: fit-content" type="submit">Cancel</button>
+                <button class="btn btn-danger" style="width: fit-content" id="saveActBtn" type="submit">Cancel</button>
 
                 <button class="btn btn-primary" style="width: fit-content" type="submit">Submit form</button>
 
@@ -453,6 +456,7 @@
         </form>
     </div>
 
+</form>
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
 
@@ -464,7 +468,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
-
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
     <script src="{{ asset('assets/tab-activity/script.js') }}"></script>
 @endsection

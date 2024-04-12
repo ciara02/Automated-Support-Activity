@@ -34,6 +34,7 @@ Route::get('/tab-activity/index/search', [ActivityController::class, 'search'])-
 Route::get('/tab-activity/index/searchActivityReport', [ActivityController::class, 'searchActivityReport'])->name('tab-activity.searchActivityReport');
 
 Route::get('/tab-activity/create-activity', [ActivityController::class, 'createActivity'])->name('tab-activity.create');
+Route::post('/tab-activity/create-activity', [ActivityController::class, 'store'])->name('tab-activity.store');
 Route::get('/tab-activity/create-activity/getProjectName', [ActivityController::class, 'getProjectName'])->name('tab-activity.getProjectName');
 Route::get('/tab-activity/create-activity/getEngineers', [ActivityController::class, 'getEngineers']);
 Route::get('/tab-activity/create-activity/getTime', [ActivityController::class, 'getTime']);
@@ -92,6 +93,9 @@ Route::get('/tab-certifications/print/{columnOrder?}', [CertificationController:
 
 //Experience Center
 Route::get('/tab-experience-center/experience-center', [ExperienceCenterController::class, 'dashboard'])->name('tab-experience-center.experience-center');
+Route::post('/tab-experience-center/experience-center/{id}', [ExperienceCenterController::class, 'store'])->name('tab-experience-center.store');
+Route::get('/tab-experience-center/getExpTime', [ExperienceCenterController::class, 'getExpTime']);
+Route::put('/tab-experience-center/update', [ExperienceCenterController::class, 'update'])->name('tab-experience-center.update');
 Route::post('/tab-experience-center/getParticipantsName', [ExperienceCenterController::class, 'participantsName']);
 Route::post('/tab-experience-center/actionPlanRecommendation', [ExperienceCenterController::class, 'actionPlanRecommendation']);
 Route::get('/tab-experience-center/productLine/getProductline', [ExperienceCenterController::class, 'getProductline']);
