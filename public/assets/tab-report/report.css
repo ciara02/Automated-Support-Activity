@@ -1,4 +1,7 @@
 
-
+#filterContainer {
+    display: flex;
+    align-items: center; /* Align items vertically centered */
+}
 
 
