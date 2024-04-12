@@ -86,6 +86,7 @@ $(document).ready(function () {
 
         var act_details = $(this).find('td').eq(8).text();
         var reseller = $(this).find('td').eq(9).text();
+        var Venue = $(this).find('td').eq(10).text();
         // Set the reference number in the modal's input field
         $('#report_category .report').text(category);
         $('#report_status .status').text(status); 
@@ -96,6 +97,9 @@ $(document).ready(function () {
 
         $('#Activity_details').val(act_details)
         $('#Reseller').val(reseller)
+        $('#venue').val(Venue)
+
+        
         /////////////////////////Auto-Populate ProductLine Dropdown//////////////////////////////
 
         var prodLineValue = $(this).find('td').eq(7).text();
