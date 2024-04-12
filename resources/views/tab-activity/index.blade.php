@@ -1,5 +1,6 @@
 @extends('layouts.base')
 @section('content')
+@include('Modal.activity-report-modal')
     <!-- Include Bootstrap CSS -->
     <link rel="stylesheet" type="text/css"
         href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
@@ -17,33 +18,42 @@
 
     <div class="allbody">
 
-        <form id="searchMethod" method="GET" enctype="multipart/form-data" action="{{ route('tab-activity.search') }}">
-            @csrf
+       
+        
             <div class="row d-flex flex-row justify-content-center align-items-center">
 
                 <p class="title">ACTIVITY REPORTS</p>
 
                 <div class="col-2 d-flex p-2 align-items-center">
                     <label class="pe-2"><b>From</b></label>
-                    <input type="date" class="form-control" name="StartDate" id="dateFrom" />
+                    <input type="date" class="form-control" name="StartDate" id="startDate" />
                 </div>
-
+        
                 <div class="col-2 d-flex p-2 align-items-center">
                     <label class="pe-2"><b>To</b></label>
-                    <input type="date" class="form-control" name="EndDate" id="dateTo" />
+                    <input type="date" class="form-control" name="EndDate" id="endDate" />
                 </div>
 
                 <div class="col-2 d-flex p-2 align-items-center">
                     <select class="form-control" id="engineername" name="engineers[]"></select>
                 </div>
 
-                <div class="col-1 p-2">
+                <div class="col-1 p-2" id="filterContainer">
                     <input type="submit" value="Filter" name="search" class="btn btn-primary" />
+
+                    <div id="loading" style="display: none;">
+                        <div class="spinner-border text-dark" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+
+
                 </div>
 
             </div>
 
-        </form>
+
+
 
         <!-- Button trigger modal -->
         <button type="button" class="btn btn-primary mb-2" id="quick_add_activitybtn" data-bs-toggle="modal"
@@ -96,8 +106,8 @@
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
                                         <label for="validationServer10" class="form-label">To:</label>
-                                        <input type="date" class="form-control" id="validationServer10" value=""
-                                            required>
+                                        <input type="date" class="form-control" id="validationServer10"
+                                            value="" required>
                                     </div>
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
@@ -150,16 +160,13 @@
         </div>
 
         <div class="table-btn-container">
-            {{-- <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a> --}}
             <a class="btn btn-success btn-print disabled" href="" role="button" target="_blank">Print</a>
             <a class="btn btn-success" href="{{ route('tab-activity.create') }}" role="button">New Activity</a>
         </div>
 
-        {{-- <table id="datatable1" class="table table-striped" style="width:100%"> --}}
-        <table id="datatable1" class="table table-striped" style="white-space: nowrap">
+        <table id="datatable1" class="table table-striped" style="width:100%">
             <thead>
                 <tr>
-
                     <th>Date</th>
                     <th>Reference #</th>
                     <th>Engineer</th>
@@ -176,27 +183,6 @@
             </thead>
             <tbody>
 
-
-                @if (isset($act_report))
-                    @foreach ($act_report as $act_reports)
-                        <tr>
-                            <td>{{ $act_reports->ar_activityDate }}</td>
-                            <td>{{ $act_reports->ar_refNo }}</td>
-                            <td>{{ optional($act_reports->act_reportEngr)->engr_name }}</td>
-                            <td>{{ optional($act_reports->timeFrom)->key_time }}</td>
-                            <td>{{ optional($act_reports->timeTo)->key_time }}</td>
-                            <td>{{ optional($act_reports->category)->report_name }}</td>
-                            <td>{{ optional($act_reports->activitytype)->type_name }}</td>
-                            <td>{{ optional($act_reports->prod_line)->ProductLine }}</td>
-                            <td>{{ $act_reports->ar_activity }}</td>
-                            <td>{{ $act_reports->ar_resellers }}</td>
-                            <td>{{ $act_reports->ar_venue }}</td>
-                            <td>{{ optional($act_reports->statustype)->status_name }}</td>
-
-                        </tr>
-                    @endforeach
-                @endif
-                {{-- ==================================================================== --}}
             </tbody>
         </table>
     </div>
@@ -217,13 +203,21 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
     <!-- Include your script.js file -->
+
     <script src="{{ asset('assets/tab-activity/act-report-engr-script.js') }}"></script>
     <script src="{{ asset('assets/tab-activity/script.js') }}"></script>
+
+   
     <script src="{{ asset('assets/tab-activity/date-filter-script.js') }}"></script>
 
+    <script src="{{ asset('assets/tab-activity/act-report-form-script.js') }}"></script>
+    <script src="{{ asset('assets/Modal/modal.js') }}"></script>
+    
     <!-- DataTables Buttons Extension -->
     <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.colVis.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
+
 @endsection

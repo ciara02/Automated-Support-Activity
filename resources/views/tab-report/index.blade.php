@@ -37,8 +37,15 @@
             </select>
         </div>
 
-        <div class="col-1 p-2">
+        <div class="col-1 p-2" id="filterContainer">
             <button id="filterButton" class="btn btn-primary">Filter</button>
+
+            <div id="loading" style="display: none;">
+                <div class="spinner-border text-dark" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            
         </div>
     </div>
 
@@ -381,6 +388,8 @@
                             </div>
                         </div>
 
+                   
+
                         <div class="card mt-2" id="EngrMandayForm">
                             <div class="card-header">
                                 Engineer
@@ -451,6 +460,7 @@
                                 <td>{{ $project->proj_name }}</td>
                                 <td>{{ $project->created_date }}</td>
                                 <td>{{ optional($project->businessUnit)->business_unit }}</td>
+                                
                                 <td>{{ $project->product_line }}</td>
                                 <td>{{ $project->service_category }}</td>
                                 <td>{{ $project->original_receipt }}</td>
@@ -461,6 +471,7 @@
                                 <td>{{ $project->ft_number }}</td>
                                 <td>{{ $project->proj_startDate }}</td>
                                 <td>{{ $project->proj_endDate }}</td>
+
                                 <td>{{ number_format($project->proj_amount, 2) }}</td>
                                 <td>{{ $project->status }}</td>
                                 <td>{{ $project->reseller }}</td>

@@ -47,7 +47,6 @@ class tbl_activityReport extends Model
     }
     //End of Activity Report Engineer
 
-
     public function engr()
     {
         return $this->belongsTo(tbl_engineers::class, 'engr_ar_id', 'ar_id');
@@ -86,8 +85,6 @@ class tbl_activityReport extends Model
     {
         return $this->belongsTo(tbl_status_list::class, 'ar_status', 'status_id');
     }
-
-
 
     public function productLines()
     {

@@ -90,7 +90,7 @@ $(document).ready(function () {
 });
 
 
- ////////////////////////// Get Project Name use as parameters /////////////////////////////
+////////////////////////// Get Project Name use as parameters /////////////////////////////
 
 $(document).ready(function () {
     $('#project-table tbody').on('click', 'tr', function () {
@@ -148,6 +148,9 @@ $(document).ready(function () {
         var endDate = $('#endDate').val();
         var projectCategory = $('#projectcategorydropdown').val();
 
+        // Show loading animation
+        $('#loading').show();
+
         $.ajax({
             url: '/tab-report/DigiKnowEngr',
             type: "GET",
@@ -158,6 +161,9 @@ $(document).ready(function () {
             },
             success: function (response) {
                 console.log('Success', response);
+
+                // Hide loading animation when request is complete
+                $('#loading').hide();
 
                 $('#project-table').DataTable().clear().destroy();
                 $('#project-table thead').empty();
@@ -191,6 +197,61 @@ $(document).ready(function () {
                         { title: "End User", data: "ar_endUser" },
                         { title: "Status", data: "status_name" },
                         { title: "Venue", data: "ar_venue" }
+                    ];
+                }
+
+                if (projectCategory === "Maintain Projects") {
+                    columns = [
+
+                        { title: "Project Code", data: "proj_code" },
+                        { title: "Project Name", data: "proj_name" },
+                        { title: "Date Filed", data: "created_date" },
+                        { title: "Business Unit", data: "BusinessUnit" },
+                        { title: "Product Line", data: "product_line" },
+                        { title: "Service Category", data: "service_category" },
+                        { title: "OR", data: "original_receipt" },
+                        { title: "INV", data: "inv" },
+                        { title: "MBS", data: "mbs" },
+                        { title: "PO", data: "po_number" },
+                        { title: "SO", data: "so_number" },
+                        { title: "FT", data: "ft_number" },
+                        { title: "Start Date", data: "proj_startDate" },
+                        { title: "End Date", data: "proj_endDate" },
+                        {
+                            title: "Project Amount",
+                            data: "proj_amount",
+                            render: function (data, type, row) {
+                                return parseFloat(data).toFixed(2);
+                            }
+                        },
+                        { title: "Project Status", data: "ProjListStatus" },
+                        { title: "Reseller", data: "reseller" },
+                        { title: "endUser", data: "endUser" },
+                        { title: "Project manday", data: "manday" },
+                        { title: "Financial Status", data: "Payment" },
+                        {
+                            title: "Signoff Status",
+                            data: "SignoffStatus",
+                            render: function (data, type, row) {
+                                // Check if data is a string and convert it to a number
+                                var statusNumber = parseInt(data, 10);
+
+                                switch (statusNumber) {
+                                    case 1:
+                                        return 'Draft';
+                                    case 2:
+                                        return 'For Approval';
+                                    case 3:
+                                        return 'Approved';
+                                    case 4:
+                                        return 'Disapproved';
+                                    default:
+                                        return 'Unknown Status';
+                                }
+                            }
+                        },
+                        { title: "Doer & Engineers", data: "Engineers" },
+                        { title: "Special Instruction", data: "special_instruction" },
                     ];
                 }
 
@@ -371,10 +432,10 @@ $(document).ready(function () {
                     ];
                 }
 
-                        
+
                 if (projectCategory === "Solution Center per Product Line") {
                     columns = [
-                       
+
                         { title: "Activity Date", data: "ar_activityDate" },
                         { title: "Product Line", data: "ProductLine" },
                         { title: "Engineer Name", data: "engr_name" },
@@ -390,7 +451,7 @@ $(document).ready(function () {
 
                 if (projectCategory === "sTraCert") {
                     columns = [
-                       
+
                         { title: "Activity Date", data: "ar_activityDate" },
                         { title: "Product Line", data: "ProductLine" },
                         { title: "Engineer Name", data: "engr_name" },
@@ -406,12 +467,12 @@ $(document).ready(function () {
 
                 if (projectCategory === "Compiled Reports") {
                     columns = [
-                       
+
                         { title: "Activity Date", data: "ar_activityDate" },
                         { title: "Project Name", data: "proj_name" },
                         { title: "Reference #", data: "ar_refNo" },
                         { title: "Engineer Name", data: "engr_name" },
-                        
+
                         { title: "Time Expected", data: "time_expected" },
                         { title: "Time Reported", data: "time_reported" },
                         { title: "Time Exited", data: "time_exited" },
@@ -488,7 +549,11 @@ $(document).ready(function () {
             },
             error: function (xhr, status, error) {
                 console.error('Error:', xhr.responseText);
+
+                // Hide loading animation on error
+                $('#loading').hide();
             }
         });
     });
 });
+
