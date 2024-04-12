@@ -2,7 +2,7 @@
 
 $(document).ready(function () {
 
-
+   ///////////////////////// Auto-Populate Engineeer Dropdown //////////////////////////////
     function setEngineerName(clickedRow = null) {
         var EngrNameValue;
         if (clickedRow) {
@@ -23,7 +23,7 @@ $(document).ready(function () {
             engineersDropdown.trigger('change'); // Update the Select2 dropdown
         }
     }
-
+   ///////////////////////// Auto-Populate Time Reported Dropdown //////////////////////////////
     function setTimeReported(clickedRow = null) {
 
         var time_reportedvalue;
@@ -43,6 +43,29 @@ $(document).ready(function () {
                 time_reported_dropdown.append(new Option(value.trim(), value.trim(), true, true));
             });
             time_reported_dropdown.trigger('change'); // Update the Select2 dropdown
+        }
+        
+    }
+   ///////////////////////// Auto-Populate Time Exited Dropdown //////////////////////////////
+    function setTimeExited(clickedRow = null) {
+
+        var time_exited;
+        if (clickedRow) {
+            // If a row is clicked in the DataTable
+            time_exited = $(clickedRow).find('td').eq(4).text();
+        } else {
+            // Default to modal's context if no row is clicked
+            time_exited = $('#exampleModal').find('td').eq(4).text();
+        }
+    
+        if (time_exited) {
+            var exitedtime = time_exited.split(',');
+            var time_exited_dropdown = $('#time_exited');
+            time_exited_dropdown.empty(); // Clear existing options
+            exitedtime.forEach(function(value) {
+                time_exited_dropdown.append(new Option(value.trim(), value.trim(), true, true));
+            });
+            time_exited_dropdown.trigger('change'); // Update the Select2 dropdown
         }
         
     }
@@ -93,22 +116,7 @@ $(document).ready(function () {
 
         setEngineerName(this);
         setTimeReported(this);
-
-         ///////////////////////// Auto-Populate Time Reported Dropdown //////////////////////////////
-    
-        var time_reportedvalue = $(this).find('td').eq(3).text();
-        var time_reported_dropdown = $('#time_reported');
-        // Remove existing options (if any)
-        time_reported_dropdown.empty();
-        var reportedtime = time_reportedvalue.split(',');
-        reportedtime.forEach(function(value) {
-            time_reported_dropdown.append(new Option(value.trim(), value.trim(), true, true));
-               });
-        // Trigger change event to update Select2 dropdown
-        time_reported_dropdown.trigger('change');
-        $("#time_reported").val(time_reportedvalue);
-
-
+        setTimeExited(this);
 
         //////////////////////////////////// Get Project Name and Type ////////////////////////
         $.ajaxSetup({
@@ -210,18 +218,10 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         ///////////////////////////// Skills Development //////////////////////////
-        if (category === 'Skills Development' && (status === 'Pending' || status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
+        if ((category === 'Skills Development' || category === 'Others') && (status === 'Pending' || status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
             document.getElementById('quick_addActivity1').style.display = '';
             document.getElementById('Act_summary_report').style.display = '';
             attachmentSection.style.display = '';
-        }
-
-        ///////////////////////////// Others //////////////////////////
-        if (category === 'Others' && (status === 'Pending' || status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
-            document.getElementById('quick_addActivity1').style.display = '';
-            document.getElementById('Act_summary_report').style.display = '';
-            attachmentSection.style.display = '';
-
         }
     }
 
@@ -231,21 +231,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
-
-
-// function setEngineerName() {
-//     var EngrNameValue = $('#exampleModal').find('td').eq(2).text();
-//     if (EngrNameValue) {
-//         var engineerName = EngrNameValue.split(',');
-//         var engineersDropdown = $('#Engineer');
-//         // Remove existing options
-//         engineersDropdown.empty();
-//         engineerName.forEach(function(value) {
-//             engineersDropdown.append(new Option(value.trim(), value.trim(), true, true));
-//         });
-//         engineersDropdown.trigger('change');
-//     }
-// }
 
 
 
