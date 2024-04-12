@@ -1,22 +1,25 @@
-
 :root {
     --base-color: #FEFEFF;
     --accent-color: #D3E4E0;
 }
 
 textarea#Act_Done {
-    line-height: 0.5; /* Adjust this value as needed */
+    line-height: 0.5;
+    /* Adjust this value as needed */
     height: 200px;
 }
 
 #filterContainer {
     display: flex;
-    align-items: center; /* Align items vertically centered */
+    align-items: center;
+    /* Align items vertically centered */
 }
 
 #loading {
-    margin-left: 10px; /* Add margin between filter button and loading animation */
+    margin-left: 10px;
+    /* Add margin between filter button and loading animation */
 }
+
 
 
 /* BODY */
@@ -36,14 +39,14 @@ body {
     align-items: center;
 }
 
-/* TEXT */ 
+/* TEXT */
 .text-center {
     text-align: center;
 }
 
-.title{
-    margin-top:1.5rem;
-    text-align:center;
+.title {
+    margin-top: 1.5rem;
+    text-align: center;
     font-weight: bold;
 }
 
@@ -62,7 +65,8 @@ body {
 
 /* Apply styles to the dropdown items when hovered */
 .dropdown-item:hover {
-    background-color: #f8f9fa; /* Change to desired hover background color */
+    background-color: #f8f9fa;
+    /* Change to desired hover background color */
 }
 
 /* NAV */
@@ -70,18 +74,21 @@ body {
 .navbar {
     background-color: var(--accent-color);
     width: 100%;
-    position: relative; /* Ensure indicator positioning relative to navbar */
+    position: relative;
+    /* Ensure indicator positioning relative to navbar */
 }
 
-.navbar-brand{
-  margin-left: 2%;
-  margin-right: 3%;
-  font-size: 24px;
+.navbar-brand {
+    margin-left: 2%;
+    margin-right: 3%;
+    font-size: 24px;
 }
+
 .navbar-nav {
     gap: 2rem;
 }
-.nav-link{
+
+.nav-link {
     position: relative;
     border-radius: 5px;
 }
@@ -93,8 +100,8 @@ body {
     height: 2px;
     background-color: #535353;
     transition: transform 0.3s ease;
-  }
-  
+}
+
 /* Animated hover effect */
 .nav-item .nav-link::after {
     content: '';
@@ -110,12 +117,14 @@ body {
 
 .nav-item:hover .nav-link::after,
 .nav-item.dropdown.show .nav-link::after {
-    width: calc(100% - 20px); /* Adjust as needed */
+    width: calc(100% - 20px);
+    /* Adjust as needed */
 }
 
 
 .nav-link.active {
-    background-color: #ffffff; /* Change to desired active background color */
+    background-color: #ffffff;
+    /* Change to desired active background color */
 }
 
 .navbar-expand-sm .navbar-nav .account-btn .nav-link {
@@ -132,11 +141,13 @@ body {
 }
 
 /* Navigation position*/
-.navbar-expand-sm .navbar-nav .dropdown-menu{
+.navbar-expand-sm .navbar-nav .dropdown-menu {
     position: absolute;
-    left: 0; /* Adjust as needed */
-    z-index: 999; /* Ensure dropdown is above other elements */
-    
+    left: 0;
+    /* Adjust as needed */
+    z-index: 999;
+    /* Ensure dropdown is above other elements */
+
 }
 
 /* Current User dropdown layout*/
@@ -146,7 +157,7 @@ body {
 }
 
 /* navigation left side dropdowns */
-.sub-menu { 
+.sub-menu {
     right: auto;
     left: 0;
 }
@@ -161,12 +172,12 @@ div.dataTables_wrapper div.dataTables_length select {
     margin-bottom: 100px;
 } */
 
-.footer{
+.footer {
     position: relative;
     min-height: 75px;
 }
 
-.fixed-bottom{
+.fixed-bottom {
     position: fixed;
     bottom: 0;
     inset-inline: 0;
@@ -223,4 +234,16 @@ table.table-for-print {
     @page {
         size: landscape;
     }
+}
+
+/* Display Form CSS in Modal */
+
+.lower-buttons {
+    margin-top: 10px; 
+}
+
+.Reports {
+    text-align: right;
+    margin-top: 5px;
+    margin-right: 20px;
 }
