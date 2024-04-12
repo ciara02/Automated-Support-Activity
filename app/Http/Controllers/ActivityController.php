@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\tbl_actionPlan;
 use Illuminate\Http\Request;
 use App\Models\tbl_engineers;
 use App\Models\tbl_project_type_list;
@@ -449,6 +450,10 @@ class ActivityController extends Controller
             //agreements
             'agreements_Input'=>'nullable',
 
+            //actionPlan
+            'starting_date' =>'nullable',
+            'details_input' =>'nullable',
+            'owner_input' =>'nullable',
         ]);
         
         $productLines = $request->input('productLines');
@@ -457,6 +462,9 @@ class ActivityController extends Controller
         $prod_engr_name = $request->input('prod_engineers_Input');
         $participants = $request->input('participant_Input');
         $position = $request->input('position_Input');
+        $starting_Date = $request->input('starting_date');
+        $details = $request->input('details_input');
+        $owner = $request->input('owner_input');
         
 
                 
@@ -500,10 +508,16 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_custRequirements = isset($validatedData['cust_requirements_Input']) ? $validatedData['cust_requirements_Input'] : null;
 
              //Act Done
-            $tbl_activityCreate->ar_custRequirements = isset($validatedData['activity_done_Input']) ? $validatedData['activity_done_Input'] : null;
+            $tbl_activityCreate->ar_activityDone = isset($validatedData['activity_done_Input']) ? $validatedData['activity_done_Input'] : null;
 
             //agreements
-            $tbl_activityCreate->ar_custRequirements = isset($validatedData['agreements_Input']) ? $validatedData['agreements_Input'] : null;
+            $tbl_activityCreate->ar_agreements = isset($validatedData['agreements_Input']) ? $validatedData['agreements_Input'] : null;
+
+             //Action Plan
+             $tbl_activityCreate->ar_targetDate = json_encode($starting_Date); // Storing as JSON for simplicity
+             $tbl_activityCreate->ar_details = json_encode($details); 
+             $tbl_activityCreate->ar_owner = json_encode($owner); 
+
        
             // $tbl_activityCreate->save();
 
@@ -548,7 +562,7 @@ class ActivityController extends Controller
             
             }
 
-            //participants poaition
+            //participants position
             if (is_array($participants) && is_array($position) && count($participants) === count($position)) {
                 // Iterate over the array of participants and positions
                 for ($i = 0; $i < count($participants); $i++) {
@@ -558,6 +572,19 @@ class ActivityController extends Controller
                     $participantId->position = $position[$i]; // Assuming you have a field to store the participant's position
                     $participantId->save();
                 }
+            }
+    
+                //Action Plan
+                if (is_array($starting_Date) && is_array($details) && is_array($owner) && count($starting_Date) === count($details) && count($details) === count($owner)) {
+                    // Iterate over the array of starting dates, details, and owners
+                    for ($i = 0; $i < count($starting_Date); $i++) {
+                        $actionPlan = new tbl_actionPlan();
+                        $actionPlan->ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                        $actionPlan->PlanTargetDate = $starting_Date[$i]; // Assuming you have a field to store the starting date
+                        $actionPlan->PlanDetails = $details[$i]; // Assuming you have a field to store the details
+                        $actionPlan->PlanOwner = $owner[$i]; // Assuming you have a field to store the owner
+                        $actionPlan->save();
+                    }
             }
 
             dd($request->all());

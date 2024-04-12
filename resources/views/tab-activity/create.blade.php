@@ -416,8 +416,8 @@
                             <div class="participant-container mb-3">
                                 <label for="validationServer12" class="form-label">Starting Date:</label>
                                 <div class="input-group">
-                                    <input type="text" class="form-control email-input"
-                                        placeholder="Enter Starting Date" value="" >
+                                    <input type="date" class="form-control email-input"
+                                        placeholder="Enter Starting Date" value="" name="starting_date[]" >
                                 </div>
                             </div>
                         </div>
@@ -426,7 +426,7 @@
                             <div class="position-container mb-3">
                                 <label for="validationServer12" class="form-label">Details:</label>
                                 <div class="input-group">
-                                    <input type="text" class="form-control email-input" placeholder="Enter Details"
+                                    <input type="text" class="form-control email-input" placeholder="Enter Details" name="details_input[]"
                                         value="" >
                                 </div>
                             </div>
@@ -436,7 +436,7 @@
                             <div class="position-container mb-3">
                                 <label for="validationServer12" class="form-label">Owner:</label>
                                 <div class="input-group">
-                                    <input type="text" class="form-control email-input" placeholder="Enter Owner"
+                                    <input type="text" class="form-control email-input" placeholder="Enter Owner" name="owner_input[]"
                                         value="" >
                                 </div>
                             </div>
