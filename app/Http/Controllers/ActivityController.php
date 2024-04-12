@@ -403,10 +403,11 @@ class ActivityController extends Controller
         $productLines = $request->input('productLines');
         $productCodes = $request->input('productCodes');
         $engr_name = $request->input('engineers_Input');
+        
 
                 
             $tbl_activityCreate = new tbl_activityReport();
-            
+
             // activity details    
             $tbl_activityCreate->ar_activity = $validatedData['activityForm_Input'] ;
             $tbl_activityCreate->ar_requester = $validatedData['requester_Input'] ;

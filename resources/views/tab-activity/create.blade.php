@@ -239,12 +239,12 @@
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="validationServer04" class="form-label">Program:</label>
-                            <select class="form-select" id="validationServer04" name="program_Input"
-                                aria-describedby="validationServer04Feedback" >
+                            <label for="program_Input" class="form-label">Program:</label>
+                            <select class="form-select" id="program_Input" name="program_Input"
+                                aria-describedby="program_Input" >
                                 <option selected disabled value="">Choose</option>
-                                <option>4</option>
-                                <option>2</option>
+                                <option value="2">VSTECS Experience Center</option>
+                                <option value="4">None</option>
                             </select>
                         </div>
 
