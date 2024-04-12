@@ -208,48 +208,6 @@ class ActivityController extends Controller
         return view('tab-activity.print', compact('act_report'));
     }
    
-    public function print(Request $request)
-    {
-        $dateFrom = $request->input('dateFrom');
-        $dateTo = $request->input('dateTo');
-        $engineers = $request->input('engineers');
-
-        // Split the $engineers string into an array of individual names
-        $engineersArray = explode(',', $engineers);
-
-        $act_report = tbl_activityReport::with('act_reportEngr', 'timeFrom', 'timeTo', 'category', 'activitytype', 'prod_line', 'statustype')
-            ->select(
-                'ar_id',
-                'ar_activityType',
-                'ar_report',
-                'ar_activityDate',
-                'ar_refNo',
-                'ar_resellers',
-                'ar_activity',
-                'ar_endUser',
-                'ar_venue',
-            );
-
-        // Filter by engineers if provided
-        if (!empty($engineersArray) && $engineersArray[0] !== "null") {
-            $act_report = $act_report->whereHas('act_reportEngr', function ($query) use ($engineersArray) {
-                $query->whereIn('engr_name', $engineersArray);
-            });
-        }
-
-        // Filter by date range if provided
-        if ($dateFrom !== "null" && $dateTo !== "null") {
-            $dateFrom = Carbon::parse($dateFrom)->startOfDay();
-            $dateTo = Carbon::parse($dateTo)->endOfDay();
-            $act_report = $act_report->whereBetween('ar_activityDate', [$dateFrom, $dateTo]);
-        }
-
-        // Retrieve the filtered results
-        $act_report = $act_report->get();
-
-        return view('tab-activity.print', compact('act_report'));
-    }
-
     //------------------------------ ACTIVITY COMPLETION ACCEPTANCE -------------------------------------
 
     public function ActCompletionAcceptanceIndex()
