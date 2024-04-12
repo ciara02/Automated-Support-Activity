@@ -328,7 +328,7 @@
                             <div class="participant-container mb-3">
                                 <label for="validationServer12" class="form-label">Participant:</label>
                                 <div class="input-group">
-                                    <input type="text" class="form-control email-input" id="participant" name="participant_Input"
+                                    <input type="text" class="form-control email-input" id="participant" name="participant_Input[]"
                                         placeholder="Enter Participant" value="" >
                                 </div>
                             </div>
@@ -338,7 +338,7 @@
                             <div class="position-container mb-3">
                                 <label for="validationServer12" class="form-label">Position:</label>
                                 <div class="input-group">
-                                    <input type="text" class="form-control email-input" placeholder="Enter Position" id="position" name="position_Input"
+                                    <input type="text" class="form-control email-input" placeholder="Enter Position" id="position" name="position_Input[]"
                                         value="" >
                                 </div>
                             </div>

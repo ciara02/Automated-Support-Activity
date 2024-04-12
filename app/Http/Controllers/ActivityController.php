@@ -12,7 +12,7 @@ use App\Models\tbl_productLine;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Validator;
 use App\Models\tbl_activityType_list;
-
+use App\Models\tbl_participants;
 use Carbon\Carbon;
 
 
@@ -435,12 +435,18 @@ class ActivityController extends Controller
             'time_reported_Input' => 'nullable',
             'time_exited_Input' => 'nullable',
             'venue_Input' => 'nullable',
+
+            //participants/position
+            'participant_Input' => 'nullable',
+            'position_Input' => 'nullable',
         ]);
         
         $productLines = $request->input('productLines');
         $productCodes = $request->input('productCodes');
         $engr_name = $request->input('engineers_Input');
         $prod_engr_name = $request->input('prod_engineers_Input');
+        $participants = $request->input('participant_Input');
+        $position = $request->input('position_Input');
         
 
                 
@@ -476,8 +482,12 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_venue = isset($validatedData['venue_Input']) ? $validatedData['venue_Input'] : null;
             $tbl_activityCreate->prod_engr_name;
 
+            //Participants/positions
+            $tbl_activityCreate->ar_productLine = json_encode($participants); // Storing as JSON for simplicity
+            $tbl_activityCreate->ar_productCode = json_encode($position); 
+
        
-            // $tbl_activityCreate->save();
+            $tbl_activityCreate->save();
 
               // Assuming you have multiple engineers, and they are sent as an array
                     // Check if the input is an array
@@ -520,7 +530,19 @@ class ActivityController extends Controller
             
             }
 
-            dd($request->all());
+            //participants poaition
+            if (is_array($participants) && is_array($position) && count($participants) === count($position)) {
+                // Iterate over the array of participants and positions
+                for ($i = 0; $i < count($participants); $i++) {
+                    $participantId = new tbl_participants();
+                    $participantId->ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                    $participantId->participant = $participants[$i]; // Assuming you have a field to store the participant's id or name
+                    $participantId->position = $position[$i]; // Assuming you have a field to store the participant's position
+                    $participantId->save();
+                }
+            }
+
+            // dd($request->all());
             return redirect()->route('tab-activity.create')->with('success', 'New activity created successfully');
         } catch (\Exception $e) {
             // Handle exceptions, you may want to log or display an error message
