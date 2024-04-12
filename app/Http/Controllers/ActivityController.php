@@ -490,8 +490,11 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_productLine = json_encode($participants); // Storing as JSON for simplicity
             $tbl_activityCreate->ar_productCode = json_encode($position); 
 
-            //Customer Requirements
+           //Customer Requirements
             $tbl_activityCreate->ar_custRequirements = isset($validatedData['cust_requirements_Input']) ? $validatedData['cust_requirements_Input'] : null;
+
+             //Act Done
+            $tbl_activityCreate->ar_custRequirements = isset($validatedData['activity_done_Input']) ? $validatedData['activity_done_Input'] : null;
        
             // $tbl_activityCreate->save();
 

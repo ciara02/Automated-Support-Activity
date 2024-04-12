@@ -379,8 +379,8 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="form-group">
-                            <label for="exampleFormControlTextarea1"> Enter Activity:</label>
-                            <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                            <label for="activity_done"> Enter Activity:</label>
+                            <textarea class="form-control" id="activity_done" rows="3" name="activity_done_Input"></textarea> 
                         </div>
                     </div>
                 </div>
