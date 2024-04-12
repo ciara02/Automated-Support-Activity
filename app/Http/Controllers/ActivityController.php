@@ -439,6 +439,10 @@ class ActivityController extends Controller
             //participants/position
             'participant_Input' => 'nullable',
             'position_Input' => 'nullable',
+
+            //Customer Requirements
+            'cust_requirements_Input'=> 'nullable',
+
         ]);
         
         $productLines = $request->input('productLines');
@@ -486,8 +490,10 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_productLine = json_encode($participants); // Storing as JSON for simplicity
             $tbl_activityCreate->ar_productCode = json_encode($position); 
 
+            //Customer Requirements
+            $tbl_activityCreate->ar_custRequirements = isset($validatedData['cust_requirements_Input']) ? $validatedData['cust_requirements_Input'] : null;
        
-            $tbl_activityCreate->save();
+            // $tbl_activityCreate->save();
 
               // Assuming you have multiple engineers, and they are sent as an array
                     // Check if the input is an array
@@ -542,7 +548,7 @@ class ActivityController extends Controller
                 }
             }
 
-            // dd($request->all());
+            dd($request->all());
             return redirect()->route('tab-activity.create')->with('success', 'New activity created successfully');
         } catch (\Exception $e) {
             // Handle exceptions, you may want to log or display an error message
