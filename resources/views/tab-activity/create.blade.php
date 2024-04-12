@@ -1,12 +1,23 @@
 @extends('layouts.base')
 @section('content')
     <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">
-   
+  <div class="mx-auto mt-3" style="width:90%">   
+    @if (session()->has('success'))
+    <div class="alert alert-success alert-dismissible">
+        {{ session()->get('success') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    @endif
+    </div>
+     
+    
+
+
 <!-- CSS -->
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-<form id="updateForm" method="POST" action="{{ route('tab-activity.store') }}" novalidate>
+<form id="updateForm" method="POST" action="{{ route('tab-activity.store') }}" >
     @csrf
-    
+
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-6 col-md-4 mb-3 mt-3">
@@ -119,7 +130,7 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="send_copy_to" class="form-label">Copy to:</label> 
-                            <select class="form-control" id="send_copy_to" name="send_copy_to" multiple="multiple" 
+                            <select class="form-control" id="send_copy_to" name="send_copy_toInput" multiple="multiple" 
                                 ></select>
                         </div>
 
@@ -457,6 +468,17 @@
     </div>
 
 </form>
+
+@if ($errors->any())
+<div class="alert alert-danger">
+    <ul>
+        @foreach ($errors->all() as $error)
+            <li>{{ $error }}</li>
+        @endforeach
+    </ul>
+</div>
+@endif
+
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
 

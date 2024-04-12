@@ -335,7 +335,6 @@ class ActivityController extends Controller
             'ref_Input' => 'required',
             'date_filed_Input' => 'nullable',
             'date_needed_Input' => 'nullable',
-            'send_copy_to' => 'nullable',
 
             'resellers_Input' => 'nullable',
             'resellers_contact_Input' => 'nullable',
@@ -351,12 +350,11 @@ class ActivityController extends Controller
             $tbl_activityCreate = new tbl_activityReport();
             $tbl_activityCreate->ar_requester = $validatedData['requester_Input'] ;
             $tbl_activityCreate->$engr_name ;
-            $tbl_activityCreate->ar_activity = $validatedData['activity_Input'] ;
             $tbl_activityCreate->ar_instruction = $validatedData['special_instruct_Input'] ;
             $tbl_activityCreate->ar_refNo = $validatedData['ref_Input'] ;
             $tbl_activityCreate->ar_date_filed = $validatedData['date_filed_Input'] ;
             $tbl_activityCreate->ar_date_needed = $validatedData['date_needed_Input'] ;
-            // $tbl_activityCreate->ar_sendCopyTo = $validatedData['send_copy_to'] ;
+            $tbl_activityCreate->ar_sendCopyTo = $request->input('send_copy_toInput') ;
 
             // contract
             $tbl_activityCreate->ar_resellers = $validatedData['resellers_Input'] ;
@@ -367,7 +365,7 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_endUser_loc = $validatedData['enduser_loc_Input'] ;
 
        
-            // $tbl_activityCreate->save();
+            $tbl_activityCreate->save();
 
               // Assuming you have multiple engineers, and they are sent as an array
                     // Check if the input is an array
@@ -389,10 +387,8 @@ class ActivityController extends Controller
                 $engineer->save();
               
             }
-
-            // dd($request->all());
     
-            return redirect()->route('tab-activity.create')->with('status', 'Record updated successfully');
+            return redirect()->route('tab-activity.create')->with('success', 'New activity created successfully');
         } catch (\Exception $e) {
             // Handle exceptions, you may want to log or display an error message
             dd($e->getMessage());
