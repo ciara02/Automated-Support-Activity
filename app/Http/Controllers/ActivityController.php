@@ -6,9 +6,8 @@ use Illuminate\Http\Request;
 use App\Models\tbl_engineers;
 use App\Models\tbl_project_type_list;
 use App\Models\tbl_time_list;
-use App\Models\tbl_activityAcceptance;
+use App\Models\tbl_prodEngineers;
 use App\Models\tbl_activityReport;
-use App\Models\tbl_productLine;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Validator;
 use Carbon\Carbon;
@@ -340,6 +339,7 @@ class ActivityController extends Controller
         $productLines = $request->input('productLines');
         $productCodes = $request->input('productCodes');
         $engr_name = $request->input('engineers_Input');
+        $prod_engr_name = $request->input('prod_engineers_Input');
         
 
                 
@@ -373,6 +373,7 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_activityType = isset($validatedData['act_type_Input']) ? $validatedData['act_type_Input'] : null; 
             $tbl_activityCreate->ar_program = isset($validatedData['program_Input']) ? $validatedData['program_Input'] : null;
             $tbl_activityCreate->ar_venue = isset($validatedData['venue_Input']) ? $validatedData['venue_Input'] : null;
+            $tbl_activityCreate->prod_engr_name;
 
        
             // $tbl_activityCreate->save();
@@ -396,6 +397,26 @@ class ActivityController extends Controller
                 $engineer->engr_name = $engineerId; // Set the foreign key to the id of the newly created activity report
                 $engineer->save();
               
+            }
+
+             // Assuming you have multiple prod engineers, and they are sent as an array
+            // Check if the input is an array
+              if (is_array($prod_engr_name)) {
+             // Iterate over the array of engineers
+            foreach ($prod_engr_name as $prodengineerId) {
+                    $prod_engineer = new tbl_prodEngineers();
+                    $prod_engineer->prodEngr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                    $prod_engineer->prodEngr_name = $prodengineerId; // Assuming you have a field to store the engineer's id or name
+                    $prod_engineer->save();
+                    
+                }
+            } else {
+                // If it's not an array (i.e., there's only one engineer selected)
+                $prod_engineer = new tbl_prodEngineers();
+                $prod_engineer->prodEngr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                $prod_engineer->prodEngr_name = $prod_engr_name ; // Set the foreign key to the id of the newly created activity report
+                $prod_engineer->save();
+            
             }
 
             dd($request->all());

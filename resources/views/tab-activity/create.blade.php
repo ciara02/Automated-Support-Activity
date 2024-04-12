@@ -113,7 +113,7 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="engineers" class="form-label">Product Engineers Only:</label>
-                            <select class="form-control" id="engineers" multiple="multiple" name="engineers_Input"
+                            <select class="form-control" id="prod_engineers" multiple="multiple" name="prod_engineers_Input"
                                 ></select>
                         </div>
 
@@ -297,12 +297,9 @@
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                            <label for="validationServer04" class="form-label">Engineer:</label>
+                            <label for="engineer" class="form-label">Engineer:</label>
                             <select class="form-select" id="engineer" name="engineer_Input"
-                                aria-describedby="validationServer04Feedback" >
-                                <option selected disabled value="">Choose</option>
-                                <option>1</option>
-                                <option>2</option>
+                                aria-describedby="engineer" >
                             </select>
                         </div>
 
