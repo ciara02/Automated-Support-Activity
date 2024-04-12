@@ -18,6 +18,12 @@ class tbl_activityReport extends Model
         'ar_activity',
         'ar_instruction',
         'ar_sendCopyTo',
+        'ar_resellers',
+        'ar_resellers_contact',
+        'ar_resellers_phoneEmail',
+        'ar_endUser',
+        'ar_endUser_contact',
+        'ar_endUser_loc',
     ];
     protected $table = 'tbl_activityReport';
     protected $primaryKey = 'ar_id';

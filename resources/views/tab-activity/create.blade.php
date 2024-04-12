@@ -4,7 +4,7 @@
    
 <!-- CSS -->
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-<form id="updateForm" method="POST" action="{{ route('tab-activity.store') }}">
+<form id="updateForm" method="POST" action="{{ route('tab-activity.store') }}" novalidate>
     @csrf
     
     <div class="container">
@@ -184,13 +184,13 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">End User Email:</label>
-                            <input type="text" class="form-control" id="validationServer12" placeholder="" name="enduser_email_Input
+                            <input type="text" class="form-control" id="validationServer12" placeholder="" name="enduser_email_Input"
                                 value="" >
                         </div>
 
                         <div class="col-md-12 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">End User Location:</label>
-                            <input type="text" class="form-control" id="validationServer12" placeholder="" name="enduser_loc_Input
+                            <input type="text" class="form-control" id="validationServer12" placeholder="" name="enduser_loc_Input"
                                 value="" >
                         </div>
 

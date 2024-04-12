@@ -332,13 +332,21 @@ class ActivityController extends Controller
             'requester_Input'=> 'nullable',
             'activity_Input'=> 'nullable',
             'special_instruct_Input' => 'nullable',
-            'ref_Input' => 'nullable',
+            'ref_Input' => 'required',
             'date_filed_Input' => 'nullable',
             'date_needed_Input' => 'nullable',
-            'send_copy_to' => 'nullable'
+            'send_copy_to' => 'nullable',
+
+            'resellers_Input' => 'nullable',
+            'resellers_contact_Input' => 'nullable',
+            'enduser_Input' => 'nullable',
+            'enduser_contact_Input' => 'nullable',
+            'enduser_email_Input' => 'nullable',
+            'enduser_loc_Input' => 'nullable',
  
         ]);
         
+        // activity details
             $engr_name = $request->input('engineers_Input');
             $tbl_activityCreate = new tbl_activityReport();
             $tbl_activityCreate->ar_requester = $validatedData['requester_Input'] ;
@@ -348,10 +356,18 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_refNo = $validatedData['ref_Input'] ;
             $tbl_activityCreate->ar_date_filed = $validatedData['date_filed_Input'] ;
             $tbl_activityCreate->ar_date_needed = $validatedData['date_needed_Input'] ;
-            $tbl_activityCreate->ar_sendCopyTo = $validatedData['send_copy_to'] ;
+            // $tbl_activityCreate->ar_sendCopyTo = $validatedData['send_copy_to'] ;
+
+            // contract
+            $tbl_activityCreate->ar_resellers = $validatedData['resellers_Input'] ;
+            $tbl_activityCreate->ar_resellers_contact = $validatedData['resellers_contact_Input'] ;
+            $tbl_activityCreate->ar_endUser = $validatedData['enduser_Input'] ;
+            $tbl_activityCreate->ar_endUser_contact = $validatedData['enduser_contact_Input'] ;
+            $tbl_activityCreate->ar_endUser_phoneEmail = $validatedData['enduser_email_Input'] ;
+            $tbl_activityCreate->ar_endUser_loc = $validatedData['enduser_loc_Input'] ;
 
        
-            $tbl_activityCreate->save();
+            // $tbl_activityCreate->save();
 
               // Assuming you have multiple engineers, and they are sent as an array
                     // Check if the input is an array
