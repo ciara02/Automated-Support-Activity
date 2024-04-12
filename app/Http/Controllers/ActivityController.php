@@ -443,6 +443,12 @@ class ActivityController extends Controller
             //Customer Requirements
             'cust_requirements_Input'=> 'nullable',
 
+            //Activity Done
+            'activity_done_Input'=> 'nullable',
+
+            //agreements
+            'agreements_Input'=>'nullable',
+
         ]);
         
         $productLines = $request->input('productLines');
@@ -495,6 +501,9 @@ class ActivityController extends Controller
 
              //Act Done
             $tbl_activityCreate->ar_custRequirements = isset($validatedData['activity_done_Input']) ? $validatedData['activity_done_Input'] : null;
+
+            //agreements
+            $tbl_activityCreate->ar_custRequirements = isset($validatedData['agreements_Input']) ? $validatedData['agreements_Input'] : null;
        
             // $tbl_activityCreate->save();
 
