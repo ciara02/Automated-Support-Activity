@@ -8,6 +8,7 @@ use App\Models\tbl_engineers;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
+
 class ReportController extends Controller
 {
 
@@ -369,6 +370,42 @@ class ReportController extends Controller
 
             if (!empty($startDate) && !empty($endDate)) {
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
+            }
+        } elseif ($projectCategory == 'Maintain Projects') {
+            $DigiknowEngr = tbl_project_list::leftjoin('tbl_business_unit as BU', 'tbl_project_list.business_unit_id', '=', 'BU.id')
+                ->leftjoin('tbl_payment as payment', 'tbl_project_list.id', '=', 'payment.project_id')
+                ->leftjoin('tbl_projectSignoff as Projsignoff', 'tbl_project_list.id', '=', 'Projsignoff.project_id')
+                ->leftjoin('tbl_projectMember as ProjMember', 'tbl_project_list.id', '=', 'ProjMember.project_id')
+                ->select(
+                    'proj_code',
+                    'proj_name',
+                    'created_date',
+                    'BU.business_unit as BusinessUnit',
+                    'product_line',
+                    'service_category',
+                    'original_receipt',
+                    'inv',
+                    'mbs',
+                    'po_number',
+                    'so_number',
+                    'ft_number',
+                    'proj_startDate',
+                    'proj_endDate',
+                    'proj_amount',
+                    'tbl_project_list.status as ProjListStatus',
+                    'reseller',
+                    'endUser',
+                    'manday',
+                    'payment.payment_status as Payment',
+                    'Projsignoff.status as SignoffStatus',
+                    'ProjMember.eng_name as Engineers',
+                    'special_instruction',
+                    'ProjMember.project_id as ProjId'
+                );
+
+            if (!empty($startDate) && !empty($endDate)) {
+
+                $DigiknowEngr = $DigiknowEngr->whereBetween('proj_startDate', [$startDate, $endDate]);
             }
         }
 

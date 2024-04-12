@@ -458,6 +458,7 @@
                                 <td>{{ $project->proj_name }}</td>
                                 <td>{{ $project->created_date }}</td>
                                 <td>{{ optional($project->businessUnit)->business_unit }}</td>
+                                
                                 <td>{{ $project->product_line }}</td>
                                 <td>{{ $project->service_category }}</td>
                                 <td>{{ $project->original_receipt }}</td>
@@ -468,6 +469,7 @@
                                 <td>{{ $project->ft_number }}</td>
                                 <td>{{ $project->proj_startDate }}</td>
                                 <td>{{ $project->proj_endDate }}</td>
+
                                 <td>{{ number_format($project->proj_amount, 2) }}</td>
                                 <td>{{ $project->status }}</td>
                                 <td>{{ $project->reseller }}</td>
