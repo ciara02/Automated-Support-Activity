@@ -111,8 +111,6 @@ $(document).ready(function () {
                 }
             }
         });
-
-        // setEngineerName();
     });
 });
 
@@ -145,9 +143,6 @@ $(document).ready(function () {
                 }
             }
         });
-
-        // setTimeReported();
-
     });
 });
 
@@ -180,9 +175,10 @@ $(document).ready(function () {
                 }
             }
         });
-
-        // setTimeReported();
-
     });
 });
+
+
+
+
 

@@ -118,8 +118,8 @@
                                     </div>
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">Activity Type:</label>
-                                        <input type="text" class="form-control" id="validationServer10"
+                                        <label for="Act_Report_Activity_Type" class="form-label">Activity Type:</label>
+                                        <input type="text" class="form-control" id="Act_Report_Activity_Type"
                                             value="" required readonly>
                                     </div>
 

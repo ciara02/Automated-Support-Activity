@@ -155,20 +155,12 @@
                                         value="" readonly required>
                                 </div>
 
-                                <div class="col-md-4 d-flex align-items-center gap-2">
+                                <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                                     <label for="Activity_Type" class="form-label">Activity Type:</label>
-                                    <select class="form-select" id="Activity_Type"
-                                        aria-describedby="Activity_Type" required>
-                                        <option selected disabled value="">Choose</option>
-                                    </select>
+                                    <select class="form-control" id="Activity_Type" value="" required> </select>
+                                        <!-- Options will be dynamically populated -->
                                 </div>
 
-                                <div class="col-md-4 d-flex align-items-center gap-2">
-                                    <label for="Activity_Type" class="form-label">Activity Type:</label>
-                                    <select class="form-select" id="Activity_Type" aria-describedby="Activity_Type" required>
-                                        <option selected disabled value="">Choose</option>
-                                    </select>
-                                </div>
 
                                 <div class="col-md-4 d-flex align-items-center gap-2">
                                     <label for="validationServer04" class="form-label">Program:</label>
@@ -182,9 +174,8 @@
 
                                 <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                                     <label for="product_line" class="form-label">Product Line:</label>
-                                    <select class="form-control" id="product_line" value="" required>
+                                    <select class="form-control" id="product_line" value="" required> </select>
                                         <!-- Options will be dynamically populated -->
-                                    </select>
                                 </div>
 
                                 <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
@@ -383,7 +374,6 @@
                                 <small class="text">Note: The file should be less than 10MB.</small>
                         </div>
                     </div>
-        
                         <div class="d-flex justify-content-center gap-2 custom-position">
                         <button type="button" class="btn btn-primary">Edit</button>
                         <button type="button" class="btn btn-warning">Forward</button>
