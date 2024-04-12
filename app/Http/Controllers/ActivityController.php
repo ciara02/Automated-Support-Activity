@@ -6,10 +6,8 @@ use Illuminate\Http\Request;
 use App\Models\tbl_engineers;
 use App\Models\tbl_project_type_list;
 use App\Models\tbl_time_list;
-use App\Models\tbl_activityAcceptance;
 use App\Models\tbl_activityReport;
-use Illuminate\Database\QueryException;
-use Illuminate\Support\Facades\Validator;
+
 use Carbon\Carbon;
 
 
@@ -306,4 +304,19 @@ class ActivityController extends Controller
         $reports = $this->fetchReports($request);
         return view('tab-activity.act-completion-accept-print', compact('reports'));
     }
+
+    //////////// Activity Report Modal /////////////////////////
+    public function getProjName(Request $request){
+        $refNo = $request->refNo;
+    
+        $getProject = tbl_activityReport::leftJoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
+        ->leftJoin('tbl_project_type_list', 'tbl_project_list.proj_type_id', '=', 'tbl_project_type_list.id')
+            ->select('proj_name','name')
+    
+            ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+            ->first();
+    
+            return response()->json(['projectName' => $getProject->proj_name ?? '', 'projectTypeName' => $getProject->name ?? '']);
+    }
+    
 }

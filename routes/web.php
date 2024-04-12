@@ -34,6 +34,7 @@ Route::get('/tab-activity/create-activity', [ActivityController::class, 'createA
 Route::get('/tab-activity/create-activity/getProjectName', [ActivityController::class, 'getProjectName'])->name('tab-activity.getProjectName');
 Route::get('/tab-activity/create-activity/getEngineers', [ActivityController::class, 'getEngineers']);
 Route::get('/tab-activity/create-activity/getTime', [ActivityController::class, 'getTime']);
+Route::get('/tab-activity/index/getProjName', [ActivityController::class, 'getProjName']);
 Route::get('tab-activity/print', [ActivityController::class, 'print']);
 
 // ACTIVITY COMPLETION ACCEPTANCE
