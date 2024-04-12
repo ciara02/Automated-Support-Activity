@@ -27,6 +27,9 @@ $(document).ready(function () {
 
     $('#searchMethod').submit(function (e) {
         e.preventDefault();
+ 
+        // Show loading animation
+        $('#loading').show();
 
         var formData = $(this).serialize();
 
@@ -36,6 +39,9 @@ $(document).ready(function () {
             data: formData,
             dataType: 'json',
             success: function (response) {
+                // Hide loading animation when request is complete
+                $('#loading').hide();
+
                 if (response.status === 'success') {
                     // Clear existing table rows
                     dataTable.clear();
@@ -81,6 +87,8 @@ $(document).ready(function () {
                 }
             },
             error: function (xhr, message, error) {
+                // Hide loading animation on error
+                $('#loading').hide();
                 console.error('Error:', error);
             }
         });

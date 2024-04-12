@@ -9,6 +9,16 @@ textarea#Act_Done {
     height: 200px;
 }
 
+#filterContainer {
+    display: flex;
+    align-items: center; /* Align items vertically centered */
+}
+
+#loading {
+    margin-left: 10px; /* Add margin between filter button and loading animation */
+}
+
+
 /* BODY */
 body {
     font-family: Verdana, sans-serif;
