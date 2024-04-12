@@ -86,7 +86,7 @@ $(document).ready(function () {
   // Initialize Select2 for the engineers dropdown
   $('.get_time').select2({
       width: '100%',
-      multiple: true,
+      multiple: false,
       // minimumInputLength: 1, // Minimum characters to start searching
       tags: false, // Allow custom values not available in the dropdown
       ajax: {
@@ -98,16 +98,11 @@ $(document).ready(function () {
                   term: params.term, // Pass the search term to the server
               };
           },
-          processResults: function (data) {
-              return {
-                  results: $.map(data.data, function (item) {
-                      return {
-                          id: item,
-                          text: item
-                      };
-                  })
-              };
-          }
+          processResults: function (response) {
+            return {
+                results: response.data
+            };
+        }
       },
 
   });

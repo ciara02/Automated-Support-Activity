@@ -144,24 +144,22 @@ class ActivityController extends Controller
     public function getTime(Request $request)
     {
         $term = $request->input('term');
-
-        $get_time = tbl_time_list::where('key_time', 'like', "%$term%")
+    
+        $timeData = tbl_time_list::where('key_time', 'like', "%$term%")
             ->orderBy('key_id')
-            ->pluck('key_time');
-
-        return response()->json(['data' => $get_time]);
+            ->get(['key_id', 'key_time']); // Select both key_id and key_time
+    
+        // Map the data to the format expected by Select2
+        $formattedData = $timeData->map(function ($time) {
+            return [
+                'id' => $time->key_id,
+                'text' => $time->key_time
+            ];
+        });
+    
+        return response()->json(['data' => $formattedData]);
     }
 
-    public function getProductline(Request $request)
-    {
-        $term = $request->input('term');
-
-        $get_time = tbl_time_list::where('key_time', 'like', "%$term%")
-            ->orderBy('key_id')
-            ->pluck('key_time');
-
-        return response()->json(['data' => $get_time]);
-    }
 
 
     //------------------------------ ACTIVITY COMPLETION ACCEPTANCE -------------------------------------
@@ -332,17 +330,28 @@ class ActivityController extends Controller
             'requester_Input'=> 'nullable',
             'activity_Input'=> 'nullable',
             'special_instruct_Input' => 'nullable',
-            'ref_Input' => 'required',
+            'reference_No' => 'nullable',
             'date_filed_Input' => 'nullable',
             'date_needed_Input' => 'nullable',
-
+            
+            //Contract Details
             'resellers_Input' => 'nullable',
             'resellers_contact_Input' => 'nullable',
             'enduser_Input' => 'nullable',
             'enduser_contact_Input' => 'nullable',
             'enduser_email_Input' => 'nullable',
             'enduser_loc_Input' => 'nullable',
- 
+
+            //Activity Summary Report
+            'act_date_Input' => 'nullable',
+            'act_type_Input' => 'nullable',
+            'program_Input' => 'nullable',
+            'prod_Line_Input'  => 'nullable',
+            // 'prod_code_Input' => 'nullable',
+            'time_expected_Input' => 'nullable',
+            'time_reported_Input' => 'nullable',
+            'time_exited_Input' => 'nullable',
+            'venue_Input' => 'nullable',
         ]);
         
         // activity details
@@ -351,21 +360,32 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_requester = $validatedData['requester_Input'] ;
             $tbl_activityCreate->$engr_name ;
             $tbl_activityCreate->ar_instruction = $validatedData['special_instruct_Input'] ;
-            $tbl_activityCreate->ar_refNo = $validatedData['ref_Input'] ;
+            $tbl_activityCreate->ar_refNo = $validatedData['reference_No'] ;
             $tbl_activityCreate->ar_date_filed = $validatedData['date_filed_Input'] ;
             $tbl_activityCreate->ar_date_needed = $validatedData['date_needed_Input'] ;
             $tbl_activityCreate->ar_sendCopyTo = $request->input('send_copy_toInput') ;
 
             // contract
-            $tbl_activityCreate->ar_resellers = $validatedData['resellers_Input'] ;
-            $tbl_activityCreate->ar_resellers_contact = $validatedData['resellers_contact_Input'] ;
-            $tbl_activityCreate->ar_endUser = $validatedData['enduser_Input'] ;
-            $tbl_activityCreate->ar_endUser_contact = $validatedData['enduser_contact_Input'] ;
-            $tbl_activityCreate->ar_endUser_phoneEmail = $validatedData['enduser_email_Input'] ;
-            $tbl_activityCreate->ar_endUser_loc = $validatedData['enduser_loc_Input'] ;
+            $tbl_activityCreate->ar_resellers = isset($validatedData['resellers_Input']) ? $validatedData['resellers_Input'] : null;
+            $tbl_activityCreate->ar_resellers_contact = isset($validatedData['resellers_contact_Input']) ? $validatedData['resellers_contact_Input'] : null;
+            $tbl_activityCreate->ar_endUser = isset($validatedData['enduser_Input']) ? $validatedData['enduser_Input'] : null;
+            $tbl_activityCreate->ar_endUser_contact = isset($validatedData['enduser_contact_Input']) ? $validatedData['enduser_contact_Input'] : null;
+            $tbl_activityCreate->ar_endUser_phoneEmail = isset($validatedData['enduser_email_Input']) ? $validatedData['enduser_email_Input'] : null;
+            $tbl_activityCreate->ar_endUser_loc = isset($validatedData['enduser_loc_Input']) ? $validatedData['enduser_loc_Input'] : null;            
+
+            //Activity Summary Report
+            $tbl_activityCreate->ar_activityDate = isset($validatedData['act_date_Input']) ? $validatedData['act_date_Input'] : null;
+            $tbl_activityCreate->ar_timeReported = isset($validatedData['time_reported_Input']) ? $validatedData['time_reported_Input'] : null;
+            $tbl_activityCreate->ar_timeExited = isset($validatedData['time_exited_Input']) ? $validatedData['time_exited_Input'] : null;
+            $tbl_activityCreate->ar_timeExpected = isset($validatedData['time_expected_Input']) ? $validatedData['time_expected_Input'] : null;
+            $tbl_activityCreate->ar_productLine = isset($validatedData['prod_Line_Input']) ? $validatedData['prod_Line_Input'] : null;
+            $tbl_activityCreate->ar_productCode = isset($validatedData['prod_code_Input']) ? $validatedData['prod_code_Input'] : null;
+            $tbl_activityCreate->ar_activityType = isset($validatedData['act_type_Input']) ? $validatedData['act_type_Input'] : null; 
+            $tbl_activityCreate->ar_program = isset($validatedData['program_Input']) ? $validatedData['program_Input'] : null;
+            $tbl_activityCreate->ar_venue = isset($validatedData['venue_Input']) ? $validatedData['venue_Input'] : null;
 
        
-            $tbl_activityCreate->save();
+            // $tbl_activityCreate->save();
 
               // Assuming you have multiple engineers, and they are sent as an array
                     // Check if the input is an array
@@ -387,7 +407,7 @@ class ActivityController extends Controller
                 $engineer->save();
               
             }
-    
+            dd($request->all());
             return redirect()->route('tab-activity.create')->with('success', 'New activity created successfully');
         } catch (\Exception $e) {
             // Handle exceptions, you may want to log or display an error message

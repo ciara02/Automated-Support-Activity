@@ -87,8 +87,9 @@
     <div class="container ">
         <form class="row g-3 mt-3">
 
-            <p style="text-align: right">ASA Reference Number: <span class="refno">{{ $asaNumber }}</span></p>
-
+            <p style="text-align: right">ASA Reference Number: <span class="refno" >{{ $asaNumber }}</span></p>
+            <input type="hidden" name="reference_No" value="{{ $asaNumber }}">
+            
             <div id="act_form">
                 <div class="col-md-12 d-flex align-items-center gap-3" id="activityForm" style="display: hidden">
                     <label for="validationServer10" class="form-label ">Activity:</label>
@@ -159,6 +160,9 @@
 
 
         </form>
+
+        <div class="mb-4"></div>
+
             {{-- ------------------------------------------------------------------------------------------ --}}
             <div class="card" id="contract_details">
                 <div class="card-header">
@@ -209,6 +213,7 @@
                 </div>
             </div>
 
+            <div class="mb-4"></div>
             {{-- ------------------------------------------------------------------------------------------ --}}
             <div class="card" id="act_summary_report">
                 <div class="card-header">
@@ -238,7 +243,7 @@
                             <select class="form-select" id="validationServer04" name="program_Input"
                                 aria-describedby="validationServer04Feedback" >
                                 <option selected disabled value="">Choose</option>
-                                <option>1</option>
+                                <option>4</option>
                                 <option>2</option>
                             </select>
                         </div>
@@ -287,8 +292,7 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="venue" class="form-label">Venue:</label>
-                            <input type="text" class="form-control" id="venue" placeholder="" value="" name="venue_Input"
-                                > 
+                            <input type="text" class="form-control" id="venue" placeholder="" value="" name="venue_Input"> 
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
@@ -313,6 +317,7 @@
             </div>
 
             {{-- ------------------------------------------------------------------------------------------ --}}
+            <div class="mb-4"></div>
 
             <div class="card" id="MultiParticipant">
                 <div class="card-header">
@@ -349,6 +354,8 @@
                 </div>
             </div>
 
+            <div class="mb-4"></div>
+
             <div class="card" id="customer_req">
                 <div class="card-header">
                     I. Customer Requirements
@@ -363,6 +370,8 @@
                     </div>
                 </div>
             </div>
+
+            <div class="mb-4"></div>
 
             <div class="card" id="act_done">
                 <div class="card-header">
@@ -379,6 +388,8 @@
                 </div>
             </div>
 
+            <div class="mb-4"></div>
+
             <div class="card" id="agreements">
                 <div class="card-header">
                     III. Agreements
@@ -394,6 +405,8 @@
                 </div>
             </div>
 
+            <div class="mb-4"></div>
+            
             <div class="card" id="act_plan_recommendation">
                 <div class="card-header">
                     IV. Action Plan / Recommendation
@@ -456,9 +469,9 @@
 
             <div class="row mt-3 cancel justify-content-center d-flex gap-2">
 
-                <button class="btn btn-danger" style="width: fit-content" id="saveActBtn" type="submit">Cancel</button>
+                <a href="{{ route('tab-activity.index') }}" class="btn btn-danger" style="width: fit-content"  type="button">Cancel</a>
 
-                <button class="btn btn-primary" style="width: fit-content" type="submit">Submit form</button>
+                <button class="btn btn-primary" style="width: fit-content" id="saveActBtn" type="submit">Submit form</button>
 
             </div>
 
