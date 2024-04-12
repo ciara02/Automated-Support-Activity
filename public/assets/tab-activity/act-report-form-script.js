@@ -87,7 +87,7 @@ $(document).ready(function () {
         var act_details = $(this).find('td').eq(8).text();
         var reseller = $(this).find('td').eq(9).text();
         var Venue = $(this).find('td').eq(10).text();
-        // Set the reference number in the modal's input field
+      
         $('#report_category .report').text(category);
         $('#report_status .status').text(status); 
 
@@ -238,6 +238,44 @@ document.addEventListener('DOMContentLoaded', function () {
         checkConditionsAndToggleVisibility();
     });
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+    // Define a function to check conditions and toggle visibility of cards
+    function checkConditionsAndToggleVisibility() {
+        // Retrieve the text content from the span elements
+        const category = document.querySelector('#report_category .report').textContent;
+        const activityTypeDropdown = document.getElementById('Activity_Type');
+
+        // Reset dropdown options
+        activityTypeDropdown.innerHTML = '<option selected disabled value="">Choose</option>';
+
+         // Replace slashes with underscores before encoding
+         const encodedCategory = encodeURIComponent(category.replace(/\//g, '_'));
+
+        // Log the encoded URI component
+        console.log('Encoded category:', encodedCategory);
+        
+        // Make AJAX request to fetch activity types
+        fetch(`/getActivityTypes/${encodedCategory}`)
+            .then(response => response.json())
+            .then(activityTypes => {
+                // Populate dropdown with fetched activity types
+                activityTypes.forEach(activityType => {
+                    const optionElement = document.createElement('option');
+                    optionElement.textContent = activityType;
+                    optionElement.value = activityType;
+                    activityTypeDropdown.appendChild(optionElement);
+                });
+            })
+            .catch(error => console.error('Error fetching activity types:', error));
+    }
+
+    // Attach a handler to the modal's show event to check the conditions
+    $('#exampleModal').on('show.bs.modal', function () {
+        checkConditionsAndToggleVisibility();
+    });
+});
+
 
 
 
