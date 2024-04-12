@@ -69,8 +69,30 @@ $(document).ready(function () {
         }
         
     }
-    
 
+       ///////////////////////// Activity Type //////////////////////////////
+       function setActivityType(clickedRow = null) {
+
+        var act_type;
+        if (clickedRow) {
+            // If a row is clicked in the DataTable
+            act_type = $(clickedRow).find('td').eq(6).text();
+        } else {
+            // Default to modal's context if no row is clicked
+            act_type = $('#exampleModal').find('td').eq(6).text();
+        }
+    
+        if (act_type) {
+            var activity_type = act_type.split(',');
+            var act_type_dropdown = $('#Activity_Type');
+            act_type_dropdown.empty(); // Clear existing options
+            activity_type.forEach(function(value) {
+                act_type_dropdown.append(new Option(value.trim(), value.trim(), true, true));
+            });
+            act_type_dropdown.trigger('change'); // Update the Select2 dropdown
+        }
+        
+    }
 
     // Initialize the DataTable
     $('#datatable1').DataTable();
@@ -82,19 +104,14 @@ $(document).ready(function () {
    
         var date = $(this).find('td').eq(0).text();
         var referenceNumber = $(this).find('td').eq(1).text();
-        var act_type = $(this).find('td').eq(6).text();
-
         var act_details = $(this).find('td').eq(8).text();
         var reseller = $(this).find('td').eq(9).text();
         var Venue = $(this).find('td').eq(10).text();
       
         $('#report_category .report').text(category);
         $('#report_status .status').text(status); 
-
         $('#act_date').val(date);
         $('#Ref_No').val(referenceNumber);
-        $('#Activity_Type').val(act_type)
-
         $('#Activity_details').val(act_details)
         $('#Reseller').val(reseller)
         $('#venue').val(Venue)
@@ -125,7 +142,8 @@ $(document).ready(function () {
         setEngineerName(this);
         setTimeReported(this);
         setTimeExited(this);
-
+        setActivityType(this);
+        
         //////////////////////////////////// Get Project Name and Type ////////////////////////
         $.ajaxSetup({
             headers: {
@@ -239,40 +257,31 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
-document.addEventListener('DOMContentLoaded', function () {
-    // Define a function to check conditions and toggle visibility of cards
-    function checkConditionsAndToggleVisibility() {
-        // Retrieve the text content from the span elements
-        const category = document.querySelector('#report_category .report').textContent;
-        const activityTypeDropdown = document.getElementById('Activity_Type');
+// ////////////////// Dynamic Activity Type Dropdown /////////////////////////
 
-        // Reset dropdown options
-        activityTypeDropdown.innerHTML = '<option selected disabled value="">Choose</option>';
+$(document).ready(function () {
+    $('#exampleModal').on('shown.bs.modal', function () {
+        const category = $('#report_category .report').text().replace(/\//g, '_');
 
-         // Replace slashes with underscores before encoding
-         const encodedCategory = encodeURIComponent(category.replace(/\//g, '_'));
-
-        // Log the encoded URI component
-        console.log('Encoded category:', encodedCategory);
-        
-        // Make AJAX request to fetch activity types
-        fetch(`/getActivityTypes/${encodedCategory}`)
-            .then(response => response.json())
-            .then(activityTypes => {
-                // Populate dropdown with fetched activity types
-                activityTypes.forEach(activityType => {
-                    const optionElement = document.createElement('option');
-                    optionElement.textContent = activityType;
-                    optionElement.value = activityType;
-                    activityTypeDropdown.appendChild(optionElement);
-                });
-            })
-            .catch(error => console.error('Error fetching activity types:', error));
-    }
-
-    // Attach a handler to the modal's show event to check the conditions
-    $('#exampleModal').on('show.bs.modal', function () {
-        checkConditionsAndToggleVisibility();
+        $('#Activity_Type').select2({
+            width: '60%',
+            dropdownParent: $('#exampleModal .modal-content'),
+            multiple: true,
+            ajax: {
+                url: `/getActivityTypes/${encodeURIComponent(category)}`,
+                dataType: 'json',
+                processResults: function (data) {
+                    return {
+                        results: $.map(data, function (activityType) {
+                            return {
+                                id: activityType,
+                                text: activityType
+                            };
+                        })
+                    };
+                }
+            }
+        });
     });
 });
 
