@@ -98,8 +98,8 @@
                         <div class="card-body">
                             <div class="row">
                                 <div class="col-md-4 d-flex align-items-center gap-2">
-                                    <label for="validationServer10" class="form-label">Resellers:</label>
-                                    <input type="text" class="form-control" id="validationServer10"
+                                    <label for="Reseller" class="form-label">Resellers:</label>
+                                    <input type="text" class="form-control" id="Reseller"
                                         value="" required>
                                 </div>
 
