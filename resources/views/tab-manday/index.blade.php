@@ -12,7 +12,7 @@
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
 
-    <form id="searchMethod" method="get" enctype="multipart/form-data" action="{{ route('search.get') }}"
+    {{-- <form id="searchMethod" method="get" enctype="multipart/form-data" action="{{ route('search.get') }}"
         style="margin-top: 20px; ">
 
         <div class="row d-flex flex-row justify-content-center align-items-center">
@@ -34,6 +34,29 @@
                 <input type="submit" value="Filter" name="search" class="btn btn-primary" />
             </div>
 
+        </div>
+    </form> --}}
+    <form id="searchMethod" method="get" enctype="multipart/form-data" action="{{ route('search.get') }}" style="margin-top: 20px; ">
+
+        <div class="row d-flex flex-row justify-content-center align-items-center">
+            <div class="col-2 d-flex p-2 align-items-center">
+                <label class="pe-2" style="width: 180px;"><b>Project Id</b></label>
+                <input type="text" class="form-control" id="proj_id" name="proj_id[]" value="{{ isset($projectId) ? $projectId : '' }}">
+            </div>
+    
+            <div class="col-3 d-flex p-2 align-items-center">     
+                <label class="pe-2"><b>Engineer</b></label>
+                <select class="form-control flex-grow-1" id="engineername" name="engineers[]" style="min-width: 0;">
+                    @isset($engName)
+                    <option value="{{ $engName }}">{{ $engName }}</option>
+                    @endisset
+                </select>
+            </div>
+    
+            <div class="col-1 p-2">
+                <input type="submit" value="Filter" name="search" class="btn btn-primary" />
+            </div>
+    
         </div>
     </form>
 
