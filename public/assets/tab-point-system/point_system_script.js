@@ -194,18 +194,23 @@ $(document).ready(function () {
     $('#editform').submit(function (e) {
         e.preventDefault();
 
-        // Move $.ajaxSetup outside of the submit event handler to avoid setting up headers multiple times
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
+        // Ensure CSRF token is included in the request headers
+        var csrfToken = $('meta[name="csrf-token"]').attr('content');
+
+        // Get the URL with the ID parameter
+        var url = $(this).attr('action');
+
+        // Serialize form data
+        var formData = $(this).serialize();
 
         // Make an Ajax request
         $.ajax({
-            type: 'PUT', // Change to PUT since Laravel expects this for updates
-            url: $(this).attr('action'),
-            data: $('#editform').serialize(),
+            type: 'PUT',
+            url: url,
+            headers: {
+                'X-CSRF-TOKEN': csrfToken
+            },
+            data: formData,
             success: function (response) {
                 // Handle the response based on the status and show an alert
                 if (response.status === 'success') {
@@ -220,12 +225,8 @@ $(document).ready(function () {
                     // Scroll to the top of the page
                     $('html, body').animate({ scrollTop: 0 }, 'slow');
 
+                    // Disable form inputs after successful submission
                     $('#editform :input').attr('disabled', true);
-
-                    $('#save-merit').attr('disabled', true);
-
-                    // Enable the "Edit" button
-                    $('#edit-merit').removeAttr('disabled');
 
                     // You can redirect or perform additional actions here
                 } else if (response.status === 'info') {
@@ -241,6 +242,7 @@ $(document).ready(function () {
         });
     });
 });
+
 
 
 //////////////////////////////////refresh button////////////////////////////////////
