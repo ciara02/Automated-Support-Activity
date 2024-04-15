@@ -374,6 +374,7 @@ class ActivityController extends Controller
         ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
         ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
         ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+        ->leftjoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
         ->select(
           'ar_activityDate',
           'ar_refNo',
@@ -387,6 +388,7 @@ class ActivityController extends Controller
            'ar_resellers',
            'ar_venue',
            'status_name',
+           'program_name',
         )
         ->orderByRaw('ar_activityDate DESC');
         
