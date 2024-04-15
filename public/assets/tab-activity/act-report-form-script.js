@@ -1,5 +1,4 @@
 
-
 $(document).ready(function () {
 
    ///////////////////////// Auto-Populate Engineeer Dropdown //////////////////////////////
@@ -94,29 +93,30 @@ $(document).ready(function () {
         
     }
 
-       ///////////////////////// Program //////////////////////////////
-       function setProgram(clickedRow = null) {
+        ///////////////////////// Program //////////////////////////////
+        function setProgram(clickedRow = null) {
 
-        var act_type;
-        if (clickedRow) {
-            // If a row is clicked in the DataTable
-            act_type = $(clickedRow).find('td').eq(12).text();
-        } else {
-            // Default to modal's context if no row is clicked
-            act_type = $('#exampleModal').find('td').eq(12).text();
-        }
-    
-        if (act_type) {
-            var activity_type = act_type.split(',');
-            var act_type_dropdown = $('#program');
-            act_type_dropdown.empty(); // Clear existing options
-            activity_type.forEach(function(value) {
-                act_type_dropdown.append(new Option(value.trim(), value.trim(), true, true));
-            });
-            act_type_dropdown.trigger('change'); // Update the Select2 dropdown
-        }
+            var program_type;
+            if (clickedRow) {
+                // If a row is clicked in the DataTable
+                program_type = $(clickedRow).find('td').eq(12).text();
+            } else {
+                // Default to modal's context if no row is clicked
+                program_type = $('#exampleModal').find('td').eq(12).text();
+            }
         
-    }
+            if (program_type) {
+                var Program_type = program_type.split(',');
+                var program_type_dropdown = $('#program');
+                program_type_dropdown.empty(); // Clear existing options
+                Program_type.forEach(function(value) {
+                    program_type_dropdown.append(new Option(value.trim(), value.trim(), true, true));
+                });
+                program_type_dropdown.trigger('change'); // Update the Select2 dropdown
+            }
+            
+        }
+
 
     // Initialize the DataTable
     $('#datatable1').DataTable();
@@ -168,6 +168,7 @@ $(document).ready(function () {
         setTimeReported(this);
         setTimeExited(this);
         setActivityType(this);
+        setProgram(this);
         
         //////////////////////////////////// Get Project Name and Type ////////////////////////
         $.ajaxSetup({
@@ -310,43 +311,46 @@ $(document).ready(function () {
     });
 });
 
-
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
-        const category = document.querySelector('#report_category .report').textContent;
-        const programSelect = document.getElementById('program');
+        const category = $('#report_category .report').text().replace(/\//g, '_').trim(); // Ensure category is properly trimmed
 
-        // Clear existing options
-        programSelect.innerHTML = '<option selected disabled value="">Choose</option>';
+        console.log("Category JS:", category); // Log the category value
 
-        // Define options based on category
-        if (category === 'iSupport Services' || category === 'Support Request' || category === 'Client Calls' || category === 'Supporting Activity' || category === 'Skills Development') {
-            programSelect.innerHTML += `
-                <option value="2">VSTECS Experience Center</option>
-                <option value="4">None</option>
-            `;
-        } 
-        else if (category === 'Internal Enablement') {
-            programSelect.innerHTML += `
-                <option value="2">VSTECS Experience Center</option>
-                <option value="3">PKOC/MSLC</option>
-                <option value="4">None</option>
-            `;
-        }
-        else if (category === 'Partner Enablement/Recruitment') {
-            programSelect.innerHTML += `
-                <option value="1">sTraCert</option>
-                <option value="2">VSTECS Experience Center</option>
-                <option value="4">None</option>
-            `;
-        }
-        else if (category === 'Others') {
-            programSelect.innerHTML += `
-                <option value="4">None</option>
-            `;
-        }
+        // Ensure category is not empty
+            $('#program').select2({
+                width: '60%',
+                dropdownParent: $('#exampleModal .modal-content'),
+                multiple: true,
+                ajax: {
+                    url: `/getProgram/${encodeURIComponent(category)}`,
+                    dataType: 'json',
+                    processResults: function (data) {
+                        return {
+                            results: $.map(data, function (program) {
+                                return {
+                                    id: program,
+                                    text: program
+                                };
+                            })
+                        };
+                    }
+                },
+                success: function (data) {
+                    console.log("Success:", data); // Log successful response
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error:", status, error); // Log AJAX error
+                }
+            });
+      
     });
 });
+
+
+
+
+
 
 
 

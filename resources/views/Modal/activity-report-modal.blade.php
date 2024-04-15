@@ -161,12 +161,10 @@
                                         <!-- Options will be dynamically populated -->
                                 </div>
 
-
-                                <div class="col-md-4 d-flex align-items-center gap-2">
+                                <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                                     <label for="program" class="form-label">Program:</label>
-                                    <select class="form-select" id="program"
-                                        aria-describedbyprogramFeedback" required>
-                                        <option selected disabled value="">Choose</option>
+                                    <select class="form-control" id="program" required>
+                                        <!-- Options will be dynamically populated -->
                                     </select>
                                 </div>
 

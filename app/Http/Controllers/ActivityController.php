@@ -12,6 +12,8 @@ use App\Models\tbl_productLine;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Validator;
 use App\Models\tbl_activityType_list;
+use App\Models\tbl_program_list;
+
 
 use Carbon\Carbon;
 
@@ -358,6 +360,36 @@ class ActivityController extends Controller
         $activityTypes = tbl_activityType_list::where('type_report_id', $typeReportId)->pluck('type_name');
 
         return response()->json($activityTypes);
+    }
+
+    public function getProgram($category){
+   
+
+        switch ($category) {
+            case 'iSupport Services':
+            case 'Support Request':
+            case 'Client Calls':
+            case 'Supporting Activity':
+            case 'Skills Development':
+                $programIds = [2, 4];
+                break;
+            case 'Internal Enablement':
+                $programIds = [2, 3, 4];
+                break;
+            case 'Partner Enablement_Recruitment':
+                $programIds = [1, 2, 4];
+                break;
+            case 'Others':
+                $programIds = [4];
+                break;
+            default:
+                $programIds = [];
+                break;
+        }
+             // Perform a query to fetch the activity types based on the category
+                $programs = tbl_program_list::whereIn('program_id', $programIds)->pluck('program_name');
+                return response()->json($programs);
+
     }
 
 
