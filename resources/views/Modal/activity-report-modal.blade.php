@@ -163,12 +163,10 @@
 
 
                                 <div class="col-md-4 d-flex align-items-center gap-2">
-                                    <label for="validationServer04" class="form-label">Program:</label>
-                                    <select class="form-select" id="validationServer04"
-                                        aria-describedby="validationServer04Feedback" required>
+                                    <label for="program" class="form-label">Program:</label>
+                                    <select class="form-select" id="program"
+                                        aria-describedbyprogramFeedback" required>
                                         <option selected disabled value="">Choose</option>
-                                        <option>1</option>
-                                        <option>2</option>
                                     </select>
                                 </div>
 
@@ -196,10 +194,7 @@
                                 <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                                     <label for="time_reported" class="form-label">Time Reported to Client:</label>
                                     <select class="form-select get_time" id="time_reported"
-                                        aria-describedby="time_reported" required>
-
-
-                                    </select>
+                                        aria-describedby="time_reported" required></select>
                                 </div>
 
 

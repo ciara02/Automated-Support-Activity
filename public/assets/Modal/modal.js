@@ -114,8 +114,7 @@ $(document).ready(function () {
     });
 });
 
-////////////////////////// Select2 Time Reported //////////////////////////////////
-
+////////////////////////// Select2 Time Exited //////////////////////////////////
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         // Initialize Select2 for the engineers dropdown
@@ -132,11 +131,18 @@ $(document).ready(function () {
                     };
                 },
                 processResults: function (data) {
+                    // Log the success data to console
+                    console.log("Success Data:", data);
+
+                    // Check if id or text properties are objects
                     return {
                         results: $.map(data.data, function (item) {
+                            // If id or text is an object, access a specific property
+                            var id = typeof item.id === 'object' ? item.id.propertyName : item.id;
+                            var text = typeof item.text === 'object' ? item.text.propertyName : item.text;
                             return {
-                                id: item,
-                                text: item
+                                id: id,
+                                text: text
                             };
                         })
                     };
@@ -146,7 +152,8 @@ $(document).ready(function () {
     });
 });
 
-////////////////////////// Select2 Time Exited //////////////////////////////////
+
+////////////////////////// Select2 Time Reported //////////////////////////////////
 
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
@@ -164,11 +171,18 @@ $(document).ready(function () {
                     };
                 },
                 processResults: function (data) {
+                    // Log the success data to console
+                    console.log("Success Data:", data);
+
+                    // Check if id or text properties are objects
                     return {
                         results: $.map(data.data, function (item) {
+                            // If id or text is an object, access a specific property
+                            var id = typeof item.id === 'object' ? item.id.propertyName : item.id;
+                            var text = typeof item.text === 'object' ? item.text.propertyName : item.text;
                             return {
-                                id: item,
-                                text: item
+                                id: id,
+                                text: text
                             };
                         })
                     };

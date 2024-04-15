@@ -180,6 +180,7 @@
                     <th>Reseller</th>
                     <th>Venue</th>
                     <th>Status</th>
+                    <th>Program</th>
                 </tr>
             </thead>
             <tbody>
