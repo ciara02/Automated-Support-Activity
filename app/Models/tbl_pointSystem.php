@@ -10,6 +10,8 @@ class tbl_pointSystem extends Model
     use HasFactory;
 
     protected $table = 'tbl_pointSystem';
+
+    protected $primaryKey = 'id';
     public $timestamps = true;
 
     protected $fillable = [
@@ -23,6 +25,8 @@ class tbl_pointSystem extends Model
         'created_date',
         'author'
 
-
     ];
+        public function pointSystemEngr(){
+            return $this->hasMany(tbl_engineers::class, 'engr_ar_id', 'id');
+    }
 }

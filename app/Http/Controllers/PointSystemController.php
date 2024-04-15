@@ -18,7 +18,8 @@ class PointSystemController extends Controller
 {
     public function index()
     {
-        $records = tbl_pointSystem::orderBy('created_at', 'desc')->get();
+        $records = tbl_pointSystem::with('pointSystemEngr')
+        ->orderBy('created_at', 'desc')->get();
         session()->forget(['selectedType', 'selectedApproval']);
 
         return view('tab-point-system.merit-demerit', compact('records'));
@@ -55,7 +56,7 @@ class PointSystemController extends Controller
             // Validate the request data
             $validatedData = $request->validate([
                 'type' => 'required|in:0,1',
-                'engineer' => 'required',
+                'engineer' => 'required|array', // Ensure 'engineer' is an array
                 'details' => 'required',
                 'defense' => 'nullable',
                 'amount' => 'required',
@@ -63,24 +64,32 @@ class PointSystemController extends Controller
                 'author' => 'required',
                 'createdDate' => 'required',
             ]);
-
-            // Retrieve severity from the request
-
-            // Create a new tbl_pointSystem instance
-            $tbl_pointSystem = new tbl_pointSystem();
-            $tbl_pointSystem->type = $validatedData['type'];
-            $tbl_pointSystem->engineer = $validatedData['engineer'];
-            $tbl_pointSystem->details = $validatedData['details'];
-            $tbl_pointSystem->defense = $validatedData['defense'];
-            $tbl_pointSystem->points = $validatedData['points']; // Use the retrieved severity value as an integer
-            $tbl_pointSystem->amount = $validatedData['amount']; // Use the retrieved severity value as an integer
-            $tbl_pointSystem->author = $validatedData['author'];
-            $tbl_pointSystem->created_date = $validatedData['createdDate'];
-            $tbl_pointSystem->status = 'For Approval';
-
-            // Save the instance to the database
-            $tbl_pointSystem->save();
-
+    
+            // Create a new tbl_pointSystem instance for each engineer
+            foreach ($validatedData['engineer'] as $engineerName) {
+                // Create a new tbl_pointSystem instance
+                $tbl_pointSystem = new tbl_pointSystem();
+                $tbl_pointSystem->type = $validatedData['type'];
+                $tbl_pointSystem->engineer = $engineerName;
+                $tbl_pointSystem->details = $validatedData['details'];
+                $tbl_pointSystem->defense = $validatedData['defense'];
+                $tbl_pointSystem->points = $validatedData['points'];
+                $tbl_pointSystem->amount = $validatedData['amount'];
+                $tbl_pointSystem->author = $validatedData['author'];
+                $tbl_pointSystem->created_date = $validatedData['createdDate'];
+                $tbl_pointSystem->status = 'For Approval';
+    
+                // Save the instance to the database
+                $tbl_pointSystem->save();
+    
+                // Create a new engineer entry
+                $engineer = new tbl_engineers();
+                $engineer->engr_ar_id = $tbl_pointSystem->id; // Associate with tbl_pointSystem ID
+                $engineer->engr_name = $engineerName;
+                $engineer->save();
+            }
+            // dd($request->all());
+    
             // Check if the save operation was successful
             if ($tbl_pointSystem) {
                 return redirect()->route('tab-point-system.create-merit-demerit')->with('status', 'You have successfully created a merit and demerit request. Kindly wait for approval. Thank you');
@@ -92,6 +101,8 @@ class PointSystemController extends Controller
             dd($e->getMessage());
         }
     }
+    
+
 
 
     public function edit(int $id)

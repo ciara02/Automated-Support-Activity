@@ -50,7 +50,7 @@
 
                         <div class="col-md-4 d-flex p-3 align-items-center gap-4">
                             <label for="engineers" class="form-label">Who:</label>
-                            <select class="form-control" id="engineers" name="engineer" required></select>
+                            <select class="form-control" id="engineers" name="engineer[]" multiple required></select>
 
                         </div>
 

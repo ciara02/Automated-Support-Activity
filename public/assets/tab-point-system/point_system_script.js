@@ -157,7 +157,8 @@ $(document).ready(function () {
             }
         }
     });
-  });
+});
+
 
 //////////////////////////(/////-ajax success message-/////////////////////////////
 $(document).ready(function () {
