@@ -56,7 +56,7 @@ $(document).ready(function () {
 
     var printLink = "/tab-point-system/print-merit-demerit?type=" + null + "&approval=" + null;
         $('#printButton').attr('href', printLink);
-        
+
     $('#meritdemeritDropdown, #approvalDropdown').on('change', applyFilters);
 
     ////////////////////////////////////////////-clickable row-//////////////////////////////
@@ -144,7 +144,7 @@ $(document).ready(function () {
             },
             processResults: function (data) {
                 return {
-                    results: $.map(data, function (item) { 
+                    results: $.map(data, function (item) {
                         return {
                             id: item.engineer, // Use the engineer's name as the id
                             text: item.engineer // And display text
@@ -174,7 +174,7 @@ $(document).ready(function () {
             },
             processResults: function (data) {
                 return {
-                    results: $.map(data, function (item) { 
+                    results: $.map(data, function (item) {
                         return {
                             id: item.engineer, // Use the engineer's name as the id
                             text: item.engineer // And display text
@@ -193,6 +193,13 @@ $(document).ready(function () {
 $(document).ready(function () {
     $('#editform').submit(function (e) {
         e.preventDefault();
+
+        // Move $.ajaxSetup outside of the submit event handler to avoid setting up headers multiple times
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
 
         // Make an Ajax request
         $.ajax({
@@ -227,8 +234,6 @@ $(document).ready(function () {
                     alert('Error: ' + response.message);
                 }
             },
-
-
             error: function (xhr, status, error) {
                 // Handle the Ajax error if needed
                 console.error(xhr.responseText);
@@ -236,6 +241,7 @@ $(document).ready(function () {
         });
     });
 });
+
 
 //////////////////////////////////refresh button////////////////////////////////////
 document.getElementById('removeButton').addEventListener('click', function () {
