@@ -64,7 +64,7 @@ class PointSystemController extends Controller
                 'author' => 'required',
                 'createdDate' => 'required',
             ]);
-    
+
             // Create a new tbl_pointSystem instance for each engineer
             foreach ($validatedData['engineer'] as $engineerName) {
                 // Create a new tbl_pointSystem instance
@@ -78,10 +78,10 @@ class PointSystemController extends Controller
                 $tbl_pointSystem->author = $validatedData['author'];
                 $tbl_pointSystem->created_date = $validatedData['createdDate'];
                 $tbl_pointSystem->status = 'For Approval';
-    
+
                 // Save the instance to the database
                 $tbl_pointSystem->save();
-    
+
                 // Create a new engineer entry
                 $engineer = new tbl_engineers();
                 $engineer->engr_ar_id = $tbl_pointSystem->id; // Associate with tbl_pointSystem ID
@@ -89,7 +89,7 @@ class PointSystemController extends Controller
                 $engineer->save();
             }
             // dd($request->all());
-    
+
             // Check if the save operation was successful
             if ($tbl_pointSystem) {
                 return redirect()->route('tab-point-system.create-merit-demerit')->with('status', 'You have successfully created a merit and demerit request. Kindly wait for approval. Thank you');
@@ -101,7 +101,7 @@ class PointSystemController extends Controller
             dd($e->getMessage());
         }
     }
-    
+
 
 
 
@@ -119,7 +119,6 @@ class PointSystemController extends Controller
             // Validate the request data
             $request->validate([
                 'type' => 'required|in:0,1',
-                'engineer' => 'required',
                 'details' => 'required',
                 'defense' => 'nullable',
                 'amount' => 'required',
@@ -128,23 +127,13 @@ class PointSystemController extends Controller
                 'createdDate' => 'required',
             ]);
 
-            // Save the original values
-            $originalValues = $record->getAttributes();
+            // Update the specific attributes
+            $record->update($request->only([
+                'type', 'details', 'defense', 'amount', 'points', 'author', 'createdDate'
+            ]));
 
-            // Update an existing tbl_pointSystem instance
-            $record->update($request->all());
-
-            // Retrieve the updated values
-            $updatedValues = $record->fresh()->getAttributes();
-
-            // Check if any attribute has changed
-            $changesMade = false;
-            foreach ($originalValues as $key => $originalValue) {
-                if ($originalValue != $updatedValues[$key]) {
-                    $changesMade = true;
-                    break;
-                }
-            }
+            // Check if changes were made
+            $changesMade = $record->wasChanged();
 
             // If changes were made, show a Bootstrap alert
             if ($changesMade) {
