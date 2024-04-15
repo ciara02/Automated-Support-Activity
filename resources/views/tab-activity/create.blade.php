@@ -396,8 +396,8 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="form-group">
-                            <label for="exampleFormControlTextarea1"> Enter Agreements:</label>
-                            <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                            <label for="agreements_Input"> Enter Agreements:</label>
+                            <textarea class="form-control" id="agreements_Input" rows="3" name="agreements_Input"></textarea>
                         </div>
                     </div>
                 </div>
