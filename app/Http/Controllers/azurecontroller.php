@@ -55,10 +55,21 @@ class AzureController extends Controller
 
     public function logout(Request $request)
     {
-        Auth::guard()->logout();
-        $request->session()->flush();
-        $azureLogoutUrl = Socialite::driver('azure')->getLogoutUrl(route('login.page'));
-        return redirect($azureLogoutUrl);
+        try {
+            Auth::guard()->logout();
+            $request->session()->flush();
+            $azureLogoutUrl = Socialite::driver('azure')->getLogoutUrl(route('login.page'));
+    
+            // Log the logout URL
+            Log::info('Azure logout URL: ' . $azureLogoutUrl);
+    
+            return redirect($azureLogoutUrl);
+        } catch (\Exception $e) {
+            // Log any errors that occur during the redirect process
+            Log::error('Error during logout redirect: ' . $e->getMessage());
+            // You might want to handle the error gracefully, for example, by redirecting to a generic error page
+            return redirect()->route('error.page');
+        }
     }
 
     public function login(){
