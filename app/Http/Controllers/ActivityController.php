@@ -426,7 +426,8 @@ class ActivityController extends Controller
             'special_instruct_Input' => 'nullable',
             'reference_No' => 'nullable',
             'date_filed_Input' => 'nullable',
-            'date_needed_Input' => 'required',
+            'date_needed_Input' => 'nullable',
+            
             
             //Contract Details
             'resellers_Input' => 'nullable',
@@ -471,7 +472,7 @@ class ActivityController extends Controller
 
         $productLines = $request->input('productLines');
         $productCodes = $request->input('productCodes');
-        $engr_name = $request->input('engineers_Input');
+        $engr_name = $request->input('engineer_Input');
         $prod_engr_name = $request->input('prod_engineers_Input');
         $participants = $request->input('participant_Input');
         $position = $request->input('position_Input');
@@ -484,17 +485,16 @@ class ActivityController extends Controller
             
             //Header
             $tbl_activityCreate->ar_report= $validatedData['report_Dropdown_Input'] ;
-            $tbl_activityCreate->ar_project = isset($validatedData['projectType_Dropdown_Input']) ? $validatedData['resellers_Input'] : null ;
+            $tbl_activityCreate->ar_project = isset($validatedData['projectType_Dropdown_Input']) ? $validatedData['projectType_Dropdown_Input'] : null ;
             $tbl_activityCreate->ar_status= $validatedData['status_Dropdown_Input'] ;
 
             // activity details    
             $tbl_activityCreate->ar_activity = $validatedData['activityForm_Input'] ;
             $tbl_activityCreate->ar_requester = $validatedData['requester_Input'] ;
-            $tbl_activityCreate->$engr_name ;
             $tbl_activityCreate->ar_instruction = $validatedData['special_instruct_Input'] ;
             $tbl_activityCreate->ar_refNo = $validatedData['reference_No'] ;
             $tbl_activityCreate->ar_date_filed = $validatedData['date_filed_Input'] ;
-            $tbl_activityCreate->ar_date_needed = $validatedData['date_needed_Input'] ;
+            $tbl_activityCreate->ar_date_needed = isset($validatedData['date_needed_Input']) ? $validatedData['date_needed_Input'] : null;
             $tbl_activityCreate->ar_sendCopyTo = $request->input('send_copy_toInput') ;
 
             // contract
@@ -536,13 +536,14 @@ class ActivityController extends Controller
              $tbl_activityCreate->ar_owner = json_encode($owner); 
             
 
-            //  dd($request->all());
+             dd($request->all());
             $tbl_activityCreate->save();
 
-        // Check if the file is present in the request
         // Retrieve the uploaded file
             $file = $request->file('image');
 
+        // Check if a file has been uploaded
+        if ($file) {
             // Generate a unique filename
             $filename = uniqid() . '_' . $file->getClientOriginalName();
 
@@ -551,56 +552,63 @@ class ActivityController extends Controller
 
             // Move the uploaded file to the destination path
             $file->move($destinationPath, $filename);
-        
-                // Save the file path to the database
-                $imageModel = new tbl_attachments();
-                $imageModel->att_ar_id = $tbl_activityCreate->ar_id;
-                $imageModel->att_name = $filename;
-                $imageModel->save();
+
+            // Save the file path to the database
+            $imageModel = new tbl_attachments();
+            $imageModel->att_ar_id = $tbl_activityCreate->ar_id;
+            $imageModel->att_name = $filename;
+            $imageModel->save();
+        } else {
+            // Handle the case where no file has been uploaded
+            // For example, you can display a message to the user or perform other actions
+            // Here, we're setting a default value for the filename
+            $filename = null;
+
+            // You can also display a message to the user if needed
+            // For example:
+            // return redirect()->back()->with('error', 'No file uploaded.');
+        }
 
 
 
+        //     // Check if the input is an array
+        // if (is_array($engr_name)) {
+        //     // Iterate over the array of engineers
+        //     foreach ($engr_name as $engineerName) {
+        //         $engineer = new tbl_engineers();
+        //         $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+        //         $engineer->engr_name = $engineerName; // Set the engineer's name
+        //         $engineer->save();
+        //     }
+        // } else {
+        //     // If it's not an array (i.e., there's only one engineer selected)
+        //     $engineer = new tbl_engineers();
+        //     $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+        //     $engineer->engr_name = $engr_name; // Set the engineer's name
+        //     $engineer->save();
+        // }
 
-              // Assuming you have multiple engineers, and they are sent as an array
-                    // Check if the input is an array
-            if (is_array($engr_name)) {
-                // Iterate over the array of engineers
-                foreach ($engr_name as $engineerId) {
-                    $engineer = new tbl_engineers();
-                    $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
-                    $engineer->engr_name = $engineerId; // Assuming you have a field to store the engineer's id or name
-                    $engineer->save();
-                    
-                }
-            } else {
-                // If it's not an array (i.e., there's only one engineer selected)
-                $engineerId = $engr_name;
+        if (is_array($engr_name) && count($engr_name)) {
+            // Iterate over the array of engineers' names
+            for ($i = 0; $i < count($engr_name); $i++) {
                 $engineer = new tbl_engineers();
                 $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
-                $engineer->engr_name = $engineerId; // Set the foreign key to the id of the newly created activity report
+                $engineer->engr_name = $engr_name[$i]; // Set the engineer's name
                 $engineer->save();
-              
             }
+        }
 
-             // Assuming you have multiple prod engineers, and they are sent as an array
-            // Check if the input is an array
-              if (is_array($prod_engr_name)) {
-             // Iterate over the array of engineers
-            foreach ($prod_engr_name as $prodengineerId) {
-                    $prod_engineer = new tbl_prodEngineers();
-                    $prod_engineer->prodEngr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
-                    $prod_engineer->prodEngr_name = $prodengineerId; // Assuming you have a field to store the engineer's id or name
-                    $prod_engineer->save();
-                    
-                }
-            } else {
-                // If it's not an array (i.e., there's only one engineer selected)
+        if (is_array($prod_engr_name) && count($prod_engr_name)) {
+            // Iterate over the array of engineers' names
+            for ($i = 0; $i < count($prod_engr_name); $i++) {
                 $prod_engineer = new tbl_prodEngineers();
-                $prod_engineer->prodEngr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
-                $prod_engineer->prodEngr_name = $prod_engr_name ; // Set the foreign key to the id of the newly created activity report
-                $prod_engineer->save();
-            
+                    $prod_engineer->prodEngr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                    $prod_engineer->prodEngr_name = $prod_engr_name[$i]; // Assuming you have a field to store the engineer's id or name
+                    $prod_engineer->save();
             }
+        }
+
+  
 
             //participants position
             if (is_array($participants) && is_array($position) && count($participants) === count($position)) {

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class tbl_productLine extends Model
 {
+    public $timestamps = false;
     protected $table = 'tbl_productLine';
     use HasFactory;
 
