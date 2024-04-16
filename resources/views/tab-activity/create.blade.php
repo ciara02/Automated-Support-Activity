@@ -15,7 +15,7 @@
 
 <!-- CSS -->
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-<form id="updateForm" method="POST" action="{{ route('tab-activity.store') }}" >
+<form id="updateForm" method="POST" action="{{ route('tab-activity.store') }}" enctype="multipart/form-data">
     @csrf
 
     <div class="container">
@@ -136,9 +136,9 @@
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                            <label for="validationServer12" class="form-label">Date Needed:</label>
-                            <input type="date" class="form-control" id="validationServer12" placeholder="" name="date_needed_Input"
-                                value="" >
+                            <label for="validationServer12" class="form-label">Date Needed:</label> 
+                            <input type="date" class="form-control datepicker" id="validationServer12" placeholder="" name="date_needed_Input" required
+                                >
                         </div>
 
                         <div class="col-md-8 d-flex align-items-center gap-2 mt-2">
@@ -417,7 +417,7 @@
                                 <label for="validationServer12" class="form-label">Starting Date:</label>
                                 <div class="input-group">
                                     <input type="date" class="form-control email-input"
-                                        placeholder="Enter Starting Date" value="" name="starting_date[]" >
+                                        placeholder="Enter Starting Date" name="starting_date[]" >
                                 </div>
                             </div>
                         </div>
@@ -455,7 +455,7 @@
                 {{-- <div class="col-md-5" style="display: none;"> --}}
                 <div class="col-md-5">
                     <div class="input-group">
-                        <input type="file" class="form-control" id="inputGroupFile04"
+                        <input type="file" class="form-control" id="inputGroupFile04" name="image"
                             aria-describedby="inputGroupFileAddon04" aria-label="Upload">
                     </div>
                 </div>
