@@ -1,7 +1,30 @@
 
 $(document).ready(function () {
 
-   ///////////////////////// Auto-Populate Engineeer Dropdown //////////////////////////////
+    /////////////////////// Auto-Populate Productline Dropdown //////////////////////////////
+    function setProductLine(clickedRow = null) {
+        var prodLineValue;
+        if (clickedRow) {
+            // If a row is clicked in the DataTable
+            prodLineValue = $(clickedRow).find('td').eq(7).text();
+        } else {
+            // Default to modal's context if no row is clicked
+            prodLineValue = $('#exampleModal').find('td').eq(7).text();
+        }
+
+        if (prodLineValue) {
+            var productlineName = prodLineValue.split(',');
+            var prodLineDropdown = $('#product_line');
+            prodLineDropdown.empty(); // Clear existing options
+            productlineName.forEach(function (value) {
+                prodLineDropdown.append(new Option(value.trim(), value.trim(), true, true));
+            });
+            prodLineDropdown.trigger('change'); // Update the Select2 dropdown
+       
+        }
+    }
+    
+    ///////////////////////// Auto-Populate Engineeer Dropdown //////////////////////////////
     function setEngineerName(clickedRow = null) {
         var EngrNameValue;
         if (clickedRow) {
@@ -11,18 +34,18 @@ $(document).ready(function () {
             // Default to modal's context if no row is clicked
             EngrNameValue = $('#exampleModal').find('td').eq(2).text();
         }
-    
+
         if (EngrNameValue) {
             var engineerName = EngrNameValue.split(',');
             var engineersDropdown = $('#Engineer');
             engineersDropdown.empty(); // Clear existing options
-            engineerName.forEach(function(value) {
+            engineerName.forEach(function (value) {
                 engineersDropdown.append(new Option(value.trim(), value.trim(), true, true));
             });
             engineersDropdown.trigger('change'); // Update the Select2 dropdown
         }
     }
-   ///////////////////////// Auto-Populate Time Reported Dropdown //////////////////////////////
+    ///////////////////////// Auto-Populate Time Reported Dropdown //////////////////////////////
     function setTimeReported(clickedRow = null) {
 
         var time_reportedvalue;
@@ -33,19 +56,19 @@ $(document).ready(function () {
             // Default to modal's context if no row is clicked
             time_reportedvalue = $('#exampleModal').find('td').eq(3).text();
         }
-    
+
         if (time_reportedvalue) {
             var reportedtime = time_reportedvalue.split(',');
             var time_reported_dropdown = $('#time_reported');
             time_reported_dropdown.empty(); // Clear existing options
-            reportedtime.forEach(function(value) {
+            reportedtime.forEach(function (value) {
                 time_reported_dropdown.append(new Option(value.trim(), value.trim(), true, true));
             });
             time_reported_dropdown.trigger('change'); // Update the Select2 dropdown
         }
-        
+
     }
-   ///////////////////////// Auto-Populate Time Exited Dropdown //////////////////////////////
+    ///////////////////////// Auto-Populate Time Exited Dropdown //////////////////////////////
     function setTimeExited(clickedRow = null) {
 
         var time_exited;
@@ -56,21 +79,21 @@ $(document).ready(function () {
             // Default to modal's context if no row is clicked
             time_exited = $('#exampleModal').find('td').eq(4).text();
         }
-    
+
         if (time_exited) {
             var exitedtime = time_exited.split(',');
             var time_exited_dropdown = $('#time_exited');
             time_exited_dropdown.empty(); // Clear existing options
-            exitedtime.forEach(function(value) {
+            exitedtime.forEach(function (value) {
                 time_exited_dropdown.append(new Option(value.trim(), value.trim(), true, true));
             });
             time_exited_dropdown.trigger('change'); // Update the Select2 dropdown
         }
-        
+
     }
 
-       ///////////////////////// Activity Type //////////////////////////////
-       function setActivityType(clickedRow = null) {
+    ///////////////////////// Activity Type //////////////////////////////
+    function setActivityType(clickedRow = null) {
 
         var act_type;
         if (clickedRow) {
@@ -80,42 +103,42 @@ $(document).ready(function () {
             // Default to modal's context if no row is clicked
             act_type = $('#exampleModal').find('td').eq(6).text();
         }
-    
+
         if (act_type) {
             var activity_type = act_type.split(',');
             var act_type_dropdown = $('#Activity_Type');
             act_type_dropdown.empty(); // Clear existing options
-            activity_type.forEach(function(value) {
+            activity_type.forEach(function (value) {
                 act_type_dropdown.append(new Option(value.trim(), value.trim(), true, true));
             });
             act_type_dropdown.trigger('change'); // Update the Select2 dropdown
         }
-        
+
     }
 
-        ///////////////////////// Program //////////////////////////////
-        function setProgram(clickedRow = null) {
+    ///////////////////////// Program //////////////////////////////
+    function setProgram(clickedRow = null) {
 
-            var program_type;
-            if (clickedRow) {
-                // If a row is clicked in the DataTable
-                program_type = $(clickedRow).find('td').eq(12).text();
-            } else {
-                // Default to modal's context if no row is clicked
-                program_type = $('#exampleModal').find('td').eq(12).text();
-            }
-        
-            if (program_type) {
-                var Program_type = program_type.split(',');
-                var program_type_dropdown = $('#program');
-                program_type_dropdown.empty(); // Clear existing options
-                Program_type.forEach(function(value) {
-                    program_type_dropdown.append(new Option(value.trim(), value.trim(), true, true));
-                });
-                program_type_dropdown.trigger('change'); // Update the Select2 dropdown
-            }
-            
+        var program_type;
+        if (clickedRow) {
+            // If a row is clicked in the DataTable
+            program_type = $(clickedRow).find('td').eq(12).text();
+        } else {
+            // Default to modal's context if no row is clicked
+            program_type = $('#exampleModal').find('td').eq(12).text();
         }
+
+        if (program_type) {
+            var Program_type = program_type.split(',');
+            var program_type_dropdown = $('#program');
+            program_type_dropdown.empty(); // Clear existing options
+            Program_type.forEach(function (value) {
+                program_type_dropdown.append(new Option(value.trim(), value.trim(), true, true));
+            });
+            program_type_dropdown.trigger('change'); // Update the Select2 dropdown
+        }
+
+    }
 
 
     // Initialize the DataTable
@@ -125,51 +148,32 @@ $(document).ready(function () {
     $('#datatable1 tbody').on('click', 'tr', function () {
         var category = $(this).find('td').eq(5).text();
         var status = $(this).find('td').eq(11).text();
-   
+
         var date = $(this).find('td').eq(0).text();
         var referenceNumber = $(this).find('td').eq(1).text();
         var act_details = $(this).find('td').eq(8).text();
         var reseller = $(this).find('td').eq(9).text();
         var Venue = $(this).find('td').eq(10).text();
-        // var Program = $(this).find('td').eq(12).text();
-      
+        var productCode = $(this).find('td').eq(13).text();
+
+
         $('#report_category .report').text(category);
-        $('#report_status .status').text(status); 
+        $('#report_status .status').text(status);
         $('#act_date').val(date);
         $('#Ref_No').val(referenceNumber);
         $('#Activity_details').val(act_details)
         $('#Reseller').val(reseller)
         $('#venue').val(Venue)
-        // $('#program').val(Program)
-        
-        /////////////////////////Auto-Populate ProductLine Dropdown//////////////////////////////
+        $('#prod_code').val(productCode);
 
-        var prodLineValue = $(this).find('td').eq(7).text().trim();
-        var prodLineDropdown = $('#product_line');
-        
-        // Remove existing options (if any)
-        prodLineDropdown.empty();
-        
-        // Split the fetched value into an array of individual values
-        var prodLineValues = prodLineValue.split(',');
-        console.log("prodLineValues:", prodLineValues);
-        // Add options for each value
-        prodLineValues.forEach(function(value) {
-            prodLineDropdown.append(new Option(value.trim(), value.trim(), true, true));
-        });
-        
-        // Trigger change event to update Select2 dropdown
-        prodLineDropdown.trigger('change');
-        $("#product_line").val(prodLineValues);
-      
         ///////////////////////// Auto-Populate Callout Dropdown Functions //////////////////////////////
-
+        setProductLine(this);
         setEngineerName(this);
         setTimeReported(this);
         setTimeExited(this);
         setActivityType(this);
         setProgram(this);
-        
+
         //////////////////////////////////// Get Project Name and Type ////////////////////////
         $.ajaxSetup({
             headers: {
@@ -197,8 +201,8 @@ $(document).ready(function () {
 
         $('#exampleModal').modal('show');
     });
-});
 
+});
 ////////////////////////// Show/Hide Forms //////////////////////////////////
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -292,7 +296,6 @@ $(document).ready(function () {
         $('#Activity_Type').select2({
             width: '60%',
             dropdownParent: $('#exampleModal .modal-content'),
-            multiple: true,
             ajax: {
                 url: `/getActivityTypes/${encodeURIComponent(category)}`,
                 dataType: 'json',
@@ -311,40 +314,115 @@ $(document).ready(function () {
     });
 });
 
+// ////////////////// Dynamic Program Dropdown /////////////////////////
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         const category = $('#report_category .report').text().replace(/\//g, '_').trim(); // Ensure category is properly trimmed
 
-        console.log("Category JS:", category); // Log the category value
-
         // Ensure category is not empty
-            $('#program').select2({
-                width: '60%',
-                dropdownParent: $('#exampleModal .modal-content'),
-                multiple: true,
-                ajax: {
-                    url: `/getProgram/${encodeURIComponent(category)}`,
-                    dataType: 'json',
-                    processResults: function (data) {
+        $('#program').select2({
+            width: '60%',
+            dropdownParent: $('#exampleModal .modal-content'),
+            ajax: {
+                url: `/getProgram/${encodeURIComponent(category)}`,
+                dataType: 'json',
+                processResults: function (data) {
+                    return {
+                        results: $.map(data, function (program) {
+                            return {
+                                id: program,
+                                text: program
+                            };
+                        })
+                    };
+                }
+            },
+            success: function (data) {
+                console.log("Success:", data); // Log successful response
+            },
+            error: function (xhr, status, error) {
+                console.error("Error:", status, error); // Log AJAX error
+            }
+        });
+
+    });
+});
+
+////////// Dynamic Productline Dropdown /////////////////////////
+
+$(document).ready(function () {
+    $('#exampleModal').on('shown.bs.modal', function () {
+
+
+        $('#product_line').select2({
+            width: '100%',
+            dropdownParent: $('#exampleModal .modal-content'),
+            multiple: true,
+            ajax: {
+                url: '/tab-experience-center/productLine/getProductline',
+                dataType: 'json',
+                delay: 250,
+                data: function (params) {
+                    return {
+                        term: params.term // Term entered by the user
+                    };
+                },
+                processResults: function (response) {
+                    // Check if response is an array
+                    if (Array.isArray(response.data)) {
+                        // Map the array data to Select2 format
                         return {
-                            results: $.map(data, function (program) {
+                            results: response.data.map(function (getProductline) {
                                 return {
-                                    id: program,
-                                    text: program
+                                    id: getProductline.flex_value_id, // Assuming 'flex_value_id' is the id
+                                    text: getProductline.description,
+                                    code: getProductline.flex_value // Store the product code in a 'code' attribute
                                 };
                             })
                         };
+                    } else {
+                        console.error('Response data is not an array:', response.data);
+                        return { results: [] };
                     }
                 },
-                success: function (data) {
-                    console.log("Success:", data); // Log successful response
-                },
                 error: function (xhr, status, error) {
-                    console.error("Error:", status, error); // Log AJAX error
+                    console.error('Error fetching product lines:', error);
                 }
-            });
-      
+            }
+        });
+        // Event listener for changes in the selected product lines
+        $('#product_line').on('select2:select', function (e) {
+            updateProductCode();
+            updateProductLine();
+        });
+
+        $('#product_line').on('select2:unselect', function (e) {
+            updateProductCode(); // Update product code when a product line is removed
+        });
+
+        $('#product_line').on('change', function () {
+            updateProductLine();
+        });
     });
+
+    // Automatic productCode application
+    function updateProductCode() {
+        var selectedProductLines = $('#product_line').select2('data');
+        var productCodes = selectedProductLines.map(function (productLine) {
+            return productLine.code;
+        }).join(', ');
+
+        $('#prod_code').val(productCodes);
+    }
+
+    // For passing data of productline and productCode
+    function updateProductLine() {
+        var selectedProductLines = $('#product_line').select2('data');
+        var productLineDescriptions = selectedProductLines.map(function (productLine) {
+            return productLine.text;
+        }).join(', ');
+        $('#product_line_input').val(productLineDescriptions);
+    }
 });
 
 

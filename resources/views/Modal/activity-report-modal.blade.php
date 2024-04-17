@@ -170,23 +170,16 @@
 
                                 <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                                     <label for="product_line" class="form-label">Product Line:</label>
-                                    <select class="form-control" id="product_line" value="" required> </select>
+                                    <select class="form-control" id="product_line" required> </select>
                                         <!-- Options will be dynamically populated -->
                                 </div>
+                                <input type="hidden" id="product_line_input" name="productLines">
 
-                                <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                                     <label for="prod_code" class="form-label">Product Code:</label>
-                                    <input type="text" class="form-control" id="prod_code" placeholder=""
-                                        value="" required disabled>
+                                    <input type="text" class="form-control" id="prod_code" placeholder="" value="" disabled multiple>
                                 </div>
-
-                                {{-- <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                    <label for="time_expected" class="form-label">Time Expected From Client:</label>
-                                    <select class="form-select get_time" id="time_expected"
-                                        aria-describedby="time_expected" required>
-
-                                    </select>
-                                </div> --}}
+                                {{-- <input type="hidden" id="prod_code_input" name="productCodes"> --}}
 
                                 <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                                     <label for="time_expected" class="form-label">Time Expected From Client:</label>
