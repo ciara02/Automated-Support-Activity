@@ -48,7 +48,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     { title: "Reseller", data: "ar_resellers" },
                     { title: "Venue", data: "ar_venue" },
                     { title: "Status", data: "status_name" },
-                    { title: "Program", data: "program_name" }
+                    { title: "Program", data: "program_name" },
+                    { title: "Product Code", data: "ar_productCode"},
                 ];
 
                 $('#datatable1').DataTable(

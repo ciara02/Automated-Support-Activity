@@ -45,6 +45,8 @@ Route::get('tab-activity/print', [ActivityController::class, 'print']);
 Route::get('/getActivityTypes/{category}', [ActivityController::class, 'getActivityTypes']);
 // Activity Report Program Modal
 Route::get('/getProgram/{category}', [ActivityController::class, 'getProgram']);
+// Activity Report Product Code Modal
+Route::get('/getProductCode/{product_line}', [ActivityController::class, 'getProductCode']);
 
 // ACTIVITY COMPLETION ACCEPTANCE
 Route::get('/tab-activity/act-completion-accept', [ActivityController::class, 'ActCompletionAcceptanceIndex'])->name('tab-activity-completion-acceptance.index');

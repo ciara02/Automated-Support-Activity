@@ -21,6 +21,7 @@ use App\Models\tbl_participants;
 use App\Models\tbl_productLine;
 
 use App\Models\tbl_program_list;
+use Illuminate\Support\Facades\Log;
 
 
 use Carbon\Carbon;
@@ -400,6 +401,13 @@ class ActivityController extends Controller
 
     }
 
+    public function getProductCode(Request $request){
+        $productLine = $request->input('product_line');
+        $productCode = tbl_productLine::where('ProductLine', $productLine)->value('ProductCode');
+        return response()->json($productCode);
+    }
+    
+
 
     public function searchActivityReport(Request $request)
     {
@@ -429,6 +437,7 @@ class ActivityController extends Controller
            'ar_venue',
            'status_name',
            'program_name',
+           'ar_productCode',
         )
         ->orderByRaw('ar_activityDate DESC');
         
