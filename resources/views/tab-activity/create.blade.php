@@ -227,7 +227,7 @@
                             value="{{ now()->format('Y-m-d') }}" readonly >
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-center gap-2">
+                        {{-- <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="validationServer04" class="form-label">Activity Type:</label>
                             <select class="form-select" id="validationServer04" name="act_type_Input"
                                 aria-describedby="validationServer04Feedback" >
@@ -236,6 +236,12 @@
                                 <option>iSupport Demand Gen</option>
                                 <option>iSupport Delivery</option>
                             </select>
+                        </div> --}}
+
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="Activity_Type_Create" class="form-label">Activity Type:</label>
+                            <select class="form-control" id="Activity_Type_Create" value="" required> </select>
+                                <!-- Options will be dynamically populated -->
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2">

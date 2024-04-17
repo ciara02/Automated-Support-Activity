@@ -513,3 +513,57 @@ function updateProductLine() {
   }
 });
 
+/////////////////////////////////// Activity Type ////////////////////////////////////
+
+
+$(document).ready(function () {
+      const category = $('#reportDropdown .act_dropdrown').text().replace(/\//g, '_');
+
+      console.log("category");
+
+      $('#Activity_Type').select2({
+          width: '60%',
+          dropdownParent: $('#exampleModal .modal-content'),
+          ajax: {
+              url: `/getActivityTypes/${encodeURIComponent(category)}`,
+              dataType: 'json',
+              processResults: function (data) {
+                  return {
+                      results: $.map(data, function (activityType) {
+                          return {
+                              id: activityType,
+                              text: activityType
+                          };
+                      })
+                  };
+              }
+          }
+      });
+  
+});
+
+$(document).ready(function() {
+  $('#reportDropdown').change(function() {
+          var category = $(this).val().replace(/\//g, '_');;
+          console.log(category);
+
+          $('#Activity_Type_Create').select2({
+            width: '60%',
+            ajax: {
+                url: `/getActivityTypes/${encodeURIComponent(category)}`,
+                dataType: 'json',
+                processResults: function (data) {
+                    return {
+                        results: $.map(data, function (activityType) {
+                            return {
+                                id: activityType,
+                                text: activityType
+                            };
+                        })
+                    };
+                }
+            }
+        });
+      
+  });
+});
