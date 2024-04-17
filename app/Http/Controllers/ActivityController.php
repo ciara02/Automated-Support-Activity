@@ -16,6 +16,10 @@ use App\Models\tbl_activityType_list;
 
 use App\Models\tbl_participants;
 
+
+
+use App\Models\tbl_productLine;
+
 use App\Models\tbl_program_list;
 
 
@@ -447,6 +451,13 @@ class ActivityController extends Controller
     {
         try {
         $validatedData = $request->validate([
+            //Header
+            'report_Dropdown_Input'=>'required',
+            'projectType_Dropdown_Input'=>'nullable',
+            'status_Dropdown_Input'=>'required',
+            
+
+            //activity details    
             'activityForm_Input'=>'nullable',
             'requester_Input'=> 'nullable',
             'activity_Input'=> 'nullable',
@@ -508,6 +519,11 @@ class ActivityController extends Controller
 
                 
             $tbl_activityCreate = new tbl_activityReport();
+            
+            //Header
+            $tbl_activityCreate->ar_report= $validatedData['report_Dropdown_Input'] ;
+            $tbl_activityCreate->ar_project = isset($validatedData['projectType_Dropdown_Input']) ? $validatedData['resellers_Input'] : null ;
+            $tbl_activityCreate->ar_status= $validatedData['status_Dropdown_Input'] ;
 
             // activity details    
             $tbl_activityCreate->ar_activity = $validatedData['activityForm_Input'] ;
@@ -558,8 +574,8 @@ class ActivityController extends Controller
              $tbl_activityCreate->ar_owner = json_encode($owner); 
             
 
-            //  dd($request->file('image'));
-            // $tbl_activityCreate->save();
+            //  dd($request->all());
+            $tbl_activityCreate->save();
 
         // Check if the file is present in the request
         // Retrieve the uploaded file
@@ -579,8 +595,6 @@ class ActivityController extends Controller
                 $imageModel->att_ar_id = $tbl_activityCreate->ar_id;
                 $imageModel->att_name = $filename;
                 $imageModel->save();
-        
-            return back()->with('success', 'File uploaded successfully.');
 
 
 

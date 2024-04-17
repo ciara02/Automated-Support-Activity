@@ -24,16 +24,16 @@
                 <div class="dropdown">
                     <label for="reportDropdown">Report:</label>
                     <select class="form-control act_dropdrown" id="reportDropdown" data-bs-toggle="dropdown"
-                        aria-haspopup="true" aria-expanded="false">
-                        <option value="" selected>--Select Report--</option>
-                        <option value="Support Request">Support Request</option>
-                        <option value="iSupport Services">iSupport Services</option>
-                        <option value="Client Calls">Client Calls</option>
-                        <option value="Internal Enablement">Internal Enablement</option>
-                        <option value="Partner Enablement/Recruitment">Partner Enablement/Recruitment</option>
-                        <option value="Supporting Activity">Supporting Activity</option>
-                        <option value="Skills Development">Skills Development</option>
-                        <option value="Others">Others</option>
+                        aria-haspopup="true" aria-expanded="false" name="report_Dropdown_Input" required>
+                        <option class="" value="" selected>--Select Report--</option>
+                        <option value="1" class="SupportRequest">Support Request</option>
+                        <option value="2" class="iSupportServices">iSupport Services</option>
+                        <option value="3" class="ClientCalls">Client Calls</option>
+                        <option value="4" class="InternalEnablement">Internal Enablement</option>
+                        <option value="5" class="PartnerEnablement/Recruitment">Partner Enablement/Recruitment</option>
+                        <option value="6" class="SupportingActivity">Supporting Activity</option>
+                        <option value="7" class="SkillsDevelopment">Skills Development</option>
+                        <option value="8" class="Others">Others</option>
                     </select>
                 </div>
             </div>
@@ -41,11 +41,11 @@
             <div class="col-6 col-md-4 mb-3 mt-3">
                 <div class="dropdown proj_type_dropdown"> <!-- Add the class proj_type_dropdown -->
                     <label for="projectTypeDropdown">Project Type:</label>
-                    <select class="form-control" id="projtype_button" disabled data-bs-toggle="dropdown"
-                        aria-haspopup="true" aria-expanded="false">
+                    <select class="form-control" id="projtype_button" disabled data-bs-toggle="dropdown" 
+                        aria-haspopup="true" aria-expanded="false" name="projectType_Dropdown_Input">
                         <option value="" selected>--Select Project Type--</option>
-                        <option value="Implementation">Implementation</option>
-                        <option value="Maintenance Agreement">Maintenance Agreement</option>
+                        <option value="1" class="Implementation">Implementation</option>
+                        <option value="2" class="MaintenanceAgreement">Maintenance Agreement</option>
                     </select>
                 </div>
             </div>
@@ -57,12 +57,12 @@
                 <div class="dropdown">
                     <label for="statusDropdown">Status:</label>
                     <select class="form-control act_dropdrown" id="statusDropdown" data-bs-toggle="dropdown"
-                        aria-haspopup="true" aria-expanded="false">
+                        aria-haspopup="true" aria-expanded="false" name="status_Dropdown_Input" required>
                         <option value="" selected>--Select Status--</option>
-                        <option value="pending">Pending</option>
-                        <option value="cancelled">Cancelled</option>
-                        <option value="creating">Activity Report Being Created</option>
-                        <option value="completed">Completed</option>
+                        <option value="1" class="pending">Pending</option>
+                        <option value="2" class="cancelled">Cancelled</option>
+                        <option value="4" class="creating">Activity Report Being Created</option>
+                        <option value="5" class="completed">Completed</option>
                     </select>
                 </div>
             </div>
@@ -177,12 +177,12 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="validationServer11" class="form-label">Resellers Contact #:</label>
-                            <input type="text" class="form-control" id="validationServer11" value="" name="resellers_contact_Input">
+                            <input type="number" class="form-control" id="validationServer11" value="" name="resellers_contact_Input">
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="validationServer12" class="form-label">Resellers Email:</label>
-                            <input type="text" class="form-control" id="validationServer12" value="" name="resellers_email_Input" >
+                            <input type="email" class="form-control" id="validationServer12" value="" name="resellers_email_Input" >
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
@@ -193,13 +193,13 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">End User Contact #:</label>
-                            <input type="text" class="form-control" id="validationServer12" placeholder="" name="enduser_contact_Input"
+                            <input type="number" class="form-control" id="validationServer12" placeholder="" name="enduser_contact_Input"
                                 value="" >
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">End User Email:</label>
-                            <input type="text" class="form-control" id="validationServer12" placeholder="" name="enduser_email_Input"
+                            <input type="email" class="form-control" id="validationServer12" placeholder="" name="enduser_email_Input"
                                 value="" >
                         </div>
 
@@ -305,7 +305,7 @@
 
                         <div class="col-md-8 d-flex align-items-center gap-2  mt-2">
                             <label for="validationServer12" class="form-label">Send Copy To:</label>
-                            <input type="text" class="form-control" id="send_copy_To" name="send_copy_To"
+                            <input type="email" class="form-control" id="send_copy_To" name="send_copy_To"
                                 placeholder="Enter email addresses separated by comma, for internal and external contacts"
                                 value="" >
                         </div>

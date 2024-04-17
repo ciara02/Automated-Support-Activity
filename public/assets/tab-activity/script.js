@@ -155,11 +155,11 @@ $(document).ready(function () {
       var report = $("#reportDropdown").val();
       var status = $("#statusDropdown").val();
   
-      if (report === "Support Request") {
-        if (status === "pending") {
+      if (report === "1") {
+        if (status === "1") {
           showForms(["act_details", "contract_details"]);
   
-        } else if (status === "cancelled"  || status === "creating"   || status === "completed" ) {
+        } else if (status === "2"  || status === "4"   || status === "5" ) {
           showForms(["act_details", "contract_details", "act_summary_report", "MultiParticipant", "customer_req",
             "act_done", "agreements", "act_plan_recommendation", "attachment"]);
         }
@@ -173,11 +173,11 @@ $(document).ready(function () {
     var status = $("#statusDropdown").val();
 
 
-    if (report === "iSupport Services" || report === "Client Calls"  ) {
-      if (status === "pending") {
+    if (report === "2" || report === "3"  ) {
+      if (status === "1") {
         showForms(["act_form", "contract_details", "act_summary_report"]);
 
-      } else if (status === "cancelled" || status === "creating"   || status === "completed" ) {
+      } else if (status === "2" || status === "4"   || status === "5" ) {
         showForms(["act_form", "contract_details", "act_summary_report", "MultiParticipant",
           "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment"]);
       }
@@ -190,11 +190,11 @@ $(document).ready(function () {
         var report = $("#reportDropdown").val();
         var status = $("#statusDropdown").val();
     
-        if (report === "Internal Enablement") {
-          if (status === "pending") {
+        if (report === "4") {
+          if (status === "1") {
             showForms(["act_form","act_summary_report"]);
     
-          } else if (status === "cancelled" || status === "creating"   || status === "completed" ) {
+          } else if (status === "2" || status === "4"   || status === "5" ) {
             showForms(["act_form","act_summary_report", "MultiParticipant",
               "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment"]);
           }
@@ -207,11 +207,11 @@ $(document).ready(function () {
     var report = $("#reportDropdown").val();
     var status = $("#statusDropdown").val();
 
-    if (report === "Partner Enablement/Recruitment"  || report === "Supporting Activity") {
-      if (status === "pending") {
+    if (report === "5"  || report === "6") {
+      if (status === "1") {
         showForms(["act_form","contract_details","act_summary_report"]);
 
-      } else if (status === "cancelled" || status === "creating"   || status === "completed" ) {
+      } else if (status === "2" || status === "4"   || status === "5" ) {
         showForms(["act_form", "contract_details", "act_summary_report", "MultiParticipant",
           "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment"]);
       }
@@ -475,8 +475,11 @@ $(document).ready(function () {
   $('#product_line_select').on('select2:select', function (e) {
       updateProductCode();
       updateProductCodeAuto();
-      updateProductLine();
   });
+
+  $('#product_line_select').on('change', function() {
+    updateProductLine();
+});
 
 //automatic productCode application
 function updateProductCodeAuto() {
@@ -494,7 +497,7 @@ function updateProductLine() {
   var selectedProductLines = $('#product_line_select').select2('data');
   var productLineDescriptions = selectedProductLines.map(function(productLine) {
       return productLine.text; // Retrieve the description instead of the value
-  });
+  }).join(', ');
   $('#product_line_input').val(productLineDescriptions);
 }
 
@@ -502,7 +505,7 @@ function updateProductLine() {
       var selectedProductLines = $('#product_line_select').select2('data');
       var productCodes = selectedProductLines.map(function(productLine) {
           return productLine.code; // Extract the product code from the 'code' attribute
-      });
+      }).join(', ');
       
       // Update the value of the 'prod_code' input field with the product codes of the selected product lines
       $('#prod_code_input').val(productCodes);
