@@ -137,7 +137,7 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">Date Needed:</label> 
-                            <input type="date" class="form-control datepicker" id="validationServer12" placeholder="" name="date_needed_Input" required
+                            <input type="date" class="form-control datepicker" id="validationServer12" placeholder="" name="date_needed_Input"
                                 >
                         </div>
 
@@ -298,7 +298,7 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="engineer" class="form-label">Engineer:</label>
-                            <select class="form-select" id="engineer" name="engineer_Input"
+                            <select class="form-select" id="engineer" name="engineer_Input[]"
                                 aria-describedby="engineer" >
                             </select>
                         </div>
