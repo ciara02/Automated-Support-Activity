@@ -517,7 +517,7 @@ function updateProductLine() {
 
 $(document).ready(function() {
   $('#reportDropdown').change(function() {
-          var category = $(this).val().replace(/\//g, '_');;
+          var category = $(this).val();
           console.log(category);
 
           $('#Activity_Type_Create').select2({
@@ -545,7 +545,7 @@ $(document).ready(function() {
 
 $(document).ready(function() {
   $('#reportDropdown').change(function() {
-          var category = $(this).val().replace(/\//g, '_');;
+          var category = $(this).val();
           console.log(category);
 
           $('#Program_Create').select2({

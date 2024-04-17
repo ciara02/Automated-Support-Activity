@@ -21,7 +21,7 @@ use App\Models\tbl_participants;
 use App\Models\tbl_productLine;
 
 use App\Models\tbl_program_list;
-use Illuminate\Support\Facades\Log;
+
 
 
 use Carbon\Carbon;
@@ -335,60 +335,36 @@ class ActivityController extends Controller
         return response()->json(['projectName' => $getProject->proj_name ?? '', 'projectTypeName' => $getProject->name ?? '']);
     }
 
-    //////////// Activity Report Modal Get Activity Type /////////////////////////
+    //////////// Activity Report Activity Type Dynamic Dropdown /////////////////////////
 
     public function getActivityTypes($category)
     {
-        // Define type_report_id based on category
-        $typeReportId = 0;
-        switch ($category) {
-            case 'iSupport Services':
-                $typeReportId = 2;
-                break;
-            case 'Client Calls':
-                $typeReportId = 3;
-                break;
-            case 'Internal Enablement':
-                $typeReportId = 4;
-                break;
-            case 'Partner Enablement_Recruitment':
-                $typeReportId = 5;
-                break;    
-            case 'Supporting Activity':
-                $typeReportId = 6;
-                break; 
-            case 'Skills Development':
-                $typeReportId = 7;
-                break; 
-            case 'Others':
-                $typeReportId = 8;
-                break; 
-        }
-
         // Perform a query to fetch the activity types based on the category
-        $activityTypes = tbl_activityType_list::where('type_report_id', $typeReportId)->pluck('type_name');
+        $activityTypes = tbl_activityType_list::where('type_report_id', $category)->pluck('type_name');
 
         return response()->json($activityTypes);
     }
+
+    //////////// Activity Report Program Dynamic Dropdown   /////////////////////////
 
     public function getProgram($category){
    
 
         switch ($category) {
-            case 'iSupport Services':
-            case 'Support Request':
-            case 'Client Calls':
-            case 'Supporting Activity':
-            case 'Skills Development':
+            case 1:
+            case 2:
+            case 3:
+            case 6:
+            case 7:
                 $programIds = [2, 4];
                 break;
-            case 'Internal Enablement':
+            case 4:
                 $programIds = [2, 3, 4];
                 break;
-            case 'Partner Enablement_Recruitment':
+            case 5:
                 $programIds = [1, 2, 4];
                 break;
-            case 'Others':
+            case 8:
                 $programIds = [4];
                 break;
             default:
