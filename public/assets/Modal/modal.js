@@ -130,21 +130,9 @@ $(document).ready(function () {
                         term: params.term, // Pass the search term to the server
                     };
                 },
-                processResults: function (data) {
-                    // Log the success data to console
-                    console.log("Success Data:", data);
-
-                    // Check if id or text properties are objects
+                processResults: function (response) {
                     return {
-                        results: $.map(data.data, function (item) {
-                            // If id or text is an object, access a specific property
-                            var id = typeof item.id === 'object' ? item.id.propertyName : item.id;
-                            var text = typeof item.text === 'object' ? item.text.propertyName : item.text;
-                            return {
-                                id: id,
-                                text: text
-                            };
-                        })
+                        results: response.data
                     };
                 }
             }
@@ -170,21 +158,36 @@ $(document).ready(function () {
                         term: params.term, // Pass the search term to the server
                     };
                 },
-                processResults: function (data) {
-                    // Log the success data to console
-                    console.log("Success Data:", data);
-
-                    // Check if id or text properties are objects
+                processResults: function (response) {
                     return {
-                        results: $.map(data.data, function (item) {
-                            // If id or text is an object, access a specific property
-                            var id = typeof item.id === 'object' ? item.id.propertyName : item.id;
-                            var text = typeof item.text === 'object' ? item.text.propertyName : item.text;
-                            return {
-                                id: id,
-                                text: text
-                            };
-                        })
+                        results: response.data
+                    };
+                }
+            }
+        });
+    });
+});
+
+////////////////////////// Select2 Time Expected //////////////////////////////////
+
+$(document).ready(function () {
+    $('#exampleModal').on('shown.bs.modal', function () {
+        // Initialize Select2 for the engineers dropdown
+        $('#time_expected').select2({
+            width: '60%',
+            dropdownParent: $('#exampleModal .modal-content'),
+            multiple: true,
+            ajax: {
+                url: '/tab-activity/create-activity/getTime',
+                dataType: 'json',
+                data: function (params) {
+                    return {
+                        term: params.term, // Pass the search term to the server
+                    };
+                },
+                processResults: function (response) {
+                    return {
+                        results: response.data
                     };
                 }
             }

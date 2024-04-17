@@ -180,12 +180,18 @@
                                         value="" required disabled>
                                 </div>
 
-                                <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                {{-- <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                                     <label for="time_expected" class="form-label">Time Expected From Client:</label>
                                     <select class="form-select get_time" id="time_expected"
                                         aria-describedby="time_expected" required>
 
                                     </select>
+                                </div> --}}
+
+                                <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
+                                    <label for="time_expected" class="form-label">Time Expected From Client:</label>
+                                    <select class="form-control" id="time_expected" value="" required> </select>
+                                        <!-- Options will be dynamically populated -->
                                 </div>
 
 
