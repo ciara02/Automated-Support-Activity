@@ -227,30 +227,16 @@
                             value="{{ now()->format('Y-m-d') }}" readonly >
                         </div>
 
-                        {{-- <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="validationServer04" class="form-label">Activity Type:</label>
-                            <select class="form-select" id="validationServer04" name="act_type_Input"
-                                aria-describedby="validationServer04Feedback" >
-                                <option selected disabled value="">Choose</option>
-                                <option>Partner Recruitment/Enablement</option>
-                                <option>iSupport Demand Gen</option>
-                                <option>iSupport Delivery</option>
-                            </select>
-                        </div> --}}
-
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="Activity_Type_Create" class="form-label">Activity Type:</label>
                             <select class="form-control" id="Activity_Type_Create" value="" required> </select>
                                 <!-- Options will be dynamically populated -->
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="program_Input" class="form-label">Program:</label>
-                            <select class="form-select" id="program_Input" name="program_Input"
-                                aria-describedby="program_Input" >
-                                <option selected disabled value="">Choose</option>
-                                <option value="2">VSTECS Experience Center</option>
-                                <option value="4">None</option>
+                        <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
+                            <label for="Program_Create" class="form-label">Program</label>
+                            <select class="form-control" id="Program_Create" required>
+                                <!-- Options will be dynamically populated -->
                             </select>
                         </div>
 
