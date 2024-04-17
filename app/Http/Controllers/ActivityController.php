@@ -9,9 +9,9 @@ use App\Models\tbl_project_type_list;
 use App\Models\tbl_time_list;
 use App\Models\tbl_prodEngineers;
 use App\Models\tbl_activityReport;
-use App\Models\tbl_productLine;
-use Illuminate\Database\QueryException;
-use Illuminate\Support\Facades\Validator;
+use App\Models\tbl_attachments;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
 use App\Models\tbl_activityType_list;
 
 use App\Models\tbl_participants;
@@ -453,7 +453,7 @@ class ActivityController extends Controller
             'special_instruct_Input' => 'nullable',
             'reference_No' => 'nullable',
             'date_filed_Input' => 'nullable',
-            'date_needed_Input' => 'nullable',
+            'date_needed_Input' => 'required',
             
             //Contract Details
             'resellers_Input' => 'nullable',
@@ -491,8 +491,11 @@ class ActivityController extends Controller
             'starting_date' =>'nullable',
             'details_input' =>'nullable',
             'owner_input' =>'nullable',
+
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,pdf|max:10240', // Adjust the maximum file size as needed
         ]);
-        
+       
+
         $productLines = $request->input('productLines');
         $productCodes = $request->input('productCodes');
         $engr_name = $request->input('engineers_Input');
@@ -502,7 +505,6 @@ class ActivityController extends Controller
         $starting_Date = $request->input('starting_date');
         $details = $request->input('details_input');
         $owner = $request->input('owner_input');
-        
 
                 
             $tbl_activityCreate = new tbl_activityReport();
@@ -551,12 +553,37 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_agreements = isset($validatedData['agreements_Input']) ? $validatedData['agreements_Input'] : null;
 
              //Action Plan
-             $tbl_activityCreate->ar_targetDate = json_encode($starting_Date); // Storing as JSON for simplicity
+            //  $tbl_activityCreate->ar_targetDate = json_encode($starting_Date); // Storing as JSON for simplicity
              $tbl_activityCreate->ar_details = json_encode($details); 
              $tbl_activityCreate->ar_owner = json_encode($owner); 
+            
 
-       
+            //  dd($request->file('image'));
             // $tbl_activityCreate->save();
+
+        // Check if the file is present in the request
+        // Retrieve the uploaded file
+            $file = $request->file('image');
+
+            // Generate a unique filename
+            $filename = uniqid() . '_' . $file->getClientOriginalName();
+
+            // Specify the destination path
+            $destinationPath = storage_path('app/public/uploads');
+
+            // Move the uploaded file to the destination path
+            $file->move($destinationPath, $filename);
+        
+                // Save the file path to the database
+                $imageModel = new tbl_attachments();
+                $imageModel->att_ar_id = $tbl_activityCreate->ar_id;
+                $imageModel->att_name = $filename;
+                $imageModel->save();
+        
+            return back()->with('success', 'File uploaded successfully.');
+
+
+
 
               // Assuming you have multiple engineers, and they are sent as an array
                     // Check if the input is an array
@@ -611,24 +638,38 @@ class ActivityController extends Controller
                 }
             }
     
-                //Action Plan
-                if (is_array($starting_Date) && is_array($details) && is_array($owner) && count($starting_Date) === count($details) && count($details) === count($owner)) {
-                    // Iterate over the array of starting dates, details, and owners
-                    for ($i = 0; $i < count($starting_Date); $i++) {
-                        $actionPlan = new tbl_actionPlan();
-                        $actionPlan->ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
-                        $actionPlan->PlanTargetDate = $starting_Date[$i]; // Assuming you have a field to store the starting date
-                        $actionPlan->PlanDetails = $details[$i]; // Assuming you have a field to store the details
-                        $actionPlan->PlanOwner = $owner[$i]; // Assuming you have a field to store the owner
-                        $actionPlan->save();
+               // Action Plan
+            if (is_array($starting_Date) && is_array($details) && is_array($owner) && count($starting_Date) === count($details) && count($details) === count($owner)) {
+                // Iterate over the array of starting dates, details, and owners
+                for ($i = 0; $i < count($starting_Date); $i++) {
+                    // Convert "dd-yyyy-mm" format to "yyyy-mm-dd" and nullify invalid dates
+                    $startingDate = $starting_Date[$i];
+                    if ($startingDate === null || preg_match('/^\d{2}-\d{4}-\d{2}$/', $startingDate)) {
+                        $startingDate = null;
+                    } else {
+                        $carbonDate = Carbon::createFromFormat('Y-m-d', $startingDate);
+                        if (!$carbonDate) {
+                            $startingDate = null; // Invalid date format, set to null
+                        } else {
+                            $startingDate = $carbonDate->toDateString(); // Convert to "yyyy-mm-dd" format
+                        }
                     }
+
+                    // Create and save the action plan
+                    $actionPlan = new tbl_actionPlan();
+                    $actionPlan->ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                    $actionPlan->PlanTargetDate = $startingDate; // Assuming you have a field to store the starting date
+                    $actionPlan->PlanDetails = $details[$i]; // Assuming you have a field to store the details
+                    $actionPlan->PlanOwner = $owner[$i]; // Assuming you have a field to store the owner
+                    $actionPlan->save();
+                }
             }
 
-            dd($request->all());
+
             return redirect()->route('tab-activity.create')->with('success', 'New activity created successfully');
-        } catch (\Exception $e) {
-            // Handle exceptions, you may want to log or display an error message
-            dd($e->getMessage());
+        } catch (ValidationException $e) {
+            // Handle validation errors
+          dd($e->getMessage());
         }
     }
 }
