@@ -113,7 +113,7 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="engineers" class="form-label">Product Engineers Only:</label>
-                            <select class="form-control" id="prod_engineers" multiple="multiple" name="prod_engineers_Input"
+                            <select class="form-control" id="prod_engineers" multiple="multiple" name="prod_engineers_Input[]"
                                 ></select>
                         </div>
 
@@ -251,15 +251,15 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="product_line_select" class="form-label">Product Line:</label>
-                            <select class="form-select" id="product_line_select" placeholder="" value="" multiple></select>
+                            <select class="form-select" id="product_line_select" placeholder="" value="" multiple ></select>
                         </div>
-                        <input type="hidden" id="product_line_input" name="productLines">
+                        <input type="hidden" id="product_line_input" name="productLines[]" >
                         
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="prod_code" class="form-label">Product Code:</label>
-                            <input type="text" class="form-control" id="prod_code" placeholder="" value="" disabled multiple>
+                            <input type="text" class="form-control" id="prod_code" placeholder="" value="" multiple disabled >
                         </div>
-                        <input type="hidden" id="prod_code_input" name="productCodes">
+                        <input type="hidden" id="prod_code_input" multiple name="productCodes[]">
                         
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
