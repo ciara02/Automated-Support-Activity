@@ -540,3 +540,31 @@ $(document).ready(function() {
       
   });
 });
+
+/////////////////////////////////// Program ////////////////////////////////////
+
+$(document).ready(function() {
+  $('#reportDropdown').change(function() {
+          var category = $(this).val().replace(/\//g, '_');;
+          console.log(category);
+
+          $('#Program_Create').select2({
+            width: '60%',
+            ajax: {
+                url: `/getProgram/${encodeURIComponent(category)}`,
+                dataType: 'json',
+                processResults: function (data) {
+                    return {
+                        results: $.map(data, function (activityType) {
+                            return {
+                                id: activityType,
+                                text: activityType
+                            };
+                        })
+                    };
+                }
+            }
+        });
+      
+  });
+});
