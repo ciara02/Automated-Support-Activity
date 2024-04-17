@@ -472,6 +472,8 @@ class ActivityController extends Controller
 
         $productLines = $request->input('productLines');
         $productCodes = $request->input('productCodes');
+        $productLinesArray = explode(',', $productLines[0]);
+        $productCodesArray = explode(',', $productCodes[0]);
         $engr_name = $request->input('engineer_Input');
         $prod_engr_name = $request->input('prod_engineers_Input');
         $participants = $request->input('participant_Input');
@@ -510,8 +512,9 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_timeReported = isset($validatedData['time_reported_Input']) ? $validatedData['time_reported_Input'] : null;
             $tbl_activityCreate->ar_timeExited = isset($validatedData['time_exited_Input']) ? $validatedData['time_exited_Input'] : null;
             $tbl_activityCreate->ar_timeExpected = isset($validatedData['time_expected_Input']) ? $validatedData['time_expected_Input'] : null;
-            $tbl_activityCreate->ar_productLine = $productLines;
-            $tbl_activityCreate->ar_productCode = $productCodes;
+            // Store the arrays in your database
+            $tbl_activityCreate->ar_productLine = $productLinesArray;
+            $tbl_activityCreate->ar_productCode = $productCodesArray;
             $tbl_activityCreate->ar_activityType = isset($validatedData['act_type_Input']) ? $validatedData['act_type_Input'] : null; 
             $tbl_activityCreate->ar_program = isset($validatedData['program_Input']) ? $validatedData['program_Input'] : null;
             $tbl_activityCreate->ar_venue = isset($validatedData['venue_Input']) ? $validatedData['venue_Input'] : null;
@@ -536,7 +539,7 @@ class ActivityController extends Controller
              $tbl_activityCreate->ar_owner = json_encode($owner); 
             
 
-             dd($request->all());
+            //  dd($productCodesArray);
             $tbl_activityCreate->save();
 
         // Retrieve the uploaded file
@@ -605,6 +608,18 @@ class ActivityController extends Controller
                     $prod_engineer->prodEngr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
                     $prod_engineer->prodEngr_name = $prod_engr_name[$i]; // Assuming you have a field to store the engineer's id or name
                     $prod_engineer->save();
+            }
+        }
+        
+        
+        if (is_array($productLinesArray) && is_array($productCodesArray) && count($productLinesArray) === count($productCodesArray)) {
+            // Iterate over the array of product lines and product codes
+            for ($i = 0; $i < count($productLinesArray); $i++) {
+                $productLineVert = new tbl_productLine();
+                $productLineVert->ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                $productLineVert->ProductLine = $productLinesArray[$i]; // Set the product line name
+                $productLineVert->ProductCode = $productCodesArray[$i]; // Set the product code value
+                $productLineVert->save();
             }
         }
 

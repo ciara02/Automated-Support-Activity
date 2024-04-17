@@ -11,6 +11,9 @@ class tbl_productLine extends Model
     protected $table = 'tbl_productLine';
     use HasFactory;
 
+    protected $primaryKey = 'ar_id';
+    protected $fillable = ['ProductLine, ProductCode'];
+
     public function prod_line()
     {
         return $this->hasOne(tbl_productLine::class, 'ar_id', 'ar_id');
