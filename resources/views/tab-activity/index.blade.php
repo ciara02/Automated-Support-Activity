@@ -83,9 +83,9 @@
                             <div class="card-body">
                                 <div class="row">
                                     <div class="col-md-4 align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">Date:</label>
-                                        <input type="date" class="form-control" id="date" value="" name="quick_date_input"
-                                            required>
+                                        <label for="validationServer10" class="form-label">Date Filed:</label>
+                                        <input type="text" class="form-control" id="date" name="quick_date_input"
+                                        value="{{ now()->format('Y-m-d') }}"  readonly>
                                     </div>
 
 
@@ -133,7 +133,9 @@
                                     <div class="col-md-4 align-items-center gap-2 mb-2">
                                         <label for="Act_Report_Activity_Type" class="form-label">Activity Type:</label>
                                         <select  class="form-control" id="Act_Report_Activity_Type" name="quick_activity_input" disabled
-                                            value="" required></select>
+                                            value="" required>
+                                            <option selected>--Select Activity Type--</option>
+                                        </select>
                                     </div>
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
