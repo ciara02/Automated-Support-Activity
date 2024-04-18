@@ -102,18 +102,16 @@
                                         </select>
                                     </div>
 
-                                    <div class="col-md-4  align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">From:</label>
-                                        <input class="form-control" id="validationServer10" value="" name="quick_from_input"
-                                            required>
+                                    <div class="col-md-4 align-items-center gap-2 mb-2">
+                                        <label for="from_time" class="form-label">From:</label>
+                                        <select class="form-control quick_get_time" id="from_time" name="quick_from_input" required></select>
                                     </div>
-
-                                    <div class="col-md-4  align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">To:</label>
-                                        <input class="form-control" id="validationServer10" name="quick_to_input"
-                                            value="" required>
+                                    
+                                    <div class="col-md-4 align-items-center gap-2 mb-2">
+                                        <label for="to_time" class="form-label">To:</label>
+                                        <select class="form-control quick_get_time" id="to_time" name="quick_to_input" required></select>
                                     </div>
-
+                                    
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
                                         <label for="validationServer10" class="form-label">Category:</label>
                                             <select class="form-control act_dropdrown" id="reportDropdown" data-bs-toggle="dropdown"

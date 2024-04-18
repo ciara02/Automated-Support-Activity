@@ -147,3 +147,29 @@ $(document).ready(function() {
     });
 });
 
+$(document).ready(function () {
+ $('#add_quick_activity').on('shown.bs.modal', function () {
+    // Initialize Select2 for the engineers dropdown
+    $('.quick_get_time').select2({
+        width: '100%',
+        dropdownParent: $('#add_quick_activity .modal-content'),
+        // minimumInputLength: 1, // Minimum characters to start searching
+        ajax: {
+            url: '/tab-activity/create-activity/getTime',
+            dataType: 'json',
+            // delay: 250, // Delay in milliseconds before making the request
+            data: function (params) {
+                return {
+                    term: params.term, // Pass the search term to the server
+                };
+            },
+            processResults: function (response) {
+              return {
+                  results: response.data
+              };
+          }
+        },
+  
+    });
+ });
+});
