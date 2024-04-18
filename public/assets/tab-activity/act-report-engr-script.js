@@ -34,9 +34,8 @@
 $(document).ready(function () {
     $('#add_quick_activity').on('shown.bs.modal', function () {
         $('#quick_engineer').select2({
-            width: '60%',
+            width: '100%',
             dropdownParent: $('#add_quick_activity .modal-content'),
-            multiple: true,
             ajax: {
                 url: '/ldap',
                 dataType: 'json',
