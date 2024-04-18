@@ -118,7 +118,7 @@
                                         <label for="validationServer10" class="form-label">Category:</label>
                                             <select class="form-control act_dropdrown" id="reportDropdown" data-bs-toggle="dropdown"
                                                 aria-haspopup="true" aria-expanded="false" name="quick_report_dropdown_Input" required>
-                                                <option class="" value="0" selected>--Select Report--</option>
+                                                <option disabled selected>--Select Report--</option>
                                                 <option value="1">Support Request</option>
                                                 <option value="2">iSupport Services</option>
                                                 <option value="3">Client Calls</option>

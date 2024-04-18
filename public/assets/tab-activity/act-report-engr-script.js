@@ -137,11 +137,12 @@ $(document).ready(function() {
             });
 
             // Check if category value is not equal to 1
-            if (category !== "1"  && category !== "0") {
+            if (category !== "1") {
                 enableActivityTypeSelect();
             }else{
                 disableActivityTypeSelect();
             }
+            $('#Act_Report_Activity_Type').val(null).trigger('change');
         });
     });
 });
