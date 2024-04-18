@@ -42,6 +42,9 @@ Route::get('/tab-activity/create-activity/getTime', [ActivityController::class, 
 Route::get('/tab-activity/index/getProjName', [ActivityController::class, 'getProjName']);
 Route::get('tab-activity/print', [ActivityController::class, 'print']);
 
+// Activity Quick Add Activity Type Modal
+Route::get('/getQuickActivityTypes/{category}', [ActivityController::class, 'getQuickActivityTypes']);
+
 // Activity Report Activity Type Modal
 Route::get('/getActivityTypes/{category}', [ActivityController::class, 'getActivityTypes']);
 // Activity Report Program Modal

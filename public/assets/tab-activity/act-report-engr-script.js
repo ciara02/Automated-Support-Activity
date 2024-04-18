@@ -149,14 +149,14 @@ $(document).ready(function() {
                 width: '100%',
                 dropdownParent: $('#add_quick_activity .modal-content'),
                 ajax: {
-                    url: `/getActivityTypes/${encodeURIComponent(category)}`,
+                    url: `/getQuickActivityTypes/${encodeURIComponent(category)}`,
                     dataType: 'json',
                     processResults: function (data) {
                         return {
                             results: $.map(data, function (activityType) {
                                 return {
-                                    id: activityType,
-                                    text: activityType
+                                    id: activityType.type_id,
+                                    text: activityType.type_name
                                 };
                             })
                         };
