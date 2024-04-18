@@ -159,11 +159,11 @@ class ActivityController extends Controller
     public function getTime(Request $request)
     {
         $term = $request->input('term');
-    
+
         $timeData = tbl_time_list::where('key_time', 'like', "%$term%")
             ->orderBy('key_id')
             ->get(['key_id', 'key_time']); // Select both key_id and key_time
-    
+
         // Map the data to the format expected by Select2
         $formattedData = $timeData->map(function ($time) {
             return [
@@ -171,12 +171,12 @@ class ActivityController extends Controller
                 'text' => $time->key_time
             ];
         });
-    
+
         return response()->json(['data' => $formattedData]);
     }
 
 
-   
+
     public function print(Request $request)
     {
         $dateFrom = $request->input('dateFrom');
@@ -218,7 +218,7 @@ class ActivityController extends Controller
 
         return view('tab-activity.print', compact('act_report'));
     }
-   
+
     //------------------------------ ACTIVITY COMPLETION ACCEPTANCE -------------------------------------
 
     public function ActCompletionAcceptanceIndex()
@@ -339,31 +339,74 @@ class ActivityController extends Controller
 
     public function getActivityTypes($category)
     {
+        // Define type_report_id based on category
+        $typeReportId = 0;
+        switch ($category) {
+            case 'iSupport Services':
+            case 2:
+                $typeReportId = 2;
+                break;
+            case 'Client Calls':
+            case 3:
+                $typeReportId = 3;
+                break;
+            case 'Internal Enablement':
+            case 4:
+                $typeReportId = 4;
+                break;
+            case 'Partner Enablement_Recruitment':
+            case 5:
+                $typeReportId = 5;
+                break;
+            case 'Supporting Activity':
+            case 6:
+                $typeReportId = 6;
+                break;
+            case 'Skills Development':
+            case 7:
+                $typeReportId = 7;
+                break;
+            case 'Others':
+            case 8:
+                $typeReportId = 8;
+                break;
+        }
+
         // Perform a query to fetch the activity types based on the category
-        $activityTypes = tbl_activityType_list::where('type_report_id', $category)->pluck('type_name');
+        $activityTypes = tbl_activityType_list::where('type_report_id', $typeReportId)->pluck('type_name');
 
         return response()->json($activityTypes);
     }
 
+
     //////////// Activity Report Program Dynamic Dropdown   /////////////////////////
 
-    public function getProgram($category){
-   
+    public function getProgram($category)
+    {
+
 
         switch ($category) {
+            case 'Support Request':
             case 1:
+            case 'iSupport Services':
             case 2:
+            case 'Client Calls':
             case 3:
+            case 'Supporting Activity':
             case 6:
+            case 'Skills Development':
             case 7:
                 $programIds = [2, 4];
                 break;
+            case 'Internal Enablement':
             case 4:
                 $programIds = [2, 3, 4];
                 break;
+            case 'Partner Enablement_Recruitment':
             case 5:
                 $programIds = [1, 2, 4];
                 break;
+            case 'Others':
             case 8:
                 $programIds = [4];
                 break;
@@ -371,18 +414,18 @@ class ActivityController extends Controller
                 $programIds = [];
                 break;
         }
-             // Perform a query to fetch the activity types based on the category
-                $programs = tbl_program_list::whereIn('program_id', $programIds)->pluck('program_name');
-                return response()->json($programs);
-
+        // Perform a query to fetch the activity types based on the category
+        $programs = tbl_program_list::whereIn('program_id', $programIds)->pluck('program_name');
+        return response()->json($programs);
     }
 
-    public function getProductCode(Request $request){
+    public function getProductCode(Request $request)
+    {
         $productLine = $request->input('product_line');
         $productCode = tbl_productLine::where('ProductLine', $productLine)->value('ProductCode');
         return response()->json($productCode);
     }
-    
+
 
 
     public function searchActivityReport(Request $request)
@@ -392,38 +435,38 @@ class ActivityController extends Controller
         $engineerName = $request->input('engineerName');
 
         $DigiknowEngr = tbl_activityReport::leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
-        ->leftjoin('tbl_time_list as tr', 'tbl_activityReport.ar_timeReported', '=', 'tr.key_id')
-        ->leftjoin('tbl_time_list as t_exited', 'tbl_activityReport.ar_timeExited', '=', 't_exited.key_id')
-        ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
-        ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
-        ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
-        ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
-        ->leftjoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
-        ->select(
-          'ar_activityDate',
-          'ar_refNo',
-           'engr_name',
-           'tr.key_time as time_reported',
-           't_exited.key_time as time_exited',
-           'report_name',
-           'type_name',
-           'ProductLine',
-           'ar_activity',
-           'ar_resellers',
-           'ar_venue',
-           'status_name',
-           'program_name',
-           'ar_productCode',
-        )
-        ->orderByRaw('ar_activityDate DESC');
-        
+            ->leftjoin('tbl_time_list as tr', 'tbl_activityReport.ar_timeReported', '=', 'tr.key_id')
+            ->leftjoin('tbl_time_list as t_exited', 'tbl_activityReport.ar_timeExited', '=', 't_exited.key_id')
+            ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
+            ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
+            ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
+            ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+            ->leftjoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
+            ->select(
+                'ar_activityDate',
+                'ar_refNo',
+                'engr_name',
+                'tr.key_time as time_reported',
+                't_exited.key_time as time_exited',
+                'report_name',
+                'type_name',
+                'ProductLine',
+                'ar_activity',
+                'ar_resellers',
+                'ar_venue',
+                'status_name',
+                'program_name',
+                'ar_productCode',
+            )
+            ->orderByRaw('ar_activityDate DESC');
 
-    if (!empty($startDate) && !empty($endDate)) {
-        $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
-    }
-    if (!empty($engineerName)) {
-        $DigiknowEngr = $DigiknowEngr->where('tbl_engineers.engr_name', 'like', '%' . $engineerName . '%');
-    }
+
+        if (!empty($startDate) && !empty($endDate)) {
+            $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
+        }
+        if (!empty($engineerName)) {
+            $DigiknowEngr = $DigiknowEngr->where('tbl_engineers.engr_name', 'like', '%' . $engineerName . '%');
+        }
 
         $DigiknowEngr = $DigiknowEngr->get();
 
@@ -435,92 +478,92 @@ class ActivityController extends Controller
     public function store(Request $request)
     {
         try {
-        $validatedData = $request->validate([
-            //Header
-            'report_Dropdown_Input'=>'required',
-            'projectType_Dropdown_Input'=>'nullable',
-            'status_Dropdown_Input'=>'required',
-            
+            $validatedData = $request->validate([
+                //Header
+                'report_Dropdown_Input' => 'required',
+                'projectType_Dropdown_Input' => 'nullable',
+                'status_Dropdown_Input' => 'required',
 
-            //activity details    
-            'activityForm_Input'=>'nullable',
-            'requester_Input'=> 'nullable',
-            'activity_Input'=> 'nullable',
-            'special_instruct_Input' => 'nullable',
-            'reference_No' => 'nullable',
-            'date_filed_Input' => 'nullable',
-            'date_needed_Input' => 'nullable',
-            
-            
-            //Contract Details
-            'resellers_Input' => 'nullable',
-            'resellers_contact_Input' => 'nullable',
-            'enduser_Input' => 'nullable',
-            'enduser_contact_Input' => 'nullable',
-            'enduser_email_Input' => 'nullable',
-            'enduser_loc_Input' => 'nullable',
 
-            //Activity Summary Report
-            'act_date_Input' => 'nullable',
-            'act_type_Input' => 'nullable',
-            'program_Input' => 'nullable',
-            'productLines'  => 'nullable',
-            'productCodes' => 'nullable',
-            'time_expected_Input' => 'nullable',
-            'time_reported_Input' => 'nullable',
-            'time_exited_Input' => 'nullable',
-            'venue_Input' => 'nullable',
+                //activity details    
+                'activityForm_Input' => 'nullable',
+                'requester_Input' => 'nullable',
+                'activity_Input' => 'nullable',
+                'special_instruct_Input' => 'nullable',
+                'reference_No' => 'nullable',
+                'date_filed_Input' => 'nullable',
+                'date_needed_Input' => 'nullable',
 
-            //participants/position
-            'participant_Input' => 'nullable',
-            'position_Input' => 'nullable',
 
-            //Customer Requirements
-            'cust_requirements_Input'=> 'nullable',
+                //Contract Details
+                'resellers_Input' => 'nullable',
+                'resellers_contact_Input' => 'nullable',
+                'enduser_Input' => 'nullable',
+                'enduser_contact_Input' => 'nullable',
+                'enduser_email_Input' => 'nullable',
+                'enduser_loc_Input' => 'nullable',
 
-            //Activity Done
-            'activity_done_Input'=> 'nullable',
+                //Activity Summary Report
+                'act_date_Input' => 'nullable',
+                'act_type_Input' => 'nullable',
+                'program_Input' => 'nullable',
+                'productLines'  => 'nullable',
+                'productCodes' => 'nullable',
+                'time_expected_Input' => 'nullable',
+                'time_reported_Input' => 'nullable',
+                'time_exited_Input' => 'nullable',
+                'venue_Input' => 'nullable',
 
-            //agreements
-            'agreements_Input'=>'nullable',
+                //participants/position
+                'participant_Input' => 'nullable',
+                'position_Input' => 'nullable',
 
-            //actionPlan
-            'starting_date' =>'nullable',
-            'details_input' =>'nullable',
-            'owner_input' =>'nullable',
+                //Customer Requirements
+                'cust_requirements_Input' => 'nullable',
 
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,pdf|max:10240', // Adjust the maximum file size as needed
-        ]);
-       
+                //Activity Done
+                'activity_done_Input' => 'nullable',
 
-        $productLines = $request->input('productLines');
-        $productCodes = $request->input('productCodes');
-        $productLinesArray = explode(',', $productLines[0]);
-        $productCodesArray = explode(',', $productCodes[0]);
-        $engr_name = $request->input('engineer_Input');
-        $prod_engr_name = $request->input('prod_engineers_Input');
-        $participants = $request->input('participant_Input');
-        $position = $request->input('position_Input');
-        $starting_Date = $request->input('starting_date');
-        $details = $request->input('details_input');
-        $owner = $request->input('owner_input');
+                //agreements
+                'agreements_Input' => 'nullable',
 
-                
+                //actionPlan
+                'starting_date' => 'nullable',
+                'details_input' => 'nullable',
+                'owner_input' => 'nullable',
+
+                'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,pdf|max:10240', // Adjust the maximum file size as needed
+            ]);
+
+
+            $productLines = $request->input('productLines');
+            $productCodes = $request->input('productCodes');
+            $productLinesArray = explode(',', $productLines[0]);
+            $productCodesArray = explode(',', $productCodes[0]);
+            $engr_name = $request->input('engineer_Input');
+            $prod_engr_name = $request->input('prod_engineers_Input');
+            $participants = $request->input('participant_Input');
+            $position = $request->input('position_Input');
+            $starting_Date = $request->input('starting_date');
+            $details = $request->input('details_input');
+            $owner = $request->input('owner_input');
+
+
             $tbl_activityCreate = new tbl_activityReport();
-            
+
             //Header
-            $tbl_activityCreate->ar_report= $validatedData['report_Dropdown_Input'] ;
-            $tbl_activityCreate->ar_project = isset($validatedData['projectType_Dropdown_Input']) ? $validatedData['projectType_Dropdown_Input'] : null ;
-            $tbl_activityCreate->ar_status= $validatedData['status_Dropdown_Input'] ;
+            $tbl_activityCreate->ar_report = $validatedData['report_Dropdown_Input'];
+            $tbl_activityCreate->ar_project = isset($validatedData['projectType_Dropdown_Input']) ? $validatedData['projectType_Dropdown_Input'] : null;
+            $tbl_activityCreate->ar_status = $validatedData['status_Dropdown_Input'];
 
             // activity details    
-            $tbl_activityCreate->ar_activity = $validatedData['activityForm_Input'] ;
-            $tbl_activityCreate->ar_requester = $validatedData['requester_Input'] ;
-            $tbl_activityCreate->ar_instruction = $validatedData['special_instruct_Input'] ;
-            $tbl_activityCreate->ar_refNo = $validatedData['reference_No'] ;
-            $tbl_activityCreate->ar_date_filed = $validatedData['date_filed_Input'] ;
+            $tbl_activityCreate->ar_activity = $validatedData['activityForm_Input'];
+            $tbl_activityCreate->ar_requester = $validatedData['requester_Input'];
+            $tbl_activityCreate->ar_instruction = $validatedData['special_instruct_Input'];
+            $tbl_activityCreate->ar_refNo = $validatedData['reference_No'];
+            $tbl_activityCreate->ar_date_filed = $validatedData['date_filed_Input'];
             $tbl_activityCreate->ar_date_needed = isset($validatedData['date_needed_Input']) ? $validatedData['date_needed_Input'] : null;
-            $tbl_activityCreate->ar_sendCopyTo = $request->input('send_copy_toInput') ;
+            $tbl_activityCreate->ar_sendCopyTo = $request->input('send_copy_toInput');
 
             // contract
             $tbl_activityCreate->ar_resellers = isset($validatedData['resellers_Input']) ? $validatedData['resellers_Input'] : null;
@@ -528,7 +571,7 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_endUser = isset($validatedData['enduser_Input']) ? $validatedData['enduser_Input'] : null;
             $tbl_activityCreate->ar_endUser_contact = isset($validatedData['enduser_contact_Input']) ? $validatedData['enduser_contact_Input'] : null;
             $tbl_activityCreate->ar_endUser_phoneEmail = isset($validatedData['enduser_email_Input']) ? $validatedData['enduser_email_Input'] : null;
-            $tbl_activityCreate->ar_endUser_loc = isset($validatedData['enduser_loc_Input']) ? $validatedData['enduser_loc_Input'] : null;            
+            $tbl_activityCreate->ar_endUser_loc = isset($validatedData['enduser_loc_Input']) ? $validatedData['enduser_loc_Input'] : null;
 
             //Activity Summary Report
             $tbl_activityCreate->ar_activityDate = isset($validatedData['act_date_Input']) ? $validatedData['act_date_Input'] : null;
@@ -538,115 +581,115 @@ class ActivityController extends Controller
             // Store the arrays in your database
             $tbl_activityCreate->ar_productLine = $productLinesArray;
             $tbl_activityCreate->ar_productCode = $productCodesArray;
-            $tbl_activityCreate->ar_activityType = isset($validatedData['act_type_Input']) ? $validatedData['act_type_Input'] : null; 
+            $tbl_activityCreate->ar_activityType = isset($validatedData['act_type_Input']) ? $validatedData['act_type_Input'] : null;
             $tbl_activityCreate->ar_program = isset($validatedData['program_Input']) ? $validatedData['program_Input'] : null;
             $tbl_activityCreate->ar_venue = isset($validatedData['venue_Input']) ? $validatedData['venue_Input'] : null;
             $tbl_activityCreate->prod_engr_name;
 
             //Participants/positions
             $tbl_activityCreate->ar_productLine = json_encode($participants); // Storing as JSON for simplicity
-            $tbl_activityCreate->ar_productCode = json_encode($position); 
+            $tbl_activityCreate->ar_productCode = json_encode($position);
 
-           //Customer Requirements
+            //Customer Requirements
             $tbl_activityCreate->ar_custRequirements = isset($validatedData['cust_requirements_Input']) ? $validatedData['cust_requirements_Input'] : null;
 
-             //Act Done
+            //Act Done
             $tbl_activityCreate->ar_activityDone = isset($validatedData['activity_done_Input']) ? $validatedData['activity_done_Input'] : null;
 
             //agreements
             $tbl_activityCreate->ar_agreements = isset($validatedData['agreements_Input']) ? $validatedData['agreements_Input'] : null;
 
-             //Action Plan
+            //Action Plan
             //  $tbl_activityCreate->ar_targetDate = json_encode($starting_Date); // Storing as JSON for simplicity
-             $tbl_activityCreate->ar_details = json_encode($details); 
-             $tbl_activityCreate->ar_owner = json_encode($owner); 
-            
+            $tbl_activityCreate->ar_details = json_encode($details);
+            $tbl_activityCreate->ar_owner = json_encode($owner);
+
 
             //  dd($productCodesArray);
             $tbl_activityCreate->save();
 
-        // Retrieve the uploaded file
+            // Retrieve the uploaded file
             $file = $request->file('image');
 
-        // Check if a file has been uploaded
-        if ($file) {
-            // Generate a unique filename
-            $filename = uniqid() . '_' . $file->getClientOriginalName();
+            // Check if a file has been uploaded
+            if ($file) {
+                // Generate a unique filename
+                $filename = uniqid() . '_' . $file->getClientOriginalName();
 
-            // Specify the destination path
-            $destinationPath = storage_path('app/public/uploads');
+                // Specify the destination path
+                $destinationPath = storage_path('app/public/uploads');
 
-            // Move the uploaded file to the destination path
-            $file->move($destinationPath, $filename);
+                // Move the uploaded file to the destination path
+                $file->move($destinationPath, $filename);
 
-            // Save the file path to the database
-            $imageModel = new tbl_attachments();
-            $imageModel->att_ar_id = $tbl_activityCreate->ar_id;
-            $imageModel->att_name = $filename;
-            $imageModel->save();
-        } else {
-            // Handle the case where no file has been uploaded
-            // For example, you can display a message to the user or perform other actions
-            // Here, we're setting a default value for the filename
-            $filename = null;
+                // Save the file path to the database
+                $imageModel = new tbl_attachments();
+                $imageModel->att_ar_id = $tbl_activityCreate->ar_id;
+                $imageModel->att_name = $filename;
+                $imageModel->save();
+            } else {
+                // Handle the case where no file has been uploaded
+                // For example, you can display a message to the user or perform other actions
+                // Here, we're setting a default value for the filename
+                $filename = null;
 
-            // You can also display a message to the user if needed
-            // For example:
-            // return redirect()->back()->with('error', 'No file uploaded.');
-        }
-
-
-
-        //     // Check if the input is an array
-        // if (is_array($engr_name)) {
-        //     // Iterate over the array of engineers
-        //     foreach ($engr_name as $engineerName) {
-        //         $engineer = new tbl_engineers();
-        //         $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
-        //         $engineer->engr_name = $engineerName; // Set the engineer's name
-        //         $engineer->save();
-        //     }
-        // } else {
-        //     // If it's not an array (i.e., there's only one engineer selected)
-        //     $engineer = new tbl_engineers();
-        //     $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
-        //     $engineer->engr_name = $engr_name; // Set the engineer's name
-        //     $engineer->save();
-        // }
-
-        if (is_array($engr_name) && count($engr_name)) {
-            // Iterate over the array of engineers' names
-            for ($i = 0; $i < count($engr_name); $i++) {
-                $engineer = new tbl_engineers();
-                $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
-                $engineer->engr_name = $engr_name[$i]; // Set the engineer's name
-                $engineer->save();
+                // You can also display a message to the user if needed
+                // For example:
+                // return redirect()->back()->with('error', 'No file uploaded.');
             }
-        }
 
-        if (is_array($prod_engr_name) && count($prod_engr_name)) {
-            // Iterate over the array of engineers' names
-            for ($i = 0; $i < count($prod_engr_name); $i++) {
-                $prod_engineer = new tbl_prodEngineers();
+
+
+            //     // Check if the input is an array
+            // if (is_array($engr_name)) {
+            //     // Iterate over the array of engineers
+            //     foreach ($engr_name as $engineerName) {
+            //         $engineer = new tbl_engineers();
+            //         $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+            //         $engineer->engr_name = $engineerName; // Set the engineer's name
+            //         $engineer->save();
+            //     }
+            // } else {
+            //     // If it's not an array (i.e., there's only one engineer selected)
+            //     $engineer = new tbl_engineers();
+            //     $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+            //     $engineer->engr_name = $engr_name; // Set the engineer's name
+            //     $engineer->save();
+            // }
+
+            if (is_array($engr_name) && count($engr_name)) {
+                // Iterate over the array of engineers' names
+                for ($i = 0; $i < count($engr_name); $i++) {
+                    $engineer = new tbl_engineers();
+                    $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                    $engineer->engr_name = $engr_name[$i]; // Set the engineer's name
+                    $engineer->save();
+                }
+            }
+
+            if (is_array($prod_engr_name) && count($prod_engr_name)) {
+                // Iterate over the array of engineers' names
+                for ($i = 0; $i < count($prod_engr_name); $i++) {
+                    $prod_engineer = new tbl_prodEngineers();
                     $prod_engineer->prodEngr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
                     $prod_engineer->prodEngr_name = $prod_engr_name[$i]; // Assuming you have a field to store the engineer's id or name
                     $prod_engineer->save();
+                }
             }
-        }
-        
-        
-        if (is_array($productLinesArray) && is_array($productCodesArray) && count($productLinesArray) === count($productCodesArray)) {
-            // Iterate over the array of product lines and product codes
-            for ($i = 0; $i < count($productLinesArray); $i++) {
-                $productLineVert = new tbl_productLine();
-                $productLineVert->ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
-                $productLineVert->ProductLine = $productLinesArray[$i]; // Set the product line name
-                $productLineVert->ProductCode = $productCodesArray[$i]; // Set the product code value
-                $productLineVert->save();
-            }
-        }
 
-  
+
+            if (is_array($productLinesArray) && is_array($productCodesArray) && count($productLinesArray) === count($productCodesArray)) {
+                // Iterate over the array of product lines and product codes
+                for ($i = 0; $i < count($productLinesArray); $i++) {
+                    $productLineVert = new tbl_productLine();
+                    $productLineVert->ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                    $productLineVert->ProductLine = $productLinesArray[$i]; // Set the product line name
+                    $productLineVert->ProductCode = $productCodesArray[$i]; // Set the product code value
+                    $productLineVert->save();
+                }
+            }
+
+
 
             //participants position
             if (is_array($participants) && is_array($position) && count($participants) === count($position)) {
@@ -659,8 +702,8 @@ class ActivityController extends Controller
                     $participantId->save();
                 }
             }
-    
-               // Action Plan
+
+            // Action Plan
             if (is_array($starting_Date) && is_array($details) && is_array($owner) && count($starting_Date) === count($details) && count($details) === count($owner)) {
                 // Iterate over the array of starting dates, details, and owners
                 for ($i = 0; $i < count($starting_Date); $i++) {
@@ -691,7 +734,7 @@ class ActivityController extends Controller
             return redirect()->route('tab-activity.create')->with('success', 'New activity created successfully');
         } catch (ValidationException $e) {
             // Handle validation errors
-          dd($e->getMessage());
+            dd($e->getMessage());
         }
     }
 }
