@@ -430,7 +430,45 @@ class ActivityController extends Controller
         return response()->json($DigiknowEngr);
     }
 
+    public function storeModal(Request $request){
+        try {
+            $validatedData = $request->validate([
+                //Quick Add Activity
+                'quick_date_input'=>'required',
+                'quick_ref_input'=> 'required',
+                'quick_engineer_Input'=> 'required',
+                'quick_from_input'=> 'required',
+                'quick_to_input'=> 'required',
+                'quick_report_dropdown_Input'=> 'required',
+                'quick_activity_input'=> 'required',
+                'quick_product_input'=> 'required',
+                'quick_details_input'=> 'nullable',
+                'quick_reseller_input'=> 'nullable',
+                'quick_venue_input'=> 'nullable',
+            ]);
 
+            $tbl_quickCreate = new tbl_activityReport();
+
+            //Quick Add Activity
+            $tbl_quickCreate->ar_date_filed = $validatedData['quick_date_input'] ;
+            $tbl_quickCreate->ar_refNo = $validatedData['quick_ref_input'] ;
+            $tbl_quickCreate->ar_date_filed = $validatedData['quick_engineer_Input'] ;
+            $tbl_quickCreate->ar_timeReported = $validatedData['quick_from_input'] ;
+            $tbl_quickCreate->ar_timeExited = $validatedData['quick_to_input'] ;
+            $tbl_quickCreate->ar_report = $validatedData['quick_report_dropdown_Input'] ;
+            $tbl_quickCreate->ar_activityType = $validatedData['quick_activity_input'] ;
+            $tbl_quickCreate->ar_productLine = $validatedData['quick_product_input'] ;
+            $tbl_quickCreate->ar_activity = $validatedData['quick_details_input'] ;
+            $tbl_quickCreate->ar_resellers = $validatedData['quick_reseller_input'] ;
+            $tbl_quickCreate->ar_venue = $validatedData['quick_venue_input'] ;
+
+            dd($request->all());
+    return redirect()->route('tab-activity.create')->with('success', 'New Quick Activity Created Successfully');
+        } catch (ValidationException $e) {
+            // Handle validation errors
+        dd($e->getMessage());
+        }
+    }
 
     public function store(Request $request)
     {
@@ -493,17 +531,17 @@ class ActivityController extends Controller
         ]);
        
 
-        $productLines = $request->input('productLines');
-        $productCodes = $request->input('productCodes');
-        $productLinesArray = explode(',', $productLines[0]);
-        $productCodesArray = explode(',', $productCodes[0]);
-        $engr_name = $request->input('engineer_Input');
-        $prod_engr_name = $request->input('prod_engineers_Input');
-        $participants = $request->input('participant_Input');
-        $position = $request->input('position_Input');
-        $starting_Date = $request->input('starting_date');
-        $details = $request->input('details_input');
-        $owner = $request->input('owner_input');
+            $productLines = $request->input('productLines');
+            $productCodes = $request->input('productCodes');
+            $productLinesArray = explode(',', $productLines[0]);
+            $productCodesArray = explode(',', $productCodes[0]);
+            $engr_name = $request->input('engineer_Input');
+            $prod_engr_name = $request->input('prod_engineers_Input');
+            $participants = $request->input('participant_Input');
+            $position = $request->input('position_Input');
+            $starting_Date = $request->input('starting_date');
+            $details = $request->input('details_input');
+            $owner = $request->input('owner_input');
 
                 
             $tbl_activityCreate = new tbl_activityReport();
@@ -562,8 +600,8 @@ class ActivityController extends Controller
              $tbl_activityCreate->ar_owner = json_encode($owner); 
             
 
-            //  dd($productCodesArray);
-            $tbl_activityCreate->save();
+             dd($request->all());
+            // $tbl_activityCreate->save();
 
         // Retrieve the uploaded file
             $file = $request->file('image');
