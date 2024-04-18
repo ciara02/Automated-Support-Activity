@@ -229,7 +229,7 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="Activity_Type_Create" class="form-label">Activity Type:</label>
-                            <select class="form-control" id="Activity_Type_Create" value="" required> </select>
+                            <select class="form-control" id="Activity_Type_Create" value="" required name="act_type_Input"> </select>
                                 <!-- Options will be dynamically populated -->
                         </div>
 

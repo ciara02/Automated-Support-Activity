@@ -130,10 +130,10 @@
                                             </select>
                                     </div>
 
-                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                    <div class="col-md-4 align-items-center gap-2 mb-2">
                                         <label for="Act_Report_Activity_Type" class="form-label">Activity Type:</label>
-                                        <input type="text" class="form-control" id="Act_Report_Activity_Type" name="quick_activity_input"
-                                            value="" required>
+                                        <select  class="form-control" id="Act_Report_Activity_Type" name="quick_activity_input" 
+                                            value="" required></select>
                                     </div>
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
@@ -144,8 +144,8 @@
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
                                         <label for="validationServer10" class="form-label">Activity Details:</label>
-                                        <input type="text" class="form-control" id="validationServer10" name="quick_details_input"
-                                            value="" required readonly>
+                                        <textarea type="text" class="form-control" id="validationServer10" name="quick_details_input" 
+                                            value="" required> </textarea>
                                     </div>
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
