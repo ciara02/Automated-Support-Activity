@@ -101,6 +101,34 @@ $('#add_quick_activity').on('shown.bs.modal', function () {
         }
     });
 });
+    // Event listener for changes in the selected product lines
+    $('#quick_product_line_select').on('select2:select', function (e) {
+        updateProductCode();
+    });
+
+    $('#quick_product_line_select').on('change', function() {
+    updateProductLine();
+    });
+
+    //for passing data of productline and productCode
+    function updateProductLine() {
+    var selectedProductLines = $('#quick_product_line_select').select2('data');
+    var productLineDescriptions = selectedProductLines.map(function(productLine) {
+        return productLine.text; // Retrieve the description instead of the value
+    }).join(', ');
+    $('#quick_product_input').val(productLineDescriptions);
+    }
+
+    function updateProductCode() {
+        var selectedProductLines = $('#quick_product_line_select').select2('data');
+        var productCodes = selectedProductLines.map(function(productLine) {
+            return productLine.code; // Extract the product code from the 'code' attribute
+        }).join(', ');
+        
+        // Update the value of the 'prod_code' input field with the product codes of the selected product lines
+        $('#prod_code_input').val(productCodes);
+
+    }
 });
 
 

@@ -449,6 +449,11 @@ class ActivityController extends Controller
 
             $tbl_quickCreate = new tbl_activityReport();
 
+            $productLines = $request->input('quick_product_input');
+            $productCodes = $request->input('productCodes');
+            $productLinesArray = explode(',', $productLines[0]);
+            $productCodesArray = explode(',', $productCodes[0]);
+
             //Quick Add Activity
             $tbl_quickCreate->ar_date_filed = $validatedData['quick_date_input'] ;
             $tbl_quickCreate->ar_refNo = $validatedData['quick_ref_input'] ;
@@ -457,12 +462,15 @@ class ActivityController extends Controller
             $tbl_quickCreate->ar_timeExited = $validatedData['quick_to_input'] ;
             $tbl_quickCreate->ar_report = $validatedData['quick_report_dropdown_Input'] ;
             $tbl_quickCreate->ar_activityType = $validatedData['quick_activity_input'] ;
-            $tbl_quickCreate->ar_productLine = $validatedData['quick_product_input'] ;
+            $tbl_quickCreate->ar_productLine = $productLinesArray ;
+            $tbl_quickCreate->ar_productCode = $productCodesArray ;
             $tbl_quickCreate->ar_activity = $validatedData['quick_details_input'] ;
             $tbl_quickCreate->ar_resellers = $validatedData['quick_reseller_input'] ;
             $tbl_quickCreate->ar_venue = $validatedData['quick_venue_input'] ;
 
-            dd($request->all());
+            dd($productLinesArray);
+            $tbl_quickCreate->save();
+            
     return redirect()->route('tab-activity.create')->with('success', 'New Quick Activity Created Successfully');
         } catch (ValidationException $e) {
             // Handle validation errors
