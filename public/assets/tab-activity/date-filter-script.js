@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     { title: "Venue", data: "ar_venue" },
                     { title: "Status", data: "status_name" },
                     { title: "Program", data: "program_name" },
-                    { title: "Product Code", data: "ar_productCode"},
+                    { title: "Product Code", data: "ProductCode"},
                 ];
 
                 $('#datatable1').DataTable(

@@ -83,14 +83,14 @@
                             <div class="card-body">
                                 <div class="row">
                                     <div class="col-md-4 align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">Date Filed:</label>
+                                        <label for="date" class="form-label">Date Filed:</label>
                                         <input type="text" class="form-control" id="date" name="quick_date_input"
                                         value="{{ now()->format('Y-m-d') }}"  required readonly>
                                     </div>
 
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">References #:</label>
+                                        <label for="ref_no" class="form-label">References #:</label>
                                         <input type="text" class="form-control" id="ref_no" value="" required name="quick_ref_input"
                                             readonly>
                                     </div>
@@ -113,7 +113,7 @@
                                     </div>
                                     
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">Category:</label>
+                                        <label for="quick_report_dropdown_Input" class="form-label">Category:</label>
                                             <select class="form-control act_dropdrown" id="reportDropdown" data-bs-toggle="dropdown"
                                                 aria-haspopup="true" aria-expanded="false" name="quick_report_dropdown_Input" required>
                                                 <option disabled selected>--Select Report--</option>
@@ -137,31 +137,31 @@
                                     </div>
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">Product Line:</label>
+                                        <label for="quick_product_line_select" class="form-label">Product Line:</label>
                                         <select type="text" class="form-control" id="quick_product_line_select" 
                                             value="" required></select>
                                     </div>
-                                    
+
                                     <input type="hidden" id="quick_product_input" name="quick_product_input[]" >
 
                                     <input type="hidden" id="prod_code_input" multiple name="productCodes[]">
                                     
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">Activity Details:</label>
-                                        <textarea type="text" class="form-control" id="validationServer10" name="quick_details_input" 
+                                        <label for="quick_details_input" class="form-label">Activity Details:</label>
+                                        <textarea type="text" class="form-control" id="quick_details_input" name="quick_details_input" 
                                             value=""> </textarea>
                                     </div>
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">Reseller:</label>
-                                        <input type="text" class="form-control" id="validationServer10" name="quick_reseller_input"
-                                            value="" readonly>
+                                        <label for="quick_reseller_input" class="form-label">Reseller:</label>
+                                        <input type="text" class="form-control" id="quick_reseller_input" name="quick_reseller_input"
+                                            value="" >
                                     </div>
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">Venue:</label>
-                                        <input type="text" class="form-control" id="validationServer10" name="quick_venue_input"
-                                            value="" readonly>
+                                        <label for="quick_venue_input" class="form-label">Venue:</label>
+                                        <input type="text" class="form-control" id="quick_venue_input" name="quick_venue_input"
+                                            value="" >
                                     </div>
 
                                 </div>
