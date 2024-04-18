@@ -625,10 +625,6 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_venue = isset($validatedData['venue_Input']) ? $validatedData['venue_Input'] : null;
             $tbl_activityCreate->prod_engr_name;
 
-            //Participants/positions
-            $tbl_activityCreate->ar_participants = json_encode($participants); // Storing as JSON for simplicity
-            $tbl_activityCreate->ar_position = json_encode($position); 
-
            //Customer Requirements
             $tbl_activityCreate->ar_custRequirements = isset($validatedData['cust_requirements_Input']) ? $validatedData['cust_requirements_Input'] : null;
 
@@ -637,15 +633,10 @@ class ActivityController extends Controller
 
             //agreements
             $tbl_activityCreate->ar_agreements = isset($validatedData['agreements_Input']) ? $validatedData['agreements_Input'] : null;
-
-             //Action Plan
-            //  $tbl_activityCreate->ar_targetDate = json_encode($starting_Date); // Storing as JSON for simplicity
-             $tbl_activityCreate->ar_details = json_encode($details); 
-             $tbl_activityCreate->ar_owner = json_encode($owner); 
             
 
-             dd($request->all());
-            // $tbl_activityCreate->save();
+            //  dd($request->all());
+            $tbl_activityCreate->save();
 
         // Retrieve the uploaded file
             $file = $request->file('image');
