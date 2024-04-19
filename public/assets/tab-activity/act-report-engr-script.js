@@ -31,3 +31,35 @@
 });
 
 
+$(document).ready(function () {
+    $('#add_quick_activity').on('shown.bs.modal', function () {
+        $('#quick_engineer').select2({
+            width: '60%',
+            dropdownParent: $('#add_quick_activity .modal-content'),
+            multiple: true,
+            ajax: {
+                url: '/ldap',
+                dataType: 'json',
+                delay: 250,
+                data: function (params) {
+                    return {
+                        search: params.term // send the typed search term to the server
+                    };
+                },
+                processResults: function (data) {
+                    // processing data
+                    return {
+                        results: $.map(data, function (item) {
+                            return {
+                                id: item.engineer,
+                                text: item.engineer
+                            };
+                        }).sort(function (a, b) {
+                            return a.text.localeCompare(b.text);
+                        })
+                    };
+                }
+            }
+        });
+    });
+});
