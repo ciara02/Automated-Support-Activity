@@ -345,6 +345,14 @@ class ActivityController extends Controller
         return response()->json($activityTypes);
     }
 
+    //Quick Add Activity Query
+    public function getQuickActivityTypes($category)
+    {
+        // Perform a query to fetch the activity types based on the category
+        $activityTypes = tbl_activityType_list::where('type_report_id', $category)->get(['type_id', 'type_name']);
+    
+        return response()->json($activityTypes);
+    }
     //////////// Activity Report Program Dynamic Dropdown   /////////////////////////
 
     public function getProgram($category){
@@ -468,7 +476,7 @@ class ActivityController extends Controller
             $tbl_quickCreate->ar_resellers = $validatedData['quick_reseller_input'] ;
             $tbl_quickCreate->ar_venue = $validatedData['quick_venue_input'] ;
 
-            dd($productLinesArray);
+            dd($request->all());
             $tbl_quickCreate->save();
             
     return redirect()->route('tab-activity.create')->with('success', 'New Quick Activity Created Successfully');
