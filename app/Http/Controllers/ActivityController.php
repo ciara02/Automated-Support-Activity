@@ -416,6 +416,7 @@ class ActivityController extends Controller
            'report_name',
            'type_name',
            'ProductLine',
+           'ProductCode',
            'ar_activity',
            'ar_resellers',
            'ar_venue',
@@ -444,7 +445,6 @@ class ActivityController extends Controller
                 //Quick Add Activity
                 'quick_date_input'=>'required',
                 'quick_ref_input'=> 'required',
-                'quick_engineer_Input'=> 'required',
                 'quick_from_input'=> 'required',
                 'quick_to_input'=> 'required',
                 'quick_report_dropdown_Input'=> 'required',
@@ -459,25 +459,53 @@ class ActivityController extends Controller
 
             $productLines = $request->input('quick_product_input');
             $productCodes = $request->input('productCodes');
-            $productLinesArray = explode(',', $productLines[0]);
-            $productCodesArray = explode(',', $productCodes[0]);
+            $quickproductLinesArray = explode(',', $productLines[0]);
+            $quickproductCodesArray = explode(',', $productCodes[0]);
+            $quick_add_engr_name = $request->input('quick_engineer_Input');
 
             //Quick Add Activity
-            $tbl_quickCreate->ar_date_filed = $validatedData['quick_date_input'] ;
+            $tbl_quickCreate->ar_activityDate = $validatedData['quick_date_input'] ;
             $tbl_quickCreate->ar_refNo = $validatedData['quick_ref_input'] ;
-            $tbl_quickCreate->ar_date_filed = $validatedData['quick_engineer_Input'] ;
             $tbl_quickCreate->ar_timeReported = $validatedData['quick_from_input'] ;
             $tbl_quickCreate->ar_timeExited = $validatedData['quick_to_input'] ;
             $tbl_quickCreate->ar_report = $validatedData['quick_report_dropdown_Input'] ;
             $tbl_quickCreate->ar_activityType = $validatedData['quick_activity_input'] ;
-            $tbl_quickCreate->ar_productLine = $productLinesArray ;
-            $tbl_quickCreate->ar_productCode = $productCodesArray ;
             $tbl_quickCreate->ar_activity = $validatedData['quick_details_input'] ;
             $tbl_quickCreate->ar_resellers = $validatedData['quick_reseller_input'] ;
             $tbl_quickCreate->ar_venue = $validatedData['quick_venue_input'] ;
 
-            dd($request->all());
+            // dd($quickproductLinesArray);
             $tbl_quickCreate->save();
+
+            if (is_array($quickproductLinesArray) && is_array($quickproductCodesArray) && count($quickproductLinesArray) === count($quickproductCodesArray)) {
+                // Iterate over the array of product lines and product codes
+                for ($i = 0; $i < count($quickproductLinesArray); $i++) {
+                    $activityProductLineCode = new tbl_activityReport();
+                    $activityProductLineCode->ar_productLine = $quickproductLinesArray[$i]; // Set the product line name
+                    $activityProductLineCode->ar_productCode = $quickproductCodesArray[$i]; // Set the product code value
+                    $activityProductLineCode->save();
+                }
+            }
+
+            if (is_array($quick_add_engr_name) && count($quick_add_engr_name)) {
+                // Iterate over the array of engineers' names
+                for ($i = 0; $i < count($quick_add_engr_name); $i++) {
+                    $engineer = new tbl_engineers();
+                    $engineer->engr_ar_id = $tbl_quickCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                    $engineer->engr_name = $quick_add_engr_name[$i]; // Set the engineer's name
+                    $engineer->save();
+                }
+            }
+         if (is_array($quickproductLinesArray) && is_array($quickproductCodesArray) && count($quickproductLinesArray) === count($quickproductCodesArray)) {
+                // Iterate over the array of product lines and product codes
+                for ($i = 0; $i < count($quickproductLinesArray); $i++) {
+                    $productLineVert = new tbl_productLine();
+                    $productLineVert->ar_id = $tbl_quickCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                    $productLineVert->ProductLine = $quickproductLinesArray[$i]; // Set the product line name
+                    $productLineVert->ProductCode = $quickproductCodesArray[$i]; // Set the product code value
+                    $productLineVert->save();
+                }
+            }
             
     return redirect()->route('tab-activity.create')->with('success', 'New Quick Activity Created Successfully');
         } catch (ValidationException $e) {
@@ -597,10 +625,6 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_venue = isset($validatedData['venue_Input']) ? $validatedData['venue_Input'] : null;
             $tbl_activityCreate->prod_engr_name;
 
-            //Participants/positions
-            $tbl_activityCreate->ar_productLine = json_encode($participants); // Storing as JSON for simplicity
-            $tbl_activityCreate->ar_productCode = json_encode($position); 
-
            //Customer Requirements
             $tbl_activityCreate->ar_custRequirements = isset($validatedData['cust_requirements_Input']) ? $validatedData['cust_requirements_Input'] : null;
 
@@ -609,15 +633,10 @@ class ActivityController extends Controller
 
             //agreements
             $tbl_activityCreate->ar_agreements = isset($validatedData['agreements_Input']) ? $validatedData['agreements_Input'] : null;
-
-             //Action Plan
-            //  $tbl_activityCreate->ar_targetDate = json_encode($starting_Date); // Storing as JSON for simplicity
-             $tbl_activityCreate->ar_details = json_encode($details); 
-             $tbl_activityCreate->ar_owner = json_encode($owner); 
             
 
-             dd($request->all());
-            // $tbl_activityCreate->save();
+            //  dd($request->all());
+            $tbl_activityCreate->save();
 
         // Retrieve the uploaded file
             $file = $request->file('image');
