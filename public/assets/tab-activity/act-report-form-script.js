@@ -148,9 +148,9 @@ $(document).ready(function () {
     $('#datatable1 tbody').on('click', 'tr', function () {
         var category = $(this).find('td').eq(5).text();
         var status = $(this).find('td').eq(11).text();
+        var referenceNumber = $(this).find('td').eq(1).text();
 
         var date = $(this).find('td').eq(0).text();
-        var referenceNumber = $(this).find('td').eq(1).text();
         var act_details = $(this).find('td').eq(8).text();
         var reseller = $(this).find('td').eq(9).text();
         var Venue = $(this).find('td').eq(10).text();
@@ -160,7 +160,7 @@ $(document).ready(function () {
         $('#report_category .report').text(category);
         $('#report_status .status').text(status);
         $('#act_date').val(date);
-        $('#Ref_No').val(referenceNumber);
+        $('#reference_no .reference_no').text(referenceNumber);
         $('#Activity_details').val(act_details)
         $('#Reseller').val(reseller)
         $('#venue').val(Venue)

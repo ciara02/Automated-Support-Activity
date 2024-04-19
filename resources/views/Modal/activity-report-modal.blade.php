@@ -12,6 +12,7 @@
                 <p class="status" id="report_status">Status: <span class="status"></span></p>
                 <p class="proj_name" id="project">Project Name: <span class="proj_name"></span></p>
                 <p class="proj_type" id="project_type">Project Type: <span class="proj_type"></span></p>
+                <p class="reference_no" id="reference_no">Reference No: <span class="reference_no"></span></p>
             </div>
 
             <div class="modal-body">
@@ -205,15 +206,6 @@
                                 <label for="venue" class="form-label">Venue:</label>
                                 <textarea class="form-control" id="venue" rows="3"></textarea>
                             </div>
-
-                            {{-- <div class="col-md-6 d-flex align-items-center gap-2  mt-2">
-                                    <label for="validationServer12" class="form-label">Send Copy To:</label>
-                                    <input type="text" class="form-control" id="validationServer12"
-                                        placeholder="Enter email addresses separated by comma, for internal and external contacts"
-                                        value="" required>
-                                </div> --}}
-
-
 
                             <div class="col-md-12 d-flex align-items-center gap-2 mt-2">
                                 <label for="exampleFormControlTextarea1"> Send Copy To:</label>
