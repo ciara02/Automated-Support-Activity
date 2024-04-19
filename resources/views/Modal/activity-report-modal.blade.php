@@ -103,38 +103,38 @@
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
-                                <label for="validationServer11" class="form-label">Resellers Contact #:</label>
-                                <input type="text" class="form-control" id="validationServer11" value=""
+                                <label for="reseller_contact_info" class="form-label">Resellers Contact #:</label>
+                                <input type="text" class="form-control" id="reseller_contact_info" value=""
                                     required>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
-                                <label for="validationServer12" class="form-label">Resellers Email:</label>
-                                <input type="text" class="form-control" id="validationServer12" value=""
+                                <label for="reseller_phone_email" class="form-label">Resellers Phone/Email:</label>
+                                <input type="text" class="form-control" id="reseller_phone_email" value=""
                                     required>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                                <label for="validationServer12" class="form-label">End User:</label>
-                                <input type="text" class="form-control" id="validationServer12" placeholder=""
+                                <label for="end_user_name" class="form-label">End User:</label>
+                                <input type="text" class="form-control" id="end_user_name" placeholder=""
                                     value="" required>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                                <label for="validationServer12" class="form-label">End User Contact #:</label>
-                                <input type="text" class="form-control" id="validationServer12" placeholder=""
+                                <label for="end_user_contact" class="form-label">End User Contact #:</label>
+                                <input type="text" class="form-control" id="end_user_contact" placeholder=""
                                     value="" required>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                                <label for="validationServer12" class="form-label">End User Email:</label>
-                                <input type="text" class="form-control" id="validationServer12" placeholder=""
+                                <label for="end_user_email" class="form-label">End User Email:</label>
+                                <input type="text" class="form-control" id="end_user_email" placeholder=""
                                     value="" required>
                             </div>
 
                             <div class="col-md-12 d-flex align-items-center gap-2 mt-2">
-                                <label for="validationServer12" class="form-label">End User Location:</label>
-                                <input type="text" class="form-control" id="validationServer12" placeholder=""
+                                <label for="end_user_loc" class="form-label">End User Location:</label>
+                                <input type="text" class="form-control" id="end_user_loc" placeholder=""
                                     value="" required>
                             </div>
 
