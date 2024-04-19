@@ -36,6 +36,7 @@ $(document).ready(function () {
         $('#quick_engineer').select2({
             width: '100%',
             dropdownParent: $('#add_quick_activity .modal-content'),
+            multiple:true,
             ajax: {
                 url: '/ldap',
                 dataType: 'json',
@@ -62,3 +63,71 @@ $(document).ready(function () {
         });
     });
 });
+
+$(document).ready(function () {
+$('#add_quick_activity').on('shown.bs.modal', function () {
+    $('#quick_product_line_select').select2({
+        width: '100%',
+        multiple: true,
+        dropdownParent: $('#add_quick_activity .modal-content'),
+        ajax: {
+            url: '/tab-experience-center/productLine/getProductline',
+            dataType: 'json',
+            delay: 250,
+            data: function (params) {
+                return {
+                    term: params.term
+                };
+            },
+            processResults: function (response) {
+                if (Array.isArray(response.data)) {
+                    return {
+                        results: response.data.map(function (getProductline) {
+                            return {
+                                id: getProductline.flex_value_id,
+                                text: getProductline.description,
+                                code: getProductline.flex_value // Store the product code in a 'code' attribute
+                            };
+                        })
+                    };
+                } else {
+                    console.error('Response data is not an array:', response.data);
+                    return { results: [] };
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error fetching product lines:', error);
+            }
+        }
+    });
+});
+});
+
+$(document).ready(function() {
+    $('#add_quick_activity').on('shown.bs.modal', function () {
+    $('#reportDropdown').change(function() {
+            var category = $(this).val();
+            console.log(category);
+  
+            $('#Act_Report_Activity_Type').select2({
+              width: '100%',
+              dropdownParent: $('#add_quick_activity .modal-content'),
+              ajax: {
+                  url: `/getActivityTypes/${encodeURIComponent(category)}`,
+                  dataType: 'json',
+                  processResults: function (data) {
+                      return {
+                          results: $.map(data, function (activityType) {
+                              return {
+                                  id: activityType,
+                                  text: activityType
+                              };
+                          })
+                      };
+                  }
+              }
+          });
+        
+    });
+});
+  });
