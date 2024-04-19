@@ -122,6 +122,42 @@ $(document).ready(function () {
     });
 });
 
+$(document).ready(function () {
+    $('#businessUnit').select2({
+        width: '100%',
+        ajax: {
+            url: '/tab-isupport-service/getBusinessUnit',
+            dataType: 'json',
+            delay: 250,
+            data: function (params) {
+                return {
+                    term: params.term
+                };
+            },
+            processResults: function (response) {
+                if (response && response.data) {
+                    return {
+                        results: response.data.map(function (businessUnit) {
+                            return {
+                                id: businessUnit.flex_value,
+                                text: businessUnit.flex_value
+                            };
+                        })
+                    };
+                } else {
+                    console.error('Invalid response format:', response);
+                    return { results: [] };
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error fetching project codes:', error);
+            }
+        }
+    });
+});
+
+
+
 $(document).ready(function() {
     $('#projectType').select2({
         width: '100%',

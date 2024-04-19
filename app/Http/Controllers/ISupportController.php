@@ -210,5 +210,16 @@ class ISupportController extends Controller
     
         return response()->json(['data' => $projectCodes]);
     }
+
+    public function getERPBusinessUnit(Request $request)
+    {
+        $term = $request->input('term');
     
+        // Assuming `ProjectQuery` class has a method to retrieve ERP business units
+        $businessUnitQuery = new ProjectQuery();
+        $businessUnit = $businessUnitQuery->get_ERP_BusinessUnit($term); // Assuming you have a method like this
+    
+    
+        return response()->json(['data' => $businessUnit]);
+    }
 }
