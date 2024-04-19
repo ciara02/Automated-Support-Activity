@@ -57,6 +57,40 @@ $(document).ready(function () {
     });
   });
 
+  $(document).ready(function () {
+    $('#projectCode').select2({
+        width: '100%',
+        ajax: {
+            url: '/tab-isupport-service/getProjectCode',
+            dataType: 'json',
+            delay: 250,
+            data: function (params) {
+                return {
+                    term: params.term
+                };
+            },
+            processResults: function (response) {
+                if (response && response.data) {
+                    return {
+                        results: response.data.map(function (projectCode) {
+                            return {
+                                id: projectCode,
+                                text: projectCode
+                            };
+                        })
+                    };
+                } else {
+                    console.error('Invalid response format:', response);
+                    return { results: [] };
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error fetching project codes:', error);
+            }
+        }
+    });
+});
+
 
 
 

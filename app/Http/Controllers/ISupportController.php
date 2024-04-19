@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\ProjectQuery;
 use Illuminate\Http\Request;
 use App\Models\tbl_engineers;
 use App\Models\tbl_project_list;
@@ -193,4 +194,21 @@ class ISupportController extends Controller
 
         return view('tab-isupport-service.project-sign-off.print', compact('projects'));
     }
+
+    public function getERPprojectCode(Request $request)
+    {
+        $term = $request->input('term');
+    
+        // Assuming `ProjectQuery` class has a method to retrieve ERP project codes
+        $projectCodeQuery = new ProjectQuery();
+        $projectCodes = $projectCodeQuery->get_ERPprojects($term); // Assuming you have a method like this
+    
+        // Extract only the `code` property from each item in the result array
+        $projectCodes = array_map(function ($project) {
+            return $project->code;
+        }, $projectCodes);
+    
+        return response()->json(['data' => $projectCodes]);
+    }
+    
 }
