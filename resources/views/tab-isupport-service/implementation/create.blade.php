@@ -16,7 +16,7 @@
                     <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="projectCode" class="form-label">Project Code:</label>
-                            <select type="text" name="projectCode" id="projectCode" class="form-control"></select>
+                            <select class="form-select" name="projectCode" id="projectCode" class="form-control"></select>
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <div class="col-md-6 d-flex align-items-center gap-2">
@@ -30,7 +30,11 @@
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="projectType" class="form-label">Project Types:</label>
-                            <input type="text" name="projectType" id="projectType" class="form-control">
+                            <select class="form-select" name="projectType" id="projectType" class="form-control">
+                                <option disabled selected>--Select Project Type--</option>
+                                <option value="1">Implementation</option>
+                                <option value="2">Maintenance Agreement</option>
+                            </select>
                         </div>
     
                         <div class="col-md-4 d-flex align-items-center gap-2">
