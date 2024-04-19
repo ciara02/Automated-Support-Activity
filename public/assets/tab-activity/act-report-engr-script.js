@@ -103,31 +103,46 @@ $('#add_quick_activity').on('shown.bs.modal', function () {
 });
 });
 
+
+function enableActivityTypeSelect() {
+    $('#Act_Report_Activity_Type').prop('disabled', false);
+}
+function disableActivityTypeSelect() {
+    $('#Act_Report_Activity_Type').prop('disabled', true);
+}
+
+
 $(document).ready(function() {
     $('#add_quick_activity').on('shown.bs.modal', function () {
-    $('#reportDropdown').change(function() {
+        $('#reportDropdown').change(function() {
             var category = $(this).val();
-            console.log(category);
   
             $('#Act_Report_Activity_Type').select2({
-              width: '100%',
-              dropdownParent: $('#add_quick_activity .modal-content'),
-              ajax: {
-                  url: `/getActivityTypes/${encodeURIComponent(category)}`,
-                  dataType: 'json',
-                  processResults: function (data) {
-                      return {
-                          results: $.map(data, function (activityType) {
-                              return {
-                                  id: activityType,
-                                  text: activityType
-                              };
-                          })
-                      };
-                  }
-              }
-          });
-        
+                width: '100%',
+                dropdownParent: $('#add_quick_activity .modal-content'),
+                ajax: {
+                    url: `/getActivityTypes/${encodeURIComponent(category)}`,
+                    dataType: 'json',
+                    processResults: function (data) {
+                        return {
+                            results: $.map(data, function (activityType) {
+                                return {
+                                    id: activityType,
+                                    text: activityType
+                                };
+                            })
+                        };
+                    }
+                }
+            });
+
+            // Check if category value is not equal to 1
+            if (category !== "1"  && category !== "0") {
+                enableActivityTypeSelect();
+            }else{
+                disableActivityTypeSelect();
+            }
+        });
     });
 });
-  });
+
