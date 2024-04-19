@@ -53,12 +53,14 @@
                     <div class="col-md-4 d-flex flex-column gap-2 ">
                         <div class="col d-flex align-items-center gap-2 mb-4">
                             <label for="projectManager" class="form-label col-md-5 ">Project Manager:</label>
-                            <input type="text" name="projectManager" id="projectManager" class="form-control">
+                            <select type="text" name="projectManager" id="projectManager" class="form-control"> </select>
                         </div>
 
                         <div class="col d-flex align-items-center gap-2 ">
-                            <label for="addMember" class="form-label col-md-4">Add Member:</label>
-                            <select class="form-control" id="engineers" name="engineers" multiple="multiple" required></select>
+                            <label for="addMember" class="form-label col-md-5">Team Member/s:</label>
+                            <select class="form-control" id="engineers" name="engineers" multiple="multiple" required >
+
+                            </select>
                         </div>
                     </div>
 
