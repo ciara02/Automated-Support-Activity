@@ -307,13 +307,13 @@
                 <div class="card mt-3" id="action_plan_recommendation">
                     <div class="card-header">IV. Action Plan / Recommendation</div>
                     <div class="card-body">
-                        <div class="row cloned-action-plan-recommendation">
+                        <div class="row cloned-action-plan-recommendation-modal">
                             <!-- Starting Date -->
                             <div class="col-md-3">
                                 <div class="participant-container mb-3">
-                                    <label class="form-label">Starting Date:</label>
+                                    <label class="form-label">Target Date:</label>
                                     <div class="input-group">
-                                        <input type="text" class="form-control" placeholder="Enter Starting Date"
+                                        <input type="date" class="form-control" id="target_date" placeholder="Enter Starting Date"
                                             value="" required>
                                     </div>
                                 </div>
@@ -324,8 +324,7 @@
                                 <div class="position-container mb-3">
                                     <label class="form-label">Details:</label>
                                     <div class="input-group">
-                                        <input type="text" class="form-control" placeholder="Enter Details"
-                                            value="" required>
+                                        <textarea type="text" class="form-control" id="details" placeholder="Enter Details" rows="3"></textarea>
                                     </div>
                                 </div>
                             </div>
@@ -335,7 +334,7 @@
                                 <div class="position-container mb-3">
                                     <label class="form-label">Owner:</label>
                                     <div class="input-group">
-                                        <input type="text" class="form-control" placeholder="Enter Owner"
+                                        <input type="text" class="form-control" id="owner" placeholder="Enter Owner"
                                             value="" required>
                                     </div>
                                 </div>
