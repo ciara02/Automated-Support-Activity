@@ -95,7 +95,7 @@
                                             readonly>
                                     </div>
 
-                                    <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                    <div class="col-md-4 align-items-center gap-2  mb-2">
                                         <label for="engineer" class="form-label">Engineer:</label>
                                         <select class="form-select" id="quick_engineer" name="quick_engineer_Input[]"
                                             aria-describedby="engineer" >
@@ -116,8 +116,18 @@
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
                                         <label for="validationServer10" class="form-label">Category:</label>
-                                        <input type="text" class="form-control" id="validationServer10" name="quick_category_input"
-                                            value="" required readonly>
+                                            <select class="form-control act_dropdrown" id="reportDropdown" data-bs-toggle="dropdown"
+                                                aria-haspopup="true" aria-expanded="false" name="quick_report_dropdown_Input" required>
+                                                <option class="" value="" selected>--Select Report--</option>
+                                                <option value="1">Support Request</option>
+                                                <option value="2">iSupport Services</option>
+                                                <option value="3">Client Calls</option>
+                                                <option value="4">Internal Enablement</option>
+                                                <option value="5">Partner Enablement/Recruitment</option>
+                                                <option value="6">Supporting Activity</option>
+                                                <option value="7">Skills Development</option>
+                                                <option value="8">Others</option>
+                                            </select>
                                     </div>
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
