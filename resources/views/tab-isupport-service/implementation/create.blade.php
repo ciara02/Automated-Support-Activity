@@ -91,8 +91,9 @@
     
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="productLine" class="form-label">Product Line:</label>
-                            <input type="text" name="productLine" id="productLine" class="form-control">
+                            <select name="productLine" id="productLine" class="form-select"></select>
                         </div>
+
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="mbs" class="form-label">MBS:</label>
                             <input type="text" name="mbs" id="mbs" class="form-control">

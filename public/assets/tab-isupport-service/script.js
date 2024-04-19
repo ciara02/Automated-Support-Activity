@@ -158,6 +158,44 @@ $(document).ready(function () {
 
 
 
+
+$(document).ready(function () {
+    $('#productLine').select2({
+        width: '100%',
+        multiple: false,
+        ajax: {
+            url: '/tab-experience-center/productLine/getProductline',
+            dataType: 'json',
+            delay: 250,
+            data: function (params) {
+                return {
+                    term: params.term
+                };
+            },
+            processResults: function (response) {
+                if (Array.isArray(response.data)) {
+                    return {
+                        results: response.data.map(function (getProductline) {
+                            return {
+                                id: getProductline.flex_value_id,
+                                text: getProductline.description,
+                                code: getProductline.flex_value // Store the product code in a 'code' attribute
+                            };
+                        })
+                    };
+                } else {
+                    console.error('Response data is not an array:', response.data);
+                    return { results: [] };
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error fetching product lines:', error);
+            }
+        }
+    });
+});
+
+
 $(document).ready(function() {
     $('#projectType').select2({
         width: '100%',
