@@ -199,6 +199,29 @@ $(document).ready(function () {
             }
         });
 
+        // Send AJAX request to the controller
+        $.ajax({
+            url: '/tab-activity/index/getContractDetails',  // update this URL as per your route
+            type: 'GET',
+            data: { refNo: referenceNumber },
+            success: function (response) {
+                console.log('Response from server: ', response);
+                // Set the Contract Details in the modal
+                $('#reseller_contact_info').val(response.reseller_contact);
+                $('#reseller_phone_email').val(response.reseller_phoneEmail);
+                $('#end_user_name').val(response.endUser_name);
+                $('#end_user_contact').val(response.endUser_contact);
+                $('#end_user_email').val(response.endUser_phoneEmail);
+                $('#end_user_loc').val(response.endUser_loc);
+              
+
+            },
+            error: function (xhr, status, error) {
+                console.error('AJAX error:', status, error);
+            }
+        });
+
+
         $('#exampleModal').modal('show');
     });
 

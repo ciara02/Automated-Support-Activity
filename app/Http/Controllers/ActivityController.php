@@ -334,6 +334,17 @@ class ActivityController extends Controller
 
         return response()->json(['projectName' => $getProject->proj_name ?? '', 'projectTypeName' => $getProject->name ?? '']);
     }
+     //////////// Activity Report Contract Details Modal /////////////////////////
+    public function getContractDetails (Request $request){
+        $refNo = $request->refNo;
+        $getContractDetails= tbl_activityReport::select('ar_resellers_contact', 'ar_resellers_phoneEmail','ar_endUser','ar_endUser_contact', 'ar_endUser_loc', 'ar_endUser_phoneEmail')
+        ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+        ->first();
+
+        return response()->json(['reseller_contact' => $getContractDetails->ar_resellers_contact ?? '', 'reseller_phoneEmail' => $getContractDetails->ar_resellers_phoneEmail ?? ''
+        , 'endUser_name' => $getContractDetails->ar_endUser ?? '' , 'endUser_contact' => $getContractDetails->ar_endUser_contact ?? '', 'endUser_loc' => $getContractDetails->ar_endUser_loc ?? '' 
+        , 'endUser_phoneEmail' => $getContractDetails->ar_endUser_phoneEmail ?? '' ]);
+    }
 
     //////////// Activity Report Activity Type Dynamic Dropdown /////////////////////////
 
@@ -435,7 +446,6 @@ class ActivityController extends Controller
     }
 
 
-
     public function searchActivityReport(Request $request)
     {
         $startDate = $request->input('startDate');
@@ -459,10 +469,8 @@ class ActivityController extends Controller
                 'report_name',
                 'type_name',
                 'ProductLine',
-
-           'ProductCode',
-           'ar_activity',
-
+                'ProductCode',
+                'ar_activity',
                 'ar_resellers',
                 'ar_venue',
                 'status_name',
@@ -713,25 +721,6 @@ class ActivityController extends Controller
                 // For example:
                 // return redirect()->back()->with('error', 'No file uploaded.');
             }
-
-
-
-            //     // Check if the input is an array
-            // if (is_array($engr_name)) {
-            //     // Iterate over the array of engineers
-            //     foreach ($engr_name as $engineerName) {
-            //         $engineer = new tbl_engineers();
-            //         $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
-            //         $engineer->engr_name = $engineerName; // Set the engineer's name
-            //         $engineer->save();
-            //     }
-            // } else {
-            //     // If it's not an array (i.e., there's only one engineer selected)
-            //     $engineer = new tbl_engineers();
-            //     $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
-            //     $engineer->engr_name = $engr_name; // Set the engineer's name
-            //     $engineer->save();
-            // }
 
             if (is_array($engr_name) && count($engr_name)) {
                 // Iterate over the array of engineers' names
