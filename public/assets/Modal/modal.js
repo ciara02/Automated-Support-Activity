@@ -16,24 +16,26 @@ $(document).ready(function () {
     });
 });
 
-////////////////////////// Action Plan / Recommendation Cloning//////////////////////////////////
+//////////////////////// Action Plan / Recommendation Cloning//////////////////////////////////
 
 $(document).ready(function () {
-    // Add new action plan/recommendation field
-    $(".card-body").on("click", ".add-field", function () {
-        var clonefields = $(".cloned-action-plan-recommendation:first").clone();
-        clonefields.find('input').val(''); // Reset input values
-        $(this).closest('.cloned-action-plan-recommendation').after(clonefields);
-        clonefields.find('.remove-field').show(); // Show the remove button in the new clone
-    });
+  $(".card-body").on("click", ".add-field", function () {
+    var clonefields = $(".cloned-action-plan-recommendation-modal:first").clone();
 
-    // Remove action plan/recommendation field
-    $(".card-body").on("click", ".remove-field", function () {
-        $(this).closest('.cloned-action-plan-recommendation').remove();
-    });
+    // Show both "Add" and "Remove" buttons in the new clone
+    clonefields .find('.add-field, .remove-field').show();
 
-    // Initially hide the "Remove" button in the template
-    $(".cloned-action-plan-recommendation:first .remove-field").hide();
+    // Append the clones to their respective containers
+    $(this).closest('.cloned-action-plan-recommendation-modal').after(clonefields );
+  });
+
+  // Remove participant and position field
+  $(".card-body").on("click", ".remove-field", function () {
+    $(this).closest('.cloned-action-plan-recommendation-modal').remove();
+  });
+
+  // Initially hide the "Remove" button in the template
+  $(".cloned-action-plan-recommendation-modal:first .remove-field").hide();
 });
 
 

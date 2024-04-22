@@ -56,6 +56,7 @@ Route::get('/tab-activity/index/getContractDetails', [ActivityController::class,
 Route::get('/tab-activity/index/getSummaryReport', [ActivityController::class, 'getSummaryReport']);
 
 
+
 // ACTIVITY COMPLETION ACCEPTANCE
 Route::get('/tab-activity/act-completion-accept', [ActivityController::class, 'ActCompletionAcceptanceIndex'])->name('tab-activity-completion-acceptance.index');
 Route::get('/tab-activity/getSearch', [ActivityController::class, 'getSearch'])->name('act-completion-accept.search');

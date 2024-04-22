@@ -181,7 +181,7 @@ $(document).ready(function () {
             }
         });
 
-        // Send AJAX request to the controller
+        // Get Project Name and Project Type
         $.ajax({
             url: '/tab-activity/index/getProjName',  // update this URL as per your route
             type: 'GET',
@@ -199,7 +199,7 @@ $(document).ready(function () {
             }
         });
 
-        // Send AJAX request to the controller
+        // Send Get Contract Details
         $.ajax({
             url: '/tab-activity/index/getContractDetails',  // update this URL as per your route
             type: 'GET',
@@ -213,22 +213,24 @@ $(document).ready(function () {
                 $('#end_user_contact').val(response.endUser_contact);
                 $('#end_user_email').val(response.endUser_phoneEmail);
                 $('#end_user_loc').val(response.endUser_loc);
-                // $('#time_expected').val(response.time_expected);
 
+                $('#target_date').val(response.target_date);
+                $('#details').val(response.details);
+                $('#owner').val(response.owner);
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
             }
         });
 
-        // Send AJAX request to the controller
+        //////////////  Get Time Expected Query /////////////////////////////
         $.ajax({
             url: '/tab-activity/index/getSummaryReport',  // update this URL as per your route
             type: 'GET',
             data: { refNo: referenceNumber },
             success: function (response) {
                 console.log('Response from server: ', response);
-                
+
                 var timeExpectedDropdown = $('#time_expected');
                 timeExpectedDropdown.empty(); // Clear existing options
             
@@ -249,9 +251,6 @@ $(document).ready(function () {
                 console.error('AJAX error:', status, error);
             }
         });
-
-
-
         $('#exampleModal').modal('show');
     });
 
