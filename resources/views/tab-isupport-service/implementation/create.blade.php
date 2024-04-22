@@ -16,7 +16,7 @@
                     <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="projectCode" class="form-label">Project Code:</label>
-                            <input type="text" name="projectCode" id="projectCode" class="form-control">
+                            <select type="text" name="projectCode" id="projectCode" class="form-control"></select>
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <div class="col-md-6 d-flex align-items-center gap-2">
