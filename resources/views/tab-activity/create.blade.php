@@ -229,7 +229,7 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="Activity_Type_Create" class="form-label">Activity Type:</label>
-                            <select class="form-control" id="Activity_Type_Create" value="" required> </select>
+                            <select class="form-control" id="Activity_Type_Create" value="" required name="act_type_Input"> </select>
                                 <!-- Options will be dynamically populated -->
                         </div>
 
@@ -243,15 +243,15 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="product_line_select" class="form-label">Product Line:</label>
-                            <select class="form-select" id="product_line_select" placeholder="" value="" multiple ></select>
+                            <select class="form-select" id="product_line_select" placeholder="" value=""  ></select>
                         </div>
                         <input type="hidden" id="product_line_input" name="productLines[]" >
                         
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="prod_code" class="form-label">Product Code:</label>
-                            <input type="text" class="form-control" id="prod_code" placeholder="" value="" multiple disabled >
+                            <input type="text" class="form-control" id="prod_code" placeholder="" value=""  disabled >
                         </div>
-                        <input type="hidden" id="prod_code_input" multiple name="productCodes[]">
+                        <input type="hidden" id="prod_code_input"  name="productCodes[]">
                         
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">

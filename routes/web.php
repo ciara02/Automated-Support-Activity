@@ -35,11 +35,15 @@ Route::get('/tab-activity/index/searchActivityReport', [ActivityController::clas
 
 Route::get('/tab-activity/create-activity', [ActivityController::class, 'createActivity'])->name('tab-activity.create');
 Route::post('/tab-activity/create-activity', [ActivityController::class, 'store'])->name('tab-activity.store');
+Route::post('/tab-activity/quick-activity', [ActivityController::class, 'storeModal'])->name('tab-quick-activity.store');
 Route::get('/tab-activity/create-activity/getProjectName', [ActivityController::class, 'getProjectName'])->name('tab-activity.getProjectName');
 Route::get('/tab-activity/create-activity/getEngineers', [ActivityController::class, 'getEngineers']);
 Route::get('/tab-activity/create-activity/getTime', [ActivityController::class, 'getTime']);
 Route::get('/tab-activity/index/getProjName', [ActivityController::class, 'getProjName']);
 Route::get('tab-activity/print', [ActivityController::class, 'print']);
+
+// Activity Quick Add Activity Type Modal
+Route::get('/getQuickActivityTypes/{category}', [ActivityController::class, 'getQuickActivityTypes']);
 
 // Activity Report Activity Type Modal
 Route::get('/getActivityTypes/{category}', [ActivityController::class, 'getActivityTypes']);

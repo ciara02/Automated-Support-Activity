@@ -63,6 +63,8 @@
         </button>
 
         <!-- Modal -->
+    <form  method="POST" action="{{ route('tab-quick-activity.store') }}" enctype="multipart/form-data">
+            @csrf
         <div class="modal fade" id="add_quick_activity" tabindex="-1" aria-labelledby="add_quick_activity"
             aria-hidden="true">
             <div class="modal-dialog  modal-xl">
@@ -81,70 +83,85 @@
                             <div class="card-body">
                                 <div class="row">
                                     <div class="col-md-4 align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">Date:</label>
-                                        <input type="date" class="form-control" id="validationServer10" value=""
-                                            required>
+                                        <label for="date" class="form-label">Date Filed:</label>
+                                        <input type="text" class="form-control" id="date" name="quick_date_input"
+                                        value="{{ now()->format('Y-m-d') }}"  required readonly>
                                     </div>
 
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">References #:</label>
-                                        <input type="text" class="form-control" id="ref_no" value="" required
+                                        <label for="ref_no" class="form-label">References #:</label>
+                                        <input type="text" class="form-control" id="ref_no" value="" required name="quick_ref_input"
                                             readonly>
                                     </div>
 
-                                    <div class="col-md-4  align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">Engineer:</label>
-                                        <input type="text" class="form-control" id="validationServer10" value=""
-                                            required readonly>
+                                    <div class="col-md-4 align-items-center gap-2  mb-2">
+                                        <label for="engineer" class="form-label">Engineer:</label>
+                                        <select class="form-select" id="quick_engineer" name="quick_engineer_Input[]"
+                                            aria-describedby="engineer" required >
+                                        </select>
                                     </div>
 
+                                    <div class="col-md-4 align-items-center gap-2 mb-2">
+                                        <label for="from_time" class="form-label">Time Reported:</label>
+                                        <select class="form-control quick_get_time" id="from_time" name="quick_from_input" required></select>
+                                    </div>
+                                    
+                                    <div class="col-md-4 align-items-center gap-2 mb-2">
+                                        <label for="to_time" class="form-label">Time Exited:</label>
+                                        <select class="form-control quick_get_time" id="to_time" name="quick_to_input" required></select>
+                                    </div>
+                                    
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">From:</label>
-                                        <input type="date" class="form-control" id="validationServer10" value=""
-                                            required>
+                                        <label for="quick_report_dropdown_Input" class="form-label">Category:</label>
+                                            <select class="form-control act_dropdrown" id="reportDropdown" data-bs-toggle="dropdown"
+                                                aria-haspopup="true" aria-expanded="false" name="quick_report_dropdown_Input" required>
+                                                <option disabled selected>--Select Report--</option>
+                                                <option value="1">Support Request</option>
+                                                <option value="2">iSupport Services</option>
+                                                <option value="3">Client Calls</option>
+                                                <option value="4">Internal Enablement</option>
+                                                <option value="5">Partner Enablement/Recruitment</option>
+                                                <option value="6">Supporting Activity</option>
+                                                <option value="7">Skills Development</option>
+                                                <option value="8">Others</option>
+                                            </select>
                                     </div>
 
-                                    <div class="col-md-4  align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">To:</label>
-                                        <input type="date" class="form-control" id="validationServer10"
-                                            value="" required>
-                                    </div>
-
-                                    <div class="col-md-4  align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">Category:</label>
-                                        <input type="text" class="form-control" id="validationServer10"
-                                            value="" required readonly>
-                                    </div>
-
-                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                    <div class="col-md-4 align-items-center gap-2 mb-2">
                                         <label for="Act_Report_Activity_Type" class="form-label">Activity Type:</label>
-                                        <input type="text" class="form-control" id="Act_Report_Activity_Type"
-                                            value="" required readonly>
+                                        <select  class="form-control" id="Act_Report_Activity_Type" name="quick_activity_input" disabled
+                                            value="" required>
+                                            <option selected>--Select Activity Type--</option>
+                                        </select>
                                     </div>
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">Product Line:</label>
-                                        <input type="text" class="form-control" id="validationServer10"
-                                            value="" required readonly>
+                                        <label for="quick_product_line_select" class="form-label">Product Line:</label>
+                                        <select type="text" class="form-control" id="quick_product_line_select" 
+                                            value="" required></select>
+                                    </div>
+
+                                    <input type="hidden" id="quick_product_input" name="quick_product_input[]" >
+
+                                    <input type="hidden" id="prod_code_input" multiple name="productCodes[]">
+                                    
+                                    <div class="col-md-4  align-items-center gap-2 mb-2">
+                                        <label for="quick_details_input" class="form-label">Activity Details:</label>
+                                        <textarea type="text" class="form-control" id="quick_details_input" name="quick_details_input" 
+                                            value=""> </textarea>
                                     </div>
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">Activity Details:</label>
-                                        <input type="text" class="form-control" id="validationServer10"
-                                            value="" required readonly>
+                                        <label for="quick_reseller_input" class="form-label">Reseller:</label>
+                                        <input type="text" class="form-control" id="quick_reseller_input" name="quick_reseller_input"
+                                            value="" >
                                     </div>
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">Reseller:</label>
-                                        <input type="text" class="form-control" id="validationServer10"
-                                            value="" required readonly>
-                                    </div>
-
-                                    <div class="col-md-4  align-items-center gap-2 mb-2">
-                                        <label for="validationServer10" class="form-label">Venue:</label>
-                                        <input type="text" class="form-control" id="validationServer10"
-                                            value="" required readonly>
+                                        <label for="quick_venue_input" class="form-label">Venue:</label>
+                                        <input type="text" class="form-control" id="quick_venue_input" name="quick_venue_input"
+                                            value="" >
                                     </div>
 
                                 </div>
@@ -154,12 +171,13 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-primary">Save changes</button>
+                        <button type="submit" class="btn btn-primary">Save changes</button>
                     </div>
                 </div>
             </div>
         </div>
-
+    </form>
+    
         <div class="table-btn-container">
             <a class="btn btn-success btn-print disabled" href="" role="button" target="_blank">Print</a>
             <a class="btn btn-success" href="{{ route('tab-activity.create') }}" role="button">New Activity</a>
