@@ -129,7 +129,7 @@
     
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="mondayUsed" class="form-label">Manday/s Used:</label>
-                            <input type="text" name="mondayUsed" id="mondayUsed" class="form-control">
+                            <input type="text" name="mondayUsed" id="mondayUsed" class="form-control" disabled>
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="cashAdvance" class="form-label">Cash Advance:</label>
