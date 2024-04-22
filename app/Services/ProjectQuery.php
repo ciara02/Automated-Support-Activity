@@ -23,5 +23,16 @@ class ProjectQuery extends Model
         return DB::connection(self::connection)->select($erpProjectCode);
     }
     
-    
+    public function get_ERP_BusinessUnit($term)
+	{
+		$erpBusinessUnit = "SELECT DISTINCT a.flex_value
+  			  FROM   fnd_flex_values_vl A, fnd_flex_value_sets b
+ 			  WHERE  A.flex_value_set_id = b.flex_value_set_id
+        	   AND flex_value_set_name = 'MSI_DFF_BUSINESS UNIT'
+        	   AND A.ENABLED_FLAG = 'Y'
+               AND (a.flex_value LIKE '%$term%')
+			  ORDER BY   a.flex_value";
+
+        return DB::connection(self::connection)->select($erpBusinessUnit);
+	}
 }

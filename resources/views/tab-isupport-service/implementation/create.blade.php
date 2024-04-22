@@ -78,7 +78,7 @@
                     <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="businessUnit" class="form-label">Business Unit:</label>
-                            <input type="text" name="businessUnit" id="businessUnit" class="form-control">
+                            <select name="businessUnit" id="businessUnit" class="form-select"></select>
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="or" class="form-label">OR:</label>

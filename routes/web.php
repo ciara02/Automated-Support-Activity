@@ -83,6 +83,7 @@ Route::get('/tab-isupport-service/implementation/print', [ISupportController::cl
 
 //ProjectQuery
 Route::get('/tab-isupport-service/getProjectCode', [ISupportController::class, 'getERPprojectCode']);
+Route::get('/tab-isupport-service/getBusinessUnit', [ISupportController::class, 'getERPBusinessUnit']);
 
 // Maintenance Agreement menu
 Route::get('/tab-isupport-service/maintenance-agreement', [ISupportController::class, 'maintenanceAgreementIndex'])->name('tab-isupport-service.maintenance-agreement.index');
