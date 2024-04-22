@@ -8,14 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class LDAPEngineer extends Model
 {
- 
+
     public $fullName;
     public $email;
     public $samAccountName;
 
     /**
      * LDAPUser constructor.
-     * 
+     *
      * @param string $fullName
      * @param string $email
      * @param string $samAccountName
@@ -29,7 +29,7 @@ class LDAPEngineer extends Model
 
     /**
      * Fetch LDAP data and create LDAPUser instances.
-     * 
+     *
      * @return array An array of LDAPUser instances.
      */
     public static function fetchFromLDAP()
