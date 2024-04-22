@@ -337,13 +337,24 @@ class ActivityController extends Controller
      //////////// Activity Report Contract Details Modal /////////////////////////
     public function getContractDetails (Request $request){
         $refNo = $request->refNo;
-        $getContractDetails= tbl_activityReport::select('ar_resellers_contact', 'ar_resellers_phoneEmail','ar_endUser','ar_endUser_contact', 'ar_endUser_loc', 'ar_endUser_phoneEmail')
+        $getContractDetails= tbl_activityReport::select('ar_timeExpected','ar_resellers_contact', 'ar_resellers_phoneEmail','ar_endUser','ar_endUser_contact', 'ar_endUser_loc', 'ar_endUser_phoneEmail')
         ->where('tbl_activityReport.ar_refNo', '=', $refNo)
         ->first();
 
         return response()->json(['reseller_contact' => $getContractDetails->ar_resellers_contact ?? '', 'reseller_phoneEmail' => $getContractDetails->ar_resellers_phoneEmail ?? ''
         , 'endUser_name' => $getContractDetails->ar_endUser ?? '' , 'endUser_contact' => $getContractDetails->ar_endUser_contact ?? '', 'endUser_loc' => $getContractDetails->ar_endUser_loc ?? '' 
         , 'endUser_phoneEmail' => $getContractDetails->ar_endUser_phoneEmail ?? '' ]);
+    }
+
+    public function getSummaryReport(Request $request)
+    {
+        $refNo = $request->refNo;
+        $getSummaryReport = tbl_activityReport::leftjoin('tbl_time_list', 'tbl_activityReport.ar_timeExpected', '=', 'tbl_time_list.key_id')
+            ->select('key_time')
+            ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+            ->first();
+
+        return response()->json(['time_expected' => $getSummaryReport->key_time ?? '']);
     }
 
     //////////// Activity Report Activity Type Dynamic Dropdown /////////////////////////

@@ -20,10 +20,10 @@ $(document).ready(function () {
                 prodLineDropdown.append(new Option(value.trim(), value.trim(), true, true));
             });
             prodLineDropdown.trigger('change'); // Update the Select2 dropdown
-       
+
         }
     }
-    
+
     ///////////////////////// Auto-Populate Engineeer Dropdown //////////////////////////////
     function setEngineerName(clickedRow = null) {
         var EngrNameValue;
@@ -213,13 +213,43 @@ $(document).ready(function () {
                 $('#end_user_contact').val(response.endUser_contact);
                 $('#end_user_email').val(response.endUser_phoneEmail);
                 $('#end_user_loc').val(response.endUser_loc);
-              
+                // $('#time_expected').val(response.time_expected);
 
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
             }
         });
+
+        // Send AJAX request to the controller
+        $.ajax({
+            url: '/tab-activity/index/getSummaryReport',  // update this URL as per your route
+            type: 'GET',
+            data: { refNo: referenceNumber },
+            success: function (response) {
+                console.log('Response from server: ', response);
+                
+                var timeExpectedDropdown = $('#time_expected');
+                timeExpectedDropdown.empty(); // Clear existing options
+            
+                // Check if response.time_expected is an array
+                if (Array.isArray(response.time_expected)) {
+                    response.time_expected.forEach(function (time) {
+                        timeExpectedDropdown.append(new Option(time, time, true, true));
+                    });
+                } else {
+                    // If response.time_expected is not an array, handle it accordingly
+                    // For example, you can directly append the value as an option
+                    timeExpectedDropdown.append(new Option(response.time_expected, response.time_expected, true, true));
+                }
+            
+                timeExpectedDropdown.trigger('change'); // Update the Select2 dropdown
+            },
+            error: function (xhr, status, error) {
+                console.error('AJAX error:', status, error);
+            }
+        });
+
 
 
         $('#exampleModal').modal('show');

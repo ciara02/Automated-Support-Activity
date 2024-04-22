@@ -176,7 +176,8 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                                 <label for="time_expected" class="form-label">Time Expected From Client:</label>
-                                <select class="form-control" id="time_expected" value="" required> </select>
+                                <select class="form-control get_time_expected" id="time_expected" name="time_expected" required> </select>
+                                </select>
                                 <!-- Options will be dynamically populated -->
                             </div>
 

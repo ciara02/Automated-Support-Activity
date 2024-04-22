@@ -132,6 +132,7 @@ $(document).ready(function () {
         // Initialize Select2 for the engineers dropdown
         $('#time_expected').select2({
             width: '60%',
+            multiple: true,
             dropdownParent: $('#exampleModal .modal-content'),
             ajax: {
                 url: '/tab-activity/create-activity/getTime',
