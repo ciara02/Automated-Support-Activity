@@ -192,7 +192,7 @@
             </div>
     
             <div class="row mt-3 cancel justify-content-center d-flex gap-2">
-                <button class="btn btn-danger" style="width: fit-content" type="submit">Cancel</button>
+                <a class="btn btn-danger" style="width: fit-content" type="button" href="{{route('tab-isupport-service.implementation.index')}}">Cancel</a>
                 <button class="btn btn-primary" style="width: fit-content" id="save" type="submit">Submit form</button>
             </div>
         </form>
