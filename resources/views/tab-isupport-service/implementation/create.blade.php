@@ -18,28 +18,27 @@
                             <label for="projectCode" class="form-label">Project Code:</label>
                             <select class="form-select" name="projectCode" id="projectCode" class="form-control"></select>
                         </div>
-                        <div class="col-md-4 d-flex align-items-center gap-2">
-                            <div class="col-md-6 d-flex align-items-center gap-2">
-                                <label for="projectPeriodFrom" class="form-label">Project Period:</label>
+                        
+                        <div class="col-md-4 d-flex flex-column gap-2 mb-2">
+                            <label for="projectPeriodFrom" class="form-label">Project Period:</label>
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <label for="projectPeriodFrom" class="form-label">From:</label>
                                 <input type="date" name="projectPeriodFrom" id="projectPeriodFrom" class="form-control">
                             </div>
-                            <div class="col-md-6 d-flex align-items-center gap-2">
-                                <label for="projectPeriodTo" class="form-label">To:</label>
+                            <div class="d-flex align-items-center gap-4 ">
+                                <label for="projectPeriodTo" class="form-label col-md-1 ">To:</label>
                                 <input type="date" name="projectPeriodTo" id="projectPeriodTo" class="form-control">
                             </div>
                         </div>
+                        
                         <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="projectType" class="form-label">Project Types:</label>
-                            <select class="form-select" name="projectType" id="projectType" >
-                                <option disabled selected>--Select Project Type--</option>
-                                <option value="1">Implementation</option>
-                                <option value="2">Maintenance Agreement</option>
-                            </select>
+                            <label for="createdBy" class="form-label col-md-3">Created By:</label>
+                            <input type="text" name="createdByInput" id="createdBy" class="form-control" value="{{ Auth::user()->name }}" readonly disabled>
                         </div>
-    
-                        <div class="col-md-4 d-flex align-items-center gap-1">
-                            <label for="productName" class="form-label">Project Name:</label>
-                            <input type="text" name="productName" id="productName" class="form-control">
+
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="productTypes" class="form-label">Product Type:</label>
+                            <input type="text" name="productTypes" id="productTypes" class="form-control">
                         </div>
                         
                         <div class="col-md-4 d-flex align-items-center gap-1">
@@ -50,19 +49,28 @@
                                 <option value="Direct to iSupport">Direct to iSupport</option>
                             </select>
                         </div>
-                        <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="projectManager" class="form-label">Project Manager:</label>
+
+                    <div class="col-md-4 d-flex flex-column gap-2 ">
+                        <div class="col d-flex align-items-center gap-2 mb-4">
+                            <label for="projectManager" class="form-label col-md-5 ">Project Manager:</label>
                             <input type="text" name="projectManager" id="projectManager" class="form-control">
                         </div>
-    
-                        <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="productTypes" class="form-label">Product Type:</label>
-                            <input type="text" name="productTypes" id="productTypes" class="form-control">
-                        </div>
-                        <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="addMember" class="form-label">Add Member:</label>
+
+                        <div class="col d-flex align-items-center gap-2 ">
+                            <label for="addMember" class="form-label col-md-4">Add Member:</label>
                             <select class="form-control" id="engineers" name="engineers" multiple="multiple" required></select>
                         </div>
+                    </div>
+
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="projectType" class="form-label">Project Types:</label>
+                            <select class="form-select" name="projectType" id="projectType" >
+                                <option disabled selected>--Select Project Type--</option>
+                                <option value="1">Implementation</option>
+                                <option value="2">Maintenance Agreement</option>
+                            </select>
+                        </div>
+                        
                     </div>
                     
                     <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
