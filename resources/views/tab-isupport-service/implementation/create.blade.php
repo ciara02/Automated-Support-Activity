@@ -103,11 +103,11 @@
                     <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="projectMandays" class="form-label">Project Manday/s:</label>
-                            <input type="text" name="projectMandays" id="projectMandays" class="form-control">
+                            <input type="number" name="projectMandays" id="projectMandays" class="form-control">
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="projectAmountGross" class="form-label">Project Amount (Gross):</label>
-                            <input type="text" name="projectAmountGross" id="projectAmountGross" class="form-control">
+                            <input type="number" name="projectAmountGross" id="projectAmountGross" class="form-control">
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="poNumber" class="form-label">PO #:</label>
@@ -115,12 +115,12 @@
                         </div>
     
                         <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="perMondayCost" class="form-label">Per Monday's Cost:</label>
-                            <input type="text" name="perMondayCost" id="perMondayCost" class="form-control">
+                            <label for="perMondayCost" class="form-label">Per Manday's Cost:</label>
+                            <input type="number" name="perMondayCost" id="perMondayCost" class="form-control" disabled>
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="projectAmountNet" class="form-label">Project Amount (Net):</label>
-                            <input type="text" name="projectAmountNet" id="projectAmountNet" class="form-control">
+                            <input type="number" name="projectAmountNet" id="projectAmountNet" class="form-control" disabled>
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="soNumber" class="form-label">SO #:</label>
@@ -128,12 +128,12 @@
                         </div>
     
                         <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="mondayUsed" class="form-label">Monday/s Used:</label>
-                            <input type="text" name="mondayUsed" id="mondayUsed" class="form-control">
+                            <label for="mondayUsed" class="form-label">Manday/s Used:</label>
+                            <input type="text" name="mondayUsed" id="mondayUsed" class="form-control" disabled>
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="cashAdvance" class="form-label">Cash Advance:</label>
-                            <input type="text" name="cashAdvance" id="cashAdvance" class="form-control">
+                            <input type="number" name="cashAdvance" id="cashAdvance" class="form-control">
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="ftNumber" class="form-label">FT #:</label>
