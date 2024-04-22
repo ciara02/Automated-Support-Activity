@@ -30,20 +30,25 @@
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="projectType" class="form-label">Project Types:</label>
-                            <select class="form-select" name="projectType" id="projectType" class="form-control">
+                            <select class="form-select" name="projectType" id="projectType" >
                                 <option disabled selected>--Select Project Type--</option>
                                 <option value="1">Implementation</option>
                                 <option value="2">Maintenance Agreement</option>
                             </select>
                         </div>
     
-                        <div class="col-md-4 d-flex align-items-center gap-2">
+                        <div class="col-md-4 d-flex align-items-center gap-1">
                             <label for="productName" class="form-label">Project Name:</label>
                             <input type="text" name="productName" id="productName" class="form-control">
                         </div>
-                        <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="serviceCategory" class="form-label">Service Category:</label>
-                            <input type="text" name="serviceCategory" id="serviceCategory" class="form-control">
+                        
+                        <div class="col-md-4 d-flex align-items-center gap-1">
+                            <label for="serviceCategory" class="form-label col-md-3">Service Category:</label>
+                            <select class="form-select" name="serviceCategory" id="serviceCategory">
+                                <option disabled selected>--Select Service Category--</option>
+                                <option value="Bundled">Bundled</option>
+                                <option value="Direct to iSupport">Direct to iSupport</option>
+                            </select>
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="projectManager" class="form-label">Project Manager:</label>

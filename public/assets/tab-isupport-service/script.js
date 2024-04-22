@@ -92,7 +92,12 @@ $(document).ready(function () {
 });
 
 $(document).ready(function() {
-    $('#projectType').select2();
+    $('#projectType').select2({
+        width: '100%',
+    });
+    $('#serviceCategory').select2({
+        width: '100%',
+    });
   });
 
 
