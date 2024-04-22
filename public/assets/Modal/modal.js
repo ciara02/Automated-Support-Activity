@@ -44,7 +44,7 @@ $(document).ready(function () {
 
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
-        $('#Engineer').select2({
+        $('#engineers_modal, #engineers_modal_two').select2({
             width: '60%',
             dropdownParent: $('#exampleModal .modal-content'),
             multiple: true,
