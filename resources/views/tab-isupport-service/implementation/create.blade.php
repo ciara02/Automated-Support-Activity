@@ -61,9 +61,8 @@
                         </div>
 
                         <div class="col d-flex align-items-center ">
-                            <label for="addMember" class="form-label col-md-5">Team Member/s:</label>
+                            <label for="addMember" class="form-label col-md-5">Team Member/s: <small style="color:rgb(142, 142, 142);"><i>(Select Engineers)</i></small></label>    
                             <select class="form-control" id="engineers" name="engineers" multiple="multiple" required >
-
                             </select>
                         </div>
                     </div>

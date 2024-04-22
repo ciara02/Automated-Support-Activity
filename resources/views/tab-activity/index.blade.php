@@ -97,6 +97,7 @@
 
                                     <div class="col-md-4 align-items-center gap-2  mb-2">
                                         <label for="engineer" class="form-label">Engineer:</label>
+                                        <small style="color:rgb(142, 142, 142);"><i>(Select Engineers)</i></small>
                                         <select class="form-select" id="quick_engineer" name="quick_engineer_Input[]"
                                             aria-describedby="engineer" required >
                                         </select>
@@ -104,12 +105,16 @@
 
                                     <div class="col-md-4 align-items-center gap-2 mb-2">
                                         <label for="from_time" class="form-label">Time Reported:</label>
-                                        <select class="form-control quick_get_time" id="from_time" name="quick_from_input" required></select>
+                                        <select class="form-control quick_get_time" id="from_time" name="quick_from_input" required>
+                                            <option selected>--Select Time--</option>
+                                        </select>
                                     </div>
                                     
                                     <div class="col-md-4 align-items-center gap-2 mb-2">
                                         <label for="to_time" class="form-label">Time Exited:</label>
-                                        <select class="form-control quick_get_time" id="to_time" name="quick_to_input" required></select>
+                                        <select class="form-control quick_get_time" id="to_time" name="quick_to_input" required>
+                                            <option selected>--Select Time--</option>
+                                        </select>
                                     </div>
                                     
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
@@ -138,8 +143,10 @@
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
                                         <label for="quick_product_line_select" class="form-label">Product Line:</label>
+                                        <small style="color:rgb(142, 142, 142);"><i>(Select Product Lines)</i></small>
                                         <select type="text" class="form-control" id="quick_product_line_select" 
-                                            value="" required></select>
+                                            value="" required>
+                                        </select>
                                     </div>
 
                                     <input type="hidden" id="quick_product_input" name="quick_product_input[]" >
