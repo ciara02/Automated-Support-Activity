@@ -91,7 +91,9 @@ $(document).ready(function () {
     });
 });
 
-
+$(document).ready(function() {
+    $('#projectType').select2();
+  });
 
 
 });
