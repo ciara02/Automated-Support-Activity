@@ -103,15 +103,15 @@
                     <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="projectMandays" class="form-label">Project Manday/s:</label>
-                            <input type="number" name="projectMandays" id="projectMandays" class="form-control">
+                            <input type="number" name="projectMandays" id="projectMandays" class="form-control" placeholder="How many manday/s?">
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="projectAmountGross" class="form-label">Project Amount (Gross):</label>
-                            <input type="number" name="projectAmountGross" id="projectAmountGross" class="form-control">
+                            <input type="number" name="projectAmountGross" id="projectAmountGross" class="form-control" placeholder="iSupport Revenue only.">
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="poNumber" class="form-label">PO #:</label>
-                            <input type="text" name="poNumber" id="poNumber" class="form-control">
+                            <input type="text" name="poNumber" id="poNumber" class="form-control" placeholder="input PO number">
                         </div>
     
                         <div class="col-md-4 d-flex align-items-center gap-2">
@@ -129,11 +129,11 @@
     
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="mondayUsed" class="form-label">Manday/s Used:</label>
-                            <input type="text" name="mondayUsed" id="mondayUsed" class="form-control" disabled>
+                            <input type="text" name="mondayUsed" id="mondayUsed" class="form-control">
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="cashAdvance" class="form-label">Cash Advance:</label>
-                            <input type="number" name="cashAdvance" id="cashAdvance" class="form-control">
+                            <input type="number" name="cashAdvance" id="cashAdvance" value="0" class="form-control">
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="ftNumber" class="form-label">FT #:</label>

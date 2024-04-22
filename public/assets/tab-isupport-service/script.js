@@ -205,5 +205,25 @@ $(document).ready(function() {
     });
   });
 
+  $(function(){
+    // Bind the calculate function to the input event of projectMandays and projectAmountGross
+    $('#projectMandays, #projectAmountGross').on('input', calculate);
+    // Bind the calculate function to the input event of cashAdvance
+    $('#cashAdvance').on('input', calculate);
+
+    function calculate() {
+        var pMandays = parseInt($('#projectMandays').val()) || 0;
+        var pGross = parseInt($('#projectAmountGross').val()) || 0;
+        var pCash = parseInt($('#cashAdvance').val()) || 0;
+
+        var pNet = pGross - pCash;
+        // var pMcost = (pMandays !== 0) ? Math.round(pNet / pMandays) : 0;
+        var pMcost =pNet/pMandays;
+
+        // Update the corresponding input fields with the calculated values
+        $('#projectAmountNet').val(pNet);
+        $('#perMondayCost').val(pMcost);
+    }
+});
 
 });
