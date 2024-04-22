@@ -37,12 +37,21 @@ $(document).ready(function () {
 
         if (EngrNameValue) {
             var engineerName = EngrNameValue.split(',');
-            var engineersDropdown = $('#Engineer');
+            var engineersDropdown = $('#engineers_modal');
             engineersDropdown.empty(); // Clear existing options
             engineerName.forEach(function (value) {
                 engineersDropdown.append(new Option(value.trim(), value.trim(), true, true));
             });
             engineersDropdown.trigger('change'); // Update the Select2 dropdown
+
+            // Populate the second dropdown with ID #engineers_modal_two
+            var engineersDropdownTwo = $('#engineers_modal_two');
+            engineersDropdownTwo.empty(); // Clear existing options
+            engineerName.forEach(function (value) {
+                engineersDropdownTwo.append(new Option(value.trim(), value.trim(), true, true));
+            });
+            engineersDropdownTwo.trigger('change'); // Update the Select2 dropdown
+
         }
     }
     ///////////////////////// Auto-Populate Time Reported Dropdown //////////////////////////////
@@ -162,9 +171,12 @@ $(document).ready(function () {
         $('#act_date').val(date);
         $('#reference_no .reference_no').text(referenceNumber);
         $('#Activity_details').val(act_details)
+        $('#act_details_activity').val(act_details)
         $('#Reseller').val(reseller)
         $('#venue').val(Venue)
         $('#prod_code').val(productCode);
+        $('#Ref_No').val(referenceNumber);
+
 
         ///////////////////////// Auto-Populate Callout Dropdown Functions //////////////////////////////
         setProductLine(this);
@@ -214,9 +226,19 @@ $(document).ready(function () {
                 $('#end_user_email').val(response.endUser_phoneEmail);
                 $('#end_user_loc').val(response.endUser_loc);
 
+                // Action Plan and Recommendation
                 $('#target_date').val(response.target_date);
                 $('#details').val(response.details);
                 $('#owner').val(response.owner);
+
+                //Activity Details
+                $('#act_details_requester').val(response.requester);
+                $('#Date_Needed').val(response.date_needed);
+                $('#Date_Filed').val(response.date_filed);
+                $('#send_copy_to').val(response.send_copy);
+                $('#special_instruction').val(response.special_instruction);
+
+
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
@@ -233,7 +255,7 @@ $(document).ready(function () {
 
                 var timeExpectedDropdown = $('#time_expected');
                 timeExpectedDropdown.empty(); // Clear existing options
-            
+
                 // Check if response.time_expected is an array
                 if (Array.isArray(response.time_expected)) {
                     response.time_expected.forEach(function (time) {
@@ -244,7 +266,7 @@ $(document).ready(function () {
                     // For example, you can directly append the value as an option
                     timeExpectedDropdown.append(new Option(response.time_expected, response.time_expected, true, true));
                 }
-            
+
                 timeExpectedDropdown.trigger('change'); // Update the Select2 dropdown
             },
             error: function (xhr, status, error) {

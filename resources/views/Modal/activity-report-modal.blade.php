@@ -38,50 +38,48 @@
                     <div class="card-body">
                         <div class="row">
                             <div class="col-md-4 d-flex align-items-center gap-2">
-                                <label for="validationServer10" class="form-label">Requester:</label>
-                                <input type="text" class="form-control" id="validationServer10"
-                                    value="{{ Auth::user()->name }}" required readonly>
+                                <label for="act_details_requester" class="form-label">Requester:</label>
+                                <input type="text" class="form-control" id="act_details_requester" value=""
+                                 required readonly>
                             </div>
 
-
                             <div class="col-md-4 d-flex align-items-center gap-2">
-                                <label for="engineers" class="form-label">Product Engineers Only:</label>
-                                <select class="form-control" id="engineers" name="engineers" multiple="multiple"
+                                <label for="engineers_modal" class="form-label">Product Engineers Only:</label>
+                                <select class="form-control" id="engineers_modal" name="engineers_modal" multiple="multiple"
                                     required></select>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
-                                <label for="validationServer12" class="form-label">Date Filed:</label>
-                                <input type="text" class="form-control" id="validationServer12"
-                                    value="{{ now()->format('Y-m-d') }}" required readonly>
+                                <label for="Date_Filed" class="form-label">Date Filed:</label>
+                                <input type="text" class="form-control" id="Date_Filed"
+                                    value="" required readonly>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                                <label for="validationServer12" class="form-label">Activity:</label>
-                                <input type="text" class="form-control" id="validationServer12" placeholder=""
+                                <label for="act_details_activity" class="form-label">Activity:</label>
+                                <input type="text" class="form-control" id="act_details_activity" placeholder=""
                                     value="" required>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
-                                <label for="validationServer12" class="form-label">Copy To:</label>
-                                <input type="text" class="form-control" id="validationServer12" placeholder=""
+                                <label for="send_copy_to" class="form-label">Copy To:</label>
+                                <input type="text" class="form-control" id="send_copy_to" placeholder=""
                                     value="" required>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                                <label for="validationServer12" class="form-label">Date Needed:</label>
-                                <input type="date" class="form-control" id="validationServer12" placeholder=""
+                                <label for="Date_Needed" class="form-label">Date Needed:</label>
+                                <input type="date" class="form-control" id="Date_Needed" placeholder=""
                                     value="" required>
                             </div>
 
                             <div class="col-md-8 d-flex align-items-center gap-2 mt-2">
-                                <label for="validationServer12" class="form-label">Special Instruction:</label>
-                                <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                                <label for="special_instruction" class="form-label">Special Instruction:</label>
+                                <textarea class="form-control" id="special_instruction" rows="3"></textarea>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                                 <label for="Ref_No" class="form-label">Reference Number:</label>
-
                                 <input type="text" class="form-control" id="Ref_No" placeholder=""
                                     value="" required readonly>
                             </div>
@@ -198,8 +196,8 @@
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                <label for="Engineer" class="form-label">Engineer:</label>
-                                <select class="form-control" id="Engineer" name="Engineer" multiple="multiple"
+                                <label for="engineers_modal_two" class="form-label">Engineer:</label>
+                                <select class="form-control" id="engineers_modal_two" name="engineers_modal_two" multiple="multiple"
                                     required></select>
                             </div>
 
