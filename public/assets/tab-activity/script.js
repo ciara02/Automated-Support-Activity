@@ -568,3 +568,57 @@ $(document).ready(function() {
       
   });
 });
+
+
+//for validation
+// JavaScript for form validation
+document.getElementById('updateForm').addEventListener('submit', function(event) {
+  // Prevent the form from submitting
+  event.preventDefault();
+  
+  // Check if the activity input field is visible and required
+  var activityInput = document.getElementById('activityinput');
+  if (activityInput && activityInput.offsetParent !== null && activityInput.value.trim() === '') {
+      // If the field is visible and empty, show an error message
+      alert('Please fill out the activity field.');
+      return; // Prevent form submission
+  }
+  
+  // Check if Product Engineers Only field is filled out
+  var prodEngineersSelect = document.getElementById('prod_engineers');
+  if (prodEngineersSelect && prodEngineersSelect.value.length === 0) {
+      alert('Please select at least one product engineer.');
+      return;
+  }
+  
+  // Check if Copy to field is filled out
+  var sendCopyToSelect = document.getElementById('send_copy_to');
+  if (sendCopyToSelect && sendCopyToSelect.value.length === 0) {
+      alert('Please select at least one recipient for copy.');
+      return;
+  }
+  
+  // Check if Resellers field is filled out
+  var resellersInput = document.getElementById('resellers');
+  if (resellersInput && resellersInput.value.trim() === '') {
+      alert('Please fill out the Resellers field.');
+      return;
+  }
+  
+  // Check if Resellers Contact # field is filled out
+  var resellersContactInput = document.getElementById('resellersContact');
+  if (resellersContactInput && resellersContactInput.value.trim() === '') {
+      alert('Please fill out the Resellers Contact # field.');
+      return;
+  }
+  
+  // Check if Resellers Email field is filled out
+  var resellersEmailInput = document.getElementById('resellersEmail');
+  if (resellersEmailInput && resellersEmailInput.value.trim() === '') {
+      alert('Please fill out the Resellers Email field.');
+      return;
+  }
+  
+  // If all fields are valid or not visible, allow form submission
+  this.submit();
+});

@@ -91,9 +91,9 @@
             <input type="hidden" name="reference_No" value="{{ $asaNumber }}">
 
             <div id="act_form">
-                <div class="col-md-12 d-flex align-items-center gap-3" id="activityForm" style="display: hidden">
+                <div class="col-md-12 d-flex align-items-center gap-3" id="activityForm" style="display: none;">
                     <label for="validationServer10" class="form-label ">Activity:</label>
-                    <input type="text" class="form-control" id="activityinput" value="" name="activityForm_Input">
+                    <input type="text" class="form-control" id="activityinput" value="" name="activityForm_Input" >
                 </div>
             </div>
 
@@ -131,7 +131,7 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="send_copy_to" class="form-label">Copy to:</label> 
-                            <select class="form-control" id="send_copy_to" name="send_copy_toInput" multiple="multiple" 
+                            <select class="form-control send_copy_to" id="send_copy_to" name="send_copy_toInput" multiple="multiple" 
                                 ></select>
                         </div>
 
@@ -171,18 +171,18 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="validationServer10" class="form-label">Resellers:</label>
-                            <input type="text" class="form-control" id="validationServer10" value="" name="resellers_Input">
+                            <label for="Resellers" class="form-label">Resellers:</label>
+                            <input type="text" class="form-control" id="resellers" value="" name="resellers_Input">
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="validationServer11" class="form-label">Resellers Contact #:</label>
-                            <input type="number" class="form-control" id="validationServer11" value="" name="resellers_contact_Input">
+                            <input type="text" class="form-control" id="resellersContact" value="" name="resellers_contact_Input">
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="validationServer12" class="form-label">Resellers Email:</label>
-                            <input type="email" class="form-control" id="validationServer12" value="" name="resellers_email_Input" >
+                            <input type="text" class="form-control" id="resellersEmail" value="" name="resellers_email_Input" >
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
@@ -193,13 +193,13 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">End User Contact #:</label>
-                            <input type="number" class="form-control" id="validationServer12" placeholder="" name="enduser_contact_Input"
+                            <input type="text" class="form-control" id="validationServer12" placeholder="" name="enduser_contact_Input"
                                 value="" >
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">End User Email:</label>
-                            <input type="email" class="form-control" id="validationServer12" placeholder="" name="enduser_email_Input"
+                            <input type="text" class="form-control" id="validationServer12" placeholder="" name="enduser_email_Input"
                                 value="" >
                         </div>
 
@@ -229,13 +229,13 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="Activity_Type_Create" class="form-label">Activity Type:</label>
-                            <select class="form-control" id="Activity_Type_Create" value="" required name="act_type_Input"> </select>
+                            <select class="form-control" id="Activity_Type_Create" value="" name="act_type_Input"> </select>
                                 <!-- Options will be dynamically populated -->
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="Program_Create" class="form-label">Program</label>
-                            <select class="form-control" id="Program_Create" required>
+                            <select class="form-control" id="Program_Create" >
                                 <!-- Options will be dynamically populated -->
                             </select>
                         </div>
