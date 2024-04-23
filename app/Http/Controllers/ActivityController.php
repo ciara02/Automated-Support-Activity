@@ -351,16 +351,17 @@ class ActivityController extends Controller
         , 'cust_requirements' => $getContractDetails->ar_custRequirements ?? '', 'activity_done' => $getContractDetails->ar_activityDone ?? '', 'agreements' => $getContractDetails->ar_agreements ?? '']);
     }
 
-    //////////// Activity Report Get Time Expected Modal /////////////////////////
+    //////////// Activity Report Get Time Expected Participant/Position Modal /////////////////////////
     public function getSummaryReport(Request $request)
     {
         $refNo = $request->refNo;
         $getSummaryReport = tbl_activityReport::leftjoin('tbl_time_list', 'tbl_activityReport.ar_timeExpected', '=', 'tbl_time_list.key_id')
-            ->select('key_time')
+                        ->leftjoin('tbl_participants', 'tbl_activityReport.ar_id', '=', 'tbl_participants.ar_id')
+            ->select('key_time', 'participant', 'position')
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->first();
 
-        return response()->json(['time_expected' => $getSummaryReport->key_time ?? '']);
+        return response()->json(['time_expected' => $getSummaryReport->key_time ?? '', 'Participant' => $getSummaryReport->participant ?? '' , 'Position' => $getSummaryReport->position ?? '' ]);
     }
 
     //////////// Activity Report Activity Type Dynamic Dropdown /////////////////////////
