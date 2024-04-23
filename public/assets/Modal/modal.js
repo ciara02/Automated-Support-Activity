@@ -154,6 +154,27 @@ $(document).ready(function () {
     });
 });
 
+///////////////////////////// Disable Formfields in Display ///////////////////////////
+$(document).ready(function () {
+    // Function to toggle the disabled attribute of input fields
+    function toggleInputs(disabled) {
+        $('.modal-body input, .modal-body textarea, .modal-body select').prop('disabled', disabled);
+    }
+
+    // Show modal event
+    $('#exampleModal').on('shown.bs.modal', function () {
+        // Disable input fields initially
+        toggleInputs(true);
+    });
+
+    // Edit button click event
+    $('#editbutton').click(function () {
+
+        // Toggle the disabled attribute of input fields
+        toggleInputs(false); // Enable inputs
+    });
+});
+
 
 
 
