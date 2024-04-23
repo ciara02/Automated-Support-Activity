@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 use App\Http\Controllers\crud_controller;
 
@@ -15,6 +16,11 @@ class AzureController extends Controller
 {
     public function handleRedirect()
     {
+        // Prevent caching
+        $response = new Response();
+        $response->header('Cache-Control', 'no-cache, no-store, must-revalidate');
+        $response->header('Pragma', 'no-cache');
+        $response->header('Expires', '0');
 
         return Socialite::driver('azure')->redirect();
     }
@@ -23,7 +29,7 @@ class AzureController extends Controller
     {
         // Check if the user is already authenticated
         if (Auth::check()) {
-           
+
             return redirect()->route('tab-activity.index');
         }
 
@@ -46,7 +52,6 @@ class AzureController extends Controller
                 // return view('Activity_Report');
                 return redirect()->route('tab-activity.index');
             }
-
         } catch (\Throwable $th) {
             Log::error('Azure Callback Error: ' . $th->getMessage());
             dd('Something went wrong!' . $th->getMessage());
@@ -59,10 +64,10 @@ class AzureController extends Controller
             Auth::guard()->logout();
             $request->session()->flush();
             $azureLogoutUrl = Socialite::driver('azure')->getLogoutUrl(route('login.page'));
-    
+
             // Log the logout URL
             Log::info('Azure logout URL: ' . $azureLogoutUrl);
-    
+
             return redirect($azureLogoutUrl);
         } catch (\Exception $e) {
             // Log any errors that occur during the redirect process
@@ -72,9 +77,9 @@ class AzureController extends Controller
         }
     }
 
-    public function login(){
+    public function login()
+    {
 
-        return view ('tab-login.login');
-
+        return view('tab-login.login');
     }
 }
