@@ -265,8 +265,8 @@
                     <div class="card-body">
                         <div class="row">
                             <div class="form-group">
-                                <label for="exampleFormControlTextarea1"> Enter Customer Requirements:</label>
-                                <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                                <label for="customerReq"> Enter Customer Requirements:</label>
+                                <textarea class="form-control" id="customerReq" rows="3"></textarea>
                             </div>
                         </div>
                     </div>
@@ -280,8 +280,8 @@
                     <div class="card-body">
                         <div class="row">
                             <div class="form-group">
-                                <label for="exampleFormControlTextarea1"> Enter Activity:</label>
-                                <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                                <label for="activity_done"> Enter Activity:</label>
+                                <textarea class="form-control" id="activity_done" rows="4"></textarea>
                             </div>
                         </div>
                     </div>
@@ -295,8 +295,8 @@
                     <div class="card-body">
                         <div class="row">
                             <div class="form-group">
-                                <label for="exampleFormControlTextarea1"> Enter Agreements:</label>
-                                <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                                <label for="Agreements"> Enter Agreements:</label>
+                                <textarea class="form-control" id="Agreements" rows="3"></textarea>
                             </div>
                         </div>
                     </div>
