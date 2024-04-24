@@ -25,7 +25,7 @@
                     <label for="reportDropdown">Report:</label>
                     <select class="form-control act_dropdrown" id="reportDropdown" data-bs-toggle="dropdown"
                         aria-haspopup="true" aria-expanded="false" name="report_Dropdown_Input" required>
-                        <option class="" value="" selected>--Select Report--</option>
+                        <option class="" value="" disabled selected>--Select Report--</option>
                         <option value="1" class="SupportRequest">Support Request</option>
                         <option value="2" class="iSupportServices">iSupport Services</option>
                         <option value="3" class="ClientCalls">Client Calls</option>
@@ -58,7 +58,7 @@
                     <label for="statusDropdown">Status:</label>
                     <select class="form-control act_dropdrown" id="statusDropdown" data-bs-toggle="dropdown"
                         aria-haspopup="true" aria-expanded="false" name="status_Dropdown_Input" required>
-                        <option value="" selected>--Select Status--</option>
+                        <option value="" disabled selected>--Select Status--</option>
                         <option value="1" class="pending">Pending</option>
                         <option value="2" class="cancelled">Cancelled</option>
                         <option value="4" class="creating">Activity Report Being Created</option>
@@ -73,7 +73,7 @@
                     <label for="projectNameDropdown">Project Name:</label>
                     <select class="form-control custom-drop-down" id="myDropdown" disabled data-bs-toggle="dropdown"
                         aria-haspopup="true" aria-expanded="false">
-                        <option value="" selected>--Select Project Name--</option>
+                        <option value="" disabled selected>--Select Project Name--</option>
 
                     </select>
                 </div>
@@ -142,8 +142,8 @@
                         </div>
 
                         <div class="col-md-8 d-flex align-items-center gap-2 mt-2">
-                            <label for="validationServer12" class="form-label">Special Instruction:</label>
-                            <input type="text" class="form-control" id="validationServer12" placeholder="" name="special_instruct_Input"
+                            <label for="specialInstruction" class="form-label">Special Instruction:</label>
+                            <input type="text" class="form-control" id="specialInstruction" placeholder="Add special instructions" name="special_instruct_Input"
                                 value="" >
                         </div>
 
@@ -229,21 +229,24 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="Activity_Type_Create" class="form-label">Activity Type:</label>
-                            <select class="form-control" id="Activity_Type_Create" value="" name="act_type_Input"> </select>
-                                <!-- Options will be dynamically populated -->
+                            <select class="form-control" id="Activity_Type_Create" value="" name="act_type_Input">
+                                <option value="" disabled selected>--Select Activity Type--</option>
+                                 <!-- Options will be dynamically populated -->
+                             </select>                              
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="Program_Create" class="form-label">Program</label>
                             <select class="form-control" id="Program_Create" >
+                            <option value="" disabled selected>--Select Program--</option>
                                 <!-- Options will be dynamically populated -->
                             </select>
                         </div>
 
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                            <label for="product_line_select" class="form-label">Product Line:</label>
-                            <select class="form-select" id="product_line_select" placeholder="" value=""  ></select>
+                            <label for="product_line_select" class="form-label">Product Line:<small style="color:rgb(156, 156, 156);"><i>(Select Product Lines)</i></small></label>
+                            <select class="form-select" id="product_line_select" placeholder="" value="" ></select>
                         </div>
                         <input type="hidden" id="product_line_input" name="productLines[]" >
                         
@@ -256,28 +259,24 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="time_expected" class="form-label">Time Expected From Client:</label>
-                            <select class="form-select get_time" id="time_expected" aria-describedby="time_expected" name="time_expected_Input"
-                                >
-
+                            <select class="form-select get_time" id="time_expected" aria-describedby="time_expected" name="time_expected_Input">
+                                <option value="" disabled selected>--Select Time--</option>
                             </select>
                         </div>
 
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="time_reported" class="form-label">Time Reported to Client:</label>
-                            <select class="form-select get_time" id="time_reported" aria-describedby="time_reported" name="time_reported_Input"
-                                >
-
-
+                            <select class="form-select get_time" id="time_reported" aria-describedby="time_reported" name="time_reported_Input" >
+                            <option value="" disabled selected>--Select Time--</option>
                             </select>
                         </div>
 
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="time_exited" class="form-label">Time Exited From Client:</label>
-                            <select class="form-select get_time" id="time_exited" aria-describedby="time_exited" name="time_exited_Input"
-                                >
-
+                            <select class="form-select get_time" id="time_exited" aria-describedby="time_exited" name="time_exited_Input">
+                                <option value="" disabled selected>--Select Time--</option>
                             </select>
                         </div>
 
@@ -285,10 +284,10 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="venue" class="form-label">Venue:</label>
-                            <input type="text" class="form-control" id="venue" placeholder="" value="" name="venue_Input"> 
+                            <input type="text" class="form-control" id="venue" placeholder="Select Venue" value="" name="venue_Input"> 
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                        <div class="col-md-4 d-flex align-items-center gap-2  mt-2">    
                             <label for="engineer" class="form-label">Engineer:</label>
                             <select class="form-select" id="engineer" name="engineer_Input[]"
                                 aria-describedby="engineer" >
@@ -354,8 +353,7 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="form-group">
-                            <label for="cust_requirementsTextarea"> Enter Customer Requirements:</label>
-                            <textarea class="form-control" id="cust_requirementsTextarea" rows="3" name="cust_requirements_Input"></textarea>
+                            <textarea class="form-control" id="cust_requirementsTextarea" rows="3" name="cust_requirements_Input" placeholder="Customer Requirements Field"></textarea>
                         </div>
                     </div>
                 </div>
@@ -371,8 +369,7 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="form-group">
-                            <label for="activity_done"> Enter Activity:</label>
-                            <textarea class="form-control" id="activity_done" rows="3" name="activity_done_Input"></textarea> 
+                            <textarea class="form-control" id="activity_done" rows="3" name="activity_done_Input" placeholder="Activity Done Field"></textarea> 
                         </div>
                     </div>
                 </div>
@@ -388,8 +385,7 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="form-group">
-                            <label for="agreements_Input"> Enter Agreements:</label>
-                            <textarea class="form-control" id="agreements_Input" rows="3" name="agreements_Input"></textarea>
+                            <textarea class="form-control" id="agreements_Input" rows="3" name="agreements_Input" placeholder="Agreements Field"></textarea>
                         </div>
                     </div>
                 </div>

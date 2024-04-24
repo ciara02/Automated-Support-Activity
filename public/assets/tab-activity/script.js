@@ -480,6 +480,7 @@ $(document).ready(function () {
 
   $('#product_line_select').on('change', function() {
     updateProductLine();
+    updateProductCodeAuto();
 });
 
 //automatic productCode application
@@ -571,8 +572,6 @@ $(document).ready(function() {
 });
 
 
-// JavaScript for form validation
-// JavaScript for form validation
 document.getElementById('updateForm').addEventListener('submit', function(event) {
   // Prevent the form from submitting
   event.preventDefault();
@@ -587,56 +586,85 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
       alert('Please fill out the activity field.');
       // Add indicator
       addIndicator(activityInput);
+      // Scroll to the location of the indicator error
+      scrollToElement(activityInput);
       return; // Prevent form submission
   }
   
   // Check if Product Engineers Only field is filled out
   var prodEngineersSelect = document.getElementById('prod_engineers');
-  if (prodEngineersSelect  && prodEngineersSelect.offsetParent !==null && prodEngineersSelect.value.length === 0) {
+  if (prodEngineersSelect  && prodEngineersSelect.offsetParent !== null && prodEngineersSelect.value.length === 0) {
     alert('Please select at least one product engineer.');
     addIndicator(prodEngineersSelect);
+    // Scroll to the location of the indicator error
+    scrollToElement(prodEngineersSelect);
     return;
-}
+  }
   
   // Check if Copy to field is filled out
   var sendCopyToSelect = document.getElementById('send_copy_to');
-  if (sendCopyToSelect && sendCopyToSelect.offsetParent !==null && sendCopyToSelect.value.length === 0) {
+  if (sendCopyToSelect && sendCopyToSelect.offsetParent !== null && sendCopyToSelect.value.length === 0) {
       alert('Please select at least one recipient for copy.');
       // Add indicator
       addIndicator(sendCopyToSelect);
+      // Scroll to the location of the indicator error
+      scrollToElement(sendCopyToSelect);
       return;
   }
   
   // Check if Resellers field is filled out
   var resellersInput = document.getElementById('resellers');
-  if (resellersInput && resellersInput.offsetParent !==null && resellersInput.value.trim() === '') {
+  if (resellersInput && resellersInput.offsetParent !== null && resellersInput.value.trim() === '') {
       alert('Please fill out the Resellers field.');
       // Add indicator
       addIndicator(resellersInput);
+      // Scroll to the location of the indicator error
+      scrollToElement(resellersInput);
       return;
   }
   
   // Check if Resellers Contact # field is filled out
   var resellersContactInput = document.getElementById('resellersContact');
-  if (resellersContactInput && resellersContactInput.offsetParent !==null && resellersContactInput.value.trim() === '') {
+  if (resellersContactInput && resellersContactInput.offsetParent !== null && resellersContactInput.value.trim() === '') {
       alert('Please fill out the Resellers Contact # field.');
       // Add indicator
       addIndicator(resellersContactInput);
+      // Scroll to the location of the indicator error
+      scrollToElement(resellersContactInput);
       return;
   }
   
   // Check if Resellers Email field is filled out
   var resellersEmailInput = document.getElementById('resellersEmail');
-  if (resellersEmailInput && resellersEmailInput.offsetParent !==null && resellersEmailInput.value.trim() === '') {
+  if (resellersEmailInput && resellersEmailInput.offsetParent !== null && resellersEmailInput.value.trim() === '') {
       alert('Please fill out the Resellers Email field.');
       // Add indicator
       addIndicator(resellersEmailInput);
+      // Scroll to the location of the indicator error
+      scrollToElement(resellersEmailInput);
       return;
   }
   
   // If all fields pass validation, allow form submission
   this.submit();
 });
+
+function scrollToElement(element) {
+  // Calculate the offset of the element relative to the viewport
+  var elementRect = element.getBoundingClientRect();
+  var absoluteElementTop = elementRect.top + window.pageYOffset;
+  
+  // Calculate the amount of scrolling needed to bring the element into view
+  var middle = absoluteElementTop - (window.innerHeight / 2);
+  
+  // Scroll to the calculated position with smooth animation
+  window.scrollTo({
+    top: middle,
+    behavior: 'smooth'
+  });
+}
+
+
 
 // Function to add the indicator to the input element
 function addIndicator(inputElement) {
