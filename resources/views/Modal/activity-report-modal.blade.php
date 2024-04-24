@@ -364,10 +364,14 @@
                     </div>
                 </div>
                 <div class="d-flex justify-content-center gap-2 custom-position">
-                    <button type="button" class="btn btn-primary">Edit</button>
-                    <button type="button" class="btn btn-warning">Forward</button>
-                    <button type="button" class="btn btn-info">Clone</button>
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" id="editbutton" class="btn btn-primary">Edit</button>
+                    <button type="button" id="forwardButton" class="btn btn-warning">Forward</button>
+                    <button type="button" id="cloneButton" class="btn btn-info">Clone</button>
+
+                    <button type="button" id="saveButton" class="btn btn-success">Save</button>
+                    <button type="button" id="cancelButton" class="btn btn-danger">Cancel</button>
+
+                    <button type="button" id="" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                 </div>
 
             </div>
