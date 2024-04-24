@@ -227,13 +227,20 @@ class ISupportController extends Controller
     public function storeProjectOpp(Request $request){
         try{
             $valiidatedData = $request->validate([
-
+                'projectCode' => 'required',
+                'projectPeriodFrom'=> 'required',
+                'projectPeriodTo'=> 'required',
             ]);
 
             $tbl_project = new tbl_project_list();
+            $tbl_project->proj_code =  $valiidatedData['projectCode'];
+            $tbl_project->proj_startDate =  $valiidatedData['projectPeriodFrom'];
+            $tbl_project->proj_endDate =  $valiidatedData['projectPeriodTo'];
 
-            dd($request->all());
+            // dd($request->all());
             $tbl_project->save();
+
+            return redirect()->route('tab-isupport-service.implementation.index');
         } catch (ValidationException $e) {
             // Handle validation errors
             dd($e->getMessage());
