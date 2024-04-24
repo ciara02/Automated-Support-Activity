@@ -146,414 +146,441 @@ $(document).ready(function () {
 
         var startDate = $('#startDate').val();
         var endDate = $('#endDate').val();
-        var projectCategory = $('#projectcategorydropdown').val();
+        var projectCategory = $('.projcategory').val();
 
-        // Show loading animation
-        $('#loading').show();
+        if (startDate === '' || endDate === '' || projectCategory === '') {
+            alert('Please provide Start Date, End Date and Project Category.');
+            return; // Stop further execution
+        }
 
-        $.ajax({
-            url: '/tab-report/DigiKnowEngr',
-            type: "GET",
-            data: {
-                startDate: startDate,
-                endDate: endDate,
-                projectCategory: projectCategory
-            },
-            success: function (response) {
-                console.log('Success', response);
+        // Function to restore input values
+        function restoreInputValues() {
+            document.getElementById('startDate').value = startDate;
+            document.getElementById('endDate').value = endDate;
+            document.getElementById('projectcategorydropdown').value = projectCategory;
+        }
 
-                // Hide loading animation when request is complete
-                $('#loading').hide();
+        // Parse the startDate and endDate to JavaScript Date objects
+        var parsedStartDate = new Date(startDate);
+        var parsedEndDate = new Date(endDate);
 
-                $('#project-table').DataTable().clear().destroy();
-                $('#project-table thead').empty();
+        // Calculate the difference in days between endDate and startDate
+        var timeDifference = parsedEndDate.getTime() - parsedStartDate.getTime();
+        var daysDifference = timeDifference / (1000 * 3600 * 24);
 
-                var columns;
+        // Check if the difference is greater than 365 days (1 year)
+        if (daysDifference > 365) {
+            // Show alert if the difference is greater than 1 year
+            alert('Please select a date range within one year.');
+        } else {
+            // Show loading animation
+            $('#loading').show();
 
-                if (projectCategory === "DigiKnow Per Product Line") {
-                    columns = [
-                        { title: "Product Line", data: "ProductLine" },
-                        { title: "Activity Date", data: "ar_activityDate" },
-                        { title: "Engineer Name", data: "engr_name" },
-                        { title: "Activity Details", data: "ar_activity" },
-                        { title: "Category", data: "report_name" },
-                        { title: "Activity Type", data: "type_name" },
-                        { title: "Reseller", data: "ar_resellers" },
-                        { title: "End User", data: "ar_endUser" },
-                        { title: "Status", data: "status_name" },
-                        { title: "Venue", data: "ar_venue" }
-                    ];
-                }
+            $.ajax({
+                url: '/tab-report/DigiKnowEngr',
+                type: "GET",
+                data: {
+                    startDate: startDate,
+                    endDate: endDate,
+                    projectCategory: projectCategory
+                },
+                success: function (response) {
+                    console.log('Success', response);
 
-                if (projectCategory === "DigiKnow Per Engineer") {
-                    columns = [
-                        { title: "Engineer Name", data: "engr_name" },
-                        { title: "Activity Date", data: "ar_activityDate" },
-                        { title: "Product Line", data: "ProductLine" },
-                        { title: "Activity Details", data: "ar_activity" },
-                        { title: "Category", data: "report_name" },
-                        { title: "Activity Type", data: "type_name" },
-                        { title: "Reseller", data: "ar_resellers" },
-                        { title: "End User", data: "ar_endUser" },
-                        { title: "Status", data: "status_name" },
-                        { title: "Venue", data: "ar_venue" }
-                    ];
-                }
+                    restoreInputValues();
+                    // Hide loading animation when request is complete
+                    $('#loading').hide();
 
-                if (projectCategory === "Maintain Projects") {
-                    columns = [
+                    $('#project-table').DataTable().clear().destroy();
+                    $('#project-table thead').empty();
 
-                        { title: "Project Code", data: "proj_code" },
-                        { title: "Project Name", data: "proj_name" },
-                        { title: "Date Filed", data: "created_date" },
-                        { title: "Business Unit", data: "BusinessUnit" },
-                        { title: "Product Line", data: "product_line" },
-                        { title: "Service Category", data: "service_category" },
-                        { title: "OR", data: "original_receipt" },
-                        { title: "INV", data: "inv" },
-                        { title: "MBS", data: "mbs" },
-                        { title: "PO", data: "po_number" },
-                        { title: "SO", data: "so_number" },
-                        { title: "FT", data: "ft_number" },
-                        { title: "Start Date", data: "proj_startDate" },
-                        { title: "End Date", data: "proj_endDate" },
-                        {
-                            title: "Project Amount",
-                            data: "proj_amount",
-                            render: function (data, type, row) {
-                                return parseFloat(data).toFixed(2);
-                            }
-                        },
-                        { title: "Project Status", data: "ProjListStatus" },
-                        { title: "Reseller", data: "reseller" },
-                        { title: "endUser", data: "endUser" },
-                        { title: "Project manday", data: "manday" },
-                        { title: "Financial Status", data: "Payment" },
-                        {
-                            title: "Signoff Status",
-                            data: "SignoffStatus",
-                            render: function (data, type, row) {
-                                // Check if data is a string and convert it to a number
-                                var statusNumber = parseInt(data, 10);
+                    var columns;
 
-                                switch (statusNumber) {
-                                    case 1:
-                                        return 'Draft';
-                                    case 2:
-                                        return 'For Approval';
-                                    case 3:
-                                        return 'Approved';
-                                    case 4:
-                                        return 'Disapproved';
-                                    default:
-                                        return 'Unknown Status';
+                    if (projectCategory === "DigiKnow Per Product Line") {
+                        columns = [
+                            { title: "Product Line", data: "ProductLine" },
+                            { title: "Activity Date", data: "ar_activityDate" },
+                            { title: "Engineer Name", data: "engr_name" },
+                            { title: "Activity Details", data: "ar_activity" },
+                            { title: "Category", data: "report_name" },
+                            { title: "Activity Type", data: "type_name" },
+                            { title: "Reseller", data: "ar_resellers" },
+                            { title: "End User", data: "ar_endUser" },
+                            { title: "Status", data: "status_name" },
+                            { title: "Venue", data: "ar_venue" }
+                        ];
+                    }
+
+                    if (projectCategory === "DigiKnow Per Engineer") {
+                        columns = [
+                            { title: "Engineer Name", data: "engr_name" },
+                            { title: "Activity Date", data: "ar_activityDate" },
+                            { title: "Product Line", data: "ProductLine" },
+                            { title: "Activity Details", data: "ar_activity" },
+                            { title: "Category", data: "report_name" },
+                            { title: "Activity Type", data: "type_name" },
+                            { title: "Reseller", data: "ar_resellers" },
+                            { title: "End User", data: "ar_endUser" },
+                            { title: "Status", data: "status_name" },
+                            { title: "Venue", data: "ar_venue" }
+                        ];
+                    }
+
+                    if (projectCategory === "Maintain Projects") {
+                        columns = [
+
+                            { title: "Project Code", data: "proj_code" },
+                            { title: "Project Name", data: "proj_name" },
+                            { title: "Date Filed", data: "created_date" },
+                            { title: "Business Unit", data: "BusinessUnit" },
+                            { title: "Product Line", data: "product_line" },
+                            { title: "Service Category", data: "service_category" },
+                            { title: "OR", data: "original_receipt" },
+                            { title: "INV", data: "inv" },
+                            { title: "MBS", data: "mbs" },
+                            { title: "PO", data: "po_number" },
+                            { title: "SO", data: "so_number" },
+                            { title: "FT", data: "ft_number" },
+                            { title: "Start Date", data: "proj_startDate" },
+                            { title: "End Date", data: "proj_endDate" },
+                            {
+                                title: "Project Amount",
+                                data: "proj_amount",
+                                render: function (data, type, row) {
+                                    return parseFloat(data).toFixed(2);
                                 }
-                            }
-                        },
-                        { title: "Doer & Engineers", data: "Engineers" },
-                        { title: "Special Instruction", data: "special_instruction" },
-                    ];
+                            },
+                            { title: "Project Status", data: "ProjListStatus" },
+                            { title: "Reseller", data: "reseller" },
+                            { title: "endUser", data: "endUser" },
+                            { title: "Project manday", data: "manday" },
+                            { title: "Financial Status", data: "Payment" },
+                            {
+                                title: "Signoff Status",
+                                data: "SignoffStatus",
+                                render: function (data, type, row) {
+                                    // Check if data is a string and convert it to a number
+                                    var statusNumber = parseInt(data, 10);
+
+                                    switch (statusNumber) {
+                                        case 1:
+                                            return 'Draft';
+                                        case 2:
+                                            return 'For Approval';
+                                        case 3:
+                                            return 'Approved';
+                                        case 4:
+                                            return 'Disapproved';
+                                        default:
+                                            return 'Unknown Status';
+                                    }
+                                }
+                            },
+                            { title: "Doer & Engineers", data: "Engineers" },
+                            { title: "Special Instruction", data: "special_instruction" },
+                        ];
+                    }
+
+                    if (projectCategory === "Ongoing Projects") {
+                        columns = [
+                            { title: "Project Name", data: "proj_name" },
+                            { title: "Start Date", data: "proj_startDate" },
+                            { title: "End Date", data: "proj_endDate" },
+                            { title: "Project Amount", data: "proj_amount" },
+                            { title: "Status", data: "status" },
+                            { title: "Completed", data: "approved_date" },
+                            { title: "Reseller", data: "reseller" },
+                            { title: "End User", data: "endUser" },
+                        ];
+                    }
+
+
+                    if (projectCategory === "Project Progress Report") {
+                        columns = [
+                            { title: "Project Name", data: "proj_name" },
+                            { title: "Activity Date", data: "ar_activityDate" },
+                            { title: "Status", data: "status_name" },
+                            { title: "Activity Details", data: "ar_activity" },
+                            { title: "Date From", data: "reported_key_time" },
+                            { title: "Date To", data: "exited_key_time" },
+                            { title: "Category", data: "report_name" },
+                            { title: "Activity Type", data: "type_name" },
+                            { title: "Product Line", data: "ar_productLine" },
+                            { title: "Resellers", data: "ar_resellers" },
+                            { title: "End User", data: "ar_endUser" },
+                            { title: "Venue", data: "ar_venue" },
+                        ];
+                    }
+
+                    if (projectCategory === "Solution Center") {
+                        columns = [
+
+                            { title: "Activity Date", data: "ar_activityDate" },
+                            {
+                                title: "Product Line",
+                                data: "ProductLine",
+                                render: function (data, type, row) {
+
+                                    var productLines = data.split(',').map(function (item) {
+                                        return item.trim();
+                                    });
+
+                                    // Remove duplicate product lines by converting the array to a Set
+                                    var uniqueProductLines = [...new Set(productLines)];
+
+                                    // Join the unique product lines back into a single string
+                                    return uniqueProductLines.join(', ');
+                                }
+                            },
+
+                            {
+                                title: "Engineer Name",
+                                data: "engr_name",
+                                render: function (data, type, row) {
+                                    // Split the engineer names into an array
+                                    var engineerNames = data.split(',');
+
+                                    // Remove duplicate engineer names by converting the array to a Set
+                                    var uniqueEngineerNames = [...new Set(engineerNames)];
+
+                                    // Join the unique engineer names back into a single string
+                                    return uniqueEngineerNames.join(', ');
+                                }
+                            },
+
+                            {
+                                title: "Activity Details",
+                                data: "ar_activity",
+                                render: function (data, type, row) {
+                                    // Split the engineer names into an array
+                                    var Activity = data.split(',');
+
+                                    // Remove duplicate engineer names by converting the array to a Set
+                                    var uniqueActivity = [...new Set(Activity)];
+
+                                    // Join the unique engineer names back into a single string
+                                    return uniqueActivity.join(', ');
+                                }
+                            },
+
+                            {
+                                title: "Category",
+                                data: "report_name",
+                                render: function (data, type, row) {
+                                    // Split the engineer names into an array
+                                    var category = data.split(',');
+
+                                    // Remove duplicate engineer names by converting the array to a Set
+                                    var uniquecategory = [...new Set(category)];
+
+                                    // Join the unique engineer names back into a single string
+                                    return uniquecategory.join(', ');
+                                }
+                            },
+
+                            {
+                                title: "Activity Type",
+                                data: "type_name",
+                                render: function (data, type, row) {
+                                    // Split the engineer names into an array
+                                    var ActivityType = data.split(',');
+
+                                    // Remove duplicate engineer names by converting the array to a Set
+                                    var uniqueActivityType = [...new Set(ActivityType)];
+
+                                    // Join the unique engineer names back into a single string
+                                    return uniqueActivityType.join(', ');
+                                }
+                            },
+
+
+                            {
+                                title: "Reseller",
+                                data: "ar_resellers",
+                                render: function (data, type, row) {
+                                    // Split the engineer names into an array
+                                    var Reseller = data.split(',');
+
+                                    // Remove duplicate engineer names by converting the array to a Set
+                                    var uniqueReseller = [...new Set(Reseller)];
+
+                                    // Join the unique engineer names back into a single string
+                                    return uniqueReseller.join(', ');
+                                }
+                            },
+
+                            {
+                                title: "End User",
+                                data: "ar_endUser",
+                                render: function (data, type, row) {
+                                    // Split the engineer names into an array
+                                    var EndUser = data.split(',');
+
+                                    // Remove duplicate engineer names by converting the array to a Set
+                                    var uniqueEndUser = [...new Set(EndUser)];
+
+                                    // Join the unique engineer names back into a single string
+                                    return uniqueEndUser.join(', ');
+                                }
+                            },
+
+                            {
+                                title: "Status",
+                                data: "status_name",
+                                render: function (data, type, row) {
+                                    // Split the engineer names into an array
+                                    var Status = data.split(',');
+
+                                    // Remove duplicate engineer names by converting the array to a Set
+                                    var uniqueStatus = [...new Set(Status)];
+
+                                    // Join the unique engineer names back into a single string
+                                    return uniqueStatus.join(', ');
+                                }
+                            },
+
+                            {
+                                title: "Venue",
+                                data: "ar_venue",
+                                render: function (data, type, row) {
+                                    // Split the engineer names into an array
+                                    var Venue = data.split(',');
+
+                                    // Remove duplicate engineer names by converting the array to a Set
+                                    var uniqueVenue = [...new Set(Venue)];
+
+                                    // Join the unique engineer names back into a single string
+                                    return uniqueVenue.join(', ');
+                                }
+                            },
+
+
+                        ];
+                    }
+
+
+                    if (projectCategory === "Solution Center per Product Line") {
+                        columns = [
+
+                            { title: "Activity Date", data: "ar_activityDate" },
+                            { title: "Product Line", data: "ProductLine" },
+                            { title: "Engineer Name", data: "engr_name" },
+                            { title: "Activity Details", data: "ar_activity" },
+                            { title: "Category", data: "report_name" },
+                            { title: "Activity Type", data: "type_name" },
+                            { title: "Reseller", data: "ar_resellers" },
+                            { title: "End User", data: "ar_endUser" },
+                            { title: "Status", data: "status_name" },
+                            { title: "Venue", data: "ar_venue" },
+                        ];
+                    }
+
+                    if (projectCategory === "sTraCert") {
+                        columns = [
+
+                            { title: "Activity Date", data: "ar_activityDate" },
+                            { title: "Product Line", data: "ProductLine" },
+                            { title: "Engineer Name", data: "engr_name" },
+                            { title: "Activity Details", data: "ar_activity" },
+                            { title: "Category", data: "report_name" },
+                            { title: "Activity Type", data: "type_name" },
+                            { title: "Reseller", data: "ar_resellers" },
+                            { title: "End User", data: "ar_endUser" },
+                            { title: "Status", data: "status_name" },
+                            { title: "Venue", data: "ar_venue" },
+                        ];
+                    }
+
+                    if (projectCategory === "Compiled Reports") {
+                        columns = [
+
+                            { title: "Activity Date", data: "ar_activityDate" },
+                            { title: "Project Name", data: "proj_name" },
+                            { title: "Reference #", data: "ar_refNo" },
+                            { title: "Engineer Name", data: "engr_name" },
+
+                            { title: "Time Expected", data: "time_expected" },
+                            { title: "Time Reported", data: "time_reported" },
+                            { title: "Time Exited", data: "time_exited" },
+                            { title: "Category", data: "report_name" },
+                            { title: "Activity Details", data: "ar_activity" },
+                            { title: "Program", data: "program_name" },
+                            { title: "Product Line", data: "ProductLine" },
+                            { title: "Product Code", data: "ProductCode" },
+                            { title: "Resellers", data: "ar_resellers" },
+                            { title: "Resellers Contact", data: "ar_resellers_contact" },
+                            { title: "Resellers Phone/Email", data: "ar_resellers_phoneEmail" },
+                            { title: "End User", data: "ar_endUser" },
+                            { title: "End User Contact", data: "ar_endUser_contact" },
+                            { title: "End User Location", data: "ar_endUser_loc" },
+                            { title: "End User Phone/Email", data: "ar_endUser_phoneEmail" },
+                            { title: "Customer Requirements", data: "ar_custRequirements" },
+                            { title: "Participants", data: "participant" },
+                            { title: "Position", data: "position" },
+
+                            { title: "Activity Done", data: "ar_activityDone" },
+                            { title: "Agreements", data: "ar_agreements" },
+                            { title: "Target Date", data: "ar_targetDate" },
+
+                            { title: "Plan Details", data: "ar_details" },
+                            { title: "Owner", data: "ar_owner" },
+                            { title: "Activity Type", data: "type_name" },
+                            { title: "Exam Title", data: "ar_title" },
+                            { title: "Exam Name", data: "ar_examName" },
+                            { title: "Exam Take Status", data: "take_display" },
+                            { title: "Exam Score", data: "ar_score" },
+                            { title: "Exam Type", data: "exam_name" },
+                            { title: "Incentive Details", data: "incDetails_name" },
+                            { title: "Incentive Amount", data: "ar_incAmount" },
+                            { title: "Incentive Status", data: "incStatus_name" },
+                            { title: "Technology/Product Learned", data: "ar_prodLearned" },
+                            { title: "Training Name", data: "ar_trainingName" },
+                            { title: "Location", data: "ar_location" },
+                            { title: "Speaker", data: "ar_speakers" },
+                            { title: "Project Name", data: "ar_projName" },
+                            { title: "Compliance Percentage", data: "ar_compPercent" },
+
+                            { title: "Perfect Attendance", data: "ar_perfectAtt" },
+                            { title: "Memo Details", data: "ar_memoDetails" },
+                            { title: "Memo Issued Date", data: "ar_memoIssued" },
+
+                            { title: "Feedback On Engineer", data: "ar_feedbackEngr" },
+                            { title: "Feedback Rating", data: "ar_rating" },
+
+                            { title: "Product Model (POC)", data: "ar_POCproductModel" },
+                            { title: "Asset/Code (POC)", data: "ar_POCassetOrCode" },
+                            { title: "Start Date (POC)", data: "ar_POCdateStart" },
+                            { title: "End Date (POC)", data: "ar_POCdateEnd" },
+
+                            { title: "Topic (sTraCert)", data: "ar_topic" },
+                            { title: "Start Date (sTraCert)", data: "ar_dateStart" },
+                            { title: "End Date (sTraCert)", data: "ar_dateEnd" },
+
+                            { title: "Venue", data: "ar_venue" },
+                            { title: "Creator", data: "ar_requester" },
+                            { title: "Project Code", data: "proj_code" },
+                            { title: "Status", data: "status_name" },
+                        ];
+                    }
+
+
+                    $('#project-table').DataTable(
+                        {
+                            scrollX: true,
+                            data: response,
+                            columns: columns
+                        });
+
+
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error:', xhr.responseText);
+
+                    // Hide loading animation on error
+                    $('#loading').hide();
                 }
-
-                if (projectCategory === "Ongoing Projects") {
-                    columns = [
-                        { title: "Project Name", data: "proj_name" },
-                        { title: "Start Date", data: "proj_startDate" },
-                        { title: "End Date", data: "proj_endDate" },
-                        { title: "Project Amount", data: "proj_amount" },
-                        { title: "Status", data: "status" },
-                        { title: "Completed", data: "approved_date" },
-                        { title: "Reseller", data: "reseller" },
-                        { title: "End User", data: "endUser" },
-                    ];
-                }
-
-
-                if (projectCategory === "Project Progress Report") {
-                    columns = [
-                        { title: "Project Name", data: "proj_name" },
-                        { title: "Activity Date", data: "ar_activityDate" },
-                        { title: "Status", data: "status_name" },
-                        { title: "Activity Details", data: "ar_activity" },
-                        { title: "Date From", data: "reported_key_time" },
-                        { title: "Date To", data: "exited_key_time" },
-                        { title: "Category", data: "report_name" },
-                        { title: "Activity Type", data: "type_name" },
-                        { title: "Product Line", data: "ar_productLine" },
-                        { title: "Resellers", data: "ar_resellers" },
-                        { title: "End User", data: "ar_endUser" },
-                        { title: "Venue", data: "ar_venue" },
-                    ];
-                }
-
-                if (projectCategory === "Solution Center") {
-                    columns = [
-
-                        { title: "Activity Date", data: "ar_activityDate" },
-                        {
-                            title: "Product Line",
-                            data: "ProductLine",
-                            render: function (data, type, row) {
-
-                                var productLines = data.split(',').map(function (item) {
-                                    return item.trim();
-                                });
-
-                                // Remove duplicate product lines by converting the array to a Set
-                                var uniqueProductLines = [...new Set(productLines)];
-
-                                // Join the unique product lines back into a single string
-                                return uniqueProductLines.join(', ');
-                            }
-                        },
-
-                        {
-                            title: "Engineer Name",
-                            data: "engr_name",
-                            render: function (data, type, row) {
-                                // Split the engineer names into an array
-                                var engineerNames = data.split(',');
-
-                                // Remove duplicate engineer names by converting the array to a Set
-                                var uniqueEngineerNames = [...new Set(engineerNames)];
-
-                                // Join the unique engineer names back into a single string
-                                return uniqueEngineerNames.join(', ');
-                            }
-                        },
-
-                        {
-                            title: "Activity Details",
-                            data: "ar_activity",
-                            render: function (data, type, row) {
-                                // Split the engineer names into an array
-                                var Activity = data.split(',');
-
-                                // Remove duplicate engineer names by converting the array to a Set
-                                var uniqueActivity = [...new Set(Activity)];
-
-                                // Join the unique engineer names back into a single string
-                                return uniqueActivity.join(', ');
-                            }
-                        },
-
-                        {
-                            title: "Category",
-                            data: "report_name",
-                            render: function (data, type, row) {
-                                // Split the engineer names into an array
-                                var category = data.split(',');
-
-                                // Remove duplicate engineer names by converting the array to a Set
-                                var uniquecategory = [...new Set(category)];
-
-                                // Join the unique engineer names back into a single string
-                                return uniquecategory.join(', ');
-                            }
-                        },
-
-                        {
-                            title: "Activity Type",
-                            data: "type_name",
-                            render: function (data, type, row) {
-                                // Split the engineer names into an array
-                                var ActivityType = data.split(',');
-
-                                // Remove duplicate engineer names by converting the array to a Set
-                                var uniqueActivityType = [...new Set(ActivityType)];
-
-                                // Join the unique engineer names back into a single string
-                                return uniqueActivityType.join(', ');
-                            }
-                        },
-
-
-                        {
-                            title: "Reseller",
-                            data: "ar_resellers",
-                            render: function (data, type, row) {
-                                // Split the engineer names into an array
-                                var Reseller = data.split(',');
-
-                                // Remove duplicate engineer names by converting the array to a Set
-                                var uniqueReseller = [...new Set(Reseller)];
-
-                                // Join the unique engineer names back into a single string
-                                return uniqueReseller.join(', ');
-                            }
-                        },
-
-                        {
-                            title: "End User",
-                            data: "ar_endUser",
-                            render: function (data, type, row) {
-                                // Split the engineer names into an array
-                                var EndUser = data.split(',');
-
-                                // Remove duplicate engineer names by converting the array to a Set
-                                var uniqueEndUser = [...new Set(EndUser)];
-
-                                // Join the unique engineer names back into a single string
-                                return uniqueEndUser.join(', ');
-                            }
-                        },
-
-                        {
-                            title: "Status",
-                            data: "status_name",
-                            render: function (data, type, row) {
-                                // Split the engineer names into an array
-                                var Status = data.split(',');
-
-                                // Remove duplicate engineer names by converting the array to a Set
-                                var uniqueStatus = [...new Set(Status)];
-
-                                // Join the unique engineer names back into a single string
-                                return uniqueStatus.join(', ');
-                            }
-                        },
-
-                        {
-                            title: "Venue",
-                            data: "ar_venue",
-                            render: function (data, type, row) {
-                                // Split the engineer names into an array
-                                var Venue = data.split(',');
-
-                                // Remove duplicate engineer names by converting the array to a Set
-                                var uniqueVenue = [...new Set(Venue)];
-
-                                // Join the unique engineer names back into a single string
-                                return uniqueVenue.join(', ');
-                            }
-                        },
-
-
-                    ];
-                }
-
-
-                if (projectCategory === "Solution Center per Product Line") {
-                    columns = [
-
-                        { title: "Activity Date", data: "ar_activityDate" },
-                        { title: "Product Line", data: "ProductLine" },
-                        { title: "Engineer Name", data: "engr_name" },
-                        { title: "Activity Details", data: "ar_activity" },
-                        { title: "Category", data: "report_name" },
-                        { title: "Activity Type", data: "type_name" },
-                        { title: "Reseller", data: "ar_resellers" },
-                        { title: "End User", data: "ar_endUser" },
-                        { title: "Status", data: "status_name" },
-                        { title: "Venue", data: "ar_venue" },
-                    ];
-                }
-
-                if (projectCategory === "sTraCert") {
-                    columns = [
-
-                        { title: "Activity Date", data: "ar_activityDate" },
-                        { title: "Product Line", data: "ProductLine" },
-                        { title: "Engineer Name", data: "engr_name" },
-                        { title: "Activity Details", data: "ar_activity" },
-                        { title: "Category", data: "report_name" },
-                        { title: "Activity Type", data: "type_name" },
-                        { title: "Reseller", data: "ar_resellers" },
-                        { title: "End User", data: "ar_endUser" },
-                        { title: "Status", data: "status_name" },
-                        { title: "Venue", data: "ar_venue" },
-                    ];
-                }
-
-                if (projectCategory === "Compiled Reports") {
-                    columns = [
-
-                        { title: "Activity Date", data: "ar_activityDate" },
-                        { title: "Project Name", data: "proj_name" },
-                        { title: "Reference #", data: "ar_refNo" },
-                        { title: "Engineer Name", data: "engr_name" },
-
-                        { title: "Time Expected", data: "time_expected" },
-                        { title: "Time Reported", data: "time_reported" },
-                        { title: "Time Exited", data: "time_exited" },
-                        { title: "Category", data: "report_name" },
-                        { title: "Activity Details", data: "ar_activity" },
-                        { title: "Program", data: "program_name" },
-                        { title: "Product Line", data: "ProductLine" },
-                        { title: "Product Code", data: "ProductCode" },
-                        { title: "Resellers", data: "ar_resellers" },
-                        { title: "Resellers Contact", data: "ar_resellers_contact" },
-                        { title: "Resellers Phone/Email", data: "ar_resellers_phoneEmail" },
-                        { title: "End User", data: "ar_endUser" },
-                        { title: "End User Contact", data: "ar_endUser_contact" },
-                        { title: "End User Location", data: "ar_endUser_loc" },
-                        { title: "End User Phone/Email", data: "ar_endUser_phoneEmail" },
-                        { title: "Customer Requirements", data: "ar_custRequirements" },
-                        { title: "Participants", data: "participant" },
-                        { title: "Position", data: "position" },
-
-                        { title: "Activity Done", data: "ar_activityDone" },
-                        { title: "Agreements", data: "ar_agreements" },
-                        { title: "Target Date", data: "ar_targetDate" },
-
-                        { title: "Plan Details", data: "ar_details" },
-                        { title: "Owner", data: "ar_owner" },
-                        { title: "Activity Type", data: "type_name" },
-                        { title: "Exam Title", data: "ar_title" },
-                        { title: "Exam Name", data: "ar_examName" },
-                        { title: "Exam Take Status", data: "take_display" },
-                        { title: "Exam Score", data: "ar_score" },
-                        { title: "Exam Type", data: "exam_name" },
-                        { title: "Incentive Details", data: "incDetails_name" },
-                        { title: "Incentive Amount", data: "ar_incAmount" },
-                        { title: "Incentive Status", data: "incStatus_name" },
-                        { title: "Technology/Product Learned", data: "ar_prodLearned" },
-                        { title: "Training Name", data: "ar_trainingName" },
-                        { title: "Location", data: "ar_location" },
-                        { title: "Speaker", data: "ar_speakers" },
-                        { title: "Project Name", data: "ar_projName" },
-                        { title: "Compliance Percentage", data: "ar_compPercent" },
-
-                        { title: "Perfect Attendance", data: "ar_perfectAtt" },
-                        { title: "Memo Details", data: "ar_memoDetails" },
-                        { title: "Memo Issued Date", data: "ar_memoIssued" },
-
-                        { title: "Feedback On Engineer", data: "ar_feedbackEngr" },
-                        { title: "Feedback Rating", data: "ar_rating" },
-
-                        { title: "Product Model (POC)", data: "ar_POCproductModel" },
-                        { title: "Asset/Code (POC)", data: "ar_POCassetOrCode" },
-                        { title: "Start Date (POC)", data: "ar_POCdateStart" },
-                        { title: "End Date (POC)", data: "ar_POCdateEnd" },
-
-                        { title: "Topic (sTraCert)", data: "ar_topic" },
-                        { title: "Start Date (sTraCert)", data: "ar_dateStart" },
-                        { title: "End Date (sTraCert)", data: "ar_dateEnd" },
-
-                        { title: "Venue", data: "ar_venue" },
-                        { title: "Creator", data: "ar_requester" },
-                        { title: "Project Code", data: "proj_code" },
-                        { title: "Status", data: "status_name" },
-                    ];
-                }
-
-
-                $('#project-table').DataTable(
-                    {
-                        scrollX: true,
-                        data: response,
-                        columns: columns
-                    });
-
-
-            },
-            error: function (xhr, status, error) {
-                console.error('Error:', xhr.responseText);
-
-                // Hide loading animation on error
-                $('#loading').hide();
-            }
-        });
+            });
+        }
     });
 });
 

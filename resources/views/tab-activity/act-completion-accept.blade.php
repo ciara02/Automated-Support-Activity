@@ -12,8 +12,6 @@
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
 
-    <form id="searchMethod" method="get" enctype="multipart/form-data"
-        action="{{ route('act-completion-accept.search') }}" style="margin-top: 20px; ">
 
         <div class="row d-flex flex-row justify-content-center align-items-center">
 
@@ -21,7 +19,7 @@
 
             <div class="col-2 d-flex p-2 align-items-center">
                 <label class="pe-2"><b>From</b></label>
-                <input type="date" class="form-control" name="StartDate" id="dateFrom" />
+                <input type="date" class="form-control" name="StartDate" id="dateFrom"  />
             </div>
 
             <div class="col-2 d-flex p-2 align-items-center">
@@ -33,12 +31,24 @@
                 <select class="form-control" id="engineername" name="engineers[]"></select>
             </div>
 
-            <div class="col-1 p-2">
-                <input type="submit" value="Filter" name="search" class="btn btn-primary" />
+
+            <div class="col-1 p-2 d-flex" style="gap:10px">
+                <input type="submit" value="Filter" name="search" id="filter_button" class="btn btn-primary" />
+
+                
+            <div id="loading2" style="display: none;">
+                <div class="spinner-border text-dark" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
             </div>
 
+            </div>
+
+
         </div>
-    </form>
+      
+        
+    
 
 
     <div class="row d-flex flex-row justify-content-center align-items-center mt-2 ps-3 pe-3">
@@ -67,32 +77,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @if (isset($reports))
-                        @foreach ($reports as $report)
-                            <tr>
-                                <td>{{ $report->ar_activityDate }}</td>
-                                <td>{{ optional($report->ActCompletionEngr)->engr_name }}</td>
-                                <td>{{ $report->ar_refNo }}</td>
-                                <td>{{ $report->ar_activity }}</td>
-                                <td>{{ $report->ar_resellers }}</td>
-                                <td>{{ $report->ar_endUser }}</td>
-                                <td>{{ optional($report->ActCompletioncategory)->report_name }}</td>
-                                <td>{{ optional($report->ActCompletionActivityType)->type_name }}</td>
-                                <td>{{ optional($report->ActCompletionproductLines)->ProductLine }}</td>
-                                <td>{{ optional($report->ActCompletionStatus)->aa_status }}</td>
-                                <td>{{ optional($report->ActCompletionStatus)->aa_created_by }}</td>
-                                <td>{{ optional($report->ActCompletionProjectList)->proj_name }}</td>
-                                <td>{{ optional($report->ActCompletionProjectList)->rs_contact }}</td>
-                                <td>{{ optional($report->ActCompletionProjectList)->eu_contact }}</td>
-                                <td>
-                                    {{ optional($report->ActCompletionStatus)->aa_date_created ? date('Y-m-d', strtotime(optional($report->ActCompletionStatus)->aa_date_created)) : '' }}
-                                </td>
-                                <td style="line-height: 1;">{!! nl2br(e(str_replace('<br />', "\n", $report->ar_activityDone))) !!}</td>
-
-                                <td>{{ optional($report->ActCompletionStatus->Approval)->aaa_name }}</td>
-                            </tr>
-                        @endforeach
-                    @endif
+       
                 </tbody>
             </table>
         </div>

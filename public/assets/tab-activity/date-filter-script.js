@@ -6,6 +6,13 @@ document.addEventListener('DOMContentLoaded', function() {
         var endDate = document.getElementById('endDate').value;
         var engineerName = document.getElementById('engineername').value;
 
+           // Function to restore input values
+        function restoreInputValues() {
+        document.getElementById('startDate').value = startDate;
+        document.getElementById('endDate').value = endDate;
+        document.getElementById('engineername').value = engineerName;
+        }
+
         // Parse the startDate and endDate to JavaScript Date objects
         var parsedStartDate = new Date(startDate);
         var parsedEndDate = new Date(endDate);
@@ -40,6 +47,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 },
                 success: function (response) {
                     console.log('Response from server:', response);
+                    restoreInputValues();
+
                     $('#loading').hide();
 
                     $('#datatable1').DataTable().clear().destroy();

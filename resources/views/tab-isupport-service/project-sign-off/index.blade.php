@@ -25,18 +25,20 @@
             <div class="row justify-content-center align-items-center">
                 <div class="col-md-2 d-flex p-2 align-items-center">
                     <label class="pe-2"><b>From</b></label>
-                    <input type="date" class="form-control" name="dateFrom" id="datepicker" value="{{ request('dateFrom') }}" />
+                    <input type="date" class="form-control" name="dateFrom" id="datepicker"
+                        value="{{ request('dateFrom') }}" />
                 </div>
 
                 <div class="col-md-2 d-flex p-2 align-items-center">
                     <label class="pe-2"><b>To</b></label>
-                    <input type="date" class="form-control" name="dateTo" id="datepicker" value="{{ request('dateTo') }}" />
+                    <input type="date" class="form-control" name="dateTo" id="datepicker"
+                        value="{{ request('dateTo') }}" />
                 </div>
 
                 <div class="col-md-2 p-2">
-                    <select class="form-control" id="engineers" name="engineers[]" multiple="multiple" required></select>
-                </div>
-
+                    <select class="form-control" id="engineers" name="engineers[]"></select>
+                </div> 
+        
                 <div class="col-1 p-2">
                     <input type="submit" value="Filter" name="search" class="btn btn-primary" />
                 </div>
@@ -45,7 +47,9 @@
 
         <div class="table-btn-container">
             {{-- <a class="btn btn-success" href="#" role="button" target="_blank">Print</a> --}}
-            <a class="btn btn-success" href="{{ route('tab-isupport-service.project-sign-off.print', ['dateFrom' => request('dateFrom'), 'dateTo' => request('dateTo'), 'engineers' => request('engineers')]) }}" role="button" target="_blank">Print</a>
+            <a class="btn btn-success"
+                href="{{ route('tab-isupport-service.project-sign-off.print', ['dateFrom' => request('dateFrom'), 'dateTo' => request('dateTo'), 'engineers' => request('engineers')]) }}"
+                role="button" target="_blank">Print</a>
         </div>
 
         <table id="implementation-datatable" class="table table-striped">
@@ -92,15 +96,19 @@
                                     @case(1)
                                         Draft
                                     @break
+
                                     @case(2)
                                         For Approval
                                     @break
+
                                     @case(3)
                                         Approved
                                     @break
+
                                     @case(4)
                                         Disapproved
                                     @break
+
                                     @default
                                         Unknown Status
                                 @endswitch
