@@ -228,8 +228,8 @@
                                 <div class="participant-container mb-3">
                                     <label for="validationServer12" class="form-label">Participant:</label>
                                     <div class="input-group">
-                                        <input type="text" class="form-control email-input"
-                                            placeholder="Enter Participant" value="" required>
+                                        <input type="text" class="form-control"
+                                            placeholder="Enter Participant" id="participant" value="">
                                     </div>
                                 </div>
                             </div>
@@ -238,8 +238,8 @@
                                 <div class="position-container mb-3">
                                     <label for="validationServer12" class="form-label">Position:</label>
                                     <div class="input-group">
-                                        <input type="text" class="form-control email-input"
-                                            placeholder="Enter Position" value="" required>
+                                        <input type="text" class="form-control"
+                                            placeholder="Enter Position"  id="position" value="">
                                     </div>
                                 </div>
                             </div>
@@ -281,7 +281,7 @@
                         <div class="row">
                             <div class="form-group">
                                 <label for="activity_done"> Enter Activity:</label>
-                                <textarea class="form-control" id="activity_done" rows="4"></textarea>
+                                <textarea class="form-control" id="activity_done" rows="6"></textarea>
                             </div>
                         </div>
                     </div>
