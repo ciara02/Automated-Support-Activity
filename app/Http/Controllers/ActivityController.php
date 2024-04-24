@@ -338,7 +338,8 @@ class ActivityController extends Controller
     public function getContractDetails (Request $request){
         $refNo = $request->refNo;
         $getContractDetails= tbl_activityReport::select('ar_requester', 'ar_resellers_contact', 'ar_resellers_phoneEmail','ar_endUser','ar_endUser_contact', 
-        'ar_endUser_loc', 'ar_endUser_phoneEmail', 'ar_targetDate', 'ar_details','ar_owner', 'ar_date_needed', 'ar_sendCopyTo', 'ar_instruction', 'ar_date_filed')
+        'ar_endUser_loc', 'ar_endUser_phoneEmail', 'ar_targetDate', 'ar_details','ar_owner', 'ar_date_needed', 'ar_sendCopyTo', 'ar_instruction', 'ar_date_filed',
+        'ar_custRequirements','ar_activityDone','ar_agreements')
         ->where('tbl_activityReport.ar_refNo', '=', $refNo)
         ->first();
 
@@ -346,7 +347,8 @@ class ActivityController extends Controller
         , 'endUser_name' => $getContractDetails->ar_endUser ?? '' , 'endUser_contact' => $getContractDetails->ar_endUser_contact ?? '', 'endUser_loc' => $getContractDetails->ar_endUser_loc ?? '' 
         , 'endUser_phoneEmail' => $getContractDetails->ar_endUser_phoneEmail ?? '' , 'target_date' => $getContractDetails->ar_targetDate ?? ''
         , 'details' => $getContractDetails->ar_details ?? '', 'owner' => $getContractDetails->ar_owner ?? '', 'date_needed' => $getContractDetails->ar_date_needed ?? '', 'send_copy' => $getContractDetails->ar_sendCopyTo ?? '' 
-        , 'special_instruction' => $getContractDetails->ar_instruction ?? '' , 'date_filed' => $getContractDetails->ar_date_filed ?? '' ]);
+        , 'special_instruction' => $getContractDetails->ar_instruction ?? '' , 'date_filed' => $getContractDetails->ar_date_filed ?? '' 
+        , 'cust_requirements' => $getContractDetails->ar_custRequirements ?? '', 'activity_done' => $getContractDetails->ar_activityDone ?? '', 'agreements' => $getContractDetails->ar_agreements ?? '']);
     }
 
     //////////// Activity Report Get Time Expected Modal /////////////////////////

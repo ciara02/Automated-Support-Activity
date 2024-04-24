@@ -237,6 +237,11 @@ $(document).ready(function () {
                 $('#Date_Filed').val(response.date_filed);
                 $('#send_copy_to').val(response.send_copy);
                 $('#special_instruction').val(response.special_instruction);
+ 
+                $('#customerReq').val(response.cust_requirements);
+                // $('#activity_done').val(response.activity_done);
+                $('#activity_done').val(response.activity_done.replace(/<br\s*\/?>/g, '\n'));
+                $('#Agreements').val(response.agreements);
 
 
             },
