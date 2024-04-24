@@ -230,12 +230,14 @@ class ISupportController extends Controller
                 'projectCode' => 'required',
                 'projectPeriodFrom'=> 'required',
                 'projectPeriodTo'=> 'required',
+                'projectName'=> 'required',
             ]);
 
             $tbl_project = new tbl_project_list();
             $tbl_project->proj_code =  $valiidatedData['projectCode'];
             $tbl_project->proj_startDate =  $valiidatedData['projectPeriodFrom'];
             $tbl_project->proj_endDate =  $valiidatedData['projectPeriodTo'];
+            $tbl_project->proj_name =  $valiidatedData['projectName'];
 
             // dd($request->all());
             $tbl_project->save();
