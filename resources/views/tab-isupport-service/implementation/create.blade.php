@@ -41,7 +41,7 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="productTypes" class="form-label">Project Name:</label>
-                            <input type="text" name="productTypes" id="productTypes" class="form-control" aria-describedby="projectCode" required>
+                            <input type="text" name="projectName" id="projectName" class="form-control" aria-describedby="projectName" required>
                         </div>
                         
                         <div class="col-md-4 d-flex align-items-center gap-1">
