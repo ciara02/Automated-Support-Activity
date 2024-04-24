@@ -34,6 +34,7 @@ $(document).ready(function () {
       width: '100%',
       multiple: true,
       tags: true,
+      
       ajax: {
           url: '/ldap',
           dataType: 'json',
@@ -479,6 +480,7 @@ $(document).ready(function () {
 
   $('#product_line_select').on('change', function() {
     updateProductLine();
+    updateProductCodeAuto();
 });
 
 //automatic productCode application
@@ -568,3 +570,183 @@ $(document).ready(function() {
       
   });
 });
+
+
+document.getElementById('updateForm').addEventListener('submit', function(event) {
+  // Prevent the form from submitting
+  event.preventDefault();
+  
+  // Reset previous indicators
+  resetIndicators();
+  
+  // Check if the activity input field is visible and required
+  var activityInput = document.getElementById('activityinput');
+  if (activityInput && activityInput.offsetParent !== null && activityInput.value.trim() === '') {
+      // If the field is visible and empty, show an error message
+      alert('Please fill out the activity field.');
+      // Add indicator
+      addIndicator(activityInput);
+      // Scroll to the location of the indicator error
+      scrollToElement(activityInput);
+      return; // Prevent form submission
+  }
+  
+  // Check if Product Engineers Only field is filled out
+  var prodEngineersSelect = document.getElementById('prod_engineers');
+  if (prodEngineersSelect  && prodEngineersSelect.offsetParent !== null && prodEngineersSelect.value.length === 0) {
+    alert('Please select at least one product engineer.');
+    addIndicator(prodEngineersSelect);
+    // Scroll to the location of the indicator error
+    scrollToElement(prodEngineersSelect);
+    return;
+  }
+  
+  // Check if Copy to field is filled out
+  var sendCopyToSelect = document.getElementById('send_copy_to');
+  if (sendCopyToSelect && sendCopyToSelect.offsetParent !== null && sendCopyToSelect.value.length === 0) {
+      alert('Please select at least one recipient for copy.');
+      // Add indicator
+      addIndicator(sendCopyToSelect);
+      // Scroll to the location of the indicator error
+      scrollToElement(sendCopyToSelect);
+      return;
+  }
+  
+  // Check if Resellers field is filled out
+  var resellersInput = document.getElementById('resellers');
+  if (resellersInput && resellersInput.offsetParent !== null && resellersInput.value.trim() === '') {
+      alert('Please fill out the Resellers field.');
+      // Add indicator
+      addIndicator(resellersInput);
+      // Scroll to the location of the indicator error
+      scrollToElement(resellersInput);
+      return;
+  }
+  
+  // Check if Resellers Contact # field is filled out
+  var resellersContactInput = document.getElementById('resellersContact');
+  if (resellersContactInput && resellersContactInput.offsetParent !== null && resellersContactInput.value.trim() === '') {
+      alert('Please fill out the Resellers Contact # field.');
+      // Add indicator
+      addIndicator(resellersContactInput);
+      // Scroll to the location of the indicator error
+      scrollToElement(resellersContactInput);
+      return;
+  }
+  
+  // Check if Resellers Email field is filled out
+  var resellersEmailInput = document.getElementById('resellersEmail');
+  if (resellersEmailInput && resellersEmailInput.offsetParent !== null && resellersEmailInput.value.trim() === '') {
+      alert('Please fill out the Resellers Email field.');
+      // Add indicator
+      addIndicator(resellersEmailInput);
+      // Scroll to the location of the indicator error
+      scrollToElement(resellersEmailInput);
+      return;
+  }
+  
+  // If all fields pass validation, allow form submission
+  this.submit();
+});
+
+function scrollToElement(element) {
+  // Calculate the offset of the element relative to the viewport
+  var elementRect = element.getBoundingClientRect();
+  var absoluteElementTop = elementRect.top + window.pageYOffset;
+  
+  // Calculate the amount of scrolling needed to bring the element into view
+  var middle = absoluteElementTop - (window.innerHeight / 2);
+  
+  // Scroll to the calculated position with smooth animation
+  window.scrollTo({
+    top: middle,
+    behavior: 'smooth'
+  });
+}
+
+
+
+// Function to add the indicator to the input element
+function addIndicator(inputElement) {
+  // Add red border, padding, and glow effect to the input field
+  inputElement.style.border = '1px solid red';
+  inputElement.style.padding = '4px'; // Adjust the padding as needed
+  inputElement.style.boxShadow = '0 0 2px red'; // Glow effect, adjust as needed
+  
+  // Check if the input element is a select element
+  if (inputElement.tagName.toLowerCase() === 'select') {
+    // Add red border, padding, and glow effect to the select element
+    inputElement.style.border = '1px solid red'; // Example border color for select
+    inputElement.style.padding = '6px'; // Example padding for select
+    inputElement.style.boxShadow = '0 0 2px red'; // Example glow effect for select
+    
+    // Add styles to the Select2 dropdown
+    var select2Container = $(inputElement).siblings('.select2-container');
+    select2Container.find('.select2-selection').css({
+      'border': '1px solid red', // Example border color for Select2 dropdown
+      'padding': '6px', // Example padding for Select2 dropdown
+      'box-shadow': '0 0 2px red' // Example glow effect for Select2 dropdown
+    });
+  }
+}
+
+// Function to remove the indicator from the input element
+// Function to remove the indicator from the input element
+function removeIndicator(inputElement) {
+  // Remove the border, padding, and glow effect from the input field
+  inputElement.style.border = '';
+  inputElement.style.padding = '';
+  inputElement.style.boxShadow = '';
+  
+  // Check if the input element is a select element
+  if (inputElement.tagName.toLowerCase() === 'select') {
+    // Remove the border, padding, and glow effect from the select element
+    inputElement.style.border = ''; // Reset border
+    inputElement.style.padding = ''; // Reset padding
+    inputElement.style.boxShadow = ''; // Reset glow effect
+    
+    // Remove styles from the Select2 dropdown
+    var select2Container = $(inputElement).siblings('.select2-container');
+    select2Container.find('.select2-selection').css({
+      'border': '', // Reset border
+      'padding': '', // Reset padding
+      'box-shadow': '' // Reset glow effect
+    });
+  }
+}
+$('#prod_engineers, #send_copy_to').on('select2:select select2:unselect', function() {
+  var selectedOptions = $(this).val();
+  if (selectedOptions !== null && selectedOptions.length > 0) {
+    // If options are selected, remove the indicator
+    removeIndicator(this);
+  } else {
+    // If no options are selected, add the indicator
+    addIndicator(this);
+  }
+});
+
+
+// Get all form inputs (including Select2 elements)
+var formInputs = document.querySelectorAll('input, select');
+
+// Iterate over each input element
+formInputs.forEach(function(input) {
+
+    // For regular input elements, listen for the input event
+    input.addEventListener('input', function() {
+      // Check if the value is not empty
+      if (input.value.trim() !== '') {
+        // If the field is not empty, remove the indicator
+        removeIndicator(input);
+      }
+    });
+  
+});
+
+// Function to reset all indicators
+function resetIndicators() {
+  var inputs = document.querySelectorAll('input, select');
+  inputs.forEach(function(input) {
+      input.style.border = '';
+  });
+}

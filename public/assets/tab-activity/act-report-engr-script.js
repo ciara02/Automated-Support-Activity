@@ -201,3 +201,57 @@ $(document).ready(function () {
     });
  });
 });
+
+document.addEventListener('DOMContentLoaded', function() {
+    var submitBtn = document.getElementById('submit_button');
+
+    submitBtn.addEventListener('click', function(event) {
+        event.preventDefault();
+
+        var engineerSelect = document.getElementById('quick_engineer');
+        var selectedOptions = Array.from(engineerSelect.selectedOptions);
+        if (selectedOptions.length === 0) {
+            alert('Please choose at least one option for engineer.');
+            return;
+        }
+
+        var fromTimeSelect = document.getElementById('from_time');
+        if (!fromTimeSelect.value) {
+            alert('Please select a Time Reported.');
+            return;
+        }
+
+        var toTimeSelect = document.getElementById('to_time');
+        if (!toTimeSelect.value) {
+            alert('Please select a Time Exited.');
+            return;
+        }
+
+        var reportDropdown = document.getElementById('reportDropdown');
+        if (!reportDropdown.value) {
+            alert('Please select a Category.');
+            return;
+        }
+
+        var activityTypeSelect = document.getElementById('Act_Report_Activity_Type');
+        if (!activityTypeSelect.value || activityTypeSelect.value === "--Select Activity Type--") {
+            alert('Please select an Activity Type.');
+            return;
+        }
+
+        var productLineSelect = document.getElementById('quick_product_line_select');
+        if (!productLineSelect.value) {
+            alert('Please select a Product Line.');
+            return;
+        }
+
+        var resellerInput = document.getElementById('quick_reseller_input');
+        if (!resellerInput.value) {
+            alert('Please fill out the Reseller field.');
+            return;
+        }
+
+        // If all fields are valid, allow form submission
+        document.getElementById('quick_add_activity').submit();
+    });
+});
