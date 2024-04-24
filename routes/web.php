@@ -62,6 +62,8 @@ Route::get('/tab-activity/act-completion-accept', [ActivityController::class, 'A
 Route::get('/tab-activity/getSearch', [ActivityController::class, 'getSearch'])->name('act-completion-accept.search');
 Route::post('/tab-activity/getRefNumber', [ActivityController::class, 'getRefNumber']);
 Route::get('/tab-activity/act-completion-accept-print', [ActivityController::class, 'actCmpltAcptPrint']);
+//Show Data in Datatable using AJAX
+Route::get('/tab-activity/searchActCompletionAcceptanceReport', [ActivityController::class, 'searchActCompletionAcceptanceReport']);
 
 // POINT SYSTEM
 Route::get('/tab-point-system/merit-demerit', [PointSystemController::class, 'index'])->name('tab-point-system.index');

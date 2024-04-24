@@ -13,18 +13,18 @@
 
         <div class="col-2 d-flex p-2 align-items-center">
             <label class="pe-2"><b>From</b></label>
-            <input type="date" class="form-control" name="StartDate" id="startDate" />
+            <input type="date" class="form-control" name="StartDate" id="startDate" required />
         </div>
 
         <div class="col-2 d-flex p-2 align-items-center">
             <label class="pe-2"><b>To</b></label>
-            <input type="date" class="form-control" name="EndDate" id="endDate" />
+            <input type="date" class="form-control" name="EndDate" id="endDate" required />
         </div>
 
         <div class="col-2 d-flex p-2 align-items-center">
             <select class="form-control projcategory" id="projectcategorydropdown" data-bs-toggle="dropdown"
-                aria-haspopup="true" aria-expanded="false">
-                <option value="" selected disabled>--Select Project Category--</option>
+                aria-haspopup="true" aria-expanded="false" required>
+                <option value="">--Select Project Category--</option>
                 <option value="DigiKnow Per Engineer">DigiKnow Per Engineer</option>
                 <option value="DigiKnow Per Product Line">DigiKnow Per Product Line</option>
                 <option value="Maintain Projects">Maintain Projects</option>
