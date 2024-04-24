@@ -12,12 +12,14 @@ class tbl_project_list extends Model
     protected $primaryKey = 'id';
     protected $table = 'tbl_project_list';
 
-    protected $fillable = 
-    ['proj_code,
-    proj_startDate, 
-    proj_endDate,
-    proj_name,
-    service_category '];
+    protected $fillable = [
+        'proj_code',
+        'proj_startDate',
+        'proj_endDate',
+        'proj_name',
+        'service_category',
+        'created_by'
+    ];
     
     use HasFactory;
 
