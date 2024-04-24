@@ -36,7 +36,7 @@
                         
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="createdBy" class="form-label col-md-3">Created By:</label>
-                            <input type="text" name="createdByInput" id="createdBy" class="form-control" value="{{ Auth::user()->name }}" disabled>
+                            <input type="text" name="createdBy_Input" id="createdBy" class="form-control" value="{{ Auth::user()->name }}" readonly>
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
@@ -70,7 +70,7 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="projectType" class="form-label">Project Types:</label>
-                            <select class="form-select" name="projectType" id="projectType" aria-describedby="projectType" required>
+                            <select class="form-select" name="projectType" id="projectType" aria-describedby="projectType" >
                                 <option disabled selected>--Select Project Type--</option>
                                 <option value="1">Implementation</option>
                                 <option value="2">Maintenance Agreement</option>

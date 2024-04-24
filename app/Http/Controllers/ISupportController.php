@@ -226,20 +226,21 @@ class ISupportController extends Controller
     
     public function storeProjectOpp(Request $request){
         try{
-            $valiidatedData = $request->validate([
+            $validatedData = $request->validate([
                 'projectCode' => 'required',
-                'projectPeriodFrom'=> 'required',
-                'projectPeriodTo'=> 'required',
+                'projectPeriodFrom'=> 'nullable',
+                'projectPeriodTo'=> 'nullable',
                 'projectName'=> 'required',
                 'serviceCategory'=> 'required',
+                'createdBy_Input'=> 'nullable',
             ]);
-
             $tbl_project = new tbl_project_list();
-            $tbl_project->proj_code =  $valiidatedData['projectCode'];
-            $tbl_project->proj_startDate =  $valiidatedData['projectPeriodFrom'];
-            $tbl_project->proj_endDate =  $valiidatedData['projectPeriodTo'];
-            $tbl_project->proj_name =  $valiidatedData['projectName'];
-            $tbl_project->service_category =  $valiidatedData['serviceCategory'];
+            $tbl_project->proj_code =  $validatedData['projectCode'];
+            $tbl_project->proj_startDate = isset($validatedData['projectPeriodFrom']) ? $validatedData['projectPeriodFrom'] : null;
+            $tbl_project->proj_endDate = isset($validatedData['projectPeriodTo']) ? $validatedData['projectPeriodTo'] : null;
+            $tbl_project->proj_name =  $validatedData['projectName'];
+            $tbl_project->service_category =  $validatedData['serviceCategory'];
+            $tbl_project->created_by = $validatedData['createdBy_Input'];
 
             // dd($request->all());
             $tbl_project->save();

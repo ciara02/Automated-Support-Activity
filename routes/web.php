@@ -79,8 +79,8 @@ Route::get('/tab-point-system/print-merit-demerit/', [PointSystemController::cla
 // ISUPPORT SERVICES
 // Implementation menu
 Route::get('/tab-isupport-service/implementation', [ISupportController::class, 'implementationIndex'])->name('tab-isupport-service.implementation.index');
-Route::post('/tab-isupport-service/store', [ISupportController::class, 'storeProjectOpp'])->name('tab-isupport-service.implementation.store');
 Route::get('/tab-isupport-service/implementation/create', [ISupportController::class, 'implementationCreate'])->name('tab-isupport-service.implementation.create');
+Route::post('/tab-isupport-service/store', [ISupportController::class, 'storeProjectOpp'])->name('tab-isupport-service.implementation.store');
 Route::get('/tab-isupport-service/create/implementation/getEngineers', [ISupportController::class, 'getEngineers']);
 Route::get('/tab-isupport-service/implementation/print', [ISupportController::class, 'implementationPrint'])->name('tab-isupport-service.implementation.print');
 
