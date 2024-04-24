@@ -741,7 +741,6 @@ class ActivityController extends Controller
                 // return redirect()->back()->with('error', 'No file uploaded.');
             }
 
-
             if (is_array($engr_name) && count($engr_name)) {
                 // Iterate over the array of engineers' names
                 for ($i = 0; $i < count($engr_name); $i++) {

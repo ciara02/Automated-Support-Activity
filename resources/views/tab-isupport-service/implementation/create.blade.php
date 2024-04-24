@@ -6,7 +6,8 @@
     <div class="container">
         <p class="title">Implementation</p>
 
-        <form action="#" >
+        <form id="" method="POST" action="{{ route('tab-isupport-service.implementation.store') }}" enctype="multipart/form-data">
+            @csrf
             <div class="card">
                 <div class="card-header">
                     Add Project/Opportunity
@@ -16,7 +17,7 @@
                     <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="projectCode" class="form-label">Project Code:</label>
-                            <select class="form-select" name="projectCode" id="projectCode" class="form-control">
+                            <select class="form-select" name="projectCode" id="projectCode" class="form-control" required>
                                 <option disabled selected>--Select Project Code--</option>
                             </select>
                         </div>

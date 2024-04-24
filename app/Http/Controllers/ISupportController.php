@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\tbl_engineers;
 use App\Models\tbl_project_list;
 use App\Models\tbl_projectSignOff;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\DB;
 
 class ISupportController extends Controller
@@ -221,5 +222,21 @@ class ISupportController extends Controller
     
     
         return response()->json(['data' => $businessUnit]);
+    }
+    
+    public function storeProjectOpp(Request $request){
+        try{
+            $valiidatedData = $request->validate([
+
+            ]);
+
+            $tbl_project = new tbl_project_list();
+
+            dd($request->all());
+            $tbl_project->save();
+        } catch (ValidationException $e) {
+            // Handle validation errors
+            dd($e->getMessage());
+        }
     }
 }
