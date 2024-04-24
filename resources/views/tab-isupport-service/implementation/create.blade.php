@@ -16,7 +16,9 @@
                     <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="projectCode" class="form-label">Project Code:</label>
-                            <select class="form-select" name="projectCode" id="projectCode" class="form-control"></select>
+                            <select class="form-select" name="projectCode" id="projectCode" class="form-control">
+                                <option disabled selected>--Select Project Code--</option>
+                            </select>
                         </div>
                         
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
@@ -33,11 +35,11 @@
                         
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="createdBy" class="form-label col-md-3">Created By:</label>
-                            <input type="text" name="createdByInput" id="createdBy" class="form-control" value="{{ Auth::user()->name }}" readonly disabled>
+                            <input type="text" name="createdByInput" id="createdBy" class="form-control" value="{{ Auth::user()->name }}" disabled>
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="productTypes" class="form-label">Product Type:</label>
+                            <label for="productTypes" class="form-label">Project Name:</label>
                             <input type="text" name="productTypes" id="productTypes" class="form-control">
                         </div>
                         
@@ -50,16 +52,17 @@
                             </select>
                         </div>
 
-                    <div class="col-md-4 d-flex flex-column gap-2 ">
-                        <div class="col d-flex align-items-center gap-2 mb-4">
+                    <div class="col-md-4 d-flex flex-column ">
+                        <div class="col d-flex align-items-center mb-4">
                             <label for="projectManager" class="form-label col-md-5 ">Project Manager:</label>
-                            <select type="text" name="projectManager" id="projectManager" class="form-control"> </select>
+                            <select type="text" name="projectManager" id="projectManager" class="form-control">
+                                <option disabled selected>--Select Project Manager--</option>
+                            </select>
                         </div>
 
-                        <div class="col d-flex align-items-center gap-2 ">
-                            <label for="addMember" class="form-label col-md-5">Team Member/s:</label>
+                        <div class="col d-flex align-items-center ">
+                            <label for="addMember" class="form-label col-md-5">Team Member/s: <small style="color:rgb(142, 142, 142);"><i>(Select Engineers)</i></small></label>    
                             <select class="form-control" id="engineers" name="engineers" multiple="multiple" required >
-
                             </select>
                         </div>
                     </div>
@@ -78,25 +81,29 @@
                     <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="businessUnit" class="form-label">Business Unit:</label>
-                            <select name="businessUnit" id="businessUnit" class="form-select"></select>
+                            <select name="businessUnit" id="businessUnit" class="form-select">
+                                <option disabled selected>--Select Business Unit Category--</option>
+                            </select>
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="or" class="form-label">OR:</label>
-                            <input type="text" name="or" id="or" class="form-control">
+                            <input type="text" name="or" id="or" class="form-control" placeholder="Input OR">
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="inv" class="form-label">INV:</label>
-                            <input type="text" name="inv" id="inv" class="form-control">
+                            <input type="text" name="inv" id="inv" class="form-control" placeholder="Input INV">
                         </div>
     
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="productLine" class="form-label">Product Line:</label>
-                            <select name="productLine" id="productLine" class="form-select"></select>
+                            <select name="productLine" id="productLine" class="form-select">
+                                <option disabled selected>--Select Product Line Category--</option>
+                            </select>
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="mbs" class="form-label">MBS:</label>
-                            <input type="text" name="mbs" id="mbs" class="form-control">
+                            <input type="text" name="mbs" id="mbs" class="form-control" placeholder="Input MBS">
                         </div>
                     </div>
     
@@ -111,7 +118,7 @@
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="poNumber" class="form-label">PO #:</label>
-                            <input type="text" name="poNumber" id="poNumber" class="form-control" placeholder="input PO number">
+                            <input type="text" name="poNumber" id="poNumber" class="form-control" placeholder="Input PO number">
                         </div>
     
                         <div class="col-md-4 d-flex align-items-center gap-2">
@@ -124,12 +131,12 @@
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="soNumber" class="form-label">SO #:</label>
-                            <input type="text" name="soNumber" id="soNumber" class="form-control">
+                            <input type="text" name="soNumber" id="soNumber" class="form-control" placeholder="Input SO number">
                         </div>
     
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="mondayUsed" class="form-label">Manday/s Used:</label>
-                            <input type="text" name="mondayUsed" id="mondayUsed" class="form-control" disabled>
+                            <input type="text" name="mondayUsed" id="mondayUsed" class="form-control" disabled placeholder="Total manday used">
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="cashAdvance" class="form-label">Cash Advance:</label>
@@ -137,7 +144,7 @@
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="ftNumber" class="form-label">FT #:</label>
-                            <input type="text" name="ftNumber" id="ftNumber" class="form-control">
+                            <input type="text" name="ftNumber" id="ftNumber" class="form-control" placeholder="input FT number">
                         </div>
                     </div>
     
