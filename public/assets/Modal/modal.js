@@ -19,23 +19,23 @@ $(document).ready(function () {
 //////////////////////// Action Plan / Recommendation Cloning//////////////////////////////////
 
 $(document).ready(function () {
-  $(".card-body").on("click", ".add-field", function () {
-    var clonefields = $(".cloned-action-plan-recommendation-modal:first").clone();
+    $(".card-body").on("click", ".add-field", function () {
+        var clonefields = $(".cloned-action-plan-recommendation-modal:first").clone();
 
-    // Show both "Add" and "Remove" buttons in the new clone
-    clonefields .find('.add-field, .remove-field').show();
+        // Show both "Add" and "Remove" buttons in the new clone
+        clonefields.find('.add-field, .remove-field').show();
 
-    // Append the clones to their respective containers
-    $(this).closest('.cloned-action-plan-recommendation-modal').after(clonefields );
-  });
+        // Append the clones to their respective containers
+        $(this).closest('.cloned-action-plan-recommendation-modal').after(clonefields);
+    });
 
-  // Remove participant and position field
-  $(".card-body").on("click", ".remove-field", function () {
-    $(this).closest('.cloned-action-plan-recommendation-modal').remove();
-  });
+    // Remove participant and position field
+    $(".card-body").on("click", ".remove-field", function () {
+        $(this).closest('.cloned-action-plan-recommendation-modal').remove();
+    });
 
-  // Initially hide the "Remove" button in the template
-  $(".cloned-action-plan-recommendation-modal:first .remove-field").hide();
+    // Initially hide the "Remove" button in the template
+    $(".cloned-action-plan-recommendation-modal:first .remove-field").hide();
 });
 
 
@@ -152,6 +152,67 @@ $(document).ready(function () {
             }
         });
     });
+});
+
+///////////////////////////// Disable Formfields in Display ///////////////////////////
+$(document).ready(function () {
+    // Function to toggle the disabled attribute of input fields
+    function toggleInputs(disabled) {
+        $('.modal-body input, .modal-body textarea, .modal-body select').prop('disabled', disabled);
+    }
+
+    // Function to toggle visibility of buttons
+    function toggleButtons(editMode) {
+        if (editMode) {
+            // Show save and cancel buttons
+            $('#saveButton, #cancelButton').show();
+            // Hide forward and clone buttons
+            $('#forwardButton, #cloneButton, #editbutton').hide();
+        } else {
+            // Show forward and clone buttons
+            $('#forwardButton, #cloneButton, #editbutton').show();
+            // Hide save and cancel buttons
+            $('#saveButton, #cancelButton').hide();
+        }
+    }
+
+
+    // Show modal event
+    $('#exampleModal').on('shown.bs.modal', function () {
+        // Disable input fields initially
+        toggleInputs(true);
+
+        // Show forward and clone buttons
+        toggleButtons(false);
+    });
+
+    // Edit button click event
+    $('#editbutton').click(function () {
+
+        // Toggle the disabled attribute of input fields
+        toggleInputs(false); // Enable inputs
+        // Toggle visibility of buttons
+        toggleButtons(true); // Show save and cancel buttons
+
+    });
+
+    // Save button click event
+    $('#saveButton').click(function () {
+        // Add logic to save the form data
+        // After saving, you may want to disable input fields and hide save and cancel buttons
+        toggleInputs(true); // Disable inputs
+        toggleButtons(false); // Show forward and clone buttons
+    });
+
+    // Cancel button click event
+    $('#cancelButton').click(function () {
+        // Reset form fields or perform any necessary actions to cancel editing
+        // After canceling, you may want to disable input fields and hide save and cancel buttons
+        toggleInputs(true); // Disable inputs
+        toggleButtons(false); // Show forward and clone buttons
+    });
+
+
 });
 
 

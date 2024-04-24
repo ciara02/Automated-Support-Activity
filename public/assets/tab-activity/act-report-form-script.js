@@ -237,6 +237,11 @@ $(document).ready(function () {
                 $('#Date_Filed').val(response.date_filed);
                 $('#send_copy_to').val(response.send_copy);
                 $('#special_instruction').val(response.special_instruction);
+ 
+                $('#customerReq').val(response.cust_requirements);
+                // $('#activity_done').val(response.activity_done);
+                $('#activity_done').val(response.activity_done.replace(/<br\s*\/?>/g, '\n'));
+                $('#Agreements').val(response.agreements);
 
 
             },
@@ -245,13 +250,18 @@ $(document).ready(function () {
             }
         });
 
-        //////////////  Get Time Expected Query /////////////////////////////
+        //////////////  Activity Report Get Time Expected Participant/Position Modal  /////////////////////////////
         $.ajax({
             url: '/tab-activity/index/getSummaryReport',  // update this URL as per your route
             type: 'GET',
             data: { refNo: referenceNumber },
             success: function (response) {
                 console.log('Response from server: ', response);
+
+                // console.log(response.Participant);
+                // console.log(response.Position);
+                $('#participant').val(response.Participant);
+                $('#position').val(response.Position);
 
                 var timeExpectedDropdown = $('#time_expected');
                 timeExpectedDropdown.empty(); // Clear existing options
