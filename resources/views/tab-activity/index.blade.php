@@ -63,7 +63,7 @@
         </button>
 
         <!-- Modal -->
-    <form  method="POST" action="{{ route('tab-quick-activity.store') }}" enctype="multipart/form-data">
+    <form  id="quick_add_activity" method="POST" action="{{ route('tab-quick-activity.store') }}" enctype="multipart/form-data">
             @csrf
         <div class="modal fade" id="add_quick_activity" tabindex="-1" aria-labelledby="add_quick_activity"
             aria-hidden="true">
@@ -91,37 +91,38 @@
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
                                         <label for="ref_no" class="form-label">References #:</label>
-                                        <input type="text" class="form-control" id="ref_no" value="" required name="quick_ref_input"
+                                        <input type="text" class="form-control" id="ref_no"  name="quick_ref_input"
                                             readonly>
                                     </div>
 
-                                    <div class="col-md-4 align-items-center gap-2  mb-2">
-                                        <label for="engineer" class="form-label">Engineer:</label>
-                                        <small style="color:rgb(142, 142, 142);"><i>(Select Engineers)</i></small>
-                                        <select class="form-select" id="quick_engineer" name="quick_engineer_Input[]"
-                                            aria-describedby="engineer" required >
+                                    <div class="col-md-4 align-items-center gap-2 mb-2">
+                                        <label for="quick_engineer" class="form-label">Engineer:</label>
+                                        <small style="color: rgb(142, 142, 142);"><i>(Select Engineers)</i></small>
+                                        <select class="form-control" id="quick_engineer" name="quick_engineer_Input[]" aria-describedby="quick_engineer" required>
+                                            <!-- Your options here -->
                                         </select>
                                     </div>
+                                    
 
                                     <div class="col-md-4 align-items-center gap-2 mb-2">
                                         <label for="from_time" class="form-label">Time Reported:</label>
-                                        <select class="form-control quick_get_time" id="from_time" name="quick_from_input" required>
-                                            <option selected>--Select Time--</option>
+                                        <select class="form-control quick_get_time" id="from_time" name="quick_from_input"  aria-describedby="from_time" required>
+                                            <option selected disabled value="">--Select Time--</option>
                                         </select>
                                     </div>
                                     
                                     <div class="col-md-4 align-items-center gap-2 mb-2">
                                         <label for="to_time" class="form-label">Time Exited:</label>
-                                        <select class="form-control quick_get_time" id="to_time" name="quick_to_input" required>
-                                            <option selected>--Select Time--</option>
+                                        <select class="form-control quick_get_time" id="to_time" name="quick_to_input"  aria-describedby="to_time" required>
+                                            <option selected disabled value="">--Select Time--</option>
                                         </select>
                                     </div>
                                     
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
                                         <label for="quick_report_dropdown_Input" class="form-label">Category:</label>
                                             <select class="form-control act_dropdrown" id="reportDropdown" data-bs-toggle="dropdown"
-                                                aria-haspopup="true" aria-expanded="false" name="quick_report_dropdown_Input" required>
-                                                <option disabled selected>--Select Report--</option>
+                                                aria-haspopup="true" aria-expanded="false" name="quick_report_dropdown_Input"  aria-describedby="reportDropdown" required value=""> 
+                                                <option disabled selected value="">--Select Report--</option>
                                                 <option value="1">Support Request</option>
                                                 <option value="2">iSupport Services</option>
                                                 <option value="3">Client Calls</option>
@@ -135,7 +136,7 @@
 
                                     <div class="col-md-4 align-items-center gap-2 mb-2">
                                         <label for="Act_Report_Activity_Type" class="form-label">Activity Type:</label>
-                                        <select  class="form-control" id="Act_Report_Activity_Type" name="quick_activity_input" disabled
+                                        <select  class="form-control" id="Act_Report_Activity_Type" name="quick_activity_input" disabled aria-describedby="Act_Report_Activity_Type"
                                             value="" required>
                                             <option selected>--Select Activity Type--</option>
                                         </select>
@@ -144,7 +145,7 @@
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
                                         <label for="quick_product_line_select" class="form-label">Product Line:</label>
                                         <small style="color:rgb(142, 142, 142);"><i>(Select Product Lines)</i></small>
-                                        <select type="text" class="form-control" id="quick_product_line_select" 
+                                        <select type="text" class="form-control" id="quick_product_line_select" aria-describedby="prod_line"
                                             value="" required>
                                         </select>
                                     </div>
@@ -161,7 +162,7 @@
 
                                     <div class="col-md-4  align-items-center gap-2 mb-2">
                                         <label for="quick_reseller_input" class="form-label">Reseller:</label>
-                                        <input type="text" class="form-control" id="quick_reseller_input" name="quick_reseller_input"
+                                        <input type="text" class="form-control" id="quick_reseller_input" name="quick_reseller_input" required  aria-describedby="reseller"
                                             value="" >
                                     </div>
 
@@ -176,10 +177,14 @@
                         </div>
 
                     </div>
-                    <div class="modal-footer">
+                    <div class="" style="margin-left:2%;">
+                        <label for="" class="form-label"><strong>Status:</strong> Pending</label>
+                        <input type="text" hidden class="form-control" id="Status" name="statusInput" value="1">   
+                    </div> 
+                    <div class="modal-footer"> 
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary">Save changes</button>
-                    </div>
+                        <button type="submit" class="btn btn-primary" id="submit_button">Save changes</button>                        
+                    </div>                                      
                 </div>
             </div>
         </div>

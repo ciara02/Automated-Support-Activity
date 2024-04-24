@@ -512,6 +512,7 @@ class ActivityController extends Controller
             $validatedData = $request->validate([
                 //Quick Add Activity
                 'quick_date_input'=>'required',
+                'quick_engineer_Input'=>'required',
                 'quick_ref_input'=> 'required',
                 'quick_from_input'=> 'required',
                 'quick_to_input'=> 'required',
@@ -519,8 +520,9 @@ class ActivityController extends Controller
                 'quick_activity_input'=> 'required',
                 'quick_product_input'=> 'required',
                 'quick_details_input'=> 'nullable',
-                'quick_reseller_input'=> 'nullable',
+                'quick_reseller_input'=> 'required',
                 'quick_venue_input'=> 'nullable',
+                'statusInput'=>'nullable',
             ]);
 
             $tbl_quickCreate = new tbl_activityReport();
@@ -541,6 +543,7 @@ class ActivityController extends Controller
             $tbl_quickCreate->ar_activity = $validatedData['quick_details_input'] ;
             $tbl_quickCreate->ar_resellers = $validatedData['quick_reseller_input'] ;
             $tbl_quickCreate->ar_venue = $validatedData['quick_venue_input'] ;
+            $tbl_quickCreate->ar_status= $validatedData['statusInput'] ;
 
             // dd($quickproductLinesArray);
             $tbl_quickCreate->save();
@@ -577,8 +580,8 @@ class ActivityController extends Controller
             
     return redirect()->route('tab-activity.create')->with('success', 'New Quick Activity Created Successfully');
         } catch (ValidationException $e) {
-            // Handle validation errors
-        dd($e->getMessage());
+         // Redirect back with errors
+    return redirect()->back()->withErrors($e->validator->errors())->withInput();
         }
     }
 
@@ -664,7 +667,7 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_status = $validatedData['status_Dropdown_Input'];
 
             // activity details    
-            $tbl_activityCreate->ar_activity = $validatedData['activityForm_Input'];
+            $tbl_activityCreate->ar_activity =  isset($validatedData['activityForm_Input']) ? $validatedData['activityForm_Input'] : null;
             $tbl_activityCreate->ar_requester = $validatedData['requester_Input'];
             $tbl_activityCreate->ar_instruction = $validatedData['special_instruct_Input'];
             $tbl_activityCreate->ar_refNo = $validatedData['reference_No'];
@@ -704,7 +707,7 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_agreements = isset($validatedData['agreements_Input']) ? $validatedData['agreements_Input'] : null;
             
 
-
+            // dd($request->all());
             $tbl_activityCreate->save();
 
             // Retrieve the uploaded file
@@ -787,23 +790,10 @@ class ActivityController extends Controller
             if (is_array($starting_Date) && is_array($details) && is_array($owner) && count($starting_Date) === count($details) && count($details) === count($owner)) {
                 // Iterate over the array of starting dates, details, and owners
                 for ($i = 0; $i < count($starting_Date); $i++) {
-                    // Convert "dd-yyyy-mm" format to "yyyy-mm-dd" and nullify invalid dates
-                    $startingDate = $starting_Date[$i];
-                    if ($startingDate === null || preg_match('/^\d{2}-\d{4}-\d{2}$/', $startingDate)) {
-                        $startingDate = null;
-                    } else {
-                        $carbonDate = Carbon::createFromFormat('Y-m-d', $startingDate);
-                        if (!$carbonDate) {
-                            $startingDate = null; // Invalid date format, set to null
-                        } else {
-                            $startingDate = $carbonDate->toDateString(); // Convert to "yyyy-mm-dd" format
-                        }
-                    }
-
                     // Create and save the action plan
                     $actionPlan = new tbl_actionPlan();
                     $actionPlan->ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
-                    $actionPlan->PlanTargetDate = $startingDate; // Assuming you have a field to store the starting date
+                    $actionPlan->PlanTargetDate = $starting_Date[$i]; // Assuming you have a field to store the starting date
                     $actionPlan->PlanDetails = $details[$i]; // Assuming you have a field to store the details
                     $actionPlan->PlanOwner = $owner[$i]; // Assuming you have a field to store the owner
                     $actionPlan->save();
