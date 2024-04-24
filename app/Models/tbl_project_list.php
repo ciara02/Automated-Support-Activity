@@ -16,7 +16,8 @@ class tbl_project_list extends Model
     ['proj_code,
     proj_startDate, 
     proj_endDate,
-    proj_name '];
+    proj_name,
+    service_category '];
     
     use HasFactory;
 
