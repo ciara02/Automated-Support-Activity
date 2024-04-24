@@ -13,7 +13,9 @@ class tbl_project_list extends Model
     protected $table = 'tbl_project_list';
 
     protected $fillable = 
-    [''];
+    ['proj_code,
+    proj_startDate, 
+    proj_endDate'];
     
     use HasFactory;
 
