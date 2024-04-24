@@ -20,7 +20,8 @@ class tbl_project_list extends Model
         'service_category',
         'created_by',
         'PM',
-        'business_unit'
+        'business_unit',
+        'product_line'
     ];
     
     use HasFactory;
