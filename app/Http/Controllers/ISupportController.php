@@ -233,6 +233,8 @@ class ISupportController extends Controller
                 'projectName'=> 'required',
                 'serviceCategory'=> 'required',
                 'createdBy_Input'=> 'nullable',
+                'projectManager'=> 'required',
+                
             ]);
             $tbl_project = new tbl_project_list();
             $tbl_project->proj_code =  $validatedData['projectCode'];
@@ -241,6 +243,7 @@ class ISupportController extends Controller
             $tbl_project->proj_name =  $validatedData['projectName'];
             $tbl_project->service_category =  $validatedData['serviceCategory'];
             $tbl_project->created_by = $validatedData['createdBy_Input'];
+            $tbl_project->PM = $validatedData['projectManager'];
 
             // dd($request->all());
             $tbl_project->save();
