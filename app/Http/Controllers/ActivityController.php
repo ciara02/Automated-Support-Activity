@@ -657,6 +657,7 @@ class ActivityController extends Controller
             $starting_Date = $request->input('starting_date');
             $details = $request->input('details_input');
             $owner = $request->input('owner_input');
+            $act_reportsendCopyTo = $request->input('send_copy_toInput');
 
 
             $tbl_activityCreate = new tbl_activityReport();
@@ -673,7 +674,6 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_refNo = $validatedData['reference_No'];
             $tbl_activityCreate->ar_date_filed = $validatedData['date_filed_Input'];
             $tbl_activityCreate->ar_date_needed = isset($validatedData['date_needed_Input']) ? $validatedData['date_needed_Input'] : null;
-            $tbl_activityCreate->ar_sendCopyTo = $request->input('send_copy_toInput');
 
             // contract
             $tbl_activityCreate->ar_resellers = isset($validatedData['resellers_Input']) ? $validatedData['resellers_Input'] : null;
@@ -689,8 +689,6 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_timeExited = isset($validatedData['time_exited_Input']) ? $validatedData['time_exited_Input'] : null;
             $tbl_activityCreate->ar_timeExpected = isset($validatedData['time_expected_Input']) ? $validatedData['time_expected_Input'] : null;
             // Store the arrays in your database
-            $tbl_activityCreate->ar_productLine = $productLinesArray;
-            $tbl_activityCreate->ar_productCode = $productCodesArray;
             $tbl_activityCreate->ar_activityType = isset($validatedData['act_type_Input']) ? $validatedData['act_type_Input'] : null;
             $tbl_activityCreate->ar_program = isset($validatedData['program_Input']) ? $validatedData['program_Input'] : null;
             $tbl_activityCreate->ar_venue = isset($validatedData['venue_Input']) ? $validatedData['venue_Input'] : null;
@@ -739,6 +737,7 @@ class ActivityController extends Controller
                 // For example:
                 // return redirect()->back()->with('error', 'No file uploaded.');
             }
+
 
             if (is_array($engr_name) && count($engr_name)) {
                 // Iterate over the array of engineers' names
