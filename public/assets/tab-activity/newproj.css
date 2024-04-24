@@ -67,3 +67,25 @@
 .text-style {
     font-size: 15px;
 }
+
+
+/* Apply italic style to the placeholder text of all input fields */
+::-webkit-input-placeholder {
+    font-style: italic; /* For Chrome, Safari, and newer versions of Edge */
+}
+
+:-moz-placeholder {
+    font-style: italic; /* For Firefox 18- */
+}
+
+::-moz-placeholder {
+    font-style: italic; /* For Firefox 19+ */
+}
+
+:-ms-input-placeholder {
+    font-style: italic; /* For IE 10+ */
+}
+
+::placeholder {
+    font-style: italic; /* Standard */
+}

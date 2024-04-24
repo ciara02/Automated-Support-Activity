@@ -480,6 +480,7 @@ $(document).ready(function () {
 
   $('#product_line_select').on('change', function() {
     updateProductLine();
+    updateProductCodeAuto();
 });
 
 //automatic productCode application
