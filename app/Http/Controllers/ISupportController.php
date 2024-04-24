@@ -237,6 +237,9 @@ class ISupportController extends Controller
                 'projectManager'=> 'required',
                 'businessUnit'=> 'nullable',
                 'productLine'=> 'nullable',
+                'or'=> 'nullable',
+                'inv'=> 'nullable',
+                'mbs'=> 'nullable',
 
             ]);
             $businessUnitValue= $request->input('businessUnit');
@@ -250,6 +253,9 @@ class ISupportController extends Controller
             $tbl_project->PM = $validatedData['projectManager'];
             $tbl_project->business_unit = $validatedData['businessUnit'];
             $tbl_project->product_line = $validatedData['productLine'];
+            $tbl_project->original_receipt = $validatedData['or'];
+            $tbl_project->inv = $validatedData['inv'];
+            $tbl_project->mbs = $validatedData['mbs'];
 
             // dd($request->all());
             $tbl_project->save();
