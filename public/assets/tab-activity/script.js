@@ -288,7 +288,7 @@ document.getElementById('reportDropdown').addEventListener('change', function ()
   var projectNameDropdown = document.getElementById('myDropdown');
 
   // Check if the selected report is 'iSupport Services'
-  if (reportValue === 'iSupport Services') {
+  if (reportValue === 'iSupport Services' || '2') {
     // Enable the other two buttons
     projTypeDropdown.disabled = false;
     projectNameDropdown.disabled = false;

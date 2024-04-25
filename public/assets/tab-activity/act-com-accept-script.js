@@ -14,6 +14,41 @@ $(document).ready(function () {
     });
 });
 
+$(document).ready(function() {
+    // Function to disable dateFrom if StartDate is empty
+    function disableDateTo() {
+        var startDate = $("#dateFrom").val();
+        if (startDate === "") {
+            $("#dateTo").prop("disabled", true);
+            $("#dateTo").val("");
+        } else {
+            $("#dateTo").prop("disabled", false);
+        }
+    }
+    // Call the function initially
+    disableDateTo();
+
+    // Event listener for changes in StartDate
+    $("#dateFrom").change(function() {
+        disableDateTo();
+    });
+
+    // Event listener for changes in EndDate
+    $("#dateTo").change(function() {
+        // Date Restriction
+        var dateFrom = new Date($("#dateFrom").val());
+        var dateTo = new Date($("#dateTo").val());
+
+        // Check if dateFrom is greater than dateTo
+        if (dateFrom > dateTo) {
+           
+            alert("End date cannot be earlier than start date.");
+  
+            $("#dateTo").val("");
+        }
+    });
+});
+
 document.addEventListener('DOMContentLoaded', function() {
     // Attach an event listener to the Filter button
     document.getElementById('filter_button').addEventListener('click', function() {
@@ -22,6 +57,16 @@ document.addEventListener('DOMContentLoaded', function() {
         var endDate = document.getElementById('dateTo').value;
         var engineerName = document.getElementById('engineername').value;
 
+        if (startDate === '' && endDate === '' && engineerName === '') {
+            alert('Please provide Start Date, End Date, or Engineer Name');
+            return; // Stop further execution
+        } else if (startDate !== '' && endDate === '') {
+            alert('Please provide End Date');
+            return; // Stop further execution
+        } else if (startDate === '' && endDate !== '') {
+            alert('Please provide Start Date');
+            return; // Stop further execution
+        }
            // Function to restore input values
         function restoreInputValues() {
         document.getElementById('dateFrom').value = startDate;

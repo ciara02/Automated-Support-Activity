@@ -139,6 +139,40 @@ $(document).ready(function () {
     });
 });
 
+$(document).ready(function() {
+    // Function to disable dateFrom if StartDate is empty
+    function disableDateTo() {
+        var startDate = $("#startDate").val();
+        if (startDate === "") {
+            $("#endDate").prop("disabled", true);
+            $("#endDate").val("");
+        } else {
+            $("#endDate").prop("disabled", false);
+        }
+    }
+    // Call the function initially
+    disableDateTo();
+
+    // Event listener for changes in StartDate
+    $("#startDate").change(function() {
+        disableDateTo();
+    });
+
+    // Event listener for changes in EndDate
+    $("#endDate").change(function() {
+        // Date Restriction
+        var dateFrom = new Date($("#startDate").val());
+        var dateTo = new Date($("#endDate").val());
+
+        // Check if dateFrom is greater than dateTo
+        if (dateFrom > dateTo) {
+           
+            alert("End date cannot be less than start date.");
+            $("#endDate").val("");
+        } 
+    });
+});
+
 //////////////////////////// Report Filter /////////////////////////////
 
 $(document).ready(function () {
@@ -149,9 +183,9 @@ $(document).ready(function () {
         var projectCategory = $('.projcategory').val();
 
         if (startDate === '' || endDate === '' || projectCategory === '') {
-            alert('Please provide Start Date, End Date and Project Category.');
+            alert('Please provide Start Date, End Date, and Project Category');
             return; // Stop further execution
-        }
+        } 
 
         // Function to restore input values
         function restoreInputValues() {
