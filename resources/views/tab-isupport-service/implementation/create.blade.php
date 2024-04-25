@@ -124,7 +124,7 @@
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="projectAmountGross" class="form-label">Project Amount (Gross):</label>
-                            <input type="number" name="projectAmountGross" id="projectAmountGross" class="form-control" placeholder="iSupport Revenue only." required>
+                            <input type="number" name="projectAmountGross" id="projectAmountGross" class="form-control" placeholder="iSupport Revenue only." value="" required>
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="poNumber" class="form-label">PO #:</label>
