@@ -51,7 +51,7 @@
                         <div class="col-md-4 d-flex align-items-center gap-1">
                             <label for="serviceCategory" class="form-label col-md-3">Service Category:</label>
                             <select class="form-select" name="serviceCategory" id="serviceCategory"  aria-describedby="serviceCategory" value="" required >
-                                <option disabled selected>--Select Service Category--</option>
+                                <option disabled selected value="">--Select Service Category--</option>
                                 <option value="Bundled">Bundled</option>
                                 <option value="Direct to iSupport">Direct to iSupport</option>
                             </select>

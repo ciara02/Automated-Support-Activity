@@ -18,14 +18,14 @@ $(document).ready(function () {
 
     //Highlight clicked row
 	$('#implementation-datatable td').on('click', function() {
-            
+
 		// Remove previous highlight class
 		$(this).closest('table').find('tr.highlight').removeClass('highlight');
-		
+
 		// add highlight to the parent tr of the clicked td
 		$(this).parent('tr').addClass("highlight");
 	});
-    
+
     $(document).ready(function () {
         $('#engineers').select2({
             width: '100%',
@@ -42,7 +42,7 @@ $(document).ready(function () {
                 },
                 processResults: function (data) {
                     return {
-                        results: $.map(data, function (item) { 
+                        results: $.map(data, function (item) {
                             return {
                                 id: item.engineer, // Use the engineer's name as the id
                                 text: item.engineer, // And display text
@@ -66,25 +66,25 @@ $(document).ready(function () {
                 return markup;
             }
         });
-    
+
         // Event listener for changes in the selected team members
         $('#engineers').on('change', function (e) {
             var selectedEngineers = $(this).select2('data');
             var emails = selectedEngineers.map(function (engineer) {
                 return engineer.email; // Extract the email of each selected engineer
             }).join(', ');
-        
+
             // Extract the creation date of the first selected engineer
             var creationDate = selectedEngineers.length > 0 ? selectedEngineers[0].created_date : '';
-        
+
             $('#tm_email').val(emails); // Set the value of the hidden input for emails
             $('#created_dateTM').val(creationDate); // Set the value of the hidden input for creation date
         });
-        
+
     });
-    
-    
-    
+
+
+
 
   $(document).ready(function () {
     $('#projectManager').select2({
@@ -102,7 +102,7 @@ $(document).ready(function () {
             },
             processResults: function (data) {
                 return {
-                    results: $.map(data, function (item) { 
+                    results: $.map(data, function (item) {
                         return {
                             id: item.engineer, // Use the engineer's name as the id
                             text: item.engineer, // And display text
@@ -279,7 +279,7 @@ $(document).ready(function() {
         var pCash = parseInt($('#cashAdvance').val()) || 0;
 
         var pNet = pGross - pCash;
-        
+
         // Check if pMandays is not zero before performing the division
         var pMcost = (pMandays !== 0) ? pNet / pMandays : 0;
 
@@ -317,10 +317,10 @@ $(document).ready(function() {
 
         // Check if dateFrom is greater than dateTo
         if (dateFrom > dateTo) {
-           
+
             alert("End date cannot be less than start date.");
             $("#dateTo").val("");
-        } 
+        }
     });
 });
 
@@ -342,14 +342,14 @@ document.addEventListener('DOMContentLoaded', function() {
             alert('Please provide Start Date');
             event.preventDefault();
         }
-    });   
+    });
 });
 document.addEventListener('DOMContentLoaded', function() {
     var submitBtn = document.getElementById('save');
-    
+
     submitBtn.addEventListener('click', function(event) {
         event.preventDefault();
-        
+
         // Reset all indicators before validation
         resetIndicators();
 
@@ -392,7 +392,7 @@ document.addEventListener('DOMContentLoaded', function() {
             addIndicator(projectMandays);
             return;
         }
-        
+
         var poNumber = document.getElementById('poNumber');
         if (!poNumber.value) {
             alert('Please fill out the PO # field.');
@@ -411,15 +411,15 @@ document.addEventListener('DOMContentLoaded', function() {
         // If all fields are valid, allow form submission
         document.getElementById('projectCreate').submit();
     });
-    
+
     function scrollToElement(element) {
         // Calculate the offset of the element relative to the viewport
         var elementRect = element.getBoundingClientRect();
         var absoluteElementTop = elementRect.top + window.pageYOffset;
-        
+
         // Calculate the amount of scrolling needed to bring the element into view
         var middle = absoluteElementTop - (window.innerHeight / 2);
-        
+
         // Scroll to the calculated position with smooth animation
         window.scrollTo({
             top: middle,
@@ -436,14 +436,14 @@ document.addEventListener('DOMContentLoaded', function() {
         if (inputElement.tagName.toLowerCase() === 'select') {
             // Add red border, padding, and glow effect to the select element
             inputElement.style.border = '1px solid #e54141'; // Example border color for select
-            inputElement.style.padding = '6px'; // Example padding for select
+            inputElement.style.padding = '5px'; // Example padding for select
             inputElement.style.boxShadow = '0 0 2px red'; // Example glow effect for select
 
             // Add styles to the Select2 dropdown
             var select2Container = $(inputElement).siblings('.select2-container');
             select2Container.find('.select2-selection').css({
                 'border': '1px solid #e54141', // Example border color for Select2 dropdown
-                'padding': '7px', // Example padding for Select2 dropdown
+                'padding': '5px', // Example padding for Select2 dropdown
                 'box-shadow': '0 0 2px red' // Example glow effect for Select2 dropdown
             });
         }
@@ -467,7 +467,7 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
     }
-  
+
     $('#projectCode, #projectManager').on('select2:select select2:unselect', function() {
         var selectedOptions = $(this).val();
         if (selectedOptions !== null && selectedOptions.length > 0) {
