@@ -26,36 +26,65 @@ $(document).ready(function () {
 		$(this).parent('tr').addClass("highlight");
 	});
     
-$(document).ready(function () {
-    $('#engineers').select2({
-        width: '100%',
-        multiple: true,
-        tags: true,
-        ajax: {
-            url: '/ldap',
-            dataType: 'json',
-            delay: 50,
-            data: function (params) {
-                return {
-                    search: params.term // Search term
-                };
+    $(document).ready(function () {
+        $('#engineers').select2({
+            width: '100%',
+            multiple: true,
+            tags: true,
+            ajax: {
+                url: '/ldap',
+                dataType: 'json',
+                delay: 50,
+                data: function (params) {
+                    return {
+                        search: params.term // Search term
+                    };
+                },
+                processResults: function (data) {
+                    return {
+                        results: $.map(data, function (item) { 
+                            return {
+                                id: item.engineer, // Use the engineer's name as the id
+                                text: item.engineer, // And display text
+                                email: item.email, // Add the engineer's email
+                                created_date: item.created_date // Add the engineer's creation date
+                            };
+                        }).sort(function(a, b) {
+                            // Compare the engineer names (text) to sort them alphabetically
+                            return a.text.localeCompare(b.text);
+                        })
+                    };
+                }
             },
-            processResults: function (data) {
-                return {
-                    results: $.map(data, function (item) { 
-                        return {
-                            id: item.engineer, // Use the engineer's name as the id
-                            text: item.engineer // And display text
-                        };
-                    }).sort(function(a, b) {
-                        // Compare the engineer names (text) to sort them alphabetically
-                        return a.text.localeCompare(b.text);
-                    })
-                };
+            templateResult: function(data) {
+                if (!data.email) {
+                    return data.text;
+                }
+                return $('<span>' + data.text + ' (' + data.email + ')</span>');
+            },
+            escapeMarkup: function(markup) {
+                return markup;
             }
-        }
+        });
+    
+        // Event listener for changes in the selected team members
+        $('#engineers').on('change', function (e) {
+            var selectedEngineers = $(this).select2('data');
+            var emails = selectedEngineers.map(function (engineer) {
+                return engineer.email; // Extract the email of each selected engineer
+            }).join(', ');
+        
+            // Extract the creation date of the first selected engineer
+            var creationDate = selectedEngineers.length > 0 ? selectedEngineers[0].created_date : '';
+        
+            $('#tm_email').val(emails); // Set the value of the hidden input for emails
+            $('#created_dateTM').val(creationDate); // Set the value of the hidden input for creation date
+        });
+        
     });
-  });
+    
+    
+    
 
   $(document).ready(function () {
     $('#projectManager').select2({
