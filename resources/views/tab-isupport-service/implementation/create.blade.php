@@ -63,6 +63,7 @@
                                 <option disabled selected>--Select Project Manager--</option>
                             </select>
                         </div>
+                        <input type="hidden" id="pm_email" name="pm_email" value="">
 
                         <div class="col d-flex align-items-center ">
                             <label for="addMember" class="form-label col-md-5">Team Member/s: <small style="color:rgb(142, 142, 142);"><i>(Select Engineers)</i></small></label>    

@@ -41,7 +41,8 @@ class tbl_project_list extends Model
         'eu_email',
         'eu_location',
         'status',
-        'creator_email'
+        'creator_email',
+        'pm_email'
 
     ];
     
