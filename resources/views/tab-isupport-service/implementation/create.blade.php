@@ -101,7 +101,8 @@
                                 <option disabled selected>--Select Product Line Category--</option>
                             </select>
                         </div>
-
+                        <input type="hidden" id="iSupport_product" name="iSupport_product_input" >
+                        
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="mbs" class="form-label">MBS:</label>
                             <input type="text" name="mbs" id="mbs" class="form-control" placeholder="Input MBS">
