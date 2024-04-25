@@ -7,7 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class tbl_projectMember extends Model
 {
+    public $timestamps = false;
     protected $table = 'tbl_projectMember';
-    protected $primaryKey = 'project_member_id';
+    protected $primaryKey = 'id';
+
+    protected $fillable = ['eng_name' ,'eng_email', 'date_assigned','project_id'];
     use HasFactory;
 }

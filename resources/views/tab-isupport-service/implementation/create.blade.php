@@ -15,6 +15,7 @@
 
                 <input type="hidden" id="status" name="status" value="On Going">
                 <input type="hidden" id="email" name="email" value="{{ Auth::user()->email }}">
+                <input type="hidden" id="created_date" name="created_date" value="{{ now()->format('Y-m-d') }}">
 
                 <div class="card-body">
                     <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
@@ -67,9 +68,12 @@
 
                         <div class="col d-flex align-items-center ">
                             <label for="addMember" class="form-label col-md-5">Team Member/s: <small style="color:rgb(142, 142, 142);"><i>(Select Engineers)</i></small></label>    
-                            <select class="form-control" id="engineers" name="engineers" multiple="multiple" >
+                            <select class="form-control" id="engineers" name="engineers[]" multiple="multiple" >
                             </select>
                         </div>
+                        <input type="hidden" id="tm_email" name="tm_email[]" value="">
+                        <input type="hidden" id="created_dateTM" name="created_dateTM[]" value="{{ now()->format('Y-m-d') }}">
+
                     </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2">

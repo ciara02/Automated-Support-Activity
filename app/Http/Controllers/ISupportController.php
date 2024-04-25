@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\tbl_attachments;
 use App\Models\tbl_business_unit;
 use App\Models\tbl_cashAdvance;
 use App\Services\ProjectQuery;
 use Illuminate\Http\Request;
 use App\Models\tbl_engineers;
+use App\Models\tbl_proj_attachment;
 use App\Models\tbl_project_list;
+use App\Models\tbl_projectMember;
 use App\Models\tbl_projectSignOff;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\DB;
@@ -248,7 +251,7 @@ class ISupportController extends Controller
                 'projectAmountNet'=> 'nullable',
                 'poNumber'=> 'required',
                 'soNumber'=> 'required',
-                'ftNumber'=> 'required',
+                'ftNumber'=> 'nullable',
                 'specialInstruction'=> 'nullable',
                 'resellers'=> 'nullable',
                 'resellers_Contact'=> 'nullable',
@@ -260,12 +263,20 @@ class ISupportController extends Controller
                 'status'=> 'nullable',
                 'email'=> 'nullable',
                 'pm_email'=> 'nullable',
+                'created_date'=> 'nullable',
+
+                'implementationSupportingDocument' => 'nullable|image|mimes:jpeg,png,jpg,gif,pdf|max:10240', // Adjust the maximum file size as needed
 
 
             ]);
             $businessUnitValue= $request->input('businessUnit');
+            $date_created= $request->input('created_date');
             $cashAdvance= $request->input('cashAdvance');
-            $pm_email= $request->input('pm_email');
+            $teamMembers= $request->input('engineers');
+            $teamMembersEmail= $request->input('tm_email');
+            $dateAssigned= $request->input('created_dateTM');
+            $teamMembersEmailArray = explode(',', $teamMembersEmail[0]);
+            $teamMembersDateAssigned = explode(',', $dateAssigned[0]);
 
 
             $tbl_project = new tbl_project_list();
@@ -300,12 +311,13 @@ class ISupportController extends Controller
             $tbl_project->status = $validatedData['status'] ?? null;            
             $tbl_project->creator_email = $validatedData['email'] ?? null;            
             $tbl_project->pm_email = $validatedData['pm_email'] ?? null;            
+            $tbl_project->created_date = $validatedData['created_date'] ?? null;            
             
 
-            // dd($pm_email);
+            // dd($cashAdvance);
             $tbl_project->save();
 
-            if ($cashAdvance) {
+            if ($cashAdvance !== null || $cashAdvance === 0) {
                 $cashValue = new tbl_cashAdvance();
                 $cashValue->project_id = $tbl_project->id;
                 $cashValue->cash_advance = $cashAdvance;
@@ -319,6 +331,49 @@ class ISupportController extends Controller
                     echo "Error: " . $cashValue->getError();
                 }
             }
+
+            if (is_array($teamMembers) && is_array($teamMembersEmailArray) && is_array($teamMembersDateAssigned) &&
+            count($teamMembers) === count($teamMembersEmailArray) && count($teamMembers) === count($teamMembersDateAssigned)) {
+            // Iterate over the array of engineers' names
+            for ($i = 0; $i < count($teamMembers); $i++) {
+                $pm_engineer = new tbl_projectMember();
+                $pm_engineer->project_id = $tbl_project->id; // Set the foreign key to the id of the newly created activity report
+                $pm_engineer->eng_email = $teamMembersEmailArray[$i]; // Set the engineer's email
+                $pm_engineer->eng_name = $teamMembers[$i]; // Set the engineer's name
+                $pm_engineer->date_assigned = $teamMembersDateAssigned[$i]; // Set the date assigned
+                $pm_engineer->save();
+            }
+        }             
+
+             // Retrieve the uploaded file
+             $file = $request->file('implementationSupportingDocument');
+
+             // Check if a file has been uploaded
+             if ($file) {
+                 // Generate a unique filename
+                 $filename = uniqid() . '_' . $file->getClientOriginalName();
+ 
+                 // Specify the destination path
+                 $destinationPath = storage_path('app/public/uploads');
+ 
+                 // Move the uploaded file to the destination path
+                 $file->move($destinationPath, $filename);
+ 
+                 // Save the file path to the database
+                 $imageModel = new tbl_proj_attachment;
+                 $imageModel->proj_id = $tbl_project->id;
+                 $imageModel->attachment = $filename;
+                 $imageModel->save();
+             } else {
+                 // Handle the case where no file has been uploaded
+                 // For example, you can display a message to the user or perform other actions
+                 // Here, we're setting a default value for the filename
+                 $filename = null;
+ 
+                 // You can also display a message to the user if needed
+                 // For example:
+                 // return redirect()->back()->with('error', 'No file uploaded.');
+             }
            
             return redirect()->route('tab-isupport-service.implementation.index');
         } catch (ValidationException $e) {
