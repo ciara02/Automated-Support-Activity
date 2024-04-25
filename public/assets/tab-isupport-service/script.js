@@ -385,19 +385,19 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
-        var projectAmountGross = document.getElementById('projectAmountGross');
-        if (!projectAmountGross.value) {
-            alert('Please select a Project Manager.');
-            scrollToElement(projectAmountGross);
-            addIndicator(projectAmountGross);
-            return;
-        }
-
         var projectMandays = document.getElementById('projectMandays');
         if (!projectMandays.value) {
             alert('Please fill out the Project Manday/s field.');
             scrollToElement(projectMandays);
             addIndicator(projectMandays);
+            return;
+        }
+
+        var projectAmountGross = document.getElementById('projectAmountGross');
+        if (!projectAmountGross.value) {
+            alert('Please select a Project Manager.');
+            scrollToElement(projectAmountGross);
+            addIndicator(projectAmountGross);
             return;
         }
 
