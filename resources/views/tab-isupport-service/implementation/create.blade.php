@@ -25,7 +25,7 @@
                                 <option disabled selected value="">--Select Project Code--</option>
                             </select>
                         </div>
-                        
+
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="projectPeriodFrom" class="form-label">Project Period:</label>
                             <div class="d-flex align-items-center gap-2 mb-3">
@@ -37,7 +37,7 @@
                                 <input type="date" name="projectPeriodTo" id="projectPeriodTo" class="form-control" >
                             </div>
                         </div>
-                        
+
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="createdBy" class="form-label col-md-3">Created By:</label>
                             <input type="text" name="createdBy_Input" id="createdBy" class="form-control" value="{{ Auth::user()->name }}" readonly>
@@ -47,7 +47,7 @@
                             <label for="productTypes" class="form-label">Project Name:</label>
                             <input type="text" name="projectName" id="projectName" class="form-control" aria-describedby="projectName"  value="" required>
                         </div>
-                        
+
                         <div class="col-md-4 d-flex align-items-center gap-1">
                             <label for="serviceCategory" class="form-label col-md-3">Service Category:</label>
                             <select class="form-select" name="serviceCategory" id="serviceCategory"  aria-describedby="serviceCategory" value="" required >
@@ -61,13 +61,13 @@
                         <div class="col d-flex align-items-center mb-4">
                             <label for="projectManager" class="form-label col-md-5 ">Project Manager:</label>
                             <select type="text" name="projectManager" id="projectManager" class="form-control" required>
-                                <option disabled selected>--Select Project Manager--</option>
+                                <option disabled selected value="">--Select Project Manager--</option>
                             </select>
                         </div>
                         <input type="hidden" id="pm_email" name="pm_email" value="">
 
                         <div class="col d-flex align-items-center ">
-                            <label for="addMember" class="form-label col-md-5">Team Member/s: <small style="color:rgb(142, 142, 142);"><i>(Select Engineers)</i></small></label>    
+                            <label for="addMember" class="form-label col-md-5">Team Member/s: <small style="color:rgb(142, 142, 142);"><i>(Select Engineers)</i></small></label>
                             <select class="form-control" id="engineers" name="engineers[]" multiple="multiple" >
                             </select>
                         </div>
@@ -84,9 +84,9 @@
                                 <option value="2">Maintenance Agreement</option>
                             </select>
                         </div>
-                        
+
                     </div>
-                    
+
                     <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="businessUnit" class="form-label">Business Unit:</label>
@@ -102,7 +102,7 @@
                             <label for="inv" class="form-label">INV:</label>
                             <input type="text" name="inv" id="inv" class="form-control" placeholder="Input INV">
                         </div>
-    
+
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="productLine" class="form-label">Product Line:</label>
                             <select name="productLine" id="productLine" class="form-select">
@@ -110,13 +110,13 @@
                             </select>
                         </div>
                         <input type="hidden" id="iSupport_product" name="iSupport_product_input" >
-                        
+
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="mbs" class="form-label">MBS:</label>
                             <input type="text" name="mbs" id="mbs" class="form-control" placeholder="Input MBS">
                         </div>
                     </div>
-    
+
                     <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="projectMandays" class="form-label">Project Manday/s:</label>
@@ -130,7 +130,7 @@
                             <label for="poNumber" class="form-label">PO #:</label>
                             <input type="text" name="poNumber" id="poNumber" class="form-control" value="" placeholder="Input PO number" required>
                         </div>
-    
+
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="perMondayCost" class="form-label">Per Manday's Cost:</label>
                             <input type="number" name="perMondayCost" id="perMondayCost" class="form-control" disabled>
@@ -143,7 +143,7 @@
                             <label for="soNumber" class="form-label">SO #:</label>
                             <input type="text" name="soNumber" id="soNumber" class="form-control" value="" placeholder="Input SO number" required>
                         </div>
-    
+
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="mondayUsed" class="form-label">Manday/s Used:</label>
                             <input type="text" name="mondayUsed" id="mondayUsed" class="form-control" disabled placeholder="Total manday used">
@@ -157,14 +157,14 @@
                             <input type="text" name="ftNumber" id="ftNumber" class="form-control" placeholder="input FT number">
                         </div>
                     </div>
-    
+
                     <div class="mb-3" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
                         <div class="form-group">
                             <label for="specialInstruction">Special Instruction:</label>
                             <textarea class="form-control" name="specialInstruction" id="specialInstruction" rows="3"></textarea>
                         </div>
                     </div>
-    
+
                     <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="resellers" class="form-label">Resellers:</label>
@@ -179,7 +179,7 @@
                             <input type="text" name="resellerPhoneEmail" id="resellerPhoneEmail" class="form-control">
                         </div>
                     </div>
-    
+
                     <div class="row">
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="endUser" class="form-label">End User:</label>
@@ -200,14 +200,14 @@
                     </div>
                 </div>
             </div>
-    
+
             <div class="row mt-3">
                 <div class="col-md-4">
                     <label for="implementationSupportingDocument" class="form-label">Attach Supporting Documents Here:</label>
                     <input class="form-control" type="file" name="implementationSupportingDocument" id="implementationSupportingDocument" multiple>
                 </div>
             </div>
-    
+
             <div class="row mt-3 cancel justify-content-center d-flex gap-2">
                 <a class="btn btn-danger" style="width: fit-content" type="button" href="{{route('tab-isupport-service.implementation.index')}}">Cancel</a>
                 <button class="btn btn-primary" style="width: fit-content" id="save" type="submit">Submit form</button>
