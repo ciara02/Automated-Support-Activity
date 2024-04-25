@@ -246,6 +246,20 @@ class ISupportController extends Controller
                 'projectAmountGross'=> 'required',
                 'perMondayCost'=> 'nullable',
                 'projectAmountNet'=> 'nullable',
+                'poNumber'=> 'required',
+                'soNumber'=> 'required',
+                'ftNumber'=> 'required',
+                'specialInstruction'=> 'nullable',
+                'resellers'=> 'nullable',
+                'resellers_Contact'=> 'nullable',
+                'resellerPhoneEmail'=> 'nullable',
+                'endUser'=> 'nullable',
+                'endUserContactNumber'=> 'nullable',
+                'endUserPhoneEmail'=> 'nullable',
+                'endUserLocation'=> 'nullable',
+                'status'=> 'nullable',
+                'email'=> 'nullable',
+
 
             ]);
             $businessUnitValue= $request->input('businessUnit');
@@ -270,6 +284,19 @@ class ISupportController extends Controller
             $tbl_project->proj_amount = $validatedData['projectAmountGross'];
             $tbl_project->manday_cost = $validatedData['perMondayCost'] ?? null;
             $tbl_project->project_net = $validatedData['projectAmountNet'] ?? null;            
+            $tbl_project->po_number = $validatedData['poNumber'] ?? null;                
+            $tbl_project->so_number = $validatedData['soNumber'] ?? null;                
+            $tbl_project->ft_number = $validatedData['ftNumber'] ?? null;            
+            $tbl_project->special_instruction = $validatedData['specialInstruction'] ?? null;            
+            $tbl_project->reseller = $validatedData['resellers'] ?? null;            
+            $tbl_project->rs_contact = $validatedData['resellers_Contact'] ?? null;            
+            $tbl_project->rs_email = $validatedData['resellerPhoneEmail'] ?? null;            
+            $tbl_project->endUser = $validatedData['endUser'] ?? null;            
+            $tbl_project->eu_contact = $validatedData['endUserContactNumber'] ?? null;            
+            $tbl_project->eu_email = $validatedData['endUserPhoneEmail'] ?? null;            
+            $tbl_project->eu_location = $validatedData['endUserLocation'] ?? null;            
+            $tbl_project->status = $validatedData['status'] ?? null;            
+            $tbl_project->creator_email = $validatedData['email'] ?? null;            
             
 
             // dd($cashAdvance);
