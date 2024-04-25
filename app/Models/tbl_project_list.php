@@ -24,7 +24,13 @@ class tbl_project_list extends Model
         'product_line',
         'inv',
         'mbs',
-        'original_receipt'
+        'original_receipt',
+        'manday',
+        'manday_cost',
+        'project_net',
+        'proj_amount',
+        'proj_type_id'
+
     ];
     
     use HasFactory;

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\tbl_business_unit;
+use App\Models\tbl_cashAdvance;
 use App\Services\ProjectQuery;
 use Illuminate\Http\Request;
 use App\Models\tbl_engineers;
@@ -236,26 +237,46 @@ class ISupportController extends Controller
                 'createdBy_Input'=> 'nullable',
                 'projectManager'=> 'required',
                 'businessUnit'=> 'nullable',
-                'productLine'=> 'nullable',
+                'iSupport_product_input'=> 'nullable',
+                'projectType'=> 'nullable',
                 'or'=> 'nullable',
                 'inv'=> 'nullable',
                 'mbs'=> 'nullable',
+                'projectMandays'=> 'required',
+                'projectAmountGross'=> 'required',
+                'perMondayCost'=> 'nullable',
+                'projectAmountNet'=> 'nullable',
 
             ]);
             $businessUnitValue= $request->input('businessUnit');
+            $cashAdvance= $request->input('cashAdvance');
+
+
             $tbl_project = new tbl_project_list();
             $tbl_project->proj_code =  $validatedData['projectCode'];
-            $tbl_project->proj_startDate = isset($validatedData['projectPeriodFrom']) ? $validatedData['projectPeriodFrom'] : null;
-            $tbl_project->proj_endDate = isset($validatedData['projectPeriodTo']) ? $validatedData['projectPeriodTo'] : null;
+            $tbl_project->proj_startDate = $validatedData['projectPeriodFrom'] ?? null;
+            $tbl_project->proj_endDate = $validatedData['projectPeriodTo'] ?? null;            
             $tbl_project->proj_name =  $validatedData['projectName'];
             $tbl_project->service_category =  $validatedData['serviceCategory'];
             $tbl_project->created_by = $validatedData['createdBy_Input'];
             $tbl_project->PM = $validatedData['projectManager'];
-            $tbl_project->business_unit = $validatedData['businessUnit'];
-            $tbl_project->product_line = $validatedData['productLine'];
-            $tbl_project->original_receipt = $validatedData['or'];
-            $tbl_project->inv = $validatedData['inv'];
-            $tbl_project->mbs = $validatedData['mbs'];
+            $tbl_project->business_unit = $validatedData['businessUnit'] ?? null;
+            $tbl_project->product_line = $validatedData['iSupport_product_input'] ?? null;            
+            $tbl_project->proj_type_id = $validatedData['projectType'] ?? null;            
+            $tbl_project->original_receipt = $validatedData['or'] ?? null;
+            $tbl_project->inv = $validatedData['inv'] ?? null;
+            $tbl_project->mbs = $validatedData['mbs'] ?? null;            
+            $tbl_project->manday = $validatedData['projectMandays'];
+            $tbl_project->proj_amount = $validatedData['projectAmountGross'];
+            $tbl_project->manday_cost = $validatedData['perMondayCost'] ?? null;
+            $tbl_project->project_net = $validatedData['projectAmountNet'] ?? null;            
+
+            if ($cashAdvance) {
+                $prod_engineer = new tbl_cashAdvance();
+                $prod_engineer->project_id = $tbl_project->id; // Set the foreign key to the id of the newly created activity report
+                $prod_engineer->cash_advance = $cashAdvance; // Assuming you have a field to store the engineer's id or name
+                $prod_engineer->save();
+            }
 
             // dd($request->all());
             $tbl_project->save();

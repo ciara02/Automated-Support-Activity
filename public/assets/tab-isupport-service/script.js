@@ -193,7 +193,22 @@ $(document).ready(function () {
             }
         }
     });
+
+    $('#productLine').on('change', function() {
+    updateProductLine();
+    });
+
+    //for passing data of productline and productCode
+    function updateProductLine() {
+    var selectedProductLines = $('#productLine').select2('data');
+    var productLineDescriptions = selectedProductLines.map(function(productLine) {
+        return productLine.text; // Retrieve the description instead of the value
+    }).join(', ');
+    $('#iSupport_product').val(productLineDescriptions);
+    }
 });
+
+
 
 
 $(document).ready(function() {
