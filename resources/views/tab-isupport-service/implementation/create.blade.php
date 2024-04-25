@@ -12,7 +12,10 @@
                 <div class="card-header">
                     Add Project/Opportunity
                 </div>
-    
+
+                <input type="hidden" id="status" name="status" value="On Going">
+                <input type="hidden" id="email" name="email" value="{{ Auth::user()->email }}">
+
                 <div class="card-body">
                     <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
                         <div class="col-md-4 d-flex align-items-center gap-2 ">
@@ -164,7 +167,7 @@
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="resellers Contact" class="form-label">Resellers Contact:</label>
-                            <input type="text" name="resellers Contact" id="resellers Contact" class="form-control">
+                            <input type="text" name="resellers_Contact" id="resellers Contact" class="form-control">
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="resellerPhoneEmail" class="form-label">Phone/Email:</label>

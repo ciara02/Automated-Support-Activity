@@ -29,7 +29,19 @@ class tbl_project_list extends Model
         'manday_cost',
         'project_net',
         'proj_amount',
-        'proj_type_id'
+        'po_number',
+        'so_number',
+        'ft_number',
+        'special_instruction',
+        'reseller',
+        'rs_contact',
+        'rs_email',
+        'endUser',
+        'eu_contact',
+        'eu_email',
+        'eu_location',
+        'status',
+        'creator_email'
 
     ];
     
