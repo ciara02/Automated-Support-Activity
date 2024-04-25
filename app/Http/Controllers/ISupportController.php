@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\tbl_business_unit;
 use App\Services\ProjectQuery;
 use Illuminate\Http\Request;
 use App\Models\tbl_engineers;
@@ -234,8 +235,10 @@ class ISupportController extends Controller
                 'serviceCategory'=> 'required',
                 'createdBy_Input'=> 'nullable',
                 'projectManager'=> 'required',
-                
+                'businessUnit'=> 'nullable',
+
             ]);
+            $businessUnitValue= $request->input('businessUnit');
             $tbl_project = new tbl_project_list();
             $tbl_project->proj_code =  $validatedData['projectCode'];
             $tbl_project->proj_startDate = isset($validatedData['projectPeriodFrom']) ? $validatedData['projectPeriodFrom'] : null;
@@ -244,10 +247,11 @@ class ISupportController extends Controller
             $tbl_project->service_category =  $validatedData['serviceCategory'];
             $tbl_project->created_by = $validatedData['createdBy_Input'];
             $tbl_project->PM = $validatedData['projectManager'];
+            $tbl_project->business_unit = $validatedData['businessUnit'];
 
             // dd($request->all());
             $tbl_project->save();
-
+           
             return redirect()->route('tab-isupport-service.implementation.index');
         } catch (ValidationException $e) {
             // Handle validation errors
