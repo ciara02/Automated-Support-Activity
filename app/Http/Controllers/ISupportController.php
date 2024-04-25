@@ -270,16 +270,25 @@ class ISupportController extends Controller
             $tbl_project->proj_amount = $validatedData['projectAmountGross'];
             $tbl_project->manday_cost = $validatedData['perMondayCost'] ?? null;
             $tbl_project->project_net = $validatedData['projectAmountNet'] ?? null;            
+            
+
+            // dd($cashAdvance);
+            $tbl_project->save();
 
             if ($cashAdvance) {
-                $prod_engineer = new tbl_cashAdvance();
-                $prod_engineer->project_id = $tbl_project->id; // Set the foreign key to the id of the newly created activity report
-                $prod_engineer->cash_advance = $cashAdvance; // Assuming you have a field to store the engineer's id or name
-                $prod_engineer->save();
+                $cashValue = new tbl_cashAdvance();
+                $cashValue->project_id = $tbl_project->id;
+                $cashValue->cash_advance = $cashAdvance;
+                
+                // Attempt to save the record
+                if ($cashValue->save()) {
+                    // Record saved successfully
+                    echo "Record saved successfully!";
+                } else {
+                    // Error occurred while saving the record
+                    echo "Error: " . $cashValue->getError();
+                }
             }
-
-            // dd($request->all());
-            $tbl_project->save();
            
             return redirect()->route('tab-isupport-service.implementation.index');
         } catch (ValidationException $e) {
