@@ -25,13 +25,13 @@
             <div class="row justify-content-center align-items-center">
                 <div class="col-md-2 d-flex p-2 align-items-center">
                     <label class="pe-2"><b>From</b></label>
-                    <input type="date" class="form-control" name="dateFrom" id="datepicker"
+                    <input type="date" class="form-control" name="dateFrom" id="dateFrom"
                         value="{{ request('dateFrom') }}" />
                 </div>
 
                 <div class="col-md-2 d-flex p-2 align-items-center">
                     <label class="pe-2"><b>To</b></label>
-                    <input type="date" class="form-control" name="dateTo" id="datepicker"
+                    <input type="date" class="form-control" name="dateTo" id="dateTo"
                         value="{{ request('dateTo') }}" />
                 </div>
 
@@ -40,7 +40,7 @@
                 </div> 
         
                 <div class="col-1 p-2">
-                    <input type="submit" value="Filter" name="search" class="btn btn-primary" />
+                    <input type="submit" value="Filter" name="search" id="filter_button" class="btn btn-primary" />
                 </div>
             </div>
         </form>

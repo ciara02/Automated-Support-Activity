@@ -1,3 +1,40 @@
+$(document).ready(function() {
+    // Function to disable dateFrom if StartDate is empty
+    function disableDateTo() {
+        var startDate = $("#startDate").val();
+        if (startDate === "") {
+            $("#endDate").prop("disabled", true);
+            $("#endDate").val("");
+        } else {
+            $("#endDate").prop("disabled", false);
+        }
+    }
+    // Call the function initially
+    disableDateTo();
+
+    // Event listener for changes in StartDate
+    $("#startDate").change(function() {
+        disableDateTo();
+    });
+
+    // Event listener for changes in EndDate
+    $("#endDate").change(function() {
+        // Date Restriction
+        var dateFrom = new Date($("#startDate").val());
+        var dateTo = new Date($("#endDate").val());
+
+        // Check if dateFrom is greater than dateTo
+        if (dateFrom > dateTo) {
+           
+            alert("End date cannot be earlier than start date.");
+  
+            $("#endDate").val("");
+        }
+    });
+});
+
+
+
 document.addEventListener('DOMContentLoaded', function() {
     // Attach an event listener to the Filter button
     document.getElementById('filterContainer').addEventListener('click', function() {
@@ -5,6 +42,18 @@ document.addEventListener('DOMContentLoaded', function() {
         var startDate = document.getElementById('startDate').value;
         var endDate = document.getElementById('endDate').value;
         var engineerName = document.getElementById('engineername').value;
+
+        
+        if (startDate === '' && endDate === '' && engineerName === '') {
+            alert('Please provide Start Date, End Date, or Engineer Name');
+            return; // Stop further execution
+        } else if (startDate !== '' && endDate === '') {
+            alert('Please provide End Date');
+            return; // Stop further execution
+        } else if (startDate === '' && endDate !== '') {
+            alert('Please provide Start Date');
+            return; // Stop further execution
+        }
 
            // Function to restore input values
         function restoreInputValues() {
