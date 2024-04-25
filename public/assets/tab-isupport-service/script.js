@@ -344,3 +344,174 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });   
 });
+document.addEventListener('DOMContentLoaded', function() {
+    var submitBtn = document.getElementById('save');
+    
+    submitBtn.addEventListener('click', function(event) {
+        event.preventDefault();
+        
+        // Reset all indicators before validation
+        resetIndicators();
+
+        var projCodeSelect = document.getElementById('projectCode');
+        if (!projCodeSelect.value) {
+            alert('Please select a Project Code.');
+            scrollToElement(projCodeSelect);
+            addIndicator(projCodeSelect);
+            return;
+        }
+
+        var projectNameSelect = document.getElementById('projectName');
+        if (!projectNameSelect.value) {
+            alert('Please fill out the Project Name field.');
+            scrollToElement(projectNameSelect);
+            addIndicator(projectNameSelect);
+            return;
+        }
+
+        var serviceCategory = document.getElementById('serviceCategory');
+        if (!serviceCategory.value) {
+            alert('Please select a Service Category.');
+            scrollToElement(serviceCategory);
+            addIndicator(serviceCategory);
+            return;
+        }
+
+        var projectManager = document.getElementById('projectManager');
+        if (!projectManager.value) {
+            alert('Please select a Project Manager.');
+            scrollToElement(projectManager);
+            addIndicator(projectManager);
+            return;
+        }
+
+        var projectMandays = document.getElementById('projectMandays');
+        if (!projectMandays.value) {
+            alert('Please fill out the Project Manday/s field.');
+            scrollToElement(projectMandays);
+            addIndicator(projectMandays);
+            return;
+        }
+        
+        var poNumber = document.getElementById('poNumber');
+        if (!poNumber.value) {
+            alert('Please fill out the PO # field.');
+            scrollToElement(poNumber);
+            addIndicator(poNumber);
+            return;
+        }
+
+        var soNumber = document.getElementById('soNumber');
+        if (!soNumber.value) {
+            alert('Please fill out the SO # field.');
+            scrollToElement(soNumber);
+            addIndicator(soNumber);
+            return;
+        }
+        // If all fields are valid, allow form submission
+        document.getElementById('projectCreate').submit();
+    });
+    
+    function scrollToElement(element) {
+        // Calculate the offset of the element relative to the viewport
+        var elementRect = element.getBoundingClientRect();
+        var absoluteElementTop = elementRect.top + window.pageYOffset;
+        
+        // Calculate the amount of scrolling needed to bring the element into view
+        var middle = absoluteElementTop - (window.innerHeight / 2);
+        
+        // Scroll to the calculated position with smooth animation
+        window.scrollTo({
+            top: middle,
+            behavior: 'smooth'
+        });
+    }
+
+    // Function to add the indicator to the input element
+    function addIndicator(inputElement) {
+        inputElement.style.border = '1px solid #e54141';
+        inputElement.style.padding = '4px'; // Adjust the padding as needed
+        inputElement.style.boxShadow = '0 0 3px red'; // Glow effect, adjust as needed
+        // Check if the input element is a select element
+        if (inputElement.tagName.toLowerCase() === 'select') {
+            // Add red border, padding, and glow effect to the select element
+            inputElement.style.border = '1px solid #e54141'; // Example border color for select
+            inputElement.style.padding = '6px'; // Example padding for select
+            inputElement.style.boxShadow = '0 0 2px red'; // Example glow effect for select
+
+            // Add styles to the Select2 dropdown
+            var select2Container = $(inputElement).siblings('.select2-container');
+            select2Container.find('.select2-selection').css({
+                'border': '1px solid #e54141', // Example border color for Select2 dropdown
+                'padding': '7px', // Example padding for Select2 dropdown
+                'box-shadow': '0 0 2px red' // Example glow effect for Select2 dropdown
+            });
+        }
+    }
+
+    // Function to remove the indicator from the input element
+    function removeIndicator(inputElement) {
+        // Remove the border, padding, and glow effect from the input field
+        inputElement.style.border = '';
+        inputElement.style.padding = '';
+        inputElement.style.boxShadow = '';
+
+        // Check if the input element is a select element
+        if (inputElement.tagName.toLowerCase() === 'select') {
+            // Remove styles from the Select2 dropdown
+            var select2Container = $(inputElement).siblings('.select2-container');
+            select2Container.find('.select2-selection').css({
+                'border': '', // Reset border
+                'padding': '', // Reset padding
+                'box-shadow': '' // Reset glow effect
+            });
+        }
+    }
+  
+    $('#projectCode, #projectManager').on('select2:select select2:unselect', function() {
+        var selectedOptions = $(this).val();
+        if (selectedOptions !== null && selectedOptions.length > 0) {
+            // If options are selected, remove the indicator
+            removeIndicator(this);
+        } else {
+            // If no options are selected or the input is null, add the indicator
+            addIndicator(this);
+        }
+    });
+
+    // Get all form inputs (including Select2 elements)
+    var formInputs = document.querySelectorAll('input, select');
+
+    // Iterate over each input element
+    formInputs.forEach(function(input) {
+        // For regular input elements, listen for the input event
+        input.addEventListener('input', function() {
+            // Check if the value is not empty
+            if (input.value.trim() !== '') {
+                // If the field is not empty, remove the indicator
+                removeIndicator(input);
+            }
+        });
+    });
+
+    // Function to reset all indicators
+    function resetIndicators() {
+        var inputs = document.querySelectorAll('input, select');
+        inputs.forEach(function(input) {
+            input.style.border = '';
+            input.style.padding = '';
+            input.style.boxShadow = '';
+
+            // Check if the input element is a select element
+            if (input.tagName.toLowerCase() === 'select') {
+                // Remove styles from the Select2 dropdown
+                var select2Container = $(input).siblings('.select2-container');
+                select2Container.find('.select2-selection').css({
+                    'border': '', // Reset border
+                    'padding': '', // Reset padding
+                    'box-shadow': '' // Reset glow effect
+                });
+            }
+        });
+    }
+});

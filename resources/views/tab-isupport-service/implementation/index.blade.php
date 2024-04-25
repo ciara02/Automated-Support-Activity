@@ -13,6 +13,15 @@
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
 
+    <div class="mx-auto mt-3" style="width:90%">   
+        @if (session()->has('success'))
+        <div class="alert alert-success alert-dismissible">
+            {{ session()->get('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        @endif
+        </div>
+
     <div class="allbody">
         <p class="title">Implementation</p>
 
@@ -90,6 +99,17 @@
             </tbody>
         </table>
     </div>
+
+    @if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+    @endif
+    
 
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
