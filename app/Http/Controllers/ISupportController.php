@@ -259,11 +259,13 @@ class ISupportController extends Controller
                 'endUserLocation'=> 'nullable',
                 'status'=> 'nullable',
                 'email'=> 'nullable',
+                'pm_email'=> 'nullable',
 
 
             ]);
             $businessUnitValue= $request->input('businessUnit');
             $cashAdvance= $request->input('cashAdvance');
+            $pm_email= $request->input('pm_email');
 
 
             $tbl_project = new tbl_project_list();
@@ -297,9 +299,10 @@ class ISupportController extends Controller
             $tbl_project->eu_location = $validatedData['endUserLocation'] ?? null;            
             $tbl_project->status = $validatedData['status'] ?? null;            
             $tbl_project->creator_email = $validatedData['email'] ?? null;            
+            $tbl_project->pm_email = $validatedData['pm_email'] ?? null;            
             
 
-            // dd($cashAdvance);
+            // dd($pm_email);
             $tbl_project->save();
 
             if ($cashAdvance) {

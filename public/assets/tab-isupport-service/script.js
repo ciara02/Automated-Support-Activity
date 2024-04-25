@@ -76,7 +76,8 @@ $(document).ready(function () {
                     results: $.map(data, function (item) { 
                         return {
                             id: item.engineer, // Use the engineer's name as the id
-                            text: item.engineer // And display text
+                            text: item.engineer, // And display text
+                            email: item.email // Add the engineer's email
                         };
                     }).sort(function(a, b) {
                         // Compare the engineer names (text) to sort them alphabetically
@@ -84,9 +85,26 @@ $(document).ready(function () {
                     })
                 };
             }
+        },
+        templateResult: function(data) {
+            if (!data.email) {
+                return data.text;
+            }
+            return $('<span>' + data.text + ' (' + data.email + ')</span>');
+        },
+        escapeMarkup: function(markup) {
+            return markup;
         }
     });
-  });
+
+    // Event listener for changes in the selected project manager
+    $('#projectManager').on('select2:select', function (e) {
+        var selectedManager = e.params.data;
+        $('#pm_email').val(selectedManager.email); // Set the value of the hidden input to the selected manager's email
+    });
+});
+
+
 
   $(document).ready(function () {
     $('#projectCode').select2({
