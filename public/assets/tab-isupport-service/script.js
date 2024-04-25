@@ -232,8 +232,9 @@ $(document).ready(function() {
         var pCash = parseInt($('#cashAdvance').val()) || 0;
 
         var pNet = pGross - pCash;
-        // var pMcost = (pMandays !== 0) ? Math.round(pNet / pMandays) : 0;
-        var pMcost =pNet/pMandays;
+        
+        // Check if pMandays is not zero before performing the division
+        var pMcost = (pMandays !== 0) ? pNet / pMandays : 0;
 
         // Update the corresponding input fields with the calculated values
         $('#projectAmountNet').val(pNet);
