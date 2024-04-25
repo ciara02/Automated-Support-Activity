@@ -367,6 +367,7 @@
                     <button type="button" id="editbutton" class="btn btn-primary">Edit</button>
                     <button type="button" id="forwardButton" class="btn btn-warning">Forward</button>
                     <button type="button" id="cloneButton" class="btn btn-info">Clone</button>
+                    <button type="button" id="saveCloneButton" class="btn btn-success">Save Clone</button>
 
                     <button type="button" id="saveButton" class="btn btn-success">Save</button>
                     <button type="button" id="cancelButton" class="btn btn-danger">Cancel</button>

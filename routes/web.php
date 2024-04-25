@@ -12,6 +12,7 @@ use App\Http\Controllers\CertificationController;
 use App\Http\Controllers\MandaysController;
 use App\Http\Controllers\ExperienceCenterController;
 use App\Http\Controllers\LDAPController;
+use App\Http\Controllers\EditandCloneController;
 
 //Log Out
 Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout');
@@ -41,6 +42,8 @@ Route::get('/tab-activity/create-activity/getEngineers', [ActivityController::cl
 Route::get('/tab-activity/create-activity/getTime', [ActivityController::class, 'getTime']);
 Route::get('/tab-activity/index/getProjName', [ActivityController::class, 'getProjName']);
 Route::get('tab-activity/print', [ActivityController::class, 'print']);
+
+Route::get('/tab-activity/index/getcloneReference', [EditandCloneController::class, 'getReferenceforCloning']);
 
 // Activity Quick Add Activity Type Modal
 Route::get('/getQuickActivityTypes/{category}', [ActivityController::class, 'getQuickActivityTypes']);

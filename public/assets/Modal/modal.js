@@ -1,3 +1,15 @@
+var originalReferenceNumber;
+
+// Store the original reference number when the modal is opened
+$('#exampleModal').on('show.bs.modal', function () {
+    originalReferenceNumber = $('#reference_no .reference_no').text();
+});
+
+$('#exampleModal').on('hidden.bs.modal', function () {
+    $('#reference_no .reference_no').text(originalReferenceNumber);
+});
+
+
 ////////////////////////// Participant and Position Cloning //////////////////////////////////
 $(document).ready(function () {
     $(".card-body").on("click", ".add-new-field", function () {
@@ -167,12 +179,20 @@ $(document).ready(function () {
             // Show save and cancel buttons
             $('#saveButton, #cancelButton').show();
             // Hide forward and clone buttons
-            $('#forwardButton, #cloneButton, #editbutton').hide();
+            $('#forwardButton, #cloneButton, #editbutton, #saveCloneButton').hide();
         } else {
             // Show forward and clone buttons
             $('#forwardButton, #cloneButton, #editbutton').show();
             // Hide save and cancel buttons
-            $('#saveButton, #cancelButton').hide();
+            $('#saveButton, #cancelButton, #saveCloneButton').hide();
+        }
+    }
+
+    function cloneButton(cloneMode) {
+        if (cloneMode) {
+            $('#forwardButton, #cloneButton, #editbutton, #saveButton ').hide();
+            // Show save Clone Button
+            $('#saveCloneButton, #cancelButton').show();
         }
     }
 
@@ -191,8 +211,37 @@ $(document).ready(function () {
 
         // Toggle the disabled attribute of input fields
         toggleInputs(false); // Enable inputs
-        // Toggle visibility of buttons
+
         toggleButtons(true); // Show save and cancel buttons
+
+    });
+
+
+    // Edit button click event
+    $('#cloneButton').click(function () {
+        // Toggle the disabled attribute of input fields
+        toggleInputs(false); // Enable inputs
+        cloneButton(true); // Show clone, save and cancel buttons
+
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+
+        // Send AJAX request to the controller
+        $.ajax({
+            url: '/tab-activity/index/getcloneReference',  // update this URL as per your route
+            type: 'GET',
+            success: function (response) {
+                console.log('Response from server:', response);
+                $('#reference_no .reference_no').text(response);
+            },
+            error: function (xhr, status, error) {
+
+                console.error('AJAX error:', status, error);
+            }
+        });
 
     });
 
@@ -206,14 +255,19 @@ $(document).ready(function () {
 
     // Cancel button click event
     $('#cancelButton').click(function () {
-        // Reset form fields or perform any necessary actions to cancel editing
-        // After canceling, you may want to disable input fields and hide save and cancel buttons
+
         toggleInputs(true); // Disable inputs
         toggleButtons(false); // Show forward and clone buttons
+
+   // Revert back to the original reference number
+    $('#reference_no .reference_no').text(originalReferenceNumber);
     });
 
 
 });
+
+
+
 
 
 
