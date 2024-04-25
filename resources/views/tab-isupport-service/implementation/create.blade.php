@@ -1,12 +1,12 @@
 @extends('layouts.base')
 @section('content')
     <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">
-  
+
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <div class="container">
         <p class="title">Implementation</p>
 
-        <form id="" method="POST" action="{{ route('tab-isupport-service.implementation.store') }}" enctype="multipart/form-data">
+        <form id="projectCreate" method="POST" action="{{ route('tab-isupport-service.implementation.store') }}" enctype="multipart/form-data">
             @csrf
             <div class="card">
                 <div class="card-header">
@@ -22,7 +22,7 @@
                         <div class="col-md-4 d-flex align-items-center gap-2 ">
                             <label for="projectCode" class="form-label">Project Code:</label>
                             <select class="form-select" name="projectCode" id="projectCode" class="form-control" required>
-                                <option disabled selected>--Select Project Code--</option>
+                                <option disabled selected value="">--Select Project Code--</option>
                             </select>
                         </div>
                         
@@ -45,12 +45,12 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="productTypes" class="form-label">Project Name:</label>
-                            <input type="text" name="projectName" id="projectName" class="form-control" aria-describedby="projectName" required>
+                            <input type="text" name="projectName" id="projectName" class="form-control" aria-describedby="projectName"  value="" required>
                         </div>
                         
                         <div class="col-md-4 d-flex align-items-center gap-1">
                             <label for="serviceCategory" class="form-label col-md-3">Service Category:</label>
-                            <select class="form-select" name="serviceCategory" id="serviceCategory"  aria-describedby="serviceCategory" required >
+                            <select class="form-select" name="serviceCategory" id="serviceCategory"  aria-describedby="serviceCategory" value="" required >
                                 <option disabled selected>--Select Service Category--</option>
                                 <option value="Bundled">Bundled</option>
                                 <option value="Direct to iSupport">Direct to iSupport</option>
@@ -79,7 +79,7 @@
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="projectType" class="form-label">Project Types:</label>
                             <select class="form-select" name="projectType" id="projectType" aria-describedby="projectType" >
-                                <option disabled selected>--Select Project Type--</option>
+                                <option disabled selected value="">--Select Project Type--</option>
                                 <option value="1">Implementation</option>
                                 <option value="2">Maintenance Agreement</option>
                             </select>
@@ -91,7 +91,7 @@
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="businessUnit" class="form-label">Business Unit:</label>
                             <select name="businessUnit" id="businessUnit" class="form-select">
-                                <option disabled selected>--Select Business Unit Category--</option>
+                                <option disabled selected value="">--Select Business Unit Category--</option>
                             </select>
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
@@ -128,7 +128,7 @@
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="poNumber" class="form-label">PO #:</label>
-                            <input type="text" name="poNumber" id="poNumber" class="form-control" placeholder="Input PO number" required>
+                            <input type="text" name="poNumber" id="poNumber" class="form-control" value="" placeholder="Input PO number" required>
                         </div>
     
                         <div class="col-md-4 d-flex align-items-center gap-2">
@@ -141,7 +141,7 @@
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="soNumber" class="form-label">SO #:</label>
-                            <input type="text" name="soNumber" id="soNumber" class="form-control" placeholder="Input SO number" required>
+                            <input type="text" name="soNumber" id="soNumber" class="form-control" value="" placeholder="Input SO number" required>
                         </div>
     
                         <div class="col-md-4 d-flex align-items-center gap-2">
@@ -225,6 +225,8 @@
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
     <script src="{{ asset('assets/tab-isupport-service/script.js') }}"></script>
 @endsection

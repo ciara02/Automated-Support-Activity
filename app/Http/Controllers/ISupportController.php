@@ -375,7 +375,8 @@ class ISupportController extends Controller
                  // return redirect()->back()->with('error', 'No file uploaded.');
              }
            
-            return redirect()->route('tab-isupport-service.implementation.index');
+             return redirect()->route('tab-isupport-service.implementation.index')->with('success', 'New Project created successfully');
+
         } catch (ValidationException $e) {
             // Handle validation errors
             dd($e->getMessage());
