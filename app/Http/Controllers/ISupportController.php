@@ -382,4 +382,9 @@ class ISupportController extends Controller
             dd($e->getMessage());
         }
     }
+
+    public function projectSignOffModal()
+    {
+        return view('tab-isupport-service.project-sign-off.project-signoff-modal');
+    }
 }
