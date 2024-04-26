@@ -4,7 +4,7 @@
       <div class="modal-content">
         <div class="modal-header">
                 <div><img src="{{ asset('assets/img/official-logo.png') }}" class="vst-logo ">
-                    <p class="status" id="statusVal" style="margin-left:10px;margin-top:10px;">Status:</p>
+                    <p class="status" id="statusVal" style="margin-left:10px;margin-top:10px;">Status: <span id="statusText"></span> </p>
                 </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
