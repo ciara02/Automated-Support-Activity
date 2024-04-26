@@ -1,5 +1,5 @@
 <!-- Display Modal -->
-<div class="modal fade" id="porjectSignOffModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="porjectSignOffModalLabel" aria-hidden="true">
+<div class="modal fade" id="projectSignOffModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="porjectSignOffModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-content">
         <div class="modal-header">
