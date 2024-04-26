@@ -36,7 +36,7 @@
                 </div>
 
                 <div class="col-md-2 p-2">
-                    <select class="form-control" id="engineers" name="engineers[]"></select>
+                    <select class="form-control" id="engineer" name="engineer[]"></select>
                 </div> 
         
                 <div class="col-1 p-2">
