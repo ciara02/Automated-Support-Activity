@@ -39,7 +39,7 @@
             </div>
 
             <div class="col-6 col-md-4 mb-3 mt-3">
-                <div class="dropdown proj_type_dropdown"> <!-- Add the class proj_type_dropdown -->
+                <div class="dropdown proj_type_dropdown"> 
                     <label for="projectTypeDropdown">Project Type:</label>
                     <select class="form-control" id="projtype_button" disabled data-bs-toggle="dropdown" 
                         aria-haspopup="true" aria-expanded="false" name="projectType_Dropdown_Input">

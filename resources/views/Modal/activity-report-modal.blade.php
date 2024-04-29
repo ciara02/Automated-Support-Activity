@@ -5,14 +5,85 @@
             <div class="modal-header">
                 <h1 class="modal-title fs-5" id="exampleModal">Activity Report</h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+            </div>
+
+            <div class="modal-header">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-6 col-md-4 mb-3 mt-3">
+                            <div class="dropdown">
+                                <label for="reportDropdown1">Report:</label>
+                                <select class="form-control act_dropdrown" id="reportDropdown1"
+                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                    name="report_Dropdown_Input" required>
+                                    <option class="" value="" selected>--Select Report--</option>
+                                    <option value="Support Request" class="SupportRequest">Support Request</option>
+                                    <option value="iSupport Services" class="iSupportServices">iSupport Services</option>
+                                    <option value="Client Calls" class="Client Calls">Client Calls</option>
+                                    <option value="Internal Enablement" class="InternalEnablement">Internal Enablement</option>
+                                    <option value="Partner Enablement/Recruitment" class="PartnerEnablement/Recruitment">Partner Enablement/Recruitment</option>
+                                    <option value="Supporting Activity" class="SupportingActivity">Supporting Activity</option>
+                                    <option value="Skills Development" class="SkillsDevelopment">Skills Development</option>
+                                    <option value="Others" class="Others">Others</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-4 mb-3 mt-3">
+                            <div class="dropdown proj_type_dropdown">
+                                <label for="projectTypeDropdown">Project Type:</label>
+                                <select class="form-control" id="projtype_button1" disabled data-bs-toggle="dropdown"
+                                    aria-haspopup="true" aria-expanded="false" name="projectType_Dropdown_Input">
+                                    <option value="" selected>--Select Project Type--</option>
+                                    <option value="Implementation" class="Implementation">Implementation</option>
+                                    <option value="Maintenance Agreement" class="Maintenance Agreement">Maintenance Agreement</option>
+                                </select>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-6 col-md-4 mb-3">
+                            <div class="dropdown">
+                                <label for="statusDropdown">Status:</label>
+                                <select class="form-control act_dropdrown" id="statusDropdown1"
+                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                    name="status_Dropdown_Input" required>
+                                    <option value="" selected>--Select Status--</option>
+                                    <option value="Pending" class="pending">Pending</option>
+                                    <option value="Cancelled" class="cancelled">Cancelled</option>
+                                    <option value="Activity Report being created" class="creating">Activity Report being created</option>
+                                    <option value="Completed" class="completed">Completed</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="col-6 col-md-4 mb-3">
+                            <div class="dropdown">
+                                <label for="projectNameDropdown">Project Name:</label>
+                                <select class="form-control custom-drop-down" id="myDropdown1" disabled
+                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <option value="" selected>--Select Project Name--</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+
+                    </div>
+                </div>
             </div>
 
             <div class="Reports">
-                <p class="report" id="report_category">Report: <span class="report"></span></p>
-                <p class="status" id="report_status">Status: <span class="status"></span></p>
-                <p class="proj_name" id="project">Project Name: <span class="proj_name"></span></p>
-                <p class="proj_type" id="project_type">Project Type: <span class="proj_type"></span></p>
-                <p class="reference_no" id="reference_no">Reference No: <span class="reference_no"></span></p>
+                <p class="report" id="report_category">Report: <span class="report" name = "report"></span></p>
+                <p class="status" id="report_status">Status: <span class="status" name = "status"></span></p>
+                <p class="proj_name" id="project">Project Name: <span class="proj_name" name = "project_name"></span>
+                </p>
+                <p class="proj_type" id="project_type">Project Type: <span class="proj_type"
+                        name = "project_type"></span></p>
+                <p class="reference_no" id="reference_no">Reference No: <span class="reference_no"
+                        name = "reference_number"></span></p>
             </div>
 
             <div class="modal-body">
@@ -25,7 +96,7 @@
                             <div class="col-md-12 align-items-center mb-2" class="activityForm" style="">
                                 <label for="Activity_details" class="form-label ">Activity:</label>
                                 <input type="text" class="form-control" class="Activity_details"
-                                    id="Activity_details" value="" required>
+                                    id="Activity_details" value="" name="activity" required>
                             </div>
                         </div>
                     </div>
@@ -40,19 +111,19 @@
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="act_details_requester" class="form-label">Requester:</label>
                                 <input type="text" class="form-control" id="act_details_requester" value=""
-                                 required readonly>
+                                    name = "requester" required readonly>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="engineers_modal" class="form-label">Product Engineers Only:</label>
-                                <select class="form-control" id="engineers_modal" name="engineers_modal" multiple="multiple"
-                                    required></select>
+                                <select class="form-control" id="engineers_modal" name="engineers_modal"
+                                    multiple="multiple" required></select>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="Date_Filed" class="form-label">Date Filed:</label>
-                                <input type="text" class="form-control" id="Date_Filed"
-                                    value="" required readonly>
+                                <input type="text" class="form-control" id="Date_Filed" value="" required
+                                    readonly>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
@@ -148,8 +219,8 @@
                         <div class="row">
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="act_date" class="form-label">Activity Date:</label>
-                                <input type="text" class="form-control" id="act_date" value="" readonly
-                                    required>
+                                <input type="text" class="form-control" id="act_date" value=""
+                                    name="activity_date" readonly required>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
@@ -174,7 +245,8 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                                 <label for="time_expected" class="form-label">Time Expected From Client:</label>
-                                <select class="form-control get_time_expected" id="time_expected" name="time_expected" required> </select>
+                                <select class="form-control get_time_expected" id="time_expected"
+                                    name="time_expected" required> </select>
                                 </select>
                                 <!-- Options will be dynamically populated -->
                             </div>
@@ -197,8 +269,8 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                                 <label for="engineers_modal_two" class="form-label">Engineer:</label>
-                                <select class="form-control" id="engineers_modal_two" name="engineers_modal_two" multiple="multiple"
-                                    required></select>
+                                <select class="form-control" id="engineers_modal_two" name="engineers_modal_two"
+                                    multiple="multiple" required></select>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
@@ -208,7 +280,8 @@
 
                             <div class="col-md-12 d-flex align-items-center gap-2 mt-2">
                                 <label for="exampleFormControlTextarea1"> Send Copy To:</label>
-                                <textarea class="form-control" id="exampleFormControlTextarea1"  placeholder="Enter email addresses separated by comma, for internal and external contacts" rows="3"></textarea>
+                                <textarea class="form-control" id="exampleFormControlTextarea1"
+                                    placeholder="Enter email addresses separated by comma, for internal and external contacts" rows="3"></textarea>
                             </div>
 
                         </div>
@@ -228,8 +301,8 @@
                                 <div class="participant-container mb-3">
                                     <label for="validationServer12" class="form-label">Participant:</label>
                                     <div class="input-group">
-                                        <input type="text" class="form-control"
-                                            placeholder="Enter Participant" id="participant" value="">
+                                        <input type="text" class="form-control" placeholder="Enter Participant"
+                                            id="participant" value="">
                                     </div>
                                 </div>
                             </div>
@@ -238,8 +311,8 @@
                                 <div class="position-container mb-3">
                                     <label for="validationServer12" class="form-label">Position:</label>
                                     <div class="input-group">
-                                        <input type="text" class="form-control"
-                                            placeholder="Enter Position"  id="position" value="">
+                                        <input type="text" class="form-control" placeholder="Enter Position"
+                                            id="position" value="">
                                     </div>
                                 </div>
                             </div>
@@ -311,8 +384,8 @@
                                 <div class="participant-container mb-3">
                                     <label class="form-label">Target Date:</label>
                                     <div class="input-group">
-                                        <input type="date" class="form-control" id="target_date" placeholder="Enter Starting Date"
-                                            value="" required>
+                                        <input type="date" class="form-control" id="target_date"
+                                            placeholder="Enter Starting Date" value="" required>
                                     </div>
                                 </div>
                             </div>
@@ -332,8 +405,8 @@
                                 <div class="position-container mb-3">
                                     <label class="form-label">Owner:</label>
                                     <div class="input-group">
-                                        <input type="text" class="form-control" id="owner" placeholder="Enter Owner"
-                                            value="" required>
+                                        <input type="text" class="form-control" id="owner"
+                                            placeholder="Enter Owner" value="" required>
                                     </div>
                                 </div>
                             </div>
@@ -372,7 +445,8 @@
                     <button type="button" id="saveButton" class="btn btn-success">Save</button>
                     <button type="button" id="cancelButton" class="btn btn-danger">Cancel</button>
 
-                    <button type="button" id="" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" id="" class="btn btn-secondary"
+                        data-bs-dismiss="modal">Close</button>
                 </div>
 
             </div>
