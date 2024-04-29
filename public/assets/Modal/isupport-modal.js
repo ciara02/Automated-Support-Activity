@@ -128,6 +128,7 @@ $(document).ready(function() {
                         <input type="text" class="form-control" placeholder="Name" disabled value="" >\
                         <input type="text" class="form-control" placeholder="Position" disabled value="" >\
                         <input type="text" class="form-control" placeholder="Email Address" disabled value="" >\
+                        <p class="form-control mt-3" disabled value="" ></p>\
                         <button type="button" class="btn btn-info add-button" disabled >Add</button> \
                         <button type="button" class="btn btn-danger remove-button" disabled >Remove</button> \
                         </div>';
@@ -140,15 +141,34 @@ $(document).ready(function() {
                             var name = projectSignoff.name[index] || 'N/A';
                             var position = projectSignoff.position[index] || 'N/A';
                             var email_address = projectSignoff.email_address[index] || 'N/A';
+                            var statusforApproval = projectSignoff.statusforApproval[index] || 'N/A';
 
                             var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-3 mb-3 actionPlan">\
                                 <input type="text" class="form-control" placeholder="Company" value="' + company + '"  disabled>\
                                 <input type="text" class="form-control" placeholder="Name" value="' + name + '"  disabled>\
                                 <input type="text" class="form-control" placeholder="Position" value="' + position + '"  disabled>\
                                 <input type="text" class="form-control" placeholder="Email Address" value="' + email_address + '"  disabled>\
+                                <p class="form-control ' + statusforApproval + ' mt-3"  disabled>' + statusforApproval + '</p>\
                                 <button type="button" class="btn btn-info add-button" disabled>Add</button> \
                                 <button type="button" class="btn btn-danger remove-button" disabled>Remove</button> \
                                 </div>';
+                            // Assign background color based on statusforApproval
+                            switch (statusforApproval.toUpperCase()) {
+                                case "PENDING":
+                                case "FOR APPROVAL":
+                                    inputHTML = inputHTML.replace('class="form-control ' + statusforApproval + ' mt-3"', 'class="form-control ' + statusforApproval + ' mt-3" style="background-color: rgba(225, 146, 20, 0.5);"');
+                                    break;
+                                case "APPROVED":
+                                    inputHTML = inputHTML.replace('class="form-control ' + statusforApproval + ' mt-3"', 'class="form-control ' + statusforApproval + ' mt-3" style="background-color: rgb(0, 131, 0, 0.5);"');
+                                    break;
+                                case "DISAPPROVED":
+                                    inputHTML = inputHTML.replace('class="form-control ' + statusforApproval + ' mt-3"', 'class="form-control ' + statusforApproval + ' mt-3" style="background-color: rgb(255, 0, 0, 0.5);"');
+                                    break;
+                                default:
+                                    // Default background color or no change
+                                    break;
+                            }
+
                             // Append it to the container
                             $("#approverContainer").append(inputHTML);
                         });
