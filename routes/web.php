@@ -85,6 +85,7 @@ Route::get('/tab-isupport-service/implementation', [ISupportController::class, '
 Route::get('/tab-isupport-service/implementation/create', [ISupportController::class, 'implementationCreate'])->name('tab-isupport-service.implementation.create');
 Route::post('/tab-isupport-service/store', [ISupportController::class, 'storeProjectOpp'])->name('tab-isupport-service.implementation.store');
 Route::get('/tab-isupport-service/create/implementation/getEngineers', [ISupportController::class, 'getEngineers']);
+Route::post('/tab-isupport-service/getapproversName', [ISupportController::class, 'getapproversName']);
 Route::get('/tab-isupport-service/implementation/print', [ISupportController::class, 'implementationPrint'])->name('tab-isupport-service.implementation.print');
 
 //ProjectQuery
