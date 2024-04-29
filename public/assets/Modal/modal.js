@@ -361,6 +361,13 @@ $(document).ready(function () {
          //Enable the report name and report status dropdown
          $('#reportDropdown1').prop('disabled', true);
          $('#statusDropdown1').prop('disabled', true);
+         $('#projtype_button1').prop('disabled', true);
+         $('#myDropdown1').prop('disabled', true);
+
+         $("#reportDropdown1").val("");
+         $("#statusDropdown1").val("");
+         $("#projtype_button1").val("");
+         $('#myDropdown1').empty();
 
         // Revert back to the original reference number
         $('#reference_no .reference_no').text(originalReferenceNumber);

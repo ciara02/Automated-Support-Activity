@@ -8,6 +8,18 @@
 
             </div>
 
+            <div class="Reports">
+                <p class="report" id="report_category"><b>Original Report Details</b></span></p>
+                <p class="report" id="report_category">Report: <span class="report" name = "report"></span></p>
+                <p class="status" id="report_status">Status: <span class="status" name = "status"></span></p>
+                <p class="proj_name" id="project">Project Name: <span class="proj_name" name = "project_name"></span>
+                </p>
+                <p class="proj_type" id="project_type">Project Type: <span class="proj_type"
+                        name = "project_type"></span></p>
+                <p class="reference_no" id="reference_no">Reference No: <span class="reference_no"
+                        name = "reference_number"></span></p>
+            </div>
+
             <div class="modal-header">
                 <div class="container">
                     <div class="row justify-content-center">
@@ -73,17 +85,6 @@
 
                     </div>
                 </div>
-            </div>
-
-            <div class="Reports">
-                <p class="report" id="report_category">Report: <span class="report" name = "report"></span></p>
-                <p class="status" id="report_status">Status: <span class="status" name = "status"></span></p>
-                <p class="proj_name" id="project">Project Name: <span class="proj_name" name = "project_name"></span>
-                </p>
-                <p class="proj_type" id="project_type">Project Type: <span class="proj_type"
-                        name = "project_type"></span></p>
-                <p class="reference_no" id="reference_no">Reference No: <span class="reference_no"
-                        name = "reference_number"></span></p>
             </div>
 
             <div class="modal-body">
