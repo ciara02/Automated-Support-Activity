@@ -2,7 +2,6 @@
 @section('content')
 <!-- Include the modal content -->
 @include('tab-isupport-service.project-sign-off.project-signoff-modal')
-
     <!-- Include Bootstrap CSS -->
     <link rel="stylesheet" type="text/css"
         href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">

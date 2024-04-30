@@ -321,42 +321,64 @@ $(document).ready(function() {
     });
 });
 
-// Add a click event handler for a button to save/update data
-$('#submitBtn').on('click', function() {
-    // Create an array to store modified data
-    var modifiedData = [];
 
-    // Iterate through each input field
-    $('.actionPlan').each(function(index) {
-        var company = $(this).find('input[id^="company_Input_"]').val();
-        var name = $(this).find('input[id^="name_Input_"]').val();
-        var position = $(this).find('input[id^="position_Input_"]').val();
-        var emailAddress = $(this).find('input[id^="email_Input_"]').val();
-        var statusForApproval = $(this).find('.statusforApproval').text();
+$(document).ready(function() {
+    // Function to reload the page with preserved search value
+    function reloadPage(searchValue) {
+        // Reload the page with the search value preserved as a query parameter
+        window.location.href = window.location.pathname + '?search=' + encodeURIComponent(searchValue);
+    }
 
-        // Push the modified data to the array
-        modifiedData.push({
-            company: company,
-            name: name,
-            position: position,
-            email_address: emailAddress,
-            statusforApproval: statusForApproval
+    $('#projectSignoffUpdate').submit(function(event) {
+        // Prevent default form submission
+        event.preventDefault();
+        
+        // Get current form data
+        var currentFormData = $(this).serialize();
+    
+        // Get the initial form data
+        var initialFormData = $(this).data('initialFormData');
+    
+        console.log("Initial form data:", initialFormData);
+        console.log("Current form data:", currentFormData);
+    
+        // Check if there are changes in form data
+        if (initialFormData === currentFormData) {
+            // If there are no changes, show a message and return without submitting the form
+            alert('There are no changes to save.');
+            return; // Exit function
+        }
+    
+        // Send AJAX request
+        $.ajax({
+            url: $(this).attr('action'),
+            type: $(this).attr('method'),
+            data: currentFormData,
+            success: function(response) {
+                // If the update is successful, show a success message
+                if (response.message === 'Project sign-off updated successfully') {
+                    alert(response.message);
+                    // Close the modal
+                    $('#projectSignOffModal').modal('hide');
+                    // Get the current search value
+                    var searchValue = $('#implementation-datatable_filter input').val();
+                    // Reload the page with preserved search value
+                    reloadPage(searchValue);
+                } else if (response.message === 'No changes were made') {
+                    // If no changes were made, show a message but don't reload the page
+                    alert(response.message);
+                    // Close the modal
+                    $('#projectSignOffModal').modal('hide');
+                }
+            },
+            error: function(xhr, status, error) {
+                // If there is an error, show an error message
+                var errorMessage = xhr.responseJSON && xhr.responseJSON.error ? xhr.responseJSON.error : 'An error occurred.';
+                alert(errorMessage);
+            }
         });
     });
-
-    // Send the modified data to the server
-    $.ajax({
-        url: '/tab-isupport-service/update', // Update the URL to match your controller endpoint
-        method: 'PUT',
-        contentType: 'application/json', // Set content type to JSON
-        data: JSON.stringify(modifiedData), // Convert data to JSON string
-        success: function(response) {
-            console.log('Update success:', response);
-            // Optionally, handle success response
-        },
-        error: function(xhr, status, error) {
-            console.error('Update error:', xhr.responseText);
-            alert('Error occurred: ' + error);
-        }
-    });
+    
+    // Store initial form data as data attribute
+    $('#projectSignoffUpdate').data('initialFormData', $('#projectSignoffUpdate').serialize());
 });
