@@ -6,7 +6,7 @@ function disableInputs() {
 
 function enableInputs() {
     // Enable text fields and dropdowns in modal body
-    $('#projectSignOffModal .modal-body input[type="text"], #projectSignOffModal .modal-body input[type="button"], #projectSignOffModal .modal-body textarea, #projectSignOffModal .modal-body input[type="file"], #projectSignOffModal .modal-body input[type="date"], #projectSignOffModal .modal-body select,  #projectSignOffModal .modal-body #approverContainer button').prop('disabled', false);
+    $('#projectSignOffModal .modal-body input[type="text"], #projectSignOffModal .modal-body input[type="button"], #projectSignOffModal .modal-body textarea, #projectSignOffModal .modal-body input[type="file"], #projectSignOffModal .modal-body input[type="date"], #projectSignOffModal .modal-body select,  #projectSignOffModal .modal-body #approverContainer button').not('#project_title').prop('disabled', false);
 }
 
 function hideButtons(){
@@ -23,7 +23,7 @@ $(document).ready(function() {
         $('#projectSignOffModal').modal('show');
         disableInputs();
         hideButtons();
-        $('#editBtn').show();
+        $('#editBtn, #created_byContainer, #date_container, .statusforApproval').show();
         // Get the status value from the clicked row's 15th cell (index 14)
         var status = $(this).find('td:eq(14)').text().trim();
         
@@ -76,14 +76,17 @@ $(document).ready(function() {
         $('#reseller').val(reseller);
 
         //EndUser
-        var endUser = $(this).find('td:eq(12)').text().trim();
+        var endUser = $(this).find('td:eq(11)').text().trim();
         $('#endUser_input').val(endUser);
 
         var deliverables = $(this).data('deliverables')
         var deliverables = deliverables;
         $("#DeliverablesTextarea").val(deliverables);
 
+        var project_id = $(this).data('project-id');
+        $("#project-id").val(project_id);
 
+////////////////////For Attachment//////////////////////////////
         $("#projectSignoffAttachment").empty();
 
         var attachmentSignOff = $(this).data('attachment')
@@ -196,6 +199,7 @@ $(document).ready(function() {
                             <input type="text" class="form-control" placeholder="Company">\
                             <input type="text" class="form-control" placeholder="Name">\
                             <input type="text" class="form-control" placeholder="Position">\
+                            <input type="text" class="form-control" placeholder="Email Address">\
                             <button type="button" class="btn btn-info add-button">Add</button>\
                             <button type="button" class="btn btn-danger remove-button">Remove</button>\
                         </div>';
@@ -228,12 +232,11 @@ $(document).ready(function() {
             },
             success: function(response) {
                 console.log('Success', response);
-                console.log('Created By: ', created_by);
                 // Empty the container first
                 $("#approverContainer").empty();
-                // Check if response is empty
+                // Check if response is empty or has default values
                 if (response.length === 0 || (response.length === 1 && response[0].company.length === 0 && response[0].name.length === 0 && response[0].position.length === 0)) {
-                    // If response is empty, display the default HTML structure
+                    // If response is empty or has default values, display the default HTML structure
                     var defaultActionHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-3 mb-3">\
                         <input type="text" class="form-control" placeholder="Company" disabled value="" >\
                         <input type="text" class="form-control" placeholder="Name" disabled value="" >\
@@ -248,43 +251,46 @@ $(document).ready(function() {
                 } else {
                     // Loop through the response data to populate input fields
                     response.forEach(function(projectSignoff) {
-                        projectSignoff.company.forEach(function(company, index) {
-                            var name = projectSignoff.name[index] || 'N/A';
-                            var position = projectSignoff.position[index] || 'N/A';
-                            var email_address = projectSignoff.email_address[index] || 'N/A';
-                            var statusforApproval = projectSignoff.statusforApproval[index] || 'N/A';
+                        if (projectSignoff.company && projectSignoff.name && projectSignoff.position && projectSignoff.email_address && projectSignoff.statusforApproval) {
+                            // Populate input fields for projectSignoff
+                            projectSignoff.company.forEach(function(company, index) {
+                                var name = projectSignoff.name[index] || 'N/A';
+                                var position = projectSignoff.position[index] || 'N/A';
+                                var email_address = projectSignoff.email_address[index] || 'N/A';
+                                var statusforApproval = projectSignoff.statusforApproval[index] || 'N/A';
+    
+                                var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-3 mb-3 actionPlan">\
+                            <input id="company_Input_' + index + '" type="text" class="form-control"  placeholder="Company" value="' + company + '" >\
+                            <input id="name_Input_' + index + '" type="text" class="form-control"  placeholder="Name" value="' + name + '" >\
+                            <input id="position_Input_' + index + '" type="text" class="form-control" placeholder="Position" value="' + position + '" >\
+                            <input id="email_Input_' + index + '" type="text" class="form-control"  placeholder="Email Address" value="' + email_address + '" >\
+                            <p class="form-control statusforApproval mt-3" >' + statusforApproval + '</p>\
+                            <button type="button" class="btn btn-info add-button">Add</button> \
+                            <button type="button" class="btn btn-danger remove-button">Remove</button> \
+                            </div>';
+                                // Assign background color based on statusforApproval
+                                switch (statusforApproval) {
+                                    case "PENDING":
+                                        inputHTML = inputHTML.replace('class="form-control statusforApproval mt-3"', 'class="form-control statusforApproval mt-3" style="background-color: rgba(225, 146, 20, 0.5);"');
+                                        break;
+                                    case "FOR APPROVAL":
+                                       inputHTML = inputHTML.replace('class="form-control statusforApproval mt-3"', 'class="form-control statusforApproval mt-3" style="background-color: #00bae865;"');
+                                        break;
+                                    case "APPROVED":
+                                        inputHTML = inputHTML.replace('class="form-control statusforApproval mt-3"', 'class="form-control statusforApproval mt-3" style="background-color: rgb(0, 131, 0, 0.5);"');
+                                        break;
+                                    case "DISAPPROVED":
+                                        inputHTML = inputHTML.replace('class="form-control statusforApproval mt-3"', 'class="form-control statusforApproval mt-3" style="background-color: rgb(255, 0, 0, 0.5);"');
+                                        break;
+                                    default:
+                                        // Default background color or no change
+                                        break;
+                                }
 
-                            var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-3 mb-3 actionPlan">\
-                                <input type="text" class="form-control" placeholder="Company" value="' + company + '"  disabled>\
-                                <input type="text" class="form-control" placeholder="Name" value="' + name + '"  disabled>\
-                                <input type="text" class="form-control" placeholder="Position" value="' + position + '"  disabled>\
-                                <input type="text" class="form-control" placeholder="Email Address" value="' + email_address + '"  disabled>\
-                                <p id="statusforApproval" class="form-control statusforApproval mt-3"  disabled>' + statusforApproval + '</p>\
-                                <button type="button" class="btn btn-info add-button" disabled>Add</button> \
-                                <button type="button" class="btn btn-danger remove-button" disabled>Remove</button> \
-                                </div>';
-                            // Assign background color based on statusforApproval
-                            switch (statusforApproval) {
-                                case "PENDING":
-                                    inputHTML = inputHTML.replace('class="form-control statusforApproval mt-3"', 'class="form-control statusforApproval mt-3" style="background-color: rgba(225, 146, 20, 0.5);"');
-                                    break;
-                                case "FOR APPROVAL":
-                                    inputHTML = inputHTML.replace('class="form-control statusforApproval mt-3"', 'class="form-control statusforApproval mt-3" style="background-color: #00bae865;"');
-                                    break;
-                                case "APPROVED":
-                                    inputHTML = inputHTML.replace('class="form-control statusforApproval mt-3"', 'class="form-control statusforApproval mt-3" style="background-color: rgb(0, 131, 0, 0.5);"');
-                                    break;
-                                case "DISAPPROVED":
-                                    inputHTML = inputHTML.replace('class="form-control statusforApproval mt-3"', 'class="form-control statusforApproval mt-3" style="background-color: rgb(255, 0, 0, 0.5);"');
-                                    break;
-                                default:
-                                    // Default background color or no change
-                                    break;
-                            }
-
-                            // Append it to the container
-                            $("#approverContainer").append(inputHTML);
-                        });
+                                // Append it to the container
+                                $("#approverContainer").append(inputHTML);
+                            });
+                        } 
                     });
                 }
             },
@@ -293,14 +299,14 @@ $(document).ready(function() {
                 alert('Error occurred: ' + error);
             }
         });
-    });
+    });   
 
     // Click event handling for adding an action plan
     $(document).on('click', '.add-button', addActionPlan);
 
     // Click event handling for removing an action plan
     $(document).on('click', '.remove-button', removeActionPlan);
-});
+}); 
 
 $(document).ready(function() {
 
@@ -310,12 +316,47 @@ $(document).ready(function() {
         hideButtons();
         $('#submitBtn').show();
         enableInputs();
-        $('.statusforApproval').hide();
+        $('#created_byContainer, #date_container, .statusforApproval').hide();
      
     });
 });
 
+// Add a click event handler for a button to save/update data
+$('#submitBtn').on('click', function() {
+    // Create an array to store modified data
+    var modifiedData = [];
 
+    // Iterate through each input field
+    $('.actionPlan').each(function(index) {
+        var company = $(this).find('input[id^="company_Input_"]').val();
+        var name = $(this).find('input[id^="name_Input_"]').val();
+        var position = $(this).find('input[id^="position_Input_"]').val();
+        var emailAddress = $(this).find('input[id^="email_Input_"]').val();
+        var statusForApproval = $(this).find('.statusforApproval').text();
 
+        // Push the modified data to the array
+        modifiedData.push({
+            company: company,
+            name: name,
+            position: position,
+            email_address: emailAddress,
+            statusforApproval: statusForApproval
+        });
+    });
 
-
+    // Send the modified data to the server
+    $.ajax({
+        url: '/tab-isupport-service/update', // Update the URL to match your controller endpoint
+        method: 'PUT',
+        contentType: 'application/json', // Set content type to JSON
+        data: JSON.stringify(modifiedData), // Convert data to JSON string
+        success: function(response) {
+            console.log('Update success:', response);
+            // Optionally, handle success response
+        },
+        error: function(xhr, status, error) {
+            console.error('Update error:', xhr.responseText);
+            alert('Error occurred: ' + error);
+        }
+    });
+});
