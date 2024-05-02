@@ -10,7 +10,7 @@ function enableInputs() {
 }
 
 function hideButtons(){
- $('#editBtn, #approvalBtn').hide();
+ $('#editBtn, #approvalBtn, #submitBtn').hide();
 }
 
 function showButtons() {
