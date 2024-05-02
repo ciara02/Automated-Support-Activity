@@ -134,8 +134,8 @@
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
-                                <label for="send_copy_to" class="form-label">Copy To:</label>
-                                <input type="text" class="form-control" id="send_copy_to" placeholder=""
+                                <label for="send_copy_to1" class="form-label">Copy To:</label>
+                                <input type="text" class="form-control" id="send_copy_to1" placeholder=""
                                     value="" required>
                             </div>
 
@@ -251,6 +251,7 @@
                                 </select>
                                 <!-- Options will be dynamically populated -->
                             </div>
+                            <input type="hidden" name="time_expected_id" id="time_expected_id">
 
 
                             <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
@@ -258,6 +259,7 @@
                                 <select class="form-select get_time" id="time_reported"
                                     aria-describedby="time_reported" required></select>
                             </div>
+                            <input type="hidden" name="time_reported_id" id="time_reported_id">
 
 
                             <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
@@ -267,6 +269,7 @@
 
                                 </select>
                             </div>
+                            <input type="hidden" name="time_exited_id" id="time_exited_id">
 
                             <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                                 <label for="engineers_modal_two" class="form-label">Engineer:</label>

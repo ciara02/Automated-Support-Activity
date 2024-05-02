@@ -44,7 +44,7 @@ Route::get('/tab-activity/index/getProjName', [ActivityController::class, 'getPr
 Route::get('tab-activity/print', [ActivityController::class, 'print']);
 
 Route::get('/tab-activity/index/getcloneReference', [EditandCloneController::class, 'getReferenceforCloning']);
-// Route::post('/tab-activity/index/saveclonedata', [EditandCloneController::class, 'saveCloneModal']);
+Route::post('/tab-activity/index/saveclonedata', [EditandCloneController::class, 'saveCloneModal']);
 
 // Activity Quick Add Activity Type Modal
 Route::get('/getQuickActivityTypes/{category}', [ActivityController::class, 'getQuickActivityTypes']);

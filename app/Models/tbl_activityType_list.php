@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class tbl_activityType_list extends Model
 {
 
+    public $timestamps = false;
     protected $table = 'tbl_activityType_list';
     use HasFactory;
 

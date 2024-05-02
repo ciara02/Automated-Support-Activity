@@ -37,13 +37,6 @@ $(document).ready(function () {
 
         if (EngrNameValue) {
             var engineerName = EngrNameValue.split(',');
-            var engineersDropdown = $('#engineers_modal');
-            engineersDropdown.empty(); // Clear existing options
-            engineerName.forEach(function (value) {
-                engineersDropdown.append(new Option(value.trim(), value.trim(), true, true));
-            });
-            engineersDropdown.trigger('change'); // Update the Select2 dropdown
-
             // Populate the second dropdown with ID #engineers_modal_two
             var engineersDropdownTwo = $('#engineers_modal_two');
             engineersDropdownTwo.empty(); // Clear existing options
@@ -474,7 +467,7 @@ $(document).ready(function () {
                         return {
                             results: response.data.map(function (getProductline) {
                                 return {
-                                    id: getProductline.flex_value_id, // Assuming 'flex_value_id' is the id
+                                    id: getProductline.description, // Assuming 'flex_value_id' is the id
                                     text: getProductline.description,
                                     code: getProductline.flex_value // Store the product code in a 'code' attribute
                                 };
@@ -509,7 +502,7 @@ $(document).ready(function () {
     function updateProductCode() {
         var selectedProductLines = $('#product_line').select2('data');
         var productCodes = selectedProductLines.map(function (productLine) {
-            return productLine.code;
+            return productLine.text;
         }).join(', ');
 
         $('#prod_code').val(productCodes);

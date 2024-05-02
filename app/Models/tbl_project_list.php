@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class tbl_project_list extends Model
 {
+    public $timestamps = false;
     protected $table = 'tbl_project_list';
     
     use HasFactory;
