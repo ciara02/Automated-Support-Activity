@@ -16,7 +16,7 @@
                                 <label for="reportDropdown1">Report:</label>
                                 <select class="form-control act_dropdrown" id="reportDropdown1"
                                     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                    name="report_Dropdown_Input" required>
+                                    name="report_Dropdown_Input" disabled required>
                                     <option class="" value="" selected>--Select Report--</option>
                                     <option value="Support Request" class="SupportRequest">Support Request</option>
                                     <option value="iSupport Services" class="iSupportServices">iSupport Services</option>
@@ -50,7 +50,7 @@
                                 <label for="statusDropdown">Status:</label>
                                 <select class="form-control act_dropdrown" id="statusDropdown1"
                                     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                    name="status_Dropdown_Input" required>
+                                    name="status_Dropdown_Input" disabled  required>
                                     <option value="" selected>--Select Status--</option>
                                     <option value="Pending" class="pending">Pending</option>
                                     <option value="Cancelled" class="cancelled">Cancelled</option>

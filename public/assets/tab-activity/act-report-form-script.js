@@ -301,9 +301,9 @@ $(document).ready(function () {
 document.addEventListener('DOMContentLoaded', function () {
     // Define a function to check conditions and toggle visibility of cards
     function checkConditionsAndToggleVisibility() {
-        // Retrieve the text content from the span elements
-        const category = document.querySelector('#report_category .report').textContent;
-        const status = document.querySelector('#report_status .status').textContent;
+   
+        const category = document.querySelector('#reportDropdown1').value;
+        const status = document.querySelector('#statusDropdown1').value;
         const attachmentSection = document.getElementById('Attachment');
         // Hide all cards first
         document.querySelectorAll('.modal-body .card').forEach(card => card.style.display = 'none');
@@ -373,11 +373,18 @@ document.addEventListener('DOMContentLoaded', function () {
             attachmentSection.style.display = '';
         }
     }
+      // Function to handle change event on dropdowns
+      function handleDropdownChange() {
+        checkConditionsAndToggleVisibility();
+    }
 
     // Attach a handler to the modal's show event to check the conditions
     $('#exampleModal').on('show.bs.modal', function () {
         checkConditionsAndToggleVisibility();
     });
+      // Add event listeners for dropdown change events
+      document.querySelector('#reportDropdown1').addEventListener('change', handleDropdownChange);
+      document.querySelector('#statusDropdown1').addEventListener('change', handleDropdownChange);
 });
 
 // ////////////////// Dynamic Activity Type Dropdown /////////////////////////

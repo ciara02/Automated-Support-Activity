@@ -271,8 +271,11 @@ $(document).ready(function () {
 
         // Toggle the disabled attribute of input fields
         toggleInputs(false); // Enable inputs
-
         toggleButtons(true); // Show save and cancel buttons
+
+        //Enable the report name and report status dropdown
+        $('#reportDropdown1').prop('disabled', false);
+        $('#statusDropdown1').prop('disabled', false);
 
     });
 
@@ -282,6 +285,11 @@ $(document).ready(function () {
         // Toggle the disabled attribute of input fields
         toggleInputs(false); // Enable inputs
         cloneButton(true); // Show clone, save and cancel buttons
+
+        
+        //Enable the report name and report status dropdown
+        $('#reportDropdown1').prop('disabled', false);
+        $('#statusDropdown1').prop('disabled', false);
 
         $.ajaxSetup({
             headers: {
@@ -349,6 +357,10 @@ $(document).ready(function () {
 
         toggleInputs(true); // Disable inputs
         toggleButtons(false); // Show forward and clone buttons
+
+         //Enable the report name and report status dropdown
+         $('#reportDropdown1').prop('disabled', true);
+         $('#statusDropdown1').prop('disabled', true);
 
         // Revert back to the original reference number
         $('#reference_no .reference_no').text(originalReferenceNumber);
