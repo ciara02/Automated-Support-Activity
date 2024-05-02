@@ -1,5 +1,8 @@
 @extends('layouts.base')
 @section('content')
+<!-- Include the modal content -->
+@include('tab-isupport-service.project-sign-off.project-signoff-modal')
+
     <!-- Include Bootstrap CSS -->
     <link rel="stylesheet" type="text/css"
         href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
@@ -76,7 +79,7 @@
                 {{-- table rows loops here --}}
                 @if (isset($projects))
                     @foreach ($projects as $project)
-                        <tr>
+                    <tr data-toggle="modal" data-target="#projectModal" data-project-id="{{ $project->id }}">
                             <td>{{ $project->created_date }}</td>
                             <td>{{ $project->proj_name }}</td>
                             <td>{{ $project->business_unit }}</td>
@@ -119,9 +122,9 @@
             </tbody>
         </table>
     </div>
-
+   
     <!-- Include jQuery before other scripts -->
-    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <!-- Include DataTables JavaScript -->
     <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
