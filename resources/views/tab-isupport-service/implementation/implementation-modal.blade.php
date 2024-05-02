@@ -208,7 +208,8 @@
         </div>
         <div class="modal-footer justify-content-center">
           <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Edit</button>
-          <button type="button" class="btn btn-warning ">For Approval</button>
+          <button type="button" class="btn btn-warning ">Project Completed</button>
+          <button type="button" class="btn btn-warning ">View Project Signoff</button>
         </div>
       </div>
     </div>
