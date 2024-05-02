@@ -9,6 +9,14 @@ function enableInputs() {
     $('#projectSignOffModal .modal-body input[type="text"], #projectSignOffModal .modal-body input[type="button"], #projectSignOffModal .modal-body textarea, #projectSignOffModal .modal-body input[type="file"], #projectSignOffModal .modal-body input[type="date"], #projectSignOffModal .modal-body select').prop('disabled', false);
 }
 
+function hideButtons(){
+ $('#editBtn, #approvalBtn').hide();
+}
+
+function showButtons() {
+    $('#editBtn, #approvalBtn').show();
+}
+
 $(document).ready(function() {
     $('#implementation-datatable tbody').on('click', 'tr', function() {
         // Show the modal and disable inputs (assuming disableInputs function is defined)
@@ -26,10 +34,13 @@ $(document).ready(function() {
         // Remove previous classes and add the appropriate class based on status
         $('#statusVal').removeClass().addClass('status');
 
-        switch(status) {
-            case 'For Approval':
+        switch (status) {
             case 'Draft':
                 $('#statusVal').addClass('pending-status');
+                showButtons();
+                break;
+            case 'For Approval':
+                $('#statusVal').addClass('forApproval-status');
                 break;
             case 'Approved':
                 $('#statusVal').addClass('approved-status');
@@ -40,7 +51,7 @@ $(document).ready(function() {
             default:
                 // Handle other statuses or do nothing
         }
-
+        
 
 
         var data = $(this).data('created')
@@ -155,8 +166,10 @@ $(document).ready(function() {
                             // Assign background color based on statusforApproval
                             switch (statusforApproval.toUpperCase()) {
                                 case "PENDING":
-                                case "FOR APPROVAL":
                                     inputHTML = inputHTML.replace('class="form-control ' + statusforApproval + ' mt-3"', 'class="form-control ' + statusforApproval + ' mt-3" style="background-color: rgba(225, 146, 20, 0.5);"');
+                                    break;
+                                case "FOR APPROVAL":
+                                    inputHTML = inputHTML.replace('class="form-control ' + statusforApproval + ' mt-3"', 'class="form-control ' + statusforApproval + ' mt-3" style="background-color: #00bae865;"');
                                     break;
                                 case "APPROVED":
                                     inputHTML = inputHTML.replace('class="form-control ' + statusforApproval + ' mt-3"', 'class="form-control ' + statusforApproval + ' mt-3" style="background-color: rgb(0, 131, 0, 0.5);"');
