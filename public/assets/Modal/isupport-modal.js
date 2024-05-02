@@ -6,7 +6,7 @@ function disableInputs() {
 
 function enableInputs() {
     // Enable text fields and dropdowns in modal body
-    $('#projectSignOffModal .modal-body input[type="text"], #projectSignOffModal .modal-body input[type="button"], #projectSignOffModal .modal-body textarea, #projectSignOffModal .modal-body input[type="file"], #projectSignOffModal .modal-body input[type="date"], #projectSignOffModal .modal-body select,  #projectSignOffModal .modal-body #approverContainer button').not('#project_title').prop('disabled', false);
+    $('#projectSignOffModal .modal-body input[type="text"], #projectSignOffModal .modal-body input[type="button"], #projectSignOffModal .modal-body textarea, #projectSignOffModal .modal-body input[type="file"], #projectSignOffModal .modal-body input[type="date"], #projectSignOffModal .modal-body select').not('#project_title, #projectSignOffModal .modal-body #approverContainer input, #projectSignOffModal .modal-body input[type="file"] ').prop('disabled', false);
 }
 
 function hideButtons(){
@@ -260,13 +260,13 @@ $(document).ready(function() {
                                 var statusforApproval = projectSignoff.statusforApproval[index] || 'N/A';
     
                                 var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-3 mb-3 actionPlan">\
-                            <input id="company_Input_' + index + '" type="text" class="form-control"  placeholder="Company" value="' + company + '" >\
-                            <input id="name_Input_' + index + '" type="text" class="form-control"  placeholder="Name" value="' + name + '" >\
-                            <input id="position_Input_' + index + '" type="text" class="form-control" placeholder="Position" value="' + position + '" >\
-                            <input id="email_Input_' + index + '" type="text" class="form-control"  placeholder="Email Address" value="' + email_address + '" >\
+                            <input id="company_Input_' + index + '" type="text" class="form-control"  placeholder="Company" value="' + company + '" disabled>\
+                            <input id="name_Input_' + index + '" type="text" class="form-control"  placeholder="Name" value="' + name + '" disabled>\
+                            <input id="position_Input_' + index + '" type="text" class="form-control" placeholder="Position" value="' + position + '" disabled>\
+                            <input id="email_Input_' + index + '" type="text" class="form-control"  placeholder="Email Address" value="' + email_address + '" disabled>\
                             <p class="form-control statusforApproval mt-3" >' + statusforApproval + '</p>\
-                            <button type="button" class="btn btn-info add-button">Add</button> \
-                            <button type="button" class="btn btn-danger remove-button">Remove</button> \
+                            <button type="button" class="btn btn-info add-button" disabled>Add</button> \
+                            <button type="button" class="btn btn-danger remove-button" disabled>Remove</button> \
                             </div>';
                                 // Assign background color based on statusforApproval
                                 switch (statusforApproval) {
