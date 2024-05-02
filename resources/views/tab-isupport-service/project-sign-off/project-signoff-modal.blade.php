@@ -86,10 +86,10 @@
             <div class="row input-note  align-items-center" id="attachment" style="margin-top: 15px;">
 
                 <div class="col-md-5">
-                    <label for="validationServer12" class="form-label">Attachments:</label>
+                    <label for="projectSignoffAttachment" class="form-label">Attachments:</label>
                     <div class="input-group">
-                        <input type="file" class="form-control" id="inputGroupFile04" name="image"
-                            aria-describedby="inputGroupFileAddon04" aria-label="Upload">
+                        <input type="file" class="form-control" id="projectSignoffAttachment" name="image"
+                            aria-describedby="projectSignoffAttachment" aria-label="Upload">
                     </div>
                 </div>
 
