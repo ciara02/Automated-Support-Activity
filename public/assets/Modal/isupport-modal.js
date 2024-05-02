@@ -63,6 +63,10 @@ $(document).ready(function() {
         //EndUser
         var endUser = $(this).find('td:eq(12)').text().trim();
         $('#endUser_input').val(endUser);
+
+        var deliverables = $(this).data('deliverables')
+        var deliverables = deliverables;
+        $("#DeliverablesTextarea").val(deliverables);
     });
 });
 
