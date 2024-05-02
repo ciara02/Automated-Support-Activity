@@ -41,10 +41,28 @@ $(document).ready(function() {
                 // Handle other statuses or do nothing
         }
 
+
+
         var data = $(this).data('created')
         var createdBy = data;
         $("#created_by").val(createdBy);
+        
+        // Fetch the date created value
+        var date_CreatedVal = $(this).find('td:eq(0)').text().trim();
+        // Update the value attribute of the date input
+        $('#date_Created').val(date_CreatedVal);
 
+        //Fetch Project Title      
+        var project_Title = $(this).find('td:eq(1)').text().trim();
+        $('#project_title').val(project_Title);
+
+         //Reseller
+        var reseller = $(this).find('td:eq(10)').text().trim();
+        $('#reseller').val(reseller);
+
+        //EndUser
+        var endUser = $(this).find('td:eq(12)').text().trim();
+        $('#endUser_input').val(endUser);
     });
 });
 
