@@ -1,5 +1,6 @@
 @extends('layouts.base')
 @section('content')
+@include('tab-isupport-service.implementation.implementation-modal')
     <!-- Include Bootstrap CSS -->
     <link rel="stylesheet" type="text/css"
         href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
@@ -122,6 +123,7 @@
 
     <!-- Include your script.js file -->
     <script src="{{ asset('assets/tab-isupport-service/script.js') }}"></script>
+    <script src="{{ asset('assets/Modal/implementation-modal.js') }}"></script>
 
     <!-- DataTables Buttons Extension -->
     <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
