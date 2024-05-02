@@ -7,7 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class tbl_projectSignOff extends Model
 {
+
+    public $timestamps = false;
     protected $table = 'tbl_projectSignoff';
+ 
+    protected $primaryKey = 'id';
+    protected $fillable = [
+        'deliverables'
+    ];
     use HasFactory;
 
     public function getProjSignoffApprovers(){

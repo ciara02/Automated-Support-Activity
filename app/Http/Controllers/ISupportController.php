@@ -12,6 +12,7 @@ use App\Models\tbl_proj_attachment;
 use App\Models\tbl_project_list;
 use App\Models\tbl_projectMember;
 use App\Models\tbl_projectSignOff;
+use App\Models\tbl_projectSignoffApproval;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\DB;
 
@@ -424,4 +425,56 @@ class ISupportController extends Controller
     {
         return view('tab-isupport-service.project-sign-off.project-signoff-modal');
     }    
+
+    public function editProjectSignoffModal(Request $request)
+    {
+        // Validate the incoming request data
+        $request->validate([
+            'reseller_input' => 'required',
+            'endUser_input' => 'required',
+            'Deliverables_Input'=>'required',
+            'companyInput'=>'required',
+            'nameInput'=>'required',
+            'positionInput'=>'required',
+            'emailInput'=>'required',
+        ]);
+    
+        $id = $request->input('project_id');
+        try {
+            // Retrieve the existing record from the primary table (tbl_project_list)
+            $project_list = tbl_project_list::findOrFail($id);
+    
+            // Update the attributes of the existing record in tbl_project_list
+            $project_list->update([
+                'reseller' => $request->input('reseller_input'),
+                'endUser' => $request->input('endUser_input'),
+            ]);
+
+            $project_signoff = tbl_projectSignOff::where('project_id', $id)->firstOrFail();
+    
+            // Update the attributes of the existing record in tbl_project_list
+            $project_signoff->update([
+                'deliverables' => $request->input('Deliverables_Input'),
+            ]);
+            
+    
+            // Check if the request is an AJAX request
+            if ($request->ajax()) {
+                // Return a success response for AJAX requests
+                return response()->json(['message' => 'Project sign-off updated successfully']);
+            } else {
+                // Redirect back to the project sign-off index page upon successful update
+                return redirect()->route('tab-isupport-service.project-sign-off.index')
+                    ->with('status', 'You have successfully updated the project sign-off.');
+            }
+        } catch (ValidationException $e) {
+            // Handle validation errors
+            return redirect()->back()->withErrors($e->errors())->withInput();
+        } catch (\Exception $e) {
+            // Handle any other exceptions
+            return redirect()->back()->with('error', 'An error occurred while updating the project sign-off.');
+        }
+    }
+    
 }
+

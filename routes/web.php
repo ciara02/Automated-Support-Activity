@@ -103,6 +103,7 @@ Route::get('/tab-isupport-service/project-sign-off', [ISupportController::class,
 Route::get('/tab-isupport-service/project-sign-off/search', [ISupportController::class, 'projectSignOffSearch'])->name('tab-isupport-service.project-sign-off.search');
 Route::get('/tab-isupport-service/project-sign-off/print', [ISupportController::class, 'projectSignOffPrint'])->name('tab-isupport-service.project-sign-off.print');
 Route::get('/tab-isupport-service/project-sign-off/project-signoff-modal', [ISupportController::class, 'projectSignOffModal'])->name('tab-isupport-service.project-sign-off.project-signoff-modal');
+Route::put('/tab-isupport-service/update', [ISupportController::class, 'editProjectSignoffModal'])->name('tab-isupport-service.update');
 
 // REPORT (TAB)
 Route::get('/tab-report/index', [ReportController::class, 'index'])->name('tab-report.index');
