@@ -433,10 +433,6 @@ class ISupportController extends Controller
             'reseller_input' => 'required',
             'endUser_input' => 'required',
             'Deliverables_Input'=>'required',
-            'companyInput'=>'required',
-            'nameInput'=>'required',
-            'positionInput'=>'required',
-            'emailInput'=>'required',
         ]);
     
         $id = $request->input('project_id');
@@ -444,37 +440,38 @@ class ISupportController extends Controller
             // Retrieve the existing record from the primary table (tbl_project_list)
             $project_list = tbl_project_list::findOrFail($id);
     
-            // Update the attributes of the existing record in tbl_project_list
-            $project_list->update([
-                'reseller' => $request->input('reseller_input'),
-                'endUser' => $request->input('endUser_input'),
-            ]);
-
+            // Retrieve the existing record from the project sign off table (tbl_projectSignOff)
             $project_signoff = tbl_projectSignOff::where('project_id', $id)->firstOrFail();
     
-            // Update the attributes of the existing record in tbl_project_list
-            $project_signoff->update([
-                'deliverables' => $request->input('Deliverables_Input'),
-            ]);
-            
+            // Check if the submitted data is different from the existing data
+            if ($project_list->reseller != $request->input('reseller_input') || 
+                $project_list->endUser != $request->input('endUser_input') ||
+                $project_signoff->deliverables != $request->input('Deliverables_Input')) {
     
-            // Check if the request is an AJAX request
-            if ($request->ajax()) {
+                // Update the attributes of the existing record in tbl_project_list
+                $project_list->update([
+                    'reseller' => $request->input('reseller_input'),
+                    'endUser' => $request->input('endUser_input'),
+                ]);
+    
+                // Update the attributes of the existing record in tbl_projectSignOff
+                $project_signoff->update([
+                    'deliverables' => $request->input('Deliverables_Input'),
+                ]);
+    
                 // Return a success response for AJAX requests
                 return response()->json(['message' => 'Project sign-off updated successfully']);
             } else {
-                // Redirect back to the project sign-off index page upon successful update
-                return redirect()->route('tab-isupport-service.project-sign-off.index')
-                    ->with('status', 'You have successfully updated the project sign-off.');
+                // Return a response indicating that there were no changes
+                return response()->json(['message' => 'No changes were made']);
             }
         } catch (ValidationException $e) {
             // Handle validation errors
-            return redirect()->back()->withErrors($e->errors())->withInput();
+            return response()->json(['error' => $e->errors()], 422);
         } catch (\Exception $e) {
             // Handle any other exceptions
-            return redirect()->back()->with('error', 'An error occurred while updating the project sign-off.');
+            return response()->json(['error' => 'An error occurred while updating the project sign-off'], 500);
         }
-    }
-    
+    }    
 }
 
