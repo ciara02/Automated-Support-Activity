@@ -18,6 +18,7 @@
 
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/tab-isupport-service/projec-signoff-modal.css') }}" rel="stylesheet">
 
     <div class="allbody">
         <p class="title">Project Sign-off</p>
@@ -79,7 +80,7 @@
                 {{-- table rows loops here --}}
                 @if (isset($projects))
                     @foreach ($projects as $project)
-                    <tr data-toggle="modal" data-target="#projectModal" data-project-id="{{ $project->id }}">
+                    <tr data-toggle="modal" data-target="#porjectSignOffModal" data-project-id="{{ $project->id }}">
                             <td>{{ $project->created_date }}</td>
                             <td>{{ $project->proj_name }}</td>
                             <td>{{ $project->business_unit }}</td>
