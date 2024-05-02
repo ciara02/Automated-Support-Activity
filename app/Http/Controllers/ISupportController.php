@@ -146,6 +146,10 @@ class ISupportController extends Controller
             'tbl_business_unit.business_unit',
             'tbl_projectSignoff.date_created',
             'tbl_projectSignoff.deliverables',
+            'tbl_projectSignoff.project_id',
+            'tbl_projectSignoffApproval.company',
+            'tbl_projectSignoffApproval.name',
+            'tbl_projectSignoffApproval.position',
             DB::raw("STUFF((SELECT ', ' + eng_name
                 FROM tbl_projectMember
                 WHERE project_id = tbl_project_list.id
@@ -154,6 +158,7 @@ class ISupportController extends Controller
         )
             ->join('tbl_project_list', 'tbl_project_list.id', '=', 'tbl_projectSignoff.project_id')
             ->join('tbl_business_unit', 'tbl_project_list.business_unit_id', '=', 'tbl_business_unit.id')
+            ->leftJoin('tbl_projectSignoffApproval', 'tbl_projectSignoffApproval.project_signoff_id', '=', 'tbl_projectSignoff.id') // Join based on foreign key
             ->when($dateFrom && $dateTo, function ($query) use ($dateFrom, $dateTo) {
                 $query->whereBetween('tbl_projectSignoff.date_created', [$dateFrom, $dateTo]);
             })
@@ -166,8 +171,9 @@ class ISupportController extends Controller
             })
             ->get();
 
-        return view('tab-isupport-service.project-sign-off.index', compact('projects'));
-    }
+    return view('tab-isupport-service.project-sign-off.index', compact('projects'));
+}
+
 
     public function projectSignOffPrint(Request $request)
     {
@@ -229,6 +235,33 @@ class ISupportController extends Controller
     
         return response()->json(['data' => $businessUnit]);
     }
+
+    public function getapproversName(Request $request)
+    {
+        $proj_IDValue = $request->proj_id;
+
+
+        $getprojectSignoff = tbl_projectSignOff::with('getProjSignoffApprovers')
+            ->where('project_id', 'like', '%' . ($proj_IDValue) . '%')
+            ->get();
+    
+        $actionPlanArray = [];
+    
+        foreach ($getprojectSignoff as $projectSignoff) {
+            $actionPlans =  [
+                    'company' => $projectSignoff->getProjSignoffApprovers->pluck('company'),
+                    'name' => $projectSignoff->getProjSignoffApprovers->pluck('name'),
+                    'position' => $projectSignoff->getProjSignoffApprovers->pluck('position'),
+                    'email_address' => $projectSignoff->getProjSignoffApprovers->pluck('email_address')
+                ];
+    
+            $actionPlanArray[] = $actionPlans;
+        }
+    
+        return response()->json($actionPlanArray);
+    }
+
+
     
     public function storeProjectOpp(Request $request){
         try{
@@ -387,5 +420,5 @@ class ISupportController extends Controller
     public function projectSignOffModal()
     {
         return view('tab-isupport-service.project-sign-off.project-signoff-modal');
-    }
+    }    
 }

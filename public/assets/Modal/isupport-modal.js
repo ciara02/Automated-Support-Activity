@@ -70,6 +70,106 @@ $(document).ready(function() {
     });
 });
 
+$(document).ready(function() {
+    // Set up CSRF token for all AJAX requests
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+
+    // Function to handle adding an action plan
+    function addActionPlan() {
+        // Create HTML for a new action plan
+        var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-3 mb-3 actionPlan">\
+                            <input type="text" class="form-control" placeholder="Company">\
+                            <input type="text" class="form-control" placeholder="Name">\
+                            <input type="text" class="form-control" placeholder="Position">\
+                            <button type="button" class="btn btn-info add-button">Add</button>\
+                            <button type="button" class="btn btn-danger remove-button">Remove</button>\
+                        </div>';
+        
+        // Append the new action plan to the container
+        $("#approverContainer").append(inputHTML);
+    }
+
+    // Function to handle removing an action plan
+    function removeActionPlan() {
+        // Check if there is only one action plan input group left
+        if ($('.actionPlan').length > 1) {
+            // Remove the parent container of the clicked "Remove" button
+            $(this).closest('.actionPlan').remove();
+        } else {
+            // Notify the user that at least one action plan is required
+            alert('At least one action plan is required.');
+        }
+    }
+    // Click event handling for table rows
+    $('#implementation-datatable tbody').on('click', 'tr', function() {
+        var project_id = $(this).data('project-id');
+        console.log('Project Id:' + project_id);
+        // AJAX request to fetch approvers' names
+        $.ajax({
+            url: '/tab-isupport-service/getapproversName',
+            method: 'POST',
+            data: {
+                proj_id: project_id
+            },
+            success: function(response) {
+                console.log('Success', response);
+                console.log('Created By: ', created_by);
+                // Empty the container first
+                $("#approverContainer").empty();
+                // Check if response is empty
+                if (response.length === 0 || (response.length === 1 && response[0].company.length === 0 && response[0].name.length === 0 && response[0].position.length === 0)) {
+                    // If response is empty, display the default HTML structure
+                    var defaultActionHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-3 mb-3">\
+                        <input type="text" class="form-control" placeholder="Company" disabled value="" >\
+                        <input type="text" class="form-control" placeholder="Name" disabled value="" >\
+                        <input type="text" class="form-control" placeholder="Position" disabled value="" >\
+                        <input type="text" class="form-control" placeholder="Email Address" disabled value="" >\
+                        <button type="button" class="btn btn-info add-button" disabled >Add</button> \
+                        <button type="button" class="btn btn-danger remove-button" disabled >Remove</button> \
+                        </div>';
+                    // Append default HTML to the container
+                    $("#approverContainer").append(defaultActionHTML);
+                } else {
+                    // Loop through the response data to populate input fields
+                    response.forEach(function(projectSignoff) {
+                        projectSignoff.company.forEach(function(company, index) {
+                            var name = projectSignoff.name[index] || 'N/A';
+                            var position = projectSignoff.position[index] || 'N/A';
+                            var email_address = projectSignoff.email_address[index] || 'N/A';
+
+                            var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mt-3 mb-3 actionPlan">\
+                                <input type="text" class="form-control" placeholder="Company" value="' + company + '"  disabled>\
+                                <input type="text" class="form-control" placeholder="Name" value="' + name + '"  disabled>\
+                                <input type="text" class="form-control" placeholder="Position" value="' + position + '"  disabled>\
+                                <input type="text" class="form-control" placeholder="Email Address" value="' + email_address + '"  disabled>\
+                                <button type="button" class="btn btn-info add-button" disabled>Add</button> \
+                                <button type="button" class="btn btn-danger remove-button" disabled>Remove</button> \
+                                </div>';
+                            // Append it to the container
+                            $("#approverContainer").append(inputHTML);
+                        });
+                    });
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Error:', xhr.responseText);
+                alert('Error occurred: ' + error);
+            }
+        });
+    });
+
+    // Click event handling for adding an action plan
+    $(document).on('click', '.add-button', addActionPlan);
+
+    // Click event handling for removing an action plan
+    $(document).on('click', '.remove-button', removeActionPlan);
+});
+
+
 
 
 

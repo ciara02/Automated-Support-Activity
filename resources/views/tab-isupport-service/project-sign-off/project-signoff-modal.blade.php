@@ -1,4 +1,6 @@
 <!-- Display Modal -->
+<form action=""  method="POST" >
+    @csrf
 <div class="modal fade" id="projectSignOffModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="porjectSignOffModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-content">
@@ -96,49 +98,12 @@
                 <div class="card-header">
                     Approvers
                 </div>
-            
-                <div class="card-body d-flex align-items-center gap-2">
-                    <div class="col-md-2">
-                        <div class="participant-container mb-3 ">
-                            <label for="validationServer12" class="form-label">Company:</label>
-                            <div class="input-group">
-                                <input type="text" class="form-control email-input" placeholder="Company" name="company[]">
-                            </div>
-                        </div>
-                    </div>
-            
-                    <div class="col-md-3">
-                        <div class="position-container mb-3 ">
-                            <label for="validationServer12" class="form-label">Name:</label>
-                            <div class="input-group">
-                                <input type="text" class="form-control email-input" placeholder="Name" name="name[]" value="">
-                            </div>
-                        </div>
-                    </div>
-            
-                    <div class="col-md-2">
-                        <div class="position-container mb-3 ">
-                            <label for="validationServer12" class="form-label">Position:</label>
-                            <div class="input-group">
-                                <input type="text" class="form-control email-input" placeholder="Position" name="position[]" value="">
-                            </div>
-                        </div>
-                    </div>
-            
-                    <div class="col-md-3">
-                        <div class="position-container mb-3 ">
-                            <label for="validationServer12" class="form-label">Email Address:</label>
-                            <div class="input-group">
-                                <input type="text" class="form-control email-input" placeholder="Email Address" name="emailAdd[]" value="">
-                            </div>
-                        </div>
-                    </div>
-            
-                    <div class="col-md-2 d-flex align-items-center gap-2 mt-3" >
-                        <button class="btn btn-success add-field" type="button">Add</button>
-                        <button class="btn btn-danger remove-field" type="button">Remove</button>
+                <div class="card-body">
+                    <div id="approverContainer" class="row">
+                        <!-- Dynamic participant name fields will be appended here -->
                     </div>
                 </div>
+                
             </div>
             
         </div>
@@ -149,3 +114,4 @@
       </div>
     </div>
   </div>
+</form>
