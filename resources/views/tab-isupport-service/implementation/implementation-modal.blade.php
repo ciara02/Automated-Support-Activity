@@ -179,7 +179,19 @@
                                 <label for="ref_date" class="form-label">Reference date:</label>
                             </div>
                            <div class="d-flex align-items-center gap-2">
-                            <input type="text" name="payment_stat" id="payment_stat" class="form-control" placeholder="">
+                            <select name="payment_stat" id="payment_stat" class="form-select" placeholder="">
+                                    <option>Billing Created-For Collection</option>
+									<option>Bundled with Sales SO</option>
+									<option>Full Payment Received</option>
+									<option>For Fund Transfer</option>
+									<option>FR/FT-SMM Approved</option>
+									<option>FR/FT-In-Process</option>
+									<option>FR/FT-System Posted</option>
+									<option>Expense Paid</option>
+									<option>Cancelled</option>
+									<option>Problematic</option>
+									<option>Down Payment Received</option>
+                            </select>
                             <input type="date" name="ref_date" id="ref_date" class="form-control" placeholder="">
                             <button type="button" class="btn btn-success"><i class="bi bi-floppy"></i></button>
                            </div>
