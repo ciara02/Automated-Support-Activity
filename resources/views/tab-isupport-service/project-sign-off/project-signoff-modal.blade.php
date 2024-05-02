@@ -107,9 +107,10 @@
             </div>
             
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary">Understood</button>
+        <div class="modal-footer justify-content-center">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Back</button>
+          <button type="button" class="btn btn-primary">Edit</button>
+          <button type="button" class="btn btn-info text-white">For Approval</button>
         </div>
       </div>
     </div>
