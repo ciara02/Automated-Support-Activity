@@ -6,7 +6,7 @@ function disableInputs() {
 
 function enableInputs() {
     // Enable text fields and dropdowns in modal body
-    $('#projectSignOffModal .modal-body input[type="text"], #projectSignOffModal .modal-body input[type="button"], #projectSignOffModal .modal-body textarea, #projectSignOffModal .modal-body input[type="file"], #projectSignOffModal .modal-body input[type="date"], #projectSignOffModal .modal-body select').prop('disabled', false);
+    $('#projectSignOffModal .modal-body input[type="text"], #projectSignOffModal .modal-body input[type="button"], #projectSignOffModal .modal-body textarea, #projectSignOffModal .modal-body input[type="file"], #projectSignOffModal .modal-body input[type="date"], #projectSignOffModal .modal-body select,  #projectSignOffModal .modal-body #approverContainer button').prop('disabled', false);
 }
 
 function hideButtons(){
@@ -22,7 +22,8 @@ $(document).ready(function() {
         // Show the modal and disable inputs (assuming disableInputs function is defined)
         $('#projectSignOffModal').modal('show');
         disableInputs();
-        
+        hideButtons();
+        $('#editBtn').show();
         // Get the status value from the clicked row's 15th cell (index 14)
         var status = $(this).find('td:eq(14)').text().trim();
         
@@ -56,7 +57,6 @@ $(document).ready(function() {
                 // Handle other statuses or do nothing
         }
         
-
 
         var data = $(this).data('created')
         var createdBy = data;
@@ -239,7 +239,7 @@ $(document).ready(function() {
                         <input type="text" class="form-control" placeholder="Name" disabled value="" >\
                         <input type="text" class="form-control" placeholder="Position" disabled value="" >\
                         <input type="text" class="form-control" placeholder="Email Address" disabled value="" >\
-                        <p class="form-control mt-3" disabled value="" ></p>\
+                        <p id="statusforApproval" class="form-control statusforApproval mt-3" disabled value="" ></p>\
                         <button type="button" class="btn btn-info add-button" disabled >Add</button> \
                         <button type="button" class="btn btn-danger remove-button" disabled >Remove</button> \
                         </div>';
@@ -259,23 +259,23 @@ $(document).ready(function() {
                                 <input type="text" class="form-control" placeholder="Name" value="' + name + '"  disabled>\
                                 <input type="text" class="form-control" placeholder="Position" value="' + position + '"  disabled>\
                                 <input type="text" class="form-control" placeholder="Email Address" value="' + email_address + '"  disabled>\
-                                <p class="form-control ' + statusforApproval + ' mt-3"  disabled>' + statusforApproval + '</p>\
+                                <p id="statusforApproval" class="form-control statusforApproval mt-3"  disabled>' + statusforApproval + '</p>\
                                 <button type="button" class="btn btn-info add-button" disabled>Add</button> \
                                 <button type="button" class="btn btn-danger remove-button" disabled>Remove</button> \
                                 </div>';
                             // Assign background color based on statusforApproval
-                            switch (statusforApproval.toUpperCase()) {
+                            switch (statusforApproval) {
                                 case "PENDING":
-                                    inputHTML = inputHTML.replace('class="form-control ' + statusforApproval + ' mt-3"', 'class="form-control ' + statusforApproval + ' mt-3" style="background-color: rgba(225, 146, 20, 0.5);"');
+                                    inputHTML = inputHTML.replace('class="form-control statusforApproval mt-3"', 'class="form-control statusforApproval mt-3" style="background-color: rgba(225, 146, 20, 0.5);"');
                                     break;
                                 case "FOR APPROVAL":
-                                    inputHTML = inputHTML.replace('class="form-control ' + statusforApproval + ' mt-3"', 'class="form-control ' + statusforApproval + ' mt-3" style="background-color: #00bae865;"');
+                                    inputHTML = inputHTML.replace('class="form-control statusforApproval mt-3"', 'class="form-control statusforApproval mt-3" style="background-color: #00bae865;"');
                                     break;
                                 case "APPROVED":
-                                    inputHTML = inputHTML.replace('class="form-control ' + statusforApproval + ' mt-3"', 'class="form-control ' + statusforApproval + ' mt-3" style="background-color: rgb(0, 131, 0, 0.5);"');
+                                    inputHTML = inputHTML.replace('class="form-control statusforApproval mt-3"', 'class="form-control statusforApproval mt-3" style="background-color: rgb(0, 131, 0, 0.5);"');
                                     break;
                                 case "DISAPPROVED":
-                                    inputHTML = inputHTML.replace('class="form-control ' + statusforApproval + ' mt-3"', 'class="form-control ' + statusforApproval + ' mt-3" style="background-color: rgb(255, 0, 0, 0.5);"');
+                                    inputHTML = inputHTML.replace('class="form-control statusforApproval mt-3"', 'class="form-control statusforApproval mt-3" style="background-color: rgb(255, 0, 0, 0.5);"');
                                     break;
                                 default:
                                     // Default background color or no change
@@ -300,6 +300,19 @@ $(document).ready(function() {
 
     // Click event handling for removing an action plan
     $(document).on('click', '.remove-button', removeActionPlan);
+});
+
+$(document).ready(function() {
+
+    // Event handler for the 'click' event of the "Edit" button
+    $('#editBtn').click(function() {
+        console.log('Edit button clicked!');
+        hideButtons();
+        $('#submitBtn').show();
+        enableInputs();
+        $('.statusforApproval').hide();
+     
+    });
 });
 
 
