@@ -4,12 +4,13 @@
 <div class="modal fade" id="projectSignOffModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="porjectSignOffModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-content">
-        <div class="modal-header">
-                <div><img src="{{ asset('assets/img/official-logo.png') }}" class="vst-logo ">
-                    <p class="status" id="statusVal" style="margin-left:10px;margin-top:10px;">Status: <span id="statusText"></span> </p>
-                </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
+        <div class="modal-header align-items-start justify-content-between">
+            <div>
+                <img src="{{ asset('assets/img/official-logo.png') }}" class="vst-logo">
+                <p class="status" id="statusVal" style="margin-left: 10px; margin-top: 10px;">Status: <span id="statusText"></span></p>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>      
         <div class="modal-body">
             <div class="card custom-position">
                 <div class="card-header custom-bg">

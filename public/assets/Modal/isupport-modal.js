@@ -46,9 +46,11 @@ $(document).ready(function() {
                 break;
             case 'Approved':
                 $('#statusVal').addClass('approved-status');
+                hideButtons();
                 break;
             case 'Disapproved':
                 $('#statusVal').addClass('rejected-status');
+                hideButtons();
                 break;
             default:
                 // Handle other statuses or do nothing
