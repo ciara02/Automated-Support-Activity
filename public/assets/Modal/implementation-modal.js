@@ -9,7 +9,7 @@ $(document).ready(function() {
 
 $(document).ready(function() {
   $('#implementation-modal').on('shown.bs.modal', function () {
-    
+
     $('#projectManager').select2({
         width: '100%',
         multiple: false,
@@ -81,11 +81,25 @@ $(document).ready(function() {
                 }
             }
         });
+
+        $('#projectType').select2({
+            width: '100%',
+            dropdownParent: $('#implementation-modal .modal-content'),
+        });
+        $('#serviceCategory').select2({
+            width: '100%',
+            dropdownParent: $('#implementation-modal .modal-content'),
+        });
   });
+
+    
+
 
     // Event listener for changes in the selected project manager
     $('#projectManagerImp').on('select2:select', function (e) {
         var selectedManager = e.params.data;
         $('#pm_email').val(selectedManager.email); // Set the value of the hidden input to the selected manager's email
     });
+
+    
 });
