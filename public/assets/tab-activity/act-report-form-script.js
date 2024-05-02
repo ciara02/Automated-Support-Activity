@@ -159,6 +159,8 @@ $(document).ready(function () {
         var status = $(this).find('td').eq(11).text();
         var referenceNumber = $(this).find('td').eq(1).text();
 
+      
+
         var date = $(this).find('td').eq(0).text();
         var act_details = $(this).find('td').eq(8).text();
         var reseller = $(this).find('td').eq(9).text();
@@ -167,7 +169,11 @@ $(document).ready(function () {
 
 
         $('#report_category .report').text(category);
+        $('#reportDropdown1').val(category);
+
         $('#report_status .status').text(status);
+        $('#statusDropdown1').val(status);
+
         $('#act_date').val(date);
         $('#reference_no .reference_no').text(referenceNumber);
         $('#Activity_details').val(act_details)
@@ -200,11 +206,16 @@ $(document).ready(function () {
             data: { refNo: referenceNumber },
             success: function (response) {
                 console.log('Response from server: ', response);
-                // Set the project name in the modal
                 $('#project .proj_name').text(response.projectName);
+                $('#project_type .proj_type').text(response.projectTypeName);   
+                
+                $('#projtype_button1').val(response.projectTypeName);
 
-                // Set the project type name in the span with class 'proj_type' within the 'p' tag having ID 'project_type'
-                $('#project_type .proj_type').text(response.projectTypeName);
+                // Display Project Name in Dropdown Button
+                var project_name_dropdown = $('#myDropdown1');
+                project_name_dropdown.empty();
+                project_name_dropdown.append(new Option(response.projectName, response.projectName, true, true));
+                project_name_dropdown.trigger('change'); 
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
@@ -250,9 +261,9 @@ $(document).ready(function () {
             }
         });
 
-        //////////////  Activity Report Get Time Expected Participant/Position Modal  /////////////////////////////
+        //////////////  Activity Report Get Time Expected, Participant/Position Modal  /////////////////////////////
         $.ajax({
-            url: '/tab-activity/index/getSummaryReport',  // update this URL as per your route
+            url: '/tab-activity/index/getSummaryReport',  
             type: 'GET',
             data: { refNo: referenceNumber },
             success: function (response) {
@@ -272,8 +283,6 @@ $(document).ready(function () {
                         timeExpectedDropdown.append(new Option(time, time, true, true));
                     });
                 } else {
-                    // If response.time_expected is not an array, handle it accordingly
-                    // For example, you can directly append the value as an option
                     timeExpectedDropdown.append(new Option(response.time_expected, response.time_expected, true, true));
                 }
 
@@ -296,7 +305,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const category = document.querySelector('#report_category .report').textContent;
         const status = document.querySelector('#report_status .status').textContent;
         const attachmentSection = document.getElementById('Attachment');
-
         // Hide all cards first
         document.querySelectorAll('.modal-body .card').forEach(card => card.style.display = 'none');
         attachmentSection.style.display = 'none';
@@ -325,6 +333,7 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('quick_addActivity1').style.display = '';
             document.getElementById('Contract_Details').style.display = '';
             document.getElementById('Act_summary_report').style.display = '';
+
         }
         if ((category === 'iSupport Services' || category === 'Client Calls' || category === 'Partner Enablement/Recruitment' || category === 'Supporting Activity') && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
             document.getElementById('quick_addActivity1').style.display = '';

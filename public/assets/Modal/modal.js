@@ -9,24 +9,86 @@ $('#exampleModal').on('hidden.bs.modal', function () {
     $('#reference_no .reference_no').text(originalReferenceNumber);
 });
 
+$('#exampleModal').on('hidden.bs.modal', function () {
+    $('#projtype_button1').prop('disabled', true);
+    $('#myDropdown1').prop('disabled', true);
+});
 
-////////////////////////// Participant and Position Cloning //////////////////////////////////
-$(document).ready(function () {
-    $(".card-body").on("click", ".add-new-field", function () {
-        var newFields = $(".cloned-new-fields:first").clone();
+//////////////////////////////////////// Disable Project Name and Project Type ///////////////////////////
+document.getElementById('reportDropdown1').addEventListener('change', function () {
+    var reportValue = this.value;
+    var projTypeDropdown = document.getElementById('projtype_button1');
+    var projectNameDropdown = document.getElementById('myDropdown1'); 
 
-        // Show the "Remove" button and hide the "Add" button in the new clone
-        newFields.find('.remove-new-field').show();
-        newFields.find('.add-new-field').show();
+  
+    // Check if the selected report is 'iSupport Services'
+    if (reportValue === 'iSupport Services' || reportValue === '2') {
+      // Enable the other two buttons
+      projTypeDropdown.disabled = false;
+      projectNameDropdown.disabled = false;
+      
+    } else {
+      // Disable the other two buttons
+      projTypeDropdown.disabled = true;
+      projectNameDropdown.disabled = true;
+      $("#projtype_button1").val("");
+      $('#myDropdown1').empty();
+    }
+  });
 
-        // Append the new clone to the container
-        $(this).closest('.card-body').append(newFields);
+$(document).ready(function() {
+    $('#exampleModal').on('shown.bs.modal', function () {
+        $('#myDropdown1').select2({
+            width: '100%',
+            dropdownParent: $('#exampleModal .modal-content'),
+        });
     });
 
-    $(".card-body").on("click", ".remove-new-field", function () {
-        $(this).closest('.cloned-new-fields').remove();
+    $('#projtype_button1').change(function() {
+        var projectType =  $(this).val(); 
+        var projecttypenumber = 0;
+
+        if (projectType === "Implementation") {
+            projecttypenumber = 1;
+        } else if (projectType === "Maintenance Agreement") {
+            projecttypenumber = 2;
+        }
+
+        if (projecttypenumber !== '') {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+
+            $.ajax({
+                url: '/tab-activity/create-activity/getProjectName',
+                type: 'GET',
+                data: {
+                    projecttypenumber: projecttypenumber
+                },
+                success: function(response) {
+                    // Clear existing options
+                    $('#myDropdown1').empty();
+                    // Append new options
+                    $.each(response, function(index, value) {
+                        $('#myDropdown1').append('<option value="' + value.id + '">' + value.proj_name + '</option>');
+                    });
+                    // Enable the dropdown
+                    $('#myDropdown1').prop('disabled', false);
+                },
+                error: function(xhr) {
+                    console.log(xhr.responseText);
+                }
+            });
+
+        } else {
+            // If no project type selected, disable and empty the second dropdown
+            $('#myDropdown1').prop('disabled', true).empty();
+        }
     });
 });
+
 
 //////////////////////// Action Plan / Recommendation Cloning//////////////////////////////////
 
@@ -49,8 +111,6 @@ $(document).ready(function () {
     // Initially hide the "Remove" button in the template
     $(".cloned-action-plan-recommendation-modal:first .remove-field").hide();
 });
-
-
 
 ////////////////////////// Select2 Engineer //////////////////////////////////
 
@@ -247,10 +307,41 @@ $(document).ready(function () {
 
     // Save button click event
     $('#saveButton').click(function () {
-        // Add logic to save the form data
-        // After saving, you may want to disable input fields and hide save and cancel buttons
         toggleInputs(true); // Disable inputs
         toggleButtons(false); // Show forward and clone buttons
+    });
+
+    // Save button click event
+    $('#saveCloneButton').click(function () {
+
+        // var report = $('#report_category span[name="report"]').text().trim();
+        // var status = $('#report_status span[name="status"]').text().trim();
+        // var projname = $('#project span[name="project_name"]').text().trim();
+        // var projtype = $('#project_type span[name="project_type"]').text().trim();
+
+        // $.ajaxSetup({
+        //     headers: {
+        //         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        //     }
+        // });
+
+     
+        // $.ajax({
+        //     type: 'POST',
+        //     url: '/tab-activity/index/saveclonedata',
+        //     data: {
+        //         report: report,
+        //         status: status,
+        //         projname:projname,
+        //         projtype:projtype,
+        //     },
+        //     success: function (response) {
+        //         console.log('Response from server:', response);
+        //     },
+        //     error: function (xhr, status, error) {
+        //         // Handle error response if needed
+        //     }
+        // });
     });
 
     // Cancel button click event
@@ -259,12 +350,14 @@ $(document).ready(function () {
         toggleInputs(true); // Disable inputs
         toggleButtons(false); // Show forward and clone buttons
 
-   // Revert back to the original reference number
-    $('#reference_no .reference_no').text(originalReferenceNumber);
+        // Revert back to the original reference number
+        $('#reference_no .reference_no').text(originalReferenceNumber);
     });
 
 
 });
+
+
 
 
 

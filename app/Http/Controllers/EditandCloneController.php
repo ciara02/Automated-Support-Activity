@@ -15,7 +15,6 @@ use Illuminate\Validation\ValidationException;
 use App\Models\tbl_activityType_list;
 use App\Models\tbl_participants;
 use App\Models\tbl_productLine;
-
 use App\Models\tbl_program_list;
 
 class EditandCloneController extends Controller
@@ -33,5 +32,74 @@ class EditandCloneController extends Controller
         $asaNumber = $formattedDate . '-' . $randomNumber;
 
         return response()->json( $asaNumber);
+    }
+
+    public function saveCloneModal (Request $request){
+    //     $report = $request->input('report');
+    //     $status = $request->input('status');
+    //     $projname = $request->input('projname');
+    //     $projtype = $request->input('projtype');
+
+    //     $reportconvert = 0;
+    //     $statusconvert = 0;
+    //     $projtypeconvert = 0;
+
+    //     switch ($report) {
+    //         case "Support Request":
+    //             $reportconvert = 1;
+    //             break;
+    //         case "iSupport Services":
+    //             $reportconvert = 2;
+    //             break;
+    //         case "Client Calls":
+    //             $reportconvert = 3;
+    //             break;
+    //         case "Internal Enablement":
+    //             $reportconvert = 4;
+    //             break;
+    //         case "Partner Enablement/Recruitment":
+    //             $reportconvert = 5;
+    //             break;
+    //         case "Supporting Activity":
+    //             $reportconvert = 6;
+    //             break;
+    //         case "Skills Development":
+    //             $reportconvert = 7;
+    //             break;
+    //         case "Others":
+    //             $reportconvert = 8;
+    //             break;
+    //         default:
+    //             // Handle default case
+    //             break;
+    //         }
+
+    //         switch ($status) {
+    //             case "Pending":
+    //                  $statusconvert = 1;
+    //                 break;
+    //             case "Cancelled":
+    //                  $statusconvert = 2;
+    //                 break;
+    //             case "Activity Report being created":
+    //                  $statusconvert = 3;
+    //                 break;
+    //             case "Completed":
+    //                  $statusconvert = 4;
+    //                 break;
+    //             default:
+    //                 // Handle default case
+    //                 break;
+    //             }
+
+    // // Save the data to tbl_activityReport
+    // $activityReport = new tbl_activityReport();
+    // $activityReport->ar_report = $reportconvert;
+    // $activityReport->ar_status = $statusconvert;
+    // $activityReport->save();
+    
+    //  // Return success message
+    //  return response()->json(['message' => 'Data saved successfully'], 200);
+     
     }
 }

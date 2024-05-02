@@ -125,7 +125,7 @@ class ActivityController extends Controller
 
     public function getProjectName(Request $request)
     {
-        $projectType = $request->input('projectType');
+        $projectType = $request->input('projecttypenumber');
 
         // Fetch project data based on the project type and join tables
         $projectData = tbl_project_type_list::select('tbl_project_type_list.id', 'tbl_project_list.proj_name')
