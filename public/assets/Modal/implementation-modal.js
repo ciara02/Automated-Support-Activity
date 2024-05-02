@@ -158,10 +158,64 @@ $(document).ready(function() {
                     console.error('Error fetching product lines:', error);
                 }
             }
+        });
+
+        $('#engineers').select2({
+            width: '100%',
+            multiple: true,
+            tags: true,
+            dropdownParent: $('#implementation-modal .modal-content'),
+            ajax: {
+                url: '/ldap',
+                dataType: 'json',
+                delay: 50,
+                data: function (params) {
+                    return {
+                        search: params.term // Search term
+                    };
+                },
+                processResults: function (data) {
+                    return {
+                        results: $.map(data, function (item) {
+                            return {
+                                id: item.engineer, // Use the engineer's name as the id
+                                text: item.engineer, // And display text
+                                created_date: item.created_date // Add the engineer's creation date
+                            };
+                        }).sort(function(a, b) {
+                            // Compare the engineer names (text) to sort them alphabetically
+                            return a.text.localeCompare(b.text);
+                        })
+                    };
+                }
+            },
+            templateResult: function(data) {
+                if (!data.email) {
+                    return data.text;
+                }
+                return $('<span>' + data.text + ' (' + data.email + ')</span>');
+            },
+            escapeMarkup: function(markup) {
+                return markup;
+            }
+        });
     });
-  });
+       // Event listener for changes in the selected team members
+       $('#engineers').on('change', function (e) {
+        var selectedEngineers = $(this).select2('data');
+        var emails = selectedEngineers.map(function (engineer) {
+            return engineer.email; // Extract the email of each selected engineer
+        }).join(', ');
+
+        // Extract the creation date of the first selected engineer
+        var creationDate = selectedEngineers.length > 0 ? selectedEngineers[0].created_date : '';
+
+        $('#tm_email').val(emails); // Set the value of the hidden input for emails
+        $('#created_dateTM').val(creationDate); // Set the value of the hidden input for creation date
+    });
+
     // Event listener for changes in the selected project manager
-    $('#projectManagerImp').on('select2:select', function (e) {
+    $('#projectManager').on('select2:select', function (e) {
         var selectedManager = e.params.data;
         $('#pm_email').val(selectedManager.email); // Set the value of the hidden input to the selected manager's email
     });
@@ -178,7 +232,7 @@ $(document).ready(function() {
         }).join(', ');
         $('#iSupport_product').val(productLineDescriptions);
     }
-    
+
     $(function(){
         // Bind the calculate function to the input event of projectMandays and projectAmountGross
         $('#projectMandays, #projectAmountGross').on('input', calculate);
