@@ -252,7 +252,8 @@ class ISupportController extends Controller
                     'company' => $projectSignoff->getProjSignoffApprovers->pluck('company'),
                     'name' => $projectSignoff->getProjSignoffApprovers->pluck('name'),
                     'position' => $projectSignoff->getProjSignoffApprovers->pluck('position'),
-                    'email_address' => $projectSignoff->getProjSignoffApprovers->pluck('email_address')
+                    'email_address' => $projectSignoff->getProjSignoffApprovers->pluck('email_address'),
+                    'statusforApproval' => $projectSignoff->getProjSignoffApprovers->pluck('status')
                 ];
     
             $actionPlanArray[] = $actionPlans;
