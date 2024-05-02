@@ -10,11 +10,44 @@ function enableInputs() {
 }
 
 $(document).ready(function() {
-        $('#implementation-datatable tbody').on('click', 'tr', function() {
-           
-            $('#projectSignOffModal').modal('show');
-            disableInputs();
-        });
+    $('#implementation-datatable tbody').on('click', 'tr', function() {
+        // Show the modal and disable inputs (assuming disableInputs function is defined)
+        $('#projectSignOffModal').modal('show');
+        disableInputs();
+        
+        // Get the status value from the clicked row's 15th cell (index 14)
+        var status = $(this).find('td:eq(14)').text().trim();
+        
+        
+        // Update the status text
+        $('#statusText').text(status);
+        
+        
+        // Remove previous classes and add the appropriate class based on status
+        $('#statusVal').removeClass().addClass('status');
+
+        switch(status) {
+            case 'For Approval':
+            case 'Draft':
+                $('#statusVal').addClass('pending-status');
+                break;
+            case 'Approved':
+                $('#statusVal').addClass('approved-status');
+                break;
+            case 'Disapproved':
+                $('#statusVal').addClass('rejected-status');
+                break;
+            default:
+                // Handle other statuses or do nothing
+        }
+
+        var data = $(this).data('created')
+        var createdBy = data;
+        $("#created_by").val(createdBy);
+
     });
+});
+
+
 
 
