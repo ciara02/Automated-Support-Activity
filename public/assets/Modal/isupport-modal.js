@@ -41,6 +41,8 @@ $(document).ready(function() {
                 break;
             case 'For Approval':
                 $('#statusVal').addClass('forApproval-status');
+                showButtons();
+                $('#approvalBtn').hide();
                 break;
             case 'Approved':
                 $('#statusVal').addClass('approved-status');
