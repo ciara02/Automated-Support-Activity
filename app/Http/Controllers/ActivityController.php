@@ -355,13 +355,25 @@ class ActivityController extends Controller
     public function getSummaryReport(Request $request)
     {
         $refNo = $request->refNo;
+        $getSummaryReport = tbl_activityReport::leftjoin('tbl_participants', 'tbl_activityReport.ar_id', '=', 'tbl_participants.ar_id')
+            ->select('participant', 'position')
+            ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+            ->get();
+
+            return response()->json($getSummaryReport);
+            // return response()->json(['time_expected' => $getSummaryReport->key_time ?? '', 'Participant' => $getSummaryReport->participant ?? '' , 'Position' => $getSummaryReport->position ?? '' ]);
+    }
+
+
+    public function getSummaryReport_time(Request $request)
+    {
+        $refNo = $request->refNo;
         $getSummaryReport = tbl_activityReport::leftjoin('tbl_time_list', 'tbl_activityReport.ar_timeExpected', '=', 'tbl_time_list.key_id')
-                        ->leftjoin('tbl_participants', 'tbl_activityReport.ar_id', '=', 'tbl_participants.ar_id')
-            ->select('key_time', 'participant', 'position')
+            ->select('key_time')
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->first();
 
-        return response()->json(['time_expected' => $getSummaryReport->key_time ?? '', 'Participant' => $getSummaryReport->participant ?? '' , 'Position' => $getSummaryReport->position ?? '' ]);
+            return response()->json(['time_expected' => $getSummaryReport->key_time ?? '']);
     }
 
     //////////// Activity Report Activity Type Dynamic Dropdown /////////////////////////
