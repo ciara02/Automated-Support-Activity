@@ -26,6 +26,7 @@ class ISupportController extends Controller
                 'proj_code',
                 'proj_name',
                 'created_date',
+                'created_by',
                 'business_unit_id',
                 'product_line',
                 'service_category',
