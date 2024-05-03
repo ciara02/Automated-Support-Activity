@@ -34,20 +34,24 @@ $(document).ready(function() {
 
         if(status == "For Approval"){
             $("#proj_signOffBtn").hide();
+            $("#mandayrefCard").hide();
             hideSaveBackbutton();
         }else if(status == "Approved"){
+            $("#mandayrefCard").hide();
             $("#proj_signOffBtn").show();
             hidebutton();
             hideSaveBackbutton();
         }
         else if(status == "Disapproved"){
             $("#proj_signOffBtn").hide();
+            $("#mandayrefCard").hide();
             hidebutton();
             hideSaveBackbutton();
         }
         else{
             showbutton();
             $("#proj_signOffBtn").hide();
+            $("#mandayrefCard").hide();
             hideSaveBackbutton();
         }
     });
@@ -56,6 +60,7 @@ $(document).ready(function() {
         enableform();
         hidebutton();
         showSaveBackbutton();
+        $("#mandayrefCard").show();
         $("#proj_signOffBtn").hide();
     });
   
