@@ -246,6 +246,8 @@
             <button type="button" class="btn btn-primary" id="edit_button">Edit</button>
             <button type="button" class="btn btn-warning" id="proj_completedBtn">Project Completed</button>
             <button type="button" class="btn btn-warning" id="proj_signOffBtn">View Project Signoff</button>
+            <button type="button" class="btn btn-secondary"id="backBtn" data-bs-dismiss="modal">Back</button>
+            <button type="button" class="btn btn-success" id="saveBtn">Save</button>
         </div>
         <div class="modal-footer justify-content-center">
           <p class="text-center">

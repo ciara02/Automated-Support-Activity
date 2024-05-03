@@ -2,6 +2,14 @@ function hidebutton(){
     $("#edit_button, #proj_completedBtn").hide();
 }
 
+function hideSaveBackbutton(){
+    $("#backBtn, #saveBtn").hide();
+}
+
+function showSaveBackbutton(){
+    $("#backBtn, #saveBtn").show();
+}
+
 function showbutton(){
     $("#edit_button, #proj_completedBtn").show();
 }
@@ -26,23 +34,28 @@ $(document).ready(function() {
 
         if(status == "For Approval"){
             $("#proj_signOffBtn").hide();
+            hideSaveBackbutton();
         }else if(status == "Approved"){
             $("#proj_signOffBtn").show();
             hidebutton();
+            hideSaveBackbutton();
         }
         else if(status == "Disapproved"){
             $("#proj_signOffBtn").hide();
             hidebutton();
+            hideSaveBackbutton();
         }
         else{
             showbutton();
             $("#proj_signOffBtn").hide();
+            hideSaveBackbutton();
         }
     });
     $('#edit_button').click(function() {
         console.log('Edit button clicked!');
         enableform();
         hidebutton();
+        showSaveBackbutton();
         $("#proj_signOffBtn").hide();
     });
   
