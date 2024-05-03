@@ -106,6 +106,42 @@ $(document).ready(function() {
         $("#projectType").val(proj_types);
         $("#project_type").text(proj_types);
 
+        var proj_Manager= $(this).data('manager');
+        console.log("Project Manager: "+ proj_Manager);
+        // Check if service_Cat is null or empty and replace with "N/A"
+        proj_Manager = proj_Manager ? proj_Manager : "N/A";
+        var proj_ManagerDropdown = $('#projectManager');
+        // Remove existing options (if any)
+        proj_ManagerDropdown.empty();
+        // Add the new engineer option
+        proj_ManagerDropdown.append(new Option(proj_Manager, proj_Manager, true, true));
+        // Trigger change event to update Select2 dropdown
+        proj_ManagerDropdown.trigger('change');
+        $("#projectManager").val(proj_Manager);
+        
+        //array teeam members display dropdown
+        var proj_members = $(this).data('members');
+        console.log("Project Members: " + proj_members);
+        // Check if proj_members is null or empty and replace with an empty array
+        proj_members = proj_members ? proj_members.split(',') : [];
+        // Filter out empty or whitespace-only values and remove duplicates
+        proj_members = proj_members.filter(function(member) {
+            return member.trim() !== "";
+        });
+        proj_members = Array.from(new Set(proj_members));
+        var proj_membersDropdown = $('#engineers');
+        // Remove existing options (if any)
+        proj_membersDropdown.empty();
+        // Add each unique project member as a separate option
+        proj_members.forEach(function(member) {
+            // Trim whitespace from member name
+            var trimmedMember = member.trim();
+            // Add a new option for each project member
+            proj_membersDropdown.append(new Option(trimmedMember, trimmedMember, true, true));
+        });
+        // Trigger change event to update Select2 dropdown
+        proj_membersDropdown.trigger('change');
+        
     });
     $('#edit_button').click(function() {
         console.log('Edit button clicked!');
