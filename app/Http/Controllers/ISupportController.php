@@ -21,7 +21,7 @@ class ISupportController extends Controller
     // IMPLEMENTATION MENU
     public function fetchImplementationProjects($projTypeId)
     {
-        return tbl_project_list::with('businessUnit', 'financial_status', 'project_signoff', 'doer_engineers','project_signoff')
+        return tbl_project_list::with('businessUnit', 'financial_status', 'project_signoff', 'doer_engineers','project_signoff', 'project_type')
             ->select(
                 'proj_code',
                 'proj_name',
@@ -44,7 +44,8 @@ class ISupportController extends Controller
                 'endUser',
                 'manday',
                 'id',
-                'special_instruction'
+                'special_instruction',
+                'proj_type_id'
             )
             ->where('proj_type_id', $projTypeId)
             ->get()

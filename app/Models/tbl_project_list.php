@@ -48,9 +48,9 @@ class tbl_project_list extends Model
     
     use HasFactory;
 
-    public function proj_type()
+    public function project_type()
     {
-        return $this->belongsTo(tbl_project_type_list::class, 'id', 'proj_type_id');
+        return $this->belongsTo(tbl_project_type_list::class, 'proj_type_id', 'id');
     }
 
     public function businessUnit()
