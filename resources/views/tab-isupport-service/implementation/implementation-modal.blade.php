@@ -7,14 +7,14 @@
                     <div>
                         <img src="{{ asset('assets/img/official-logo.png') }}" class="vst-logo">
                     </div>
-                    <div class="card card-custom">
-                     <div class = "row ">
+                    <div class="card card-custom" >
+                     <div class = "row " >
                         <div class=" d-flex align-items-center mb-2 mt-2 gap-2">
-                            <label for="reportDropdown" class="mb-4"><strong>Report:</strong></label>
+                            <label for="reportDropdown" class="mb-4"><strong>Report: </strong><span id="report_text">Project</span></label>
                         </div>
         
                         <div class=" d-flex align-items-center gap-2">
-                            <label for="projectTypesDropdown" class="mb-4"><strong>Project Types:</strong></label>
+                            <label for="projectTypesDropdown" class="mb-4"><strong>Project Types: </strong><span id="project_type"></span></label>
                         </div>
                      </div>
                     </div>

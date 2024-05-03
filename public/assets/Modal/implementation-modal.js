@@ -104,8 +104,7 @@ $(document).ready(function() {
         // Trigger change event to update Select2 dropdown
         proj_typesDropdown.trigger('change');
         $("#projectType").val(proj_types);
-
-
+        $("#project_type").text(proj_types);
 
     });
     $('#edit_button').click(function() {
@@ -115,6 +114,8 @@ $(document).ready(function() {
         showSaveBackbutton();
         $("#mandayrefCard").show();
         $("#proj_signOffBtn").hide();
+        $("#report_text").hide();
+        $("#project_type").hide();
     });
     // Prevent form submission if "N/A" is selected
     $('#implement_maintain').submit(function(event) {
