@@ -317,7 +317,7 @@
                         <div class="row">
                             <div class="form-group">
                                 <label for="customerReq"> Enter Customer Requirements:</label>
-                                <textarea class="form-control" id="customerReq" rows="3"></textarea>
+                                <textarea class="form-control" id="customerReqfield" rows="3"></textarea>
                             </div>
                         </div>
                     </div>
@@ -332,7 +332,7 @@
                         <div class="row">
                             <div class="form-group">
                                 <label for="activity_done"> Enter Activity:</label>
-                                <textarea class="form-control" id="activity_done" rows="6"></textarea>
+                                <textarea class="form-control" id="activity_donefield" rows="6"></textarea>
                             </div>
                         </div>
                     </div>
@@ -347,7 +347,7 @@
                         <div class="row">
                             <div class="form-group">
                                 <label for="Agreements"> Enter Agreements:</label>
-                                <textarea class="form-control" id="Agreements" rows="3"></textarea>
+                                <textarea class="form-control" id="Agreementsfield" rows="3"></textarea>
                             </div>
                         </div>
                     </div>

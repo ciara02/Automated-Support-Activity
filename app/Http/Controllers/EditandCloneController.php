@@ -75,6 +75,10 @@ class EditandCloneController extends Controller
 
         $ParticipantandPosition = $request->input('formData');
 
+        $CustomerRequirements = $request->input('customer_req');
+        $ActivityDone= $request->input('Activity_Done');
+        $Agreements_modal = $request->input('Agreements');
+
         $reportconvert = 0;
         $statusconvert = 0;
         $projtypeconvert = 0;
@@ -176,9 +180,15 @@ class EditandCloneController extends Controller
             $activityReport->ar_activityDate = $Act_dateClone;
             $activityReport->ar_venue = $VenueClone;
             $activityReport->ar_sendCopyTo = $Send_copy_toClone;
-            // $activityReport->ar_productLine = $Product_lineClone;
 
-            /////////////////// Time Expected, Reported, Exited ////////////////////
+            
+            //////////Customer Req,  Activity Done, Agreements ///////////////////
+            
+            $activityReport->ar_custRequirements = $CustomerRequirements;
+            $activityReport->ar_activityDone = $ActivityDone;
+            $activityReport->ar_agreements = $Agreements_modal;
+
+            /////////////////// Time Expected, Reported, Exited //////////////////
 
             $keyId_reported = tbl_time_list::where('key_time', $Time_reportedClone)->value('key_id');
             $activityReport->ar_timeReported = $keyId_reported;
