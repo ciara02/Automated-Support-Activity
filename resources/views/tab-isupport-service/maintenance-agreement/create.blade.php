@@ -185,17 +185,19 @@
                             <label for="endUser" class="form-label">End User:</label>
                             <input type="text" name="endUser" id="endUser" class="form-control" placeholder="MSI if Internal Project">
                         </div>
-                        <div class="col-md-4 d-flex align-items-center gap-2">
+                        <div class="col-md-4 d-flex flex-column gap-2">
+                            <div class="d-flex align-items-center gap-2 mb-3">
                             <label for="endUserContactNumber" class="form-label">End User Contact #:</label>
                             <input type="text" name="endUserContactNumber" id="endUserContactNumber" class="form-control">
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                            <label for="endUserLocation" class="form-label">EndUser Location:</label>
+                            <input type="text" name="endUserLocation" id="endUserLocation" class="form-control">
+                            </div>
                         </div>
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="endUserPhoneEmail" class="form-label">Phone/Email:</label>
                             <input type="text" name="endUserPhoneEmail" id="endUserPhoneEmail" class="form-control">
-                        </div>
-                        <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="endUserLocation" class="form-label">Phone/Email:</label>
-                            <input type="text" name="endUserLocation" id="endUserLocation" class="form-control">
                         </div>
                     </div>
                 </div>
