@@ -1,7 +1,33 @@
+function hidebutton(){
+    $("#edit_button, #proj_completedBtn").hide();
+}
+
+function showbutton(){
+    $("#edit_button, #proj_completedBtn").show();
+}
+
 $(document).ready(function() {
     $('#implementation-datatable tbody').on('click', 'tr', function() {
         // Show the modal and disable inputs (assuming disableInputs function is defined)
         $('#implementation-modal').modal('show');
+
+        var status = $(this).find('.signoff-status').text().trim();
+        console.log(status);
+
+        if(status == "For Approval"){
+            $("#proj_signOffBtn").hide();
+        }else if(status == "Approved"){
+            $("#proj_signOffBtn").show();
+            hidebutton();
+        }
+        else if(status == "Disapproved"){
+            $("#proj_signOffBtn").hide();
+            hidebutton();
+        }
+        else{
+            showbutton();
+            $("#proj_signOffBtn").hide();
+        }
     });
 
   

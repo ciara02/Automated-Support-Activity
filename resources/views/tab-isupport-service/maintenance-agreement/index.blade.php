@@ -84,7 +84,7 @@
                                 No Doers/Engineers
                             @endif
                             </td>
-                            <td>{{ $project->signoff }}</td>
+                            <td class="signoff-status">{{ $project->signoff }}</td>
                             <td>{!! nl2br($project->special_instruction) !!}</td>
                         </tr>
                     @endforeach
