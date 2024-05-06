@@ -97,6 +97,7 @@ Route::get('/tab-isupport-service/getBusinessUnit', [ISupportController::class, 
 Route::get('/tab-isupport-service/maintenance-agreement', [ISupportController::class, 'maintenanceAgreementIndex'])->name('tab-isupport-service.maintenance-agreement.index');
 Route::get('/tab-isupport-service/maintenance-agreement/create', [ISupportController::class, 'maintenanceAgreementCreate'])->name('tab-isupport-service.maintenance-agreement.create');
 Route::get('/tab-isupport-service/maintenance-agreement/print', [ISupportController::class, 'maintenanceAgreementPrint'])->name('tab-isupport-service.maintenance-agreement.print');
+Route::post('/tab-isupport/totalMandayUsed', [ISupportController::class, 'getTotalMandaysUsed'])->name('totalmanday.get');
 
 // Project Sign-off
 Route::get('/tab-isupport-service/project-sign-off', [ISupportController::class, 'projectSignOffIndex'])->name('tab-isupport-service.project-sign-off.index');

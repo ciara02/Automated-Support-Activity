@@ -21,7 +21,7 @@ function disableform(){
 
 function enableform(){
     // Disable text fields and dropdowns in modal body
-    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select').prop('disabled', false);
+    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select').not('#mondayUsed').prop('disabled', false);
 }
 
 $(document).ready(function() {
@@ -78,6 +78,11 @@ $(document).ready(function() {
         // Trigger change event to update Select2 dropdown
         projectCodeDropdown.trigger('change');
         $("#projectCode").val(projectCode);
+
+        var projectID = $(this).data('id');
+       console.log("Project ID: "+projectID);
+        $('#projectID').val(projectID);
+
 
         var service_Cat = $(this).find('.service_category').text().trim();
         // Check if service_Cat is null or empty and replace with "N/A"
@@ -222,17 +227,41 @@ $(document).ready(function() {
         var endUser = value[3];
         var endUserContact = value[4];
         var endUserEmail = value[5];
-        var endUserLocation = value[6];
+        var projectNet = value[6];
+        var projectCost = value[7];
 
-        $("#cashAdvance").val(cashAdvance);
+        if (cashAdvance === 0) {
+            $("#cashAdvance").val(0);
+        }
         $("#resellers_Contact").val(resellerContact);
         $("#resellerPhoneEmail").val(resellerEmail);
         $("#endUser").val(endUser);
         $("#endUserContactNumber").val(endUserContact);
         $("#endUserPhoneEmail").val(endUserEmail);
-        $("#endUserLocation").val(endUserLocation);
 
+        if (projectNet === 0) {
+            $("#projectAmountNet").val(0);
+        } else if (projectNet === '') {
+            $("#projectAmountNet").val(0);
+        } else {
+            $("#projectAmountNet").val(projectNet);
+        }
 
+        if (projectCost === '0') {
+            $("#perMondayCost").val(0);
+        }
+        else if (projectCost === '') {
+            $("#perMondayCost").val(0);
+        }
+        else {
+            $("#perMondayCost").val(projectCost);
+        }
+
+        var eu_loc= $(this).data('euloc');
+        $("#endUserLocation").val(eu_loc);
+        console.log(endUserLocation);
+
+ 
     });
     $('#edit_button').click(function() {
         console.log('Edit button clicked!');
@@ -504,5 +533,45 @@ $(document).ready(function() {
             $('#projectAmountNet').val(pNet);
             $('#perMondayCost').val(pMcost);
         }
+    });
+});
+
+$(document).ready(function() {
+$('#implementation-datatable tbody').on('click', 'tr', function() {
+    $('#implementation-modal').on('shown.bs.modal', function () {
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+        
+        var projectId = $('#projectID').val().trim(); // Get projectId from your HTML element
+        var projectIdArray = projectId.split(',').filter(function(id) {
+            return id.trim() !== "";
+        });
+    
+        var engineers = $('#engineers').val(); // Get engineers array from your HTML element
+            console.log("Engineers before split:", engineers); // Log engineers before splitting
+            console.log(projectIdArray);
+
+            $.ajax({
+                url: '/tab-isupport/totalMandayUsed', // Replace this with your actual controller route
+                type: 'POST',
+                data: {
+                    projectId: projectIdArray,
+                    engineers: engineers
+                },
+                success: function(response) {
+                    // Handle success response
+                    console.log(response);
+                    // You can do something with the response here, for example, update UI
+                    $('#mondayUsed').val(response.totalMandaysAll);
+                },
+                error: function(xhr, status, error) {
+                    // Handle error
+                    console.error(xhr.responseText);
+                }
+            });
+        });
     });
 });

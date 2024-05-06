@@ -1,7 +1,8 @@
 <!-- Modal -->
   <div class="modal fade" id="implementation-modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
     <div class="modal-dialog modal-xl">
-        <form id="implement_maintain" action="">
+        <form id="implement_maintain" action="" method="POST">
+            @csrf
             <div class="modal-content ">
                 <div class="modal-header align-items-start justify-content-between">
                     <div>
@@ -126,7 +127,7 @@
                         <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="projectMandays" class="form-label">Project Manday/s:</label>
-                                <input type="number" name="projectMandays" id="projectMandays" class="form-control" placeholder="How many manday/s?" required>
+                                <input type="number" name="projectMandays" id="projectMandays" class="form-control" placeholder="How many manday/s?" disabled>
                             </div>
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="projectAmountGross" class="form-label">Project Amount (Gross):</label>
@@ -139,11 +140,11 @@
         
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="perMondayCost" class="form-label">Per Manday's Cost:</label>
-                                <input type="number" name="perMondayCost" id="perMondayCost" class="form-control" disabled>
+                                <input type="number" name="perMondayCost" id="perMondayCost"  value="0" class="form-control" disabled>
                             </div>
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="projectAmountNet" class="form-label">Project Amount (Net):</label>
-                                <input type="number" name="projectAmountNet" id="projectAmountNet" class="form-control" disabled>
+                                <input type="number" name="projectAmountNet" id="projectAmountNet" value="0" class="form-control" disabled >
                             </div>
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="soNumber" class="form-label">SO #:</label>
@@ -152,7 +153,8 @@
         
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="mondayUsed" class="form-label">Manday/s Used:</label>
-                                <input type="text" name="mondayUsed" id="mondayUsed" class="form-control" disabled placeholder="Total manday used">
+                                <input type="text" name="mondayUsed" id="mondayUsed" class="form-control"  placeholder="Total manday used" disabled>
+                                <input type="hidden" name="projectId" id="projectID">
                             </div>
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="cashAdvance" class="form-label">Cash Advance:</label>
