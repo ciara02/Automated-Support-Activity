@@ -76,8 +76,10 @@ class EditandCloneController extends Controller
         $ParticipantandPosition = $request->input('formData');
 
         $CustomerRequirements = $request->input('customer_req');
-        $ActivityDone= $request->input('Activity_Done');
+        $ActivityDone = $request->input('Activity_Done');
         $Agreements_modal = $request->input('Agreements');
+
+        $ActionPlanandRecommendation = $request->input('ActionPlanRecommendation');
 
         $reportconvert = 0;
         $statusconvert = 0;
@@ -181,9 +183,9 @@ class EditandCloneController extends Controller
             $activityReport->ar_venue = $VenueClone;
             $activityReport->ar_sendCopyTo = $Send_copy_toClone;
 
-            
+
             //////////Customer Req,  Activity Done, Agreements ///////////////////
-            
+
             $activityReport->ar_custRequirements = $CustomerRequirements;
             $activityReport->ar_activityDone = $ActivityDone;
             $activityReport->ar_agreements = $Agreements_modal;
@@ -207,26 +209,51 @@ class EditandCloneController extends Controller
 
             $activityReport->save();
 
+            if (is_array($ParticipantandPosition) && !empty($ParticipantandPosition)) {
+                foreach ($ParticipantandPosition as $ParticipantandPositions) {
+                    // Extract participant and position data
+                    $participant = $ParticipantandPositions['participant'];
+                    $position = $ParticipantandPositions['position'];
 
-            foreach ($ParticipantandPosition as $ParticipantandPositions) {
-                // Extract participant and position data
-                $participant = $ParticipantandPositions['participant'];
-                $position = $ParticipantandPositions['position'];
+                    // Create a new instance of tbl_participants model
+                    $participantModel = new tbl_participants();
 
-                // Create a new instance of tbl_participants model
-                $participantModel = new tbl_participants();
+                    // Set participant and position attributes
+                    $participantModel->participant = $participant;
+                    $participantModel->position = $position;
 
-                // Set participant and position attributes
-                $participantModel->participant = $participant;
-                $participantModel->position = $position;
+                    $participantModel->ar_id = $activityReport->ar_id;
 
-                $participantModel->ar_id = $activityReport->ar_id;
-
-                // Save the participant to the database
-                $participantModel->save();
+                    // Save the participant to the database
+                    $participantModel->save();
+                }
+            } else {
+                Log::error("Error occurred while Saving Participants and Position");
             }
 
+            if (is_array($ActionPlanandRecommendation) && !empty($ActionPlanandRecommendation)) {
+                foreach ($ActionPlanandRecommendation as $ActionPlanandRecommendations) {
+                    // Extract participant and position data
+                    $Plantargetdate = $ActionPlanandRecommendations['plantarget'];
+                    $Plandetails = $ActionPlanandRecommendations['details'];
+                    $Planowner = $ActionPlanandRecommendations['planowner'];
 
+                    // Create a new instance of tbl_participants model
+                    $ActionPlanModel = new tbl_actionPlan();
+
+                    // Set participant and position attributes
+                    $ActionPlanModel->PlanTargetDate = $Plantargetdate;
+                    $ActionPlanModel->PlanDetails = $Plandetails;
+                    $ActionPlanModel->PlanOwner = $Planowner;
+
+                    $ActionPlanModel->ar_id = $activityReport->ar_id;
+
+                    // Save the participant to the database
+                    $ActionPlanModel->save();
+                }
+            } else {
+                Log::error("Error occurred while Saving Action Plan and Recommendation ");
+            }
 
             $productLineQuery = new ProductLineQuery();
 

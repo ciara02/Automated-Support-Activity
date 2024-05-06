@@ -351,6 +351,17 @@ class ActivityController extends Controller
         , 'cust_requirements' => $getContractDetails->ar_custRequirements ?? '', 'activity_done' => $getContractDetails->ar_activityDone ?? '', 'agreements' => $getContractDetails->ar_agreements ?? '']);
     }
 
+         //////////// Action Plan / Recommendation Modal /////////////////////////
+         public function ActionPlanRecommendation (Request $request){
+            $refNo = $request->refNo;
+            $ActionPlanRecommendation= tbl_activityReport::leftjoin('tbl_actionPlan', 'tbl_activityReport.ar_id', '=', 'tbl_actionPlan.ar_id')
+            ->select('PlanTargetDate', 'PlanDetails', 'PlanOwner')
+            ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+            ->get();
+    
+            return response()->json($ActionPlanRecommendation);
+        }
+
     //////////// Activity Report Get Time Expected Participant/Position Modal /////////////////////////
     public function getSummaryReport(Request $request)
     {

@@ -354,47 +354,9 @@
                 <div class="card mt-3" id="action_plan_recommendation">
                     <div class="card-header">IV. Action Plan / Recommendation</div>
                     <div class="card-body">
-                        <div class="row cloned-action-plan-recommendation-modal">
-                            <!-- Starting Date -->
-                            <div class="col-md-3">
-                                <div class="participant-container mb-3">
-                                    <label class="form-label">Target Date:</label>
-                                    <div class="input-group">
-                                        <input type="date" class="form-control" id="target_date"
-                                            placeholder="Enter Starting Date" value="" required>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Details -->
-                            <div class="col-md-4">
-                                <div class="position-container mb-3">
-                                    <label class="form-label">Details:</label>
-                                    <div class="input-group">
-                                        <textarea type="text" class="form-control" id="details" placeholder="Enter Details" rows="3"></textarea>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Owner -->
-                            <div class="col-md-3">
-                                <div class="position-container mb-3">
-                                    <label class="form-label">Owner:</label>
-                                    <div class="input-group">
-                                        <input type="text" class="form-control" id="owner"
-                                            placeholder="Enter Owner" value="" required>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Add/Remove Buttons -->
-                            <div class="col-md-2 d-flex justify-content-center align-items-center gap-2 lower-buttons">
-                                <button class="btn btn-success add-field" type="button"
-                                    style="width: 100px; height:50px !important;">Add</button>
-                                <button class="btn btn-danger remove-field" type="button"
-                                    style="width: 100px; height:50px !important;">Remove</button>
-                            </div>
-
+                        {{-- <div class="row cloned-action-plan-recommendation-modal" id="ActionPlan_Recommendation"> --}}
+                            <div id="ActionPlan_Recommendation">
+                         <!-- Dynamic Action Plan and Recommendation fields will be appended here -->
                         </div>
                     </div>
                 </div>
