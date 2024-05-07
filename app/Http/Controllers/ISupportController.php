@@ -9,6 +9,7 @@ use App\Models\tbl_cashAdvance;
 use App\Services\ProjectQuery;
 use Illuminate\Http\Request;
 use App\Models\tbl_engineers;
+use App\Models\tbl_payment;
 use App\Models\tbl_proj_attachment;
 use App\Models\tbl_project_list;
 use App\Models\tbl_projectMember;
@@ -567,6 +568,26 @@ class ISupportController extends Controller
                                             ->pluck('ar_refNo'); // Pluck only ar_refNo
         
         return response()->json($getMandayRef);
+    }
+
+    public function paymentStatus(Request $request)
+    {
+        $projectId = $request->input('projectId');
+        
+        // Ensure project ID is an array
+        $projectIds = is_array($projectId) ? $projectId : [$projectId];
+        
+        // Fetch ar_refNo based on project IDs
+        $paymentStatus = tbl_payment::whereIn('project_id', $projectIds)
+        ->select('payment_status', 'updated_by', 'date') // Select payment_status and updated_by
+        ->get()
+        ->map(function ($payment) {
+            // Format the date to 'Y-m-d' format
+            $payment->date = date('Y-m-d', strtotime($payment->date));
+            return $payment;
+        });
+        
+        return response()->json($paymentStatus);
     }
     
     
