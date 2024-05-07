@@ -91,4 +91,8 @@ class tbl_project_list extends Model
     public function cashAdvance(){
         return $this->hasOne(tbl_cashAdvance::class, 'project_id', 'id');
     }
+
+    public function proj_attachments(){
+        return $this->hasMany(tbl_proj_attachment::class, 'proj_id', 'id');
+    }
 }

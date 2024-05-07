@@ -251,6 +251,19 @@
                         </div>
                     </div>
                 </div>
+                <div class="row mt-3 mt-4" style="margin-left:5%;">
+                    <div class="col-md-4 text-center">
+                        <label for="implementationSupportingDocument" class="form-label"><strong>Supporting documents: </strong></label>
+                        <div id="implementAttachment"></div>
+                    </div>
+                </div>
+                <div class="row mt-3 justify-content-center mb-4" >
+                    <div class="col-md-4 text-center">
+                        <label for="implementationSupportingDocument" class="form-label"><strong>Attach Supporting Documents Here:</strong></label>
+                        <input class="form-control" type="file" name="implementationSupportingDocument" id="implementationSupportingDocument" multiple>
+                    </div>
+                </div>
+                
             </div>
             <div class="d-flex justify-content-center gap-2 mb-4">
                 <button type="button" class="btn btn-primary" id="edit_button">Edit</button>
