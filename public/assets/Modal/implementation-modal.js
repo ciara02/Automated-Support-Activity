@@ -634,4 +634,53 @@ $(document).ready(function() {
 });
 
 
-
+$(document).ready(function() {
+    $('#implementation-datatable tbody').on('click', 'tr', function() {
+        $('#implementation-modal').on('shown.bs.modal', function () {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+            
+            var projectId = $('#projectID').val().trim(); // Get projectId from your HTML element
+            var projectIdArray = projectId.split(',').filter(function(id) {
+                return id.trim() !== "";
+            });
+            
+            // Get the HTML content of the column containing engineers
+            var engineers = $('#engineers').val();
+            console.log("Engineers Before Split:", engineers); // Log engineers
+            // Make an AJAX request to fetch the engineer manday values
+            $.ajax({
+                url: '/tab-isupport/MandayRefNo',
+                type: 'POST',
+                data: {
+                    projectId: projectIdArray,
+                    engineers: engineers
+                },
+                success: function(response) {
+                    console.log('Success', response);
+                
+                    // Empty the container first
+                    $("#mandayRefContainer").empty();
+                
+                    // Iterate over each ar_refNo in the response array
+                    response.forEach(function(arRefNo) {
+                        // Create input fields for reference numbers
+                        var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2" style="text-align: center;">\
+                        <p class="ar_refNo" style="width: 100%;"><strong>ASA#: </strong><a href="/your-link/' + arRefNo + '" target="_blank">' + arRefNo + '</a></p>\
+                            </div>';
+                        // Append input fields to the container
+                        $("#mandayRefContainer").append(inputHTML);
+                    });
+                },
+                
+                
+                error: function(xhr, status, error) {
+                    console.error(xhr.responseText);
+                }
+            });
+        });
+    });
+});
