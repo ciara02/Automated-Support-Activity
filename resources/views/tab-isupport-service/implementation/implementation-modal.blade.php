@@ -174,8 +174,8 @@
                                 </div>
                                 <div class="col-md-4 align-items-center gap-2">
                                     <label for="doer" class="form-label">Doer:</label>
-                                    <input type="text" name="doer" id="doer" class="form-control" placeholder="">
-                                </div>
+                                    <div id="doerContainer" class="row"></div>
+                                </div>                                
                                 
                                 <div class="col-md-4 align-items-center gap-2">
                                     <div class=" d-flex align-items-center gap-4">

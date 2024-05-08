@@ -261,7 +261,8 @@ $(document).ready(function() {
         $("#endUserLocation").val(eu_loc);
         console.log(endUserLocation);
 
- 
+   
+
     });
     $('#edit_button').click(function() {
         console.log('Edit button clicked!');
@@ -575,3 +576,62 @@ $('#implementation-datatable tbody').on('click', 'tr', function() {
         });
     });
 });
+$(document).ready(function() {
+    $('#implementation-datatable tbody').on('click', 'tr', function() {
+        $('#implementation-modal').on('shown.bs.modal', function () {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+            
+            var projectId = $('#projectID').val().trim(); // Get projectId from your HTML element
+            var projectIdArray = projectId.split(',').filter(function(id) {
+                return id.trim() !== "";
+            });
+            
+            // Get the HTML content of the column containing engineers
+            var engineers = $('#engineers').val();
+            console.log("Engineers Before Split:", engineers); // Log engineers
+       
+
+            // Make an AJAX request to fetch the engineer manday values
+            $.ajax({
+                url: '/tab-isupport/totalMandayUsed',
+                type: 'POST',
+                data: {
+                    projectId: projectIdArray,
+                    engineers: engineers
+                },
+                success: function(response) {
+                    console.log('Success', response);
+                    // Log the engineer manday values
+                    console.log('Engineer Mandays:', response.engineerMandays);
+                    // Empty the container first
+                    $("#doerContainer").empty();
+
+                    // Iterate over each engineer and its corresponding mandays
+                    engineers.forEach(function(engineer) {
+                        var mandays = response.engineerMandays[engineer] || 0; // Use 0 if engineer has no mandays
+                        var roundedMandays = mandays % 1 === 0 ? mandays : parseFloat(mandays).toFixed(2);
+                        // Create input fields for engineer name and mandays
+                        var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mb-2">\
+                            <input type="text" class="form-control engr_name" placeholder="" style="width: 80%;"\
+                                value="' + engineer + '" readonly>\
+                            <input type="text" class="form-control man_day" placeholder="" style="width: 20%;"\
+                                value="' + roundedMandays + '" readonly>\
+                            </div>';
+                        // Append input fields to the container
+                        $("#doerContainer").append(inputHTML);
+                    });
+                },
+                error: function(xhr, status, error) {
+                    console.error(xhr.responseText);
+                }
+            });
+        });
+    });
+});
+
+
+

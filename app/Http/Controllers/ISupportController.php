@@ -490,63 +490,63 @@ class ISupportController extends Controller
         $engineers = $request->input('engineers');
         $projectId = $request->input('projectId');
     
+        // Ensure engineers and project IDs are arrays
         $engineerNames = is_array($engineers) ? $engineers : [$engineers];
-        $engineerIds = tbl_projectMember::select('project_id')
-        ->where(function ($query) use ($engineerNames) {
-            foreach ($engineerNames as $name) {
-                $query->orWhere('eng_name', 'like', '%' . $name . '%');
-            }
-        })
-        ->pluck('project_id');
-    
-        // Convert projectId to an array if it's not already one
         $projectIds = is_array($projectId) ? $projectId : [$projectId];
-
+    
         $totalMandaysAll = 0;
         $engineerMandays = [];
     
-        $getTotalManday = tbl_activityReport::leftJoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
-        ->leftJoin('tbl_projectMember','tbl_project_list.id', '=', 'tbl_projectMember.project_id')  
-        ->leftJoin('tbl_time_list as timeReported','tbl_activityReport.ar_timeReported','=','timeReported.key_id') 
-        ->leftJoin('tbl_time_list as timeExited','tbl_activityReport.ar_timeExited','=','timeExited.key_id')
-        ->select(
-            'tbl_activityReport.ar_id',
-            'tbl_activityReport.ar_project',
-            'timeExited.key_timestamp as ar_timeExited',
-            'timeReported.key_timestamp as ar_timeReported',
-            'tbl_projectMember.eng_name',
-            'tbl_projectMember.project_id'
-        )
-        ->when(!empty($engineerNames), function ($query) use ($engineerNames) {
-            $query->whereIn('tbl_projectMember.eng_name', $engineerNames);
-        })
-        ->when(!empty($projectIds), function ($query) use ($projectIds) {
-            $query->whereIn('tbl_activityReport.ar_project', $projectIds);
-        })
-        ->get();
+        $getTotalManday = tbl_activityReport::with('projectname', 'MandayEngr', 'MandaytimeFrom', 'MandaytimeTo')
+            ->select(
+                'ar_id',
+                'ar_project',
+                'ar_timeExited',
+                'ar_timeReported'
+            )
+        
+            ->when(!empty($engineerNames), function ($query) use ($engineerNames) {
+                $query->whereHas('MandayEngr', function ($subquery) use ($engineerNames) {
+                    $subquery->whereIn('engr_name', $engineerNames);
+                });
+            })
+
+            ->when(!empty($projectIds), function ($query) use ($projectIds) {
+                $query->whereIn('ar_project', $projectIds);
+            })
+            ->get();
+           
     
-    foreach ($getTotalManday as $manday) {
-        if (isset($manday->ar_timeReported) && isset($manday->ar_timeExited)) {
-            $timeReported = strtotime($manday->ar_timeReported);
-            $timeExited = strtotime($manday->ar_timeExited);
-    
-            $durationInHours = ($timeExited - $timeReported) / (60 * 60);
-    
-            // Calculate the duration in days
-            $manday->durationInDays = $durationInHours / 8;
-    
-            // Add durationInDays to respective engineer's mandays
-            $engineerName = $manday->eng_name;
-            if (!isset($engineerMandays[$engineerName])) {
-                $engineerMandays[$engineerName] = 0;
+            foreach ($getTotalManday as $manday) {
+                if (isset($manday->MandaytimeFrom) && isset($manday->MandaytimeTo)) {
+                    $MandaytimeFrom = $manday->MandaytimeFrom->key_timestamp;
+                    $MandaytimeTo = $manday->MandaytimeTo->key_timestamp;
+            
+                    $MandaytimeFrom = strval($MandaytimeFrom);
+                    $MandaytimeTo = strval($MandaytimeTo);
+            
+                    $durationInHours = (strtotime($MandaytimeTo) - strtotime($MandaytimeFrom)) / (60 * 60);
+            
+                    // Calculate the duration in days
+                    $manday->durationInDays = $durationInHours / 8;
+            
+                    // Add durationInDays to respective engineer's mandays
+                    $engineerName = $manday->MandayEngr->engr_name;
+                    if (!isset($engineerMandays[$engineerName])) {
+                        $engineerMandays[$engineerName] = 0;
+                    }
+                    $engineerMandays[$engineerName] += $manday->durationInDays;
+            
+                    // Add durationInDays to total mandays for all engineers
+                    $totalMandaysAll += $manday->durationInDays;
+                }
             }
-            $engineerMandays[$engineerName] += $manday->durationInDays;
-    
-            // Add durationInDays to total mandays for all engineers
-            $totalMandaysAll += $manday->durationInDays;
-        }
-    }
-    
+
+              // Create a new property to store the total mandays for all engineers
+        $getTotalManday->totalMandaysAll = $totalMandaysAll;
+        
+        // Add a property to store the total mandays for each engineer
+        $getTotalManday->engineerMandays = $engineerMandays;
     
         // Return the response in JSON format
         return response()->json([
@@ -554,6 +554,7 @@ class ISupportController extends Controller
             'engineerMandays' => $engineerMandays
         ]);
     }
+    
     
 }
 
