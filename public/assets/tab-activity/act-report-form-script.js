@@ -10,27 +10,27 @@ $(document).ready(function () {
     }
 
     /////////////////////// Auto-Populate Productline Dropdown //////////////////////////////
-    function setProductLine(clickedRow = null) {
-        var prodLineValue;
-        if (clickedRow) {
-            // If a row is clicked in the DataTable
-            prodLineValue = $(clickedRow).find('td').eq(7).text();
-        } else {
-            // Default to modal's context if no row is clicked
-            prodLineValue = $('#exampleModal').find('td').eq(7).text();
-        }
+    // function setProductLine(clickedRow = null) {
+    //     var prodLineValue;
+    //     if (clickedRow) {
+    //         // If a row is clicked in the DataTable
+    //         prodLineValue = $(clickedRow).find('td').eq(7).text();
+    //     } else {
+    //         // Default to modal's context if no row is clicked
+    //         prodLineValue = $('#exampleModal').find('td').eq(7).text();
+    //     }
 
-        if (prodLineValue) {
-            var productlineName = prodLineValue.split(',');
-            var prodLineDropdown = $('#product_line');
-            prodLineDropdown.empty(); // Clear existing options
-            productlineName.forEach(function (value) {
-                prodLineDropdown.append(new Option(value.trim(), value.trim(), true, true));
-            });
-            prodLineDropdown.trigger('change'); // Update the Select2 dropdown
+    //     if (prodLineValue) {
+    //         var productlineName = prodLineValue.split(',');
+    //         var prodLineDropdown = $('#product_line');
+    //         prodLineDropdown.empty(); // Clear existing options
+    //         productlineName.forEach(function (value) {
+    //             prodLineDropdown.append(new Option(value.trim(), value.trim(), true, true));
+    //         });
+    //         prodLineDropdown.trigger('change'); // Update the Select2 dropdown
 
-        }
-    }
+    //     }
+    // }
 
     ///////////////////////// Auto-Populate Engineeer Dropdown //////////////////////////////
     function setEngineerName(clickedRow = null) {
@@ -184,7 +184,7 @@ $(document).ready(function () {
         $('#prod_code').val(productCode);
         $('#Ref_No').val(referenceNumber);
         ///////////////////////// Auto-Populate Callout Dropdown Functions //////////////////////////////
-        setProductLine(this);
+        // setProductLine(this);
         setEngineerName(this);
         setTimeReported(this);
         setTimeExited(this);
@@ -280,6 +280,30 @@ $.ajax({
         console.error('AJAX error:', status, error);
     }
 });
+/////////////////////////////// Get Product Line ////////////////////////  
+$.ajax({
+    url: '/tab-activity/index/getProdline',
+    type: 'GET',
+    data: { refNo: referenceNumber },
+    success: function (response) {
+        console.log('Response from server ProductLine: ', response);
+
+        var productlineDropdown = $('#product_line');
+        productlineDropdown.empty(); // Clear existing options
+
+        // Parse JSON response
+        var productlines = response.split(','); // Assuming product lines are comma-separated
+
+        productlines.forEach(function (productline) {
+            // Append each product line as an option to the dropdown
+            productlineDropdown.append(new Option(productline, productline, true, true));
+        });
+
+        productlineDropdown.trigger('change'); // Update the Select2 dropdown
+    }
+});
+
+
 ///////////////////////////////////  Action Plan / Recommendation Modal  //////////////////////////////////////////////////////
 
 $.ajax({
