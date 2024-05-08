@@ -16,6 +16,10 @@ use App\Models\tbl_activityType_list;
 use App\Models\tbl_participants;
 use App\Models\tbl_productLine;
 use App\Models\tbl_program_list;
+use App\Models\tbl_project_list;
+use App\Models\LDAPEngineer;
+use App\Services\ProductLineQuery;
+
 
 class EditandCloneController extends Controller
 {
@@ -31,75 +35,245 @@ class EditandCloneController extends Controller
         // Combine date and random number to create the ASA number
         $asaNumber = $formattedDate . '-' . $randomNumber;
 
-        return response()->json( $asaNumber);
+        return response()->json($asaNumber);
     }
 
-    public function saveCloneModal (Request $request){
-    //     $report = $request->input('report');
-    //     $status = $request->input('status');
-    //     $projname = $request->input('projname');
-    //     $projtype = $request->input('projtype');
+    public function saveCloneModal(Request $request)
+    {
+        $report = $request->input('report');
+        $status = $request->input('status');
+        $ref_no = $request->input('reference_num');
+        $projtype = $request->input('projtype');
+        $projname = $request->input('projname');
 
-    //     $reportconvert = 0;
-    //     $statusconvert = 0;
-    //     $projtypeconvert = 0;
+        $activity_detailsClone = $request->input('act_details');
+        $act_details_requesterClone = $request->input('act_details_req');
+        $ProductEngineerClone = $request->input('product_engr');
+        $DatefiledClone = $request->input('date_filed');
+        $ActivityDetailsActivityClone = $request->input('act_details_activity');
+        $DateNeededClone = $request->input('date_needed');
+        $SpecialInstructionClone = $request->input('special_instr');
 
-    //     switch ($report) {
-    //         case "Support Request":
-    //             $reportconvert = 1;
-    //             break;
-    //         case "iSupport Services":
-    //             $reportconvert = 2;
-    //             break;
-    //         case "Client Calls":
-    //             $reportconvert = 3;
-    //             break;
-    //         case "Internal Enablement":
-    //             $reportconvert = 4;
-    //             break;
-    //         case "Partner Enablement/Recruitment":
-    //             $reportconvert = 5;
-    //             break;
-    //         case "Supporting Activity":
-    //             $reportconvert = 6;
-    //             break;
-    //         case "Skills Development":
-    //             $reportconvert = 7;
-    //             break;
-    //         case "Others":
-    //             $reportconvert = 8;
-    //             break;
-    //         default:
-    //             // Handle default case
-    //             break;
-    //         }
+        $resellerClone = $request->input('reseller');
+        $reseller_contactClone = $request->input('reseller_contact');
+        $reseller_phone_emailClone = $request->input('reseller_phone_email');
+        $enduser_nameClone = $request->input('enduser_name');
+        $enduser_contactClone = $request->input('enduser_contact');
+        $enduser_emailClone = $request->input('enduser_email');
+        $enduser_locationClone = $request->input('enduser_location');
 
-    //         switch ($status) {
-    //             case "Pending":
-    //                  $statusconvert = 1;
-    //                 break;
-    //             case "Cancelled":
-    //                  $statusconvert = 2;
-    //                 break;
-    //             case "Activity Report being created":
-    //                  $statusconvert = 3;
-    //                 break;
-    //             case "Completed":
-    //                  $statusconvert = 4;
-    //                 break;
-    //             default:
-    //                 // Handle default case
-    //                 break;
-    //             }
+        $Act_dateClone = $request->input('Act_date');
+        $Activity_typeClone = $request->input('Activity_type');
+        $ProgramClone = $request->input('Program');
+        $Product_lineClone = $request->input('Product_line');
+        $Time_expectedClone = $request->input('Time_expected');
+        $Time_reportedClone = $request->input('Time_reported');
+        $Time_exitedClone = $request->input('Time_exited');
+        $engineer_nameClone = $request->input('engineer_name');
+        $VenueClone = $request->input('Venue');
+        $Send_copy_toClone = $request->input('Send_copy_to');
 
-    // // Save the data to tbl_activityReport
-    // $activityReport = new tbl_activityReport();
-    // $activityReport->ar_report = $reportconvert;
-    // $activityReport->ar_status = $statusconvert;
-    // $activityReport->save();
-    
-    //  // Return success message
-    //  return response()->json(['message' => 'Data saved successfully'], 200);
-     
+        $reportconvert = 0;
+        $statusconvert = 0;
+        $projtypeconvert = 0;
+
+        switch ($report) {
+            case "Support Request":
+                $reportconvert = 1;
+                break;
+            case "iSupport Services":
+                $reportconvert = 2;
+                break;
+            case "Client Calls":
+                $reportconvert = 3;
+                break;
+            case "Internal Enablement":
+                $reportconvert = 4;
+                break;
+            case "Partner Enablement/Recruitment":
+                $reportconvert = 5;
+                break;
+            case "Supporting Activity":
+                $reportconvert = 6;
+                break;
+            case "Skills Development":
+                $reportconvert = 7;
+                break;
+            case "Others":
+                $reportconvert = 8;
+                break;
+            default:
+                // Handle default case
+                break;
+        }
+
+        switch ($status) {
+            case "Pending":
+                $statusconvert = 1;
+                break;
+            case "Cancelled":
+                $statusconvert = 2;
+                break;
+            case "Activity Report being created":
+                $statusconvert = 3;
+                break;
+            case "Completed":
+                $statusconvert = 4;
+                break;
+            default:
+                // Handle default case
+                break;
+        }
+
+        switch ($projtype) {
+            case "Implementation":
+                $projtypeconvert = 1;
+                break;
+            case "Maintenance Agreement":
+                $projtypeconvert = 2;
+                break;
+            default:
+                // Handle default case
+                break;
+        }
+
+        try {
+            ///////////// Header /////////
+            // Save the data to tbl_project_list
+            $project = new tbl_project_list();
+            $project->proj_type_id = $projtypeconvert;
+            $project->proj_name = $projname;
+            $project->save();
+
+            // Save the data to tbl_activityReport
+            $activityReport = new tbl_activityReport();
+            $activityReport->ar_report = $reportconvert;
+            $activityReport->ar_status = $statusconvert;
+            $activityReport->ar_refNo = $ref_no;
+            $activityReport->ar_project = $project->id; // Use the ID of tbl_project_list
+
+            ///////////// Activity Details /////////
+            $activityReport->ar_activity = $activity_detailsClone;
+            $activityReport->ar_requester = $act_details_requesterClone;
+            $activityReport->ar_date_filed = $DatefiledClone;
+            $activityReport->ar_activity =  $ActivityDetailsActivityClone;
+            $activityReport->ar_date_needed =  $DateNeededClone;
+            $activityReport->ar_instruction = $SpecialInstructionClone;
+
+            ///////////// Contract Details /////////
+            $activityReport->ar_resellers = $resellerClone;
+            $activityReport->ar_resellers_contact = $reseller_contactClone;
+            $activityReport->ar_resellers_phoneEmail = $reseller_phone_emailClone;
+            $activityReport->ar_endUser = $enduser_nameClone;
+            $activityReport->ar_endUser_contact = $enduser_contactClone;
+            $activityReport->ar_endUser_phoneEmail = $enduser_emailClone;
+            $activityReport->ar_endUser_loc = $enduser_locationClone;
+
+            ///////////// Activity Summary Report /////////
+
+            $activityReport->ar_activityDate = $Act_dateClone;
+            $activityReport->ar_venue = $VenueClone;
+            $activityReport->ar_sendCopyTo = $Send_copy_toClone;
+            // $activityReport->ar_productLine = $Product_lineClone;
+
+            /////////////////// Time Expected, Reported, Exited ////////////////////
+
+            $keyId_reported = tbl_time_list::where('key_time', $Time_reportedClone)->value('key_id');
+            $activityReport->ar_timeReported = $keyId_reported;
+
+            $keyId_expected = tbl_time_list::where('key_time', $Time_expectedClone)->value('key_id');
+            $activityReport->ar_timeExpected = $keyId_expected;
+
+            $keyId_exited = tbl_time_list::where('key_time', $Time_exitedClone)->value('key_id');
+            $activityReport->ar_timeExited = $keyId_exited;
+
+            $activityType_id = tbl_activityType_list::where('type_name',  $Activity_typeClone)->value('type_id');
+            $activityReport->ar_activityType = $activityType_id;
+
+            $program_id = tbl_program_list::where('program_name', $ProgramClone)->value('program_id');
+            $activityReport->ar_program = $program_id;
+
+            $activityReport->save();
+
+            $productLineQuery = new ProductLineQuery();
+
+            foreach ($Product_lineClone as $productName) {
+                $product_line = new tbl_productLine();
+
+                // Set the product name
+                $product_line->ProductLine = $productName;
+
+                // Fetch product code based on product name
+                $productCode = $productLineQuery->getProductCode($productName);
+
+                // Check if product code is fetched successfully
+                if ($productCode) {
+                    $product_line->ProductCode = $productCode;
+                } else {
+                    $product_line->ProductCode = "Unknown";
+                }
+
+                // Assuming $activityReport is defined somewhere in your code
+                $product_line->ar_id = $activityReport->ar_id;
+
+                // Save the product line
+                $product_line->save();
+            }
+
+            // Save Engineer Name and Email in Prod Engineer
+            if (is_string($ProductEngineerClone)) {
+                $engineerNames = explode(',', $ProductEngineerClone);
+                // Fetch engineers from LDAP
+                $ldapEngineers = LDAPEngineer::fetchFromLDAP();
+                // Iterate over the array of engineer names
+                foreach ($engineerNames as $engineerName) {
+                    // Find the engineer in LDAP data
+                    $ldapEngineer = null;
+                    foreach ($ldapEngineers as $ldap) {
+                        if ($ldap->fullName === trim($engineerName)) {
+                            $ldapEngineer = $ldap;
+                            break;
+                        }
+                    }
+                    if ($ldapEngineer) {
+                        $engineer = new tbl_prodEngineers();
+                        $engineer->prodEngr_name = $ldapEngineer->fullName;
+                        $engineer->prodEngr_email = $ldapEngineer->email;
+                        $engineer->prodEngr_ar_id = $activityReport->ar_id;
+                        $engineer->save();
+                    } else {
+                        Log::error("Error occurred while finding Engineer Email ");
+                    }
+                }
+            }
+            // Save Engineer Name and Email
+            $ldapEngineers = LDAPEngineer::fetchFromLDAP();
+            // Iterate over the array of engineer names
+            foreach ($engineer_nameClone as $engineerNameModal) {
+                // Find the engineer in LDAP data
+                $ldapEngineer = null;
+                foreach ($ldapEngineers as $ldap) {
+                    if ($ldap->fullName === trim($engineerNameModal)) {
+                        $ldapEngineer = $ldap;
+                        break;
+                    }
+                }
+                if ($ldapEngineer) {
+                    $engineer = new tbl_engineers();
+                    $engineer->engr_name = $ldapEngineer->fullName;
+                    $engineer->engr_email = $ldapEngineer->email;
+                    $engineer->engr_ar_id = $activityReport->ar_id;
+                    $engineer->save();
+                } else {
+                    Log::error("Error occurred while finding Engineer Email ");
+                }
+            }
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error("Error occurred while saving activity report: " . $e->getMessage());
+            return response()->json(['error' => 'An error occurred while saving data'], 500);
+        }
+        // Return success message
+        return response()->json(['message' => 'Data saved successfully'], 200);
     }
 }

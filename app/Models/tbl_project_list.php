@@ -7,9 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class tbl_project_list extends Model
 {
+
     public $timestamps = false;
 
     protected $primaryKey = 'id';
+
+
     protected $table = 'tbl_project_list';
 
     protected $fillable = [
