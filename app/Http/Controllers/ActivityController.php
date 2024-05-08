@@ -334,33 +334,63 @@ class ActivityController extends Controller
 
         return response()->json(['projectName' => $getProject->proj_name ?? '', 'projectTypeName' => $getProject->name ?? '']);
     }
-     //////////// Activity Report Contract Details Modal /////////////////////////
-    public function getContractDetails (Request $request){
-        $refNo = $request->refNo;
-        $getContractDetails= tbl_activityReport::select('ar_requester', 'ar_resellers_contact', 'ar_resellers_phoneEmail','ar_endUser','ar_endUser_contact', 
-        'ar_endUser_loc', 'ar_endUser_phoneEmail', 'ar_targetDate', 'ar_details','ar_owner', 'ar_date_needed', 'ar_sendCopyTo', 'ar_instruction', 'ar_date_filed',
-        'ar_custRequirements','ar_activityDone','ar_agreements')
-        ->where('tbl_activityReport.ar_refNo', '=', $refNo)
-        ->first();
 
-        return response()->json(['requester' => $getContractDetails->ar_requester ?? '','reseller_contact' => $getContractDetails->ar_resellers_contact ?? '', 'reseller_phoneEmail' => $getContractDetails->ar_resellers_phoneEmail ?? ''
-        , 'endUser_name' => $getContractDetails->ar_endUser ?? '' , 'endUser_contact' => $getContractDetails->ar_endUser_contact ?? '', 'endUser_loc' => $getContractDetails->ar_endUser_loc ?? '' 
-        , 'endUser_phoneEmail' => $getContractDetails->ar_endUser_phoneEmail ?? '' , 'target_date' => $getContractDetails->ar_targetDate ?? ''
-        , 'details' => $getContractDetails->ar_details ?? '', 'owner' => $getContractDetails->ar_owner ?? '', 'date_needed' => $getContractDetails->ar_date_needed ?? '', 'send_copy' => $getContractDetails->ar_sendCopyTo ?? '' 
-        , 'special_instruction' => $getContractDetails->ar_instruction ?? '' , 'date_filed' => $getContractDetails->ar_date_filed ?? '' 
-        , 'cust_requirements' => $getContractDetails->ar_custRequirements ?? '', 'activity_done' => $getContractDetails->ar_activityDone ?? '', 'agreements' => $getContractDetails->ar_agreements ?? '']);
+    //////////// Get Product Engineer Only /////////////////////////
+
+    public function GetProductEngr(Request $request)
+    {
+        $refNo = $request->refNo;
+
+        $getProdEngr = tbl_activityReport::leftJoin('tbl_prodEngineers', 'tbl_activityReport.ar_id', '=', 'tbl_prodEngineers.prodEngr_ar_id ')
+            ->select('prodEngr_name')
+            ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+            ->get();
+
+        return response()->json($getProdEngr);
     }
 
-         //////////// Action Plan / Recommendation Modal /////////////////////////
-         public function ActionPlanRecommendation (Request $request){
-            $refNo = $request->refNo;
-            $ActionPlanRecommendation= tbl_activityReport::leftjoin('tbl_actionPlan', 'tbl_activityReport.ar_id', '=', 'tbl_actionPlan.ar_id')
+    //////////// Activity Report Contract Details Modal /////////////////////////
+    public function getContractDetails(Request $request)
+    {
+        $refNo = $request->refNo;
+        $getContractDetails = tbl_activityReport::select(
+            'ar_requester',
+            'ar_resellers_contact',
+            'ar_resellers_phoneEmail',
+            'ar_endUser',
+            'ar_endUser_contact',
+            'ar_endUser_loc',
+            'ar_endUser_phoneEmail',
+            'ar_targetDate',
+            'ar_details',
+            'ar_owner',
+            'ar_date_needed',
+            'ar_sendCopyTo',
+            'ar_instruction',
+            'ar_date_filed',
+            'ar_custRequirements',
+            'ar_activityDone',
+            'ar_agreements'
+        )
+            ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+            ->first();
+
+        return response()->json([
+            'requester' => $getContractDetails->ar_requester ?? '', 'reseller_contact' => $getContractDetails->ar_resellers_contact ?? '', 'reseller_phoneEmail' => $getContractDetails->ar_resellers_phoneEmail ?? '', 'endUser_name' => $getContractDetails->ar_endUser ?? '', 'endUser_contact' => $getContractDetails->ar_endUser_contact ?? '', 'endUser_loc' => $getContractDetails->ar_endUser_loc ?? '', 'endUser_phoneEmail' => $getContractDetails->ar_endUser_phoneEmail ?? '', 'target_date' => $getContractDetails->ar_targetDate ?? '', 'details' => $getContractDetails->ar_details ?? '', 'owner' => $getContractDetails->ar_owner ?? '', 'date_needed' => $getContractDetails->ar_date_needed ?? '', 'send_copy' => $getContractDetails->ar_sendCopyTo ?? '', 'special_instruction' => $getContractDetails->ar_instruction ?? '', 'date_filed' => $getContractDetails->ar_date_filed ?? '', 'cust_requirements' => $getContractDetails->ar_custRequirements ?? '', 'activity_done' => $getContractDetails->ar_activityDone ?? '', 'agreements' => $getContractDetails->ar_agreements ?? ''
+        ]);
+    }
+
+    //////////// Action Plan / Recommendation Modal /////////////////////////
+    public function ActionPlanRecommendation(Request $request)
+    {
+        $refNo = $request->refNo;
+        $ActionPlanRecommendation = tbl_activityReport::leftjoin('tbl_actionPlan', 'tbl_activityReport.ar_id', '=', 'tbl_actionPlan.ar_id')
             ->select('PlanTargetDate', 'PlanDetails', 'PlanOwner')
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->get();
-    
-            return response()->json($ActionPlanRecommendation);
-        }
+
+        return response()->json($ActionPlanRecommendation);
+    }
 
     //////////// Activity Report Get Time Expected Participant/Position Modal /////////////////////////
     public function getSummaryReport(Request $request)
@@ -371,8 +401,8 @@ class ActivityController extends Controller
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->get();
 
-            return response()->json($getSummaryReport);
-            // return response()->json(['time_expected' => $getSummaryReport->key_time ?? '', 'Participant' => $getSummaryReport->participant ?? '' , 'Position' => $getSummaryReport->position ?? '' ]);
+        return response()->json($getSummaryReport);
+        // return response()->json(['time_expected' => $getSummaryReport->key_time ?? '', 'Participant' => $getSummaryReport->participant ?? '' , 'Position' => $getSummaryReport->position ?? '' ]);
     }
 
 
@@ -384,7 +414,7 @@ class ActivityController extends Controller
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->first();
 
-            return response()->json(['time_expected' => $getSummaryReport->key_time ?? '']);
+        return response()->json(['time_expected' => $getSummaryReport->key_time ?? '']);
     }
 
     //////////// Activity Report Activity Type Dynamic Dropdown /////////////////////////
@@ -435,7 +465,7 @@ class ActivityController extends Controller
     {
         // Perform a query to fetch the activity types based on the category
         $activityTypes = tbl_activityType_list::where('type_report_id', $category)->get(['type_id', 'type_name']);
-    
+
         return response()->json($activityTypes);
     }
 
@@ -501,6 +531,7 @@ class ActivityController extends Controller
             ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
             ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
             ->leftjoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
+            ->leftJoin('tbl_prodEngineers', 'tbl_activityReport.ar_id', '=', 'tbl_prodEngineers.prodEngr_ar_id ')
             ->select(
                 'ar_activityDate',
                 'ar_refNo',
@@ -517,6 +548,7 @@ class ActivityController extends Controller
                 'status_name',
                 'program_name',
                 'ar_productCode',
+                'prodEngr_name',
             )
             ->orderByRaw('ar_activityDate DESC');
 
@@ -525,20 +557,37 @@ class ActivityController extends Controller
             $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
         }
         if (!empty($engineerName)) {
-            $DigiknowEngr = $DigiknowEngr->where('tbl_engineers.engr_name', 'like', '%' . $engineerName . '%');
+            $DigiknowEngr = $DigiknowEngr->where('engr_name', 'like', '%' . $engineerName . '%');
         }
 
+        // Get the data
         $DigiknowEngr = $DigiknowEngr->get();
 
-        return response()->json($DigiknowEngr);
+        // Group and concatenate ProductLine values by reference number
+        $groupedData = [];
+        foreach ($DigiknowEngr as $report) {
+            $refNo = $report->ar_refNo;
+            if (!isset($groupedData[$refNo])) {
+                $groupedData[$refNo] = $report;
+                $groupedData[$refNo]->ProductLine = $report->ProductLine;
+            } else {
+                $groupedData[$refNo]->ProductLine .= ', ' . $report->ProductLine;
+            }
+        }
+
+        // Convert grouped data to array
+        $modifiedData = array_values($groupedData);
+
+        return response()->json($modifiedData);
     }
 
-    public function searchActCompletionAcceptanceReport(Request $request){
+    public function searchActCompletionAcceptanceReport(Request $request)
+    {
         $startDate = $request->input('startDate');
         $endDate = $request->input('endDate');
         $engineerName = $request->input('engineerName');
 
-        
+
         $ActCompletionAcceptance = tbl_activityReport::leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
             ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
             ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
@@ -568,32 +617,33 @@ class ActivityController extends Controller
             ->orderByRaw('ar_activityDate DESC');
 
 
-            if (!empty($startDate) && !empty($endDate)) {
-                $ActCompletionAcceptance = $ActCompletionAcceptance->whereBetween('ar_activityDate', [$startDate, $endDate]);
-            }
-            if (!empty($engineerName)) {
-                $ActCompletionAcceptance = $ActCompletionAcceptance->where('tbl_engineers.engr_name', 'like', '%' . $engineerName . '%');
-            }
-    
-            $ActCompletionAcceptance = $ActCompletionAcceptance->get();
-    
-            return response()->json($ActCompletionAcceptance);
+        if (!empty($startDate) && !empty($endDate)) {
+            $ActCompletionAcceptance = $ActCompletionAcceptance->whereBetween('ar_activityDate', [$startDate, $endDate]);
+        }
+        if (!empty($engineerName)) {
+            $ActCompletionAcceptance = $ActCompletionAcceptance->where('tbl_engineers.engr_name', 'like', '%' . $engineerName . '%');
+        }
+
+        $ActCompletionAcceptance = $ActCompletionAcceptance->get();
+
+        return response()->json($ActCompletionAcceptance);
     }
 
-    public function storeModal(Request $request){
+    public function storeModal(Request $request)
+    {
         try {
             $validatedData = $request->validate([
                 //Quick Add Activity
-                'quick_date_input'=>'required',
-                'quick_ref_input'=> 'required',
-                'quick_from_input'=> 'required',
-                'quick_to_input'=> 'required',
-                'quick_report_dropdown_Input'=> 'required',
-                'quick_activity_input'=> 'required',
-                'quick_product_input'=> 'required',
-                'quick_details_input'=> 'nullable',
-                'quick_reseller_input'=> 'nullable',
-                'quick_venue_input'=> 'nullable',
+                'quick_date_input' => 'required',
+                'quick_ref_input' => 'required',
+                'quick_from_input' => 'required',
+                'quick_to_input' => 'required',
+                'quick_report_dropdown_Input' => 'required',
+                'quick_activity_input' => 'required',
+                'quick_product_input' => 'required',
+                'quick_details_input' => 'nullable',
+                'quick_reseller_input' => 'nullable',
+                'quick_venue_input' => 'nullable',
             ]);
 
             $tbl_quickCreate = new tbl_activityReport();
@@ -605,15 +655,15 @@ class ActivityController extends Controller
             $quick_add_engr_name = $request->input('quick_engineer_Input');
 
             //Quick Add Activity
-            $tbl_quickCreate->ar_activityDate = $validatedData['quick_date_input'] ;
-            $tbl_quickCreate->ar_refNo = $validatedData['quick_ref_input'] ;
-            $tbl_quickCreate->ar_timeReported = $validatedData['quick_from_input'] ;
-            $tbl_quickCreate->ar_timeExited = $validatedData['quick_to_input'] ;
-            $tbl_quickCreate->ar_report = $validatedData['quick_report_dropdown_Input'] ;
-            $tbl_quickCreate->ar_activityType = $validatedData['quick_activity_input'] ;
-            $tbl_quickCreate->ar_activity = $validatedData['quick_details_input'] ;
-            $tbl_quickCreate->ar_resellers = $validatedData['quick_reseller_input'] ;
-            $tbl_quickCreate->ar_venue = $validatedData['quick_venue_input'] ;
+            $tbl_quickCreate->ar_activityDate = $validatedData['quick_date_input'];
+            $tbl_quickCreate->ar_refNo = $validatedData['quick_ref_input'];
+            $tbl_quickCreate->ar_timeReported = $validatedData['quick_from_input'];
+            $tbl_quickCreate->ar_timeExited = $validatedData['quick_to_input'];
+            $tbl_quickCreate->ar_report = $validatedData['quick_report_dropdown_Input'];
+            $tbl_quickCreate->ar_activityType = $validatedData['quick_activity_input'];
+            $tbl_quickCreate->ar_activity = $validatedData['quick_details_input'];
+            $tbl_quickCreate->ar_resellers = $validatedData['quick_reseller_input'];
+            $tbl_quickCreate->ar_venue = $validatedData['quick_venue_input'];
 
             // dd($quickproductLinesArray);
             $tbl_quickCreate->save();
@@ -637,7 +687,7 @@ class ActivityController extends Controller
                     $engineer->save();
                 }
             }
-         if (is_array($quickproductLinesArray) && is_array($quickproductCodesArray) && count($quickproductLinesArray) === count($quickproductCodesArray)) {
+            if (is_array($quickproductLinesArray) && is_array($quickproductCodesArray) && count($quickproductLinesArray) === count($quickproductCodesArray)) {
                 // Iterate over the array of product lines and product codes
                 for ($i = 0; $i < count($quickproductLinesArray); $i++) {
                     $productLineVert = new tbl_productLine();
@@ -647,11 +697,11 @@ class ActivityController extends Controller
                     $productLineVert->save();
                 }
             }
-            
-    return redirect()->route('tab-activity.create')->with('success', 'New Quick Activity Created Successfully');
+
+            return redirect()->route('tab-activity.create')->with('success', 'New Quick Activity Created Successfully');
         } catch (ValidationException $e) {
             // Handle validation errors
-        dd($e->getMessage());
+            dd($e->getMessage());
         }
     }
 
@@ -775,7 +825,7 @@ class ActivityController extends Controller
 
             //agreements
             $tbl_activityCreate->ar_agreements = isset($validatedData['agreements_Input']) ? $validatedData['agreements_Input'] : null;
-            
+
 
 
             $tbl_activityCreate->save();

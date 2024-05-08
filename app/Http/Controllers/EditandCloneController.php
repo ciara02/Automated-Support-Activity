@@ -209,6 +209,7 @@ class EditandCloneController extends Controller
 
             $activityReport->save();
 
+            /////////////////// Participant and Position //////////////////
             if (is_array($ParticipantandPosition) && !empty($ParticipantandPosition)) {
                 foreach ($ParticipantandPosition as $ParticipantandPositions) {
                     // Extract participant and position data
@@ -231,6 +232,7 @@ class EditandCloneController extends Controller
                 Log::error("Error occurred while Saving Participants and Position");
             }
 
+            /////////////////// Action Plan and Recommendation //////////////////
             if (is_array($ActionPlanandRecommendation) && !empty($ActionPlanandRecommendation)) {
                 foreach ($ActionPlanandRecommendation as $ActionPlanandRecommendations) {
                     // Extract participant and position data
@@ -255,8 +257,8 @@ class EditandCloneController extends Controller
                 Log::error("Error occurred while Saving Action Plan and Recommendation ");
             }
 
+            /////////////////// Product Line Saving //////////////////
             $productLineQuery = new ProductLineQuery();
-
             foreach ($Product_lineClone as $productName) {
                 $product_line = new tbl_productLine();
 
@@ -280,16 +282,13 @@ class EditandCloneController extends Controller
                 $product_line->save();
             }
 
-            // Save Engineer Name and Email in Prod Engineer
-            if (is_string($ProductEngineerClone)) {
+            /////////////////// Product Engineer Only //////////////////
                 $engineerNames = explode(',', $ProductEngineerClone);
-                // Fetch engineers from LDAP
-                $ldapEngineers = LDAPEngineer::fetchFromLDAP();
-                // Iterate over the array of engineer names
+                $ldapEngineers1 = LDAPEngineer::fetchFromLDAP();
                 foreach ($engineerNames as $engineerName) {
                     // Find the engineer in LDAP data
                     $ldapEngineer = null;
-                    foreach ($ldapEngineers as $ldap) {
+                    foreach ($ldapEngineers1 as $ldap) {
                         if ($ldap->fullName === trim($engineerName)) {
                             $ldapEngineer = $ldap;
                             break;
@@ -302,11 +301,11 @@ class EditandCloneController extends Controller
                         $engineer->prodEngr_ar_id = $activityReport->ar_id;
                         $engineer->save();
                     } else {
-                        Log::error("Error occurred while finding Engineer Email ");
+                        Log::error("Error occurred while finding Prod Engineer Email ");
                     }
                 }
-            }
-            // Save Engineer Name and Email
+          
+           /////////////////// Engineer  //////////////////
             $ldapEngineers = LDAPEngineer::fetchFromLDAP();
             // Iterate over the array of engineer names
             foreach ($engineer_nameClone as $engineerNameModal) {

@@ -256,6 +256,39 @@ $(document).ready(function () {
                 console.error('AJAX error:', status, error);
             }
         });
+
+/////////////////////////////// Get Product Engineer ////////////////////////  
+$.ajax({
+    url: '/tab-activity/index/getProdEngr',
+    type: 'GET',
+    data: { refNo: referenceNumber },
+    success: function (response) {
+        console.log('Response from server Product Engineer Only: ', response);
+
+        // Extract names from the response
+        var engineers = response.map(function (item) {
+            return {
+                id: item.prodEngr_name,
+                text: item.prodEngr_name
+            };
+        });
+
+        // Create an array of engineer names
+        var engineerNames = engineers.map(function (engineer) {
+            return engineer.text;
+        });
+
+        // Join the names with a comma and space
+        var namesString = engineerNames.join(', ');
+
+        // Set the value of the input field inside the modal to the joined names
+        $('#exampleModal #engineers_modal').val(namesString);
+    },
+    error: function (xhr, status, error) {
+        console.error('AJAX error:', status, error);
+    }
+});
+
 ///////////////////////////////////  Action Plan / Recommendation Modal  //////////////////////////////////////////////////////
 
 $.ajax({
@@ -654,6 +687,7 @@ $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         const category = $('#report_category .report').text().replace(/\//g, '_').trim(); // Ensure category is properly trimmed
 
+        console.log(category);
         // Ensure category is not empty
         $('#program').select2({
             width: '60%',

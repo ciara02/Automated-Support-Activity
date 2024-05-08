@@ -56,14 +56,14 @@ Route::get('/getProgram/{category}', [ActivityController::class, 'getProgram']);
 Route::get('/getProductCode/{product_line}', [ActivityController::class, 'getProductCode']);
 // Activity Report Contract Details Modal
 Route::get('/tab-activity/index/getContractDetails', [ActivityController::class, 'getContractDetails']);
-
 // Activity Report Action Plan / Recommendation Modal
 Route::get('/tab-activity/index/getContractDetails_actionplan', [ActivityController::class, 'ActionPlanRecommendation']);
-
 // Activity Report Participant and Position
 Route::get('/tab-activity/index/getSummaryReport', [ActivityController::class, 'getSummaryReport']);
 // Activity Report Time Expected Modal
 Route::get('/tab-activity/index/getSummaryReport_time', [ActivityController::class, 'getSummaryReport_time']);
+// Activity Report Product Engineer Only
+Route::get('/tab-activity/index/getProdEngr', [ActivityController::class, 'GetProductEngr']);
 
 
 

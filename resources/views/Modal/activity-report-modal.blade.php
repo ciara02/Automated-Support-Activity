@@ -117,7 +117,7 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="engineers_modal" class="form-label">Product Engineers Only:</label>
-                                <select class="form-control" id="engineers_modal" name="engineers_modal"
+                                <select class="form-control" id="engineers_modal" name="engineers_modal[]"
                                     multiple="multiple" required></select>
                             </div>
 
@@ -371,7 +371,7 @@
                     </div>
 
                     <div class="col-md-5">
-                        <small class="text">Note: The file should be less than 10MB.</small>
+                        <small class="text" style="color: red;">Note: The file should be less than 10MB.</small>
                     </div>
                 </div>
                 <div class="d-flex justify-content-center gap-2 custom-position">

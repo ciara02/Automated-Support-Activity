@@ -91,29 +91,6 @@ $(document).ready(function () {
     });
 });
 
-
-//////////////////////// Action Plan / Recommendation Cloning//////////////////////////////////
-
-// $(document).ready(function () {
-//     $(".card-body").on("click", ".add-field", function () {
-//         var clonefields = $(".cloned-action-plan-recommendation-modal:first").clone();
-
-//         // Show both "Add" and "Remove" buttons in the new clone
-//         clonefields.find('.add-field, .remove-field').show();
-
-//         // Append the clones to their respective containers
-//         $(this).closest('.cloned-action-plan-recommendation-modal').after(clonefields);
-//     });
-
-//     // Remove participant and position field
-//     $(".card-body").on("click", ".remove-field", function () {
-//         $(this).closest('.cloned-action-plan-recommendation-modal').remove();
-//     });
-
-//     // Initially hide the "Remove" button in the template
-//     $(".cloned-action-plan-recommendation-modal:first .remove-field").hide();
-// });
-
 ////////////////////////// Select2 Engineer //////////////////////////////////
 
 $(document).ready(function () {
@@ -344,8 +321,6 @@ $(document).ready(function () {
         $('#projtype_button1').prop('disabled', true);
         $('#myDropdown1').prop('disabled', true);
 
-        $("#reportDropdown1").val("");
-        $("#statusDropdown1").val("");
         $("#projtype_button1").val("");
         $('#myDropdown1').empty();
 
@@ -379,6 +354,7 @@ $(document).ready(function() {
             })
             .get()
             .join(', ');
+        console.log("Product Engineer:", product_engr)
         var date_filed = $('#Date_Filed').val();
         var act_details_activity = $('#act_details_activity').val();
         // var copy_to = $('#send_copy_to').val();
