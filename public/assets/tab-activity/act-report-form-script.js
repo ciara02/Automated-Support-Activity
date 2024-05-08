@@ -384,7 +384,16 @@ $(document).ready(function() {
 
     // Function to delete a set of fields
     $(document).on("click", ".delete-position", function() {
-        $(this).closest(".row").remove(); // Remove the closest row when delete button is clicked
+        var row = $(this).closest(".row");
+        // Check if the row being deleted is the first row
+        if (row.index() === 0) {
+            // Clear input values instead of deleting the row
+            row.find(".participant").val("");
+            row.find(".position").val("");
+        } else {
+            // Delete the row if it's not the first row
+            row.remove();
+        }
     });
 });
 
