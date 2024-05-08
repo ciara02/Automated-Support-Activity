@@ -163,42 +163,45 @@
                         </div>
                     </div>
 
-                    <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
-                        <div class="col-md-4 align-items-center gap-2">
-                            <label for="businessUnit" class="form-label">Manday/s Ref:</label>
-                           
-                        </div>
-                        <div class="col-md-4 align-items-center gap-2">
-                            <label for="doer" class="form-label">Doer:</label>
-                            <input type="text" name="doer" id="doer" class="form-control" placeholder="">
-                        </div>
-                        
-                        <div class="col-md-4 align-items-center gap-2">
-                            <div class=" d-flex align-items-center gap-4">
-                                <label for="payment_stat" class="form-label col-md-5">Payment Status:</label>
-                                <label for="ref_date" class="form-label">Reference date:</label>
+                    <div id="mandayrefCard">
+                        <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
+                            <div class="col-md-4 align-items-center gap-2">
+                                <label for="businessUnit" class="form-label">Manday/s Ref:</label>
+                               
                             </div>
-                           <div class="d-flex align-items-center gap-2">
-                            <select name="payment_stat" id="payment_stat" class="form-select" placeholder="">
-                                    <option>Billing Created-For Collection</option>
-									<option>Bundled with Sales SO</option>
-									<option>Full Payment Received</option>
-									<option>For Fund Transfer</option>
-									<option>FR/FT-SMM Approved</option>
-									<option>FR/FT-In-Process</option>
-									<option>FR/FT-System Posted</option>
-									<option>Expense Paid</option>
-									<option>Cancelled</option>
-									<option>Problematic</option>
-									<option>Down Payment Received</option>
-                            </select>
-                            <input type="date" name="ref_date" id="ref_date" class="form-control" placeholder="">
-                            <button type="button" class="btn btn-success"><i class="bi bi-floppy"></i></button>
-                           </div>
-                           <p class="mt-2" style="margin-left:24%; font-size:18px;">Payment Status History</p>
+                            <div class="col-md-4 align-items-center gap-2">
+                                <label for="doer" class="form-label">Doer:</label>
+                                <input type="text" name="doer" id="doer" class="form-control" placeholder="">
+                            </div>
+                            
+                            <div class="col-md-4 align-items-center gap-2">
+                                <div class=" d-flex align-items-center gap-4">
+                                    <label for="payment_stat" class="form-label col-md-5">Payment Status:</label>
+                                    <label for="ref_date" class="form-label">Reference date:</label>
+                                </div>
+                               <div class="d-flex align-items-center gap-2">
+                                <select name="payment_stat" id="payment_stat" class="form-select" placeholder="">
+                                        <option>Billing Created-For Collection</option>
+                                        <option>Bundled with Sales SO</option>
+                                        <option>Full Payment Received</option>
+                                        <option>For Fund Transfer</option>
+                                        <option>FR/FT-SMM Approved</option>
+                                        <option>FR/FT-In-Process</option>
+                                        <option>FR/FT-System Posted</option>
+                                        <option>Expense Paid</option>
+                                        <option>Cancelled</option>
+                                        <option>Problematic</option>
+                                        <option>Down Payment Received</option>
+                                </select>
+                                <input type="date" name="ref_date" id="ref_date" class="form-control" placeholder="">
+                                <button type="button" class="btn btn-success"><i class="bi bi-floppy"></i></button>
+                               </div>
+                               <p class="mt-2" style="margin-left:24%; font-size:18px;">Payment Status History</p>
+                            </div>
+                            
                         </div>
-                        
                     </div>
+                    
                     <div class="mb-3" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
                         <div class="form-group">
                             <label for="specialInstruction">Special Instruction:</label>
@@ -246,6 +249,8 @@
             <button type="button" class="btn btn-primary" id="edit_button">Edit</button>
             <button type="button" class="btn btn-warning" id="proj_completedBtn">Project Completed</button>
             <button type="button" class="btn btn-warning" id="proj_signOffBtn">View Project Signoff</button>
+            <button type="button" class="btn btn-secondary"id="backBtn" data-bs-dismiss="modal">Back</button>
+            <button type="button" class="btn btn-success" id="saveBtn">Save</button>
         </div>
         <div class="modal-footer justify-content-center">
           <p class="text-center">
