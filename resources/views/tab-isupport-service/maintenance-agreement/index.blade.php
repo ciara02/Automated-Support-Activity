@@ -58,7 +58,7 @@
                 {{-- table rows loops here --}}
                 @if (isset($implementationProjects))
                     @foreach ($implementationProjects as $project)
-                        <tr data-createdby="{{$project->created_by}}">
+                        <tr data-createdby="{{$project->created_by}}" data-proj="{{$project->proj_code}}">
                             <td class="proj_code">{{ $project->proj_code }}</td>
                             <td class="proj_name">{{ $project->proj_name }}</td>
                             <td class="created_date">{{ $project->created_date }}</td>

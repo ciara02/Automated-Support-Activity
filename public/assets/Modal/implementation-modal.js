@@ -64,9 +64,19 @@ $(document).ready(function() {
         var projectPeriodTo = $(this).find('.proj_EndDate').text().trim();
         $("#projectPeriodTo").val(projectPeriodTo);
 
-        var data = $(this).data('createdby')
+        var data = $(this).data('createdby');
         var created_by = data;
         $("#createdBy").val(created_by);
+
+        var projectCode = $(this).data('proj');
+        var projectCodeDropdown = $('#projectCode');
+        // Remove existing options (if any)
+        projectCodeDropdown.empty();
+        // Add the new engineer option
+        projectCodeDropdown.append(new Option(projectCode, projectCode, true, true));
+        // Trigger change event to update Select2 dropdown
+        projectCodeDropdown.trigger('change');
+        $("#projectCode").val(projectCode);
 
 
     });
