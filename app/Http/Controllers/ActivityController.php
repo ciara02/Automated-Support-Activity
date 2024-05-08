@@ -346,7 +346,15 @@ class ActivityController extends Controller
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->get();
 
-        return response()->json($getProdEngr);
+        // Extract engineer names from the collection
+        $engineerNames = $getProdEngr->pluck('prodEngr_name')->toArray();
+
+        // Transform array of names into a comma-separated string
+        $engineerString = implode(',', $engineerNames);
+
+        return response()->json($engineerString);
+     
+        // return response()->json($getProdEngr);
     }
 
     //////////// Activity Report Contract Details Modal /////////////////////////
@@ -634,18 +642,18 @@ class ActivityController extends Controller
         try {
             $validatedData = $request->validate([
                 //Quick Add Activity
-                'quick_date_input'=>'required',
-                'quick_engineer_Input'=>'required',
-                'quick_ref_input'=> 'required',
-                'quick_from_input'=> 'required',
-                'quick_to_input'=> 'required',
-                'quick_report_dropdown_Input'=> 'required',
-                'quick_activity_input'=> 'required',
-                'quick_product_input'=> 'required',
-                'quick_details_input'=> 'nullable',
-                'quick_reseller_input'=> 'required',
-                'quick_venue_input'=> 'nullable',
-                'statusInput'=>'nullable',
+                'quick_date_input' => 'required',
+                'quick_engineer_Input' => 'required',
+                'quick_ref_input' => 'required',
+                'quick_from_input' => 'required',
+                'quick_to_input' => 'required',
+                'quick_report_dropdown_Input' => 'required',
+                'quick_activity_input' => 'required',
+                'quick_product_input' => 'required',
+                'quick_details_input' => 'nullable',
+                'quick_reseller_input' => 'required',
+                'quick_venue_input' => 'nullable',
+                'statusInput' => 'nullable',
                 'quick_date_input' => 'required',
                 'quick_ref_input' => 'required',
                 'quick_from_input' => 'required',
@@ -669,16 +677,16 @@ class ActivityController extends Controller
 
             //Quick Add Activity
 
-            $tbl_quickCreate->ar_activityDate = $validatedData['quick_date_input'] ;
-            $tbl_quickCreate->ar_refNo = $validatedData['quick_ref_input'] ;
-            $tbl_quickCreate->ar_timeReported = $validatedData['quick_from_input'] ;
-            $tbl_quickCreate->ar_timeExited = $validatedData['quick_to_input'] ;
-            $tbl_quickCreate->ar_report = $validatedData['quick_report_dropdown_Input'] ;
-            $tbl_quickCreate->ar_activityType = $validatedData['quick_activity_input'] ;
-            $tbl_quickCreate->ar_activity = $validatedData['quick_details_input'] ;
-            $tbl_quickCreate->ar_resellers = $validatedData['quick_reseller_input'] ;
-            $tbl_quickCreate->ar_venue = $validatedData['quick_venue_input'] ;
-            $tbl_quickCreate->ar_status= $validatedData['statusInput'] ;
+            $tbl_quickCreate->ar_activityDate = $validatedData['quick_date_input'];
+            $tbl_quickCreate->ar_refNo = $validatedData['quick_ref_input'];
+            $tbl_quickCreate->ar_timeReported = $validatedData['quick_from_input'];
+            $tbl_quickCreate->ar_timeExited = $validatedData['quick_to_input'];
+            $tbl_quickCreate->ar_report = $validatedData['quick_report_dropdown_Input'];
+            $tbl_quickCreate->ar_activityType = $validatedData['quick_activity_input'];
+            $tbl_quickCreate->ar_activity = $validatedData['quick_details_input'];
+            $tbl_quickCreate->ar_resellers = $validatedData['quick_reseller_input'];
+            $tbl_quickCreate->ar_venue = $validatedData['quick_venue_input'];
+            $tbl_quickCreate->ar_status = $validatedData['statusInput'];
             $tbl_quickCreate->ar_activityDate = $validatedData['quick_date_input'];
             $tbl_quickCreate->ar_refNo = $validatedData['quick_ref_input'];
             $tbl_quickCreate->ar_timeReported = $validatedData['quick_from_input'];
@@ -725,12 +733,11 @@ class ActivityController extends Controller
             return redirect()->route('tab-activity.create')->with('success', 'New Quick Activity Created Successfully');
         } catch (ValidationException $e) {
 
-         // Redirect back with errors
-    return redirect()->back()->withErrors($e->validator->errors())->withInput();
+            // Redirect back with errors
+            return redirect()->back()->withErrors($e->validator->errors())->withInput();
 
             // Handle validation errors
             dd($e->getMessage());
-
         }
     }
 
@@ -852,7 +859,7 @@ class ActivityController extends Controller
 
             //agreements
             $tbl_activityCreate->ar_agreements = isset($validatedData['agreements_Input']) ? $validatedData['agreements_Input'] : null;
-            
+
 
 
             // dd($request->all());

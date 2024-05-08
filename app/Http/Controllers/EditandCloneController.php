@@ -294,15 +294,13 @@ class EditandCloneController extends Controller
                             break;
                         }
                     }
-                    if ($ldapEngineer) {
-                        $engineer = new tbl_prodEngineers();
-                        $engineer->prodEngr_name = $ldapEngineer->fullName;
-                        $engineer->prodEngr_email = $ldapEngineer->email;
-                        $engineer->prodEngr_ar_id = $activityReport->ar_id;
-                        $engineer->save();
-                    } else {
-                        Log::error("Error occurred while finding Prod Engineer Email ");
-                    }
+                    // Save engineer's name regardless of whether email is found
+                    $engineer = new tbl_prodEngineers();
+                    $engineer->prodEngr_name = $engineerName;
+                    // If email is found, save it, otherwise save an empty string or null
+                    $engineer->prodEngr_email = $ldapEngineer ? $ldapEngineer->email : null;
+                    $engineer->prodEngr_ar_id = $activityReport->ar_id;
+                    $engineer->save();
                 }
           
            /////////////////// Engineer  //////////////////
