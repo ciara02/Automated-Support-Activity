@@ -54,6 +54,21 @@ $(document).ready(function() {
             $("#mandayrefCard").hide();
             hideSaveBackbutton();
         }
+
+        var projectName = $(this).find('.proj_name').text().trim();
+        $("#projectName").val(projectName);
+
+        var projectPeriodFrom = $(this).find('.proj_startDate').text().trim();
+        $("#projectPeriodFrom").val(projectPeriodFrom);
+
+        var projectPeriodTo = $(this).find('.proj_EndDate').text().trim();
+        $("#projectPeriodTo").val(projectPeriodTo);
+
+        var data = $(this).data('createdby')
+        var created_by = data;
+        $("#createdBy").val(created_by);
+
+
     });
     $('#edit_button').click(function() {
         console.log('Edit button clicked!');

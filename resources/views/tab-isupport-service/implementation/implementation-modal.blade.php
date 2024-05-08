@@ -47,7 +47,7 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="createdBy" class="form-label col-md-3">Created By:</label>
-                            <input type="text" name="createdBy_Input" id="createdBy" class="form-control" value="{{ Auth::user()->name }}" readonly>
+                            <input type="text" name="createdBy_Input" id="createdBy" class="form-control" readonly>
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
