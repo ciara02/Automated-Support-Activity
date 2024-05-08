@@ -1,6 +1,8 @@
 @extends('layouts.base')
 @section('content')
 @include('Modal.activity-report-modal')
+@include('Modal.quick-add-activity-modal')
+
     <!-- Include Bootstrap CSS -->
     <link rel="stylesheet" type="text/css"
         href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
@@ -63,7 +65,10 @@
         </button>
 
         <!-- Modal -->
-    <form  id="quick_add_activity" method="POST" action="{{ route('tab-quick-activity.store') }}" enctype="multipart/form-data">
+
+
+    {{-- <form  method="POST" action="{{ route('tab-quick-activity.store') }}" enctype="multipart/form-data">
+
             @csrf
         <div class="modal fade" id="add_quick_activity" tabindex="-1" aria-labelledby="add_quick_activity"
             aria-hidden="true">
@@ -188,7 +193,7 @@
                 </div>
             </div>
         </div>
-    </form>
+    </form> --}}
     
         <div class="table-btn-container">
             <a class="btn btn-success btn-print disabled" href="" role="button" target="_blank">Print</a>
@@ -244,6 +249,9 @@
 
     <script src="{{ asset('assets/tab-activity/act-report-form-script.js') }}"></script>
     <script src="{{ asset('assets/Modal/modal.js') }}"></script>
+
+    <script src="{{ asset('assets/tab-activity/act-report-quickadd.js') }}"></script>
+    <script src="{{ asset('assets/Modal/modal2.js') }}"></script>
     
     <!-- DataTables Buttons Extension -->
     <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>

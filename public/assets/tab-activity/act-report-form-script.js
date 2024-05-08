@@ -627,7 +627,7 @@ document.addEventListener('DOMContentLoaded', function () {
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         const category = $('#report_category .report').text().replace(/\//g, '_');
-
+        console.log(category);
         $('#Activity_Type').select2({
             width: '60%',
             dropdownParent: $('#exampleModal .modal-content'),

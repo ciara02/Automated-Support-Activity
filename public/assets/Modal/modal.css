@@ -11,3 +11,8 @@
     line-height: 1; 
 }
 
+.add-field, .remove-field {
+  height: 40px; /* Set your desired height here */
+  line-height: 1.5; /* Optionally adjust line height for vertical centering */
+  margin-top: 31px;
+}
