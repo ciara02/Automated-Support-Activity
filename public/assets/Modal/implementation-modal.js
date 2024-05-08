@@ -86,15 +86,80 @@ $(document).ready(function() {
             width: '100%',
             dropdownParent: $('#implementation-modal .modal-content'),
         });
+
         $('#serviceCategory').select2({
             width: '100%',
             dropdownParent: $('#implementation-modal .modal-content'),
         });
+
+        $('#businessUnit').select2({
+            width: '100%',
+            dropdownParent: $('#implementation-modal .modal-content'),
+            ajax: {
+                url: '/tab-isupport-service/getBusinessUnit',
+                dataType: 'json',
+                delay: 250,
+                data: function (params) {
+                    return {
+                        term: params.term
+                    };
+                },
+                processResults: function (response) {
+                    if (response && response.data) {
+                        return {
+                            results: response.data.map(function (businessUnit) {
+                                return {
+                                    id: businessUnit.flex_value,
+                                    text: businessUnit.flex_value
+                                };
+                            })
+                        };
+                    } else {
+                        console.error('Invalid response format:', response);
+                        return { results: [] };
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching project codes:', error);
+                }
+            }
+        });
+
+     $('#productLine').select2({
+            width: '100%',
+            multiple: false,
+            dropdownParent: $('#implementation-modal .modal-content'),
+            ajax: {
+                url: '/tab-experience-center/productLine/getProductline',
+                dataType: 'json',
+                delay: 250,
+                data: function (params) {
+                    return {
+                        term: params.term
+                    };
+                },
+                processResults: function (response) {
+                    if (Array.isArray(response.data)) {
+                        return {
+                            results: response.data.map(function (getProductline) {
+                                return {
+                                    id: getProductline.flex_value_id,
+                                    text: getProductline.description,
+                                    code: getProductline.flex_value // Store the product code in a 'code' attribute
+                                };
+                            })
+                        };
+                    } else {
+                        console.error('Response data is not an array:', response.data);
+                        return { results: [] };
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching product lines:', error);
+                }
+            }
+    });
   });
-
-    
-
-
     // Event listener for changes in the selected project manager
     $('#projectManagerImp').on('select2:select', function (e) {
         var selectedManager = e.params.data;
