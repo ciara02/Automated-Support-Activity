@@ -69,6 +69,7 @@ $(document).ready(function() {
         $("#createdBy").val(created_by);
 
         var projectCode = $(this).data('proj');
+        projectCode = projectCode ? projectCode : "N/A";
         var projectCodeDropdown = $('#projectCode');
         // Remove existing options (if any)
         projectCodeDropdown.empty();
@@ -77,6 +78,33 @@ $(document).ready(function() {
         // Trigger change event to update Select2 dropdown
         projectCodeDropdown.trigger('change');
         $("#projectCode").val(projectCode);
+
+        var service_Cat = $(this).find('.service_category').text().trim();
+        // Check if service_Cat is null or empty and replace with "N/A"
+        service_Cat = service_Cat ? service_Cat : "N/A";
+
+        var service_CatDropdown = $('#serviceCategory');
+        // Remove existing options (if any)
+        service_CatDropdown.empty();
+        // Add the new engineer option
+        service_CatDropdown.append(new Option(service_Cat, service_Cat, true, true));
+        // Trigger change event to update Select2 dropdown
+        service_CatDropdown.trigger('change');
+        $("#serviceCategory").val(service_Cat);
+        
+        var proj_types= $(this).data('type');
+        console.log("Project Type: "+ proj_types);
+        // Check if service_Cat is null or empty and replace with "N/A"
+        proj_types = proj_types ? proj_types : "N/A";
+        var proj_typesDropdown = $('#projectType');
+        // Remove existing options (if any)
+        proj_typesDropdown.empty();
+        // Add the new engineer option
+        proj_typesDropdown.append(new Option(proj_types, proj_types, true, true));
+        // Trigger change event to update Select2 dropdown
+        proj_typesDropdown.trigger('change');
+        $("#projectType").val(proj_types);
+
 
 
     });
@@ -88,6 +116,17 @@ $(document).ready(function() {
         $("#mandayrefCard").show();
         $("#proj_signOffBtn").hide();
     });
+    // Prevent form submission if "N/A" is selected
+    $('#implement_maintain').submit(function(event) {
+        var serviceCategory = $('#serviceCategory').val();
+        var projectCode = $('#projectCode').val();
+        if (serviceCategory === "N/A" || projectCode === "N/A" ) {
+            event.preventDefault();
+            alert("Please select a valid category.");
+            // Optionally, you can focus on the select dropdown or provide other feedback to the user.
+        }
+});
+
   
 });
 
