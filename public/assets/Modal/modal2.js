@@ -38,13 +38,13 @@ document.addEventListener("DOMContentLoaded", function() {
          attachmentSection.style.display = 'none';
 
              ///////////////////////////// Support Request //////////////////////////
-        if (selectedDropdown === 'Support Request' && selectedStatus === 'Pending') {
+        if (selectedDropdown === '1' && selectedStatus === '1') {
             document.getElementById('activity_details3').style.display = '';
             document.getElementById('Contract_Details2').style.display = '';
 
             $("#projtype_button2, #proj_name2").prop("disabled", true);
         }
-        else if (selectedDropdown === 'Support Request' && (selectedStatus === 'Cancelled' || selectedStatus === 'Activity Report being created' || selectedStatus === 'Completed')) {
+        else if (selectedDropdown === '1' && (selectedStatus === '2' || selectedStatus === '3' || selectedStatus === '4')) {
             document.getElementById('activity_details3').style.display = '';
             document.getElementById('Contract_Details2').style.display = '';
             document.getElementById('Act_summary_report2').style.display = '';
@@ -58,14 +58,14 @@ document.addEventListener("DOMContentLoaded", function() {
             $("#projtype_button2, #proj_name2").prop("disabled", true);
         }
 
-        else if (selectedDropdown === "iSupport Services" && selectedStatus === "Pending") {
+        else if (selectedDropdown === "2" && selectedStatus === "1") {
             $("#projtype_button2, #proj_name2").prop("disabled", false);
             // Show the specific forms
             document.getElementById('quick_addActivity2').style.display = '';
             document.getElementById('Contract_Details2').style.display = '';
             document.getElementById('Act_summary_report2').style.display = '';
         } 
-        else if ((selectedDropdown === 'iSupport Services' || selectedDropdown === 'Client Calls' || selectedDropdown === 'Partner Enablement/Recruitment' || selectedDropdown === 'Supporting Activity') && (selectedStatus === 'Cancelled' || selectedStatus === 'Activity Report being created' || selectedStatus === 'Completed')) {
+        else if ((selectedDropdown === '2' || selectedDropdown === '3' || selectedDropdown === '5' || selectedDropdown === '6') && (selectedStatus === '2' || selectedStatus === '3' || selectedStatus === '4')) {
             $("#projtype_button2, #proj_name2").prop("disabled", false);
 
             document.getElementById('quick_addActivity2').style.display = '';
@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", function() {
             document.getElementById('action_plan_recommendation2').style.display = '';
             attachmentSection.style.display = '';
         }
-        else if ((selectedDropdown === 'Client Calls' || selectedDropdown === 'Partner Enablement/Recruitment' || selectedDropdown === 'Supporting Activity') && selectedStatus === 'Pending'){
+        else if ((selectedDropdown === '3' || selectedDropdown === '5' || selectedDropdown === '6') && selectedStatus === '1'){
             document.getElementById('quick_addActivity2').style.display = '';
             document.getElementById('Contract_Details2').style.display = '';
             document.getElementById('Act_summary_report2').style.display = '';
@@ -88,14 +88,14 @@ document.addEventListener("DOMContentLoaded", function() {
 
             ///////////////////////////// Internal Enablement //////////////////////////
 
-        else if (selectedDropdown === 'Internal Enablement' && selectedStatus === 'Pending') {
+        else if (selectedDropdown === '4' && selectedStatus === '1') {
                 document.getElementById('quick_addActivity2').style.display = '';
                 document.getElementById('Act_summary_report2').style.display = '';
 
                 $("#projtype_button2, #proj_name2").prop("disabled", true);
             }
     
-        else if (selectedDropdown === 'Internal Enablement' && (selectedStatus === 'Cancelled' || selectedStatus === 'Activity Report being created' || selectedStatus === 'Completed')) {
+        else if (selectedDropdown === '4' && (selectedStatus === '2' || selectedStatus === '3' || selectedStatus === '4')) {
                 document.getElementById('quick_addActivity2').style.display = '';
                 document.getElementById('Act_summary_report2').style.display = '';
                 document.getElementById('Participant_Position2').style.display = '';
@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 $("#projtype_button2, #proj_name2").prop("disabled", true);
             }
                ///////////////////////////// Skills Development //////////////////////////
-        if ((selectedDropdown === 'Skills Development' || selectedDropdown === 'Others') && (selectedStatus === 'Pending' || selectedStatus === 'Cancelled' || selectedStatus === 'Activity Report being created' || status === 'Completed')) {
+        if ((selectedDropdown === '7' || selectedDropdown === '8') && (selectedStatus === '1' || selectedStatus === '2' || selectedStatus === '3' || status === '4')) {
             document.getElementById('quick_addActivity2').style.display = '';
             document.getElementById('Act_summary_report2').style.display = '';
             attachmentSection.style.display = '';
@@ -131,9 +131,9 @@ $(document).ready(function () {
         var projectType = $(this).val();
         var projecttypenumber = 0;
 
-        if (projectType === "Implementation") {
+        if (projectType === "1") {
             projecttypenumber = 1;
-        } else if (projectType === "Maintenance Agreement") {
+        } else if (projectType === "2") {
             projecttypenumber = 2;
         }
 
