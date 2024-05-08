@@ -86,4 +86,8 @@ class tbl_project_list extends Model
     public function getProjMember(){
         return $this->hasMany(tbl_projectMember::class, 'project_id', 'id');
     }
+
+    public function getTeamMember(){
+        return $this->hasMany(tbl_projectMember::class, 'project_id', 'id');
+    }
 }
