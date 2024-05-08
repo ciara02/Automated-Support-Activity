@@ -305,88 +305,139 @@ document.getElementById('reportDropdown').addEventListener('change', function ()
 
 ///////////////////////--Connect Project Type Button to Project Name--//////////////////////////////////////////////
 
+// $(document).ready(function () {
+
+//   // Event handler for project type dropdown
+//   $('#projtype_button').on('change', '#projtype_button', function () {
+//     var projectType = $(this).val(); // Use .val() to get the selected value
+
+//     // Immediately update and show the project names dropdown
+//     updateProjectNames(projectType);
+
+//     // Hide the project names dropdown (if needed)
+//     $('.proj_list_dropdown').hide();
+//   });
+
+//   // Hide dropdown on outside click
+//   $(document).on('mousedown', function (e) {
+//     // Check if the clicked element is not within the project type dropdown or the project names dropdown
+//     if (!$(e.target).closest('.proj_type_dropdown').length && !$(e.target).closest('.proj_list_dropdown').length) {
+//       $('.proj_list_dropdown').hide();
+//     }
+//   });
+
+//   function updateProjectNames(projectType) {
+//     // Clear existing options
+//     $('.proj_list_dropdown').empty();
+
+//     // Fetch project data dynamically using AJAX
+//     $.ajax({
+//       url: '/tab-activity/create-activity/getProjectName', // Replace with your Laravel route
+//       method: 'GET',
+//       data: { projectType: projectType },
+//       success: function (response) {
+//         // Append new options based on the fetched project data
+//         $.each(response, function (index, project) {
+//           $('.proj_list_dropdown').append('<li><a class="dropdown-item" href="#">' + project.proj_name + '</a></li>');
+//         });
+//       },
+//       error: function (error) {
+//         console.error('Error fetching project data:', error);
+//       }
+//     });
+//   }
+
+// });
+
 $(document).ready(function () {
+  $('#projtype_button').change(function () {
 
-  // Event handler for project type dropdown
-  $('.proj_type_dropdown').on('change', '#projtype_button', function () {
-    var projectType = $(this).val(); // Use .val() to get the selected value
-
-    // Immediately update and show the project names dropdown
-    updateProjectNames(projectType);
-
-    // Hide the project names dropdown (if needed)
-    $('.proj_list_dropdown').hide();
+    $('#myDropdown').select2({
+      width: '100%',
   });
 
-  // Hide dropdown on outside click
-  $(document).on('mousedown', function (e) {
-    // Check if the clicked element is not within the project type dropdown or the project names dropdown
-    if (!$(e.target).closest('.proj_type_dropdown').length && !$(e.target).closest('.proj_list_dropdown').length) {
-      $('.proj_list_dropdown').hide();
-    }
-  });
+      var projectType = $(this).val();
+      var projecttypenumber = 0;
 
-  function updateProjectNames(projectType) {
-    // Clear existing options
-    $('.proj_list_dropdown').empty();
-
-    // Fetch project data dynamically using AJAX
-    $.ajax({
-      url: '/tab-activity/create-activity/getProjectName', // Replace with your Laravel route
-      method: 'GET',
-      data: { projectType: projectType },
-      success: function (response) {
-        // Append new options based on the fetched project data
-        $.each(response, function (index, project) {
-          $('.proj_list_dropdown').append('<li><a class="dropdown-item" href="#">' + project.proj_name + '</a></li>');
-        });
-      },
-      error: function (error) {
-        console.error('Error fetching project data:', error);
+      if (projectType === "1") {
+          projecttypenumber = 1;
+      } else if (projectType === "2") {
+          projecttypenumber = 2;
       }
-    });
-  }
 
+      if (projecttypenumber !== '') {
+          $.ajaxSetup({
+              headers: {
+                  'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+              }
+          });
+
+          $.ajax({
+              url: '/tab-activity/create-activity/getProjectName',
+              type: 'GET',
+              data: {
+                  projecttypenumber: projecttypenumber
+              },
+              success: function (response) {
+                  // Clear existing options
+                  $('#myDropdown').empty();
+                  // Append new options
+                  $.each(response, function (index, value) {
+                      $('#myDropdown').append('<option value="' + value.id + '">' + value.proj_name + '</option>');
+                  });
+                  // Enable the dropdown
+                  $('#myDropdown').prop('disabled', false);
+              },
+              error: function (xhr) {
+                  console.log(xhr.responseText);
+              }
+          });
+
+      } else {
+          // If no project type selected, disable and empty the second dropdown
+          $('#myDropdown').prop('disabled', true).empty();
+      }
+  });
 });
 
 ////////////////////////--Dynamic Display of Data in Proj Name Button--/////////////////////////////////
 
-$(document).ready(function () {
-  // Initialize Select2 for the project name dropdown
-  $('#myDropdown').select2({});
+// $(document).ready(function () {
+//   // Initialize Select2 for the project name dropdown
+//   $('#myDropdown').select2({});
 
-  // Event handler for project type dropdown
-  $('.proj_type_dropdown').on('change', '#projtype_button', function () {
-    var projectType = $(this).val();
+//   // Event handler for project type dropdown
+//   $('.proj_type_dropdown').on('change', '#projtype_button', function () {
+//     var projectType = $(this).val();
 
-    // Immediately update project names dropdown
-    updateProjectNames(projectType);
-  });
+//     // Immediately update project names dropdown
+//     updateProjectNames(projectType);
+//   });
 
-  function updateProjectNames(projectType) {
-    // Clear existing options
-    $('#myDropdown').empty();
+//   function updateProjectNames(projectType) {
+//     // Clear existing options
+//     $('#myDropdown').empty();
 
-    // Fetch project data dynamically using AJAX
-    $.ajax({
-      url: '/tab-activity/create-activity/getProjectName', 
-      method: 'GET',
-      data: { projectType: projectType },
-      success: function (response) {
-        // Append new options based on the fetched project data
-        $.each(response, function (index, project) {
-          $('#myDropdown').append(new Option(project.proj_name, project.id, false, false));
-        });
+//     // Fetch project data dynamically using AJAX
+//     $.ajax({
+//       url: '/tab-activity/create-activity/getProjectName', 
+//       method: 'GET',
+//       data: { projectType: projectType },
+//       success: function (response) {
+//         // Append new options based on the fetched project data
+//         $.each(response, function (index, project) {
+//           $('#myDropdown').append(new Option(project.proj_name, project.id, false, false));
+//         });
 
-        // Trigger Select2 to update the UI
-        $('#myDropdown').trigger('change');
-      },
-      error: function (error) {
-        console.error('Error fetching project data:', error);
-      }
-    });
-  }
-});
+//         // Trigger Select2 to update the UI
+//         $('#myDropdown').trigger('change');
+//       },
+//       error: function (error) {
+//         console.error('Error fetching project data:', error);
+//       }
+//     });
+//   }
+// });
 
 ////////////////////////// Participants and Positions Cloning //////////////////////////////////
 
