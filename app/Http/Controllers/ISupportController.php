@@ -75,7 +75,7 @@ class ISupportController extends Controller
             case 4:
                 return 'Disapproved';
             default:
-                return 'Unknown Status';
+                return '';
         }
     }
 

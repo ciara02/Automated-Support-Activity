@@ -108,11 +108,16 @@
             </div>
             
         </div>
-        <div class="modal-footer justify-content-center">
+         <div class="d-flex justify-content-center gap-2 mb-4">
           <button id="bckBtn" type="button" class="btn btn-secondary" data-bs-dismiss="modal">Back</button>
           <button id="editBtn" type="button" class="btn btn-primary">Edit</button>
           <button id="submitBtn" type="submit" class="btn btn-primary">Save</button>
           <button id="approvalBtn" type="button" class="btn btn-info text-white">For Approval</button>
+       </div>
+        <div class="modal-footer justify-content-center">
+          <p class="text-center">
+            © 2018 Copyright MSI-ECS Phils. All rights reserved.
+          </p>
         </div>
       </div>
     </div>
