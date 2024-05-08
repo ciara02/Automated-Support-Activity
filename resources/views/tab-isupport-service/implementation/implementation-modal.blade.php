@@ -1,13 +1,197 @@
 <!-- Modal -->
   <div class="modal fade" id="implementation-modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content modal-xl">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content ">
         <div class="modal-header">
-          <h1 class="modal-title fs-5" id="staticBackdropLabel">Modal title</h1>
+          <h1 class="modal-title fs-5" id="staticBackdropLabel">Implementation</h1>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          ...
+            <div class="card">
+                <div class="card-header">
+                    Activity Details
+                </div>
+                <div class="card-body">
+                    <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
+                        <div class="col-md-4 d-flex align-items-center gap-2 ">
+                            <label for="projectCode" class="form-label">Project Code:</label>
+                            <select class="form-select" name="projectCode" id="projectCode" class="form-control" required>
+                                <option disabled selected value="">--Select Project Code--</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 d-flex flex-column gap-2 mb-2">
+                            <label for="projectPeriodFrom" class="form-label">Project Period:</label>
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <label for="projectPeriodFrom" class="form-label">From:</label>
+                                <input type="date" name="projectPeriodFrom" id="projectPeriodFrom" class="form-control">
+                            </div>
+                            <div class="d-flex align-items-center gap-4 ">
+                                <label for="projectPeriodTo" class="form-label col-md-1 ">To:</label>
+                                <input type="date" name="projectPeriodTo" id="projectPeriodTo" class="form-control" >
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="createdBy" class="form-label col-md-3">Created By:</label>
+                            <input type="text" name="createdBy_Input" id="createdBy" class="form-control" value="{{ Auth::user()->name }}" readonly>
+                        </div>
+
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="productTypes" class="form-label">Project Name:</label>
+                            <input type="text" name="projectName" id="projectName" class="form-control" aria-describedby="projectName"  value="" required>
+                        </div>
+
+                        <div class="col-md-4 d-flex align-items-center gap-1">
+                            <label for="serviceCategory" class="form-label col-md-3">Service Category:</label>
+                            <select class="form-select" name="serviceCategory" id="serviceCategory"  aria-describedby="serviceCategory" value="" required >
+                                <option disabled selected value="">--Select Service Category--</option>
+                                <option value="Bundled">Bundled</option>
+                                <option value="Direct to iSupport">Direct to iSupport</option>
+                            </select>
+                        </div>
+
+                    <div class="col-md-4 d-flex flex-column ">
+                        <div class="col d-flex align-items-center mb-4">
+                            <label for="projectManager" class="form-label col-md-5 ">Project Manager:</label>
+                            <select type="text" name="projectManager" id="projectManager" class="form-control" required>
+                                <option disabled selected value="">--Select Project Manager--</option>
+                            </select>
+                        </div>
+                        <input type="hidden" id="pm_email" name="pm_email" value="">
+
+                        <div class="col d-flex align-items-center ">
+                            <label for="addMember" class="form-label col-md-5">Team Member/s: <small style="color:rgb(142, 142, 142);"><i>(Select Engineers)</i></small></label>
+                            <select class="form-control" id="engineers" name="engineers[]" multiple="multiple" >
+                            </select>
+                        </div>
+
+                    </div>
+
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="projectType" class="form-label">Project Types:</label>
+                            <select class="form-select" name="projectType" id="projectType" aria-describedby="projectType" >
+                                <option disabled selected value="">--Select Project Type--</option>
+                                <option value="1">Implementation</option>
+                                <option value="2">Maintenance Agreement</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="businessUnit" class="form-label">Business Unit:</label>
+                            <select name="businessUnit" id="businessUnit" class="form-select">
+                                <option disabled selected value="">--Select Business Unit Category--</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="or" class="form-label">OR:</label>
+                            <input type="text" name="or" id="or" class="form-control" placeholder="Input OR">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="inv" class="form-label">INV:</label>
+                            <input type="text" name="inv" id="inv" class="form-control" placeholder="Input INV">
+                        </div>
+
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="productLine" class="form-label">Product Line:</label>
+                            <select name="productLine" id="productLine" class="form-select">
+                                <option disabled selected>--Select Product Line Category--</option>
+                            </select>
+                        </div>
+                        <input type="hidden" id="iSupport_product" name="iSupport_product_input" >
+
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="mbs" class="form-label">MBS:</label>
+                            <input type="text" name="mbs" id="mbs" class="form-control" placeholder="Input MBS">
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="projectMandays" class="form-label">Project Manday/s:</label>
+                            <input type="number" name="projectMandays" id="projectMandays" class="form-control" placeholder="How many manday/s?" required>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="projectAmountGross" class="form-label">Project Amount (Gross):</label>
+                            <input type="number" name="projectAmountGross" id="projectAmountGross" class="form-control" placeholder="iSupport Revenue only." value="" required>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="poNumber" class="form-label">PO #:</label>
+                            <input type="text" name="poNumber" id="poNumber" class="form-control" value="" placeholder="Input PO number" required>
+                        </div>
+
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="perMondayCost" class="form-label">Per Manday's Cost:</label>
+                            <input type="number" name="perMondayCost" id="perMondayCost" class="form-control" disabled>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="projectAmountNet" class="form-label">Project Amount (Net):</label>
+                            <input type="number" name="projectAmountNet" id="projectAmountNet" class="form-control" disabled>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="soNumber" class="form-label">SO #:</label>
+                            <input type="text" name="soNumber" id="soNumber" class="form-control" value="" placeholder="Input SO number" required>
+                        </div>
+
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="mondayUsed" class="form-label">Manday/s Used:</label>
+                            <input type="text" name="mondayUsed" id="mondayUsed" class="form-control" disabled placeholder="Total manday used">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="cashAdvance" class="form-label">Cash Advance:</label>
+                            <input type="number" name="cashAdvance" id="cashAdvance" value="0" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="ftNumber" class="form-label">FT #:</label>
+                            <input type="text" name="ftNumber" id="ftNumber" class="form-control" placeholder="input FT number">
+                        </div>
+                    </div>
+
+                    <div class="mb-3" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
+                        <div class="form-group">
+                            <label for="specialInstruction">Special Instruction:</label>
+                            <textarea class="form-control" name="specialInstruction" id="specialInstruction" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="resellers" class="form-label">Resellers:</label>
+                            <input type="text" name="resellers" id="resellers" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="resellers Contact" class="form-label">Resellers Contact:</label>
+                            <input type="text" name="resellers_Contact" id="resellers Contact" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="resellerPhoneEmail" class="form-label">Phone/Email:</label>
+                            <input type="text" name="resellerPhoneEmail" id="resellerPhoneEmail" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="endUser" class="form-label">End User:</label>
+                            <input type="text" name="endUser" id="endUser" class="form-control" placeholder="MSI if Internal Project">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="endUserContactNumber" class="form-label">End User Contact #:</label>
+                            <input type="text" name="endUserContactNumber" id="endUserContactNumber" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="endUserPhoneEmail" class="form-label">Phone/Email:</label>
+                            <input type="text" name="endUserPhoneEmail" id="endUserPhoneEmail" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2">
+                            <label for="endUserLocation" class="form-label">Phone/Email:</label>
+                            <input type="text" name="endUserLocation" id="endUserLocation" class="form-control">
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
