@@ -72,7 +72,7 @@
                             <td>{{ $project->proj_code }}</td>
                             <td>{{ $project->proj_name }}</td>
                             <td>{{ $project->created_date }}</td>
-                            <td>{{ $project->business_unit_id }}</td>
+                            <td>{{ optional($project->businessUnit)->business_unit}}</td>
                             <td>{{ $project->product_line }}</td>
                             <td>{{ $project->service_category }}</td>
                             <td>{{ $project->original_receipt }}</td>

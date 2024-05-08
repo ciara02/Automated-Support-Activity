@@ -2,10 +2,23 @@
   <div class="modal fade" id="implementation-modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-content ">
-        <div class="modal-header">
-          <h1 class="modal-title fs-5" id="staticBackdropLabel">Implementation</h1>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
+            <div class="modal-header align-items-start justify-content-between">
+                <div>
+                    <img src="{{ asset('assets/img/official-logo.png') }}" class="vst-logo">
+                </div>
+                <div class="card card-custom">
+                 <div class = "row ">
+                    <div class=" d-flex align-items-center mb-2 mt-2 gap-2">
+                        <label for="reportDropdown" class="mb-4"><strong>Report:</strong></label>
+                    </div>
+
+                    <div class=" d-flex align-items-center gap-2">
+                        <label for="projectTypesDropdown" class="mb-4"><strong>Project Types:</strong></label>
+                    </div>
+                 </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>      
         <div class="modal-body">
             <div class="card">
                 <div class="card-header">
@@ -193,9 +206,9 @@
                 </div>
             </div>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary">Understood</button>
+        <div class="modal-footer justify-content-center">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Edit</button>
+          <button type="button" class="btn btn-warning ">For Approval</button>
         </div>
       </div>
     </div>
