@@ -6,11 +6,21 @@ function showbutton(){
     $("#edit_button, #proj_completedBtn").show();
 }
 
+function disableform(){
+    // Disable text fields and dropdowns in modal body
+    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select').prop('disabled', true);
+}
+
+function enableform(){
+    // Disable text fields and dropdowns in modal body
+    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select').prop('disabled', false);
+}
+
 $(document).ready(function() {
     $('#implementation-datatable tbody').on('click', 'tr', function() {
         // Show the modal and disable inputs (assuming disableInputs function is defined)
         $('#implementation-modal').modal('show');
-
+        disableform();
         var status = $(this).find('.signoff-status').text().trim();
         console.log(status);
 
@@ -29,7 +39,12 @@ $(document).ready(function() {
             $("#proj_signOffBtn").hide();
         }
     });
-
+    $('#edit_button').click(function() {
+        console.log('Edit button clicked!');
+        enableform();
+        hidebutton();
+        $("#proj_signOffBtn").hide();
+    });
   
 });
 

@@ -243,7 +243,7 @@
             </div>
         </div>
         <div class="d-flex justify-content-center gap-2 mb-4">
-            <button type="button" class="btn btn-primary" id="edit_button" data-bs-dismiss="modal">Edit</button>
+            <button type="button" class="btn btn-primary" id="edit_button">Edit</button>
             <button type="button" class="btn btn-warning" id="proj_completedBtn">Project Completed</button>
             <button type="button" class="btn btn-warning" id="proj_signOffBtn">View Project Signoff</button>
         </div>
