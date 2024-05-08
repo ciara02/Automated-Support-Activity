@@ -1,4 +1,4 @@
-$(document).ready(function() {
+$(document).ready(function () {
     // Function to disable dateFrom if StartDate is empty
     function disableDateTo() {
         var startDate = $("#startDate").val();
@@ -13,21 +13,21 @@ $(document).ready(function() {
     disableDateTo();
 
     // Event listener for changes in StartDate
-    $("#startDate").change(function() {
+    $("#startDate").change(function () {
         disableDateTo();
     });
 
     // Event listener for changes in EndDate
-    $("#endDate").change(function() {
+    $("#endDate").change(function () {
         // Date Restriction
         var dateFrom = new Date($("#startDate").val());
         var dateTo = new Date($("#endDate").val());
 
         // Check if dateFrom is greater than dateTo
         if (dateFrom > dateTo) {
-           
+
             alert("End date cannot be earlier than start date.");
-  
+
             $("#endDate").val("");
         }
     });
@@ -35,15 +35,15 @@ $(document).ready(function() {
 
 
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     // Attach an event listener to the Filter button
-    document.getElementById('filterContainer').addEventListener('click', function() {
+    document.getElementById('filterContainer').addEventListener('click', function () {
         // Retrieve the values of startDate, endDate, and engineername
         var startDate = document.getElementById('startDate').value;
         var endDate = document.getElementById('endDate').value;
         var engineerName = document.getElementById('engineername').value;
 
-        
+
         if (startDate === '' && endDate === '' && engineerName === '') {
             alert('Please provide Start Date, End Date, or Engineer Name');
             return; // Stop further execution
@@ -55,11 +55,11 @@ document.addEventListener('DOMContentLoaded', function() {
             return; // Stop further execution
         }
 
-           // Function to restore input values
+        // Function to restore input values
         function restoreInputValues() {
-        document.getElementById('startDate').value = startDate;
-        document.getElementById('endDate').value = endDate;
-        document.getElementById('engineername').value = engineerName;
+            document.getElementById('startDate').value = startDate;
+            document.getElementById('endDate').value = endDate;
+            document.getElementById('engineername').value = engineerName;
         }
 
         // Parse the startDate and endDate to JavaScript Date objects
@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', function() {
             $.ajax({
                 url: '/tab-activity/index/searchActivityReport',  // update this URL as per your route
                 type: 'GET',
-                data:  {
+                data: {
                     startDate: startDate,
                     endDate: endDate,
                     engineerName: engineerName
@@ -117,8 +117,18 @@ document.addEventListener('DOMContentLoaded', function() {
                         { title: "Venue", data: "ar_venue" },
                         { title: "Status", data: "status_name" },
                         { title: "Program", data: "program_name" },
-                        { title: "Product Code", data: "ProductCode"},
+                        { title: "Product Code", data: "ProductCode" },
                     ];
+
+                    // Update ProductLine data
+                    columns.forEach(function (column) {
+                        if (column.data === "ProductLine") {
+                            column.render = function (data, type, row) {
+                                // 'data' here will be the concatenated ProductLine
+                                return data; // You may customize the rendering as needed
+                            };
+                        }
+                    });
 
                     $('#datatable1').DataTable(
                         {
