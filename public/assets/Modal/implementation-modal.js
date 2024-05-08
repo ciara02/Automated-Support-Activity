@@ -166,5 +166,38 @@ $(document).ready(function() {
         $('#pm_email').val(selectedManager.email); // Set the value of the hidden input to the selected manager's email
     });
 
+    $('#productLine').on('change', function() {
+        updateProductLine();
+        });
     
+        //for passing data of productline and productCode
+        function updateProductLine() {
+        var selectedProductLines = $('#productLine').select2('data');
+        var productLineDescriptions = selectedProductLines.map(function(productLine) {
+            return productLine.text; // Retrieve the description instead of the value
+        }).join(', ');
+        $('#iSupport_product').val(productLineDescriptions);
+    }
+    
+    $(function(){
+        // Bind the calculate function to the input event of projectMandays and projectAmountGross
+        $('#projectMandays, #projectAmountGross').on('input', calculate);
+        // Bind the calculate function to the input event of cashAdvance
+        $('#cashAdvance').on('input', calculate);
+    
+        function calculate() {
+            var pMandays = parseInt($('#projectMandays').val()) || 0;
+            var pGross = parseInt($('#projectAmountGross').val()) || 0;
+            var pCash = parseInt($('#cashAdvance').val()) || 0;
+    
+            var pNet = pGross - pCash;
+    
+            // Check if pMandays is not zero before performing the division
+            var pMcost = (pMandays !== 0) ? pNet / pMandays : 0;
+    
+            // Update the corresponding input fields with the calculated values
+            $('#projectAmountNet').val(pNet);
+            $('#perMondayCost').val(pMcost);
+        }
+    });
 });
