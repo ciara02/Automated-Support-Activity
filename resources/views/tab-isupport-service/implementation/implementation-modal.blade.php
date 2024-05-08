@@ -200,6 +200,8 @@
                                     <button type="button" class="btn btn-success"><i class="bi bi-floppy"></i></button>
                                    </div>
                                    <p class="mt-2" style="margin-left:24%; font-size:18px;">Payment Status History</p>
+
+                                   <div id="paymentStatusContainer" class="row"></div>
                                 </div>
                                 
                             </div>

@@ -105,6 +105,7 @@ Route::get('/tab-isupport-service/maintenance-agreement/create', [ISupportContro
 Route::get('/tab-isupport-service/maintenance-agreement/print', [ISupportController::class, 'maintenanceAgreementPrint'])->name('tab-isupport-service.maintenance-agreement.print');
 Route::post('/tab-isupport/totalMandayUsed', [ISupportController::class, 'getTotalMandaysUsed'])->name('totalmanday.get');
 Route::post('/tab-isupport/MandayRefNo', [ISupportController::class, 'getMandayRefNo'])->name('MandayRefNo.get');
+Route::post('/tab-isupport/PaymentStatus', [ISupportController::class, 'paymentStatus'])->name('PaymentStatus.get');
 
 // Project Sign-off
 Route::get('/tab-isupport-service/project-sign-off', [ISupportController::class, 'projectSignOffIndex'])->name('tab-isupport-service.project-sign-off.index');

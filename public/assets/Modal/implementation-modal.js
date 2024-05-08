@@ -684,3 +684,56 @@ $(document).ready(function() {
         });
     });
 });
+
+$(document).ready(function() {
+    $('#implementation-datatable tbody').on('click', 'tr', function() {
+        $('#implementation-modal').on('shown.bs.modal', function () {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+            
+            var projectId = $('#projectID').val().trim(); // Get projectId from your HTML element
+            var projectIdArray = projectId.split(',').filter(function(id) {
+                return id.trim() !== "";
+            });
+            
+            // Make an AJAX request to fetch the payment status, updated by, and date values
+            $.ajax({
+                url: '/tab-isupport/PaymentStatus',
+                type: 'POST',
+                data: {
+                    projectId: projectIdArray
+                },
+                success: function(response) {
+                    console.log('Success', response);
+                    
+                    // Empty the container first
+                    $("#paymentStatusContainer").empty();
+                    
+                    // Iterate over each payment status object in the response array
+                    response.forEach(function(payment) {
+                        // Extract payment status, updated by, and date values
+                        var status = payment.payment_status;
+                        var updatedBy = payment.updated_by;
+                        var date = payment.date;
+                        
+                        // Create paragraph elements to display payment status, updated by, and date
+                        var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mb-2">\
+                        <input class="form-control payment_status" value="' + status + '"  style="width: 50%;" disabled>\
+                        <input class="form-control date" value="' + date + '" style="width: 20%;" disabled>\
+                        <input class="form-control updated_by" value="' + updatedBy + '" style="width: 30%;" disabled>\
+                        </div>';
+                        
+                        // Append paragraph elements to the container
+                        $("#paymentStatusContainer").append(inputHTML);
+                    });
+                },
+                error: function(xhr, status, error) {
+                    console.error(xhr.responseText);
+                }
+            });
+        });
+    });
+});
