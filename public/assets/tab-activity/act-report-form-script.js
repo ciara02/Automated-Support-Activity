@@ -152,7 +152,7 @@ $(document).ready(function () {
         var status = $(this).find('td').eq(11).text();
         var referenceNumber = $(this).find('td').eq(1).text();
 
-      
+
 
         var date = $(this).find('td').eq(0).text();
         var act_details = $(this).find('td').eq(8).text();
@@ -200,15 +200,15 @@ $(document).ready(function () {
             success: function (response) {
                 console.log('Response from server: ', response);
                 $('#project .proj_name').text(response.projectName);
-                $('#project_type .proj_type').text(response.projectTypeName);   
-                
+                $('#project_type .proj_type').text(response.projectTypeName);
+
                 $('#projtype_button1').val(response.projectTypeName);
 
                 // Display Project Name in Dropdown Button
                 var project_name_dropdown = $('#myDropdown1');
                 project_name_dropdown.empty();
                 project_name_dropdown.append(new Option(response.projectName, response.projectName, true, true));
-                project_name_dropdown.trigger('change'); 
+                project_name_dropdown.trigger('change');
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
@@ -241,7 +241,7 @@ $(document).ready(function () {
                 $('#Date_Filed').val(response.date_filed);
                 $('#send_copy_to').val(response.send_copy);
                 $('#special_instruction').val(response.special_instruction);
- 
+
                 $('#customerReq').val(response.cust_requirements);
                 // $('#activity_done').val(response.activity_done);
                 $('#activity_done').val(response.activity_done.replace(/<br\s*\/?>/g, '\n'));
@@ -254,18 +254,97 @@ $(document).ready(function () {
             }
         });
 
-        //////////////  Activity Report Get Time Expected, Participant/Position Modal  /////////////////////////////
+///////////////////////////////////  Activity Report Get Time Expected, Participant/Position Modal  //////////////////////////////////////////////////////
+$.ajax({
+    url: '/tab-activity/index/getSummaryReport',
+    type: 'GET',
+    data: { refNo: referenceNumber },
+    success: function (response) {
+        console.log('Response from server: ', response);
+
+        // empty the container first
+        $("#participantAndPositionContainer").empty();
+
+        if (Array.isArray(response)) {
+            // If there is fetched data
+            response.forEach(function (data) {
+                var participant = data.participant || ''; // Handle null or undefined values
+                var position = data.position || ''; // Handle null or undefined values
+                var inputHTML = '<div class="row">\
+                <div class="col-md-5">\
+                    <div class="participant-container mb-3">\
+                        <label for="validationServer12" class="form-label">Participant:</label>\
+                        <div class="input-group">\
+                            <input type="text" class="form-control participant" placeholder="Enter Participant"\
+                                value="' + participant + '">\
+                        </div>\
+                    </div>\
+                </div>\
+                <div class="col-md-5">\
+                    <div class="position-container mb-3">\
+                        <label for="validationServer12" class="form-label">Position:</label>\
+                        <div class="input-group">\
+                            <input type="text" class="form-control position" placeholder="Enter Position"\
+                                value="' + position + '">\
+                        </div>\
+                    </div>\
+                </div>\
+                <div class="col-md-2 align-self-end"> <!-- Adjust this width based on your needs -->\
+                    <div class="button-container mb-3">\
+                        <button type="button" class="btn btn-primary add-position">Add</button>\
+                        <button type="button" class="btn btn-danger delete-position">Delete</button>\
+                    </div>\
+                </div>\
+            </div>';
+
+                // Append it to the container
+                $("#participantAndPositionContainer").append(inputHTML);
+            });
+        } else {
+            // If there is no fetched data, still display empty fields
+            var inputHTML = '<div class="row">\
+                <div class="col-md-5">\
+                    <div class="participant-container mb-3">\
+                        <label for="validationServer12" class="form-label">Participant:</label>\
+                        <div class="input-group">\
+                            <input type="text" class="form-control participant" placeholder="Enter Participant"\
+                                value="">\
+                        </div>\
+                    </div>\
+                </div>\
+                <div class="col-md-5">\
+                    <div class="position-container mb-3">\
+                        <label for="validationServer12" class="form-label">Position:</label>\
+                        <div class="input-group">\
+                            <input type="text" class="form-control position" placeholder="Enter Position"\
+                                value="">\
+                        </div>\
+                    </div>\
+                </div>\
+                <div class="col-md-2 align-self-end"> <!-- Adjust this width based on your needs -->\
+                    <div class="button-container mb-3">\
+                        <button type="button" class="btn btn-primary add-position">Add</button>\
+                        <button type="button" class="btn btn-danger delete-position">Delete</button>\
+                    </div>\
+                </div>\
+            </div>';
+
+            // Append empty fields to the container
+            $("#participantAndPositionContainer").append(inputHTML);
+        }
+    },
+    error: function (xhr, status, error) {
+        console.error('AJAX error:', status, error);
+    }
+});
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////
         $.ajax({
-            url: '/tab-activity/index/getSummaryReport',  
+            url: '/tab-activity/index/getSummaryReport_time',
             type: 'GET',
             data: { refNo: referenceNumber },
             success: function (response) {
                 console.log('Response from server: ', response);
-
-                // console.log(response.Participant);
-                // console.log(response.Position);
-                $('#participant').val(response.Participant);
-                $('#position').val(response.Position);
 
                 var timeExpectedDropdown = $('#time_expected');
                 timeExpectedDropdown.empty(); // Clear existing options
@@ -285,16 +364,37 @@ $(document).ready(function () {
                 console.error('AJAX error:', status, error);
             }
         });
+
+
         $('#exampleModal').modal('show');
     });
 
 });
+
+////////////////////////// Clone Participants and Position //////////////////////////////////
+
+$(document).ready(function() {
+    // Function to add a new set of fields
+    $(document).on("click", ".add-position", function() {
+        var clonedHTML = $(this).closest(".row").clone(); // Clone the HTML structure
+        clonedHTML.find(".participant").val(""); // Clear participant input value
+        clonedHTML.find(".position").val(""); // Clear position input value
+        $("#participantAndPositionContainer").append(clonedHTML); // Append the cloned HTML to the container
+    });
+
+    // Function to delete a set of fields
+    $(document).on("click", ".delete-position", function() {
+        $(this).closest(".row").remove(); // Remove the closest row when delete button is clicked
+    });
+});
+
+
 ////////////////////////// Show/Hide Forms //////////////////////////////////
 
 document.addEventListener('DOMContentLoaded', function () {
     // Define a function to check conditions and toggle visibility of cards
     function checkConditionsAndToggleVisibility() {
-   
+
         const category = document.querySelector('#reportDropdown1').value;
         const status = document.querySelector('#statusDropdown1').value;
         const attachmentSection = document.getElementById('Attachment');
@@ -366,8 +466,8 @@ document.addEventListener('DOMContentLoaded', function () {
             attachmentSection.style.display = '';
         }
     }
-      // Function to handle change event on dropdowns
-      function handleDropdownChange() {
+    // Function to handle change event on dropdowns
+    function handleDropdownChange() {
         checkConditionsAndToggleVisibility();
     }
 
@@ -375,9 +475,9 @@ document.addEventListener('DOMContentLoaded', function () {
     $('#exampleModal').on('show.bs.modal', function () {
         checkConditionsAndToggleVisibility();
     });
-      // Add event listeners for dropdown change events
-      document.querySelector('#reportDropdown1').addEventListener('change', handleDropdownChange);
-      document.querySelector('#statusDropdown1').addEventListener('change', handleDropdownChange);
+    // Add event listeners for dropdown change events
+    document.querySelector('#reportDropdown1').addEventListener('change', handleDropdownChange);
+    document.querySelector('#statusDropdown1').addEventListener('change', handleDropdownChange);
 });
 
 // ////////////////// Dynamic Activity Type Dropdown /////////////////////////

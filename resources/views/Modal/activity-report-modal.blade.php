@@ -300,34 +300,8 @@
                     </div>
 
                     <div class="card-body mt-3">
-                        <div class="row cloned-new-fields">
-                            <div class="col-md-5">
-                                <div class="participant-container mb-3">
-                                    <label for="validationServer12" class="form-label">Participant:</label>
-                                    <div class="input-group">
-                                        <input type="text" class="form-control" placeholder="Enter Participant"
-                                            id="participant" value="">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-md-5">
-                                <div class="position-container mb-3">
-                                    <label for="validationServer12" class="form-label">Position:</label>
-                                    <div class="input-group">
-                                        <input type="text" class="form-control" placeholder="Enter Position"
-                                            id="position" value="">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-md-2 d-flex justify-content-center align-items-center gap-2 lower-buttons">
-                                <button class="btn btn-success add-new-field" type="button"
-                                    style="width: 100px; height:50px !important;">Add</button>
-                                <button class="btn btn-danger remove-new-field" type="button"
-                                    style="display: none; width: 100px; height:50px !important;">Remove</button>
-                            </div>
-
+                        <div id="participantAndPositionContainer">
+                            <!-- Dynamic participant and position fields will be appended here -->
                         </div>
                     </div>
                 </div>

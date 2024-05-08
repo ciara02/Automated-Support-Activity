@@ -73,6 +73,8 @@ class EditandCloneController extends Controller
         $VenueClone = $request->input('Venue');
         $Send_copy_toClone = $request->input('Send_copy_to');
 
+        $ParticipantandPosition = $request->input('formData');
+
         $reportconvert = 0;
         $statusconvert = 0;
         $projtypeconvert = 0;
@@ -194,6 +196,27 @@ class EditandCloneController extends Controller
             $activityReport->ar_program = $program_id;
 
             $activityReport->save();
+
+
+            foreach ($ParticipantandPosition as $ParticipantandPositions) {
+                // Extract participant and position data
+                $participant = $ParticipantandPositions['participant'];
+                $position = $ParticipantandPositions['position'];
+
+                // Create a new instance of tbl_participants model
+                $participantModel = new tbl_participants();
+
+                // Set participant and position attributes
+                $participantModel->participant = $participant;
+                $participantModel->position = $position;
+
+                $participantModel->ar_id = $activityReport->ar_id;
+
+                // Save the participant to the database
+                $participantModel->save();
+            }
+
+
 
             $productLineQuery = new ProductLineQuery();
 

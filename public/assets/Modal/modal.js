@@ -334,8 +334,170 @@ $(document).ready(function () {
     });
 
     // Save button click event
-    $('#saveCloneButton').click(function () {
+    // $('#saveCloneButton').click(function () {
+   
+    //     /// Report Details 
+    //     ///////////////////// 1st phase  Header //////////////////////////
+    //     var report = $('#reportDropdown1').val();
+    //     var status = $('#statusDropdown1').val();
+    //     var projtype = $('#projtype_button1').val();
+    //     var projname = $('#myDropdown1  option:selected').text().trim();
+    //     var reference_num = $('#reference_no .reference_no').text();
 
+    //     ///////////////////// 2nd phase Activity Details //////////////////////////
+    //     var act_details = $('#Activity_details').val();
+    //     var act_details_req = $('#act_details_requester').val();
+    //     var product_engr = $('#engineers_modal option:selected')
+    //         .map(function () {
+    //             return $(this).text().trim();
+    //         })
+    //         .get()
+    //         .join(', ');
+    //     var date_filed = $('#Date_Filed').val();
+    //     var act_details_activity = $('#act_details_activity').val();
+    //     // var copy_to = $('#send_copy_to').val();
+    //     var date_needed = $('#Date_Needed').val();
+    //     var special_instr = $('#special_instruction').val();
+
+    //     ///////////////////// 3rd phase Contract Details//////////////////////////
+
+    //     var reseller = $('#Reseller').val();
+    //     var reseller_contact = $('#reseller_contact_info').val();
+    //     var reseller_phone_email = $('#reseller_phone_email').val();
+    //     var enduser_name = $('#end_user_name').val();
+    //     var enduser_contact = $('#end_user_contact').val();
+    //     var enduser_email = $('#end_user_email').val();
+    //     var enduser_location = $('#end_user_loc').val();
+
+    //     ///////////////////// 4th phase Activity Summary Report //////////////////////////
+
+    //     var Act_date = $('#act_date').val();
+    //     var Activity_type = $('#Activity_Type').val();
+    //     var Program = $('#program').val();
+
+    //     // Assuming Product_line is an array
+    //     var Product_line = $('#product_line').val();
+
+    //     // Trim each element in the array
+    //     for (var i = 0; i < Product_line.length; i++) {
+    //         Product_line[i] = Product_line[i].trim();
+    //     }
+
+    //     var Time_expected = $('#time_expected').val();
+    //     var Time_reported = $('#time_reported').val();
+    //     var Time_exited = $('#time_exited').val();
+
+    //     var engineer_name = $('#engineers_modal_two').val();
+
+    //     var Venue = $('#venue').val();
+    //     var Send_copy_to = $('#exampleFormControlTextarea1').val();
+
+
+    //     console.log("Activity Date:", Act_date);
+    //     console.log("Activity Type:", Activity_type);
+    //     console.log("Program:", Program);
+    //     console.log("Product Line:", Product_line);
+    //     console.log("Time Expected:", Time_expected);
+    //     console.log("Time Reported:", Time_reported);
+    //     console.log("Time Exited:", Time_exited);
+    //     console.log("Engineer Name:", engineer_name);
+    //     console.log("Venue:", Venue);
+    //     console.log("Send Copy To:", Send_copy_to);
+
+    //     var formData = [];
+    //     $(".row").each(function() {
+    //         var participant = $(this).find(".participant").val();
+    //         var position = $(this).find(".position").val();
+    //         formData.push({ participant: participant, position: position });
+    //     });
+
+    //     console.log("Data:", formData);
+
+    //     $.ajaxSetup({
+    //         headers: {
+    //             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+    //         }
+    //     });
+
+
+    //     $.ajax({
+    //         type: 'POST',
+    //         url: '/tab-activity/index/saveclonedata1',
+    //         data: {
+    //             report: report,
+    //             status: status,
+    //             projname: projname,
+    //             projtype: projtype,
+    //             reference_num: reference_num,
+
+    //             act_details: act_details,
+    //             act_details_req: act_details_req,
+    //             product_engr: product_engr,
+    //             date_filed: date_filed,
+    //             act_details_activity: act_details_activity,
+    //             date_needed: date_needed,
+    //             special_instr: special_instr,
+
+    //             reseller: reseller,
+    //             reseller_contact: reseller_contact,
+    //             reseller_phone_email: reseller_phone_email,
+    //             enduser_name: enduser_name,
+    //             enduser_contact: enduser_contact,
+    //             enduser_email: enduser_email,
+    //             enduser_location: enduser_location,
+
+    //             Act_date: Act_date,
+    //             Activity_type: Activity_type,
+    //             Program: Program,
+    //             Product_line: Product_line,
+    //             Time_expected: Time_expected,
+    //             Time_reported: Time_reported,
+    //             Time_exited: Time_exited,
+    //             engineer_name: engineer_name,
+    //             Venue: Venue,
+    //             Send_copy_to: Send_copy_to,
+
+
+    //         },
+    //         success: function (response) {
+    //             console.log('Response from server:', response);
+    //         },
+    //         error: function (xhr, status, error) {
+    //             // Handle error response if needed
+    //         }
+    //     });
+    // });
+
+    // Cancel button click event
+    $('#cancelButton').click(function () {
+
+        toggleInputs(true); // Disable inputs
+        toggleButtons(false); // Show forward and clone buttons
+
+        //Enable the report name and report status dropdown
+        $('#reportDropdown1').prop('disabled', true);
+        $('#statusDropdown1').prop('disabled', true);
+        $('#projtype_button1').prop('disabled', true);
+        $('#myDropdown1').prop('disabled', true);
+
+        $("#reportDropdown1").val("");
+        $("#statusDropdown1").val("");
+        $("#projtype_button1").val("");
+        $('#myDropdown1').empty();
+
+        // Revert back to the original reference number
+        $('#reference_no .reference_no').text(originalReferenceNumber);
+        $('#Ref_No').val(originalReferenceNumber);
+    });
+
+
+});
+
+$(document).ready(function() {
+
+    // $('#saveCloneButton').click(function () {
+        $("#saveCloneButton").off("click").on("click", function() {
+   
         /// Report Details 
         ///////////////////// 1st phase  Header //////////////////////////
         var report = $('#reportDropdown1').val();
@@ -404,6 +566,17 @@ $(document).ready(function () {
         console.log("Venue:", Venue);
         console.log("Send Copy To:", Send_copy_to);
 
+        var formData = [];
+        $(".row").each(function() {
+            var participant = $(this).find(".participant").val();
+            var position = $(this).find(".position").val();
+            if (participant !== undefined && position !== undefined && participant !== "" && position !== "") {
+            formData.push({ participant: participant, position: position });
+            }
+        });        
+        
+        console.log("Data:", formData);
+
         $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -448,6 +621,8 @@ $(document).ready(function () {
                 Venue: Venue,
                 Send_copy_to: Send_copy_to,
 
+                formData:formData
+
 
             },
             success: function (response) {
@@ -458,32 +633,7 @@ $(document).ready(function () {
             }
         });
     });
-
-    // Cancel button click event
-    $('#cancelButton').click(function () {
-
-        toggleInputs(true); // Disable inputs
-        toggleButtons(false); // Show forward and clone buttons
-
-        //Enable the report name and report status dropdown
-        $('#reportDropdown1').prop('disabled', true);
-        $('#statusDropdown1').prop('disabled', true);
-        $('#projtype_button1').prop('disabled', true);
-        $('#myDropdown1').prop('disabled', true);
-
-        $("#reportDropdown1").val("");
-        $("#statusDropdown1").val("");
-        $("#projtype_button1").val("");
-        $('#myDropdown1').empty();
-
-        // Revert back to the original reference number
-        $('#reference_no .reference_no').text(originalReferenceNumber);
-        $('#Ref_No').val(originalReferenceNumber);
-    });
-
-
 });
-
 
 
 
