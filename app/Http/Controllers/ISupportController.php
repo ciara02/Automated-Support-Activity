@@ -547,14 +547,27 @@ class ISupportController extends Controller
         
         // Add a property to store the total mandays for each engineer
         $getTotalManday->engineerMandays = $engineerMandays;
-    
+ 
         // Return the response in JSON format
         return response()->json([
             'totalMandaysAll' => $totalMandaysAll,
-            'engineerMandays' => $engineerMandays
+            'engineerMandays' => $engineerMandays,
         ]);
+    }
+    
+    public function getMandayRefNo(Request $request)
+    {
+        $projectId = $request->input('projectId');
+        
+        // Ensure project ID is an array
+        $projectIds = is_array($projectId) ? $projectId : [$projectId];
+        
+        // Fetch ar_refNo based on project IDs
+        $getMandayRef = tbl_activityReport::whereIn('ar_project', $projectIds)
+                                            ->pluck('ar_refNo'); // Pluck only ar_refNo
+        
+        return response()->json($getMandayRef);
     }
     
     
 }
-

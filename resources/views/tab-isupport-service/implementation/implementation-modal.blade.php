@@ -167,12 +167,12 @@
                         </div>
         
                         <div id="mandayrefCard">
-                            <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
+                            <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc; text-align: center;">
                                 <div class="col-md-4 align-items-center gap-2">
                                     <label for="businessUnit" class="form-label">Manday/s Ref:</label>
-                                   
+                                    <div id="mandayRefContainer" class="row"></div>
                                 </div>
-                                <div class="col-md-4 align-items-center gap-2">
+                                <div class="col-md-4 align-items-center gap-2" style="text-align: center;">
                                     <label for="doer" class="form-label">Doer:</label>
                                     <div id="doerContainer" class="row"></div>
                                 </div>                                
