@@ -119,6 +119,24 @@ body {
     /* Adjust as needed */
 }
 
+/* Animated hover effect for dropdown toggle */
+.nav-item .dropdown-toggle::after {
+    content: '';
+    height: 2px;
+    width: 0;
+    background-color: transparent;
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.nav-item .dropdown-toggle:hover::after {
+    width: calc(100% - 20px);
+    /* Adjust as needed */
+}
+
 
 .nav-link.active {
     background-color: var(--base-color); /* Change to desired active background color */
