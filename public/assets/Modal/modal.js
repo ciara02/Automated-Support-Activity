@@ -94,25 +94,25 @@ $(document).ready(function () {
 
 //////////////////////// Action Plan / Recommendation Cloning//////////////////////////////////
 
-$(document).ready(function () {
-    $(".card-body").on("click", ".add-field", function () {
-        var clonefields = $(".cloned-action-plan-recommendation-modal:first").clone();
+// $(document).ready(function () {
+//     $(".card-body").on("click", ".add-field", function () {
+//         var clonefields = $(".cloned-action-plan-recommendation-modal:first").clone();
 
-        // Show both "Add" and "Remove" buttons in the new clone
-        clonefields.find('.add-field, .remove-field').show();
+//         // Show both "Add" and "Remove" buttons in the new clone
+//         clonefields.find('.add-field, .remove-field').show();
 
-        // Append the clones to their respective containers
-        $(this).closest('.cloned-action-plan-recommendation-modal').after(clonefields);
-    });
+//         // Append the clones to their respective containers
+//         $(this).closest('.cloned-action-plan-recommendation-modal').after(clonefields);
+//     });
 
-    // Remove participant and position field
-    $(".card-body").on("click", ".remove-field", function () {
-        $(this).closest('.cloned-action-plan-recommendation-modal').remove();
-    });
+//     // Remove participant and position field
+//     $(".card-body").on("click", ".remove-field", function () {
+//         $(this).closest('.cloned-action-plan-recommendation-modal').remove();
+//     });
 
-    // Initially hide the "Remove" button in the template
-    $(".cloned-action-plan-recommendation-modal:first .remove-field").hide();
-});
+//     // Initially hide the "Remove" button in the template
+//     $(".cloned-action-plan-recommendation-modal:first .remove-field").hide();
+// });
 
 ////////////////////////// Select2 Engineer //////////////////////////////////
 
@@ -273,7 +273,6 @@ $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         // Disable input fields initially
         toggleInputs(true);
-
         // Show forward and clone buttons
         toggleButtons(false);
     });
@@ -420,7 +419,7 @@ $(document).ready(function() {
         var Send_copy_to = $('#exampleFormControlTextarea1').val();
 
         var formData = [];
-        $(".row").each(function() {
+        $(".participantposition").each(function() {
             var participant = $(this).find(".participant").val();
             var position = $(this).find(".position").val();
             if (participant !== undefined && position !== undefined && participant !== "" && position !== "") {
@@ -439,6 +438,22 @@ $(document).ready(function() {
         console.log("Customer:", customer_req);
         console.log("Activity Done:", Activity_Done);
         console.log("Agreements:", Agreements);
+
+        ///////////////////// 6th phase Activity Summary Report //////////////////////////
+
+        var ActionPlanRecommendation = [];
+        $(".actionplan").each(function() {
+            var plantarget = $(this).find(".PlanTarget").val();
+            var details = $(this).find(".Details").val();
+            var planowner = $(this).find(".PlanOwner").val();
+            if (plantarget !== undefined && details !== undefined && planowner !== undefined
+               && plantarget !== "" && details !== "" && planowner !== "") {
+                ActionPlanRecommendation.push({ plantarget: plantarget, details: details, planowner: planowner });
+            }
+        });        
+        
+        console.log("Data:", ActionPlanRecommendation);
+
 
         $.ajaxSetup({
             headers: {
@@ -489,6 +504,8 @@ $(document).ready(function() {
                 customer_req:customer_req,
                 Activity_Done:Activity_Done,
                 Agreements:Agreements,
+
+                ActionPlanRecommendation:ActionPlanRecommendation,
 
             },
             success: function (response) {

@@ -5,6 +5,10 @@ $(document).ready(function () {
         $('#participantAndPositionContainer input, #participantAndPositionContainer textarea, #participantAndPositionContainer select').prop('disabled', disabled);
     }
 
+    function toggleInputsActionPlan(disabled) {
+        $('#ActionPlan_Recommendation input, #ActionPlan_Recommendation textarea, #ActionPlan_Recommendation select').prop('disabled', disabled);
+    }
+
     /////////////////////// Auto-Populate Productline Dropdown //////////////////////////////
     function setProductLine(clickedRow = null) {
         var prodLineValue;
@@ -234,11 +238,6 @@ $(document).ready(function () {
                 $('#end_user_email').val(response.endUser_phoneEmail);
                 $('#end_user_loc').val(response.endUser_loc);
 
-                // Action Plan and Recommendation
-                $('#target_date').val(response.target_date);
-                $('#details').val(response.details);
-                $('#owner').val(response.owner);
-
                 //Activity Details
                 $('#act_details_requester').val(response.requester);
                 $('#Date_Needed').val(response.date_needed);
@@ -257,8 +256,107 @@ $(document).ready(function () {
                 console.error('AJAX error:', status, error);
             }
         });
+///////////////////////////////////  Action Plan / Recommendation Modal  //////////////////////////////////////////////////////
 
-///////////////////////////////////  Activity Report Get Time Expected, Participant/Position Modal  //////////////////////////////////////////////////////
+$.ajax({
+    url: '/tab-activity/index/getContractDetails_actionplan',  // 
+    type: 'GET',
+    data: { refNo: referenceNumber },
+    success: function (response) {
+        console.log('Response from server: ', response);
+   // empty the container first
+   $("#ActionPlan_Recommendation").empty();
+
+   if (Array.isArray(response)) {
+       // If there is fetched data
+       response.forEach(function (data) {
+           var plantargetdate = data.PlanTargetDate || ''; // Handle null or undefined values
+           var details = data.PlanDetails|| ''; // Handle null or undefined values
+           var planowner = data.PlanOwner || ''; // Handle null or undefined values
+           var inputHTML = '<div class="row actionplan">\
+           <div class="col-md-2">\
+               <div class="participant-container mb-3">\
+                   <label for="validationServer12" class="form-label">Plan Target</label>\
+                   <div class="input-group">\
+                       <input type="date" class="form-control PlanTarget" placeholder="Plan Target"\
+                           value="' + plantargetdate + '">\
+                   </div>\
+               </div>\
+           </div>\
+           <div class="col-md-5">\
+               <div class="position-container mb-3">\
+                   <label for="validationServer12" class="form-label">Details</label>\
+                   <div class="input-group">\
+                           <textarea type="text" class="form-control Details" id="details" placeholder="Enter Details" rows="3">' + details +'</textarea>\
+                   </div>\
+               </div>\
+           </div>\
+           <div class="col-md-3">\
+           <div class="position-container mb-3">\
+               <label for="validationServer12" class="form-label">Plan Owner</label>\
+               <div class="input-group">\
+                   <input type="text" class="form-control PlanOwner" placeholder=" Enter Plan Owner"\
+                       value="' + planowner + '">\
+               </div>\
+           </div>\
+       </div>\
+           <div class="col-md-2 align-self-center">\
+               <div class="button-container mb-3">\
+                   <button type="button" class="btn btn-primary add-actionplan">Add</button>\
+                   <button type="button" class="btn btn-danger delete-actionplan">Delete</button>\
+               </div>\
+           </div>\
+       </div>';
+
+           // Append it to the container
+           $("#ActionPlan_Recommendation").append(inputHTML);
+       });
+   } else {
+       // If there is no fetched data, still display empty fields
+       var inputHTML = '<div class="row actionplan">\
+       <div class="col-md-2">\
+           <div class="participant-container mb-3">\
+               <label for="validationServer12" class="form-label">Plan Target</label>\
+               <div class="input-group">\
+                   <input type="date" class="form-control PlanTarget" placeholder="Plan Target"\
+                       value="">\
+               </div>\
+           </div>\
+       </div>\
+       <div class="col-md-5">\
+           <div class="position-container mb-3">\
+               <label for="validationServer12" class="form-label">Details</label>\
+               <div class="input-group">\
+               <textarea type="text" class="form-control Details" id="details" placeholder="Enter Details" rows="3"  value=""></textarea>\
+               </div>\
+           </div>\
+       </div>\
+       <div class="col-md-3">\
+       <div class="position-container mb-3">\
+           <label for="validationServer12" class="form-label">Plan Owner</label>\
+           <div class="input-group">\
+               <input type="text" class="form-control PlanOwner" placeholder=" Enter Plan Owner"\
+                   value="">\
+           </div>\
+       </div>\
+   </div>\
+       <div class="col-md-2 align-self-end"> <!-- Adjust this width based on your needs -->\
+           <div class="button-container mb-3">\
+               <button type="button" class="btn btn-primary add-actionplan">Add</button>\
+               <button type="button" class="btn btn-danger delete-actionplan">Delete</button>\
+           </div>\
+       </div>\
+   </div>';
+       // Append empty fields to the container
+       $("#ActionPlan_Recommendation").append(inputHTML);
+   }
+   toggleInputsActionPlan(true);
+},
+error: function (xhr, status, error) {
+   console.error('AJAX error:', status, error);
+}
+});
+///////////////////////////////////  Participant/Position Modal  //////////////////////////////////////////////////////
 $.ajax({
     url: '/tab-activity/index/getSummaryReport',
     type: 'GET',
@@ -274,7 +372,7 @@ $.ajax({
             response.forEach(function (data) {
                 var participant = data.participant || ''; // Handle null or undefined values
                 var position = data.position || ''; // Handle null or undefined values
-                var inputHTML = '<div class="row">\
+                var inputHTML = '<div class="row participantposition">\
                 <div class="col-md-5">\
                     <div class="participant-container mb-3">\
                         <label for="validationServer12" class="form-label">Participant:</label>\
@@ -306,7 +404,7 @@ $.ajax({
             });
         } else {
             // If there is no fetched data, still display empty fields
-            var inputHTML = '<div class="row">\
+            var inputHTML = '<div class="row participantposition">\
                 <div class="col-md-5">\
                     <div class="participant-container mb-3">\
                         <label for="validationServer12" class="form-label">Participant:</label>\
@@ -343,7 +441,7 @@ $.ajax({
     }
 });
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////  Activity Report Get Time Expected //////////////////////////////////////////////////////
         $.ajax({
             url: '/tab-activity/index/getSummaryReport_time',
             type: 'GET',
@@ -380,6 +478,7 @@ $.ajax({
 
 $(document).ready(function() {
     // Function to add a new set of fields
+
     $(document).on("click", ".add-position", function() {
         var clonedHTML = $(this).closest(".row").clone(); // Clone the HTML structure
         clonedHTML.find(".participant").val(""); // Clear participant input value
@@ -400,6 +499,35 @@ $(document).ready(function() {
             row.remove();
         }
     });
+});
+
+////////////////////////// Clone Action Plan / Recommendation //////////////////////////////////
+
+$(document).ready(function() {
+    // Function to add a new set of fields
+    $(document).on("click", ".add-actionplan", function() {
+        var clonedHTML = $(this).closest(".row").clone(); // Clone the HTML structure
+        clonedHTML.find(".PlanTarget").val(""); // Clear Plan Target input value
+        clonedHTML.find(".Details").val(""); // Clear Details input value
+        clonedHTML.find(".PlanOwner").val(""); // Clear Plan Owner input value
+        $("#ActionPlan_Recommendation").append(clonedHTML); // Append the cloned HTML to the container
+    });
+
+        // Function to delete a set of fields
+        $(document).on("click", ".delete-actionplan", function() {
+            var row = $(this).closest(".row");
+            // Check if the row being deleted is the first row
+            if (row.index() === 0) {
+                // Clear input values instead of deleting the row
+                row.find(".PlanTarget").val(""); // Clear Plan Target input value
+                row.find(".Details").val(""); // Clear Details input value
+                row.find(".PlanOwner").val(""); // Clear Plan Owner input value
+            } else {
+                // Delete the row if it's not the first row
+                row.remove();
+            }
+        });
+
 });
 
 
