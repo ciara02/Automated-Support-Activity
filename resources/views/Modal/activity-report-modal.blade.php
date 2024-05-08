@@ -305,9 +305,7 @@
                         </div>
                     </div>
                 </div>
-
-
-
+                
                 <div class="card mt-3" id="customer_requirements">
                     <div class="card-header">
                         I. Customer Requirements

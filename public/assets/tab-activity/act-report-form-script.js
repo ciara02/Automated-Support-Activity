@@ -1,6 +1,10 @@
 
 $(document).ready(function () {
 
+    function toggleInputsParticipant(disabled) {
+        $('#participantAndPositionContainer input, #participantAndPositionContainer textarea, #participantAndPositionContainer select').prop('disabled', disabled);
+    }
+
     /////////////////////// Auto-Populate Productline Dropdown //////////////////////////////
     function setProductLine(clickedRow = null) {
         var prodLineValue;
@@ -332,6 +336,7 @@ $.ajax({
             // Append empty fields to the container
             $("#participantAndPositionContainer").append(inputHTML);
         }
+        toggleInputsParticipant(true);
     },
     error: function (xhr, status, error) {
         console.error('AJAX error:', status, error);
