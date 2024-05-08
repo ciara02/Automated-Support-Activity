@@ -237,7 +237,7 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="Program_Create" class="form-label">Program</label>
-                            <select class="form-control" id="Program_Create" >
+                            <select class="form-control" id="Program_Create" name="program_Input">
                             <option value="" disabled selected>--Select Program--</option>
                                 <!-- Options will be dynamically populated -->
                             </select>
