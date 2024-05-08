@@ -68,7 +68,7 @@
                 {{-- table rows loops here --}}
                 @if (isset($implementationProjects))
                     @foreach ($implementationProjects as $project)
-                        <tr data-createdby="{{$project->created_by}}" data-proj="{{$project->proj_code}}" data-type="{{optional($project->project_type)->name}}" data-manager="{{$project->PM}}"  >
+                        <tr data-createdby="{{$project->created_by}}" data-proj="{{$project->proj_code}}" data-type="{{optional($project->project_type)->name}}" data-manager="{{$project->PM}}"  data-members="@foreach($project->getTeamMember as $teamMember){{ $teamMember->eng_name }}, @endforeach" data-value="{{optional($project->cashAdvance)->cash_advance .'|'. $project->rs_contact . '|' . $project->rs_email . '|' . $project->endUser . '|' . $project->eu_contact . '|' . $project->eu_email . '|' . $project->eu_location}}" >
                             <td class="proj_code">{{ $project->proj_code }}</td>
                             <td class="proj_name">{{ $project->proj_name }}</td>
                             <td class="created_date">{{ $project->created_date }}</td>

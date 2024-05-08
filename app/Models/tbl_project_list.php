@@ -90,4 +90,8 @@ class tbl_project_list extends Model
     public function getTeamMember(){
         return $this->hasMany(tbl_projectMember::class, 'project_id', 'id');
     }
+
+    public function cashAdvance(){
+        return $this->hasOne(tbl_cashAdvance::class, 'project_id', 'id');
+    }
 }

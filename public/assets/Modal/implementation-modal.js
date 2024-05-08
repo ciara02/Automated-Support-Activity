@@ -119,7 +119,7 @@ $(document).ready(function() {
         proj_ManagerDropdown.trigger('change');
         $("#projectManager").val(proj_Manager);
         
-        //array teeam members display dropdown
+        ////////////////array team members display dropdown
         var proj_members = $(this).data('members');
         console.log("Project Members: " + proj_members);
         // Check if proj_members is null or empty and replace with an empty array
@@ -142,6 +142,97 @@ $(document).ready(function() {
         // Trigger change event to update Select2 dropdown
         proj_membersDropdown.trigger('change');
         
+
+        ////////////Business unit////////////////
+        var business_unit= $(this).find('.business_unit').text().trim();
+        console.log("Business Unit: "+ business_unit);
+        // Check if service_Cat is null or empty and replace with "N/A"
+        business_unit = business_unit ? business_unit : "N/A";
+        var business_unitDropdown = $('#businessUnit');
+        // Remove existing options (if any)
+        business_unitDropdown.empty();
+        // Add the new engineer option
+        business_unitDropdown.append(new Option(business_unit, business_unit, true, true));
+        // Trigger change event to update Select2 dropdown
+        business_unitDropdown.trigger('change');
+        $("#businessUnit").val(business_unit);
+
+        ////////////Product Line////////////////
+        var productLine= $(this).find('.prod_Line').text().trim();
+        console.log("Product Line: "+ productLine);
+        // Check if service_Cat is null or empty and replace with "N/A"
+        productLine = productLine ? productLine : "N/A";
+        var productLineDropdown = $('#productLine');
+        // Remove existing options (if any)
+        productLineDropdown.empty();
+        // Add the new engineer option
+        productLineDropdown.append(new Option(productLine, productLine, true, true));
+        // Trigger change event to update Select2 dropdown
+        productLineDropdown.trigger('change');
+        $("#productLine").val(productLine);
+
+        ////////////OR////////////////////////
+        var or= $(this).find('.or').text().trim();
+        $("#or").val(or);
+
+         ////////////MBS////////////////////////
+         var mbs= $(this).find('.mbs').text().trim();
+         $("#mbs").val(mbs);
+
+          ////////////INV///////////////////////
+          var inv= $(this).find('.inv').text().trim();
+          $("#inv").val(inv);
+
+          ///////////Manday////////////////////////
+        var manday= $(this).find('.manday').text().trim();
+        $("#projectMandays").val(manday);
+
+         ////////////MBS////////////////////////
+         var proj_amount = $(this).find('.proj_amount').text().trim();
+         // Remove commas from proj_amount
+         proj_amount = proj_amount.replace(/,/g, '');
+         console.log(proj_amount);
+         $("#projectAmountGross").val(proj_amount);
+         
+
+        ////////////PO#///////////////////////
+          var po_number= $(this).find('.po_number').text().trim();
+          $("#poNumber").val(po_number);
+
+        ////////////SO////////////////////////
+        var or= $(this).find('.so_number').text().trim();
+        $("#soNumber").val(or);
+
+         ////////////FT////////////////////////
+         var mbs= $(this).find('.ft_number').text().trim();
+         $("#ftNumber").val(mbs);
+
+          ////////////Special Instruction///////////////////////
+          var inv= $(this).find('.special_ins').text().trim();
+          $("#specialInstruction").val(inv);
+
+          ////////////Reseller////////////////////////
+        var reseller= $(this).find('.reseller').text().trim();
+        $("#resellers").val(reseller);
+            
+        var value = $(this).data('value').split('|');
+        var cashAdvance = value[0];
+        var resellerContact = value[1];
+        var resellerEmail = value[2];
+        var endUser = value[3];
+        var endUserContact = value[4];
+        var endUserEmail = value[5];
+        var endUserLocation = value[6];
+
+        $("#cashAdvance").val(cashAdvance);
+        $("#resellers_Contact").val(resellerContact);
+        $("#resellerPhoneEmail").val(resellerEmail);
+        $("#endUser").val(endUser);
+        $("#endUserContactNumber").val(endUserContact);
+        $("#endUserPhoneEmail").val(endUserEmail);
+        $("#endUserLocation").val(endUserLocation);
+
+
     });
     $('#edit_button').click(function() {
         console.log('Edit button clicked!');
