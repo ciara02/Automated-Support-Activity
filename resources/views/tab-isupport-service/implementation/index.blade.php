@@ -69,27 +69,27 @@
                 @if (isset($implementationProjects))
                     @foreach ($implementationProjects as $project)
                         <tr>
-                            <td>{{ $project->proj_code }}</td>
-                            <td>{{ $project->proj_name }}</td>
-                            <td>{{ $project->created_date }}</td>
-                            <td>{{ optional($project->businessUnit)->business_unit}}</td>
-                            <td>{{ $project->product_line }}</td>
-                            <td>{{ $project->service_category }}</td>
-                            <td>{{ $project->original_receipt }}</td>
-                            <td>{{ $project->inv }}</td>
-                            <td>{{ $project->mbs }}</td>
-                            <td>{{ $project->po_number }}</td>
-                            <td>{{ $project->so_number }}</td>
-                            <td>{{ $project->ft_number }}</td>
-                            <td>{{ $project->proj_startDate }}</td>
-                            <td>{{ $project->proj_endDate }}</td>
-                            <td>{{ number_format($project->proj_amount, 2) }}</td>
-                            <td>{{ $project->status }}</td>
-                            <td>{{ $project->reseller }}</td>
-                            <td>{{ $project->endUser }}</td>
-                            <td>{{ $project->manday }}</td>
-                            <td>{{ optional($project->financial_status)->payment_status }}</td>
-                            <td>
+                            <td class="proj_code">{{ $project->proj_code }}</td>
+                            <td class="proj_name">{{ $project->proj_name }}</td>
+                            <td class="created_date">{{ $project->created_date }}</td>
+                            <td class="business_unit">{{ optional($project->businessUnit)->business_unit}}</td>
+                            <td class="prod_Line">{{ $project->product_line }}</td>
+                            <td class="service_category">{{ $project->service_category }}</td>
+                            <td class="or">{{ $project->original_receipt }}</td>
+                            <td class="inv">{{ $project->inv }}</td>
+                            <td class="mbs">{{ $project->mbs }}</td>
+                            <td class="po_number">{{ $project->po_number }}</td>
+                            <td class="so_number">{{ $project->so_number }}</td>
+                            <td class="ft_number">{{ $project->ft_number }}</td>
+                            <td class="proj_startDate">{{ $project->proj_startDate }}</td>
+                            <td class="proj_EndDate">{{ $project->proj_endDate }}</td>
+                            <td class="proj_amount">{{ number_format($project->proj_amount, 2) }}</td>
+                            <td class="status">{{ $project->status }}</td>
+                            <td class="reseller">{{ $project->reseller }}</td>
+                            <td class="end_user">{{ $project->endUser }}</td>
+                            <td class="manday">{{ $project->manday }}</td>
+                            <td class="financial_stat">{{ optional($project->financial_status)->payment_status }}</td>
+                            <td class="doer_eng">
                                 @if ($project->doer_engineers && $project->doer_engineers->isNotEmpty())
                                 {!! implode('<br><br>', $project->doer_engineers->pluck('eng_name')->toArray()) !!}
                             @else
@@ -97,7 +97,7 @@
                             @endif
                             </td>
                             <td class="signoff-status">{{ $project->signoff }}</td>
-                            <td>{!! nl2br($project->special_instruction) !!}</td>
+                            <td class="special_ins">{!! nl2br($project->special_instruction) !!}</td>
                         </tr>
                     @endforeach
                 @endif
