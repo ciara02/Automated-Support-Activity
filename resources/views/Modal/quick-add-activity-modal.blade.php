@@ -80,7 +80,7 @@
             <div class="Reports">
                 <p class="reference_no1" id="reference_no1">Reference No: <b><span class="reference_no1"
                         ></b></span></p>
-            <input type="hidden" name="quick_ref_input" class="reference_no1" id="reference_no1">
+            <input type="hidden" name="quick_ref_input" id="hidden_reference_no1">
 
             </div>
      
@@ -132,7 +132,7 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="send_copy_to1" class="form-label">Copy To:</label>
-                                <input type="text" class="form-control" id="send_copy_to1" placeholder="" name="quick_send_copy_toInput"
+                                <input type="text" class="form-control" id="send_copy_to1" placeholder="" name="quick_copytoInput"
                                     value="" >
                             </div>
 
@@ -236,10 +236,9 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                                 <label for="product_line1" class="form-label">Product Line:</label>
-                                <select class="form-control" id="product_line1" > </select>
+                                <select class="form-control" id="product_line_select"  name="quick_productLines[]"> </select>
                                 <!-- Options will be dynamically populated -->
                             </div>
-                            <input type="hidden" id="product_line_input1" name="quick_productLines[]">
 
                             <input type="hidden" id="prod_code_input"  name="quick_productCodes[]">
 
@@ -283,7 +282,7 @@
 
                             <div class="col-md-12 d-flex align-items-center gap-2 mt-2">
                                 <label for="exampleFormControlTextarea1"> Send Copy To:</label>
-                                <textarea class="form-control" id="exampleFormControlTextarea1" name="quick_copy_To"
+                                <textarea class="form-control" id="exampleFormControlTextarea1" name="quick_send_copy_toInput"
                                     placeholder="Enter email addresses separated by comma, for internal and external contacts" rows="3"></textarea>
                             </div>
 
