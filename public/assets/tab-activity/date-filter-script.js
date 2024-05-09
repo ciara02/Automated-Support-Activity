@@ -117,18 +117,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         { title: "Venue", data: "ar_venue" },
                         { title: "Status", data: "status_name" },
                         { title: "Program", data: "program_name" },
-                        { title: "Product Code", data: "ProductCode" },
                     ];
-
-                    // Update ProductLine data
-                    columns.forEach(function (column) {
-                        if (column.data === "ProductLine") {
-                            column.render = function (data, type, row) {
-                                // 'data' here will be the concatenated ProductLine
-                                return data; // You may customize the rendering as needed
-                            };
-                        }
-                    });
 
                     $('#datatable1').DataTable(
                         {
