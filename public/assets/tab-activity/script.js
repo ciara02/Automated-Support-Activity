@@ -750,3 +750,8 @@ function resetIndicators() {
       input.style.border = '';
   });
 }
+  ////automatic close alert message
+  $(document).ready(function() {
+    // Auto hide the success message after 5 seconds (5000 milliseconds)
+    $('#successAlert').delay(2000).fadeOut('slow');
+});

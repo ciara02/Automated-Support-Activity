@@ -770,7 +770,7 @@ class ActivityController extends Controller
 
             //Activity Type ID
             $activityType_id = tbl_activityType_list::where('type_name',  $quick_activityType)->value('type_id');
-            $quick_activityType->ar_activityType = $activityType_id;
+            $tbl_quickCreate->ar_activityType = $activityType_id;
 
             // dd($request->all());
             $tbl_quickCreate->save();
