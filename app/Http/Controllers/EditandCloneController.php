@@ -18,6 +18,7 @@ use App\Models\tbl_productLine;
 use App\Models\tbl_program_list;
 use App\Models\tbl_project_list;
 use App\Models\LDAPEngineer;
+use App\Models\tbl_copyTo;
 use App\Services\ProductLineQuery;
 
 
@@ -49,6 +50,7 @@ class EditandCloneController extends Controller
         $activity_detailsClone = $request->input('act_details');
         $act_details_requesterClone = $request->input('act_details_req');
         $ProductEngineerClone = $request->input('product_engr');
+        $copyToClone = $request->input('copy_to');
         $DatefiledClone = $request->input('date_filed');
         $ActivityDetailsActivityClone = $request->input('act_details_activity');
         $DateNeededClone = $request->input('date_needed');
@@ -257,34 +259,42 @@ class EditandCloneController extends Controller
                 Log::error("Error occurred while Saving Action Plan and Recommendation ");
             }
 
-            /////////////////// Product Line Saving //////////////////
+
             $productLineQuery = new ProductLineQuery();
-            foreach ($Product_lineClone as $productName) {
-                $product_line = new tbl_productLine();
+            if (is_array($Product_lineClone)) {
+                foreach ($Product_lineClone as $productName) {
+                    $product_line = new tbl_productLine();
 
-                // Set the product name
-                $product_line->ProductLine = $productName;
+                    // Set the product name
+                    $product_line->ProductLine = $productName;
 
-                // Fetch product code based on product name
-                $productCode = $productLineQuery->getProductCode($productName);
+                    // Fetch product code based on product name
+                    $productCode = $productLineQuery->getProductCode($productName);
 
-                // Check if product code is fetched successfully
-                if ($productCode) {
-                    $product_line->ProductCode = $productCode;
-                } else {
-                    $product_line->ProductCode = "Unknown";
+                    // Check if product code is fetched successfully
+                    if ($productCode) {
+                        $product_line->ProductCode = $productCode;
+                    } else {
+                        $product_line->ProductCode = "Unknown";
+                    }
+
+                    // Assuming $activityReport is defined somewhere in your code
+                    $product_line->ar_id = $activityReport->ar_id;
+
+                    // Save the product line
+                    $product_line->save();
                 }
-
-                // Assuming $activityReport is defined somewhere in your code
-                $product_line->ar_id = $activityReport->ar_id;
-
-                // Save the product line
-                $product_line->save();
+            } else {
+                // Log an error if $ldapEngineers1 is not an array
+                Log::error("Did not return an array.");
             }
 
+
             /////////////////// Product Engineer Only //////////////////
-                $engineerNames = explode(',', $ProductEngineerClone);
-                $ldapEngineers1 = LDAPEngineer::fetchFromLDAP();
+            $engineerNames = explode(',', $ProductEngineerClone);
+            $ldapEngineers1 = LDAPEngineer::fetchFromLDAP();
+
+            if (is_array($engineerNames)) {
                 foreach ($engineerNames as $engineerName) {
                     // Find the engineer in LDAP data
                     $ldapEngineer = null;
@@ -294,37 +304,86 @@ class EditandCloneController extends Controller
                             break;
                         }
                     }
-                    // Save engineer's name regardless of whether email is found
-                    $engineer = new tbl_prodEngineers();
-                    $engineer->prodEngr_name = $engineerName;
-                    // If email is found, save it, otherwise save an empty string or null
-                    $engineer->prodEngr_email = $ldapEngineer ? $ldapEngineer->email : null;
-                    $engineer->prodEngr_ar_id = $activityReport->ar_id;
-                    $engineer->save();
-                }
-          
-           /////////////////// Engineer  //////////////////
-            $ldapEngineers = LDAPEngineer::fetchFromLDAP();
-            // Iterate over the array of engineer names
-            foreach ($engineer_nameClone as $engineerNameModal) {
-                // Find the engineer in LDAP data
-                $ldapEngineer = null;
-                foreach ($ldapEngineers as $ldap) {
-                    if ($ldap->fullName === trim($engineerNameModal)) {
-                        $ldapEngineer = $ldap;
-                        break;
+                    // Only save if engineer name exists and either email is found or no email is provided
+                    if (!empty($engineerName) && ($ldapEngineer && !empty($ldapEngineer->email))) {
+                        // Save engineer's name
+                        $engineer = new tbl_prodEngineers();
+                        $engineer->prodEngr_name = $engineerName;
+                        $engineer->prodEngr_email = $ldapEngineer->email;
+                        $engineer->prodEngr_ar_id = $activityReport->ar_id;
+                        $engineer->save();
+                    } else {
+                        Log::error("No Product Engineer Found ");
                     }
                 }
-                if ($ldapEngineer) {
-                    $engineer = new tbl_engineers();
-                    $engineer->engr_name = $ldapEngineer->fullName;
-                    $engineer->engr_email = $ldapEngineer->email;
-                    $engineer->engr_ar_id = $activityReport->ar_id;
-                    $engineer->save();
-                } else {
-                    Log::error("Error occurred while finding Engineer Email ");
-                }
+            } else {
+                // Log an error if $ldapEngineers1 is not an array
+                Log::error("LDAPEngineer::fetchFromLDAP() did not return an array.");
             }
+
+
+            /////////////////// Engineer  //////////////////
+            $ldapEngineers = LDAPEngineer::fetchFromLDAP();
+            // Iterate over the array of engineer names
+            if (is_array($engineer_nameClone)) {
+                foreach ($engineer_nameClone as $engineerNameModal) {
+                    // Find the engineer in LDAP data
+                    $ldapEngineer = null;
+                    foreach ($ldapEngineers as $ldap) {
+                        if ($ldap->fullName === trim($engineerNameModal)) {
+                            $ldapEngineer = $ldap;
+                            break;
+                        }
+                    }
+                    if ($ldapEngineer) {
+                        $engineer = new tbl_engineers();
+                        $engineer->engr_name = $ldapEngineer->fullName;
+                        $engineer->engr_email = $ldapEngineer->email;
+                        $engineer->engr_ar_id = $activityReport->ar_id;
+                        $engineer->save();
+                    } else {
+                        Log::error("Error occurred while finding Engineer Email ");
+                    }
+                }
+            } else {
+                // Log an error if $ldapEngineers1 is not an array
+                Log::error("LDAPEngineer::fetchFromLDAP() did not return an array.");
+            }
+
+
+            /////////////////// Copy To Engineers //////////////////
+            $CopyToEngineer = explode(',', $copyToClone);
+            $ldapEngineers3 = LDAPEngineer::fetchFromLDAP();
+
+            if (is_array($CopyToEngineer)) {
+                foreach ($CopyToEngineer as $CopyToEngineers) {
+                    // Find the engineer in LDAP data
+                    $ldapEngineer = null;
+                    foreach ($ldapEngineers3 as $ldap) {
+                        if ($ldap->fullName === trim($CopyToEngineers)) {
+                            $ldapEngineer = $ldap;
+                            break;
+                        }
+                    }
+
+                    // Only save if engineer name exists and either email is found or no email is provided
+                    if (!empty($CopyToEngineers) && ($ldapEngineer && !empty($ldapEngineer->email))) {
+                        // Save engineer's name
+                        $copytoengineer = new tbl_copyTo();
+                        $copytoengineer->copy_name = $CopyToEngineers;
+                        $copytoengineer->copy_email = $ldapEngineer->email;
+                        $copytoengineer->copy_ar_id = $activityReport->ar_id;
+                        $copytoengineer->save();
+                    } else {
+                        Log::error("No Copy To Engineer Found ");
+                    }
+                }
+            } else {
+                // Log an error if $ldapEngineers1 is not an array
+                Log::error("LDAPEngineer::fetchFromLDAP() did not return an array.");
+            }
+
+
         } catch (\Exception $e) {
             // Log the error
             Log::error("Error occurred while saving activity report: " . $e->getMessage());

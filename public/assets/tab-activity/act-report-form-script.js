@@ -8,30 +8,6 @@ $(document).ready(function () {
     function toggleInputsActionPlan(disabled) {
         $('#ActionPlan_Recommendation input, #ActionPlan_Recommendation textarea, #ActionPlan_Recommendation select').prop('disabled', disabled);
     }
-
-    /////////////////////// Auto-Populate Productline Dropdown //////////////////////////////
-    // function setProductLine(clickedRow = null) {
-    //     var prodLineValue;
-    //     if (clickedRow) {
-    //         // If a row is clicked in the DataTable
-    //         prodLineValue = $(clickedRow).find('td').eq(7).text();
-    //     } else {
-    //         // Default to modal's context if no row is clicked
-    //         prodLineValue = $('#exampleModal').find('td').eq(7).text();
-    //     }
-
-    //     if (prodLineValue) {
-    //         var productlineName = prodLineValue.split(',');
-    //         var prodLineDropdown = $('#product_line');
-    //         prodLineDropdown.empty(); // Clear existing options
-    //         productlineName.forEach(function (value) {
-    //             prodLineDropdown.append(new Option(value.trim(), value.trim(), true, true));
-    //         });
-    //         prodLineDropdown.trigger('change'); // Update the Select2 dropdown
-
-    //     }
-    // }
-
     ///////////////////////// Auto-Populate Engineeer Dropdown //////////////////////////////
     function setEngineerName(clickedRow = null) {
         var EngrNameValue;
@@ -280,6 +256,59 @@ $.ajax({
         console.error('AJAX error:', status, error);
     }
 });
+
+
+/////////////////////////////// Get Product Engineer ////////////////////////  
+$.ajax({
+    url: '/tab-activity/index/getProdEngr',
+    type: 'GET',
+    data: { refNo: referenceNumber },
+    success: function (response) {
+        console.log('Response from server Product Engineer Only: ', response);
+
+       
+    var engineersDropdown = $('#engineers_modal');
+    engineersDropdown.empty(); // Clear existing options
+
+    // Parse JSON response
+    var engineerNames = response.split(','); // Assuming engineers are comma-separated
+
+    engineerNames.forEach(function (engineer) {
+        // Append each engineer as an option to the dropdown
+        engineersDropdown.append(new Option(engineer, engineer, true, true));
+    });
+    engineersDropdown.trigger('change'); // Update the Select2 dropdown
+    },
+    error: function (xhr, status, error) {
+        console.error('AJAX error:', status, error);
+    }
+});
+
+/////////////////////////////// Get Copy To Engineer ////////////////////////  
+$.ajax({
+    url: '/tab-activity/index/getCopyToEngr',
+    type: 'GET',
+    data: { refNo: referenceNumber },
+    success: function (response) {
+        console.log('Response from server Copy To Engineer: ', response);
+
+    var copytoengineer = $('#Copy_to');
+    copytoengineer.empty(); // Clear existing options
+
+    // Parse JSON response
+    var copy_to_engineers = response.split(','); // Assuming engineers are comma-separated
+
+    copy_to_engineers.forEach(function (copyToengineer) {
+        // Append each engineer as an option to the dropdown
+        copytoengineer.append(new Option(copyToengineer, copyToengineer, true, true));
+    });
+    copytoengineer.trigger('change'); // Update the Select2 dropdown
+    },
+    error: function (xhr, status, error) {
+        console.error('AJAX error:', status, error);
+    }
+});
+
 /////////////////////////////// Get Product Line ////////////////////////  
 $.ajax({
     url: '/tab-activity/index/getProdline',

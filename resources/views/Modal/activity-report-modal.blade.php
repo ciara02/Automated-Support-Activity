@@ -133,10 +133,10 @@
                                     value="" required>
                             </div>
 
-                            <div class="col-md-4 d-flex align-items-center gap-2">
+                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                                 <label for="Copy_to" class="form-label">Copy To:</label>
-                                <input type="text" class="form-control" id="Copy_to" placeholder=""
-                                    value="" required>
+                                <select class="form-control" id="Copy_to" name="Copy_to"
+                                    multiple="multiple" required></select>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">

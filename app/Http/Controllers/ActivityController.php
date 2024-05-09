@@ -355,6 +355,24 @@ class ActivityController extends Controller
     
     }
     
+    
+    //////////// Get Copy To Engineer Only /////////////////////////
+
+    public function CopyToEngineer(Request $request)
+    {
+        $refNo = $request->refNo;
+
+        $getCopyToEngr = tbl_activityReport::leftJoin('tbl_copyTo', 'tbl_activityReport.ar_id', '=', 'tbl_copyTo.copy_ar_id ')
+            ->select('copy_name')
+            ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+            ->get();
+
+        $getCopyToEngineer = $getCopyToEngr->pluck('copy_name')->toArray();
+        $copyengineerString = implode(',', $getCopyToEngineer);
+
+        return response()->json($copyengineerString);
+    
+    }
     //////////// Get ProductLine /////////////////////////
 
     public function GetProductline(Request $request)

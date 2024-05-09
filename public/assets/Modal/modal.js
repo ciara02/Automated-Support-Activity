@@ -95,7 +95,7 @@ $(document).ready(function () {
 
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
-        $('#engineers_modal, #engineers_modal_two').select2({
+        $('#engineers_modal, #engineers_modal_two, #Copy_to').select2({
             width: '60%',
             dropdownParent: $('#exampleModal .modal-content'),
             multiple: true,
@@ -334,7 +334,6 @@ $(document).ready(function () {
 
 $(document).ready(function() {
 
-    // $('#saveCloneButton').click(function () {
         $("#saveCloneButton").off("click").on("click", function() {
    
         /// Report Details 
@@ -357,7 +356,16 @@ $(document).ready(function() {
         console.log("Product Engineer:", product_engr)
         var date_filed = $('#Date_Filed').val();
         var act_details_activity = $('#act_details_activity').val();
-        // var copy_to = $('#send_copy_to').val();
+        // var copy_to = $('#Copy_to').val();
+
+        var copy_to = $('#Copy_to option:selected')
+        .map(function () {
+            return $(this).text().trim();
+        })
+        .get()
+        .join(', ');
+         console.log("Copy To:", copy_to)
+
         var date_needed = $('#Date_Needed').val();
         var special_instr = $('#special_instruction').val();
 
@@ -451,6 +459,7 @@ $(document).ready(function() {
                 act_details: act_details,
                 act_details_req: act_details_req,
                 product_engr: product_engr,
+                copy_to:copy_to,
                 date_filed: date_filed,
                 act_details_activity: act_details_activity,
                 date_needed: date_needed,
