@@ -240,7 +240,7 @@ $(document).ready(function () {
                 $('#act_details_requester').val(response.requester);
                 $('#Date_Needed').val(response.date_needed);
                 $('#Date_Filed').val(response.date_filed);
-                $('#send_copy_to').val(response.send_copy);
+                $('#sendcopyto').val(response.send_copy);
                 $('#special_instruction').val(response.special_instruction);
 
                 $('#customerReq').val(response.cust_requirements);

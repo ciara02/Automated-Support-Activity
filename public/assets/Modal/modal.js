@@ -392,7 +392,7 @@ $(document).ready(function() {
         var engineer_name = $('#engineers_modal_two').val();
 
         var Venue = $('#venue').val();
-        var Send_copy_to = $('#exampleFormControlTextarea1').val();
+        var Send_copy_to = $('#sendcopyto').val();
 
         var formData = [];
         $(".participantposition").each(function() {
