@@ -134,8 +134,8 @@
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
-                                <label for="send_copy_to1" class="form-label">Copy To:</label>
-                                <input type="text" class="form-control" id="send_copy_to1" placeholder=""
+                                <label for="Copy_to" class="form-label">Copy To:</label>
+                                <input type="text" class="form-control" id="Copy_to" placeholder=""
                                     value="" required>
                             </div>
 
@@ -283,8 +283,8 @@
                             </div>
 
                             <div class="col-md-12 d-flex align-items-center gap-2 mt-2">
-                                <label for="exampleFormControlTextarea1"> Send Copy To:</label>
-                                <textarea class="form-control" id="exampleFormControlTextarea1"
+                                <label for="sendcopyto"> Send Copy To:</label>
+                                <textarea class="form-control" id="sendcopyto"
                                     placeholder="Enter email addresses separated by comma, for internal and external contacts" rows="3"></textarea>
                             </div>
 
