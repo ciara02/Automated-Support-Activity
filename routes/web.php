@@ -64,6 +64,8 @@ Route::get('/tab-activity/index/getSummaryReport', [ActivityController::class, '
 Route::get('/tab-activity/index/getSummaryReport_time', [ActivityController::class, 'getSummaryReport_time']);
 // Activity Report Product Engineer Only
 Route::get('/tab-activity/index/getProdEngr', [ActivityController::class, 'GetProductEngr']);
+//Activity Report Product Line
+Route::get('/tab-activity/index/getProdline', [ActivityController::class, 'GetProductline']);
 
 
 

@@ -346,16 +346,35 @@ class ActivityController extends Controller
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->get();
 
-        // Extract engineer names from the collection
         $engineerNames = $getProdEngr->pluck('prodEngr_name')->toArray();
 
-        // Transform array of names into a comma-separated string
+ 
         $engineerString = implode(',', $engineerNames);
 
         return response()->json($engineerString);
-     
-        // return response()->json($getProdEngr);
+    
     }
+    
+    //////////// Get ProductLine /////////////////////////
+
+    public function GetProductline(Request $request)
+    {
+        $refNo = $request->refNo;
+
+        $getProdline = tbl_activityReport::leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
+            ->select('ProductLine')
+            ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+            ->get();
+
+        $getProdline = $getProdline->pluck('ProductLine')->toArray();
+
+ 
+        $productlineString = implode(',', $getProdline);
+
+        return response()->json($productlineString);
+    
+    }
+
 
     //////////// Activity Report Contract Details Modal /////////////////////////
     public function getContractDetails(Request $request)
