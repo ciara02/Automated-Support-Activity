@@ -633,71 +633,132 @@ class ActivityController extends Controller
     {
         try {
             $validatedData = $request->validate([
+                //Header
+                'report_Dropdown_Input'=>'required',
+                'projectType_Dropdown_Input'=>'nullable',
+                'status_Dropdown_Input'=>'required',
+
                 //Quick Add Activity
-                'quick_date_input'=>'required',
-                'quick_engineer_Input'=>'required',
-                'quick_ref_input'=> 'required',
-                'quick_from_input'=> 'required',
-                'quick_to_input'=> 'required',
-                'quick_report_dropdown_Input'=> 'required',
-                'quick_activity_input'=> 'required',
-                'quick_product_input'=> 'required',
-                'quick_details_input'=> 'nullable',
-                'quick_reseller_input'=> 'required',
-                'quick_venue_input'=> 'nullable',
-                'statusInput'=>'nullable',
-                'quick_date_input' => 'required',
-                'quick_ref_input' => 'required',
-                'quick_from_input' => 'required',
-                'quick_to_input' => 'required',
-                'quick_report_dropdown_Input' => 'required',
-                'quick_activity_input' => 'required',
-                'quick_product_input' => 'required',
-                'quick_details_input' => 'nullable',
+                'quick_ref_input'=> 'nullable',
+
+                // //activity Details
+                'quick_activityForm_input'=> 'nullable',
+                'quick_requester_Input'=> 'nullable',
+                'quick_productEng_input'=> 'nullable',
+                'quick_dateFiled_input'=> 'nullable',
+                'quick_activity_input'=> 'nullable',
+                'quick_send_copy_toInput'=> 'nullable',
+                'quick_date_needed_Input'=> 'nullable',
+                'quick_special_instruct_Input'=> 'nullable',
+                'quick_copy_To' => 'nullable',
+
+                //Contract Details
                 'quick_reseller_input' => 'nullable',
-                'quick_venue_input' => 'nullable',
+                'quick_resellers_contact_Input' => 'nullable',
+                'quick_resellers_email_Input' => 'nullable',
+                'quick_enduser_Input' => 'nullable',
+                'quick_enduser_contact_Input' => 'nullable',
+                'quick_enduser_email_Input' => 'nullable',
+                'quick_enduser_loc_Input' => 'nullable',
+
+                //Activity Summary
+                'quick_act_date_Input' => 'nullable',
+                'quick_act_type_Input' => 'nullable',
+                'quick_program_Input' => 'nullable',
+                'quick_productLines' => 'nullable',
+                'quick_time_expected' => 'nullable',
+                'quick_time_reported_Input' => 'nullable',
+                'quick_time_exited_Input' => 'nullable',
+                'quick_engineer_Input' => 'nullable',
+                'quick_venue_Input' => 'nullable',
+                'quick_send_copy_To' => 'nullable',
+
+                //Participants Position
+                'quick_participant_Input' => 'nullable',
+                'quick_position_Input' => 'nullable',
+
+                //TextField
+                'quick_cust_requirements_Input' => 'nullable',
+                'quick_activity_done_Input' => 'nullable',
+                'quick_agreements_Input' => 'nullable',
+
+                //Action Plan
+                'quick_starting_date' => 'nullable',
+                'quick_details_input' => 'nullable',
+                'quick_owner_input' => 'nullable',
+
+                //Attachment
+                'quick_attachment' => 'nullable',
+
+
+
 
             ]);
 
             $tbl_quickCreate = new tbl_activityReport();
 
-            $productLines = $request->input('quick_product_input');
-            $productCodes = $request->input('productCodes');
-            $quickproductLinesArray = explode(',', $productLines[0]);
-            $quickproductCodesArray = explode(',', $productCodes[0]);
-            $quick_add_engr_name = $request->input('quick_engineer_Input');
+            $productLines = $request->input('quick_productLines') ;
+            $quickproductLinesArray = explode(',', $productLines[0]) ;
+            $quick_add_engr_name = $request->input('quick_engineer_Input') ;
+            $quick_add_prod_engr_name = $request->input('quick_productEng_input') ;
+            $quick_copy_to = $request->input('quick_copy_To') ;
+            $quick_participant_Input = $request->input('quick_participant_Input') ;
+            $quick_position_Input = $request->input('quick_position_Input');
+            $quick_starting_date = $request->input('quick_starting_date') ;
+            $quick_details_input = $request->input('quick_details_input') ;
+            $quick_owner_input = $request->input('quick_owner_input') ;
+            $quick_attachment = $request->input('quick_attachment') ;
+            $quick_program_dropdown = $request->input('quick_program_Input');
+
+
+            //header
+            $tbl_quickCreate->ar_report= $validatedData['report_Dropdown_Input']  ?? null;
+            $tbl_quickCreate->ar_status= $validatedData['status_Dropdown_Input']  ?? null;
 
             //Quick Add Activity
-
-            $tbl_quickCreate->ar_activityDate = $validatedData['quick_date_input'] ;
             $tbl_quickCreate->ar_refNo = $validatedData['quick_ref_input'] ;
-            $tbl_quickCreate->ar_timeReported = $validatedData['quick_from_input'] ;
-            $tbl_quickCreate->ar_timeExited = $validatedData['quick_to_input'] ;
-            $tbl_quickCreate->ar_report = $validatedData['quick_report_dropdown_Input'] ;
-            $tbl_quickCreate->ar_activityType = $validatedData['quick_activity_input'] ;
-            $tbl_quickCreate->ar_activity = $validatedData['quick_details_input'] ;
-            $tbl_quickCreate->ar_resellers = $validatedData['quick_reseller_input'] ;
-            $tbl_quickCreate->ar_venue = $validatedData['quick_venue_input'] ;
-            $tbl_quickCreate->ar_status= $validatedData['statusInput'] ;
-            $tbl_quickCreate->ar_activityDate = $validatedData['quick_date_input'];
-            $tbl_quickCreate->ar_refNo = $validatedData['quick_ref_input'];
-            $tbl_quickCreate->ar_timeReported = $validatedData['quick_from_input'];
-            $tbl_quickCreate->ar_timeExited = $validatedData['quick_to_input'];
-            $tbl_quickCreate->ar_report = $validatedData['quick_report_dropdown_Input'];
-            $tbl_quickCreate->ar_activityType = $validatedData['quick_activity_input'];
-            $tbl_quickCreate->ar_activity = $validatedData['quick_details_input'];
-            $tbl_quickCreate->ar_resellers = $validatedData['quick_reseller_input'];
-            $tbl_quickCreate->ar_venue = $validatedData['quick_venue_input'];
+            $tbl_quickCreate->ar_activity = $validatedData['quick_activityForm_input'] ?? null;
+            $tbl_quickCreate->ar_requester = $validatedData['quick_requester_Input'] ?? null;
+            $tbl_quickCreate->ar_date_filed = $validatedData['quick_dateFiled_input']  ?? null;
+            $tbl_quickCreate->ar_activity = $validatedData['quick_activity_input']  ?? null;
+            $tbl_quickCreate->ar_activity = $validatedData['quick_activity_input']  ?? null;
+            $tbl_quickCreate->ar_sendCopyTo = $validatedData['quick_send_copy_toInput']  ?? null;
+            $tbl_quickCreate->ar_date_needed = $validatedData['quick_date_needed_Input']  ?? null;
+            $tbl_quickCreate->ar_instruction = $validatedData['quick_special_instruct_Input']  ?? null;
 
-            // dd($quickproductLinesArray);
-            $tbl_quickCreate->save();
+            // //Contract
+            $tbl_quickCreate->ar_resellers = $validatedData['quick_reseller_input'] ?? null;
+            $tbl_quickCreate->ar_resellers_contact = $validatedData['quick_resellers_contact_Input']  ?? null;
+            $tbl_quickCreate->ar_resellers_phoneEmail = $validatedData['quick_resellers_email_Input']  ?? null;
+            $tbl_quickCreate->ar_endUser = $validatedData['quick_enduser_Input']  ?? null;
+            $tbl_quickCreate->endUser_contact = $validatedData['quick_enduser_contact_Input']  ?? null;
+            $tbl_quickCreate->ar_endUser_phoneEmail = $validatedData['quick_enduser_email_Input']  ?? null;
+            $tbl_quickCreate->ar_endUser_loc = $validatedData['quick_enduser_loc_Input']  ?? null;
 
-            if (is_array($quickproductLinesArray) && is_array($quickproductCodesArray) && count($quickproductLinesArray) === count($quickproductCodesArray)) {
+            // //Act Summary
+            $tbl_quickCreate->ar_activityDate = $validatedData['quick_act_date_Input'];
+            $tbl_quickCreate->ar_activityType = $validatedData['quick_act_type_Input'] ?? null ;
+            $tbl_quickCreate->ar_program = $quick_program_dropdown;
+            $tbl_quickCreate->ar_timeExpected = $validatedData['quick_time_expected']  ?? null;
+            $tbl_quickCreate->ar_timeReported = $validatedData['quick_time_reported_Input'] ?? null;
+            $tbl_quickCreate->ar_timeExited = $validatedData['quick_time_exited_Input']  ?? null;
+            $tbl_quickCreate->ar_venue = $validatedData['quick_venue_Input'] ;
+            $tbl_quickCreate->ar_sendCopyTo = $validatedData['quick_send_copy_To']  ?? null;
+
+            // //TextField
+            $tbl_quickCreate->ar_custRequirements = $validatedData['quick_cust_requirements_Input']  ?? null;
+            $tbl_quickCreate->ar_activityDone = $validatedData['quick_activity_done_Input']  ?? null;
+            $tbl_quickCreate->ar_agreements = $validatedData['quick_agreements_Input']  ?? null;
+
+
+            dd($request->all());
+            // $tbl_quickCreate->save();
+
+            if (is_array($quickproductLinesArray) && count($quickproductLinesArray)) {
                 // Iterate over the array of product lines and product codes
                 for ($i = 0; $i < count($quickproductLinesArray); $i++) {
                     $activityProductLineCode = new tbl_activityReport();
                     $activityProductLineCode->ar_productLine = $quickproductLinesArray[$i]; // Set the product line name
-                    $activityProductLineCode->ar_productCode = $quickproductCodesArray[$i]; // Set the product code value
                     $activityProductLineCode->save();
                 }
             }
@@ -711,22 +772,12 @@ class ActivityController extends Controller
                     $engineer->save();
                 }
             }
-            if (is_array($quickproductLinesArray) && is_array($quickproductCodesArray) && count($quickproductLinesArray) === count($quickproductCodesArray)) {
-                // Iterate over the array of product lines and product codes
-                for ($i = 0; $i < count($quickproductLinesArray); $i++) {
-                    $productLineVert = new tbl_productLine();
-                    $productLineVert->ar_id = $tbl_quickCreate->ar_id; // Set the foreign key to the id of the newly created activity report
-                    $productLineVert->ProductLine = $quickproductLinesArray[$i]; // Set the product line name
-                    $productLineVert->ProductCode = $quickproductCodesArray[$i]; // Set the product code value
-                    $productLineVert->save();
-                }
-            }
 
-            return redirect()->route('tab-activity.create')->with('success', 'New Quick Activity Created Successfully');
+            return redirect()->route('tab-activity.index')->with('success', 'New Quick Activity Created Successfully');
         } catch (ValidationException $e) {
 
          // Redirect back with errors
-    return redirect()->back()->withErrors($e->validator->errors())->withInput();
+        //   return redirect()->back()->withErrors($e->validator->errors())->withInput();
 
             // Handle validation errors
             dd($e->getMessage());
