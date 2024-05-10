@@ -710,6 +710,24 @@ class ActivityController extends Controller
             $quick_attachment = $request->input('quick_attachment') ;
             $quick_program_dropdown = $request->input('quick_program_Input');
 
+            switch ($quick_program_dropdown) {
+                case 'sTraCert':
+                    $quick_program_dropdown = 1;
+                    break;
+                case 'VSTECS Experience Center':
+                    $quick_program_dropdown = 2;
+                    break;
+                case 'PKOC / MSLC':
+                    $quick_program_dropdown = 3;
+                    break;
+                case 'None':
+                    $quick_program_dropdown = 4;
+                    break;
+                default:
+                    $quick_program_dropdown = null;
+                    break;
+            }
+
 
             //header
             $tbl_quickCreate->ar_report= $validatedData['report_Dropdown_Input']  ?? null;
