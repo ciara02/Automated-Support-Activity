@@ -695,7 +695,7 @@ class ActivityController extends Controller
                 'quick_owner_input' => 'nullable',
 
                 //Attachment
-                'quick_attachment' => 'nullable|image|mimes:jpeg,png,jpg,gif,pdf|max:10240',
+                'quick_attachment' => 'nullable|mimes:jpeg,png,jpg,gif,pdf,xlsx,xls,pptx,txt,html,htm,ppt,pptx,doc,docx|max:10000',
 
 
 
@@ -778,7 +778,7 @@ class ActivityController extends Controller
 
             //Activity Type ID
             $activityType_id = tbl_activityType_list::where('type_name',  $quick_activityType)->value('type_id');
-            $quick_activityType->ar_activityType = $activityType_id;
+            $tbl_quickCreate->ar_activityType = $activityType_id;
 
             // dd($request->all());
             $tbl_quickCreate->save();
@@ -943,7 +943,8 @@ class ActivityController extends Controller
                 'details_input' => 'nullable',
                 'owner_input' => 'nullable',
 
-                'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,pdf|max:10240', // Adjust the maximum file size as needed
+                'image' => 'nullable|mimes:jpeg,png,jpg,gif,pdf,xlsx,xls,pptx,txt,html,htm,ppt,pptx,doc,docx|max:10000',
+
             ]);
 
 
@@ -959,6 +960,26 @@ class ActivityController extends Controller
             $details = $request->input('details_input');
             $owner = $request->input('owner_input');
             $act_reportsendCopyTo = $request->input('send_copy_toInput');
+            $act_reportProgram = $request->input('program_Input');
+            $act_report_activityType = $request->input('act_type_Input');
+
+            switch ($act_reportProgram) {
+                case 'sTraCert':
+                    $act_reportProgram = 1;
+                    break;
+                case 'VSTECS Experience Center':
+                    $act_reportProgram = 2;
+                    break;
+                case 'PKOC / MSLC':
+                    $act_reportProgram = 3;
+                    break;
+                case 'None':
+                    $act_reportProgram = 4;
+                    break;
+                default:
+                    $act_reportProgram = null;
+                    break;
+            }
 
 
             $tbl_activityCreate = new tbl_activityReport();
@@ -990,8 +1011,7 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_timeExited = isset($validatedData['time_exited_Input']) ? $validatedData['time_exited_Input'] : null;
             $tbl_activityCreate->ar_timeExpected = isset($validatedData['time_expected_Input']) ? $validatedData['time_expected_Input'] : null;
             // Store the arrays in your database
-            $tbl_activityCreate->ar_activityType = isset($validatedData['act_type_Input']) ? $validatedData['act_type_Input'] : null;
-            $tbl_activityCreate->ar_program = isset($validatedData['program_Input']) ? $validatedData['program_Input'] : null;
+            $tbl_activityCreate->ar_program = $act_reportProgram;
             $tbl_activityCreate->ar_venue = isset($validatedData['venue_Input']) ? $validatedData['venue_Input'] : null;
             $tbl_activityCreate->prod_engr_name;
 
@@ -1004,36 +1024,38 @@ class ActivityController extends Controller
 
             //agreements
             $tbl_activityCreate->ar_agreements = isset($validatedData['agreements_Input']) ? $validatedData['agreements_Input'] : null;
-
-
+            
+            //Activity Type ID
+            $activityType_id = tbl_activityType_list::where('type_name',  $act_report_activityType)->value('type_id');
+            $tbl_activityCreate->ar_activityType = $activityType_id;
 
             // dd($request->all());
             $tbl_activityCreate->save();
 
             // Retrieve the uploaded file
-            $file = $request->file('image');
+            $act_reportfile = $request->file('image');
 
             // Check if a file has been uploaded
-            if ($file) {
+            if ($act_reportfile) {
                 // Generate a unique filename
-                $filename = uniqid() . '_' . $file->getClientOriginalName();
+                $act_filename = uniqid() . '_' . $act_reportfile->getClientOriginalName();
 
                 // Specify the destination path
                 $destinationPath = storage_path('app/public/uploads');
 
                 // Move the uploaded file to the destination path
-                $file->move($destinationPath, $filename);
+                $act_reportfile->move($destinationPath, $act_filename);
 
                 // Save the file path to the database
-                $imageModel = new tbl_attachments();
-                $imageModel->att_ar_id = $tbl_activityCreate->ar_id;
-                $imageModel->att_name = $filename;
-                $imageModel->save();
+                $act_imageModel = new tbl_attachments();
+                $act_imageModel->att_ar_id = $tbl_activityCreate->ar_id;
+                $act_imageModel->att_name = $act_filename;
+                $act_imageModel->save();
             } else {
                 // Handle the case where no file has been uploaded
                 // For example, you can display a message to the user or perform other actions
                 // Here, we're setting a default value for the filename
-                $filename = null;
+                $act_filename = null;
 
                 // You can also display a message to the user if needed
                 // For example:
