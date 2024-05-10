@@ -9,6 +9,7 @@ $(document).ready(function(){
                 console.log('Response from server:', response);
                 $('#reference_no1 .reference_no1').text(response);
                 $('#Ref_No1').val(response);
+                $('#hidden_reference_no1').val(response);
     
             },
             error: function (xhr, status, error) {
@@ -297,7 +298,7 @@ $(document).ready(function () {
 $(document).ready(function () {
     $('#exampleModal2').on('shown.bs.modal', function () {
 
-        $('#product_line1').select2({
+        $('#product_line_select').select2({
             width: '100%',
             dropdownParent: $('#exampleModal2 .modal-content'),
             multiple: true,
@@ -331,6 +332,35 @@ $(document).ready(function () {
             }
         });
     });
+    // Event listener for changes in the selected product lines
+  $('#product_line_select').on('select2:select', function (e) {
+    updateProductCode();
+    });
+
+    $('#product_line_select').on('change', function() {
+    updateProductLine();
+    });
+
+
+    //for passing data of productline and productCode
+    function updateProductLine() {
+    var selectedProductLines = $('#product_line_select').select2('data');
+    var productLineDescriptions = selectedProductLines.map(function(productLine) {
+        return productLine.text; // Retrieve the description instead of the value
+    }).join(', ');
+    $('#product_line_input').val(productLineDescriptions);
+    }
+
+    function updateProductCode() {
+        var selectedProductLines = $('#product_line_select').select2('data');
+        var productCodes = selectedProductLines.map(function(productLine) {
+            return productLine.code; // Extract the product code from the 'code' attribute
+        }).join(', ');
+        
+        // Update the value of the 'prod_code' input field with the product codes of the selected product lines
+        $('#prod_code_input').val(productCodes);
+
+    }
 });
 
 ////////////////////////// Participants and Positions Cloning //////////////////////////////////

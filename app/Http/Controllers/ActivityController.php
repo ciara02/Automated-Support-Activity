@@ -560,6 +560,7 @@ class ActivityController extends Controller
             ->leftjoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
             ->select(
                 'ar_activityDate',
+                'ar_date_filed',
                 'ar_refNo',
                 'engr_name',
                 'tr.key_time as time_reported',
@@ -573,11 +574,11 @@ class ActivityController extends Controller
                 'status_name',
                 'program_name',
             )
-            ->orderByRaw('ar_activityDate DESC');
+            ->orderByRaw('ar_date_filed DESC');
 
 
         if (!empty($startDate) && !empty($endDate)) {
-            $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
+            $DigiknowEngr = $DigiknowEngr->whereBetween('ar_date_filed', [$startDate, $endDate]);
         }
         if (!empty($engineerName)) {
             $DigiknowEngr = $DigiknowEngr->where('engr_name', 'like', '%' . $engineerName . '%');
@@ -657,7 +658,6 @@ class ActivityController extends Controller
                 'quick_send_copy_toInput'=> 'nullable',
                 'quick_date_needed_Input'=> 'nullable',
                 'quick_special_instruct_Input'=> 'nullable',
-                'quick_copy_To' => 'nullable',
 
                 //Contract Details
                 'quick_reseller_input' => 'nullable',
@@ -695,7 +695,7 @@ class ActivityController extends Controller
                 'quick_owner_input' => 'nullable',
 
                 //Attachment
-                'quick_attachment' => 'nullable',
+                'quick_attachment' => 'nullable|image|mimes:jpeg,png,jpg,gif,pdf|max:10240',
 
 
 
@@ -704,20 +704,19 @@ class ActivityController extends Controller
 
             $tbl_quickCreate = new tbl_activityReport();
 
-            $productLines = $request->input('quick_productLines') ;
+            $quickproductLinesArray = $request->input('quick_productLines') ;
             $quick_productCodes = $request->input('quick_productCodes');
-            $quickproductLinesArray = explode(',', $productLines[0]) ;
             $quickproductCodesArray = explode(',', $quick_productCodes[0]);
             $quick_add_engr_name = $request->input('quick_engineer_Input') ;
             $quick_add_prod_engr_name = $request->input('quick_productEng_input') ;
-            $quick_copy_to = $request->input('quick_copy_To') ;
+            $quick_copy_to = $request->input('quick_copytoInput') ;
             $quick_participant_Input = $request->input('quick_participant_Input') ;
             $quick_position_Input = $request->input('quick_position_Input');
             $quick_starting_date = $request->input('quick_starting_date') ;
             $quick_details_input = $request->input('quick_details_input') ;
             $quick_owner_input = $request->input('quick_owner_input') ;
-            $quick_attachment = $request->input('quick_attachment') ;
             $quick_program_dropdown = $request->input('quick_program_Input');
+            $quick_activityType =  $request->input('quick_act_type_Input');
 
             switch ($quick_program_dropdown) {
                 case 'sTraCert':
@@ -744,7 +743,7 @@ class ActivityController extends Controller
 
             //Quick Add Activity
 
-            $tbl_quickCreate->ar_refNo = $validatedData['quick_ref_input'] ;
+            $tbl_quickCreate->ar_refNo = $validatedData['quick_ref_input'] ?? null;
             $tbl_quickCreate->ar_activity = $validatedData['quick_activityForm_input'] ?? null;
             $tbl_quickCreate->ar_requester = $validatedData['quick_requester_Input'] ?? null;
             $tbl_quickCreate->ar_date_filed = $validatedData['quick_dateFiled_input']  ?? null;
@@ -759,18 +758,17 @@ class ActivityController extends Controller
             $tbl_quickCreate->ar_resellers_contact = $validatedData['quick_resellers_contact_Input']  ?? null;
             $tbl_quickCreate->ar_resellers_phoneEmail = $validatedData['quick_resellers_email_Input']  ?? null;
             $tbl_quickCreate->ar_endUser = $validatedData['quick_enduser_Input']  ?? null;
-            $tbl_quickCreate->endUser_contact = $validatedData['quick_enduser_contact_Input']  ?? null;
+            $tbl_quickCreate->ar_endUser_contact = $validatedData['quick_enduser_contact_Input']  ?? null;
             $tbl_quickCreate->ar_endUser_phoneEmail = $validatedData['quick_enduser_email_Input']  ?? null;
             $tbl_quickCreate->ar_endUser_loc = $validatedData['quick_enduser_loc_Input']  ?? null;
 
             // //Act Summary
             $tbl_quickCreate->ar_activityDate = $validatedData['quick_act_date_Input'];
-            $tbl_quickCreate->ar_activityType = $validatedData['quick_act_type_Input'] ?? null ;
             $tbl_quickCreate->ar_program = $quick_program_dropdown;
             $tbl_quickCreate->ar_timeExpected = $validatedData['quick_time_expected']  ?? null;
             $tbl_quickCreate->ar_timeReported = $validatedData['quick_time_reported_Input'] ?? null;
             $tbl_quickCreate->ar_timeExited = $validatedData['quick_time_exited_Input']  ?? null;
-            $tbl_quickCreate->ar_venue = $validatedData['quick_venue_Input'] ;
+            $tbl_quickCreate->ar_venue = $validatedData['quick_venue_Input'] ?? null;
             $tbl_quickCreate->ar_sendCopyTo = $validatedData['quick_send_copy_To']  ?? null;
 
             // //TextField
@@ -781,6 +779,36 @@ class ActivityController extends Controller
 
             // dd($request->all());
             $tbl_quickCreate->save();
+
+             // Retrieve the uploaded file
+             $file = $request->file('quick_attachment');
+
+             // Check if a file has been uploaded
+             if ($file) {
+                 // Generate a unique filename
+                 $filename = uniqid() . '_' . $file->getClientOriginalName();
+ 
+                 // Specify the destination path
+                 $destinationPath = storage_path('app/public/uploads');
+ 
+                 // Move the uploaded file to the destination path
+                 $file->move($destinationPath, $filename);
+ 
+                 // Save the file path to the database
+                 $imageModel = new tbl_attachments();
+                 $imageModel->att_ar_id = $tbl_quickCreate->ar_id;
+                 $imageModel->att_name = $filename;
+                 $imageModel->save();
+             } else {
+                 // Handle the case where no file has been uploaded
+                 // For example, you can display a message to the user or perform other actions
+                 // Here, we're setting a default value for the filename
+                 $filename = null;
+ 
+                 // You can also display a message to the user if needed
+                 // For example:
+                 // return redirect()->back()->with('error', 'No file uploaded.');
+             }
 
             if (is_array($quick_add_engr_name) && count($quick_add_engr_name)) {
                 // Iterate over the array of engineers' names
@@ -823,7 +851,7 @@ class ActivityController extends Controller
                     $participantId = new tbl_participants();
                     $participantId->ar_id = $tbl_quickCreate->ar_id; // Set the foreign key to the id of the newly created activity report
                     $participantId->participant = $quick_participant_Input[$i]; // Assuming you have a field to store the participant's id or name
-                    $participantId->quick_position_Input = $quick_position_Input[$i]; // Assuming you have a field to store the participant's position
+                    $participantId->position = $quick_position_Input[$i]; // Assuming you have a field to store the participant's position
                     $participantId->save();
                 }
             }

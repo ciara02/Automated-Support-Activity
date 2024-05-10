@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     $('#datatable1 thead').empty();
 
                     columns = [
-                        { title: "Date", data: "ar_activityDate" },
+                        { title: "Date", data: "ar_date_filed" },
                         { title: "Reference #", data: "ar_refNo" },
                         { title: "Engineer Name", data: "engr_name" },
                         { title: "From", data: "time_reported" },
