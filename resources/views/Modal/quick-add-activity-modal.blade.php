@@ -241,6 +241,8 @@
                             </div>
                             <input type="hidden" id="product_line_input1" name="quick_productLines[]">
 
+                            <input type="hidden" id="prod_code_input"  name="quick_productCodes[]">
+
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                                 <label for="time_expected" class="form-label">Time Expected From Client:</label>
                                 <select class="form-control get_time_expected" id="time_expected" 

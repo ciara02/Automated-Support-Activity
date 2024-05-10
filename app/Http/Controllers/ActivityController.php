@@ -706,7 +706,9 @@ class ActivityController extends Controller
             $tbl_quickCreate = new tbl_activityReport();
 
             $productLines = $request->input('quick_productLines') ;
+            $quick_productCodes = $request->input('quick_productCodes');
             $quickproductLinesArray = explode(',', $productLines[0]) ;
+            $quickproductCodesArray = explode(',', $quick_productCodes[0]);
             $quick_add_engr_name = $request->input('quick_engineer_Input') ;
             $quick_add_prod_engr_name = $request->input('quick_productEng_input') ;
             $quick_copy_to = $request->input('quick_copy_To') ;
@@ -778,17 +780,8 @@ class ActivityController extends Controller
             $tbl_quickCreate->ar_agreements = $validatedData['quick_agreements_Input']  ?? null;
 
 
-            dd($request->all());
-            // $tbl_quickCreate->save();
-
-            if (is_array($quickproductLinesArray) && count($quickproductLinesArray)) {
-                // Iterate over the array of product lines and product codes
-                for ($i = 0; $i < count($quickproductLinesArray); $i++) {
-                    $activityProductLineCode = new tbl_activityReport();
-                    $activityProductLineCode->ar_productLine = $quickproductLinesArray[$i]; // Set the product line name
-                    $activityProductLineCode->save();
-                }
-            }
+            // dd($request->all());
+            $tbl_quickCreate->save();
 
             if (is_array($quick_add_engr_name) && count($quick_add_engr_name)) {
                 // Iterate over the array of engineers' names
@@ -799,6 +792,57 @@ class ActivityController extends Controller
                     $engineer->save();
                 }
             }
+
+            if (is_array($quick_add_prod_engr_name) && count($quick_add_prod_engr_name)) {
+                // Iterate over the array of engineers' names
+                for ($i = 0; $i < count($quick_add_prod_engr_name); $i++) {
+                    $prod_engineer = new tbl_prodEngineers();
+                    $prod_engineer->prodEngr_ar_id = $tbl_quickCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                    $prod_engineer->prodEngr_name = $quick_add_prod_engr_name[$i]; // Assuming you have a field to store the engineer's id or name
+                    $prod_engineer->save();
+                }
+            }
+
+
+            if (is_array($quickproductLinesArray) && is_array($quickproductCodesArray) && count($quickproductLinesArray) === count($quickproductCodesArray)) {
+                // Iterate over the array of product lines and product codes
+                for ($i = 0; $i < count($quickproductLinesArray); $i++) {
+                    $productLineVert = new tbl_productLine();
+                    $productLineVert->ar_id = $tbl_quickCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                    $productLineVert->ProductLine = $quickproductLinesArray[$i]; // Set the product line name
+                    $productLineVert->ProductCode = $quickproductCodesArray[$i]; // Set the product code value
+                    $productLineVert->save();
+                }
+            }
+
+
+
+            //participants position
+            if (is_array($quick_participant_Input) && is_array($quick_position_Input) && count($quick_participant_Input) === count($quick_position_Input)) {
+                // Iterate over the array of participants and positions
+                for ($i = 0; $i < count($quick_participant_Input); $i++) {
+                    $participantId = new tbl_participants();
+                    $participantId->ar_id = $tbl_quickCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                    $participantId->participant = $quick_participant_Input[$i]; // Assuming you have a field to store the participant's id or name
+                    $participantId->quick_position_Input = $quick_position_Input[$i]; // Assuming you have a field to store the participant's position
+                    $participantId->save();
+                }
+            }
+
+            // Action Plan
+            if (is_array($quick_starting_date) && is_array($quick_details_input) && is_array($quick_owner_input) && count($quick_starting_date) === count($quick_details_input) && count($quick_details_input) === count($quick_owner_input)) {
+                // Iterate over the array of starting dates, details, and owners
+                for ($i = 0; $i < count($quick_starting_date); $i++) {
+                    // Create and save the action plan
+                    $actionPlan = new tbl_actionPlan();
+                    $actionPlan->ar_id = $tbl_quickCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                    $actionPlan->PlanTargetDate = $quick_starting_date[$i]; // Assuming you have a field to store the starting date
+                    $actionPlan->PlanDetails = $quick_details_input[$i]; // Assuming you have a field to store the details
+                    $actionPlan->PlanOwner = $quick_owner_input[$i]; // Assuming you have a field to store the owner
+                    $actionPlan->save();
+                }
+            }
+
 
             return redirect()->route('tab-activity.index')->with('success', 'New Quick Activity Created Successfully');
         } catch (ValidationException $e) {
