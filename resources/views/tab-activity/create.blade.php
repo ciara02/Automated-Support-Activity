@@ -443,13 +443,17 @@
                 {{-- <div class="col-md-5" style="display: none;"> --}}
                 <div class="col-md-5">
                     <div class="input-group">
-                        <input type="file" class="form-control" id="inputGroupFile04" name="image"
-                            aria-describedby="inputGroupFileAddon04" aria-label="Upload">
+                        <input type="file" class="form-control" id="act_reportFile" name="image"
+                            aria-describedby="inputGroupFileAddon04"  onchange="Filevalidation()">                 
                     </div>
                 </div>
-
+               
                 <div class="col-md-5">
                         <small class="text">Note: The file should be less than 10MB.</small>
+                </div>
+
+                <div class="mb-3" style="color:rgb(128, 128, 128);">
+                    <p id="size"></p>
                 </div>
             </div>
 
