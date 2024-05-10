@@ -346,7 +346,15 @@ class ActivityController extends Controller
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->get();
 
-        return response()->json($getProdEngr);
+        // Extract engineer names from the collection
+        $engineerNames = $getProdEngr->pluck('prodEngr_name')->toArray();
+
+        // Transform array of names into a comma-separated string
+        $engineerString = implode(',', $engineerNames);
+
+        return response()->json($engineerString);
+     
+        // return response()->json($getProdEngr);
     }
 
     //////////// Activity Report Contract Details Modal /////////////////////////
@@ -734,6 +742,7 @@ class ActivityController extends Controller
             $tbl_quickCreate->ar_status= $validatedData['status_Dropdown_Input']  ?? null;
 
             //Quick Add Activity
+
             $tbl_quickCreate->ar_refNo = $validatedData['quick_ref_input'] ;
             $tbl_quickCreate->ar_activity = $validatedData['quick_activityForm_input'] ?? null;
             $tbl_quickCreate->ar_requester = $validatedData['quick_requester_Input'] ?? null;
@@ -794,12 +803,12 @@ class ActivityController extends Controller
             return redirect()->route('tab-activity.index')->with('success', 'New Quick Activity Created Successfully');
         } catch (ValidationException $e) {
 
-         // Redirect back with errors
+            // Redirect back with errors
         //   return redirect()->back()->withErrors($e->validator->errors())->withInput();
+
 
             // Handle validation errors
             dd($e->getMessage());
-
         }
     }
 
@@ -921,7 +930,7 @@ class ActivityController extends Controller
 
             //agreements
             $tbl_activityCreate->ar_agreements = isset($validatedData['agreements_Input']) ? $validatedData['agreements_Input'] : null;
-            
+
 
 
             // dd($request->all());

@@ -183,8 +183,6 @@ $(document).ready(function () {
         $('#venue').val(Venue)
         $('#prod_code').val(productCode);
         $('#Ref_No').val(referenceNumber);
-
-
         ///////////////////////// Auto-Populate Callout Dropdown Functions //////////////////////////////
         setProductLine(this);
         setEngineerName(this);
@@ -265,30 +263,23 @@ $.ajax({
     success: function (response) {
         console.log('Response from server Product Engineer Only: ', response);
 
-        // Extract names from the response
-        var engineers = response.map(function (item) {
-            return {
-                id: item.prodEngr_name,
-                text: item.prodEngr_name
-            };
-        });
+       
+    var engineersDropdown = $('#engineers_modal');
+    engineersDropdown.empty(); // Clear existing options
 
-        // Create an array of engineer names
-        var engineerNames = engineers.map(function (engineer) {
-            return engineer.text;
-        });
+    // Parse JSON response
+    var engineerNames = response.split(','); // Assuming engineers are comma-separated
 
-        // Join the names with a comma and space
-        var namesString = engineerNames.join(', ');
-
-        // Set the value of the input field inside the modal to the joined names
-        $('#exampleModal #engineers_modal').val(namesString);
+    engineerNames.forEach(function (engineer) {
+        // Append each engineer as an option to the dropdown
+        engineersDropdown.append(new Option(engineer, engineer, true, true));
+    });
+    engineersDropdown.trigger('change'); // Update the Select2 dropdown
     },
     error: function (xhr, status, error) {
         console.error('AJAX error:', status, error);
     }
 });
-
 ///////////////////////////////////  Action Plan / Recommendation Modal  //////////////////////////////////////////////////////
 
 $.ajax({
