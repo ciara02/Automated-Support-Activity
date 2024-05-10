@@ -558,7 +558,6 @@ class ActivityController extends Controller
             ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
             ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
             ->leftjoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
-            ->leftJoin('tbl_prodEngineers', 'tbl_activityReport.ar_id', '=', 'tbl_prodEngineers.prodEngr_ar_id ')
             ->select(
                 'ar_activityDate',
                 'ar_refNo',
@@ -568,14 +567,11 @@ class ActivityController extends Controller
                 'report_name',
                 'type_name',
                 'ProductLine',
-                'ProductCode',
                 'ar_activity',
                 'ar_resellers',
                 'ar_venue',
                 'status_name',
                 'program_name',
-                'ar_productCode',
-                'prodEngr_name',
             )
             ->orderByRaw('ar_activityDate DESC');
 
@@ -587,25 +583,9 @@ class ActivityController extends Controller
             $DigiknowEngr = $DigiknowEngr->where('engr_name', 'like', '%' . $engineerName . '%');
         }
 
-        // Get the data
-        $DigiknowEngr = $DigiknowEngr->get();
+        $results = $DigiknowEngr->get();
 
-        // Group and concatenate ProductLine values by reference number
-        $groupedData = [];
-        foreach ($DigiknowEngr as $report) {
-            $refNo = $report->ar_refNo;
-            if (!isset($groupedData[$refNo])) {
-                $groupedData[$refNo] = $report;
-                $groupedData[$refNo]->ProductLine = $report->ProductLine;
-            } else {
-                $groupedData[$refNo]->ProductLine .= ', ' . $report->ProductLine;
-            }
-        }
-
-        // Convert grouped data to array
-        $modifiedData = array_values($groupedData);
-
-        return response()->json($modifiedData);
+        return response()->json($results);
     }
 
     public function searchActCompletionAcceptanceReport(Request $request)
