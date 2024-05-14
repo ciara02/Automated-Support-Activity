@@ -881,7 +881,7 @@ class ActivityController extends Controller
 
             // dd($request->all());
             $tbl_activityCreate->save();
-
+ 
             // Retrieve the uploaded file
             $file = $request->file('image');
 
