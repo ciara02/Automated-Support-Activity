@@ -68,9 +68,9 @@ class EditandCloneController extends Controller
         $Activity_typeClone = $request->input('Activity_type');
         $ProgramClone = $request->input('Program');
         $Product_lineClone = $request->input('Product_line');
-        $Time_expectedClone = $request->input('Time_expected');
-        $Time_reportedClone = $request->input('Time_reported');
-        $Time_exitedClone = $request->input('Time_exited');
+        $Time_expectedClone = $request->input('Time_expected1');
+        $Time_reportedClone = $request->input('Time_reported1');
+        $Time_exitedClone = $request->input('Time_exited1');
         $engineer_nameClone = $request->input('engineer_name');
         $VenueClone = $request->input('Venue');
         $Send_copy_toClone = $request->input('Send_copy_to');
@@ -198,7 +198,7 @@ class EditandCloneController extends Controller
             $activityReport->ar_timeReported = $keyId_reported;
 
             $keyId_expected = tbl_time_list::where('key_time', $Time_expectedClone)->value('key_id');
-            $activityReport->ar_timeExpected = $keyId_expected;
+            $activityReport->ar_timeExpected =  $keyId_expected;
 
             $keyId_exited = tbl_time_list::where('key_time', $Time_exitedClone)->value('key_id');
             $activityReport->ar_timeExited = $keyId_exited;

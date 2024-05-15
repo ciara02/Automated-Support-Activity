@@ -21,6 +21,9 @@
 
     <div class="allbody">
 
+        <div id="loading-overlay" style="display:none;">
+            <div class="spinner"></div>
+        </div>
        
         
             <div class="row d-flex flex-row justify-content-center align-items-center">

@@ -45,7 +45,7 @@ $(document).ready(function () {
 
         if (time_reportedvalue) {
             var reportedtime = time_reportedvalue.split(',');
-            var time_reported_dropdown = $('#time_reported');
+            var time_reported_dropdown = $('#time_reported1');
             time_reported_dropdown.empty(); // Clear existing options
             reportedtime.forEach(function (value) {
                 time_reported_dropdown.append(new Option(value.trim(), value.trim(), true, true));
@@ -68,7 +68,7 @@ $(document).ready(function () {
 
         if (time_exited) {
             var exitedtime = time_exited.split(',');
-            var time_exited_dropdown = $('#time_exited');
+            var time_exited_dropdown = $('#time_exited1');
             time_exited_dropdown.empty(); // Clear existing options
             exitedtime.forEach(function (value) {
                 time_exited_dropdown.append(new Option(value.trim(), value.trim(), true, true));
@@ -219,10 +219,9 @@ $(document).ready(function () {
                 $('#sendcopyto').val(response.send_copy);
                 $('#special_instruction').val(response.special_instruction);
 
-                $('#customerReq').val(response.cust_requirements);
-                // $('#activity_done').val(response.activity_done);
-                $('#activity_done').val(response.activity_done.replace(/<br\s*\/?>/g, '\n'));
-                $('#Agreements').val(response.agreements);
+                $('#customerReqfield').val(response.cust_requirements);
+                $('#activity_donefield').val(response.activity_done.replace(/<br\s*\/?>/g, '\n'));
+                $('#Agreementsfield').val(response.agreements);
 
 
             },
@@ -526,7 +525,7 @@ $.ajax({
             success: function (response) {
                 console.log('Response from server: ', response);
 
-                var timeExpectedDropdown = $('#time_expected');
+                var timeExpectedDropdown = $('#time_expected1');
                 timeExpectedDropdown.empty(); // Clear existing options
 
                 // Check if response.time_expected is an array
