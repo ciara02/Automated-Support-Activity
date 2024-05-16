@@ -182,6 +182,8 @@ $(document).ready(function () {
       } else if (status === "2" || status === "4"   || status === "5" ) {
         showForms(["act_form", "contract_details", "act_summary_report", "MultiParticipant",
           "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment", "new_Activity_ProjNameDropdown" , "new_Activity_ProjTypeDropdown" , "newAct_Btn"]);
+      }else{
+        hideAllElements();
       }
     }
   });
