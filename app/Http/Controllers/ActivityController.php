@@ -1163,7 +1163,7 @@ class ActivityController extends Controller
             }
 
 
-            return redirect()->route('tab-activity.create')->with('success', 'New activity created successfully');
+            return redirect()->route('tab-activity.index')->with('success', 'Activity report created successfully. Reference #: ' . $tbl_activityCreate->ar_refNo .  ' Thank you.');
         } catch (ValidationException $e) {
             // Handle validation errors
             dd($e->getMessage());

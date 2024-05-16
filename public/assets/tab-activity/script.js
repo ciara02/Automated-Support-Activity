@@ -636,6 +636,16 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     scrollToElement(prodEngineersSelect);
     return;
   }
+
+   // Check if Engineers Only field is filled out
+   var EngineersSelect = document.getElementById('engineer');
+   if (EngineersSelect  && EngineersSelect.offsetParent !== null && EngineersSelect.value.length === 0) {
+     alert('Please select at least one engineer.');
+     addIndicator(EngineersSelect);
+     // Scroll to the location of the indicator error
+     scrollToElement(EngineersSelect);
+     return;
+   }
   
   // Check if Copy to field is filled out
   var sendCopyToSelect = document.getElementById('send_copy_to');

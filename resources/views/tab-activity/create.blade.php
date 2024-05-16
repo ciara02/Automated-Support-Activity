@@ -2,12 +2,6 @@
 @section('content')
     <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">
   <div class="mx-auto mt-3" style="width:90%">   
-    @if (session()->has('success'))
-    <div class="alert alert-success alert-dismissible">
-        {{ session()->get('success') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-    @endif
     </div>
      
     <div class="logo_ref">
@@ -181,12 +175,12 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="validationServer11" class="form-label">Resellers Contact #:</label>
-                            <input type="text" class="form-control" id="resellersContact" value="" name="resellers_contact_Input">
+                            <input type="number" class="form-control" id="resellersContact" value="" name="resellers_contact_Input">
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="validationServer12" class="form-label">Resellers Email:</label>
-                            <input type="text" class="form-control" id="resellersEmail" value="" name="resellers_email_Input" >
+                            <input type="email" class="form-control" id="resellersEmail" value="" name="resellers_email_Input" >
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
@@ -197,13 +191,13 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">End User Contact #:</label>
-                            <input type="text" class="form-control" id="validationServer12" placeholder="" name="enduser_contact_Input"
+                            <input type="number" class="form-control" id="validationServer12" placeholder="" name="enduser_contact_Input"
                                 value="" >
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">End User Email:</label>
-                            <input type="text" class="form-control" id="validationServer12" placeholder="" name="enduser_email_Input"
+                            <input type="email" class="form-control" id="validationServer12" placeholder="" name="enduser_email_Input"
                                 value="" >
                         </div>
 
@@ -293,7 +287,7 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">    
                             <label for="engineer" class="form-label">Engineer:</label>
-                            <select class="form-select" id="engineer" name="engineer_Input[]"
+                            <select class="form-select" id="engineer" name="engineer_Input[]" value="{{ Auth::user()->name }}"
                                 aria-describedby="engineer" >
                             </select>
                         </div>
@@ -477,17 +471,7 @@
         </form>
     </div>
 
-</form>
-
-@if ($errors->any())
-<div class="alert alert-danger">
-    <ul>
-        @foreach ($errors->all() as $error)
-            <li>{{ $error }}</li>
-        @endforeach
-    </ul>
-</div>
-@endif
+</form>F
 
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
