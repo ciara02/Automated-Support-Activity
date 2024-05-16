@@ -10,17 +10,17 @@
     @endif
     </div>
      
-   
+    <div class="logo_ref">
+        <img src="{{ asset('assets/img/official-logo.png') }}" class="vst-logo mb-2">
+        <p style="margin-left:5%;">ASA Reference Number: <span class="refno" >{{ $asaNumber }}</span></p>
+    </div>
 
 <!-- CSS -->
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <form id="updateForm" method="POST" action="{{ route('tab-activity.store') }}" enctype="multipart/form-data">
     @csrf
-    <div class="logo_ref">
-        <img src="{{ asset('assets/img/official-logo.png') }}" class="vst-logo mb-2">
-        <p style="margin-left:5%;">ASA Reference Number: <span class="refno" >{{ $asaNumber }}</span></p>
-    </div>
-    <div class="container"  style="margin-left:20%">
+
+    <div class="container mb-5"  style="margin-left:20%">
         <div class="row justify-content-center">
             <div class="col-6 col-md-4 mb-3 mt-3">
                 <div class="dropdown">
@@ -41,7 +41,7 @@
             </div>
 
             <div class="col-6 col-md-4 mb-3 mt-3">
-                <div class="dropdown proj_type_dropdown"> 
+                <div class="dropdown proj_type_dropdown" id="new_Activity_ProjTypeDropdown"> 
                     <label for="projectTypeDropdown">Project Type:</label>
                     <select class="form-control" id="projtype_button" disabled data-bs-toggle="dropdown" 
                         aria-haspopup="true" aria-expanded="false" name="projectType_Dropdown_Input">
@@ -71,7 +71,7 @@
 
 
             <div class="col-6 col-md-4 mb-3">
-                <div class="dropdown">
+                <div class="dropdown" id="new_Activity_ProjNameDropdown">
                     <label for="projectNameDropdown">Project Name:</label>
                     <select class="form-control custom-drop-down" id="myDropdown" disabled data-bs-toggle="dropdown"
                         aria-haspopup="true" aria-expanded="false">
@@ -86,7 +86,7 @@
 
 
     {{-- ------------------------------------------------------------------------------------------ --}}
-    <div class="container ">
+    <div class="container " >
         <form class="row g-3 mt-3">
 
             
@@ -459,13 +459,16 @@
                 </div>
             </div>
 
-            <div class="row mt-3 cancel justify-content-center d-flex gap-2">
+            <div id="newAct_Btn">
+                <div class="row mt-3 cancel justify-content-center d-flex gap-2" >
 
-                <a href="{{ route('tab-activity.index') }}" class="btn btn-danger" style="width: fit-content"  type="button">Cancel</a>
-
-                <button class="btn btn-primary" style="width: fit-content" id="saveActBtn" type="submit">Submit form</button>
-
+                    <a href="{{ route('tab-activity.index') }}" class="btn btn-danger" style="width: fit-content"  type="button">Cancel</a>
+    
+                    <button class="btn btn-primary" style="width: fit-content" id="saveActBtn" type="submit">Submit form</button>
+    
+                </div>
             </div>
+          
 
 
 
