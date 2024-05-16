@@ -2,10 +2,21 @@
 .refno{
     font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     font-weight:bold;
+    
 }
 
 .dropdown-btn {
     width: 100%;
+}
+
+.vst-logo{
+    width:236%;
+    max-width:400px;
+}
+
+.logo_ref{
+    margin-left: 5%;
+    position: absolute;
 }
 
 .card {
