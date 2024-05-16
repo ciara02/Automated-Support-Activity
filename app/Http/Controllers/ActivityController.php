@@ -13,7 +13,7 @@ use App\Models\tbl_attachments;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 use App\Models\tbl_activityType_list;
-
+use App\Models\tbl_copyTo;
 use App\Models\tbl_participants;
 
 
@@ -21,9 +21,7 @@ use App\Models\tbl_participants;
 use App\Models\tbl_productLine;
 
 use App\Models\tbl_program_list;
-
-
-
+use App\Models\tbl_project_list;
 use Carbon\Carbon;
 
 
@@ -978,8 +976,11 @@ class ActivityController extends Controller
             $details = $request->input('details_input');
             $owner = $request->input('owner_input');
             $act_reportsendCopyTo = $request->input('send_copy_toInput');
+            $act_copyToManagerEmail = $request->input('copyToManagerEmail');
+            $act_copyToManagerEmailArray = explode(',', $act_copyToManagerEmail[0]);
             $act_reportProgram = $request->input('program_Input');
             $act_report_activityType = $request->input('act_type_Input');
+            $act_ProjectName = $request->input('selectedProjectName');
 
             switch ($act_reportProgram) {
                 case 'sTraCert':
@@ -1009,6 +1010,7 @@ class ActivityController extends Controller
 
             // activity details    
             $tbl_activityCreate->ar_activity =  isset($validatedData['activityForm_Input']) ? $validatedData['activityForm_Input'] : null;
+            $tbl_activityCreate->ar_activity =  isset($validatedData['activity_Input']) ? $validatedData['activity_Input'] : null;
             $tbl_activityCreate->ar_requester = $validatedData['requester_Input'];
             $tbl_activityCreate->ar_instruction = $validatedData['special_instruct_Input'];
             $tbl_activityCreate->ar_refNo = $validatedData['reference_No'];
@@ -1018,6 +1020,7 @@ class ActivityController extends Controller
             // contract
             $tbl_activityCreate->ar_resellers = isset($validatedData['resellers_Input']) ? $validatedData['resellers_Input'] : null;
             $tbl_activityCreate->ar_resellers_contact = isset($validatedData['resellers_contact_Input']) ? $validatedData['resellers_contact_Input'] : null;
+            $tbl_activityCreate->ar_resellers_phoneEmail = isset($validatedData['resellers_email_Input']) ? $validatedData['resellers_email_Input'] : null;
             $tbl_activityCreate->ar_endUser = isset($validatedData['enduser_Input']) ? $validatedData['enduser_Input'] : null;
             $tbl_activityCreate->ar_endUser_contact = isset($validatedData['enduser_contact_Input']) ? $validatedData['enduser_contact_Input'] : null;
             $tbl_activityCreate->ar_endUser_phoneEmail = isset($validatedData['enduser_email_Input']) ? $validatedData['enduser_email_Input'] : null;
@@ -1046,14 +1049,22 @@ class ActivityController extends Controller
             //Activity Type ID
             $activityType_id = tbl_activityType_list::where('type_name',  $act_report_activityType)->value('type_id');
             $tbl_activityCreate->ar_activityType = $activityType_id;
-
-            // dd($request->all());
+   
+            // dd($act_ProjectName);
             $tbl_activityCreate->save();
 
+           /////////////////////Project List/////////////////////////////////////////
+          
+           $tbl_project_list = new tbl_project_list();
+           $tbl_project_list->proj_name = $act_ProjectName;
+           $tbl_project_list->proj_type_id = $tbl_activityCreate->ar_project;
+           $tbl_project_list->save();
+           
+           
             // Retrieve the uploaded file
             $act_reportfile = $request->file('image');
 
-            // Check if a file has been uploaded
+           //////////// // Check if a file has been uploaded
             if ($act_reportfile) {
                 // Generate a unique filename
                 $act_filename = uniqid() . '_' . $act_reportfile->getClientOriginalName();
@@ -1079,6 +1090,7 @@ class ActivityController extends Controller
                 // For example:
                 // return redirect()->back()->with('error', 'No file uploaded.');
             }
+            //////////////////////////////////////////////////////
 
             if (is_array($engr_name) && count($engr_name)) {
                 // Iterate over the array of engineers' names
@@ -1100,6 +1112,16 @@ class ActivityController extends Controller
                 }
             }
 
+            if (is_array($act_reportsendCopyTo) && is_array($act_copyToManagerEmailArray) && count($act_reportsendCopyTo) === count($act_copyToManagerEmailArray)) {
+                // Iterate over the array of engineers' names
+                for ($i = 0; $i < count($act_reportsendCopyTo); $i++) {
+                    $copyTo_Act = new tbl_copyTo();
+                    $copyTo_Act->copy_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                    $copyTo_Act->copy_name = $act_reportsendCopyTo[$i]; 
+                    $copyTo_Act->copy_email = $act_copyToManagerEmailArray[$i]; 
+                    $copyTo_Act->save();
+                }
+            }
 
             if (is_array($productLinesArray) && is_array($productCodesArray) && count($productLinesArray) === count($productCodesArray)) {
                 // Iterate over the array of product lines and product codes

@@ -95,21 +95,65 @@ $(document).ready(function () {
     // Activity Details send copy to managers/supervisors
     $(document).ready(function() {
       // Static data
-      var staticData = [
-          "Edward Raymond Recinto",
-          "Gary Del Castillo",
-          "Justin Rivera",
-          "Louie Ladio",
-          "Maybel Estipular",
-          "Sonnie Calimutan"
-      ];
+      // var staticData = [
+      //     "Edward Raymond Recinto",
+      //     "Gary Del Castillo",
+      //     "Justin Rivera",
+      //     "Louie Ladio",
+      //     "Maybel Estipular",
+      // //     "Sonnie Calimutan"
+      // ];
       // Initialize Select2 with static data
       $('#send_copy_to').select2({
-          data: staticData,
-          width: '100%',
-          multiple: true,
-          tags: true,
-      });
+        width: '100%',
+        multiple: true,
+        tags: true,
+        ajax: {
+            url: '/ldap',
+            dataType: 'json',
+            delay: 50,
+            data: function (params) {
+                return {
+                    search: params.term // Search term
+                };
+            },
+            processResults: function (data) {
+                return {
+                    results: $.map(data, function (item) {
+                        return {
+                            id: item.engineer, // Use the engineer's name as the id
+                            text: item.engineer, // And display text
+                            email: item.email, // Add the engineer's email
+                        };
+                    }).sort(function(a, b) {
+                        // Compare the engineer names (text) to sort them alphabetically
+                        return a.text.localeCompare(b.text);
+                    })
+                };
+            }
+        },
+        templateResult: function(data) {
+  
+                return data.text;
+    
+        },
+        escapeMarkup: function(markup) {
+            return markup;
+        }
+    });
+
+    // Event listener for changes in the selected team members
+    $('#send_copy_to').on('change', function (e) {
+        var selectedEngineers = $(this).select2('data');
+        var emails = selectedEngineers.map(function (engineer) {
+            return engineer.email; // Extract the email of each selected engineer
+        }).join(', ');
+
+        // Extract the creation date of the first selected engineer
+        var creationDate = selectedEngineers.length > 0 ? selectedEngineers[0].created_date : '';
+
+        $('#copyToManagerEmail').val(emails); // Set the value of the hidden input for emails
+    });
   });
 
 // Activity Summary Report containing Time 
@@ -323,54 +367,62 @@ document.getElementById('reportDropdown').addEventListener('change', function ()
 
 $(document).ready(function () {
   $('#projtype_button').change(function () {
-
     $('#myDropdown').select2({
       width: '100%',
+    });
+
+    var projectType = $(this).val();
+    var projecttypenumber = 0;
+
+    if (projectType === "1") {
+      projecttypenumber = 1;
+    } else if (projectType === "2") {
+      projecttypenumber = 2;
+    }
+
+    if (projecttypenumber !== 0) {
+      $.ajaxSetup({
+        headers: {
+          'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+      });
+
+      $.ajax({
+        url: '/tab-activity/create-activity/getProjectName',
+        type: 'GET',
+        data: {
+          projecttypenumber: projecttypenumber
+        },
+        success: function (response) {
+          // Clear existing options
+          $('#myDropdown').empty();
+          // Append the default option
+          $('#myDropdown').append('<option value="" disabled selected>--Select Project Name--</option>');
+          // Append new options
+          $.each(response, function (index, value) {
+            $('#myDropdown').append('<option value="' + value.proj_name + '">' + value.proj_name + '</option>');
+          });
+          // Enable the dropdown
+          $('#myDropdown').prop('disabled', false);
+        },
+        error: function (xhr) {
+          console.log(xhr.responseText);
+        }
+      });
+    } else {
+      // If no project type selected, disable and empty the second dropdown
+      $('#myDropdown').prop('disabled', true).empty();
+      $('#myDropdown').append('<option value="" disabled selected>--Select Project Name--</option>');
+    }
   });
 
-      var projectType = $(this).val();
-      var projecttypenumber = 0;
-
-      if (projectType === "1") {
-          projecttypenumber = 1;
-      } else if (projectType === "2") {
-          projecttypenumber = 2;
-      }
-
-      if (projecttypenumber !== '') {
-          $.ajaxSetup({
-              headers: {
-                  'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-              }
-          });
-
-          $.ajax({
-              url: '/tab-activity/create-activity/getProjectName',
-              type: 'GET',
-              data: {
-                  projecttypenumber: projecttypenumber
-              },
-              success: function (response) {
-                  // Clear existing options
-                  $('#myDropdown').empty();
-                  // Append new options
-                  $.each(response, function (index, value) {
-                      $('#myDropdown').append('<option value="' + value.id + '">' + value.proj_name + '</option>');
-                  });
-                  // Enable the dropdown
-                  $('#myDropdown').prop('disabled', false);
-              },
-              error: function (xhr) {
-                  console.log(xhr.responseText);
-              }
-          });
-
-      } else {
-          // If no project type selected, disable and empty the second dropdown
-          $('#myDropdown').prop('disabled', true).empty();
-      }
+  // Update hidden input when a project is selected
+  $('#myDropdown').change(function () {
+    var selectedProjectName = $(this).val();
+    $('#selectedProjectName').val(selectedProjectName);
   });
 });
+
 
 ////////////////////////// Participants and Positions Cloning //////////////////////////////////
 
