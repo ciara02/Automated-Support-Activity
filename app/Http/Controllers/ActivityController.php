@@ -175,7 +175,18 @@ class ActivityController extends Controller
         return response()->json(['data' => $formattedData]);
     }
 
+    ////////////////////// For updates /////////////////////////////
+    public function getTime_update(Request $request)
+    {
+        $term = $request->input('term');
 
+        $get_time = tbl_time_list::where('key_time', 'like', "%$term%")
+            ->orderBy('key_id')
+            ->pluck('key_time');
+
+        return response()->json(['data' => $get_time]);
+		
+    }
 
     public function print(Request $request)
     {

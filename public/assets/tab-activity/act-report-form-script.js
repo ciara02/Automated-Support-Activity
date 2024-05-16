@@ -229,127 +229,107 @@ $(document).ready(function () {
                 console.error('AJAX error:', status, error);
             }
         });
-
-/////////////////////////////// Get Product Engineer ////////////////////////  
-$.ajax({
-    url: '/tab-activity/index/getProdEngr',
-    type: 'GET',
-    data: { refNo: referenceNumber },
-    success: function (response) {
-        console.log('Response from server Product Engineer Only: ', response);
-
-       
-    var engineersDropdown = $('#engineers_modal');
-    engineersDropdown.empty(); // Clear existing options
-
-    // Parse JSON response
-    var engineerNames = response.split(','); // Assuming engineers are comma-separated
-
-    engineerNames.forEach(function (engineer) {
-        // Append each engineer as an option to the dropdown
-        engineersDropdown.append(new Option(engineer, engineer, true, true));
-    });
-    engineersDropdown.trigger('change'); // Update the Select2 dropdown
-    },
-    error: function (xhr, status, error) {
-        console.error('AJAX error:', status, error);
-    }
-});
+        /////////////////////////////// Get Product Engineer ////////////////////////  
+        $.ajax({
+            url: '/tab-activity/index/getProdEngr',
+            type: 'GET',
+            data: { refNo: referenceNumber },
+            success: function (response) {
+                console.log('Response from server Product Engineer Only: ', response);
 
 
-/////////////////////////////// Get Product Engineer ////////////////////////  
-$.ajax({
-    url: '/tab-activity/index/getProdEngr',
-    type: 'GET',
-    data: { refNo: referenceNumber },
-    success: function (response) {
-        console.log('Response from server Product Engineer Only: ', response);
+                var engineersDropdown = $('#engineers_modal');
+                engineersDropdown.empty(); // Clear existing options
 
-       
-    var engineersDropdown = $('#engineers_modal');
-    engineersDropdown.empty(); // Clear existing options
+                if (response) {
+                    // Parse JSON response
+                    var engineerNames = response.split(','); // Assuming engineers are comma-separated
 
-    // Parse JSON response
-    var engineerNames = response.split(','); // Assuming engineers are comma-separated
-
-    engineerNames.forEach(function (engineer) {
-        // Append each engineer as an option to the dropdown
-        engineersDropdown.append(new Option(engineer, engineer, true, true));
-    });
-    engineersDropdown.trigger('change'); // Update the Select2 dropdown
-    },
-    error: function (xhr, status, error) {
-        console.error('AJAX error:', status, error);
-    }
-});
-
-/////////////////////////////// Get Copy To Engineer ////////////////////////  
-$.ajax({
-    url: '/tab-activity/index/getCopyToEngr',
-    type: 'GET',
-    data: { refNo: referenceNumber },
-    success: function (response) {
-        console.log('Response from server Copy To Engineer: ', response);
-
-    var copytoengineer = $('#Copy_to');
-    copytoengineer.empty(); // Clear existing options
-
-    // Parse JSON response
-    var copy_to_engineers = response.split(','); // Assuming engineers are comma-separated
-
-    copy_to_engineers.forEach(function (copyToengineer) {
-        // Append each engineer as an option to the dropdown
-        copytoengineer.append(new Option(copyToengineer, copyToengineer, true, true));
-    });
-    copytoengineer.trigger('change'); // Update the Select2 dropdown
-    },
-    error: function (xhr, status, error) {
-        console.error('AJAX error:', status, error);
-    }
-});
-
-/////////////////////////////// Get Product Line ////////////////////////  
-$.ajax({
-    url: '/tab-activity/index/getProdline',
-    type: 'GET',
-    data: { refNo: referenceNumber },
-    success: function (response) {
-        console.log('Response from server ProductLine: ', response);
-
-        var productlineDropdown = $('#product_line');
-        productlineDropdown.empty(); // Clear existing options
-
-        // Parse JSON response
-        var productlines = response.split(','); // Assuming product lines are comma-separated
-
-        productlines.forEach(function (productline) {
-            // Append each product line as an option to the dropdown
-            productlineDropdown.append(new Option(productline, productline, true, true));
+                    engineerNames.forEach(function (engineer) {
+                        // Append each engineer as an option to the dropdown
+                        engineersDropdown.append(new Option(engineer, engineer, true, true));
+                    });
+                }
+                engineersDropdown.trigger('change'); // Update the Select2 dropdown
+            },
+            error: function (xhr, status, error) {
+                console.error('AJAX error:', status, error);
+            }
         });
 
-        productlineDropdown.trigger('change'); // Update the Select2 dropdown
-    }
-});
+        /////////////////////////////// Get Copy To Engineer ////////////////////////  
+        $.ajax({
+            url: '/tab-activity/index/getCopyToEngr',
+            type: 'GET',
+            data: { refNo: referenceNumber },
+            success: function (response) {
+                console.log('Response from server Copy To Engineer: ', response);
+
+                var copytoengineer = $('#Copy_to');
+                copytoengineer.empty(); // Clear existing options
+
+                // Check if the response is not empty
+                if (response) {
+                    // Parse JSON response
+                    var copy_to_engineers = response.split(','); // Assuming engineers are comma-separated
+
+                    copy_to_engineers.forEach(function (copyToengineer) {
+                        // Append each engineer as an option to the dropdown
+                        copytoengineer.append(new Option(copyToengineer, copyToengineer, true, true));
+                    });
+                }
+                copytoengineer.trigger('change'); // Update the Select2 dropdown
+
+            },
+            error: function (xhr, status, error) {
+                console.error('AJAX error:', status, error);
+            }
+        });
+
+        /////////////////////////////// Get Product Line ////////////////////////  
+        $.ajax({
+            url: '/tab-activity/index/getProdline',
+            type: 'GET',
+            data: { refNo: referenceNumber },
+            success: function (response) {
+                console.log('Response from server ProductLine: ', response);
+
+                var productlineDropdown = $('#product_line');
+                productlineDropdown.empty(); // Clear existing options
+
+                if (response) {
+                // Parse JSON response
+                var productlines = response.split(','); // Assuming product lines are comma-separated
+
+                productlines.forEach(function (productline) {
+                    // Append each product line as an option to the dropdown
+                    productlineDropdown.append(new Option(productline, productline, true, true));
+                });
+            }
+
+                productlineDropdown.trigger('change'); // Update the Select2 dropdown
+            }
+        });
 
 
-///////////////////////////////////  Action Plan / Recommendation Modal  //////////////////////////////////////////////////////
+        ///////////////////////////////////  Action Plan / Recommendation Modal  //////////////////////////////////////////////////////
 
-$.ajax({
-    url: '/tab-activity/index/getContractDetails_actionplan',  // 
-    type: 'GET',
-    data: { refNo: referenceNumber },
-    success: function (response) {
-        console.log('Response from server: ', response);
-   // empty the container first
-   $("#ActionPlan_Recommendation").empty();
+        $.ajax({
+            url: '/tab-activity/index/getContractDetails_actionplan',  // 
+            type: 'GET',
+            data: { refNo: referenceNumber },
+            success: function (response) {
+                console.log('Response from server: ', response);
+                // empty the container first
+                $("#ActionPlan_Recommendation").empty();
 
-   if (Array.isArray(response)) {
-       // If there is fetched data
-       response.forEach(function (data) {
-           var plantargetdate = data.PlanTargetDate || ''; // Handle null or undefined values
-           var details = data.PlanDetails|| ''; // Handle null or undefined values
-           var planowner = data.PlanOwner || ''; // Handle null or undefined values
-           var inputHTML = '<div class="row actionplan">\
+                if (Array.isArray(response)) {
+                    // If there is fetched data
+                    response.forEach(function (data) {
+                        var plantargetdate = data.PlanTargetDate || ''; // Handle null or undefined values
+                        var details = data.PlanDetails || ''; // Handle null or undefined values
+                        var planowner = data.PlanOwner || ''; // Handle null or undefined values
+                        var inputHTML = '<div class="row actionplan">\
            <div class="col-md-2">\
                <div class="participant-container mb-3">\
                    <label for="validationServer12" class="form-label">Plan Target</label>\
@@ -363,7 +343,7 @@ $.ajax({
                <div class="position-container mb-3">\
                    <label for="validationServer12" class="form-label">Details</label>\
                    <div class="input-group">\
-                           <textarea type="text" class="form-control Details" id="details" placeholder="Enter Details" rows="3">' + details +'</textarea>\
+                           <textarea type="text" class="form-control Details" id="details" placeholder="Enter Details" rows="3">' + details + '</textarea>\
                    </div>\
                </div>\
            </div>\
@@ -384,12 +364,12 @@ $.ajax({
            </div>\
        </div>';
 
-           // Append it to the container
-           $("#ActionPlan_Recommendation").append(inputHTML);
-       });
-   } else {
-       // If there is no fetched data, still display empty fields
-       var inputHTML = '<div class="row actionplan">\
+                        // Append it to the container
+                        $("#ActionPlan_Recommendation").append(inputHTML);
+                    });
+                } else {
+                    // If there is no fetched data, still display empty fields
+                    var inputHTML = '<div class="row actionplan">\
        <div class="col-md-2">\
            <div class="participant-container mb-3">\
                <label for="validationServer12" class="form-label">Plan Target</label>\
@@ -423,32 +403,32 @@ $.ajax({
            </div>\
        </div>\
    </div>';
-       // Append empty fields to the container
-       $("#ActionPlan_Recommendation").append(inputHTML);
-   }
-   toggleInputsActionPlan(true);
-},
-error: function (xhr, status, error) {
-   console.error('AJAX error:', status, error);
-}
-});
-///////////////////////////////////  Participant/Position Modal  //////////////////////////////////////////////////////
-$.ajax({
-    url: '/tab-activity/index/getSummaryReport',
-    type: 'GET',
-    data: { refNo: referenceNumber },
-    success: function (response) {
-        console.log('Response from server: ', response);
+                    // Append empty fields to the container
+                    $("#ActionPlan_Recommendation").append(inputHTML);
+                }
+                toggleInputsActionPlan(true);
+            },
+            error: function (xhr, status, error) {
+                console.error('AJAX error:', status, error);
+            }
+        });
+        ///////////////////////////////////  Participant/Position Modal  //////////////////////////////////////////////////////
+        $.ajax({
+            url: '/tab-activity/index/getSummaryReport',
+            type: 'GET',
+            data: { refNo: referenceNumber },
+            success: function (response) {
+                console.log('Response from server: ', response);
 
-        // empty the container first
-        $("#participantAndPositionContainer").empty();
+                // empty the container first
+                $("#participantAndPositionContainer").empty();
 
-        if (Array.isArray(response)) {
-            // If there is fetched data
-            response.forEach(function (data) {
-                var participant = data.participant || ''; // Handle null or undefined values
-                var position = data.position || ''; // Handle null or undefined values
-                var inputHTML = '<div class="row participantposition">\
+                if (Array.isArray(response)) {
+                    // If there is fetched data
+                    response.forEach(function (data) {
+                        var participant = data.participant || ''; // Handle null or undefined values
+                        var position = data.position || ''; // Handle null or undefined values
+                        var inputHTML = '<div class="row participantposition">\
                 <div class="col-md-5">\
                     <div class="participant-container mb-3">\
                         <label for="validationServer12" class="form-label">Participant:</label>\
@@ -475,12 +455,12 @@ $.ajax({
                 </div>\
             </div>';
 
-                // Append it to the container
-                $("#participantAndPositionContainer").append(inputHTML);
-            });
-        } else {
-            // If there is no fetched data, still display empty fields
-            var inputHTML = '<div class="row participantposition">\
+                        // Append it to the container
+                        $("#participantAndPositionContainer").append(inputHTML);
+                    });
+                } else {
+                    // If there is no fetched data, still display empty fields
+                    var inputHTML = '<div class="row participantposition">\
                 <div class="col-md-5">\
                     <div class="participant-container mb-3">\
                         <label for="validationServer12" class="form-label">Participant:</label>\
@@ -507,17 +487,17 @@ $.ajax({
                 </div>\
             </div>';
 
-            // Append empty fields to the container
-            $("#participantAndPositionContainer").append(inputHTML);
-        }
-        toggleInputsParticipant(true);
-    },
-    error: function (xhr, status, error) {
-        console.error('AJAX error:', status, error);
-    }
-});
+                    // Append empty fields to the container
+                    $("#participantAndPositionContainer").append(inputHTML);
+                }
+                toggleInputsParticipant(true);
+            },
+            error: function (xhr, status, error) {
+                console.error('AJAX error:', status, error);
+            }
+        });
 
-//////////////////////////////////////////////////  Activity Report Get Time Expected //////////////////////////////////////////////////////
+        //////////////////////////////////////////////////  Activity Report Get Time Expected //////////////////////////////////////////////////////
         $.ajax({
             url: '/tab-activity/index/getSummaryReport_time',
             type: 'GET',
@@ -552,10 +532,10 @@ $.ajax({
 
 ////////////////////////// Clone Participants and Position //////////////////////////////////
 
-$(document).ready(function() {
+$(document).ready(function () {
     // Function to add a new set of fields
 
-    $(document).on("click", ".add-position", function() {
+    $(document).on("click", ".add-position", function () {
         var clonedHTML = $(this).closest(".row").clone(); // Clone the HTML structure
         clonedHTML.find(".participant").val(""); // Clear participant input value
         clonedHTML.find(".position").val(""); // Clear position input value
@@ -563,7 +543,7 @@ $(document).ready(function() {
     });
 
     // Function to delete a set of fields
-    $(document).on("click", ".delete-position", function() {
+    $(document).on("click", ".delete-position", function () {
         var row = $(this).closest(".row");
         // Check if the row being deleted is the first row
         if (row.index() === 0) {
@@ -579,9 +559,9 @@ $(document).ready(function() {
 
 ////////////////////////// Clone Action Plan / Recommendation //////////////////////////////////
 
-$(document).ready(function() {
+$(document).ready(function () {
     // Function to add a new set of fields
-    $(document).on("click", ".add-actionplan", function() {
+    $(document).on("click", ".add-actionplan", function () {
         var clonedHTML = $(this).closest(".row").clone(); // Clone the HTML structure
         clonedHTML.find(".PlanTarget").val(""); // Clear Plan Target input value
         clonedHTML.find(".Details").val(""); // Clear Details input value
@@ -589,20 +569,20 @@ $(document).ready(function() {
         $("#ActionPlan_Recommendation").append(clonedHTML); // Append the cloned HTML to the container
     });
 
-        // Function to delete a set of fields
-        $(document).on("click", ".delete-actionplan", function() {
-            var row = $(this).closest(".row");
-            // Check if the row being deleted is the first row
-            if (row.index() === 0) {
-                // Clear input values instead of deleting the row
-                row.find(".PlanTarget").val(""); // Clear Plan Target input value
-                row.find(".Details").val(""); // Clear Details input value
-                row.find(".PlanOwner").val(""); // Clear Plan Owner input value
-            } else {
-                // Delete the row if it's not the first row
-                row.remove();
-            }
-        });
+    // Function to delete a set of fields
+    $(document).on("click", ".delete-actionplan", function () {
+        var row = $(this).closest(".row");
+        // Check if the row being deleted is the first row
+        if (row.index() === 0) {
+            // Clear input values instead of deleting the row
+            row.find(".PlanTarget").val(""); // Clear Plan Target input value
+            row.find(".Details").val(""); // Clear Details input value
+            row.find(".PlanOwner").val(""); // Clear Plan Owner input value
+        } else {
+            // Delete the row if it's not the first row
+            row.remove();
+        }
+    });
 
 });
 

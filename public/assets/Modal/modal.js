@@ -138,7 +138,7 @@ $(document).ready(function () {
             width: '60%',
             dropdownParent: $('#exampleModal .modal-content'),
             ajax: {
-                url: '/tab-activity/create-activity/getTime',
+                url: '/tab-activity/create-activity/getTime_update',
                 dataType: 'json',
                 data: function (params) {
                     return {
@@ -146,15 +146,21 @@ $(document).ready(function () {
                     };
                 },
                 processResults: function (response) {
-                    return {
-                        results: response.data
-                    };
+                    // Check if response is an array
+                    if (Array.isArray(response.data)) {
+                        // Map the array data to Select2 format
+                        return {
+                            results: response.data.map(function (getTime) {
+                                return {
+                                    id: getTime,
+                                    text: getTime
+                                };
+                            })
+                        };
+                    }
                 }
             }
-        }).on('select2:select', function (e) {
-            // On selection, get the ID and set it as the value of a hidden input field
-            $('#time_reported_id1').val(e.params.data.id);
-        });
+        })
     });
 });
 
@@ -162,14 +168,15 @@ $(document).ready(function () {
 
 ////////////////////////// Select2 Time Expected //////////////////////////////////
 
+
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
-        // Initialize Select2 for the engineers dropdown
+        // Initialize Select2 for the time_reported dropdown
         $('#time_expected1').select2({
             width: '60%',
             dropdownParent: $('#exampleModal .modal-content'),
             ajax: {
-                url: '/tab-activity/create-activity/getTime',
+                url: '/tab-activity/create-activity/getTime_update',
                 dataType: 'json',
                 data: function (params) {
                     return {
@@ -177,30 +184,35 @@ $(document).ready(function () {
                     };
                 },
                 processResults: function (response) {
-                    return {
-                        results: response.data
-                    };
+                    // Check if response is an array
+                    if (Array.isArray(response.data)) {
+                        // Map the array data to Select2 format
+                        return {
+                            results: response.data.map(function (getTime) {
+                                return {
+                                    id: getTime,
+                                    text: getTime
+                                };
+                            })
+                        };
+                    }
                 }
             }
-        }).on('select2:select', function (e) {
-            // On selection, get the ID and set it as the value of a hidden input field
-            $('#time_expected_id1').val(e.params.data.id);
-        });
+        })
     });
 });
-
 
 
 ////////////////////////// Select2 Time Exited //////////////////////////////////
 
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
-        // Initialize Select2 for the engineers dropdown
+        // Initialize Select2 for the time_reported dropdown
         $('#time_exited1').select2({
             width: '60%',
             dropdownParent: $('#exampleModal .modal-content'),
             ajax: {
-                url: '/tab-activity/create-activity/getTime',
+                url: '/tab-activity/create-activity/getTime_update',
                 dataType: 'json',
                 data: function (params) {
                     return {
@@ -208,15 +220,21 @@ $(document).ready(function () {
                     };
                 },
                 processResults: function (response) {
-                    return {
-                        results: response.data
-                    };
+                    // Check if response is an array
+                    if (Array.isArray(response.data)) {
+                        // Map the array data to Select2 format
+                        return {
+                            results: response.data.map(function (getTime) {
+                                return {
+                                    id: getTime,
+                                    text: getTime
+                                };
+                            })
+                        };
+                    }
                 }
             }
-        }).on('select2:select', function (e) {
-            // On selection, get the ID and set it as the value of a hidden input field
-            $('#time_exited_id1').val(e.params.data.id);
-        });
+        })
     });
 });
 
@@ -398,7 +416,7 @@ $(document).ready(function () {
         for (var i = 0; i < Product_line.length; i++) {
             Product_line[i] = Product_line[i].trim();
         }
-
+       
         var Time_expected1 = $('#time_expected1').val();
         var Time_reported1 = $('#time_reported1').val();
         var Time_exited1 = $('#time_exited1').val();
@@ -458,7 +476,7 @@ $(document).ready(function () {
         // Make the first AJAX request
         $.ajax({
             type: 'POST',
-            url: '/tab-activity/index/saveclonedata1',
+            url: '/tab-activity/index/saveclonedata',
             data: {
             report: report,
             status: status,

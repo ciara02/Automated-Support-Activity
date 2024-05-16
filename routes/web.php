@@ -39,7 +39,10 @@ Route::post('/tab-activity/create-activity', [ActivityController::class, 'store'
 Route::post('/tab-activity/quick-activity', [ActivityController::class, 'storeModal'])->name('tab-quick-activity.store');
 Route::get('/tab-activity/create-activity/getProjectName', [ActivityController::class, 'getProjectName'])->name('tab-activity.getProjectName');
 Route::get('/tab-activity/create-activity/getEngineers', [ActivityController::class, 'getEngineers']);
+
 Route::get('/tab-activity/create-activity/getTime', [ActivityController::class, 'getTime']);
+Route::get('/tab-activity/create-activity/getTime_update', [ActivityController::class, 'getTime_update']);
+
 Route::get('/tab-activity/index/getProjName', [ActivityController::class, 'getProjName']);
 Route::get('tab-activity/print', [ActivityController::class, 'print']);
 
