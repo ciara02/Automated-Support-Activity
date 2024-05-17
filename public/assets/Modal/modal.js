@@ -327,11 +327,11 @@ $(document).ready(function () {
 
     });
 
-    // Save button click event
-    $('#saveButton').click(function () {
-        toggleInputs(true); // Disable inputs
-        toggleButtons(false); // Show forward and clone buttons
-    });
+    // // Save button click event
+    // $('#saveButton').click(function () {
+    //     toggleInputs(true); // Disable inputs
+    //     toggleButtons(false); // Show forward and clone buttons
+    // });
 
     // Cancel button click event
     $('#cancelButton').click(function () {
@@ -356,116 +356,115 @@ $(document).ready(function () {
 
 $(document).ready(function () {
 
-        $("#saveCloneButton").off("click").on("click", function() {
+        $("#saveButton").off("click").on("click", function() {
 
         $("#loading-overlay").show();
    
         /// Report Details 
-        ///////////////////// 1st phase  Header //////////////////////////
-        var report = $('#reportDropdown1').val();
-        var status = $('#statusDropdown1').val();
-        var projtype = $('#projtype_button1').val();
-        var projname = $('#myDropdown1  option:selected').text().trim();
-        var reference_num = $('#reference_no .reference_no').text();
+    ///////////////////// 1st phase  Header //////////////////////////
+    var report = $('#reportDropdown1').val();
+    var status = $('#statusDropdown1').val();
+    var projtype = $('#projtype_button1').val();
+    var projname = $('#myDropdown1  option:selected').text().trim();
+    var reference_num = $('#reference_no .reference_no').text();
 
-        ///////////////////// 2nd phase Activity Details //////////////////////////
-        var act_details = $('#Activity_details').val();
-        var act_details_req = $('#act_details_requester').val();
-        var product_engr = $('#engineers_modal option:selected')
-            .map(function () {
-                return $(this).text().trim();
-            })
-            .get()
-            .join(', ');
-        console.log("Product Engineer:", product_engr)
-        var date_filed = $('#Date_Filed').val();
-        var act_details_activity = $('#act_details_activity').val();
-        // var copy_to = $('#Copy_to').val();
-
-        var copy_to = $('#Copy_to option:selected')
+    ///////////////////// 2nd phase Activity Details //////////////////////////
+    var act_details = $('#Activity_details').val();
+    var act_details_req = $('#act_details_requester').val();
+    var product_engr = $('#engineers_modal option:selected')
         .map(function () {
             return $(this).text().trim();
         })
         .get()
         .join(', ');
-         console.log("Copy To:", copy_to)
+    console.log("Product Engineer:", product_engr)
+    var date_filed = $('#Date_Filed').val();
+    var act_details_activity = $('#act_details_activity').val();
+    // var copy_to = $('#Copy_to').val();
 
-        var date_needed = $('#Date_Needed').val();
-        var special_instr = $('#special_instruction').val();
+    var copy_to = $('#Copy_to option:selected')
+    .map(function () {
+        return $(this).text().trim();
+    })
+    .get()
+    .join(', ');
+     console.log("Copy To:", copy_to)
 
-        ///////////////////// 3rd phase Contract Details//////////////////////////
+    var date_needed = $('#Date_Needed').val();
+    var special_instr = $('#special_instruction').val();
 
-        var reseller = $('#Reseller').val();
-        var reseller_contact = $('#reseller_contact_info').val();
-        var reseller_phone_email = $('#reseller_phone_email').val();
-        var enduser_name = $('#end_user_name').val();
-        var enduser_contact = $('#end_user_contact').val();
-        var enduser_email = $('#end_user_email').val();
-        var enduser_location = $('#end_user_loc').val();
+    ///////////////////// 3rd phase Contract Details//////////////////////////
 
-        ///////////////////// 4th phase Activity Summary Report //////////////////////////
+    var reseller = $('#Reseller').val();
+    var reseller_contact = $('#reseller_contact_info').val();
+    var reseller_phone_email = $('#reseller_phone_email').val();
+    var enduser_name = $('#end_user_name').val();
+    var enduser_contact = $('#end_user_contact').val();
+    var enduser_email = $('#end_user_email').val();
+    var enduser_location = $('#end_user_loc').val();
 
-        var Act_date = $('#act_date').val();
-        var Activity_type = $('#Activity_Type').val();
-        var Program = $('#program').val();
+    ///////////////////// 4th phase Activity Summary Report //////////////////////////
 
-        // Assuming Product_line is an array
-        var Product_line = $('#product_line').val();
+    var Act_date = $('#act_date').val();
+    var Activity_type = $('#Activity_Type').val();
+    var Program = $('#program').val();
 
-        // Trim each element in the array
-        for (var i = 0; i < Product_line.length; i++) {
-            Product_line[i] = Product_line[i].trim();
+    // Assuming Product_line is an array
+    var Product_line = $('#product_line').val();
+
+    // Trim each element in the array
+    for (var i = 0; i < Product_line.length; i++) {
+        Product_line[i] = Product_line[i].trim();
+    }
+   
+    var Time_expected1 = $('#time_expected1').val();
+    var Time_reported1 = $('#time_reported1').val();
+    var Time_exited1 = $('#time_exited1').val();
+
+    var engineer_name = $('#engineers_modal_two').val();
+
+    var Venue = $('#venue').val();
+    var Send_copy_to = $('#sendcopyto').val();
+
+    var formData = [];
+    $(".participantposition").each(function() {
+        var participant = $(this).find(".participant").val();
+        var position = $(this).find(".position").val();
+        if (participant !== undefined && position !== undefined && participant !== "" && position !== "") {
+        formData.push({ participant: participant, position: position });
         }
-       
-        var Time_expected1 = $('#time_expected1').val();
-        var Time_reported1 = $('#time_reported1').val();
-        var Time_exited1 = $('#time_exited1').val();
+    });        
+    
+    console.log("Data:", formData);
 
-        var engineer_name = $('#engineers_modal_two').val();
+    ///////////////////// 5th phase Activity Summary Report //////////////////////////
 
-        var Venue = $('#venue').val();
-        var Send_copy_to = $('#sendcopyto').val();
+    var customer_req = $('#customerReqfield').val();
+    var Activity_Done = $('#activity_donefield').val();
+    var Agreements = $('#Agreementsfield').val();
 
-        var formData = [];
-        $(".participantposition").each(function() {
-            var participant = $(this).find(".participant").val();
-            var position = $(this).find(".position").val();
-            if (participant !== undefined && position !== undefined && participant !== "" && position !== "") {
-            formData.push({ participant: participant, position: position });
-            }
-        });        
-        
-        console.log("Data:", formData);
+    console.log("Customer:", customer_req);
+    console.log("Activity Done:", Activity_Done);
+    console.log("Agreements:", Agreements);
 
-        ///////////////////// 5th phase Activity Summary Report //////////////////////////
+    ///////////////////// 6th phase Activity Summary Report //////////////////////////
 
-        var customer_req = $('#customerReqfield').val();
-        var Activity_Done = $('#activity_donefield').val();
-        var Agreements = $('#Agreementsfield').val();
+    var ActionPlanRecommendation = [];
+    $(".actionplan").each(function() {
+        var plantarget = $(this).find(".PlanTarget").val();
+        var details = $(this).find(".Details").val();
+        var planowner = $(this).find(".PlanOwner").val();
+        if (plantarget !== undefined && details !== undefined && planowner !== undefined
+           && plantarget !== "" && details !== "" && planowner !== "") {
+            ActionPlanRecommendation.push({ plantarget: plantarget, details: details, planowner: planowner });
+        }
+    });        
+    
+    console.log("Data:", ActionPlanRecommendation);
 
-        console.log("Customer:", customer_req);
-        console.log("Activity Done:", Activity_Done);
-        console.log("Agreements:", Agreements);
-
-        ///////////////////// 6th phase Activity Summary Report //////////////////////////
-
-        var ActionPlanRecommendation = [];
-        $(".actionplan").each(function() {
-            var plantarget = $(this).find(".PlanTarget").val();
-            var details = $(this).find(".Details").val();
-            var planowner = $(this).find(".PlanOwner").val();
-            if (plantarget !== undefined && details !== undefined && planowner !== undefined
-               && plantarget !== "" && details !== "" && planowner !== "") {
-                ActionPlanRecommendation.push({ plantarget: plantarget, details: details, planowner: planowner });
-            }
-        });        
-        
-        console.log("Data:", ActionPlanRecommendation);
-
-        console.log("Time Reported:", Time_reported1);
-        console.log("Time Expected:", Time_expected1);
-        console.log("Time Exited:", Time_exited1);
-
+    console.log("Time Reported:", Time_reported1);
+    console.log("Time Expected:", Time_expected1);
+    console.log("Time Exited:", Time_exited1);
 
         $.ajaxSetup({
             headers: {
@@ -476,49 +475,50 @@ $(document).ready(function () {
         // Make the first AJAX request
         $.ajax({
             type: 'POST',
-            url: '/tab-activity/index/saveclonedata',
+            url: '/tab-activity/index/editModal',
             data: {
-            report: report,
-            status: status,
-            projname: projname,
-            projtype: projtype,
-            reference_num: reference_num,
-
-            act_details: act_details,
-            act_details_req: act_details_req,
-            product_engr: product_engr,
-            copy_to:copy_to,
-            date_filed: date_filed,
-            act_details_activity: act_details_activity,
-            date_needed: date_needed,
-            special_instr: special_instr,
-
-            reseller: reseller,
-            reseller_contact: reseller_contact,
-            reseller_phone_email: reseller_phone_email,
-            enduser_name: enduser_name,
-            enduser_contact: enduser_contact,
-            enduser_email: enduser_email,
-            enduser_location: enduser_location,
-
-            Act_date: Act_date,
-            Activity_type: Activity_type,
-            Program: Program,
-            Product_line: Product_line,
-            Time_expected1: Time_expected1,
-            Time_reported1: Time_reported1,
-            Time_exited1: Time_exited1,
-            engineer_name: engineer_name,
-            Venue: Venue,
-            Send_copy_to: Send_copy_to,
-
-            formData:formData,
-
-            customer_req:customer_req,
-            Activity_Done:Activity_Done,
-            Agreements:Agreements,
-
-            ActionPlanRecommendation:ActionPlanRecommendation,
+                report: report,
+                status: status,
+                projname: projname,
+                projtype: projtype,
+                reference_num: reference_num,
+        
+                act_details: act_details,
+                act_details_req: act_details_req,
+                product_engr: product_engr,
+                copy_to:copy_to,
+                date_filed: date_filed,
+                act_details_activity: act_details_activity,
+                date_needed: date_needed,
+                special_instr: special_instr,
+        
+                reseller: reseller,
+                reseller_contact: reseller_contact,
+                reseller_phone_email: reseller_phone_email,
+                enduser_name: enduser_name,
+                enduser_contact: enduser_contact,
+                enduser_email: enduser_email,
+                enduser_location: enduser_location,
+        
+                Act_date: Act_date,
+                Activity_type: Activity_type,
+                Program: Program,
+                Product_line: Product_line,
+                Time_expected1: Time_expected1,
+                Time_reported1: Time_reported1,
+                Time_exited1: Time_exited1,
+                engineer_name: engineer_name,
+                Venue: Venue,
+                Send_copy_to: Send_copy_to,
+        
+                formData:formData,
+        
+                customer_req:customer_req,
+                Activity_Done:Activity_Done,
+                Agreements:Agreements,
+        
+                ActionPlanRecommendation:ActionPlanRecommendation,
+        
             },
             success: function (response) {
                 console.log('Response from server:', response);
@@ -542,7 +542,7 @@ $(document).ready(function () {
 
                         // Make the second AJAX request
                         $.ajax({
-                            url: '/tab-activity/index/getImage',
+                            url: '/tab-activity/index/editImage',
                             dataType: 'text', // what to expect back from the PHP script, if anything
                             cache: false,
                             contentType: false,
@@ -565,7 +565,7 @@ $(document).ready(function () {
                                 console.error('Error:', error);
                                 // Hide loading overlay and enable screen
                                 $("#loading-overlay").hide();
-                                alert("Error saving file.");
+                                alert("Error1 saving file.");
                                
                             
                             }
@@ -583,22 +583,269 @@ $(document).ready(function () {
                 } else {
                     // Hide loading overlay and enable screen
                     $("#loading-overlay").hide();
-                    alert("Error saving data.");
+                    alert("Data saved successfully!");
                
-                 
-                
                 }
             },
             error: function (xhr, status, error) {
                 console.error('Error:', error);
                 // Hide loading overlay and enable screen
                 $("#loading-overlay").hide();
-                alert("Error saving data.");
+                alert("Error3 saving data.");
                 
             }
         });
     });
 });
+
+
+
+$(document).ready(function () {
+
+    $("#saveCloneButton").off("click").on("click", function() {
+
+    $("#loading-overlay").show();
+
+    /// Report Details 
+    ///////////////////// 1st phase  Header //////////////////////////
+    var report = $('#reportDropdown1').val();
+    var status = $('#statusDropdown1').val();
+    var projtype = $('#projtype_button1').val();
+    var projname = $('#myDropdown1  option:selected').text().trim();
+    var reference_num = $('#reference_no .reference_no').text();
+
+    ///////////////////// 2nd phase Activity Details //////////////////////////
+    var act_details = $('#Activity_details').val();
+    var act_details_req = $('#act_details_requester').val();
+    var product_engr = $('#engineers_modal option:selected')
+        .map(function () {
+            return $(this).text().trim();
+        })
+        .get()
+        .join(', ');
+    console.log("Product Engineer:", product_engr)
+    var date_filed = $('#Date_Filed').val();
+    var act_details_activity = $('#act_details_activity').val();
+    // var copy_to = $('#Copy_to').val();
+
+    var copy_to = $('#Copy_to option:selected')
+    .map(function () {
+        return $(this).text().trim();
+    })
+    .get()
+    .join(', ');
+     console.log("Copy To:", copy_to)
+
+    var date_needed = $('#Date_Needed').val();
+    var special_instr = $('#special_instruction').val();
+
+    ///////////////////// 3rd phase Contract Details//////////////////////////
+
+    var reseller = $('#Reseller').val();
+    var reseller_contact = $('#reseller_contact_info').val();
+    var reseller_phone_email = $('#reseller_phone_email').val();
+    var enduser_name = $('#end_user_name').val();
+    var enduser_contact = $('#end_user_contact').val();
+    var enduser_email = $('#end_user_email').val();
+    var enduser_location = $('#end_user_loc').val();
+
+    ///////////////////// 4th phase Activity Summary Report //////////////////////////
+
+    var Act_date = $('#act_date').val();
+    var Activity_type = $('#Activity_Type').val();
+    var Program = $('#program').val();
+
+    // Assuming Product_line is an array
+    var Product_line = $('#product_line').val();
+
+    // Trim each element in the array
+    for (var i = 0; i < Product_line.length; i++) {
+        Product_line[i] = Product_line[i].trim();
+    }
+   
+    var Time_expected1 = $('#time_expected1').val();
+    var Time_reported1 = $('#time_reported1').val();
+    var Time_exited1 = $('#time_exited1').val();
+
+    var engineer_name = $('#engineers_modal_two').val();
+
+    var Venue = $('#venue').val();
+    var Send_copy_to = $('#sendcopyto').val();
+
+    var formData = [];
+    $(".participantposition").each(function() {
+        var participant = $(this).find(".participant").val();
+        var position = $(this).find(".position").val();
+        if (participant !== undefined && position !== undefined && participant !== "" && position !== "") {
+        formData.push({ participant: participant, position: position });
+        }
+    });        
+    
+    console.log("Data:", formData);
+
+    ///////////////////// 5th phase Activity Summary Report //////////////////////////
+
+    var customer_req = $('#customerReqfield').val();
+    var Activity_Done = $('#activity_donefield').val();
+    var Agreements = $('#Agreementsfield').val();
+
+    console.log("Customer:", customer_req);
+    console.log("Activity Done:", Activity_Done);
+    console.log("Agreements:", Agreements);
+
+    ///////////////////// 6th phase Activity Summary Report //////////////////////////
+
+    var ActionPlanRecommendation = [];
+    $(".actionplan").each(function() {
+        var plantarget = $(this).find(".PlanTarget").val();
+        var details = $(this).find(".Details").val();
+        var planowner = $(this).find(".PlanOwner").val();
+        if (plantarget !== undefined && details !== undefined && planowner !== undefined
+           && plantarget !== "" && details !== "" && planowner !== "") {
+            ActionPlanRecommendation.push({ plantarget: plantarget, details: details, planowner: planowner });
+        }
+    });        
+    
+    console.log("Data:", ActionPlanRecommendation);
+
+    console.log("Time Reported:", Time_reported1);
+    console.log("Time Expected:", Time_expected1);
+    console.log("Time Exited:", Time_exited1);
+
+
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+
+    // Make the first AJAX request
+    $.ajax({
+        type: 'POST',
+        url: '/tab-activity/index/saveclonedata',
+        data: {
+        report: report,
+        status: status,
+        projname: projname,
+        projtype: projtype,
+        reference_num: reference_num,
+
+        act_details: act_details,
+        act_details_req: act_details_req,
+        product_engr: product_engr,
+        copy_to:copy_to,
+        date_filed: date_filed,
+        act_details_activity: act_details_activity,
+        date_needed: date_needed,
+        special_instr: special_instr,
+
+        reseller: reseller,
+        reseller_contact: reseller_contact,
+        reseller_phone_email: reseller_phone_email,
+        enduser_name: enduser_name,
+        enduser_contact: enduser_contact,
+        enduser_email: enduser_email,
+        enduser_location: enduser_location,
+
+        Act_date: Act_date,
+        Activity_type: Activity_type,
+        Program: Program,
+        Product_line: Product_line,
+        Time_expected1: Time_expected1,
+        Time_reported1: Time_reported1,
+        Time_exited1: Time_exited1,
+        engineer_name: engineer_name,
+        Venue: Venue,
+        Send_copy_to: Send_copy_to,
+
+        formData:formData,
+
+        customer_req:customer_req,
+        Activity_Done:Activity_Done,
+        Agreements:Agreements,
+
+        ActionPlanRecommendation:ActionPlanRecommendation,
+        },
+        success: function (response) {
+            console.log('Response from server:', response);
+            if (response.ar_id) {
+                console.log('Generated ar_id:', response.ar_id);
+
+                // Check if a file has been uploaded
+                var file_data = $('#upload_file').prop('files')[0];
+                if (file_data) {
+                    var form_data = new FormData();
+                    form_data.append('file', file_data);
+                    form_data.append('ar_id', response.ar_id); // Append ar_id to FormData
+
+                    // Log FormData entries
+                    form_data.forEach(function (value, key) {
+                        console.log(key, value);
+                    });
+
+                    // Log the file_data directly
+                    console.log("File Data:", form_data.get('file'));
+
+                    // Make the second AJAX request
+                    $.ajax({
+                        url: '/tab-activity/index/getImage',
+                        dataType: 'text', // what to expect back from the PHP script, if anything
+                        cache: false,
+                        contentType: false,
+                        processData: false,
+                        data: form_data,
+                        type: 'post',
+                        success: function (output) {
+                            console.log('Response from server:', output);
+                            // Hide loading overlay and enable screen
+                            $("#loading-overlay").hide();
+                            alert("Data saved successfully!");
+                            // Close the modal
+                            $('#exampleModal').modal('hide');
+                            // Refresh the page
+                            location.reload();
+                     
+                           
+                        },
+                        error: function (xhr, status, error) {
+                            console.error('Error:', error);
+                            // Hide loading overlay and enable screen
+                            $("#loading-overlay").hide();
+                            alert("Error saving file.");
+                           
+                        
+                        }
+                    });
+                } else {
+                    console.log('No file uploaded.');
+                    // Hide loading overlay and enable screen
+                    $("#loading-overlay").hide();
+                    alert("Data saved successfully!");
+                    $('#exampleModal').modal('hide');
+                    location.reload();
+            
+                   
+                }
+            } else {
+                // Hide loading overlay and enable screen
+                $("#loading-overlay").hide();
+                alert("Error saving data.");
+           
+             
+            
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error('Error:', error);
+            // Hide loading overlay and enable screen
+            $("#loading-overlay").hide();
+            alert("Error saving data.");
+            
+        }
+    });
+});
+});
+
 
 
 
