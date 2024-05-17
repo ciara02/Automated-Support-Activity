@@ -185,7 +185,6 @@ class ActivityController extends Controller
             ->pluck('key_time');
 
         return response()->json(['data' => $get_time]);
-		
     }
 
     public function print(Request $request)
@@ -359,14 +358,13 @@ class ActivityController extends Controller
 
         $engineerNames = $getProdEngr->pluck('prodEngr_name')->toArray();
 
- 
+
         $engineerString = implode(',', $engineerNames);
 
         return response()->json($engineerString);
-    
     }
-    
-    
+
+
     //////////// Get Copy To Engineer Only /////////////////////////
 
     public function CopyToEngineer(Request $request)
@@ -382,7 +380,6 @@ class ActivityController extends Controller
         $copyengineerString = implode(',', $getCopyToEngineer);
 
         return response()->json($copyengineerString);
-    
     }
     //////////// Get ProductLine /////////////////////////
 
@@ -397,11 +394,10 @@ class ActivityController extends Controller
 
         $getProdline = $getProdline->pluck('ProductLine')->toArray();
 
- 
+
         $productlineString = implode(',', $getProdline);
 
         return response()->json($productlineString);
-    
     }
 
 
@@ -448,7 +444,7 @@ class ActivityController extends Controller
         return response()->json($ActionPlanRecommendation);
     }
 
-    //////////// Activity Report Get Time Expected Participant/Position Modal /////////////////////////
+    //////////// Activity Report  Participant/Position Modal /////////////////////////
     public function getSummaryReport(Request $request)
     {
         $refNo = $request->refNo;
@@ -461,7 +457,7 @@ class ActivityController extends Controller
         // return response()->json(['time_expected' => $getSummaryReport->key_time ?? '', 'Participant' => $getSummaryReport->participant ?? '' , 'Position' => $getSummaryReport->position ?? '' ]);
     }
 
-
+    //////////// Activity Report Get Get Time Expected ////////////////////////////////
     public function getSummaryReport_time(Request $request)
     {
         $refNo = $request->refNo;
@@ -472,6 +468,30 @@ class ActivityController extends Controller
 
         return response()->json(['time_expected' => $getSummaryReport->key_time ?? '']);
     }
+
+
+    //////////// Activity Report Get Get Time Expected ////////////////////////////////
+    // public function getFile(Request $request)
+    // {
+    //     $refNo = $request->refNo;
+    //     $getfile = tbl_activityReport::leftjoin('tbl_attachments', 'tbl_activityReport.ar_id', '=', 'tbl_attachments.att_ar_id')
+    //         ->select('att_name')
+    //         ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+    //         ->first();
+
+    //     return response()->json(['retrieve_file' => $getfile->att_name ?? '']);
+    // }
+
+    public function getFile(Request $request)
+    {
+        $refNo = $request->refNo;
+        $getfile = tbl_activityReport::leftjoin('tbl_attachments', 'tbl_activityReport.ar_id', '=', 'tbl_attachments.att_ar_id')
+            ->select('att_name')
+            ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+            ->first();
+            return response()->json(['retrieve_file' => $getfile->att_name ?? '']);
+    }
+
 
     //////////// Activity Report Activity Type Dynamic Dropdown /////////////////////////
 
@@ -892,7 +912,7 @@ class ActivityController extends Controller
 
             // dd($request->all());
             $tbl_activityCreate->save();
- 
+
             // Retrieve the uploaded file
             $file = $request->file('image');
 

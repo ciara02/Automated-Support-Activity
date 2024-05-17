@@ -72,8 +72,13 @@ Route::get('/tab-activity/index/getProdEngr', [ActivityController::class, 'GetPr
 Route::get('/tab-activity/index/getCopyToEngr', [ActivityController::class, 'CopyToEngineer']);
 //Activity Report Product Line
 Route::get('/tab-activity/index/getProdline', [ActivityController::class, 'GetProductline']);
+
+Route::get('/tab-activity/index/getFile', [ActivityController::class, 'getFile']);
+
+
 // Activity Report Save Image
 Route::post('/tab-activity/index/getImage', [EditandCloneController::class, 'GetImage']);
+
 Route::post('/tab-activity/index/editImage', [EditandCloneController::class, 'editImage']);
 
 
