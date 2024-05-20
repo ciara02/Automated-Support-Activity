@@ -9,15 +9,14 @@
             </div>
 
             <div class="Reports">
-                <p class="report" id="report_category"><b>Original Report Details</b></span></p>
-                <p class="report" id="report_category">Report: <span class="report" name = "report"></span></p>
-                <p class="status" id="report_status">Status: <span class="status" name = "status"></span></p>
-                <p class="proj_name" id="project">Project Name: <span class="proj_name" name = "project_name"></span>
+                <p class="report hidden" id="report_category"><b>Original Report Details</b></span></p>
+                <p class="report hidden" id="report_category">Report: <span class="report" name = "report"></span></p>
+                <p class="status hidden" id="report_status">Status: <span class="status" name = "status"></span></p>
+                <p class="proj_name hidden" id="project">Project Name: <span class="proj_name" name = "project_name"></span>
                 </p>
-                <p class="proj_type" id="project_type">Project Type: <span class="proj_type"
+                <p class="proj_type hidden" id="project_type">Project Type: <span class="proj_type"
                         name = "project_type"></span></p>
-                <p class="reference_no" id="reference_no">Reference No: <span class="reference_no"
-                        name = "reference_number"></span></p>
+               
             </div>
 
             <div class="modal-header">
@@ -85,6 +84,11 @@
 
                     </div>
                 </div>
+            </div>
+
+            <div class="Reports">
+                <p class="reference_no" id="reference_no">Reference No: <span class="reference_no"
+                    name = "reference_number"></span></p>
             </div>
 
             <div class="modal-body">
@@ -219,8 +223,8 @@
                         <div class="row">
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="act_date" class="form-label">Activity Date:</label>
-                                <input type="text" class="form-control" id="act_date" value=""
-                                    name="activity_date" readonly required>
+                                <input type="date" class="form-control" id="act_date" value=""
+                                    name="activity_date" required>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
@@ -377,6 +381,7 @@
 
               
                 {{-- /////////////////////// File Viewing /////////////////////////// --}}
+                <p class="text" style="color: rgb(0, 0, 0);">Attachments:</p>
                 <div id="fileDisplay" class="mt-3"></div>
 
 
