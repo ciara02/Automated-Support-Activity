@@ -182,7 +182,7 @@
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
-                                <label for="reseller_phone_email" class="form-label">Resellers Phone/Email:</label>
+                                <label for="reseller_phone_email" class="form-label">Resellers Email:</label>
                                 <input type="text" class="form-control" id="reseller_phone_email" value=""
                                     required>
                             </div>

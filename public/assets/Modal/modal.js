@@ -837,231 +837,6 @@ $(document).ready(function () {
         });
     });
 });
-// function validateFormData() {
-//     var report = $('#reportDropdown1').val();
-//     var status = $('#statusDropdown1').val();
-
-//     var Product_line = $('#product_line').val();
-//     for (var i = 0; i < Product_line.length; i++) {
-//         Product_line[i] = Product_line[i].trim();
-//     }
-
-//     var requiredFields = [];
-
-//     // Add conditional validation based on report and status values
-//     if (report === "Support Request" && status === "Pending") {
-//         requiredFields.push(
-//             ////////////////////// Activity Details ///////////////////////////////
-//             { value: $('#act_details_requester').val(), name: 'Activity Details Requester' },
-//             { value: $('#engineers_modal option:selected').val(), name: 'Product Engineers Only' },
-//             { value: $('#Date_Filed').val(), name: 'Date Filed' },
-//             { value: $('#act_details_activity').val(), name: 'Activity Details' },
-//             { value: $('#Copy_to option:selected').val(), name: 'Copy To' },
-//             { value: $('#Date_Needed').val(), name: 'Date Needed' },
-//             { value: $('#special_instruction').val(), name: 'Special Instruction' },
-//             { value: $('#Ref_No').val(), name: 'Reference Number' },
-//             // { value: $('#Activity_details').val(), name: 'Activity Details' },
-
-//             ////////////////////// Contract Details ///////////////////////////////
-//             { value: $('#Reseller').val(), name: 'Reseller' },
-//             { value: $('#reseller_contact_info').val(), name: 'Reseller Contact' },
-//             { value: $('#reseller_phone_email').val(), name: 'Reseller Phone/Email' },
-//             { value: $('#end_user_name').val(), name: 'End User Name' },
-//             { value: $('#end_user_contact').val(), name: 'End User Contact' },
-//             { value: $('#end_user_email').val(), name: 'End User Email' },
-//             { value: $('#end_user_loc').val(), name: 'End User Location' },
-//         );
-//     }
-
-//     if (report === "Support Request" && (status === "Cancelled" || status === "Activity Report being created" || status === "Completed")) {
-//         requiredFields.push(
-
-//             ////////////////////// Activity Details ///////////////////////////////
-//             { value: $('#act_details_requester').val(), name: 'Activity Details Requester' },
-//             { value: $('#engineers_modal option:selected').val(), name: 'Product Engineers Only' },
-//             { value: $('#Date_Filed').val(), name: 'Date Filed' },
-//             { value: $('#act_details_activity').val(), name: 'Activity Details' },
-//             { value: $('#Copy_to option:selected').val(), name: 'Copy To' },
-//             { value: $('#Date_Needed').val(), name: 'Date Needed' },
-//             { value: $('#special_instruction').val(), name: 'Special Instruction' },
-//             { value: $('#Ref_No').val(), name: 'Reference Number' },
-//             // { value: $('#Activity_details').val(), name: 'Activity Details' },
-
-//             ////////////////////// Contract Details ///////////////////////////////
-//             { value: $('#Reseller').val(), name: 'Reseller' },
-//             { value: $('#reseller_contact_info').val(), name: 'Reseller Contact' },
-//             { value: $('#reseller_phone_email').val(), name: 'Reseller Phone/Email' },
-//             { value: $('#end_user_name').val(), name: 'End User Name' },
-//             { value: $('#end_user_contact').val(), name: 'End User Contact' },
-//             { value: $('#end_user_email').val(), name: 'End User Email' },
-//             { value: $('#end_user_loc').val(), name: 'End User Location' },
-
-//             ////////////////////// Activity Summary Report ///////////////////////////////
-//             { value: $('#act_date').val(), name: 'Activity Date' },
-//             { value: $('#Activity_Type').val(), name: 'Activity Type' },
-//             { value: $('#program').val(), name: 'Program' },
-//             { value: Product_line.join(', '), name: 'Product Line' },
-//             { value: $('#time_expected1').val(), name: 'Time Expected' },
-//             { value: $('#time_reported1').val(), name: 'Time Reported' },
-//             { value: $('#time_exited1').val(), name: 'Time Exited' },
-//             { value: $('#engineers_modal_two option:selected').val(), name: 'Engineers' },
-//             { value: $('#venue').val(), name: 'Venue' },
-//             { value: $('#sendcopyto').val(), name: 'Send Copy To' },
-
-//             ////////////////// Customer, Activity Done, Agreements //////////////////////
-
-//             { value: $('#customerReqfield').val(), name: 'Customer Request' },
-//             { value: $('#activity_donefield').val(), name: 'Activity Done' },
-//             { value: $('#Agreementsfield').val(), name: 'Agreements' },
-//         );
-       
-//     }
-
-
-//     if ((report === 'iSupport Services' || report === 'Client Calls' || report === 'Partner Enablement/Recruitment' || report === 'Supporting Activity') && status === 'Pending') {
-//         requiredFields.push(
-//                  /////// Activity Details /////////////////////////////////////////////
-//                 { value: $('#Activity_details').val(), name: 'Activity Details' },
-
-//                 ////////////////////// Contract Details ///////////////////////////////
-//                 { value: $('#Reseller').val(), name: 'Reseller' },
-//                 { value: $('#reseller_contact_info').val(), name: 'Reseller Contact' },
-//                 { value: $('#reseller_phone_email').val(), name: 'Reseller Phone/Email' },
-//                 { value: $('#end_user_name').val(), name: 'End User Name' },
-//                 { value: $('#end_user_contact').val(), name: 'End User Contact' },
-//                 { value: $('#end_user_email').val(), name: 'End User Email' },
-//                 { value: $('#end_user_loc').val(), name: 'End User Location' },
-
-//                 ////////////////////// Activity Summary Report ///////////////////////////////
-//                  { value: $('#act_date').val(), name: 'Activity Date' },
-//                  { value: $('#Activity_Type').val(), name: 'Activity Type' },
-//                  { value: $('#program').val(), name: 'Program' },
-//                  { value: Product_line.join(', '), name: 'Product Line' },
-//                  { value: $('#time_expected1').val(), name: 'Time Expected' },
-//                  { value: $('#time_reported1').val(), name: 'Time Reported' },
-//                  { value: $('#time_exited1').val(), name: 'Time Exited' },
-//                  { value: $('#engineers_modal_two option:selected').val(), name: 'Engineers' },
-//                  { value: $('#venue').val(), name: 'Venue' },
-//                  { value: $('#sendcopyto').val(), name: 'Send Copy To' },
-//         );
-//     }
-
-//     if ((report === 'iSupport Services' || report === 'Client Calls' || report === 'Partner Enablement/Recruitment' || report === 'Supporting Activity') && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
-//         requiredFields.push(
-//                 /////// Activity Details /////////////////////////////////////////////
-//                 { value: $('#Activity_details').val(), name: 'Activity Details' },
-
-//                 ////////////////////// Contract Details ///////////////////////////////
-//                 { value: $('#Reseller').val(), name: 'Reseller' },
-//                 { value: $('#reseller_contact_info').val(), name: 'Reseller Contact' },
-//                 { value: $('#reseller_phone_email').val(), name: 'Reseller Phone/Email' },
-//                 { value: $('#end_user_name').val(), name: 'End User Name' },
-//                 { value: $('#end_user_contact').val(), name: 'End User Contact' },
-//                 { value: $('#end_user_email').val(), name: 'End User Email' },
-//                 { value: $('#end_user_loc').val(), name: 'End User Location' },
-
-//                 ////////////////////// Activity Summary Report ///////////////////////////////
-//                  { value: $('#act_date').val(), name: 'Activity Date' },
-//                  { value: $('#Activity_Type').val(), name: 'Activity Type' },
-//                  { value: $('#program').val(), name: 'Program' },
-//                  { value: Product_line.join(', '), name: 'Product Line' },
-//                  { value: $('#time_expected1').val(), name: 'Time Expected' },
-//                  { value: $('#time_reported1').val(), name: 'Time Reported' },
-//                  { value: $('#time_exited1').val(), name: 'Time Exited' },
-//                  { value: $('#engineers_modal_two option:selected').val(), name: 'Engineers' },
-//                  { value: $('#venue').val(), name: 'Venue' },
-//                  { value: $('#sendcopyto').val(), name: 'Send Copy To' },
-
-//                 ////////////////// Customer, Activity Done, Agreements //////////////////////
-//                  { value: $('#customerReqfield').val(), name: 'Customer Request' },
-//                  { value: $('#activity_donefield').val(), name: 'Activity Done' },
-//                  { value: $('#Agreementsfield').val(), name: 'Agreements' },
-//         );
-//     }
-
-//     if (report === 'Internal Enablement' && status === 'Pending') {
-//         requiredFields.push( 
-
-//             /////// Activity Details /////////////////////////////////////////////
-//             { value: $('#Activity_details').val(), name: 'Activity Details' },
-
-//              ////////////////////// Activity Summary Report ///////////////////////////////
-//              { value: $('#act_date').val(), name: 'Activity Date' },
-//              { value: $('#Activity_Type').val(), name: 'Activity Type' },
-//              { value: $('#program').val(), name: 'Program' },
-//              { value: Product_line.join(', '), name: 'Product Line' },
-//              { value: $('#time_expected1').val(), name: 'Time Expected' },
-//              { value: $('#time_reported1').val(), name: 'Time Reported' },
-//              { value: $('#time_exited1').val(), name: 'Time Exited' },
-//              { value: $('#engineers_modal_two option:selected').val(), name: 'Engineers' },
-//              { value: $('#venue').val(), name: 'Venue' },
-//              { value: $('#sendcopyto').val(), name: 'Send Copy To' },
-//         );
-//     }
-
-//     if (report === 'Internal Enablement' && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
-//         requiredFields.push( 
-//             /////// Activity Details /////////////////////////////////////////////
-//             { value: $('#Activity_details').val(), name: 'Activity Details' },
-
-//              ////////////////////// Activity Summary Report ///////////////////////////////
-//              { value: $('#act_date').val(), name: 'Activity Date' },
-//              { value: $('#Activity_Type').val(), name: 'Activity Type' },
-//              { value: $('#program').val(), name: 'Program' },
-//              { value: Product_line.join(', '), name: 'Product Line' },
-//              { value: $('#time_expected1').val(), name: 'Time Expected' },
-//              { value: $('#time_reported1').val(), name: 'Time Reported' },
-//              { value: $('#time_exited1').val(), name: 'Time Exited' },
-//              { value: $('#engineers_modal_two option:selected').val(), name: 'Engineers' },
-//              { value: $('#venue').val(), name: 'Venue' },
-//              { value: $('#sendcopyto').val(), name: 'Send Copy To' },
-
-//                  ////////////////// Customer, Activity Done, Agreements //////////////////////
-
-//             { value: $('#customerReqfield').val(), name: 'Customer Request' },
-//             { value: $('#activity_donefield').val(), name: 'Activity Done' },
-//             { value: $('#Agreementsfield').val(), name: 'Agreements' },
-
-//         );
-//     }
-//         ///////////////////////////// Skills Development //////////////////////////
-//         if ((report === 'Skills Development' || report === 'Others') && (status === 'Pending' || status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
-//             requiredFields.push( 
-
-//             /////// Activity Details /////////////////////////////////////////////
-//             { value: $('#Activity_details').val(), name: 'Activity Details' },
-
-//              ////////////////////// Activity Summary Report ///////////////////////////////
-//              { value: $('#act_date').val(), name: 'Activity Date' },
-//              { value: $('#Activity_Type').val(), name: 'Activity Type' },
-//              { value: $('#program').val(), name: 'Program' },
-//              { value: Product_line.join(', '), name: 'Product Line' },
-//              { value: $('#time_expected1').val(), name: 'Time Expected' },
-//              { value: $('#time_reported1').val(), name: 'Time Reported' },
-//              { value: $('#time_exited1').val(), name: 'Time Exited' },
-//              { value: $('#engineers_modal_two option:selected').val(), name: 'Engineers' },
-//              { value: $('#venue').val(), name: 'Venue' },
-//              { value: $('#sendcopyto').val(), name: 'Send Copy To' },
-//             ); 
-//         }
-
-
-//     // Add other fields that are always required
-//     requiredFields.push(
-//         { value: $('#reportDropdown1').val(), name: 'Report' },
-//         { value: $('#statusDropdown1').val(), name: 'Status' },
-
-//     );
-
-//     for (var i = 0; i < requiredFields.length; i++) {
-//         var field = requiredFields[i];
-//         if (field.value === undefined || field.value === "") {
-//             alert(field.name + " is required.");
-//             return false;
-//         }
-//     }
-//     return true;
-// }
 
 function validateFormData() {
     var report = $('#reportDropdown1').val();
@@ -1074,8 +849,10 @@ function validateFormData() {
 
     var requiredFields = [];
 
+
     // Reset all fields to remove previous error class
     $('input, select, textarea').removeClass('error');
+    $('.select2-selection').removeClass('error');
 
     // Add conditional validation based on report and status values
     if (report === "Support Request" && status === "Pending") {
@@ -1092,7 +869,7 @@ function validateFormData() {
             ////////////////////// Contract Details ///////////////////////////////
             { element: $('#Reseller'), name: 'Reseller' },
             { element: $('#reseller_contact_info'), name: 'Reseller Contact' },
-            { element: $('#reseller_phone_email'), name: 'Reseller Phone/Email' },
+            { element: $('#reseller_phone_email'), name: 'Reseller Email' },
             { element: $('#end_user_name'), name: 'End User Name' },
             { element: $('#end_user_contact'), name: 'End User Contact' },
             { element: $('#end_user_email'), name: 'End User Email' },
@@ -1114,7 +891,7 @@ function validateFormData() {
             ////////////////////// Contract Details ///////////////////////////////
             { element: $('#Reseller'), name: 'Reseller' },
             { element: $('#reseller_contact_info'), name: 'Reseller Contact' },
-            { element: $('#reseller_phone_email'), name: 'Reseller Phone/Email' },
+            { element: $('#reseller_phone_email'), name: 'Reseller Email' },
             { element: $('#end_user_name'), name: 'End User Name' },
             { element: $('#end_user_contact'), name: 'End User Contact' },
             { element: $('#end_user_email'), name: 'End User Email' },
@@ -1124,9 +901,9 @@ function validateFormData() {
             { element: $('#Activity_Type'), name: 'Activity Type' },
             { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            { element: $('#time_expected1'), name: 'Time Expected' },
-            { element: $('#time_reported1'), name: 'Time Reported' },
-            { element: $('#time_exited1'), name: 'Time Exited' },
+            { element: $('#time_expected1'), name: 'Time Expected From Client' },
+            { element: $('#time_reported1'), name: 'Time Reported From Client' },
+            { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
             { element: $('#sendcopyto'), name: 'Send Copy To' },
@@ -1137,11 +914,11 @@ function validateFormData() {
         );
     }
 
-    if ((report === 'iSupport Services' || report === 'Client Calls' || report === 'Partner Enablement/Recruitment' || report === 'Supporting Activity') && status === 'Pending') {
+    if ((report === 'iSupport Services') && status === 'Pending') {
         requiredFields.push(
 
             ////////////////////// Project Details ////////////////////////////////
-      
+
             { element: $('#projtype_button1'), name: 'Project Type' },
             { element: $('#myDropdown1  option:selected'), name: 'Project Name' },
 
@@ -1150,7 +927,7 @@ function validateFormData() {
             ////////////////////// Contract Details ///////////////////////////////
             { element: $('#Reseller'), name: 'Reseller' },
             { element: $('#reseller_contact_info'), name: 'Reseller Contact' },
-            { element: $('#reseller_phone_email'), name: 'Reseller Phone/Email' },
+            { element: $('#reseller_phone_email'), name: 'Reseller Email' },
             { element: $('#end_user_name'), name: 'End User Name' },
             { element: $('#end_user_contact'), name: 'End User Contact' },
             { element: $('#end_user_email'), name: 'End User Email' },
@@ -1160,28 +937,24 @@ function validateFormData() {
             { element: $('#Activity_Type'), name: 'Activity Type' },
             { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            { element: $('#time_expected1'), name: 'Time Expected' },
-            { element: $('#time_reported1'), name: 'Time Reported' },
-            { element: $('#time_exited1'), name: 'Time Exited' },
+            { element: $('#time_expected1'), name: 'Time Expected From Client' },
+            { element: $('#time_reported1'), name: 'Time Reported From Client' },
+            { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
             { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
     }
 
-    if ((report === 'iSupport Services' || report === 'Client Calls' || report === 'Partner Enablement/Recruitment' || report === 'Supporting Activity') && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
+    if ((report === 'Client Calls' || report === 'Partner Enablement/Recruitment' || report === 'Supporting Activity') && status === 'Pending') {
         requiredFields.push(
-            ////////////////////// Project Details ////////////////////////////////
-      
-            { element: $('#projtype_button1'), name: 'Project Type' },
-            { element: $('#myDropdown1  option:selected'), name: 'Project Name' },
 
             ////////////////////// Activity Details ///////////////////////////////
             { element: $('#Activity_details'), name: 'Activity Details' },
             ////////////////////// Contract Details ///////////////////////////////
             { element: $('#Reseller'), name: 'Reseller' },
             { element: $('#reseller_contact_info'), name: 'Reseller Contact' },
-            { element: $('#reseller_phone_email'), name: 'Reseller Phone/Email' },
+            { element: $('#reseller_phone_email'), name: 'Reseller Email' },
             { element: $('#end_user_name'), name: 'End User Name' },
             { element: $('#end_user_contact'), name: 'End User Contact' },
             { element: $('#end_user_email'), name: 'End User Email' },
@@ -1191,9 +964,71 @@ function validateFormData() {
             { element: $('#Activity_Type'), name: 'Activity Type' },
             { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            { element: $('#time_expected1'), name: 'Time Expected' },
-            { element: $('#time_reported1'), name: 'Time Reported' },
-            { element: $('#time_exited1'), name: 'Time Exited' },
+            { element: $('#time_expected1'), name: 'Time Expected From Client' },
+            { element: $('#time_reported1'), name: 'Time Reported From Client' },
+            { element: $('#time_exited1'), name: 'Time Exited From Client' },
+            { element: $('#engineers_modal_two'), name: 'Engineers' },
+            { element: $('#venue'), name: 'Venue' },
+            { element: $('#sendcopyto'), name: 'Send Copy To' }
+        );
+    }
+
+    if (report === 'iSupport Services' && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
+        requiredFields.push(
+            ////////////////////// Project Details ////////////////////////////////
+
+            { element: $('#projtype_button1'), name: 'Project Type' },
+            { element: $('#myDropdown1  option:selected'), name: 'Project Name' },
+
+            ////////////////////// Activity Details ///////////////////////////////
+            { element: $('#Activity_details'), name: 'Activity Details' },
+            ////////////////////// Contract Details ///////////////////////////////
+            { element: $('#Reseller'), name: 'Reseller' },
+            { element: $('#reseller_contact_info'), name: 'Reseller Contact' },
+            { element: $('#reseller_phone_email'), name: 'Reseller Email' },
+            { element: $('#end_user_name'), name: 'End User Name' },
+            { element: $('#end_user_contact'), name: 'End User Contact' },
+            { element: $('#end_user_email'), name: 'End User Email' },
+            { element: $('#end_user_loc'), name: 'End User Location' },
+            ////////////////////// Activity Summary Report ///////////////////////////////
+            { element: $('#act_date'), name: 'Activity Date' },
+            { element: $('#Activity_Type'), name: 'Activity Type' },
+            { element: $('#program'), name: 'Program' },
+            { element: $('#product_line'), name: 'Product Line' },
+            { element: $('#time_expected1'), name: 'Time Expected From Client' },
+            { element: $('#time_reported1'), name: 'Time Reported From Client' },
+            { element: $('#time_exited1'), name: 'Time Exited From Client' },
+            { element: $('#engineers_modal_two'), name: 'Engineers' },
+            { element: $('#venue'), name: 'Venue' },
+            { element: $('#sendcopyto'), name: 'Send Copy To' },
+            ////////////////// Customer, Activity Done, Agreements //////////////////////
+            { element: $('#customerReqfield'), name: 'Customer Request' },
+            { element: $('#activity_donefield'), name: 'Activity Done' },
+            { element: $('#Agreementsfield'), name: 'Agreements' }
+        );
+    }
+
+    if ((report === 'Client Calls' || report === 'Partner Enablement/Recruitment' || report === 'Supporting Activity') && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
+        requiredFields.push(
+
+            ////////////////////// Activity Details ///////////////////////////////
+            { element: $('#Activity_details'), name: 'Activity Details' },
+            ////////////////////// Contract Details ///////////////////////////////
+            { element: $('#Reseller'), name: 'Reseller' },
+            { element: $('#reseller_contact_info'), name: 'Reseller Contact' },
+            { element: $('#reseller_phone_email'), name: 'Reseller Email' },
+            { element: $('#end_user_name'), name: 'End User Name' },
+            { element: $('#end_user_contact'), name: 'End User Contact' },
+            { element: $('#end_user_email'), name: 'End User Email' },
+            { element: $('#end_user_loc'), name: 'End User Location' },
+            ////////////////////// Activity Summary Report ///////////////////////////////
+            { element: $('#act_date'), name: 'Activity Date' },
+            { element: $('#Activity_Type'), name: 'Activity Type' },
+            { element: $('#program'), name: 'Program' },
+            { element: $('#product_line'), name: 'Product Line' },
+            { element: $('#time_expected1'), name: 'Time Expected From Client' },
+            { element: $('#time_reported1'), name: 'Time Reported From Client' },
+            { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
             { element: $('#sendcopyto'), name: 'Send Copy To' },
@@ -1213,9 +1048,9 @@ function validateFormData() {
             { element: $('#Activity_Type'), name: 'Activity Type' },
             { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            { element: $('#time_expected1'), name: 'Time Expected' },
-            { element: $('#time_reported1'), name: 'Time Reported' },
-            { element: $('#time_exited1'), name: 'Time Exited' },
+            { element: $('#time_expected1'), name: 'Time Expected From Client' },
+            { element: $('#time_reported1'), name: 'Time Reported From Client' },
+            { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
             { element: $('#sendcopyto'), name: 'Send Copy To' }
@@ -1231,9 +1066,9 @@ function validateFormData() {
             { element: $('#Activity_Type'), name: 'Activity Type' },
             { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            { element: $('#time_expected1'), name: 'Time Expected' },
-            { element: $('#time_reported1'), name: 'Time Reported' },
-            { element: $('#time_exited1'), name: 'Time Exited' },
+            { element: $('#time_expected1'), name: 'Time Expected From Client' },
+            { element: $('#time_reported1'), name: 'Time Reported From Client' },
+            { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
             { element: $('#sendcopyto'), name: 'Send Copy To' },
@@ -1247,21 +1082,21 @@ function validateFormData() {
         requiredFields.push(
             ////////////////////// Activity Details ///////////////////////////////
             { element: $('#Activity_details'), name: 'Activity Details' },
-     
+
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
             { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            { element: $('#time_expected1'), name: 'Time Expected' },
-            { element: $('#time_reported1'), name: 'Time Reported' },
-            { element: $('#time_exited1'), name: 'Time Exited' },
+            { element: $('#time_expected1'), name: 'Time Expected From Client' },
+            { element: $('#time_reported1'), name: 'Time Reported From Client' },
+            { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
             { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
     }
-    
+
     // Add other fields that are always required
     requiredFields.push(
         { element: $('#reportDropdown1'), name: 'Report' },
@@ -1271,16 +1106,38 @@ function validateFormData() {
     for (var i = 0; i < requiredFields.length; i++) {
         var field = requiredFields[i];
         var value = field.element.val();
-        
+
+
         if (value === undefined || value === "" || (field.element.is("select") && !field.element.find("option:selected").val())) {
             alert(field.name + " is required.");
-            field.element.addClass('error'); // Add error class
+            if (field.element.hasClass('select2-hidden-accessible')) {
+                field.element.next('.select2-container').find('.select2-selection').addClass('error'); // Add error class to Select2
+            } else {
+                field.element.addClass('error'); // Add error class to regular elements
+            }
+
             return false;
         }
+
+        // Check if the field should only contain numbers
+        if ((field.name === 'Reseller Contact' || field.name === 'End User Contact') && !/^\d+$/.test(value)) {
+            alert(field.name + " should contain only numbers.");
+            field.element.addClass('error');
+            return false;
+        }
+
+        // Check if the field should only contain valid email addresses
+        if ((field.name === 'Reseller Email' || field.name === 'End User Email' || field.name === 'Send Copy To') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+            alert(field.name + " should contain a valid email address.");
+            field.element.addClass('error');
+            return false;
+        }
+
     }
-    
+
     return true;
 }
+
 
 
 
