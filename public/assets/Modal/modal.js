@@ -1119,12 +1119,20 @@ function validateFormData() {
             return false;
         }
 
-        // Check if the field should only contain numbers
-        if ((field.name === 'Reseller Contact' || field.name === 'End User Contact') && !/^\d+$/.test(value)) {
-            alert(field.name + " should contain only numbers.");
-            field.element.addClass('error');
-            return false;
+        if ((field.name === 'Reseller Contact' || field.name === 'End User Contact')) {
+            if (!/^\+?\d+$/.test(value)) { 
+                alert(field.name + " should contain only numbers or start with a '+' sign.");
+                field.element.addClass('error');
+                return false;
+            } 
+            
+            if (!/^\+?\d{0,12}$/.test(value)) { // Check if it has more than 12 digits after optional "+"
+                alert(field.name + " contains too many numbers.");
+                field.element.addClass('error');
+                return false;
+            }
         }
+
 
         // Check if the field should only contain valid email addresses
         if ((field.name === 'Reseller Email' || field.name === 'End User Email' || field.name === 'Send Copy To') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
