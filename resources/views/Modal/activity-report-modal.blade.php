@@ -365,8 +365,7 @@
 
                     <div class="col-md-5">
                         <div class="input-group">
-                            <input type="file" class="form-control" id="inputGroupFile04"
-                                aria-describedby="inputGroupFileAddon04" aria-label="Upload">
+                            <input type="file" class="form-control" id="upload_file">
                         </div>
                     </div>
 

@@ -211,6 +211,10 @@ class EditandCloneController extends Controller
 
             $activityReport->save();
 
+            // Save the ar_id for use in the response
+            $arId = $activityReport->ar_id;
+
+
             /////////////////// Participant and Position //////////////////
             if (is_array($ParticipantandPosition) && !empty($ParticipantandPosition)) {
                 foreach ($ParticipantandPosition as $ParticipantandPositions) {
@@ -382,14 +386,43 @@ class EditandCloneController extends Controller
                 // Log an error if $ldapEngineers1 is not an array
                 Log::error("LDAPEngineer::fetchFromLDAP() did not return an array.");
             }
-
-
         } catch (\Exception $e) {
             // Log the error
             Log::error("Error occurred while saving activity report: " . $e->getMessage());
             return response()->json(['error' => 'An error occurred while saving data'], 500);
         }
         // Return success message
-        return response()->json(['message' => 'Data saved successfully'], 200);
+        // return response()->json(['message' => 'Data saved successfully'], 200);
+        return response()->json(['message' => 'Data saved successfully', 'ar_id' => $arId], 200);
+    }
+
+    public function GetImage(Request $request)
+    {
+        $file = $request->file('file');
+        $ar_id = $request->input('ar_id'); // Get the ar_id from the request
+
+        // Check if a file has been uploaded
+        if ($file) {
+            // Generate a unique filename
+            $filename = uniqid() . '_' . $file->getClientOriginalName();
+
+            // Specify the destination path
+            $destinationPath = storage_path('app/public/uploads');
+
+            // Move the uploaded file to the destination path
+            $file->move($destinationPath, $filename);
+
+            // Save the file path to the database
+            $imageModel = new tbl_attachments();
+            $imageModel->att_ar_id = $ar_id;
+            $imageModel->att_name = $filename;
+            $imageModel->save();
+
+            // Return success message
+            return response()->json(['message' => 'File Data saved successfully'], 200);
+        } else {
+            Log::error("Error in Saving Image");
+            return response()->json(['error' => 'Error while uploading file'], 400);
+        }
     }
 }

@@ -1049,7 +1049,7 @@ class ActivityController extends Controller
 
             // dd($request->all());
             $tbl_activityCreate->save();
-
+ 
             // Retrieve the uploaded file
             $act_reportfile = $request->file('image');
 
