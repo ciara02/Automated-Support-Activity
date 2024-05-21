@@ -48,6 +48,7 @@ Route::get('tab-activity/print', [ActivityController::class, 'print']);
 
 Route::get('/tab-activity/index/getcloneReference', [EditandCloneController::class, 'getReferenceforCloning']);
 Route::post('/tab-activity/index/saveclonedata', [EditandCloneController::class, 'saveCloneModal']);
+Route::post('/tab-activity/index/editModal', [EditandCloneController::class, 'editModal']);
 
 // Activity Quick Add Activity Type Modal
 Route::get('/getQuickActivityTypes/{category}', [ActivityController::class, 'getQuickActivityTypes']);
@@ -73,6 +74,7 @@ Route::get('/tab-activity/index/getCopyToEngr', [ActivityController::class, 'Cop
 Route::get('/tab-activity/index/getProdline', [ActivityController::class, 'GetProductline']);
 // Activity Report Save Image
 Route::post('/tab-activity/index/getImage', [EditandCloneController::class, 'GetImage']);
+Route::post('/tab-activity/index/editImage', [EditandCloneController::class, 'editImage']);
 
 
 

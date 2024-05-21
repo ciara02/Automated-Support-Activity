@@ -20,6 +20,7 @@ use App\Models\tbl_project_list;
 use App\Models\LDAPEngineer;
 use App\Models\tbl_copyTo;
 use App\Services\ProductLineQuery;
+use Illuminate\Support\Facades\Storage;
 
 
 class EditandCloneController extends Controller
@@ -425,4 +426,481 @@ class EditandCloneController extends Controller
             return response()->json(['error' => 'Error while uploading file'], 400);
         }
     }
+
+
+    // public function editModal(Request $request)
+    // {
+    //     ///////////////////// Get Data from Ajax //////////////////////////////////////
+    //     $ref_no = $request->input('reference_num');
+
+    //     $activity_detailsClone = $request->input('act_details');
+    //     $act_details_requesterClone = $request->input('act_details_req');
+    //     $ProductEngineerClone = $request->input('product_engr');
+    //     $copyToClone = $request->input('copy_to');
+    //     $DatefiledClone = $request->input('date_filed');
+    //     $ActivityDetailsActivityClone = $request->input('act_details_activity');
+    //     $DateNeededClone = $request->input('date_needed');
+    //     $SpecialInstructionClone = $request->input('special_instr');
+
+    //     $VenueClone = $request->input('Venue');
+       
+    //      ///////////////// Execute Update //////////////////////////////////////////////
+    //     $activityReport = tbl_activityReport::where('ar_refNo', $ref_no)->firstOrFail();
+    
+    //     ///////////// Activity Details /////////
+    //     $activityReport->ar_activity = $activity_detailsClone; //done
+    //     $activityReport->ar_requester = $act_details_requesterClone; //done
+    //     $activityReport->ar_date_filed = $DatefiledClone;  //done
+    //     $activityReport->ar_activity =  $ActivityDetailsActivityClone;  //done
+    //     $activityReport->ar_date_needed =  $DateNeededClone;  //done
+    //     $activityReport->ar_instruction = $SpecialInstructionClone;  //done
+
+    //     $activityReport->ar_venue = $VenueClone; //done
+       
+    //     $activityReport->save();
+
+    //         // Handle Product Engineers
+    //         tbl_prodEngineers::where('prodEngr_ar_id', $activityReport->ar_id)->delete();
+    //         $engineerNames = explode(',', $ProductEngineerClone);
+    //         $ldapEngineers1 = LDAPEngineer::fetchFromLDAP();
+    //         if (is_array($engineerNames)) {
+    //             foreach ($engineerNames as $engineerName) {
+    //                 foreach ($ldapEngineers1 as $ldapEngineer) {
+    //                     if ($ldapEngineer->fullName === trim($engineerName) && !empty($ldapEngineer->email)) {
+    //                         $engineer = new tbl_prodEngineers();
+    //                         $engineer->prodEngr_name = $engineerName;
+    //                         $engineer->prodEngr_email = $ldapEngineer->email;
+    //                         $engineer->prodEngr_ar_id = $activityReport->ar_id;
+    //                         $engineer->save();
+    //                     }
+    //                 }
+    //             }
+    //         } else {
+    //             Log::error("Error occurred while processing Product Engineers.");
+    //         }
+            
+            
+    //         // Handle Copy To Engineers
+    //         tbl_copyTo::where('copy_ar_id', $activityReport->ar_id)->delete();
+    //         $CopyToEngineer = explode(',', $copyToClone);
+    //         $ldapEngineers3 = LDAPEngineer::fetchFromLDAP();
+    //         if (is_array($CopyToEngineer)) {
+    //             foreach ($CopyToEngineer as $CopyToEngineers) {
+    //                 foreach ($ldapEngineers3 as $ldapEngineer) {
+    //                     if ($ldapEngineer->fullName === trim($CopyToEngineers)) {
+    //                         $copytoengineer = new tbl_copyTo();
+    //                         $copytoengineer->copy_name = $ldapEngineer->fullName;
+    //                         $copytoengineer->copy_email = $ldapEngineer->email;
+    //                         $copytoengineer->copy_ar_id = $activityReport->ar_id;
+    //                         $copytoengineer->save();
+    //                     }
+    //                 }
+    //             }
+    //         } else {
+    //             Log::error("Error occurred while processing Copy To Engineers.");
+    //         }
+        
+
+        
+    
+    //     return response()->json(['message' => 'Data updated successfully'], 200);
+    // }
+
+    public function editModal(Request $request)
+{
+    $ref_no = $request->input('reference_num'); // Get the ID of the record to update
+
+    // Fetch the existing activity report by ID
+   
+    $activityReport = tbl_activityReport::where('ar_refNo', $ref_no)->firstOrFail();
+    if (!$activityReport) {
+        return response()->json(['error' => 'Activity Report not found'], 404);
+    }
+
+
+    $report = $request->input('report');
+    $status = $request->input('status');
+    // $ref_no = $request->input('reference_num');
+    $projtype = $request->input('projtype');
+    $projname = $request->input('projname');
+
+    $activity_detailsClone = $request->input('act_details');
+    $act_details_requesterClone = $request->input('act_details_req');
+    $ProductEngineerClone = $request->input('product_engr');
+    $copyToClone = $request->input('copy_to');
+    $DatefiledClone = $request->input('date_filed');
+    $ActivityDetailsActivityClone = $request->input('act_details_activity');
+    $DateNeededClone = $request->input('date_needed');
+    $SpecialInstructionClone = $request->input('special_instr');
+
+    $resellerClone = $request->input('reseller');
+    $reseller_contactClone = $request->input('reseller_contact');
+    $reseller_phone_emailClone = $request->input('reseller_phone_email');
+    $enduser_nameClone = $request->input('enduser_name');
+    $enduser_contactClone = $request->input('enduser_contact');
+    $enduser_emailClone = $request->input('enduser_email');
+    $enduser_locationClone = $request->input('enduser_location');
+
+    $Act_dateClone = $request->input('Act_date');
+    $Activity_typeClone = $request->input('Activity_type');
+    $ProgramClone = $request->input('Program');
+    $Product_lineClone = $request->input('Product_line');
+    $Time_expectedClone = $request->input('Time_expected1');
+    $Time_reportedClone = $request->input('Time_reported1');
+    $Time_exitedClone = $request->input('Time_exited1');
+    $engineer_nameClone = $request->input('engineer_name');
+    $VenueClone = $request->input('Venue');
+    $Send_copy_toClone = $request->input('Send_copy_to');
+
+    $ParticipantandPosition = $request->input('formData');
+
+    $CustomerRequirements = $request->input('customer_req');
+    $ActivityDone = $request->input('Activity_Done');
+    $Agreements_modal = $request->input('Agreements');
+
+    $ActionPlanandRecommendation = $request->input('ActionPlanRecommendation');
+
+    $reportconvert = 0;
+    $statusconvert = 0;
+    $projtypeconvert = 0;
+
+    switch ($report) {
+        case "Support Request":
+            $reportconvert = 1;
+            break;
+        case "iSupport Services":
+            $reportconvert = 2;
+            break;
+        case "Client Calls":
+            $reportconvert = 3;
+            break;
+        case "Internal Enablement":
+            $reportconvert = 4;
+            break;
+        case "Partner Enablement/Recruitment":
+            $reportconvert = 5;
+            break;
+        case "Supporting Activity":
+            $reportconvert = 6;
+            break;
+        case "Skills Development":
+            $reportconvert = 7;
+            break;
+        case "Others":
+            $reportconvert = 8;
+            break;
+        default:
+            // Handle default case
+            break;
+    }
+
+    switch ($status) {
+        case "Pending":
+            $statusconvert = 1;
+            break;
+        case "Cancelled":
+            $statusconvert = 2;
+            break;
+        case "Activity Report being created":
+            $statusconvert = 3;
+            break;
+        case "Completed":
+            $statusconvert = 4;
+            break;
+        default:
+            // Handle default case
+            break;
+    }
+
+    switch ($projtype) {
+        case "Implementation":
+            $projtypeconvert = 1;
+            break;
+        case "Maintenance Agreement":
+            $projtypeconvert = 2;
+            break;
+        default:
+            // Handle default case
+            break;
+    }
+
+    try {
+        ///////////// Header /////////
+        // Update the data in tbl_project_list
+        $project = tbl_project_list::find($activityReport->ar_project);
+        if (!$project) {
+            $project = new tbl_project_list();
+        }
+        $project->proj_type_id = $projtypeconvert;
+        $project->proj_name = $projname;
+        $project->save();
+
+        // Update the data in tbl_activityReport
+        $activityReport->ar_report = $reportconvert;
+        $activityReport->ar_status = $statusconvert;
+        $activityReport->ar_refNo = $ref_no;
+        $activityReport->ar_project = $project->id; // Use the ID of tbl_project_list
+
+        ///////////// Activity Details /////////
+        $activityReport->ar_activity = $activity_detailsClone;
+        $activityReport->ar_requester = $act_details_requesterClone;
+        $activityReport->ar_date_filed = $DatefiledClone;
+        $activityReport->ar_activity = $ActivityDetailsActivityClone;
+        $activityReport->ar_date_needed = $DateNeededClone;
+        $activityReport->ar_instruction = $SpecialInstructionClone;
+
+        ///////////// Contract Details /////////
+        $activityReport->ar_resellers = $resellerClone;
+        $activityReport->ar_resellers_contact = $reseller_contactClone;
+        $activityReport->ar_resellers_phoneEmail = $reseller_phone_emailClone;
+        $activityReport->ar_endUser = $enduser_nameClone;
+        $activityReport->ar_endUser_contact = $enduser_contactClone;
+        $activityReport->ar_endUser_phoneEmail = $enduser_emailClone;
+        $activityReport->ar_endUser_loc = $enduser_locationClone;
+
+        ///////////// Activity Summary Report /////////
+        $activityReport->ar_activityDate = $Act_dateClone;
+        $activityReport->ar_venue = $VenueClone;
+        $activityReport->ar_sendCopyTo = $Send_copy_toClone;
+
+        //////////Customer Req, Activity Done, Agreements ///////////////////
+        $activityReport->ar_custRequirements = $CustomerRequirements;
+        $activityReport->ar_activityDone = $ActivityDone;
+        $activityReport->ar_agreements = $Agreements_modal;
+
+        /////////////////// Time Expected, Reported, Exited //////////////////
+        $keyId_reported = tbl_time_list::where('key_time', $Time_reportedClone)->value('key_id');
+        $activityReport->ar_timeReported = $keyId_reported;
+
+        $keyId_expected = tbl_time_list::where('key_time', $Time_expectedClone)->value('key_id');
+        $activityReport->ar_timeExpected = $keyId_expected;
+
+        $keyId_exited = tbl_time_list::where('key_time', $Time_exitedClone)->value('key_id');
+        $activityReport->ar_timeExited = $keyId_exited;
+
+        $activityType_id = tbl_activityType_list::where('type_name', $Activity_typeClone)->value('type_id');
+        $activityReport->ar_activityType = $activityType_id;
+
+        $program_id = tbl_program_list::where('program_name', $ProgramClone)->value('program_id');
+        $activityReport->ar_program = $program_id;
+
+        $activityReport->save();
+
+        $arId = $activityReport->ar_id;
+
+        // Handle Participants
+        tbl_participants::where('ar_id', $activityReport->ar_id)->delete();
+        if (is_array($ParticipantandPosition) && !empty($ParticipantandPosition)) {
+            foreach ($ParticipantandPosition as $ParticipantandPositions) {
+                $participant = $ParticipantandPositions['participant'];
+                $position = $ParticipantandPositions['position'];
+
+                $participantModel = new tbl_participants();
+                $participantModel->participant = $participant;
+                $participantModel->position = $position;
+                $participantModel->ar_id = $activityReport->ar_id;
+                $participantModel->save();
+            }
+        } else {
+            Log::error("Error occurred while saving Participants and Position");
+        }
+
+        // Handle Action Plan and Recommendation
+        tbl_actionPlan::where('ar_id', $activityReport->ar_id)->delete();
+        if (is_array($ActionPlanandRecommendation) && !empty($ActionPlanandRecommendation)) {
+            foreach ($ActionPlanandRecommendation as $ActionPlanandRecommendations) {
+                $Plantargetdate = $ActionPlanandRecommendations['plantarget'];
+                $Plandetails = $ActionPlanandRecommendations['details'];
+                $Planowner = $ActionPlanandRecommendations['planowner'];
+
+                $ActionPlanModel = new tbl_actionPlan();
+                $ActionPlanModel->PlanTargetDate = $Plantargetdate;
+                $ActionPlanModel->PlanDetails = $Plandetails;
+                $ActionPlanModel->PlanOwner = $Planowner;
+                $ActionPlanModel->ar_id = $activityReport->ar_id;
+                $ActionPlanModel->save();
+            }
+        } else {
+            Log::error("Error occurred while saving Action Plan and Recommendation");
+        }
+
+        // Handle Product Lines
+        tbl_productLine::where('ar_id', $activityReport->ar_id)->delete();
+        $productLineQuery = new ProductLineQuery();
+        if (is_array($Product_lineClone)) {
+            foreach ($Product_lineClone as $productName) {
+                $product_line = new tbl_productLine();
+                $product_line->ProductLine = $productName;
+
+                $productCode = $productLineQuery->getProductCode($productName);
+                $product_line->ProductCode = $productCode ?: "Unknown";
+                $product_line->ar_id = $activityReport->ar_id;
+                $product_line->save();
+            }
+        } else {
+            Log::error("Product line data is not an array.");
+        }
+
+        // Handle Product Engineers
+        tbl_prodEngineers::where('prodEngr_ar_id', $activityReport->ar_id)->delete();
+        $engineerNames = explode(',', $ProductEngineerClone);
+        $ldapEngineers1 = LDAPEngineer::fetchFromLDAP();
+        if (is_array($engineerNames)) {
+            foreach ($engineerNames as $engineerName) {
+                foreach ($ldapEngineers1 as $ldapEngineer) {
+                    if ($ldapEngineer->fullName === trim($engineerName) && !empty($ldapEngineer->email)) {
+                        $engineer = new tbl_prodEngineers();
+                        $engineer->prodEngr_name = $engineerName;
+                        $engineer->prodEngr_email = $ldapEngineer->email;
+                        $engineer->prodEngr_ar_id = $activityReport->ar_id;
+                        $engineer->save();
+                    }
+                }
+            }
+        } else {
+            Log::error("Error occurred while processing Product Engineers.");
+        }
+
+        // Handle Engineers
+        tbl_engineers::where('engr_ar_id', $activityReport->ar_id)->delete();
+        $ldapEngineers = LDAPEngineer::fetchFromLDAP();
+        if (is_array($engineer_nameClone)) {
+            foreach ($engineer_nameClone as $engineerNameModal) {
+                foreach ($ldapEngineers as $ldapEngineer) {
+                    if ($ldapEngineer->fullName === trim($engineerNameModal)) {
+                        $engineer = new tbl_engineers();
+                        $engineer->engr_name = $ldapEngineer->fullName;
+                        $engineer->engr_email = $ldapEngineer->email;
+                        $engineer->engr_ar_id = $activityReport->ar_id;
+                        $engineer->save();
+                    }
+                }
+            }
+        } else {
+            Log::error("Error occurred while processing Engineers.");
+        }
+
+        // Handle Copy To Engineers
+        tbl_copyTo::where('copy_ar_id', $activityReport->ar_id)->delete();
+        $CopyToEngineer = explode(',', $copyToClone);
+        $ldapEngineers3 = LDAPEngineer::fetchFromLDAP();
+        if (is_array($CopyToEngineer)) {
+            foreach ($CopyToEngineer as $CopyToEngineers) {
+                foreach ($ldapEngineers3 as $ldapEngineer) {
+                    if ($ldapEngineer->fullName === trim($CopyToEngineers)) {
+                        $copytoengineer = new tbl_copyTo();
+                        $copytoengineer->copy_name = $ldapEngineer->fullName;
+                        $copytoengineer->copy_email = $ldapEngineer->email;
+                        $copytoengineer->copy_ar_id = $activityReport->ar_id;
+                        $copytoengineer->save();
+                    }
+                }
+            }
+        } else {
+            Log::error("Error occurred while processing Copy To Engineers.");
+        }
+
+    } catch (\Exception $e) {
+        // Log the error
+        Log::error("Error occurred while updating activity report: " . $e->getMessage());
+        return response()->json(['error' => 'An error occurred while updating data'], 500);
+    }
+
+    // Return success message
+    return response()->json(['message' => 'Data updated successfully', 'ar_id' => $arId], 200);
 }
+
+
+// public function editImage(Request $request)
+// {
+//     $file = $request->file('file');
+//     $ar_id = $request->input('ar_id'); // Get the ar_id from the request
+
+//     // Check if a file has been uploaded
+//     if ($file) {
+//         // Generate a unique filename
+//         $filename = uniqid() . '_' . $file->getClientOriginalName();
+
+//         // Specify the destination path
+//         $destinationPath = storage_path('app/public/uploads');
+
+//         // Move the uploaded file to the destination path
+//         $file->move($destinationPath, $filename);
+
+//         // Save the file path to the database
+//         tbl_attachments::where('att_ar_id',  $ar_id)->delete();
+//         $imageModel = new tbl_attachments();
+//         $imageModel->att_ar_id = $ar_id;
+//         $imageModel->att_name = $filename;
+//         $imageModel->save();
+
+//         // Return success message
+//         return response()->json(['message' => 'File Data saved successfully'], 200);
+//     } else {
+//         Log::error("Error in Saving Image");
+//         return response()->json(['error' => 'Error while uploading file'], 400);
+//     }
+// }
+
+
+public function editImage(Request $request)
+{
+    $file = $request->file('file');
+    $ar_id = $request->input('ar_id'); // Get the ar_id from the request
+
+    // Check if the record with the given ar_id exists
+    $imageModel = tbl_attachments::where('att_ar_id', $ar_id)->first();
+
+    if (!$imageModel) {
+        return response()->json(['error' => 'Record not found'], 404);
+    }
+
+    // Check if a file has been uploaded
+    if ($file) {
+        // Generate a unique filename
+        $filename = uniqid() . '_' . $file->getClientOriginalName();
+
+        // Specify the destination path
+        $destinationPath = storage_path('app/public/uploads');
+
+        // Move the uploaded file to the destination path
+        $file->move($destinationPath, $filename);
+
+        // Construct the full path of the old file
+        $oldFile = $destinationPath . '/' . $imageModel->att_name;
+
+        // Check if the old file exists and delete it
+        if (file_exists($oldFile)) {
+            if (unlink($oldFile)) {
+                Log::info("Old file deleted successfully: $oldFile");
+            } else {
+                Log::error("Failed to delete old file: $oldFile");
+            }
+        } else {
+            Log::info("Old file does not exist: $oldFile");
+        }
+
+        // Update the file path in the database
+        $imageModel->att_name = $filename;
+        $imageModel->save();
+
+        // Return success message
+        return response()->json(['message' => 'File updated successfully'], 200);
+    } else {
+        Log::error("No file uploaded for updating Image");
+        return response()->json(['error' => 'Error while uploading file'], 400);
+    }
+}
+
+
+
+
+}
+
+
+
+   
+
+
+    
+
