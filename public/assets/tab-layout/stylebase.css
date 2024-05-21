@@ -53,6 +53,7 @@ body {
 /* BTN */
 .table-btn-container {
     margin-bottom: 1rem;
+    display: flex;
 }
 
 /* navbar-hover */
@@ -237,6 +238,27 @@ table.table-for-print {
 .dataTables_wrapper tbody .highlight td {
     background-color: var(--accent-color);
 }
+
+/* Custom CSS for DataTables print button */
+.buttons-print {
+    border: solid 1px rgb(161, 161, 161) !important; /* No border */
+    border-radius: 6px !important; /* Rounded corners */
+    font-size: 16px !important; /* Font size */
+    display: inline-block !important;
+    margin-left: 10px !important; /* Adjust the margin as needed */
+    height: 100% !important;
+    font-family: Verdana, sans-serif !important;
+}
+
+#printButtonContainer {
+    margin-right: 5px;; /* Push the print button to the far right */
+}
+
+/* Adjust padding for anchor */
+.btn.btn-success {
+    padding: 10px 16px; /* Example padding values */
+}
+
 
 /* PRINT */
 .print-btn {
