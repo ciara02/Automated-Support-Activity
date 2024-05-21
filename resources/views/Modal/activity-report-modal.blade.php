@@ -245,31 +245,33 @@
                             <input type="hidden" id="product_line_input" name="productLines">
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                                <label for="time_expected" class="form-label">Time Expected From Client:</label>
-                                <select class="form-control get_time_expected" id="time_expected"
-                                    name="time_expected" required> </select>
+                                <label for="time_expected1" class="form-label">Time Expected From Client:</label>
+                                <select class="form-control get_time" id="time_expected1"
+                                    name="time_expected1" required>
+                                
                                 </select>
+                                
                                 <!-- Options will be dynamically populated -->
                             </div>
-                            <input type="hidden" name="time_expected_id" id="time_expected_id">
+                            <input type="hidden" name="time_expected_id1" id="time_expected_id1">
 
-
-                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                <label for="time_reported" class="form-label">Time Reported to Client:</label>
-                                <select class="form-select get_time" id="time_reported"
-                                    aria-describedby="time_reported" required></select>
+                            <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
+                                <label for="time_reported1" class="form-label">Time Reported to Client:</label>
+                                <select class="form-select get_time" id="time_reported1" aria-describedby="time_reported1" required>
+                                </select>
                             </div>
-                            <input type="hidden" name="time_reported_id" id="time_reported_id">
+                            <input type="hidden" name="time_reported_id1" id="time_reported_id1">
+                            
 
 
                             <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                                 <label for="time_exited" class="form-label">Time Exited From Client:</label>
-                                <select class="form-select get_time" id="time_exited" aria-describedby="time_exited"
+                                <select class="form-select get_time" id="time_exited1" aria-describedby="time_exited1"
                                     required>
 
                                 </select>
                             </div>
-                            <input type="hidden" name="time_exited_id" id="time_exited_id">
+                            <input type="hidden" name="time_exited_id1" id="time_exited_id1">
 
                             <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                                 <label for="engineers_modal_two" class="form-label">Engineer:</label>
@@ -391,3 +393,5 @@
         </div>
     </div>
 </div>
+
+

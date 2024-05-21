@@ -20,6 +20,7 @@
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
     <div class="allbody">
+
         <div class="mx-auto mt-3" style="width:90%">   
             @if (session()->has('success'))
             <div class="alert alert-success alert-dismissible" id="successAlert">
@@ -27,6 +28,14 @@
             </div>
             @endif
             </div>
+       
+
+
+        <div id="loading-overlay" style="display:none;">
+            <div class="spinner"></div>
+        </div>
+       
+
        
         
             <div class="row d-flex flex-row justify-content-center align-items-center">

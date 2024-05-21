@@ -1,5 +1,7 @@
 var originalReferenceNumber;
 
+// var table = $('#exampleModal').DataTable({});
+
 // Store the original reference number when the modal is opened
 $('#exampleModal').on('show.bs.modal', function () {
     originalReferenceNumber = $('#reference_no .reference_no').text();
@@ -126,45 +128,17 @@ $(document).ready(function () {
     });
 });
 
-////////////////////////// Select2 Time  //////////////////////////////////
-
-$(document).ready(function () {
-    $('#exampleModal').on('shown.bs.modal', function () {
-        // Initialize Select2 for the engineers dropdown
-        $('#time_exited').select2({
-            width: '60%',
-            dropdownParent: $('#exampleModal .modal-content'),
-            ajax: {
-                url: '/tab-activity/create-activity/getTime',
-                dataType: 'json',
-                data: function (params) {
-                    return {
-                        term: params.term, // Pass the search term to the server
-                    };
-                },
-                processResults: function (response) {
-                    return {
-                        results: response.data
-                    };
-                }
-            }
-        }).on('select2:select', function (e) {
-            // On selection, get the ID and set it as the value of a hidden input field
-            $('#time_exited_id').val(e.params.data.id);
-        });
-    });
-});
 
 ////////////////////////// Select2 Time Reported //////////////////////////////////
 
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
-        // Initialize Select2 for the engineers dropdown
-        $('#time_reported').select2({
+        // Initialize Select2 for the time_reported dropdown
+        $('#time_reported1').select2({
             width: '60%',
             dropdownParent: $('#exampleModal .modal-content'),
             ajax: {
-                url: '/tab-activity/create-activity/getTime',
+                url: '/tab-activity/create-activity/getTime_update',
                 dataType: 'json',
                 data: function (params) {
                     return {
@@ -172,28 +146,37 @@ $(document).ready(function () {
                     };
                 },
                 processResults: function (response) {
-                    return {
-                        results: response.data
-                    };
+                    // Check if response is an array
+                    if (Array.isArray(response.data)) {
+                        // Map the array data to Select2 format
+                        return {
+                            results: response.data.map(function (getTime) {
+                                return {
+                                    id: getTime,
+                                    text: getTime
+                                };
+                            })
+                        };
+                    }
                 }
             }
-        }).on('select2:select', function (e) {
-            // On selection, get the ID and set it as the value of a hidden input field
-            $('#time_reported_id').val(e.params.data.id);
-        });
+        })
     });
 });
+
+
 
 ////////////////////////// Select2 Time Expected //////////////////////////////////
 
+
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
-        // Initialize Select2 for the engineers dropdown
-        $('#time_expected').select2({
+        // Initialize Select2 for the time_reported dropdown
+        $('#time_expected1').select2({
             width: '60%',
             dropdownParent: $('#exampleModal .modal-content'),
             ajax: {
-                url: '/tab-activity/create-activity/getTime',
+                url: '/tab-activity/create-activity/getTime_update',
                 dataType: 'json',
                 data: function (params) {
                     return {
@@ -201,18 +184,59 @@ $(document).ready(function () {
                     };
                 },
                 processResults: function (response) {
-                    return {
-                        results: response.data
-                    };
+                    // Check if response is an array
+                    if (Array.isArray(response.data)) {
+                        // Map the array data to Select2 format
+                        return {
+                            results: response.data.map(function (getTime) {
+                                return {
+                                    id: getTime,
+                                    text: getTime
+                                };
+                            })
+                        };
+                    }
                 }
             }
-        }).on('select2:select', function (e) {
-            // On selection, get the ID and set it as the value of a hidden input field
-            $('#time_expected_id').val(e.params.data.id);
-        });
+        })
     });
 });
 
+
+////////////////////////// Select2 Time Exited //////////////////////////////////
+
+$(document).ready(function () {
+    $('#exampleModal').on('shown.bs.modal', function () {
+        // Initialize Select2 for the time_reported dropdown
+        $('#time_exited1').select2({
+            width: '60%',
+            dropdownParent: $('#exampleModal .modal-content'),
+            ajax: {
+                url: '/tab-activity/create-activity/getTime_update',
+                dataType: 'json',
+                data: function (params) {
+                    return {
+                        term: params.term, // Pass the search term to the server
+                    };
+                },
+                processResults: function (response) {
+                    // Check if response is an array
+                    if (Array.isArray(response.data)) {
+                        // Map the array data to Select2 format
+                        return {
+                            results: response.data.map(function (getTime) {
+                                return {
+                                    id: getTime,
+                                    text: getTime
+                                };
+                            })
+                        };
+                    }
+                }
+            }
+        })
+    });
+});
 
 
 ///////////////////////////// Disable Formfields in Display ///////////////////////////
@@ -328,270 +352,181 @@ $(document).ready(function () {
         $('#reference_no .reference_no').text(originalReferenceNumber);
         $('#Ref_No').val(originalReferenceNumber);
     });
-
-
 });
 
-// $(document).ready(function() {
-
-//         $("#saveCloneButton").off("click").on("click", function() {
-
-//         /// Report Details 
-//         ///////////////////// 1st phase  Header //////////////////////////
-//         var report = $('#reportDropdown1').val();
-//         var status = $('#statusDropdown1').val();
-//         var projtype = $('#projtype_button1').val();
-//         var projname = $('#myDropdown1  option:selected').text().trim();
-//         var reference_num = $('#reference_no .reference_no').text();
-
-//         ///////////////////// 2nd phase Activity Details //////////////////////////
-//         var act_details = $('#Activity_details').val();
-//         var act_details_req = $('#act_details_requester').val();
-//         var product_engr = $('#engineers_modal option:selected')
-//             .map(function () {
-//                 return $(this).text().trim();
-//             })
-//             .get()
-//             .join(', ');
-//         console.log("Product Engineer:", product_engr)
-//         var date_filed = $('#Date_Filed').val();
-//         var act_details_activity = $('#act_details_activity').val();
-//         // var copy_to = $('#Copy_to').val();
-
-//         var copy_to = $('#Copy_to option:selected')
-//         .map(function () {
-//             return $(this).text().trim();
-//         })
-//         .get()
-//         .join(', ');
-//          console.log("Copy To:", copy_to)
-
-//         var date_needed = $('#Date_Needed').val();
-//         var special_instr = $('#special_instruction').val();
-
-//         ///////////////////// 3rd phase Contract Details//////////////////////////
-
-//         var reseller = $('#Reseller').val();
-//         var reseller_contact = $('#reseller_contact_info').val();
-//         var reseller_phone_email = $('#reseller_phone_email').val();
-//         var enduser_name = $('#end_user_name').val();
-//         var enduser_contact = $('#end_user_contact').val();
-//         var enduser_email = $('#end_user_email').val();
-//         var enduser_location = $('#end_user_loc').val();
-
-//         ///////////////////// 4th phase Activity Summary Report //////////////////////////
-
-//         var Act_date = $('#act_date').val();
-//         var Activity_type = $('#Activity_Type').val();
-//         var Program = $('#program').val();
-
-//         // Assuming Product_line is an array
-//         var Product_line = $('#product_line').val();
-
-//         // Trim each element in the array
-//         for (var i = 0; i < Product_line.length; i++) {
-//             Product_line[i] = Product_line[i].trim();
-//         }
-
-//         var Time_expected = $('#time_expected').val();
-//         var Time_reported = $('#time_reported').val();
-//         var Time_exited = $('#time_exited').val();
-
-//         var engineer_name = $('#engineers_modal_two').val();
-
-//         var Venue = $('#venue').val();
-//         var Send_copy_to = $('#sendcopyto').val();
-
-//         var formData = [];
-//         $(".participantposition").each(function() {
-//             var participant = $(this).find(".participant").val();
-//             var position = $(this).find(".position").val();
-//             if (participant !== undefined && position !== undefined && participant !== "" && position !== "") {
-//             formData.push({ participant: participant, position: position });
-//             }
-//         });        
-
-//         console.log("Data:", formData);
-
-//         ///////////////////// 5th phase Activity Summary Report //////////////////////////
-
-//         var customer_req = $('#customerReqfield').val();
-//         var Activity_Done = $('#activity_donefield').val();
-//         var Agreements = $('#Agreementsfield').val();
-
-//         console.log("Customer:", customer_req);
-//         console.log("Activity Done:", Activity_Done);
-//         console.log("Agreements:", Agreements);
-
-//         ///////////////////// 6th phase Activity Summary Report //////////////////////////
-
-//         var ActionPlanRecommendation = [];
-//         $(".actionplan").each(function() {
-//             var plantarget = $(this).find(".PlanTarget").val();
-//             var details = $(this).find(".Details").val();
-//             var planowner = $(this).find(".PlanOwner").val();
-//             if (plantarget !== undefined && details !== undefined && planowner !== undefined
-//                && plantarget !== "" && details !== "" && planowner !== "") {
-//                 ActionPlanRecommendation.push({ plantarget: plantarget, details: details, planowner: planowner });
-//             }
-//         });        
-
-//         console.log("Data:", ActionPlanRecommendation);
-
-
-//         $.ajaxSetup({
-//             headers: {
-//                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-//             }
-//         });
-
-
-//         $.ajax({
-//             type: 'POST',
-//             url: '/tab-activity/index/saveclonedata',
-//             data: {
-//                 report: report,
-//                 status: status,
-//                 projname: projname,
-//                 projtype: projtype,
-//                 reference_num: reference_num,
-
-//                 act_details: act_details,
-//                 act_details_req: act_details_req,
-//                 product_engr: product_engr,
-//                 copy_to:copy_to,
-//                 date_filed: date_filed,
-//                 act_details_activity: act_details_activity,
-//                 date_needed: date_needed,
-//                 special_instr: special_instr,
-
-//                 reseller: reseller,
-//                 reseller_contact: reseller_contact,
-//                 reseller_phone_email: reseller_phone_email,
-//                 enduser_name: enduser_name,
-//                 enduser_contact: enduser_contact,
-//                 enduser_email: enduser_email,
-//                 enduser_location: enduser_location,
-
-//                 Act_date: Act_date,
-//                 Activity_type: Activity_type,
-//                 Program: Program,
-//                 Product_line: Product_line,
-//                 Time_expected: Time_expected,
-//                 Time_reported: Time_reported,
-//                 Time_exited: Time_exited,
-//                 engineer_name: engineer_name,
-//                 Venue: Venue,
-//                 Send_copy_to: Send_copy_to,
-
-//                 formData:formData,
-
-//                 customer_req:customer_req,
-//                 Activity_Done:Activity_Done,
-//                 Agreements:Agreements,
-
-//                 ActionPlanRecommendation:ActionPlanRecommendation,
-
-//             },
-//             success: function (response) {
-//                 console.log('Response from server:', response);
-//             },
-//             error: function (xhr, status, error) {
-//                 // Handle error response if needed
-//             }
-//         });
-//     });
-// });
-
-
 $(document).ready(function () {
-    $("#saveCloneButton").off("click").on("click", function () {
-        // Gather all the form data first
-        var formData = {
-            report: $('#reportDropdown1').val(),
-            status: $('#statusDropdown1').val(),
-            projtype: $('#projtype_button1').val(),
-            projname: $('#myDropdown1 option:selected').text().trim(),
-            reference_num: $('#reference_no .reference_no').text(),
 
-            act_details: $('#Activity_details').val(),
-            act_details_req: $('#act_details_requester').val(),
-            product_engr: $('#engineers_modal option:selected').map(function () {
+        $("#saveCloneButton").off("click").on("click", function() {
+
+        $("#loading-overlay").show();
+   
+        /// Report Details 
+        ///////////////////// 1st phase  Header //////////////////////////
+        var report = $('#reportDropdown1').val();
+        var status = $('#statusDropdown1').val();
+        var projtype = $('#projtype_button1').val();
+        var projname = $('#myDropdown1  option:selected').text().trim();
+        var reference_num = $('#reference_no .reference_no').text();
+
+        ///////////////////// 2nd phase Activity Details //////////////////////////
+        var act_details = $('#Activity_details').val();
+        var act_details_req = $('#act_details_requester').val();
+        var product_engr = $('#engineers_modal option:selected')
+            .map(function () {
                 return $(this).text().trim();
-            }).get().join(', '),
-            date_filed: $('#Date_Filed').val(),
-            act_details_activity: $('#act_details_activity').val(),
-            copy_to: $('#Copy_to option:selected').map(function () {
-                return $(this).text().trim();
-            }).get().join(', '),
-            date_needed: $('#Date_Needed').val(),
-            special_instr: $('#special_instruction').val(),
+            })
+            .get()
+            .join(', ');
+        console.log("Product Engineer:", product_engr)
+        var date_filed = $('#Date_Filed').val();
+        var act_details_activity = $('#act_details_activity').val();
+        // var copy_to = $('#Copy_to').val();
 
-            reseller: $('#Reseller').val(),
-            reseller_contact: $('#reseller_contact_info').val(),
-            reseller_phone_email: $('#reseller_phone_email').val(),
-            enduser_name: $('#end_user_name').val(),
-            enduser_contact: $('#end_user_contact').val(),
-            enduser_email: $('#end_user_email').val(),
-            enduser_location: $('#end_user_loc').val(),
+        var copy_to = $('#Copy_to option:selected')
+        .map(function () {
+            return $(this).text().trim();
+        })
+        .get()
+        .join(', ');
+         console.log("Copy To:", copy_to)
 
-            Act_date: $('#act_date').val(),
-            Activity_type: $('#Activity_Type').val(),
-            Program: $('#program').val(),
-            Product_line: $('#product_line').val().map(function (line) {
-                return line.trim();
-            }),
-            Time_expected: $('#time_expected').val(),
-            Time_reported: $('#time_reported').val(),
-            Time_exited: $('#time_exited').val(),
-            engineer_name: $('#engineers_modal_two').val(),
-            Venue: $('#venue').val(),
-            Send_copy_to: $('#sendcopyto').val(),
+        var date_needed = $('#Date_Needed').val();
+        var special_instr = $('#special_instruction').val();
 
-            formData: [],
-            customer_req: $('#customerReqfield').val(),
-            Activity_Done: $('#activity_donefield').val(),
-            Agreements: $('#Agreementsfield').val(),
-            ActionPlanRecommendation: [],
-        };
+        ///////////////////// 3rd phase Contract Details//////////////////////////
 
-        // Gather formData array
-        $(".participantposition").each(function () {
+        var reseller = $('#Reseller').val();
+        var reseller_contact = $('#reseller_contact_info').val();
+        var reseller_phone_email = $('#reseller_phone_email').val();
+        var enduser_name = $('#end_user_name').val();
+        var enduser_contact = $('#end_user_contact').val();
+        var enduser_email = $('#end_user_email').val();
+        var enduser_location = $('#end_user_loc').val();
+
+        ///////////////////// 4th phase Activity Summary Report //////////////////////////
+
+        var Act_date = $('#act_date').val();
+        var Activity_type = $('#Activity_Type').val();
+        var Program = $('#program').val();
+
+        // Assuming Product_line is an array
+        var Product_line = $('#product_line').val();
+
+        // Trim each element in the array
+        for (var i = 0; i < Product_line.length; i++) {
+            Product_line[i] = Product_line[i].trim();
+        }
+       
+        var Time_expected1 = $('#time_expected1').val();
+        var Time_reported1 = $('#time_reported1').val();
+        var Time_exited1 = $('#time_exited1').val();
+
+        var engineer_name = $('#engineers_modal_two').val();
+
+        var Venue = $('#venue').val();
+        var Send_copy_to = $('#sendcopyto').val();
+
+        var formData = [];
+        $(".participantposition").each(function() {
             var participant = $(this).find(".participant").val();
             var position = $(this).find(".position").val();
             if (participant !== undefined && position !== undefined && participant !== "" && position !== "") {
-                formData.formData.push({ participant: participant, position: position });
+            formData.push({ participant: participant, position: position });
             }
-        });
+        });        
+        
+        console.log("Data:", formData);
 
-        // Gather ActionPlanRecommendation array
-        $(".actionplan").each(function () {
+        ///////////////////// 5th phase Activity Summary Report //////////////////////////
+
+        var customer_req = $('#customerReqfield').val();
+        var Activity_Done = $('#activity_donefield').val();
+        var Agreements = $('#Agreementsfield').val();
+
+        console.log("Customer:", customer_req);
+        console.log("Activity Done:", Activity_Done);
+        console.log("Agreements:", Agreements);
+
+        ///////////////////// 6th phase Activity Summary Report //////////////////////////
+
+        var ActionPlanRecommendation = [];
+        $(".actionplan").each(function() {
             var plantarget = $(this).find(".PlanTarget").val();
             var details = $(this).find(".Details").val();
             var planowner = $(this).find(".PlanOwner").val();
-            if (plantarget !== undefined && details !== undefined && planowner !== undefined &&
-                plantarget !== "" && details !== "" && planowner !== "") {
-                formData.ActionPlanRecommendation.push({ plantarget: plantarget, details: details, planowner: planowner });
+            if (plantarget !== undefined && details !== undefined && planowner !== undefined
+               && plantarget !== "" && details !== "" && planowner !== "") {
+                ActionPlanRecommendation.push({ plantarget: plantarget, details: details, planowner: planowner });
+            }
+        });        
+        
+        console.log("Data:", ActionPlanRecommendation);
+
+        console.log("Time Reported:", Time_reported1);
+        console.log("Time Expected:", Time_expected1);
+        console.log("Time Exited:", Time_exited1);
+
+
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
 
-        // Display formData and for debugging
-        console.log("Form Data:", formData);
-
-
-        // Make AJAX request
+        // Make the first AJAX request
         $.ajax({
             type: 'POST',
             url: '/tab-activity/index/saveclonedata',
-            data: formData,
+            data: {
+            report: report,
+            status: status,
+            projname: projname,
+            projtype: projtype,
+            reference_num: reference_num,
+
+            act_details: act_details,
+            act_details_req: act_details_req,
+            product_engr: product_engr,
+            copy_to:copy_to,
+            date_filed: date_filed,
+            act_details_activity: act_details_activity,
+            date_needed: date_needed,
+            special_instr: special_instr,
+
+            reseller: reseller,
+            reseller_contact: reseller_contact,
+            reseller_phone_email: reseller_phone_email,
+            enduser_name: enduser_name,
+            enduser_contact: enduser_contact,
+            enduser_email: enduser_email,
+            enduser_location: enduser_location,
+
+            Act_date: Act_date,
+            Activity_type: Activity_type,
+            Program: Program,
+            Product_line: Product_line,
+            Time_expected1: Time_expected1,
+            Time_reported1: Time_reported1,
+            Time_exited1: Time_exited1,
+            engineer_name: engineer_name,
+            Venue: Venue,
+            Send_copy_to: Send_copy_to,
+
+            formData:formData,
+
+            customer_req:customer_req,
+            Activity_Done:Activity_Done,
+            Agreements:Agreements,
+
+            ActionPlanRecommendation:ActionPlanRecommendation,
+            },
             success: function (response) {
                 console.log('Response from server:', response);
                 if (response.ar_id) {
                     console.log('Generated ar_id:', response.ar_id);
 
-                    // After successful response, make the second AJAX request
+                    // Check if a file has been uploaded
                     var file_data = $('#upload_file').prop('files')[0];
-
                     if (file_data) {
                         var form_data = new FormData();
                         form_data.append('file', file_data);
@@ -605,30 +540,67 @@ $(document).ready(function () {
                         // Log the file_data directly
                         console.log("File Data:", form_data.get('file'));
 
+                        // Make the second AJAX request
                         $.ajax({
                             url: '/tab-activity/index/getImage',
-                            dataType: 'text', 
+                            dataType: 'text', // what to expect back from the PHP script, if anything
                             cache: false,
                             contentType: false,
                             processData: false,
                             data: form_data,
                             type: 'post',
-                            success: function (response) {
-                                console.log('Response from server:', response);
+                            success: function (output) {
+                                console.log('Response from server:', output);
+                                // Hide loading overlay and enable screen
+                                $("#loading-overlay").hide();
+                                alert("Data saved successfully!");
+                                // Close the modal
+                                $('#exampleModal').modal('hide');
+                                // Refresh the page
+                                location.reload();
+                         
+                               
                             },
                             error: function (xhr, status, error) {
                                 console.error('Error:', error);
+                                // Hide loading overlay and enable screen
+                                $("#loading-overlay").hide();
+                                alert("Error saving file.");
+                               
+                            
                             }
                         });
+                    } else {
+                        console.log('No file uploaded.');
+                        // Hide loading overlay and enable screen
+                        $("#loading-overlay").hide();
+                        alert("Data saved successfully!");
+                        $('#exampleModal').modal('hide');
+                        location.reload();
+                
+                       
                     }
+                } else {
+                    // Hide loading overlay and enable screen
+                    $("#loading-overlay").hide();
+                    alert("Error saving data.");
+               
+                 
+                
                 }
             },
             error: function (xhr, status, error) {
-                // Handle error response if needed
+                console.error('Error:', error);
+                // Hide loading overlay and enable screen
+                $("#loading-overlay").hide();
+                alert("Error saving data.");
+                
             }
         });
     });
 });
+
+
 
 
 
