@@ -87,6 +87,7 @@
             data-bs-target="#add_quick_activity">
             Quick Add Activity
         </button>
+    </div>
 
 
         {{-- <a href="{{asset ('uploads/664704ca3de83_LOGO2.png')}}"class="href">File</a> --}}
@@ -96,9 +97,7 @@
     
         <div class="table-btn-container">
             <a class="btn btn-success btn-print disabled" href="" role="button" target="_blank">Print</a>
-            <a class="btn btn-success" href="{{ route('tab-activity.create') }}" role="button">New Activity</a>
-
-       
+            {{-- <a class="btn btn-success" href="{{ route('tab-activity.create') }}" role="button">New Activity</a> --}}
         </div>
 
         <table id="datatable1" class="table table-striped" style="width:100%">
