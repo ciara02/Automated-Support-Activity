@@ -45,3 +45,11 @@
   height: 120px;
   animation: spin 2s linear infinite;
 }
+
+.hidden {
+  display: none;
+}
+
+.error {
+  border: 2px solid red;
+}
