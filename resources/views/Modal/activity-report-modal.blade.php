@@ -374,6 +374,12 @@
                         <small class="text" style="color: red;">Note: The file should be less than 10MB.</small>
                     </div>
                 </div>
+
+              
+                {{-- /////////////////////// File Viewing /////////////////////////// --}}
+                <div id="fileDisplay" class="mt-3"></div>
+
+
                 <div class="d-flex justify-content-center gap-2 custom-position">
                     <button type="button" id="editbutton" class="btn btn-primary">Edit</button>
                     <button type="button" id="forwardButton" class="btn btn-warning">Forward</button>

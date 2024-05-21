@@ -524,6 +524,27 @@ $(document).ready(function () {
             }
         });
 
+        
+                $.ajax({
+                    url: '/tab-activity/index/getFile',
+                    type: 'GET',
+                    data: { refNo: referenceNumber },
+                    success: function (response) {
+                        console.log('Response from server: ', response);
+                        if (response.retrieve_file) {
+                            let filePath = 'uploads/' + response.retrieve_file; // Adjust the path as needed
+                            console.log(filePath);
+                            $('#fileDisplay').html(`
+                                <a href="${filePath}" target="_blank">${response.retrieve_file}</a>
+                            `);
+                        } else {
+                            $('#fileDisplay').html('<p>No file found.</p>');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('AJAX error:', status, error);
+                    }
+                });
 
         $('#exampleModal').modal('show');
     });

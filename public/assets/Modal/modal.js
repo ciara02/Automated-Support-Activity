@@ -543,7 +543,7 @@ $(document).ready(function () {
                         // Make the second AJAX request
                         $.ajax({
                             url: '/tab-activity/index/editImage',
-                            dataType: 'text', // what to expect back from the PHP script, if anything
+                            dataType: 'text', 
                             cache: false,
                             contentType: false,
                             processData: false,
