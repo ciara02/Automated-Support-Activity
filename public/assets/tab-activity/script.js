@@ -158,32 +158,53 @@ $(document).ready(function () {
   
       if (report === "1") {
         if (status === "1") {
-          showForms(["act_details", "contract_details"]);
+          showForms(["act_details", "contract_details", "newAct_Btn"]);
   
         } else if (status === "2"  || status === "4"   || status === "5" ) {
           showForms(["act_details", "contract_details", "act_summary_report", "MultiParticipant", "customer_req",
-            "act_done", "agreements", "act_plan_recommendation", "attachment"]);
+            "act_done", "agreements", "act_plan_recommendation", "attachment", "newAct_Btn"]);
         }
       }
     });
 
-      // /////////////////////// --  iSupport Services and Client Calls -- //////////////////////
+      // /////////////////////// --  iSupport Services -- //////////////////////
 
   $(".act_dropdrown").change(function () {
     var report = $("#reportDropdown").val();
     var status = $("#statusDropdown").val();
 
 
-    if (report === "2" || report === "3"  ) {
+    if (report === "2" ) {
+      showForms(["new_Activity_ProjNameDropdown" , "new_Activity_ProjTypeDropdown"]);
       if (status === "1") {
-        showForms(["act_form", "contract_details", "act_summary_report"]);
+        showForms(["act_form", "contract_details", "act_summary_report", "new_Activity_ProjNameDropdown" , "new_Activity_ProjTypeDropdown" , "newAct_Btn"]);
 
       } else if (status === "2" || status === "4"   || status === "5" ) {
         showForms(["act_form", "contract_details", "act_summary_report", "MultiParticipant",
-          "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment"]);
+          "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment", "new_Activity_ProjNameDropdown" , "new_Activity_ProjTypeDropdown" , "newAct_Btn"]);
+      }else{
+        hideAllElements();
       }
     }
   });
+
+        // /////////////////////// --  Client Calls -- //////////////////////
+
+        $(".act_dropdrown").change(function () {
+          var report = $("#reportDropdown").val();
+          var status = $("#statusDropdown").val();
+      
+      
+          if ( report === "3"  ) {
+            if (status === "1") {
+              showForms(["act_form", "contract_details", "act_summary_report" , "newAct_Btn"]);
+      
+            } else if (status === "2" || status === "4"   || status === "5" ) {
+              showForms(["act_form", "contract_details", "act_summary_report", "MultiParticipant",
+                "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment" , "newAct_Btn"]);
+            }
+          }
+        });
 
        // /////////////////////// --  Internal Enablement -- //////////////////////
 
@@ -193,11 +214,11 @@ $(document).ready(function () {
     
         if (report === "4") {
           if (status === "1") {
-            showForms(["act_form","act_summary_report"]);
+            showForms(["act_form","act_summary_report" , "newAct_Btn"]);
     
           } else if (status === "2" || status === "4"   || status === "5" ) {
             showForms(["act_form","act_summary_report", "MultiParticipant",
-              "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment"]);
+              "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment" , "newAct_Btn"]);
           }
         }
       });
@@ -210,11 +231,11 @@ $(document).ready(function () {
 
     if (report === "5"  || report === "6") {
       if (status === "1") {
-        showForms(["act_form","contract_details","act_summary_report"]);
+        showForms(["act_form","contract_details","act_summary_report" , "newAct_Btn"]);
 
       } else if (status === "2" || status === "4"   || status === "5" ) {
         showForms(["act_form", "contract_details", "act_summary_report", "MultiParticipant",
-          "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment"]);
+          "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment" , "newAct_Btn"]);
       }
     }
   });
@@ -231,14 +252,14 @@ $(document).ready(function () {
     var Venue = document.getElementById('venue');
 
    
-      if (report === "Skills Development") {
+      if (report === "7") {
 
         timeexpected.disabled = true;
         timereported.disabled = true;
         timeexited.disabled = true;
         Venue.disabled = true;
 
-        showForms(["act_form","act_summary_report","attachment"]);
+        showForms(["act_form","act_summary_report","attachment" , "newAct_Btn"]);
 
       } 
     
@@ -254,14 +275,14 @@ $(".act_dropdrown").change(function () {
   var timeexited = document.getElementById('time_exited');
   var Venue = document.getElementById('venue');
  
-    if (report === "Others") {
+    if (report === "8") {
 
       timeexpected.disabled = true;
       timereported.disabled = true;
       timeexited.disabled = true;
       Venue.disabled = false;
 
-      showForms(["act_form","act_summary_report","attachment"]);
+      showForms(["act_form","act_summary_report","attachment" , "newAct_Btn"]);
 
     } 
   
@@ -270,7 +291,7 @@ $(".act_dropdrown").change(function () {
 });
 
 function hideAllElements() {
-  $("#act_form, #act_details, #contract_details, #act_summary_report, #MultiParticipant, #customer_req, #act_done, #agreements, #act_plan_recommendation, #attachment").hide();
+  $("#act_form, #act_details, #contract_details, #act_summary_report, #MultiParticipant, #customer_req, #act_done, #agreements, #act_plan_recommendation, #attachment, #new_Activity_ProjNameDropdown, #new_Activity_ProjTypeDropdown, #newAct_Btn" ).hide();
 }
 
 function showForms(formIds) {
@@ -293,13 +314,7 @@ document.getElementById('reportDropdown').addEventListener('change', function ()
     // Enable the other two buttons
     projTypeDropdown.disabled = false;
     projectNameDropdown.disabled = false;
-    
 
-  } else {
-    // Disable the other two buttons
-    projTypeDropdown.disabled = true;
-    projectNameDropdown.disabled = true;
-  
   }
 });
 
