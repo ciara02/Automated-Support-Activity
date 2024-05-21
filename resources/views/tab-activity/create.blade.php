@@ -10,15 +10,17 @@
     @endif
     </div>
      
-    
-
+   
 
 <!-- CSS -->
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <form id="updateForm" method="POST" action="{{ route('tab-activity.store') }}" enctype="multipart/form-data">
     @csrf
-
-    <div class="container">
+    <div class="logo_ref">
+        <img src="{{ asset('assets/img/official-logo.png') }}" class="vst-logo mb-2">
+        <p style="margin-left:5%;">ASA Reference Number: <span class="refno" >{{ $asaNumber }}</span></p>
+    </div>
+    <div class="container"  style="margin-left:20%">
         <div class="row justify-content-center">
             <div class="col-6 col-md-4 mb-3 mt-3">
                 <div class="dropdown">
@@ -87,7 +89,7 @@
     <div class="container ">
         <form class="row g-3 mt-3">
 
-            <p style="text-align: right">ASA Reference Number: <span class="refno" >{{ $asaNumber }}</span></p>
+            
             <input type="hidden" name="reference_No" value="{{ $asaNumber }}">
 
             <div id="act_form">
