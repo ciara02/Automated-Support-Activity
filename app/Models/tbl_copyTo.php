@@ -9,5 +9,9 @@ class tbl_copyTo extends Model
 {
     public $timestamps = false;
     protected $table = 'tbl_copyTo';
+
+    protected $primaryKey = 'copy_id';
+
+    protected $fillable = ['copy_name', 'copy_email'];
     use HasFactory;
 }

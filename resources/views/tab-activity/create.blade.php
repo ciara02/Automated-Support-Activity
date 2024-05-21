@@ -73,12 +73,13 @@
             <div class="col-6 col-md-4 mb-3">
                 <div class="dropdown" id="new_Activity_ProjNameDropdown">
                     <label for="projectNameDropdown">Project Name:</label>
-                    <select class="form-control custom-drop-down" id="myDropdown" disabled data-bs-toggle="dropdown"
+                    <select class="form-control custom-drop-down" id="myDropdown" disabled data-bs-toggle="dropdown" name="projNameDropdown"
                         aria-haspopup="true" aria-expanded="false">
                         <option value="" disabled selected>--Select Project Name--</option>
 
                     </select>
                 </div>
+                <input type="hidden" name="selectedProjectName" id="selectedProjectName">
             </div>
         </div>
     </div>
@@ -133,8 +134,9 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="send_copy_to" class="form-label">Copy to:</label> 
-                            <select class="form-control send_copy_to" id="send_copy_to" name="send_copy_toInput" multiple="multiple" 
+                            <select class="form-control send_copy_to" id="send_copy_to" name="send_copy_toInput[]" multiple="multiple" 
                                 ></select>
+                                <input type="hidden" name="copyToManagerEmail[]" id="copyToManagerEmail">
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
