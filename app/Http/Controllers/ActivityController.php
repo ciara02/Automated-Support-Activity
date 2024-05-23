@@ -361,6 +361,23 @@ class ActivityController extends Controller
         return response()->json($engineerString);
     }
 
+    ///////////////////// Get Program /////////////////////
+    public function GetProgramActReport(Request $request)
+    {
+        $refNo = $request->refNo;
+
+        $getProgram = tbl_activityReport::leftjoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
+            ->select('program_name')
+            ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+            ->get();
+
+            $getProgram = $getProgram->pluck('program_name')->toArray();
+            
+            $getProgram = implode(',', $getProgram);
+
+        return response()->json($getProgram);
+    }
+
 
     //////////// Get Copy To Engineer Only /////////////////////////
 

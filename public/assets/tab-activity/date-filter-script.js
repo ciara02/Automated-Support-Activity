@@ -124,7 +124,6 @@ document.addEventListener('DOMContentLoaded', function () {
                         { title: "Reseller", data: "ar_resellers" },
                         { title: "Venue", data: "ar_venue" },
                         { title: "Status", data: "status_name" },
-                        { title: "Program", data: "program_name" },
                     ];
 
                     $('#datatable1').DataTable({

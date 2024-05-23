@@ -89,12 +89,6 @@
              </button>
         </div>
 
-
-        {{-- <a href="{{asset ('uploads/664704ca3de83_LOGO2.png')}}"class="href">File</a> --}}
-        {{-- <link href="{{ asset('assets/Modal/modal.css') }}" rel="stylesheet"> --}}
-        {{-- <a href="{{ asset('uploads/664704ca3de83_LOGO2.png') }}" class="href">File</a> --}}
-
-
         <table id="datatable1" class="table table-striped" style="width:100%">
             <thead>
                 <tr>
@@ -110,7 +104,6 @@
                     <th>Reseller</th>
                     <th>Venue</th>
                     <th>Status</th>
-                    <th>Program</th>
                 </tr>
             </thead>
             <tbody>
@@ -128,7 +121,6 @@
                     <td>{{ $result->ar_resellers }}</td>
                     <td>{{ $result->ar_venue }}</td>
                     <td>{{ $result->status_name }}</td>
-                    <td>{{ $result->program_name }}</td>
                 </tr>
             @endforeach
             </tbody>
