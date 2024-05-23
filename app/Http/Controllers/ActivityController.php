@@ -15,15 +15,13 @@ use Illuminate\Validation\ValidationException;
 use App\Models\tbl_activityType_list;
 use App\Models\tbl_copyTo;
 use App\Models\tbl_participants;
-
-
-
 use App\Models\tbl_productLine;
 
 use App\Models\tbl_program_list;
 use App\Models\tbl_project_list;
 use Carbon\Carbon;
 
+use App\Models\crud_model;
 
 
 
@@ -31,8 +29,9 @@ class ActivityController extends Controller
 {
     public function index()
     {
-
-        return view('tab-activity.index');
+        $results = crud_model::ActivityReportFirst100();
+        return view('tab-activity.index', compact('results'));
+        // return view('tab-activity.index');
     }
 
     public function generateASAnumber()
@@ -621,11 +620,11 @@ class ActivityController extends Controller
                 'status_name',
                 'program_name',
             )
-            ->orderByRaw('ar_date_filed DESC');
+            ->orderByRaw('ar_activityDate DESC');
 
 
         if (!empty($startDate) && !empty($endDate)) {
-            $DigiknowEngr = $DigiknowEngr->whereBetween('ar_date_filed', [$startDate, $endDate]);
+            $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
         }
         if (!empty($engineerName)) {
             $DigiknowEngr = $DigiknowEngr->where('engr_name', 'like', '%' . $engineerName . '%');
