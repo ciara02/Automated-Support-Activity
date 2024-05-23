@@ -255,7 +255,7 @@ table.table-for-print {
 }
 
 /* Adjust padding for anchor */
-.btn.btn-success {
+.btn.btn-success.new-activity {
     padding: 10px 16px; /* Example padding values */
 }
 

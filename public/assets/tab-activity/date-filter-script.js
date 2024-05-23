@@ -124,47 +124,53 @@ document.addEventListener('DOMContentLoaded', function () {
                         data: response,
                         columns: columns,
                         dom: 'Bfrtip',
-                        buttons: [{
-                            extend: 'print',
-                            className: 'btn-primary',
-                            customize: function (win) {
-                                // Add styles to the print view
-                                $(win.document.head).append('<style>head.dt-print-view h1 { text-align: center; margin: 1em; }</style>');
-                                $(win.document.head).append('<style>table.dataTable th, table.dataTable td { word-wrap: break-word; white-space: normal; }</style>');
-                                
-                                // Remove DataTables default heading
-                                $(win.document.head).append('<style>.dt-print-view h1 { display: none; }</style>');
-                                
-                                // Add logo to the top of the document
-                                var imgSrc = "assets/img/official-logo.png";
-                                console.log('Image path:', imgSrc);  // Debugging: Log the image path to console
-                                
-                                // Image styling for fade effect and centering vertically and horizontally
-                                var imgStyle = 'position:fixed; top:50%; left:50%; transform: translate(-50%, -50%); max-width: 50%; max-height: 50%; opacity:0.2;';
-                                
-                                // Prepend the image as a background to the body
-                                $(win.document.body).prepend('<img src="' + imgSrc + '" style="' + imgStyle + '" />');
-                                
-                                // Get the total row count
-                                var rowCount = $('#datatable1').DataTable().rows().count();
-                                
-                                // Append total row count to every page
-                                $(win.document.body).prepend('<div id="row-count" style="position: fixed; top: 0px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
-                                
-                                // Apply styles to the table
-                                $(win.document.body)
-                                    .css('font-size', '10pt')
-                                    .find('table')
-                                    .addClass('compact')
-                                    .css({'font-size': 'inherit', 'z-index': '1'}); // Adjusting z-index of the table
-                                
-                                // Apply word-wrap to each column
-                                $(win.document.body)
-                                    .find('table')
-                                    .find('th, td')
-                                    .css('word-wrap', 'break-word');
+                        buttons: [
+                            {
+                                extend: 'print',
+                                className: 'btn-primary',
+                                customize: function (win) {
+                                    // Add styles to the print view
+                                    $(win.document.head).append('<style>head.dt-print-view h1 { text-align: center; margin: 1em; }</style>');
+                                    $(win.document.head).append('<style>table.dataTable th, table.dataTable td { word-wrap: break-word; white-space: normal; }</style>');
+                                    
+                                    // Remove DataTables default heading
+                                    $(win.document.head).append('<style>.dt-print-view h1 { display: none; }</style>');
+                                    
+                                    // Add logo to the top of the document
+                                    var imgSrc = "assets/img/official-logo.png";
+                                    console.log('Image path:', imgSrc);  // Debugging: Log the image path to console
+                                    
+                                    // Image styling for fade effect and centering vertically and horizontally
+                                    var imgStyle = 'position:fixed; top:50%; left:50%; transform: translate(-50%, -50%); max-width: 50%; max-height: 50%; opacity:0.2;';
+                                    
+                                    // Prepend the image as a background to the body
+                                    $(win.document.body).prepend('<img src="' + imgSrc + '" style="' + imgStyle + '" />');
+                                    
+                                    // Get the total row count
+                                    var rowCount = $('#datatable1').DataTable().rows().count();
+                                    
+                                    // Append total row count to every page
+                                    $(win.document.body).prepend('<div id="row-count" style="position: fixed; top: 0px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
+                                    
+                                    // Apply styles to the table
+                                    $(win.document.body)
+                                        .css('font-size', '10pt')
+                                        .find('table')
+                                        .addClass('compact')
+                                        .css({'font-size': 'inherit', 'z-index': '1'}); // Adjusting z-index of the table
+                                    
+                                    // Apply word-wrap to each column
+                                    $(win.document.body)
+                                        .find('table')
+                                        .find('th, td')
+                                        .css('word-wrap', 'break-word');
+                                }
                             },
-                        }]
+                            {
+                                extend: 'excel',
+                                className: 'btn-primary'
+                            }
+                        ]
                     });
 
                     $('#printButtonContainer').html($('.buttons-print'));

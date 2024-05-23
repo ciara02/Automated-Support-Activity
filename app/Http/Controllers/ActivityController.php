@@ -956,6 +956,7 @@ class ActivityController extends Controller
                 //Contract Details
                 'resellers_Input' => 'nullable',
                 'resellers_contact_Input' => 'nullable',
+                'resellers_email_Input' => 'nullable',
                 'enduser_Input' => 'nullable',
                 'enduser_contact_Input' => 'nullable',
                 'enduser_email_Input' => 'nullable',

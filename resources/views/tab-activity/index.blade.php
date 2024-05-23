@@ -82,7 +82,7 @@
     
         <div class="table-btn-container">
             <div id="printButtonContainer"></div> <!-- Placeholder for the print button -->
-            <a class="btn btn-success" href="{{ route('tab-activity.create') }}" role="button">New Activity</a>
+            <a class="btn btn-success new-activity" href="{{ route('tab-activity.create') }}" role="button">New Activity</a>
             <button type="button" class="btn btn-primary" style="margin-left:10px;" id="quick_add_activitybtn" data-bs-toggle="modal"
             data-bs-target="#add_quick_activity">
             Quick Add Activity
