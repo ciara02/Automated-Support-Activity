@@ -124,11 +124,12 @@ document.addEventListener('DOMContentLoaded', function () {
                         data: response,
                         columns: columns,
                         dom: 'Bfrtip',
+                        autoWidth: true,
                         buttons: [
                             {
                                 extend: 'print',
                                 text: '<i class="bi bi-printer"></i> Print',
-                                className: 'btn-primary',
+                                className: 'buttons-print btn btn-success',
                                 title: function () {
                                     var currentDate = new Date();
                                     var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
@@ -175,7 +176,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             {
                                 extend: 'excel',
                                 text: '<i class="bi bi-file-earmark-excel"></i> Excel',
-                                className: 'btn-primary',
+                                className: 'buttons-excel btn btn-primary',
                                 filename: function () {
                                     var currentDate = new Date();
                                     var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
@@ -186,6 +187,17 @@ document.addEventListener('DOMContentLoaded', function () {
                         initComplete: function() {
                             // Move buttons to the container
                             $('#printButtonContainer').html($('.dt-buttons'));
+
+                             // Adjust buttons style and size to match Bootstrap's success and primary buttons
+                    $('.buttons-print, .buttons-excel').each(function() {
+                        $(this).removeClass('dt-button')
+                               .addClass('btn')
+                               .css({
+                                   'padding': '0.375rem 0.75rem',
+                                   'font-size': '1rem',
+                                   'border-radius': '.25rem'
+                               });
+                    });
                         }
                     });
                 },

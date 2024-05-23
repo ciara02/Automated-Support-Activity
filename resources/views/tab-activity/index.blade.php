@@ -95,7 +95,7 @@
         {{-- <a href="{{ asset('uploads/664704ca3de83_LOGO2.png') }}" class="href">File</a> --}}
 
 
-        <table id="datatable1" class="table table-striped" style="width:100%">
+        <table id="datatable1" class="cell-border table table-striped " style="width:100%; overflow-x: auto;">
             <thead>
                 <tr>
                     <th>Date</th>
@@ -126,9 +126,6 @@
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
 
-    <!-- Include DataTables JavaScript -->
-    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
-
     <!-- Include DataTables Bootstrap 5 Integration -->
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
 
@@ -150,7 +147,6 @@
     
 <!-- Include DataTables Buttons Extension JavaScript -->
 <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
 <script src="https://cdn.datatables.net/buttons/1.7.1/js/dataTables.buttons.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
 <script src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.html5.min.js"></script>
