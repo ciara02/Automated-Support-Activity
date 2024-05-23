@@ -127,7 +127,13 @@ document.addEventListener('DOMContentLoaded', function () {
                         buttons: [
                             {
                                 extend: 'print',
+                                text: '<i class="bi bi-printer"></i> Print',
                                 className: 'btn-primary',
+                                filename: function () {
+                                    var currentDate = new Date();
+                                    var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                                    return 'ASA_Activity_Report_Print' + formattedDate;
+                                },
                                 customize: function (win) {
                                     // Add styles to the print view
                                     $(win.document.head).append('<style>head.dt-print-view h1 { text-align: center; margin: 1em; }</style>');
@@ -168,13 +174,20 @@ document.addEventListener('DOMContentLoaded', function () {
                             },
                             {
                                 extend: 'excel',
-                                className: 'btn-primary'
+                                text: '<i class="bi bi-file-earmark-excel"></i> Excel',
+                                className: 'btn-primary',
+                                filename: function () {
+                                    var currentDate = new Date();
+                                    var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                                    return 'ASA_Activity_Report_Excel_' + formattedDate;
+                                }
                             }
-                        ]
+                        ],
+                        initComplete: function() {
+                            // Move buttons to the container
+                            $('#printButtonContainer').html($('.dt-buttons'));
+                        }
                     });
-
-                    $('#printButtonContainer').html($('.buttons-print'));
-                    
                 },
                 
                 error: function (xhr, status, error) {
