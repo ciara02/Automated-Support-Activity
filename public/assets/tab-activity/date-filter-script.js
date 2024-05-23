@@ -129,10 +129,10 @@ document.addEventListener('DOMContentLoaded', function () {
                                 extend: 'print',
                                 text: '<i class="bi bi-printer"></i> Print',
                                 className: 'btn-primary',
-                                filename: function () {
+                                title: function () {
                                     var currentDate = new Date();
                                     var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                                    return 'ASA_Activity_Report_Print' + formattedDate;
+                                    return 'ASA Activity Report - ' + formattedDate;
                                 },
                                 customize: function (win) {
                                     // Add styles to the print view
@@ -179,7 +179,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                 filename: function () {
                                     var currentDate = new Date();
                                     var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                                    return 'ASA_Activity_Report_Excel_' + formattedDate;
+                                    return 'ASA Activity Report- ' + formattedDate;
                                 }
                             }
                         ],
