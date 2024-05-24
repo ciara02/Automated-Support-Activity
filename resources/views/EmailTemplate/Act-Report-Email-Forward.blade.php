@@ -80,6 +80,20 @@
         @endif
 
     </div>
+
+
+<!-- In your Blade view -->
+<form action="{{ route('send.email') }}" method="POST">
+    @csrf
+    <input type="hidden" name="data" value="{{ json_encode($data) }}">
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+    <button type="submit">Send to Email</button>
+</form>
+
+
+
+
 </body>
 
 </html>
