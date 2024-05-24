@@ -13,6 +13,8 @@ use App\Http\Controllers\MandaysController;
 use App\Http\Controllers\ExperienceCenterController;
 use App\Http\Controllers\LDAPController;
 use App\Http\Controllers\EditandCloneController;
+use App\Http\Controllers\EmailSending;
+use App\Http\Controllers\EmailSendingController;
 
 //Log Out
 Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout');
@@ -78,10 +80,13 @@ Route::get('/tab-activity/index/GetProgramActReport', [ActivityController::class
 // Get File 
 Route::get('/tab-activity/index/getFile', [ActivityController::class, 'getFile']);
 
-
 // Activity Report Save Image
 Route::post('/tab-activity/index/getImage', [EditandCloneController::class, 'GetImage']);
 Route::post('/tab-activity/index/editImage', [EditandCloneController::class, 'editImage']);
+
+// Activity Report Forward to Email
+Route::post('/EmailTemplate/Act-Report-Email-Forward/storeData', [EmailSendingController::class, 'storeData']);
+Route::get('/EmailTemplate/Act-Report-Email-Forward', [EmailSendingController::class, 'template'])->name('EmailTemplate.Forward');
 
 
 

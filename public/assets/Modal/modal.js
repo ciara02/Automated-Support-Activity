@@ -327,11 +327,7 @@ $(document).ready(function () {
 
     });
 
-    // // Save button click event
-    // $('#saveButton').click(function () {
-    //     toggleInputs(true); // Disable inputs
-    //     toggleButtons(false); // Show forward and clone buttons
-    // });
+
 
     // Cancel button click event
     $('#cancelButton').click(function () {
@@ -1144,6 +1140,130 @@ function validateFormData() {
 
     return true;
 }
+
+$(document).ready(function () {
+    $("#forwardButton").off("click").on("click", function (e) {
+        e.preventDefault();
+
+        var report = $('#reportDropdown1').val();
+        var status = $('#statusDropdown1').val();
+        var projtype = $('#projtype_button1').val();
+        var projname = $('#myDropdown1  option:selected').text().trim();
+        var reference_num = $('#reference_no .reference_no').text();
+
+        var act_details = $('#Activity_details').val();
+        var act_details_req = $('#act_details_requester').val();
+        var product_engr = $('#engineers_modal option:selected')
+        .map(function () {
+            return $(this).text().trim();
+        })
+        .get()
+        .join(', ');
+
+        var date_filed = $('#Date_Filed').val();
+        var act_details_activity = $('#act_details_activity').val();
+        var copy_to = $('#Copy_to option:selected')
+        .map(function () {
+            return $(this).text().trim();
+        })
+        .get()
+        .join(', ');
+        var date_needed = $('#Date_Needed').val();
+        var special_instr = $('#special_instruction').val();
+
+        var reseller = $('#Reseller').val();
+        var reseller_contact = $('#reseller_contact_info').val();
+        var reseller_phone_email = $('#reseller_phone_email').val();
+        var enduser_name = $('#end_user_name').val();
+        var enduser_contact = $('#end_user_contact').val();
+        var enduser_email = $('#end_user_email').val();
+        var enduser_location = $('#end_user_loc').val();
+
+
+        var Act_date = $('#act_date').val();
+        var Activity_type = $('#Activity_Type').val();
+        var Program = $('#program').val();
+        var Product_line = $('#product_line option:selected')
+        .map(function () {
+            return $(this).text().trim();
+        })
+        .get()
+        .join(', ');
+
+   
+
+        var engineer_name = $('#engineers_modal_two option:selected')
+        .map(function () {
+            return $(this).text().trim();
+        })
+        .get()
+        .join(', ');
+
+        var Venue = $('#venue').val();
+        var Send_copy_to = $('#sendcopyto').val();
+
+
+        var Time_expected1 = $('#time_expected1').val();
+        var Time_reported1 = $('#time_reported1').val();
+        var Time_exited1 = $('#time_exited1').val();
+
+        var customer_req = $('#customerReqfield').val();
+        var Activity_Done = $('#activity_donefield').val();
+        var Agreements = $('#Agreementsfield').val();
+
+        var formData = [];
+        $(".participantposition").each(function () {
+            var participant = $(this).find(".participant").val();
+            var position = $(this).find(".position").val();
+            if (participant !== undefined && position !== undefined && participant !== "" && position !== "") {
+                formData.push({ participant: participant, position: position });
+            }
+        });
+
+        var ActionPlanRecommendation = [];
+        $(".actionplan").each(function () {
+            var plantarget = $(this).find(".PlanTarget").val();
+            var details = $(this).find(".Details").val();
+            var planowner = $(this).find(".PlanOwner").val();
+            if (plantarget !== undefined && details !== undefined && planowner !== undefined
+                && plantarget !== "" && details !== "" && planowner !== "") {
+                ActionPlanRecommendation.push({ plantarget: plantarget, details: details, planowner: planowner });
+            }
+        });
+
+             // Capture attachment information
+             var attachments = [];
+             $("#fileDisplay a").each(function () {
+                 var attachment = $(this).attr("href");
+                 if (attachment) {
+                     attachments.push(attachment);
+                 }
+             });
+
+        // Storing data in sessionStorage
+        var dataToStore = {
+          report,status, projtype,projname, reference_num, act_details, act_details_req,product_engr,date_filed,
+          act_details_activity, copy_to, date_needed, special_instr,reseller,reseller_contact,reseller_phone_email,
+          enduser_name,enduser_contact,enduser_email,enduser_location, Act_date, Activity_type, Program,Product_line,
+          Time_expected1, Time_reported1, Time_exited1, engineer_name,Venue,Send_copy_to, customer_req,Activity_Done,Agreements,formData,
+          ActionPlanRecommendation,attachments
+          
+        };
+
+        $.ajax({
+            type: 'POST',
+            url: '/EmailTemplate/Act-Report-Email-Forward/storeData',
+            data: {
+                reportData: JSON.stringify(dataToStore),
+                _token: $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function (response) {
+                window.open('/EmailTemplate/Act-Report-Email-Forward', '_blank');
+            }
+        });
+
+    });
+});
 
 
 
