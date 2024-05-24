@@ -136,7 +136,7 @@
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">Date Needed:</label> 
                             <input type="date" class="form-control datepicker" id="validationServer12" placeholder="" name="date_needed_Input"
-                                >
+                               value="{{ now()->format('Y-m-d') }}" >
                         </div>
 
                         <div class="col-md-8 d-flex align-items-center gap-2 mt-2">
@@ -250,7 +250,7 @@
                         
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="prod_code" class="form-label">Product Code:</label>
-                            <input type="text" class="form-control" id="prod_code" placeholder="" value=""  disabled >
+                            <input type="text" class="form-control" id="prod_code" placeholder="" value=""   >
                         </div>
                         <input type="hidden" id="prod_code_input"  name="productCodes[]">
                         
@@ -258,7 +258,7 @@
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="time_expected" class="form-label">Time Expected From Client:</label>
                             <select class="form-select get_time" id="time_expected" aria-describedby="time_expected" name="time_expected_Input">
-                                <option value="" disabled selected>--Select Time--</option>
+                                <option value=""  selected>--Select Time--</option>
                             </select>
                         </div>
 
@@ -266,7 +266,7 @@
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="time_reported" class="form-label">Time Reported to Client:</label>
                             <select class="form-select get_time" id="time_reported" aria-describedby="time_reported" name="time_reported_Input" >
-                            <option value="" disabled selected>--Select Time--</option>
+                            <option value=""  selected>--Select Time--</option>
                             </select>
                         </div>
 
@@ -274,7 +274,7 @@
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                             <label for="time_exited" class="form-label">Time Exited From Client:</label>
                             <select class="form-select get_time" id="time_exited" aria-describedby="time_exited" name="time_exited_Input">
-                                <option value="" disabled selected>--Select Time--</option>
+                                <option value=""  selected>--Select Time--</option>
                             </select>
                         </div>
 
@@ -302,9 +302,194 @@
                     </div>
                 </div>
             </div>
+            <div class="mb-4"></div>
+            {{-- Tech or Prod Skills--}}
+            <div class="card" id="techProdCardbody">
+                <div class="card-body">
+                    <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                        <div class="input-group mb-2">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text">Technology/ Product Learned:</div>
+                            </div>
+                            <input type="text" class="form-control" id="techprodLearned" >
+                        </div>
+                    </div>
+                </div>
 
+            </div>
+            <div class="mb-4"></div>
+            {{-- Training Name --}}
+            <div class="card" id="trainingCardBody">
+                <div class="card-body" row>
+                    <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                        <div class="input-group mb-2">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text">Training Name:</div>
+                            </div>
+                            <input type="text" class="form-control" id="trainingName" >
+                        </div>
+                    </div>
+                    <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                        <div class="input-group mb-2">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text">Location:</div>
+                            </div>
+                            <input type="text" class="form-control" id="location" >
+                        </div>
+                    </div>
+                    <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                        <div class="input-group mb-2">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text">Speaker/s:</div>
+                            </div>
+                            <input type="text" class="form-control" id="speaker" >
+                        </div>
+                    </div>
+                    <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                        <div class="input-group mb-2">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text">Attendees:</div>
+                            </div>
+                            <div style="margin-left: 2%" class="mt-2">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="BPsInput" id="bpCheckbox" value="BPs">
+                                    <label class="form-check-label" for="bpCheckbox">BPs</label>
+                                  </div>
+                                  <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="EUsInput" id="euCheckbox" value="EUs">
+                                    <label class="form-check-label" for="euCheckbox">EUs</label>
+                                  </div>
+                                  <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="MSIInput" id="MSICheckbox" value="MSI">
+                                    <label class="form-check-label" for="MSICheckbox">MSI</label>
+                                  </div>
+                            </div>  
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-4"></div>
+            {{-- Exam Status --}}
+            <div class="card" id="examStatus">
+                <div class="card-body row">
+                    <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                        <div class="input-group mb-2">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text">Title:</div>
+                            </div>
+                            <input type="text" class="form-control" id="title" disabled>
+                        </div>
+                    </div>
+                    <div class="w-100"></div>
+                    <div class="col align-items-center gap-2 mb-4" style="margin-top: 15px;">
+                        <div class="input-group mb-2">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text">Exam Code/Name:</div>
+                            </div>
+                            <input type="text" class="form-control" id="examCode" disabled>
+                        </div>
+                    </div>
+
+                    <div class="w-100"></div>
+                    <div class="col-md-4 d-flex align-items-center gap-4 mb-4">
+                        <label for="takeStatusDropdown" class="col-md-4">Take Status:</label>
+                        <select class="form-select" id="takeStatusDropdown" disabled
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                            style="width: 300px;" required name="takeStatusDropdown"
+                            data-ar-take-status="">
+                            <option value="take1">Take 1 </option>
+                            <option value="take2">Take 2 </option>
+                            <option value="ntTake">Nth Take</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3 d-flex align-items-center gap-2 mb-4">
+                        <label for="scoreDropdown" class="me-2">Score:</label>
+                        <select class="form-select " id="scoreDropdown" data-bs-toggle="dropdown"
+                            disabled aria-haspopup="true" aria-expanded="false"
+                            style="width: 300px;" required name="type">
+                            <option value="passed">Passed</option>
+                            <option value="failed">Failed</option>
+                        </select>
+
+                    </div>
+                    <div class="col-md-5 d-flex align-items-center gap-3 mb-4">
+                        <label for="examTypeDropdown" class="col-md-3">Exam Type:</label>
+                        <select class="form-select " id="examTypeDropdown"
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                            style="width: 300px;" required name="examTypeDropdown" disabled>
+                            <option value="promTech">Prometric Technical Exam</option>
+                            <option value="promSales">Prometric Sales Exam</option>
+                            <option value="olTech">Online Technical Exam</option>
+                            <option value="olSales">Online Sales Exam</option>
+                        </select>
+
+                    </div>
+                    <div class="col-md-5 d-flex align-items-center mb-4" style="margin-top: 15px;">
+                        <label for="incentiveStatusDropdown" class="col-md-5">Incentive
+                            Status:</label>
+                        <select class="form-select " id="incentiveStatusDropdown"
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                            style="width: 300px;" required name="incentiveStatusDropdown"
+                            disabled>
+                            <option value="request">For HR Request</option>
+                            <option value="collected">Collected</option>
+                            <option value="noIncentive">No Incentive</option>
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-7 d-flex align-items-center mb-4" style="margin-top: 15px;">
+                        <label for="incentiveDetailsDropdown" class="col-md-3  ">Incentive
+                            Details:</label>
+                        <select class="form-select" id="incentiveDetailsDropdown" disabled
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                            required name="incentiveDetailsDropdown">
+                            <option value="complex1">Preferred - Complex (1 exam track) => P5000
+                            </option>
+                            <option value="complex2">Preferred - Complex (2 or more exams track) =>
+                                P10000
+                            </option>
+                            <option value="simple1">Preferred - Simple (1 exam track) => P3000
+                            </option>
+                            <option value="simple2">Preferred - Simple (2 or more exams track) =>
+                                P5000
+                            </option>
+                            <option value="suppComp1">Supplemental - Complex (1 exam track) =>
+                                P2000
+                            </option>
+                            <option value="suppComp2">Supplemental - Complex (2 or more exams
+                                track) => P3000
+                            </option>
+                            <option value="suppSimp1">Supplemental - Simple (1 exam track) =>
+                                P500
+                            </option>
+                            <option value="suppSimp2">Supplemental - Simple (2 or more exams
+                                track)
+                                =>
+                                P1000
+                            </option>
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-5  align-items-center gap-2 mb-2"
+                        style="margin-top: 15px;">
+                        <div class="input-group mb-2">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text">Incentive Amount:</div>
+                            </div>
+                            <input type="text" class="form-control" id="amount" disabled>
+                        </div>
+                    </div>
+
+
+                </div>
+
+            </div>
             {{-- ------------------------------------------------------------------------------------------ --}}
             <div class="mb-4"></div>
+            
 
             <div class="card" id="MultiParticipant">
                 <div class="card-header">
@@ -471,7 +656,7 @@
         </form>
     </div>
 
-</form>F
+</form>
 
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>

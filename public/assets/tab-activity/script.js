@@ -335,7 +335,7 @@ $(".act_dropdrown").change(function () {
 });
 
 function hideAllElements() {
-  $("#act_form, #act_details, #contract_details, #act_summary_report, #MultiParticipant, #customer_req, #act_done, #agreements, #act_plan_recommendation, #attachment, #new_Activity_ProjNameDropdown, #new_Activity_ProjTypeDropdown, #newAct_Btn" ).hide();
+  $("#act_form, #act_details, #contract_details, #act_summary_report, #MultiParticipant, #customer_req, #act_done, #agreements, #act_plan_recommendation, #attachment, #new_Activity_ProjNameDropdown, #new_Activity_ProjTypeDropdown, #newAct_Btn, #techProdCardbody, #trainingCardBody, #examStatus" ).hide();
 }
 
 function showForms(formIds) {
