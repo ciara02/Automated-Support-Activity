@@ -130,6 +130,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         scrollX: true,
                         data: response,
                         columns: columns,
+                        order: [[0, 'ASC']],
                         dom: 'Bfrtip',
                         buttons: [{
                             extend: 'print',
