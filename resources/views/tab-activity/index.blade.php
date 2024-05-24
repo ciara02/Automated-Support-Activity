@@ -126,9 +126,6 @@
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
 
-    <!-- Include DataTables Bootstrap 5 Integration -->
-    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
-
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
     <!-- Include your script.js file -->
@@ -136,7 +133,6 @@
     <script src="{{ asset('assets/tab-activity/act-report-engr-script.js') }}"></script>
     <script src="{{ asset('assets/tab-activity/script.js') }}"></script>
 
-   
     <script src="{{ asset('assets/tab-activity/date-filter-script.js') }}"></script>
 
     <script src="{{ asset('assets/tab-activity/act-report-form-script.js') }}"></script>
@@ -147,6 +143,7 @@
     
 <!-- Include DataTables Buttons Extension JavaScript -->
 <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
 <script src="https://cdn.datatables.net/buttons/1.7.1/js/dataTables.buttons.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
 <script src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.html5.min.js"></script>

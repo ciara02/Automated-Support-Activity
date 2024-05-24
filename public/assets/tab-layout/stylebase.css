@@ -205,10 +205,6 @@ div.dataTables_wrapper div.dataTables_length select {
     overflow-y: auto;
 }
 
-table.dataTable tbody td {
-    line-height: 50px; /* Adjust this value as needed */
-}
-
 .footer {
     position: relative;
     min-height: 75px;
