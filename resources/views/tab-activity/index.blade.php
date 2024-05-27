@@ -157,6 +157,10 @@
 
     <script src="{{ asset('assets/tab-activity/act-report-quickadd.js') }}"></script>
     <script src="{{ asset('assets/Modal/modal2.js') }}"></script>
+
+
+        <!-- Send Form -->
+    <script src="{{ asset('assets/template/forward.js') }}"></script>
     
 <!-- Include DataTables Buttons Extension JavaScript -->
 <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>

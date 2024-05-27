@@ -454,7 +454,7 @@
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                 <button type="button" id="Back" class="btn btn-warning" data-bs-toggle="modal"
                     data-bs-target="#exampleModal">Cancel</button>
-                <button type="button" id="forwardButton" class="btn btn-info">Send </button>
+                <button type="button" id="sendactivity" class="btn btn-info">Send </button>
             </div>
         </div>
     </div>

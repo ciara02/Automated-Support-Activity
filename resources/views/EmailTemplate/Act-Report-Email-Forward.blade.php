@@ -13,15 +13,7 @@
 
 <body>
 
-    <!-- In your Blade view -->
-    <form action="{{ route('send.email') }}" method="POST">
-        @csrf
-        <input type="hidden" name="data" value="{{ json_encode($data) }}">
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required>
-        <button type="submit">Send to Email</button>
-    </form>
-
+    <p>{{ $data['sendMessage'] }}</p> 
 
     <div class="container">
 
@@ -419,6 +411,5 @@
 
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
 
-<script src="{{ asset('assets/template/act-report-email-forward.js') }}"></script>
 
 </html>
