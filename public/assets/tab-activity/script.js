@@ -816,3 +816,13 @@ Filevalidation = () => {
       }
   }
 }
+
+ // Function to trigger the date/month picker when the input gains focus
+ document.querySelectorAll('input[type="month"], input[type="date"]').forEach(function(input) {
+  input.addEventListener('click', function(event) {
+      // If the input already has focus, call showPicker again
+      if (document.activeElement === this && this.showPicker) {
+          this.showPicker();
+      }
+  });
+});
