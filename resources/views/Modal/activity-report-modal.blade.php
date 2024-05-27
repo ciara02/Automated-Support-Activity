@@ -12,11 +12,12 @@
                 <p class="report hidden" id="report_category"><b>Original Report Details</b></span></p>
                 <p class="report hidden" id="report_category">Report: <span class="report" name = "report"></span></p>
                 <p class="status hidden" id="report_status">Status: <span class="status" name = "status"></span></p>
-                <p class="proj_name hidden" id="project">Project Name: <span class="proj_name" name = "project_name"></span>
+                <p class="proj_name hidden" id="project">Project Name: <span class="proj_name"
+                        name = "project_name"></span>
                 </p>
                 <p class="proj_type hidden" id="project_type">Project Type: <span class="proj_type"
                         name = "project_type"></span></p>
-               
+
             </div>
 
             <div class="modal-header">
@@ -30,12 +31,17 @@
                                     name="report_Dropdown_Input" disabled required>
                                     <option class="" value="" selected>--Select Report--</option>
                                     <option value="Support Request" class="SupportRequest">Support Request</option>
-                                    <option value="iSupport Services" class="iSupportServices">iSupport Services</option>
+                                    <option value="iSupport Services" class="iSupportServices">iSupport Services
+                                    </option>
                                     <option value="Client Calls" class="Client Calls">Client Calls</option>
-                                    <option value="Internal Enablement" class="InternalEnablement">Internal Enablement</option>
-                                    <option value="Partner Enablement/Recruitment" class="PartnerEnablement/Recruitment">Partner Enablement/Recruitment</option>
-                                    <option value="Supporting Activity" class="SupportingActivity">Supporting Activity</option>
-                                    <option value="Skills Development" class="SkillsDevelopment">Skills Development</option>
+                                    <option value="Internal Enablement" class="InternalEnablement">Internal Enablement
+                                    </option>
+                                    <option value="Partner Enablement/Recruitment"
+                                        class="PartnerEnablement/Recruitment">Partner Enablement/Recruitment</option>
+                                    <option value="Supporting Activity" class="SupportingActivity">Supporting Activity
+                                    </option>
+                                    <option value="Skills Development" class="SkillsDevelopment">Skills Development
+                                    </option>
                                     <option value="Others" class="Others">Others</option>
                                 </select>
                             </div>
@@ -48,7 +54,8 @@
                                     aria-haspopup="true" aria-expanded="false" name="projectType_Dropdown_Input">
                                     <option value="" selected>--Select Project Type--</option>
                                     <option value="Implementation" class="Implementation">Implementation</option>
-                                    <option value="Maintenance Agreement" class="Maintenance Agreement">Maintenance Agreement</option>
+                                    <option value="Maintenance Agreement" class="Maintenance Agreement">Maintenance
+                                        Agreement</option>
                                 </select>
                             </div>
                         </div>
@@ -61,16 +68,17 @@
                                 <label for="statusDropdown">Status:</label>
                                 <select class="form-control act_dropdrown" id="statusDropdown1"
                                     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                    name="status_Dropdown_Input" disabled  required>
+                                    name="status_Dropdown_Input" disabled required>
                                     <option value="" selected>--Select Status--</option>
                                     <option value="Pending" class="pending">Pending</option>
                                     <option value="Cancelled" class="cancelled">Cancelled</option>
-                                    <option value="Activity Report being created" class="creating">Activity Report being created</option>
+                                    <option value="Activity Report being created" class="creating">Activity Report being
+                                        created</option>
                                     <option value="Completed" class="completed">Completed</option>
                                 </select>
                             </div>
                         </div>
-                        
+
                         <div class="col-6 col-md-4 mb-3">
                             <div class="dropdown">
                                 <label for="projectNameDropdown">Project Name:</label>
@@ -80,7 +88,7 @@
                                 </select>
                             </div>
                         </div>
-                        
+
 
                     </div>
                 </div>
@@ -88,7 +96,7 @@
 
             <div class="Reports">
                 <p class="reference_no" id="reference_no">Reference No: <span class="reference_no"
-                    name = "reference_number"></span></p>
+                        name = "reference_number"></span></p>
             </div>
 
             <div class="modal-body">
@@ -138,8 +146,8 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                                 <label for="Copy_to" class="form-label">Copy To:</label>
-                                <select class="form-control" id="Copy_to" name="Copy_to"
-                                    multiple="multiple" required></select>
+                                <select class="form-control" id="Copy_to" name="Copy_to" multiple="multiple"
+                                    required></select>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
@@ -249,28 +257,29 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                                 <label for="time_expected1" class="form-label">Time Expected From Client:</label>
-                                <select class="form-control get_time" id="time_expected1"
-                                    name="time_expected1" required>
-                                
+                                <select class="form-control get_time" id="time_expected1" name="time_expected1"
+                                    required>
+
                                 </select>
-                                
+
                                 <!-- Options will be dynamically populated -->
                             </div>
                             <input type="hidden" name="time_expected_id1" id="time_expected_id1">
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                                 <label for="time_reported1" class="form-label">Time Reported to Client:</label>
-                                <select class="form-select get_time" id="time_reported1" aria-describedby="time_reported1" required>
+                                <select class="form-select get_time" id="time_reported1"
+                                    aria-describedby="time_reported1" required>
                                 </select>
                             </div>
                             <input type="hidden" name="time_reported_id1" id="time_reported_id1">
-                            
+
 
 
                             <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                                 <label for="time_exited" class="form-label">Time Exited From Client:</label>
-                                <select class="form-select get_time" id="time_exited1" aria-describedby="time_exited1"
-                                    required>
+                                <select class="form-select get_time" id="time_exited1"
+                                    aria-describedby="time_exited1" required>
 
                                 </select>
                             </div>
@@ -310,7 +319,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="card mt-3" id="customer_requirements">
                     <div class="card-header">
                         I. Customer Requirements
@@ -360,8 +369,8 @@
                     <div class="card-header">IV. Action Plan / Recommendation</div>
                     <div class="card-body">
                         {{-- <div class="row cloned-action-plan-recommendation-modal" id="ActionPlan_Recommendation"> --}}
-                            <div id="ActionPlan_Recommendation">
-                         <!-- Dynamic Action Plan and Recommendation fields will be appended here -->
+                        <div id="ActionPlan_Recommendation">
+                            <!-- Dynamic Action Plan and Recommendation fields will be appended here -->
                         </div>
                     </div>
                 </div>
@@ -379,7 +388,7 @@
                     </div>
                 </div>
 
-              
+
                 {{-- /////////////////////// File Viewing /////////////////////////// --}}
                 <p class="text" style="color: rgb(0, 0, 0);">Attachments:</p>
                 <div id="fileDisplay" class="mt-3"></div>
@@ -388,6 +397,8 @@
                 <div class="d-flex justify-content-center gap-2 custom-position">
                     <button type="button" id="editbutton" class="btn btn-primary">Edit</button>
                     <button type="button" id="forwardButton" class="btn btn-warning">Forward</button>
+                    <button type="button" id="forwardButton2" class="btn btn-warning" data-bs-toggle="modal"
+                        data-bs-target="#forwardmodal">Forward 2</button>
                     <button type="button" id="cloneButton" class="btn btn-info">Clone</button>
                     <button type="button" id="saveCloneButton" class="btn btn-success">Save Clone</button>
 
@@ -404,4 +415,48 @@
     </div>
 </div>
 
-
+<!-- Second Modal -->
+<div class="modal fade" id="forwardmodal" tabindex="-1" aria-labelledby="forwardmodalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered  modal-m">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="forwardmodalLabel">Forward Activity</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" style="margin: 0 30px; text-align: justify; height: 480px; overflow-y: auto;">
+                <div class="mb-3">
+                    <label for="txtTo" class="form-label"><b>To:</b></label>
+                    <input type="email" class="form-control" id="txtTo" name="txtTo"
+                        placeholder="Required." title="Indicate Email address separated by comma(,)." required
+                        multiple />
+                </div>
+                <div class="mb-3">
+                    <label for="txtCC" class="form-label"><b>CC:</b></label>
+                    <input type="email" class="form-control" id="txtCC" name="txtCC"
+                        placeholder="Optional." title="Indicate Email address separated by comma(,)." multiple />
+                </div>
+                <div class="mb-3">
+                    <label for="txtBCC" class="form-label"><b>BCC:</b></label>
+                    <input type="email" class="form-control" id="txtBCC" name="txtBCC"
+                        placeholder="Optional." />
+                </div>
+                <div class="mb-3">
+                    <label for="txtSubject" class="form-label"><b>Subject:</b></label>
+                    <input type="text" class="form-control" id="txtSubject" name="txtSubject"
+                        placeholder="Subject of the email." required />
+                </div>
+                <div class="mb-3">
+                    <label for="txtMessage" class="form-label"><b>Message:</b></label>
+                    <textarea id="txtMessage" name="txtMessage" class="form-control" style="height: 200px; resize: vertical;"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer d-flex justify-content-center gap-2 custom-position">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" id="Back" class="btn btn-warning" data-bs-toggle="modal"
+                    data-bs-target="#exampleModal">Cancel</button>
+                <button type="button" id="forwardButton" class="btn btn-info">Send </button>
+            </div>
+        </div>
+    </div>
+</div>
+</div>

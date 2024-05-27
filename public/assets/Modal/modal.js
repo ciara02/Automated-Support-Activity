@@ -291,6 +291,17 @@ $(document).ready(function () {
 
     });
 
+      // Edit button click event
+      $('#forwardButton2').click(function () {
+
+        // Toggle the disabled attribute of input fields
+        toggleInputs(false); // Enable inputs
+        // toggleButtons(true); // Show save and cancel buttons
+
+    });
+
+    
+
 
     // Edit button click event
     $('#cloneButton').click(function () {
