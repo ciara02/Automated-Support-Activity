@@ -250,54 +250,62 @@
                         
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="prod_code" class="form-label">Product Code:</label>
-                            <input type="text" class="form-control" id="prod_code" placeholder="" value=""   >
+                            <input type="text" class="form-control" id="prod_code" placeholder="" value=""  disabled >
                         </div>
                         <input type="hidden" id="prod_code_input"  name="productCodes[]">
                         
-
-                        <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                            <label for="time_expected" class="form-label">Time Expected From Client:</label>
-                            <select class="form-select get_time" id="time_expected" aria-describedby="time_expected" name="time_expected_Input">
+                        <div class="row mb-2 mt-2" id="time_form" >
+                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                <label for="time_expected" class="form-label">Time Expected From Client:</label>
+                                <select class="form-select get_time" id="time_expected" aria-describedby="time_expected" name="time_expected_Input">
+                                    <option value=""  selected>--Select Time--</option>
+                                </select>
+                            </div>
+    
+    
+                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                <label for="time_reported" class="form-label">Time Reported to Client:</label>
+                                <select class="form-select get_time" id="time_reported" aria-describedby="time_reported" name="time_reported_Input" >
                                 <option value=""  selected>--Select Time--</option>
-                            </select>
+                                </select>
+                            </div>
+    
+    
+                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                                <label for="time_exited" class="form-label">Time Exited From Client:</label>
+                                <select class="form-select get_time" id="time_exited" aria-describedby="time_exited" name="time_exited_Input">
+                                    <option value=""  selected>--Select Time--</option>
+                                </select>
+                            </div>
+    
+    
                         </div>
 
-
-                        <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                            <label for="time_reported" class="form-label">Time Reported to Client:</label>
-                            <select class="form-select get_time" id="time_reported" aria-describedby="time_reported" name="time_reported_Input" >
-                            <option value=""  selected>--Select Time--</option>
-                            </select>
+                        <div class="row  mb-3 mt-3 ">
+                            <div class="col-md-3 " id="venue_form">
+                                <div class="d-flex align-items-center">
+                                    <label for="venue" class="form-label me-2">Venue:</label>
+                                    <input type="text" class="form-control gap-2" id="venue" placeholder="" value="" name="venue_Input"> 
+                                </div>
+                            </div>
+                            <div class="col-md-3 gap-2">
+                                <div class="d-flex align-items-center">
+                                    <label for="engineer" class="form-label me-2">Engineer:</label>
+                                    <select class="form-select gap-2" id="engineer" name="engineer_Input[]" value="{{ Auth::user()->name }}" aria-describedby="engineer">
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 gap-2">
+                                <div class="d-flex align-items-center">
+                                <label for="validationServer12" class="form-label">Send Copy To:</label>
+                                <input type="email" class="form-control" id="send_copy_To" name="send_copy_To"
+                                    placeholder="Enter email addresses separated by comma, for internal and external contacts"
+                                    value="" >
+                                </div>
+                            </div>
                         </div>
 
-
-                        <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                            <label for="time_exited" class="form-label">Time Exited From Client:</label>
-                            <select class="form-select get_time" id="time_exited" aria-describedby="time_exited" name="time_exited_Input">
-                                <option value=""  selected>--Select Time--</option>
-                            </select>
-                        </div>
-
-
-
-                        <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                            <label for="venue" class="form-label">Venue:</label>
-                            <input type="text" class="form-control" id="venue" placeholder="Select Venue" value="" name="venue_Input"> 
-                        </div>
-
-                        <div class="col-md-4 d-flex align-items-center gap-2  mt-2">    
-                            <label for="engineer" class="form-label">Engineer:</label>
-                            <select class="form-select" id="engineer" name="engineer_Input[]" value="{{ Auth::user()->name }}"
-                                aria-describedby="engineer" >
-                            </select>
-                        </div>
-
-                        <div class="col-md-8 d-flex align-items-center gap-2  mt-2">
-                            <label for="validationServer12" class="form-label">Send Copy To:</label>
-                            <input type="email" class="form-control" id="send_copy_To" name="send_copy_To"
-                                placeholder="Enter email addresses separated by comma, for internal and external contacts"
-                                value="" >
-                        </div>
+                      
 
                     </div>
                 </div>

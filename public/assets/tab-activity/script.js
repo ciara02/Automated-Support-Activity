@@ -205,7 +205,7 @@ $(document).ready(function () {
           showForms(["act_details", "contract_details", "newAct_Btn"]);
   
         } else if (status === "2"  || status === "4"   || status === "5" ) {
-          showForms(["act_details", "contract_details", "act_summary_report", "MultiParticipant", "customer_req",
+          showForms(["act_details", "contract_details", "act_summary_report", "MultiParticipant", "customer_req", "time_form", "venue_form",
             "act_done", "agreements", "act_plan_recommendation", "attachment", "newAct_Btn"]);
         }
       }
@@ -221,11 +221,11 @@ $(document).ready(function () {
     if (report === "2" ) {
       showForms(["new_Activity_ProjNameDropdown" , "new_Activity_ProjTypeDropdown"]);
       if (status === "1") {
-        showForms(["act_form", "contract_details", "act_summary_report", "new_Activity_ProjNameDropdown" , "new_Activity_ProjTypeDropdown" , "newAct_Btn"]);
+        showForms(["act_form", "contract_details", "act_summary_report", "new_Activity_ProjNameDropdown" , "new_Activity_ProjTypeDropdown" , "newAct_Btn", "time_form", "venue_form",]);
 
       } else if (status === "2" || status === "4"   || status === "5" ) {
         showForms(["act_form", "contract_details", "act_summary_report", "MultiParticipant",
-          "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment", "new_Activity_ProjNameDropdown" , "new_Activity_ProjTypeDropdown" , "newAct_Btn"]);
+          "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment", "new_Activity_ProjNameDropdown" , "new_Activity_ProjTypeDropdown" , "newAct_Btn", "time_form", "venue_form",]);
       }else{
         hideAllElements();
       }
@@ -245,7 +245,7 @@ $(document).ready(function () {
       
             } else if (status === "2" || status === "4"   || status === "5" ) {
               showForms(["act_form", "contract_details", "act_summary_report", "MultiParticipant",
-                "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment" , "newAct_Btn"]);
+                "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment" , "newAct_Btn", "time_form", "venue_form",]);
             }
           }
         });
@@ -262,7 +262,7 @@ $(document).ready(function () {
     
           } else if (status === "2" || status === "4"   || status === "5" ) {
             showForms(["act_form","act_summary_report", "MultiParticipant",
-              "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment" , "newAct_Btn"]);
+              "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment" , "newAct_Btn", "time_form", "venue_form",]);
           }
         }
       });
@@ -279,7 +279,7 @@ $(document).ready(function () {
 
       } else if (status === "2" || status === "4"   || status === "5" ) {
         showForms(["act_form", "contract_details", "act_summary_report", "MultiParticipant",
-          "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment" , "newAct_Btn"]);
+          "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment" , "newAct_Btn", "time_form", "venue_form",]);
       }
     }
   });
@@ -290,21 +290,10 @@ $(document).ready(function () {
     var report = $("#reportDropdown").val();
     // var status = $("#statusDropdown").val();
 
-    var timeexpected = document.getElementById('time_expected');
-    var timereported = document.getElementById('time_reported');
-    var timeexited = document.getElementById('time_exited');
-    var Venue = document.getElementById('venue');
-
    
       if (report === "7") {
 
-        timeexpected.disabled = true;
-        timereported.disabled = true;
-        timeexited.disabled = true;
-        Venue.disabled = true;
-
         showForms(["act_form","act_summary_report","attachment" , "newAct_Btn"]);
-
       } 
     
   });
@@ -314,20 +303,10 @@ $(".act_dropdrown").change(function () {
   var report = $("#reportDropdown").val();
   // var status = $("#statusDropdown").val();
 
-  var timeexpected = document.getElementById('time_expected');
-  var timereported = document.getElementById('time_reported');
-  var timeexited = document.getElementById('time_exited');
-  var Venue = document.getElementById('venue');
  
     if (report === "8") {
 
-      timeexpected.disabled = true;
-      timereported.disabled = true;
-      timeexited.disabled = true;
-      Venue.disabled = false;
-
       showForms(["act_form","act_summary_report","attachment" , "newAct_Btn"]);
-
     } 
   
 });
@@ -335,7 +314,7 @@ $(".act_dropdrown").change(function () {
 });
 
 function hideAllElements() {
-  $("#act_form, #act_details, #contract_details, #act_summary_report, #MultiParticipant, #customer_req, #act_done, #agreements, #act_plan_recommendation, #attachment, #new_Activity_ProjNameDropdown, #new_Activity_ProjTypeDropdown, #newAct_Btn, #techProdCardbody, #trainingCardBody, #examStatus" ).hide();
+  $("#act_form, #act_details, #contract_details, #act_summary_report, #MultiParticipant, #customer_req, #act_done, #agreements, #act_plan_recommendation, #attachment, #new_Activity_ProjNameDropdown, #new_Activity_ProjTypeDropdown, #newAct_Btn, #techProdCardbody, #trainingCardBody, #examStatus, #time_form , #venue_form" ).hide();
 }
 
 function showForms(formIds) {
@@ -553,31 +532,46 @@ function updateProductLine() {
 
 /////////////////////////////////// Activity Type ////////////////////////////////////
 
-$(document).ready(function() {
-  $('#reportDropdown').change(function() {
-          var category = $(this).val();
-          console.log(category);
+  $(document).ready(function() {
+    $('#reportDropdown').change(function() {
+            var category = $(this).val();
+            console.log(category);
 
-          $('#Activity_Type_Create').select2({
-            width: '60%',
-            ajax: {
-                url: `/getActivityTypes/${encodeURIComponent(category)}`,
-                dataType: 'json',
-                processResults: function (data) {
-                    return {
-                        results: $.map(data, function (activityType) {
-                            return {
-                                id: activityType,
-                                text: activityType
-                            };
-                        })
-                    };
-                }
-            }
-        });
-      
+            $('#Activity_Type_Create').select2({
+              width: '60%',
+              ajax: {
+                  url: `/getActivityTypes/${encodeURIComponent(category)}`,
+                  dataType: 'json',
+                  processResults: function (data) {
+                      return {
+                          results: $.map(data, function (activityType) {
+                              return {
+                                  id: activityType,
+                                  text: activityType
+                              };
+                          })
+                      };
+                  }
+              }
+          });
+        
+    });
   });
-});
+
+  $(document).ready(function() {
+    $('#Activity_Type_Create').on('select2:select', function(e) {
+      var selectedValue = e.params.data.id;
+      console.log(selectedValue);
+      
+      if (selectedValue == "Sales Certification" || selectedValue == "Technical Certification") {
+        showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "examStatus"]);
+      } else if (selectedValue == "Technology or Product Skills Devt") {
+        showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "techProdCardbody"]);
+      } else if (selectedValue == "Vendor Training" || selectedValue == "Bootcamp Attended" || selectedValue == "TCT (Technology Cross Training) - Attended" || selectedValue == "TPS Led Softskills Training" || selectedValue == "HR-Led Training") {
+        showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "trainingCardBody"]);
+      }
+    });
+  });
 
 /////////////////////////////////// Program ////////////////////////////////////
 
