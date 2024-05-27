@@ -20,22 +20,6 @@ class EmailSendingController extends Controller
         return view('EmailTemplate.Act-Report-Email-Forward')->with('data', $data);
     }
 
-    // public function sendEmail(Request $request)
-    // {
-    //     // Validate the email input
-    //     $request->validate([
-    //         'email' => 'required|email'
-    //     ]);
-
-    //     // Retrieve the data you need to send
-    //     $data = $request->input('data');
-
-    //     // Send the email
-    //     Mail::to($request->email)->send(new EmailSender($data));
-
-    //     return back()->with('success', 'Email sent successfully!');
-    // }
-
     public function sendEmail(Request $request)
     {
         // $data = $request->input('data');
