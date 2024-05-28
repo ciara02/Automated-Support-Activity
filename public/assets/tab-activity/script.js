@@ -184,20 +184,23 @@ $(document).ready(function () {
   });
 });
 
-
-
-
 ///////////////////////--Show/Hides Forms--//////////////////////////////////////////////
 $(document).ready(function () {
   // Default hide
   hideAllElements();
+
+  // Initialize Select2 for Program_Create
+  $('#Program_Create').select2({
+    width: '60%',
+    placeholder: 'Select a program'
+  });
 
   // Event listener for reportDropdown change
   $('#reportDropdown').change(function () {
     var category = $(this).val();
     console.log(category);
 
-    // Make an AJAX request to fetch data
+    // Make an AJAX request to fetch activity types
     $.ajax({
       url: `/getActivityTypes/${encodeURIComponent(category)}`,
       dataType: 'json',
@@ -223,6 +226,33 @@ $(document).ready(function () {
         console.error('Failed to fetch data');
       }
     });
+
+    // Make an AJAX request to fetch program data
+    $.ajax({
+      url: `/getProgram/${encodeURIComponent(category)}`,
+      dataType: 'json',
+      success: function (data) {
+        // Clear existing options and add new options with placeholder
+        $('#Program_Create').empty().select2({
+          width: '60%',
+          data: $.map(data, function (program) {
+            return {
+              id: program,
+              text: program
+            };
+          }),
+          placeholder: 'Select a program'
+        }).val(null).trigger('change'); // Set no option selected
+
+        // Attach event listener to Program_Create after it is populated
+        $('#Program_Create').change(function () {
+          handleDropdownChanges();
+        });
+      },
+      error: function () {
+        console.error('Failed to fetch data');
+      }
+    });
   });
 
   // Attach event listener to act_dropdrown to handle initial change event
@@ -233,8 +263,10 @@ $(document).ready(function () {
   function handleDropdownChanges() {
     var report = $("#reportDropdown").val();
     var status = $("#statusDropdown").val();
-    var selectedValue = $("#Activity_Type_Create").val();
+    var selectedActivity = $("#Activity_Type_Create").val();
+    var selectedProgram = $("#Program_Create").val();
 
+    // Update your switch cases as necessary to handle changes based on selectedActivity and selectedProgram
     switch (report) {
       case "1":
         handleSupportServices(status);
@@ -243,20 +275,20 @@ $(document).ready(function () {
         handleISupportServices(status);
         break;
       case "3":
-        handleClientCalls(status, selectedValue);
+        handleClientCalls(status, selectedActivity);
         break;
       case "4":
-        handleInternalEnablement(status);
+        handleInternalEnablement(status, selectedProgram);
         break;
       case "5":
       case "6":
-        handlePartnerEnablement(status);
+        handlePartnerEnablement(status, selectedProgram);
         break;
       case "7":
-        handleSkillsDevelopment(status, selectedValue);
+        handleSkillsDevelopment(status, selectedActivity);
         break;
       case "8":
-        handleOthers(status, selectedValue);
+        handleOthers(status, selectedActivity);
         break;
       default:
         hideAllElements();
@@ -276,21 +308,20 @@ $(document).ready(function () {
   }
 
   function handleISupportServices(status) {
-    showForms(["new_Activity_ProjNameDropdown", "new_Activity_ProjTypeDropdown"]);
     if (status === "1") {
-      showForms([
-        "act_form", "contract_details", "act_summary_report", "new_Activity_ProjNameDropdown",
-        "new_Activity_ProjTypeDropdown", "newAct_Btn", "time_form", "venue_form"
-      ]);
+      showForms(["act_form", "contract_details", "act_summary_report", "new_Activity_ProjNameDropdown", "new_Activity_ProjTypeDropdown", "newAct_Btn", "time_form", "venue_form"]);
     } else if (status === "2" || status === "4" || status === "5") {
       showForms([
         "act_form", "contract_details", "act_summary_report", "MultiParticipant",
         "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment",
-        "new_Activity_ProjNameDropdown", "new_Activity_ProjTypeDropdown", "newAct_Btn",
-        "time_form", "venue_form"
+        "newAct_Btn", "time_form", "venue_form"
       ]);
+    } else if (status === "na") {
+      // If status is "na", handle it differently
+      hideForms(["new_Activity_ProjNameDropdown", "new_Activity_ProjTypeDropdown"]);
     }
   }
+  
 
   function handleClientCalls(status, selectedValue) {
     if (selectedValue === "POC (Proof of Concept)" && status === "1") {
@@ -311,29 +342,52 @@ $(document).ready(function () {
     }
   }
 
-
-  function handleInternalEnablement(status) {
-    if (status === "1") {
-      showForms(["act_form", "act_summary_report", "newAct_Btn", "time_form"]);
-    } else if (status === "2" || status === "4" || status === "5") {
+  function handleInternalEnablement(status, selectedProgram) {
+    // If selectedProgram is "PKOC / MSLC" and status is 1
+    if (selectedProgram === "PKOC / MSLC" && status === "1") {
+      showForms(["act_form", "act_summary_report", "newAct_Btn", "time_form", "OthersTopicCard", "topic_input", "venue_form"]);
+    } 
+    // If selectedProgram is "PKOC / MSLC" and status is 2, 4, or 5
+    else if (selectedProgram === "PKOC / MSLC" && (status === "2" || status === "4" || status === "5")) {
       showForms([
         "act_form", "act_summary_report", "MultiParticipant", "customer_req", "act_done",
-        "agreements", "act_plan_recommendation", "attachment", "newAct_Btn", "time_form", "venue_form"
+        "agreements", "act_plan_recommendation", "attachment", "newAct_Btn", "time_form", "venue_form",
+        "OthersTopicCard", "topic_input" // Include OthersTopicCard and topic_input here
       ]);
+    } else {
+      if (status === "1") {
+        showForms(["act_form", "act_summary_report", "newAct_Btn", "time_form", "venue_form"]);
+      } else if (status === "2" || status === "4" || status === "5") {
+        showForms([
+          "act_form", "act_summary_report", "MultiParticipant", "customer_req", "act_done",
+          "agreements", "act_plan_recommendation", "attachment", "newAct_Btn", "time_form", "venue_form"
+        ]);
+      }
     }
   }
-
-  function handlePartnerEnablement(status) {
-    if (status === "1") {
-      showForms(["act_form", "contract_details", "act_summary_report", "time_form", "newAct_Btn"]);
-    } else if (status === "2" || status === "4" || status === "5") {
+  
+  function handlePartnerEnablement(status, selectedProgram) {
+    if (selectedProgram === "sTraCert" && status === "1") {
+      showForms(["act_form", "contract_details", "act_summary_report", "time_form", "newAct_Btn", "venue_form", "OthersTopicCard", "topic_input"]);
+    } else if (selectedProgram === "sTraCert" && (status === "2" || status === "4" || status === "5")) {
       showForms([
         "act_form", "contract_details", "act_summary_report", "MultiParticipant",
         "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment",
-        "newAct_Btn", "time_form", "venue_form"
+        "newAct_Btn", "time_form", "venue_form", "OthersTopicCard", "topic_input"
       ]);
-    }
+    } else {
+      if (status === "1") {
+        showForms(["act_form", "contract_details", "act_summary_report", "time_form", "newAct_Btn", "venue_form"]);
+      } else if (status === "2" || status === "4" || status === "5") {
+        showForms([
+          "act_form", "contract_details", "act_summary_report", "MultiParticipant",
+          "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment",
+          "newAct_Btn", "time_form", "venue_form"
+        ]);
+      }
+    } 
   }
+  
 
   function handleSkillsDevelopment(status, selectedValue) {
     if (["1", "2", "3", "4"].includes(status)) {
@@ -624,11 +678,10 @@ function updateProductLine() {
 /////////////////////////////////// Program ////////////////////////////////////
 
 $(document).ready(function() {
-  // Initialize Select2 without AJAX
+  // Initialize Select2 with placeholder and allowClear
   $('#Program_Create').select2({
     width: '60%',
-    placeholder: 'Select a program',
-    allowClear: true // Allow clearing the selected option
+    placeholder: 'Select a program'
   });
 
   // When dropdown is clicked
@@ -641,7 +694,7 @@ $(document).ready(function() {
       url: `/getProgram/${encodeURIComponent(category)}`,
       dataType: 'json',
       success: function(data) {
-        // Clear existing options and add new options
+        // Clear existing options and add new options with placeholder
         $('#Program_Create').empty().select2({
           width: '60%',
           data: $.map(data, function(activityType) {
@@ -649,8 +702,12 @@ $(document).ready(function() {
               id: activityType,
               text: activityType
             };
-          })
+          }),
+          placeholder: 'Select a program', // Ensure the placeholder is included
         }).val(null).trigger('change'); // Set no option selected
+      },
+      error: function() {
+        console.error('Failed to fetch data');
       }
     });
   });
