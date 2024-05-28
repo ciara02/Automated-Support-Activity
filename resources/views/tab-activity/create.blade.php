@@ -236,7 +236,6 @@
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="Program_Create" class="form-label">Program</label>
                             <select class="form-control" id="Program_Create" name="program_Input">
-                            <option value="" disabled selected>--Select Program--</option>
                                 <!-- Options will be dynamically populated -->
                             </select>
                         </div>
@@ -501,7 +500,7 @@
             <div class="card" id="OthersTopicCard">
 
                 <div class="card-body">
-                    <div id="topic_and_Date">
+                    <div id="topic_input">
                         <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                             <div class="input-group mb-2">
                                 <div class="input-group-prepend">
@@ -510,7 +509,29 @@
                                 <input type="text" class="form-control" id="topicName" name="topicName">
                             </div>
                         </div>
+                    </div>
+
+                    {{-- (POC) Proof Of Concept --}}
+                        <div id="pocCardBody">
+                            <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                                <div class="input-group mb-2">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">Product Model:</div>
+                                    </div>
+                                    <input type="text" class="form-control" id="prodModel" >
+                                </div>
+                            </div>
+                            <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                                <div class="input-group mb-2">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">Asset or Code:</div>
+                                    </div>
+                                    <input type="text" class="form-control" id="assetCode" >
+                                </div>
+                            </div>   
+                        </div>
         
+                    <div id="dateStartEnd">
                         <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                             <div class="input-group mb-2">
                                 <div class="input-group-prepend">
@@ -528,7 +549,7 @@
                                 <input type="date" class="form-control" id="dateEnd" name="dateEnd">
                             </div>
                         </div>
-                    </div>
+                    </div>                 
 
                     <div id="othersDigiKnow">
                         <div class="row align-items-center" id="digiknowFlyersattachment">

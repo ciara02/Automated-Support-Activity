@@ -188,134 +188,192 @@ $(document).ready(function () {
 
 
 ///////////////////////--Show/Hides Forms--//////////////////////////////////////////////
-
-
 $(document).ready(function () {
   // Default hide
   hideAllElements();
 
-    ///////////////////////// --  Support Services -- //////////////////////
+  // Event listener for reportDropdown change
+  $('#reportDropdown').change(function () {
+    var category = $(this).val();
+    console.log(category);
 
-    $(".act_dropdrown").change(function () {
-      var report = $("#reportDropdown").val();
-      var status = $("#statusDropdown").val();
-  
-      if (report === "1") {
-        if (status === "1") {
-          showForms(["act_details", "contract_details", "newAct_Btn"]);
-  
-        } else if (status === "2"  || status === "4"   || status === "5" ) {
-          showForms(["act_details", "contract_details", "act_summary_report", "MultiParticipant", "customer_req", "time_form", "venue_form",
-            "act_done", "agreements", "act_plan_recommendation", "attachment", "newAct_Btn"]);
-        }
+    // Make an AJAX request to fetch data
+    $.ajax({
+      url: `/getActivityTypes/${encodeURIComponent(category)}`,
+      dataType: 'json',
+      success: function (data) {
+        // Initialize Select2 with the fetched data and no default selection
+        $('#Activity_Type_Create').empty().select2({
+          width: '60%',
+          data: $.map(data, function (activityType) {
+            return {
+              id: activityType,
+              text: activityType
+            };
+          }),
+          placeholder: "Select Activity Type"
+        }).val(null).trigger('change'); // Set no option selected
+
+        // Attach event listener to Activity_Type_Create after it is populated
+        $('#Activity_Type_Create').change(function () {
+          handleDropdownChanges();
+        });
+      },
+      error: function () {
+        console.error('Failed to fetch data');
       }
     });
+  });
 
-      // /////////////////////// --  iSupport Services -- //////////////////////
+  // Attach event listener to act_dropdrown to handle initial change event
+  $('.act_dropdrown').change(function () {
+    handleDropdownChanges();
+  });
 
-  $(".act_dropdrown").change(function () {
+  function handleDropdownChanges() {
     var report = $("#reportDropdown").val();
     var status = $("#statusDropdown").val();
+    var selectedValue = $("#Activity_Type_Create").val();
 
-
-    if (report === "2" ) {
-      showForms(["new_Activity_ProjNameDropdown" , "new_Activity_ProjTypeDropdown"]);
-      if (status === "1") {
-        showForms(["act_form", "contract_details", "act_summary_report", "new_Activity_ProjNameDropdown" , "new_Activity_ProjTypeDropdown" , "newAct_Btn", "time_form", "venue_form",]);
-
-      } else if (status === "2" || status === "4"   || status === "5" ) {
-        showForms(["act_form", "contract_details", "act_summary_report", "MultiParticipant",
-          "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment", "new_Activity_ProjNameDropdown" , "new_Activity_ProjTypeDropdown" , "newAct_Btn", "time_form", "venue_form",]);
-      }else{
+    switch (report) {
+      case "1":
+        handleSupportServices(status);
+        break;
+      case "2":
+        handleISupportServices(status);
+        break;
+      case "3":
+        handleClientCalls(status, selectedValue);
+        break;
+      case "4":
+        handleInternalEnablement(status);
+        break;
+      case "5":
+      case "6":
+        handlePartnerEnablement(status);
+        break;
+      case "7":
+        handleSkillsDevelopment(status, selectedValue);
+        break;
+      case "8":
+        handleOthers(status, selectedValue);
+        break;
+      default:
         hideAllElements();
+    }
+  }
+
+  function handleSupportServices(status) {
+    if (status === "1") {
+      showForms(["act_details", "contract_details", "newAct_Btn"]);
+    } else if (status === "2" || status === "4" || status === "5") {
+      showForms([
+        "act_details", "contract_details", "act_summary_report", "MultiParticipant",
+        "customer_req", "time_form", "venue_form", "act_done", "agreements",
+        "act_plan_recommendation", "attachment", "newAct_Btn"
+      ]);
+    }
+  }
+
+  function handleISupportServices(status) {
+    showForms(["new_Activity_ProjNameDropdown", "new_Activity_ProjTypeDropdown"]);
+    if (status === "1") {
+      showForms([
+        "act_form", "contract_details", "act_summary_report", "new_Activity_ProjNameDropdown",
+        "new_Activity_ProjTypeDropdown", "newAct_Btn", "time_form", "venue_form"
+      ]);
+    } else if (status === "2" || status === "4" || status === "5") {
+      showForms([
+        "act_form", "contract_details", "act_summary_report", "MultiParticipant",
+        "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment",
+        "new_Activity_ProjNameDropdown", "new_Activity_ProjTypeDropdown", "newAct_Btn",
+        "time_form", "venue_form"
+      ]);
+    }
+  }
+
+  function handleClientCalls(status, selectedValue) {
+    if (selectedValue === "POC (Proof of Concept)" && status === "1") {
+      showForms(["act_form", "contract_details", "act_summary_report", "newAct_Btn", "OthersTopicCard", "pocCardBody", "time_form", "venue_form"]);
+    } else if (selectedValue === "POC (Proof of Concept)" && (status === "2" || status === "4" || status === "5")) {
+      showForms([
+        "act_form", "contract_details", "act_summary_report", "MultiParticipant",
+        "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment",
+        "newAct_Btn", "time_form", "venue_form", "OthersTopicCard", "pocCardBody"
+      ]);
+    } else {
+      // Check if status is one of the specified values
+      if (["1", "2", "4", "5"].includes(status)) {
+        showForms(["act_form", "contract_details", "act_summary_report", "newAct_Btn", "time_form", "venue_form"]);
+      } else {
+        showForms(["act_form", "contract_details", "act_summary_report", "newAct_Btn" , "time_form", "venue_form"]);
       }
     }
-  });
+  }
 
-        // /////////////////////// --  Client Calls -- //////////////////////
 
-        $(".act_dropdrown").change(function () {
-          var report = $("#reportDropdown").val();
-          var status = $("#statusDropdown").val();
-      
-      
-          if ( report === "3"  ) {
-            if (status === "1") {
-              showForms(["act_form", "contract_details", "act_summary_report" , "newAct_Btn"]);
-      
-            } else if (status === "2" || status === "4"   || status === "5" ) {
-              showForms(["act_form", "contract_details", "act_summary_report", "MultiParticipant",
-                "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment" , "newAct_Btn", "time_form", "venue_form",]);
-            }
-          }
-        });
-
-       // /////////////////////// --  Internal Enablement -- //////////////////////
-
-       $(".act_dropdrown").change(function () {
-        var report = $("#reportDropdown").val();
-        var status = $("#statusDropdown").val();
-    
-        if (report === "4") {
-          if (status === "1") {
-            showForms(["act_form","act_summary_report" , "newAct_Btn"]);
-    
-          } else if (status === "2" || status === "4"   || status === "5" ) {
-            showForms(["act_form","act_summary_report", "MultiParticipant",
-              "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment" , "newAct_Btn", "time_form", "venue_form",]);
-          }
-        }
-      });
-
-       ///////////////////////// --  Partner Enablement/Recruitment || Supporting Activity -- //////////////////////
-
-  $(".act_dropdrown").change(function () {
-    var report = $("#reportDropdown").val();
-    var status = $("#statusDropdown").val();
-
-    if (report === "5"  || report === "6") {
-      if (status === "1") {
-        showForms(["act_form","contract_details","act_summary_report" , "newAct_Btn"]);
-
-      } else if (status === "2" || status === "4"   || status === "5" ) {
-        showForms(["act_form", "contract_details", "act_summary_report", "MultiParticipant",
-          "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment" , "newAct_Btn", "time_form", "venue_form",]);
-      }
+  function handleInternalEnablement(status) {
+    if (status === "1") {
+      showForms(["act_form", "act_summary_report", "newAct_Btn", "time_form"]);
+    } else if (status === "2" || status === "4" || status === "5") {
+      showForms([
+        "act_form", "act_summary_report", "MultiParticipant", "customer_req", "act_done",
+        "agreements", "act_plan_recommendation", "attachment", "newAct_Btn", "time_form", "venue_form"
+      ]);
     }
-  });
+  }
 
-         ///////////////////////// --  Skills Development -- //////////////////////
+  function handlePartnerEnablement(status) {
+    if (status === "1") {
+      showForms(["act_form", "contract_details", "act_summary_report", "time_form", "newAct_Btn"]);
+    } else if (status === "2" || status === "4" || status === "5") {
+      showForms([
+        "act_form", "contract_details", "act_summary_report", "MultiParticipant",
+        "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment",
+        "newAct_Btn", "time_form", "venue_form"
+      ]);
+    }
+  }
 
-  $(".act_dropdrown").change(function () {
-    var report = $("#reportDropdown").val();
-    // var status = $("#statusDropdown").val();
+  function handleSkillsDevelopment(status, selectedValue) {
+    if (["1", "2", "3", "4"].includes(status)) {
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn"]);
+    }
+    if (selectedValue === "Sales Certification" || selectedValue === "Technical Certification") {
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "examStatus"]);
+    } else if (selectedValue === "Technology or Product Skills Devt") {
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "techProdCardbody"]);
+    } else if (["Vendor Training", "Bootcamp Attended", "TCT (Technology Cross Training) - Attended", "TPS Led Softskills Training", "HR-Led Training"].includes(selectedValue)) {
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "trainingCardBody"]);
+    }
+  }
 
-   
-      if (report === "7") {
-
-        showForms(["act_form","act_summary_report","attachment" , "newAct_Btn"]);
-      } 
-    
-  });
-
-    /////////////////////////////////// Others /////////////////////////////////////////////
-$(".act_dropdrown").change(function () {
-  var report = $("#reportDropdown").val();
-  // var status = $("#statusDropdown").val();
-
- 
-    if (report === "8") {
-
-      showForms(["act_form","act_summary_report","attachment" , "newAct_Btn"]);
-    } 
-  
+  function handleOthers(status, selectedValue) {
+    if (["1", "2", "3", "4"].includes(status)) {
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn"]);
+    }
+    if (selectedValue === "DIGIKnow") {
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "othersDigiKnow"]);
+    } else if (selectedValue === "Internal Project") {
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "otherInternalProject"]);
+    } else if (selectedValue === "Perfect Attendance under Merit") {
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "attendancePerfect"]);
+    } else if (selectedValue === "Memo from HR under Demerit") {
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "othersMemo"]);
+    } else if (selectedValue === "Feedback On Engineer") {
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "engrFeedback"]);
+    } else if (selectedValue === "Train To Retain (T2R)") {
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input"]);
+    }
+  }
 });
 
-});
+
 
 function hideAllElements() {
   $("#act_form, #act_details, #contract_details, #act_summary_report, #MultiParticipant, #customer_req, #act_done, #agreements, #act_plan_recommendation, #attachment," +
-  " #new_Activity_ProjNameDropdown, #new_Activity_ProjTypeDropdown, #newAct_Btn, #techProdCardbody, #trainingCardBody, #examStatus, #time_form , #venue_form, #OthersTopicCard, #othersDigiKnow, #otherInternalProject, #attendancePerfect, #othersMemo, #engrFeedback" ).hide();
+  " #new_Activity_ProjNameDropdown, #new_Activity_ProjTypeDropdown, #newAct_Btn, #techProdCardbody, #trainingCardBody, #examStatus , #venue_form, #OthersTopicCard, #topic_input, #othersDigiKnow, #otherInternalProject, #attendancePerfect, #othersMemo, #engrFeedback, #time_form," +
+"#pocCardBody" ).hide();
 }
 
 function showForms(formIds) {
@@ -531,98 +589,70 @@ function updateProductLine() {
   }
 });
 
-/////////////////////////////////// Activity Type ////////////////////////////////////
+// /////////////////////////////////// Activity Type ////////////////////////////////////
 
-$(document).ready(function() {
-  $('#reportDropdown').change(function() {
-    var category = $(this).val();
-    console.log(category);
+// $(document).ready(function() {
+//   $('#reportDropdown').change(function() {
+//     var category = $(this).val();
+//     console.log(category);
 
-    // Make an AJAX request to fetch data
-    $.ajax({
-      url: `/getActivityTypes/${encodeURIComponent(category)}`,
-      dataType: 'json',
-      success: function(data) {
-        // Initialize Select2 with the fetched data
-        $('#Activity_Type_Create').empty().select2({
-          width: '60%',
-          data: $.map(data, function (activityType) {
-            return {
-              id: activityType,
-              text: activityType
-            };
-          })
-        });
-      },
-      error: function() {
-        console.error('Failed to fetch data');
-      }
-    });
-  });
-});
+//     // Make an AJAX request to fetch data
+//     $.ajax({
+//       url: `/getActivityTypes/${encodeURIComponent(category)}`,
+//       dataType: 'json',
+//       success: function(data) {
+//         // Initialize Select2 with the fetched data and no default selection
+//         $('#Activity_Type_Create').empty().select2({
+//           width: '60%',
+//           data: $.map(data, function (activityType) {
+//             return {
+//               id: activityType,
+//               text: activityType
+//             };
+//           }),
+//           placeholder: "Select Activity Type"
+//         }).val(null).trigger('change'); // Set no option selected
+//       },
+//       error: function() {
+//         console.error('Failed to fetch data');
+//       }
+//     });
+//   });
+// });
 
-  $(document).ready(function() {
-    $('#Activity_Type_Create').on('select2:select', function(e) {
-      var selectedValue = e.params.data.id;
-      console.log(selectedValue);
-      
-      // Skills Development
-      if (selectedValue == "Sales Certification" || selectedValue == "Technical Certification") {
-        showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "examStatus"]);
-      } else if (selectedValue == "Technology or Product Skills Devt") {
-        showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "techProdCardbody"]);
-      } else if (selectedValue == "Vendor Training" || selectedValue == "Bootcamp Attended" || selectedValue == "TCT (Technology Cross Training) - Attended" || selectedValue == "TPS Led Softskills Training" || selectedValue == "HR-Led Training") {
-        showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "trainingCardBody"]);
-      }
-
-      // Others
-      if (selectedValue == "DIGIKnow" ) {
-        showForms(["act_form","act_summary_report","attachment" , "newAct_Btn", "OthersTopicCard", "othersDigiKnow"]);
-      } else if (selectedValue == "Internal Project") {
-          showForms(["act_form","act_summary_report","attachment" , "newAct_Btn", "OthersTopicCard", "otherInternalProject"]);
-      } else if (selectedValue == "Perfect Attendance under Merit") {
-          showForms(["act_form","act_summary_report","attachment" , "newAct_Btn", "OthersTopicCard", "attendancePerfect"]);
-      }
-      else if (selectedValue == "Memo from HR under Demerit") {
-        showForms(["act_form","act_summary_report","attachment" , "newAct_Btn", "OthersTopicCard", "othersMemo"]);
-      }
-      else if (selectedValue == "Feedback On Engineer") {
-        showForms(["act_form","act_summary_report","attachment" , "newAct_Btn", "OthersTopicCard", "engrFeedback"]);
-      }
-      else if (selectedValue == "Train To Retain (T2R)") {
-        showForms(["act_form","act_summary_report","attachment" , "newAct_Btn", "OthersTopicCard"]);
-      }
-    });
-  });
 
 /////////////////////////////////// Program ////////////////////////////////////
 
 $(document).ready(function() {
   // Initialize Select2 without AJAX
   $('#Program_Create').select2({
-      width: '60%'
+    width: '60%',
+    placeholder: 'Select a program',
+    allowClear: true // Allow clearing the selected option
   });
 
   // When dropdown is clicked
   $('#reportDropdown').on('click', function() {
-      var category = $(this).val();
-      console.log(category);
+    var category = $(this).val();
+    console.log(category);
 
-      // Fetch data and update Select2 options
-      $.ajax({
-          url: `/getProgram/${encodeURIComponent(category)}`,
-          dataType: 'json',
-          success: function(data) {
-              var options = $.map(data, function(activityType) {
-                  return {
-                      id: activityType,
-                      text: activityType
-                  };
-              });
-              // Clear existing options and add new options
-              $('#Program_Create').empty().select2({data: options});
-          }
-      });
+    // Fetch data and update Select2 options
+    $.ajax({
+      url: `/getProgram/${encodeURIComponent(category)}`,
+      dataType: 'json',
+      success: function(data) {
+        // Clear existing options and add new options
+        $('#Program_Create').empty().select2({
+          width: '60%',
+          data: $.map(data, function(activityType) {
+            return {
+              id: activityType,
+              text: activityType
+            };
+          })
+        }).val(null).trigger('change'); // Set no option selected
+      }
+    });
   });
 });
 
