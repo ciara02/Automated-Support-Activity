@@ -380,6 +380,7 @@ $(document).ready(function () {
 
             ///////////////////// 2nd phase Activity Details //////////////////////////
             var act_details = $('#Activity_details').val();
+            console.log("aCTIVITY: ", act_details );
             var act_details_req = $('#act_details_requester').val();
             var product_engr = $('#engineers_modal option:selected')
                 .map(function () {
@@ -615,6 +616,7 @@ $(document).ready(function () {
 
         ///////////////////// 2nd phase Activity Details //////////////////////////
         var act_details = $('#Activity_details').val();
+        console.log("aCTIVITY: ", act_details );
         var act_details_req = $('#act_details_requester').val();
         var product_engr = $('#engineers_modal option:selected')
             .map(function () {
@@ -1094,9 +1096,6 @@ function validateFormData() {
             { element: $('#Activity_Type'), name: 'Activity Type' },
             { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            { element: $('#time_expected1'), name: 'Time Expected From Client' },
-            { element: $('#time_reported1'), name: 'Time Reported From Client' },
-            { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
             { element: $('#sendcopyto'), name: 'Send Copy To' }
