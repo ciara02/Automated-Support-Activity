@@ -107,11 +107,10 @@ $(document).ready(function () {
 
     // Row click event
     $('#datatable1 tbody').on('click', 'tr', function () {
+        $("#loading-overlay").show();
         var category = $(this).find('td').eq(5).text();
         var status = $(this).find('td').eq(11).text();
         var referenceNumber = $(this).find('td').eq(1).text();
-
-
 
         var date = $(this).find('td').eq(0).text();
         var act_details = $(this).find('td').eq(8).text();
@@ -141,6 +140,8 @@ $(document).ready(function () {
         setTimeExited(this);
         setActivityType(this);
 
+        var ajaxRequests = [];
+
         //////////////////////////////////// Get Project Name and Type ////////////////////////
         $.ajaxSetup({
             headers: {
@@ -149,7 +150,7 @@ $(document).ready(function () {
         });
 
         // Get Project Name and Project Type
-        $.ajax({
+        ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getProjName',  // update this URL as per your route
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -169,10 +170,10 @@ $(document).ready(function () {
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
             }
-        });
+        }));
 
         // Send Get Contract Details
-        $.ajax({
+        ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getContractDetails',  // update this URL as per your route
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -202,9 +203,10 @@ $(document).ready(function () {
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
             }
-        });
+        }));
+
         /////////////////////////////// Get Product Engineer ////////////////////////  
-        $.ajax({
+        ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getProdEngr',
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -229,10 +231,10 @@ $(document).ready(function () {
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
             }
-        });
+        }));
 
         //////////////////////// Get Program /////////////////////////////////////////
-         $.ajax({
+        ajaxRequests.push($.ajax({
             url: '/tab-activity/index/GetProgramActReport',
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -258,10 +260,10 @@ $(document).ready(function () {
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
             }
-        });
+        }));
 
         /////////////////////////////// Get Copy To Engineer ////////////////////////  
-        $.ajax({
+        ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getCopyToEngr',
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -287,10 +289,11 @@ $(document).ready(function () {
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
             }
-        });
+        }));
+
 
         /////////////////////////////// Get Product Line ////////////////////////  
-        $.ajax({
+        ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getProdline',
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -312,12 +315,11 @@ $(document).ready(function () {
 
                 productlineDropdown.trigger('change'); // Update the Select2 dropdown
             }
-        });
+        }));
 
 
         ///////////////////////////////////  Action Plan / Recommendation Modal  //////////////////////////////////////////////////////
-
-        $.ajax({
+        ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getContractDetails_actionplan',  // 
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -414,9 +416,9 @@ $(document).ready(function () {
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
             }
-        });
+        }));
         ///////////////////////////////////  Participant/Position Modal  //////////////////////////////////////////////////////
-        $.ajax({
+        ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getSummaryReport',
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -498,10 +500,9 @@ $(document).ready(function () {
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
             }
-        });
-
+        }));
         //////////////////////////////////////////////////  Activity Report Get Time Expected //////////////////////////////////////////////////////
-        $.ajax({
+        ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getSummaryReport_time',
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -525,10 +526,10 @@ $(document).ready(function () {
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
             }
-        });
+        }));
 
         
-                $.ajax({
+        ajaxRequests.push($.ajax({
                     url: '/tab-activity/index/getFile',
                     type: 'GET',
                     data: { refNo: referenceNumber },
@@ -547,9 +548,14 @@ $(document).ready(function () {
                     error: function (xhr, status, error) {
                         console.error('AJAX error:', status, error);
                     }
-                });
+                }));
 
-        $('#exampleModal').modal('show');
+        // $('#exampleModal').modal('show');
+           $.when.apply($, ajaxRequests).done(function() {
+            $("#loading-overlay").hide();
+            $('#exampleModal').modal('show');
+          
+        });
     });
 
 });
