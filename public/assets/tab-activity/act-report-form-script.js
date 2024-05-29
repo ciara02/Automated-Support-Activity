@@ -105,9 +105,26 @@ $(document).ready(function () {
     // Initialize the DataTable
     $('#datatable1').DataTable();
 
+    function showProgressSpinner() {
+        $('#loading-progress').show();
+        $('#spinner-text').text('0%');
+    }
+
+    // Update the progress spinner
+    function updateProgressSpinner(percent) {
+        var wholePercent = Math.floor(percent); // Convert to whole number
+        $('#spinner-text').text(wholePercent + '%');
+    }
+
+    // Hide the progress spinner
+    function hideProgressSpinner() {
+        $('#loading-progress').hide();
+    }
+
+
     // Row click event
     $('#datatable1 tbody').on('click', 'tr', function () {
-        $("#loading-overlay").show();
+        showProgressSpinner();
         var category = $(this).find('td').eq(5).text();
         var status = $(this).find('td').eq(11).text();
         var referenceNumber = $(this).find('td').eq(1).text();
@@ -141,6 +158,20 @@ $(document).ready(function () {
         setActivityType(this);
 
         var ajaxRequests = [];
+        var totalRequests = 7; // Total number of AJAX requests
+        var completedRequests = 0;
+
+        // Function to update the progress
+        function trackProgress() {
+            completedRequests++;
+            var percentComplete = (completedRequests / totalRequests) * 100;
+            updateProgressSpinner(percentComplete);
+            if (completedRequests === totalRequests) {
+                hideProgressSpinner();
+                $('#exampleModal').modal('show'); // Show the modal after all requests are complete
+            }
+        }
+
 
         //////////////////////////////////// Get Project Name and Type ////////////////////////
         $.ajaxSetup({
@@ -169,7 +200,8 @@ $(document).ready(function () {
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
-            }
+            },
+            complete: trackProgress
         }));
 
         // Send Get Contract Details
@@ -202,7 +234,8 @@ $(document).ready(function () {
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
-            }
+            },
+            complete: trackProgress
         }));
 
         /////////////////////////////// Get Product Engineer ////////////////////////  
@@ -230,7 +263,8 @@ $(document).ready(function () {
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
-            }
+            },
+            complete: trackProgress
         }));
 
         //////////////////////// Get Program /////////////////////////////////////////
@@ -259,7 +293,8 @@ $(document).ready(function () {
                 
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
-            }
+            },
+            complete: trackProgress
         }));
 
         /////////////////////////////// Get Copy To Engineer ////////////////////////  
@@ -288,7 +323,8 @@ $(document).ready(function () {
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
-            }
+            },
+            complete: trackProgress
         }));
 
 
@@ -314,7 +350,8 @@ $(document).ready(function () {
             }
 
                 productlineDropdown.trigger('change'); // Update the Select2 dropdown
-            }
+            },
+            complete: trackProgress
         }));
 
 
@@ -415,7 +452,8 @@ $(document).ready(function () {
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
-            }
+            },
+            complete: trackProgress
         }));
         ///////////////////////////////////  Participant/Position Modal  //////////////////////////////////////////////////////
         ajaxRequests.push($.ajax({
@@ -499,7 +537,8 @@ $(document).ready(function () {
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
-            }
+            },
+            complete: trackProgress
         }));
         //////////////////////////////////////////////////  Activity Report Get Time Expected //////////////////////////////////////////////////////
         ajaxRequests.push($.ajax({
@@ -525,7 +564,8 @@ $(document).ready(function () {
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
-            }
+            },
+            complete: trackProgress
         }));
 
         
@@ -547,18 +587,19 @@ $(document).ready(function () {
                     },
                     error: function (xhr, status, error) {
                         console.error('AJAX error:', status, error);
-                    }
+                    },
+                    complete: trackProgress
                 }));
 
-        // $('#exampleModal').modal('show');
-           $.when.apply($, ajaxRequests).done(function() {
-            $("#loading-overlay").hide();
-            $('#exampleModal').modal('show');
+        // // $('#exampleModal').modal('show');
+        //    $.when.apply($, ajaxRequests).done(function() {
+        //     $("#loading-overlay").hide();
+        //     $('#exampleModal').modal('show');
           
         });
     });
 
-});
+
 
 ////////////////////////// Clone Participants and Position //////////////////////////////////
 

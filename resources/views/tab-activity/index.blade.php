@@ -40,10 +40,14 @@
         <div id="loading-overlay" style="display:none;">
             <div class="spinner"></div>
         </div>
-       
 
+        <div id="loading-progress" class="progress-overlay">
+            <div class="spinner-container">
+                <div class="spinner" id="spinner"></div>
+                <div class="spinner-text" id="spinner-text">0%</div>
+            </div>
+        </div>
        
-        
             <div class="row d-flex flex-row justify-content-center align-items-center">
 
                 <p class="title">ACTIVITY REPORTS</p>
