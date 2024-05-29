@@ -84,12 +84,7 @@ Route::get('/tab-activity/index/getFile', [ActivityController::class, 'getFile']
 Route::post('/tab-activity/index/getImage', [EditandCloneController::class, 'GetImage']);
 Route::post('/tab-activity/index/editImage', [EditandCloneController::class, 'editImage']);
 
-// Activity Report Forward Next Page
-Route::post('/EmailTemplate/Act-Report-Email-Forward/storeData', [EmailSendingController::class, 'storeData']);
-Route::get('/EmailTemplate/Act-Report-Email-Forward', [EmailSendingController::class, 'template'])->name('EmailTemplate.Forward');
-
 // Send Email
-Route::post('/send-email', [EmailSendingController::class, 'sendEmail'])->name('send.email');
 Route::post('/EmailTemplate/Act-Report-Email-Forward/send', [EmailSendingController::class, 'ForwardtoEmail'])->name('forward.email');
 
 // ACTIVITY COMPLETION ACCEPTANCE

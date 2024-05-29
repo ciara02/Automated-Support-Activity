@@ -396,9 +396,8 @@
 
                 <div class="d-flex justify-content-center gap-2 custom-position">
                     <button type="button" id="editbutton" class="btn btn-primary">Edit</button>
-                    <button type="button" id="forwardButton" class="btn btn-warning">Forward</button>
                     <button type="button" id="forwardButton2" class="btn btn-warning" data-bs-toggle="modal"
-                        data-bs-target="#forwardmodal">Forward 2</button>
+                        data-bs-target="#forwardmodal">Forward</button>
                     <button type="button" id="cloneButton" class="btn btn-info">Clone</button>
                     <button type="button" id="saveCloneButton" class="btn btn-success">Save Clone</button>
 
