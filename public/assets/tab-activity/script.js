@@ -390,7 +390,7 @@ $(document).ready(function () {
   
 
   function handleSkillsDevelopment(status, selectedValue) {
-    if (["1", "2", "3", "4"].includes(status)) {
+    if (["1", "2", "4", "5"].includes(status)) {
       showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn"]);
     }
     if (selectedValue === "Sales Certification" || selectedValue === "Technical Certification") {
@@ -403,7 +403,7 @@ $(document).ready(function () {
   }
 
   function handleOthers(status, selectedValue) {
-    if (["1", "2", "3", "4"].includes(status)) {
+    if (["1", "2", "4", "5"].includes(status)) {
       showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn"]);
     }
     if (selectedValue === "DIGIKnow") {
@@ -909,24 +909,49 @@ function resetIndicators() {
     $('#successAlert').delay(2000).fadeOut('slow');
 });
 
-Filevalidation = () => {
+const Filevalidation = () => {
   const fi = document.getElementById('act_reportFile');
   // Check if any file is selected.
   if (fi.files.length > 0) {
-      for (const i = 0; i <= fi.files.length - 1; i++) {
-
+      for (let i = 0; i < fi.files.length; i++) {
           const fsize = fi.files.item(i).size;
-          const file = Math.round((fsize / 1024));
+          const file = Math.round(fsize / 1024);
           // The size of the file.
           if (file >= 10000) {
-              alert(
-"File too Big, please select a file less than 10mb");
-          } 
-           else {
-              document.getElementById('size').innerHTML = 
-                '<b>'+'Size: ' + file + '</b> KB';
+              alert("File too big, please select a file less than 10MB");
+              fi.value = ""; // Clear the file input
+              document.getElementById('size').innerHTML = ""; // Clear the size display
+          } else if (file === 0) {
+              alert("The File you selected is empty or doesn't exist. Please select another file.");
+              fi.value = ""; // Clear the file input
+              document.getElementById('size').innerHTML = ""; // Clear the size display
+          } else {
+              document.getElementById('size').innerHTML = '<b>Size: ' + file + '</b> KB';
           }
       }
+  } else {
+      alert("No file selected. Please select a file.");
+  }
+}
+
+const DigiknowFlyerValidation = () => {
+  const fi = document.getElementById('digiknowFlyersattValid');
+  // Check if any file is selected.
+  if (fi.files.length > 0) {
+      for (let i = 0; i < fi.files.length; i++) {
+          const fsize = fi.files.item(i).size;
+          const file = Math.round(fsize / 1024);
+          // The size of the file.
+          if (file >= 10000) {
+              alert("DIGIKnow Flyer file too big, please select a file less than 10MB");
+              fi.value = ""; // Clear the file input
+          } else if (file === 0) {
+              alert("The DIGIKnow Flyer file you selected is empty. Please select another file.");
+              fi.value = ""; // Clear the file input
+          }
+      }
+  } else {
+      alert("No DIGIKnow Flyer file selected. Please select a file.");
   }
 }
 

@@ -559,9 +559,9 @@
                         <div class="row align-items-center" id="digiknowFlyersattachment">
                             <div class="col-md-5 mt-2">
                                 <div class="input-group">
-                                    <label for="digiknowFlyersattachment" class="mt-2 me-2">Attach DIGIKnow Flyer:</label>
-                                    <input type="file" class="form-control" id="digiknowFlyersattachment" name="digiknowFlyers"
-                                        aria-describedby="digiknowFlyersattachment" >                 
+                                    <label for="digiknowFlyersattValid" class="mt-2 me-2">Attach DIGIKnow Flyer:</label>
+                                    <input type="file" class="form-control" id="digiknowFlyersattValid" name="digiknowFlyers"
+                                        aria-describedby="digiknowFlyersattValid" onchange="DigiknowFlyerValidation()">                 
                                 </div>
                             </div>
                         </div>

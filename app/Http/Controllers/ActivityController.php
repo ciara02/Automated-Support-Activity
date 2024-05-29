@@ -24,6 +24,7 @@ use App\Models\tbl_productLine;
 use App\Models\tbl_program_list;
 use App\Models\tbl_project_list;
 use Carbon\Carbon;
+use Exception;
 use Illuminate\Support\Facades\Auth;
 
 class ActivityController extends Controller
@@ -1221,68 +1222,60 @@ class ActivityController extends Controller
            
          ///////////////////////////////////////////////////////////////////////////////
 
-            ///////////////////DigiKnow Flyers attachment///////////////////////////////
-             // Retrieve the uploaded file
-             $act_digiFlyers = $request->file('digiknowFlyers');
-
-             //////////// // Check if a file has been uploaded
-              if ($act_digiFlyers) {
-                  // Generate a unique filename
-                  $act_digiFlyername = uniqid() . '_' . $act_digiFlyers->getClientOriginalName();
-  
-                  // Specify the destination path
-                  $destinationdigiPath = storage_path('app/public/uploads');
-  
-                  // Move the uploaded file to the destination path
-                  $act_digiFlyers->move($destinationdigiPath, $act_digiFlyername);
-  
-                  // Save the file path to the database
-                  $tbl_digiKnow_flyer = new tbl_digiKnow_flyer();
-                  $tbl_digiKnow_flyer->ar_id = $tbl_activityCreate->ar_id;
-                  $tbl_digiKnow_flyer->attachment = $act_digiFlyername;
-                  $tbl_digiKnow_flyer->save();
-              } else {
-                  // Handle the case where no file has been uploaded
-                  // For example, you can display a message to the user or perform other actions
-                  // Here, we're setting a default value for the filename
-                  $act_digiFlyername = null;
-  
-                  // You can also display a message to the user if needed
-                  // For example:
-                  // return redirect()->back()->with('error', 'No file uploaded.');
-              }
-
-              //////////////////////////Attachments/////////////////////////////////////////////
             // Retrieve the uploaded file
+            $act_digiFlyers = $request->file('digiknowFlyers');
             $act_reportfile = $request->file('image');
 
-           //////////// // Check if a file has been uploaded
-            if ($act_reportfile) {
-                // Generate a unique filename
-                $act_filename = uniqid() . '_' . $act_reportfile->getClientOriginalName();
+            try {
+                if ($act_digiFlyers) {
+                    $act_digiFlyername = uniqid() . '_' . $act_digiFlyers->getClientOriginalName();
+                    $destinationPath = public_path('uploads');
 
-                // Specify the destination path
-                $destinationPath = storage_path('app/public/uploads');
+                    if (!file_exists($destinationPath)) {
+                        mkdir($destinationPath, 0755, true);
+                    }
 
-                // Move the uploaded file to the destination path
-                $act_reportfile->move($destinationPath, $act_filename);
+                    $act_digiFlyers->move($destinationPath, $act_digiFlyername);
 
-                // Save the file path to the database
-                $act_imageModel = new tbl_attachments();
-                $act_imageModel->att_ar_id = $tbl_activityCreate->ar_id;
-                $act_imageModel->att_name = $act_filename;
-                $act_imageModel->save();
-            } else {
-                // Handle the case where no file has been uploaded
-                // For example, you can display a message to the user or perform other actions
-                // Here, we're setting a default value for the filename
-                $act_filename = null;
+                    if (isset($tbl_activityCreate) && isset($tbl_activityCreate->ar_id)) {
+                        $tbl_digiKnow_flyer = new tbl_digiKnow_flyer();
+                        $tbl_digiKnow_flyer->ar_id = $tbl_activityCreate->ar_id;
+                        $tbl_digiKnow_flyer->attachment = $act_digiFlyername;
+                        $tbl_digiKnow_flyer->save();
+                    } else {
+                        throw new Exception('Activity ID not found.');
+                    }
+                } else {
+                    $act_digiFlyername = null;
+                }
 
-                // You can also display a message to the user if needed
-                // For example:
-                // return redirect()->back()->with('error', 'No file uploaded.');
+                if ($act_reportfile) {
+                    $act_filename = uniqid() . '_' . $act_reportfile->getClientOriginalName();
+                    $destinationPath = public_path('uploads');
+
+                    if (!file_exists($destinationPath)) {
+                        mkdir($destinationPath, 0755, true);
+                    }
+
+                    $act_reportfile->move($destinationPath, $act_filename);
+
+                    if (isset($tbl_activityCreate) && isset($tbl_activityCreate->ar_id)) {
+                        $act_imageModel = new tbl_attachments();
+                        $act_imageModel->att_ar_id = $tbl_activityCreate->ar_id;
+                        $act_imageModel->att_name = $act_filename;
+                        $act_imageModel->save();
+                    } else {
+                        throw new Exception('Activity ID not found.');
+                    }
+                } else {
+                    $act_filename = null;
+                }
+            } catch (Exception $e) {
+                Log::error('File upload failed: ' . $e->getMessage());
+                return redirect()->back()->with('error', 'File upload failed.');
             }
-            //////////////////////////////////////////////////////
+        //////////////////////////////////////////////////////////////////////////
+
 
              // Check if engineer input is provided and is an array
                 if (is_array($engr_input) && count($engr_input)) {
