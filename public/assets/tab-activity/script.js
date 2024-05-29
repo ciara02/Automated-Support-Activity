@@ -325,12 +325,12 @@ $(document).ready(function () {
 
   function handleClientCalls(status, selectedValue) {
     if (selectedValue === "POC (Proof of Concept)" && status === "1") {
-      showForms(["act_form", "contract_details", "act_summary_report", "newAct_Btn", "OthersTopicCard", "pocCardBody", "time_form", "venue_form"]);
+      showForms(["act_form", "contract_details", "act_summary_report", "newAct_Btn", "OthersTopicCard", "pocCardBody", "time_form", "venue_form", "dateStartEnd"]);
     } else if (selectedValue === "POC (Proof of Concept)" && (status === "2" || status === "4" || status === "5")) {
       showForms([
         "act_form", "contract_details", "act_summary_report", "MultiParticipant",
         "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment",
-        "newAct_Btn", "time_form", "venue_form", "OthersTopicCard", "pocCardBody"
+        "newAct_Btn", "time_form", "venue_form", "OthersTopicCard", "pocCardBody", "dateStartEnd"
       ]);
     } else {
       // Check if status is one of the specified values
@@ -345,14 +345,14 @@ $(document).ready(function () {
   function handleInternalEnablement(status, selectedProgram) {
     // If selectedProgram is "PKOC / MSLC" and status is 1
     if (selectedProgram === "PKOC / MSLC" && status === "1") {
-      showForms(["act_form", "act_summary_report", "newAct_Btn", "time_form", "OthersTopicCard", "topic_input", "venue_form"]);
+      showForms(["act_form", "act_summary_report", "newAct_Btn", "time_form", "OthersTopicCard", "topic_input", "venue_form", "dateStartEnd"]);
     } 
     // If selectedProgram is "PKOC / MSLC" and status is 2, 4, or 5
     else if (selectedProgram === "PKOC / MSLC" && (status === "2" || status === "4" || status === "5")) {
       showForms([
         "act_form", "act_summary_report", "MultiParticipant", "customer_req", "act_done",
         "agreements", "act_plan_recommendation", "attachment", "newAct_Btn", "time_form", "venue_form",
-        "OthersTopicCard", "topic_input" // Include OthersTopicCard and topic_input here
+        "OthersTopicCard", "topic_input", "dateStartEnd" // Include OthersTopicCard and topic_input here
       ]);
     } else {
       if (status === "1") {
@@ -368,12 +368,12 @@ $(document).ready(function () {
   
   function handlePartnerEnablement(status, selectedProgram) {
     if (selectedProgram === "sTraCert" && status === "1") {
-      showForms(["act_form", "contract_details", "act_summary_report", "time_form", "newAct_Btn", "venue_form", "OthersTopicCard", "topic_input"]);
+      showForms(["act_form", "contract_details", "act_summary_report", "time_form", "newAct_Btn", "venue_form", "OthersTopicCard", "topic_input", "dateStartEnd"]);
     } else if (selectedProgram === "sTraCert" && (status === "2" || status === "4" || status === "5")) {
       showForms([
         "act_form", "contract_details", "act_summary_report", "MultiParticipant",
         "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment",
-        "newAct_Btn", "time_form", "venue_form", "OthersTopicCard", "topic_input"
+        "newAct_Btn", "time_form", "venue_form", "OthersTopicCard", "topic_input", "dateStartEnd",
       ]);
     } else {
       if (status === "1") {
@@ -407,17 +407,17 @@ $(document).ready(function () {
       showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn"]);
     }
     if (selectedValue === "DIGIKnow") {
-      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "othersDigiKnow"]);
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "othersDigiKnow"]);
     } else if (selectedValue === "Internal Project") {
-      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "otherInternalProject"]);
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "dateStartEnd", "otherInternalProject"]);
     } else if (selectedValue === "Perfect Attendance under Merit") {
-      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "attendancePerfect"]);
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "dateStartEnd", "attendancePerfect"]);
     } else if (selectedValue === "Memo from HR under Demerit") {
-      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "othersMemo"]);
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "dateStartEnd", "othersMemo"]);
     } else if (selectedValue === "Feedback On Engineer") {
-      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "engrFeedback"]);
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "dateStartEnd", "engrFeedback"]);
     } else if (selectedValue === "Train To Retain (T2R)") {
-      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input"]);
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "dateStartEnd",]);
     }
   }
 });
@@ -427,7 +427,7 @@ $(document).ready(function () {
 function hideAllElements() {
   $("#act_form, #act_details, #contract_details, #act_summary_report, #MultiParticipant, #customer_req, #act_done, #agreements, #act_plan_recommendation, #attachment," +
   " #new_Activity_ProjNameDropdown, #new_Activity_ProjTypeDropdown, #newAct_Btn, #techProdCardbody, #trainingCardBody, #examStatus , #venue_form, #OthersTopicCard, #topic_input, #othersDigiKnow, #otherInternalProject, #attendancePerfect, #othersMemo, #engrFeedback, #time_form," +
-"#pocCardBody" ).hide();
+"#pocCardBody, #dateStartEnd" ).hide();
 }
 
 function showForms(formIds) {

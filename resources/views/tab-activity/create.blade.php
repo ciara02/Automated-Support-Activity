@@ -20,7 +20,7 @@
                 <div class="dropdown">
                     <label for="reportDropdown">Report:</label>
                     <select class="form-control act_dropdrown" id="reportDropdown" data-bs-toggle="dropdown"
-                        aria-haspopup="true" aria-expanded="false" name="report_Dropdown_Input" required>
+                        aria-haspopup="true" aria-expanded="false" name="report_Dropdown_Input" >
                         <option class="" value="" disabled selected>--Select Report--</option>
                         <option value="1" class="SupportRequest">Support Request</option>
                         <option value="2" class="iSupportServices">iSupport Services</option>
@@ -53,7 +53,7 @@
                 <div class="dropdown">
                     <label for="statusDropdown">Status:</label>
                     <select class="form-control act_dropdrown" id="statusDropdown" data-bs-toggle="dropdown"
-                        aria-haspopup="true" aria-expanded="false" name="status_Dropdown_Input" required>
+                        aria-haspopup="true" aria-expanded="false" name="status_Dropdown_Input" >
                         <option value="" disabled selected>--Select Status--</option>
                         <option value="1" class="pending">Pending</option>
                         <option value="2" class="cancelled">Cancelled</option>
@@ -297,7 +297,7 @@
                             <div class="col-md-6 gap-2">
                                 <div class="d-flex align-items-center">
                                 <label for="validationServer12" class="form-label">Send Copy To:</label>
-                                <input type="email" class="form-control" id="send_copy_To" name="send_copy_To"
+                                <input type="text" class="form-control" id="send_copy_To" name="send_copy_To"
                                     placeholder="Enter email addresses separated by comma, for internal and external contacts"
                                     value="" >
                                 </div>
@@ -318,7 +318,7 @@
                             <div class="input-group-prepend">
                                 <div class="input-group-text">Technology/ Product Learned:</div>
                             </div>
-                            <input type="text" class="form-control" id="techprodLearned" >
+                            <input type="text" class="form-control" id="techprodLearned" name="techProdLearnedInput">
                         </div>
                     </div>
                 </div>
@@ -333,7 +333,7 @@
                             <div class="input-group-prepend">
                                 <div class="input-group-text">Training Name:</div>
                             </div>
-                            <input type="text" class="form-control" id="trainingName" >
+                            <input type="text" class="form-control" id="trainingName" name="training_Name_Input">
                         </div>
                     </div>
                     <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
@@ -341,7 +341,7 @@
                             <div class="input-group-prepend">
                                 <div class="input-group-text">Location:</div>
                             </div>
-                            <input type="text" class="form-control" id="location" >
+                            <input type="text" class="form-control" id="location" name="training_location">
                         </div>
                     </div>
                     <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
@@ -349,7 +349,7 @@
                             <div class="input-group-prepend">
                                 <div class="input-group-text">Speaker/s:</div>
                             </div>
-                            <input type="text" class="form-control" id="speaker" >
+                            <input type="text" class="form-control" id="speaker" name="training_speaker">
                         </div>
                     </div>
                     <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
@@ -363,11 +363,11 @@
                                     <label class="form-check-label" for="bpCheckbox">BPs</label>
                                   </div>
                                   <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="checkbox" name="EUsInput" id="euCheckbox" value="2">
+                                    <input class="form-check-input" type="checkbox" name="EUsInput" id="euCheckbox" value="1">
                                     <label class="form-check-label" for="euCheckbox">EUs</label>
                                   </div>
                                   <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="checkbox" name="MSIInput" id="MSICheckbox" value="3">
+                                    <input class="form-check-input" type="checkbox" name="MSIInput" id="MSICheckbox" value="1">
                                     <label class="form-check-label" for="MSICheckbox">MSI</label>
                                   </div>
                             </div>  
@@ -384,7 +384,7 @@
                             <div class="input-group-prepend">
                                 <div class="input-group-text">Title:</div>
                             </div>
-                            <input type="text" class="form-control" id="title" disabled>
+                            <input type="text" class="form-control" id="title" name="exam_title">
                         </div>
                     </div>
                     <div class="w-100"></div>
@@ -393,17 +393,18 @@
                             <div class="input-group-prepend">
                                 <div class="input-group-text">Exam Code/Name:</div>
                             </div>
-                            <input type="text" class="form-control" id="examCode" disabled>
+                            <input type="text" class="form-control" id="examCode" name="exam_code">
                         </div>
                     </div>
 
                     <div class="w-100"></div>
                     <div class="col-md-4 d-flex align-items-center gap-4 mb-4">
                         <label for="takeStatusDropdown" class="col-md-4">Take Status:</label>
-                        <select class="form-select" id="takeStatusDropdown" disabled
+                        <select class="form-select" id="takeStatusDropdown"
                             data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                            style="width: 300px;" required name="takeStatusDropdown"
+                            style="width: 300px;" name="takeStatusDropdown"
                             data-ar-take-status="">
+                            <option value="" selected>Select Option </option>
                             <option value="1">Take 1 </option>
                             <option value="2">Take 2 </option>
                             <option value="nth">Nth Take</option>
@@ -413,10 +414,11 @@
                     <div class="col-md-3 d-flex align-items-center gap-2 mb-4">
                         <label for="scoreDropdown" class="me-2">Score:</label>
                         <select class="form-select " id="scoreDropdown" data-bs-toggle="dropdown"
-                            disabled aria-haspopup="true" aria-expanded="false"
-                            style="width: 300px;" required name="type">
-                            <option value="passed">Passed</option>
-                            <option value="failed">Failed</option>
+                         aria-haspopup="true" aria-expanded="false"
+                            style="width: 300px;" name="score_type">
+                            <option value="" selected >Select Option </option>
+                            <option value="Passed">Passed</option>
+                            <option value="Failed">Failed</option>
                         </select>
 
                     </div>
@@ -424,7 +426,8 @@
                         <label for="examTypeDropdown" class="col-md-3">Exam Type:</label>
                         <select class="form-select " id="examTypeDropdown"
                             data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                            style="width: 300px;" required name="examTypeDropdown" disabled>
+                            style="width: 300px;" name="examTypeDropdown">
+                            <option value="" selected >Select Option </option>
                             <option value="1">Prometric Technical Exam</option>
                             <option value="2">Prometric Sales Exam</option>
                             <option value="3">Online Technical Exam</option>
@@ -437,8 +440,8 @@
                             Status:</label>
                         <select class="form-select " id="incentiveStatusDropdown"
                             data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                            style="width: 300px;" required name="incentiveStatusDropdown"
-                            disabled>
+                            style="width: 300px;" name="incentiveStatusDropdown">
+                            <option value="" selected>Select Option </option>
                             <option value="1">For HR Request</option>
                             <option value="2">Collected</option>
                             <option value="3">No Incentive</option>
@@ -449,9 +452,10 @@
                     <div class="col-md-7 d-flex align-items-center mb-4" style="margin-top: 15px;">
                         <label for="incentiveDetailsDropdown" class="col-md-3  ">Incentive
                             Details:</label>
-                        <select class="form-select" id="incentiveDetailsDropdown" disabled
+                        <select class="form-select" id="incentiveDetailsDropdown"
                             data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                            required name="incentiveDetailsDropdown">
+                             name="incentiveDetailsDropdown">
+                            <option value="" selected >Select Option </option>
                             <option value="1">Preferred - Complex (1 exam track) => P5000
                             </option>
                             <option value="2">Preferred - Complex (2 or more exams track) =>
@@ -486,7 +490,7 @@
                             <div class="input-group-prepend">
                                 <div class="input-group-text">Incentive Amount:</div>
                             </div>
-                            <input type="text" class="form-control" id="amount" disabled>
+                            <input type="text" class="form-control" id="amount" name="incentive_amt">
                         </div>
                     </div>
 
@@ -518,7 +522,7 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Product Model:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="prodModel" >
+                                    <input type="text" class="form-control" id="prodModel" name="prod_model">
                                 </div>
                             </div>
                             <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
@@ -526,7 +530,7 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Asset or Code:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="assetCode" >
+                                    <input type="text" class="form-control" id="assetCode" name="asset_code">
                                 </div>
                             </div>   
                         </div>
@@ -645,7 +649,7 @@
                                 <div class="input-group-prepend">
                                     <div class="input-group-text">Rating:</div>
                                 </div>
-                                <select class="form-control" id="other_rating" id="other_rating" style="width: 200px;">
+                                <select class="form-control" id="other_rating" id="other_rating" style="width: 200px;" name="rating_input">
                                     <option value="" hidden > <--- Select Rating ---> </option>
                                     <option value="1">1 Very Satifactory</option>
                                     <option value="2">2 Satisfactory</option>
