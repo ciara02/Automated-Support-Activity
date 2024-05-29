@@ -1,6 +1,4 @@
 
-
-
 $(document).ready(function () {
     $("#sendactivity").off("click").on("click", function () {
         $("#loading-overlay").show();
@@ -18,7 +16,7 @@ $(document).ready(function () {
         }
 
 
-  
+
         var sendTo = getValidEmails($('#txtTo').val());
         var sendCC = getValidEmails($('#txtCC').val());
         var sendBCC = getValidEmails($('#txtBCC').val());

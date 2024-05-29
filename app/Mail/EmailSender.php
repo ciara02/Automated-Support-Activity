@@ -24,14 +24,30 @@ class EmailSender extends Mailable
 
     public function build()
     {
-        
-        return $this->view('EmailTemplate.Act-Report-Email-Forward')
-        ->with('data', $this->data)
-        ->with('message', $this->message) // Pass the correct variable
-        ->subject($this->subject);
+        $report = $this->data['report'] ?? '';
+        $status = $this->data['status'] ?? '';
+
+
+        if ($report === 'Support Request' && $status === 'Pending') {
+            $view = 'EmailTemplate.Act-Report-Email-Forward';
+        } elseif ($report === 'Support Request' && in_array($status, ['Cancelled', 'Activity Report being created', 'Completed'])) {
+            $view = 'EmailTemplate.Act-Report-Email-Forward-2';
+        } elseif (in_array($report, ['iSupport Services', 'Client Calls', 'Partner Enablement/Recruitment', 'Supporting Activity']) && $status === 'Pending') {
+            $view = 'EmailTemplate.Act-Report-Email-Forward-3';
+        } elseif (in_array($report, ['iSupport Services', 'Client Calls', 'Partner Enablement/Recruitment', 'Supporting Activity']) && in_array($status, ['Cancelled', 'Activity Report being created', 'Completed'])) {
+            $view = 'EmailTemplate.Act-Report-Email-Forward-4';
+        } elseif ($report === 'Internal Enablement' && $status === 'Pending') {
+            $view = 'EmailTemplate.Act-Report-Email-Forward-5';
+        } elseif ($report === 'Internal Enablement' && in_array($status, ['Cancelled', 'Activity Report being created', 'Completed'])) {
+            $view = 'EmailTemplate.Act-Report-Email-Forward-6';
+        } elseif (in_array($report, ['Skills Development', 'Others']) && in_array($status, ['Pending', 'Cancelled', 'Activity Report being created', 'Completed'])) {
+            $view = 'EmailTemplate.Act-Report-Email-Forward-7';
+        }
+
+        return $this->view($view)
+            ->with('data', $this->data)
+            ->with('message', $this->message)
+            ->subject($this->subject);
 
     }
 }
-
-
-// return $this->view('EmailTemplate.Act-Report-Email-Forward')

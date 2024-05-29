@@ -90,7 +90,6 @@ Route::get('/EmailTemplate/Act-Report-Email-Forward', [EmailSendingController::c
 
 // Send Email
 Route::post('/send-email', [EmailSendingController::class, 'sendEmail'])->name('send.email');
-
 Route::post('/EmailTemplate/Act-Report-Email-Forward/send', [EmailSendingController::class, 'ForwardtoEmail'])->name('forward.email');
 
 // ACTIVITY COMPLETION ACCEPTANCE

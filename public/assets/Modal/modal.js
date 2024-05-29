@@ -1158,6 +1158,8 @@ $(document).ready(function () {
 
         var report = $('#reportDropdown1').val();
         var status = $('#statusDropdown1').val();
+        console.log('Report:',report);
+        console.log('Status:', status);
         var projtype = $('#projtype_button1').val();
         var projname = $('#myDropdown1  option:selected').text().trim();
         var reference_num = $('#reference_no .reference_no').text();
@@ -1275,6 +1277,8 @@ $(document).ready(function () {
 
     });
 });
+
+
 
 
 
