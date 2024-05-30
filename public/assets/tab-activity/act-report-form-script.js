@@ -939,8 +939,8 @@ $(document).ready(function () {
 
         // Set up event listener for reportDropdown1 change
         $('#reportDropdown1').off('change').on('change', function () {
-            const category = document.querySelector('#reportDropdown1').value;
-            console.log("Report:", category);
+            const category = document.querySelector('#reportDropdown1').value.replace(/\//g, '_');
+            // console.log("Report:", category);
 
             // Clear the #Activity_Type dropdown
             $('#Activity_Type').val(null).empty();
