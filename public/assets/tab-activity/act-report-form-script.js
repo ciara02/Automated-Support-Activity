@@ -897,11 +897,96 @@ $(document).ready(function () {
 
 // ////////////////// Dynamic Activity Type Dropdown /////////////////////////
 
+// $(document).ready(function () {
+//     $('#exampleModal').on('shown.bs.modal', function () {
+
+//         $('#reportDropdown1').off('change').on('change', function () {
+//             const category = document.querySelector('#reportDropdown1').value;
+//             console.log("Report:", category);
+
+//             // Clear the #Activity_Type dropdown
+//             $('#Activity_Type').val(null).empty();
+
+//             $('#Activity_Type').select2({
+//                 width: '60%',
+//                 dropdownParent: $('#exampleModal .modal-content'),
+//                 ajax: {
+//                     url: `/getActivityTypes/${encodeURIComponent(category)}`,
+//                     dataType: 'json',
+//                     processResults: function (data) {
+//                         return {
+//                             results: $.map(data, function (activityType) {
+//                                 return {
+//                                     id: activityType,
+//                                     text: activityType
+//                                 };
+//                             })
+//                         };
+//                     }
+//                 }
+
+//             });
+//             // Add the onchange event listener
+//             $('#Activity_Type').off('change').on('change', function () {
+//                 var selectedValue = $(this).val();
+
+//                 console.log('Activity Type:', selectedValue);
+//                 // Hide all form elements initially
+//                 $('#othersDigiKnow, #otherInternalProject, #otherAttendance, #otherMemo, #otherFeedback, #otherTrainToRetain').hide();
+
+
+//                 if (category === 'Others' && selectedValue === 'DIGIKnow') {
+//                     document.getElementById('othersDigiKnow').style.display = '';
+//                 }
+//                 if (category === 'Others' && selectedValue === 'Internal Project') {
+//                     document.getElementById('otherInternalProject').style.display = '';
+//                 }
+//                 if (category === 'Others' && selectedValue === 'Perfect Attendance under Merit') {
+//                     document.getElementById('otherAttendance').style.display = '';
+//                 }
+//                 if (category === 'Others' && selectedValue === 'Memo from HR under Demerit') {
+//                     document.getElementById('otherMemo').style.display = '';
+//                 }
+//                 if (category === 'Others' && selectedValue === 'Feedback On Engineer') {
+//                     document.getElementById('otherFeedback').style.display = '';
+//                 }
+//                 if (category === 'Others' && selectedValue === 'Train To Retain (T2R)') {
+//                     document.getElementById('otherTrainToRetain').style.display = '';
+//                 }
+//             });
+//         });
+//     });
+
+// });
+
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
+        // Function to handle form display based on selected values
+        function handleFormDisplay(category, selectedValue) {
+            // Hide all form elements initially
+            $('#othersDigiKnow, #otherInternalProject, #otherAttendance, #otherMemo, #otherFeedback, #otherTrainToRetain').hide();
 
-        // const category = $('#report_category .report').text().replace(/\//g, '_');
+            if (category === 'Others' && selectedValue === 'DIGIKnow') {
+                document.getElementById('othersDigiKnow').style.display = '';
+            }
+            if (category === 'Others' && selectedValue === 'Internal Project') {
+                document.getElementById('otherInternalProject').style.display = '';
+            }
+            if (category === 'Others' && selectedValue === 'Perfect Attendance under Merit') {
+                document.getElementById('otherAttendance').style.display = '';
+            }
+            if (category === 'Others' && selectedValue === 'Memo from HR under Demerit') {
+                document.getElementById('otherMemo').style.display = '';
+            }
+            if (category === 'Others' && selectedValue === 'Feedback On Engineer') {
+                document.getElementById('otherFeedback').style.display = '';
+            }
+            if (category === 'Others' && selectedValue === 'Train To Retain (T2R)') {
+                document.getElementById('otherTrainToRetain').style.display = '';
+            }
+        }
 
+        // Set up event listener for reportDropdown1 change
         $('#reportDropdown1').off('change').on('change', function () {
             const category = document.querySelector('#reportDropdown1').value;
             console.log("Report:", category);
@@ -909,6 +994,7 @@ $(document).ready(function () {
             // Clear the #Activity_Type dropdown
             $('#Activity_Type').val(null).empty();
 
+            // Initialize select2 for #Activity_Type
             $('#Activity_Type').select2({
                 width: '60%',
                 dropdownParent: $('#exampleModal .modal-content'),
@@ -926,40 +1012,25 @@ $(document).ready(function () {
                         };
                     }
                 }
-
             });
-            // Add the onchange event listener
+
+            // Add the onchange event listener for #Activity_Type
             $('#Activity_Type').off('change').on('change', function () {
                 var selectedValue = $(this).val();
-
                 console.log('Activity Type:', selectedValue);
-                // Hide all form elements initially
-                $('#othersDigiKnow, #otherInternalProject, #otherAttendance, #otherMemo, #otherFeedback, #otherTrainToRetain').hide();
-
-
-                if (category === 'Others' && selectedValue === 'DIGIKnow') {
-                    document.getElementById('othersDigiKnow').style.display = '';
-                }
-                if (category === 'Others' && selectedValue === 'Internal Project') {
-                    document.getElementById('otherInternalProject').style.display = '';
-                }
-                if (category === 'Others' && selectedValue === 'Perfect Attendance under Merit') {
-                    document.getElementById('otherAttendance').style.display = '';
-                }
-                if (category === 'Others' && selectedValue === 'Memo from HR under Demerit') {
-                    document.getElementById('otherMemo').style.display = '';
-                }
-                if (category === 'Others' && selectedValue === 'Feedback On Engineer') {
-                    document.getElementById('otherFeedback').style.display = '';
-                }
-                if (category === 'Others' && selectedValue === 'Train To Retain (T2R)') {
-                    document.getElementById('otherTrainToRetain').style.display = '';
-                }
+                handleFormDisplay(category, selectedValue);
             });
         });
-    });
 
+        // Check if #Activity_Type already has a selected value when the modal is shown
+        var existingCategory = $('#reportDropdown1').val();
+        var existingActivityType = $('#Activity_Type').val();
+        if (existingCategory && existingActivityType) {
+            handleFormDisplay(existingCategory, existingActivityType);
+        }
+    });
 });
+
 
 
 
