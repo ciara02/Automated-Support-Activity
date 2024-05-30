@@ -895,76 +895,27 @@ $(document).ready(function () {
 
 ///////////////////////////////////////////////////////// Dynamic Dropdown and Show Hide Form ///////////////////////////
 
-// ////////////////// Dynamic Activity Type Dropdown /////////////////////////
-
-// $(document).ready(function () {
-//     $('#exampleModal').on('shown.bs.modal', function () {
-
-//         $('#reportDropdown1').off('change').on('change', function () {
-//             const category = document.querySelector('#reportDropdown1').value;
-//             console.log("Report:", category);
-
-//             // Clear the #Activity_Type dropdown
-//             $('#Activity_Type').val(null).empty();
-
-//             $('#Activity_Type').select2({
-//                 width: '60%',
-//                 dropdownParent: $('#exampleModal .modal-content'),
-//                 ajax: {
-//                     url: `/getActivityTypes/${encodeURIComponent(category)}`,
-//                     dataType: 'json',
-//                     processResults: function (data) {
-//                         return {
-//                             results: $.map(data, function (activityType) {
-//                                 return {
-//                                     id: activityType,
-//                                     text: activityType
-//                                 };
-//                             })
-//                         };
-//                     }
-//                 }
-
-//             });
-//             // Add the onchange event listener
-//             $('#Activity_Type').off('change').on('change', function () {
-//                 var selectedValue = $(this).val();
-
-//                 console.log('Activity Type:', selectedValue);
-//                 // Hide all form elements initially
-//                 $('#othersDigiKnow, #otherInternalProject, #otherAttendance, #otherMemo, #otherFeedback, #otherTrainToRetain').hide();
-
-
-//                 if (category === 'Others' && selectedValue === 'DIGIKnow') {
-//                     document.getElementById('othersDigiKnow').style.display = '';
-//                 }
-//                 if (category === 'Others' && selectedValue === 'Internal Project') {
-//                     document.getElementById('otherInternalProject').style.display = '';
-//                 }
-//                 if (category === 'Others' && selectedValue === 'Perfect Attendance under Merit') {
-//                     document.getElementById('otherAttendance').style.display = '';
-//                 }
-//                 if (category === 'Others' && selectedValue === 'Memo from HR under Demerit') {
-//                     document.getElementById('otherMemo').style.display = '';
-//                 }
-//                 if (category === 'Others' && selectedValue === 'Feedback On Engineer') {
-//                     document.getElementById('otherFeedback').style.display = '';
-//                 }
-//                 if (category === 'Others' && selectedValue === 'Train To Retain (T2R)') {
-//                     document.getElementById('otherTrainToRetain').style.display = '';
-//                 }
-//             });
-//         });
-//     });
-
-// });
-
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         // Function to handle form display based on selected values
         function handleFormDisplay(category, selectedValue) {
             // Hide all form elements initially
-            $('#othersDigiKnow, #otherInternalProject, #otherAttendance, #otherMemo, #otherFeedback, #otherTrainToRetain').hide();
+            $('#othersDigiKnow, #otherInternalProject, #otherAttendance, #otherMemo, #otherFeedback, #otherTrainToRetain, #skillsTech, #TechAndSkillsDevt').hide();
+
+            if (category === 'Skills Development' && (selectedValue === 'Technical Certification' || selectedValue === 'Sales Certification' )) {
+                document.getElementById('skillsTech').style.display = '';
+            }
+
+            if (category === 'Skills Development' && selectedValue === 'Technology or Product Skills Devt') {
+                document.getElementById('TechAndSkillsDevt').style.display = '';
+            }
+
+            if (category === 'Skills Development' && (selectedValue === 'Vendor Training' || selectedValue === 'Bootcamp Attended' 
+              || selectedValue === 'TCT (Technology Cross Training)-Attended' )) {
+                document.getElementById('SkillsDevOthers').style.display = '';
+            }
+
+
 
             if (category === 'Others' && selectedValue === 'DIGIKnow') {
                 document.getElementById('othersDigiKnow').style.display = '';
