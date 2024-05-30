@@ -779,40 +779,6 @@ $(document).ready(function () {
     });
 });
 
-// ////////////////// Dynamic Program Dropdown /////////////////////////
-$(document).ready(function () {
-    $('#exampleModal').on('shown.bs.modal', function () {
-        const category = $('#report_category .report').text().replace(/\//g, '_').trim(); // Ensure category is properly trimmed
-
-        console.log(category);
-        // Ensure category is not empty
-        $('#program').select2({
-            width: '60%',
-            dropdownParent: $('#exampleModal .modal-content'),
-            ajax: {
-                url: `/getProgram/${encodeURIComponent(category)}`,
-                dataType: 'json',
-                processResults: function (data) {
-                    return {
-                        results: $.map(data, function (program) {
-                            return {
-                                id: program,
-                                text: program
-                            };
-                        })
-                    };
-                }
-            },
-            success: function (data) {
-                console.log("Success:", data); // Log successful response
-            },
-            error: function (xhr, status, error) {
-                console.error("Error:", status, error); // Log AJAX error
-            }
-        });
-
-    });
-});
 
 ////////// Dynamic Productline Dropdown /////////////////////////
 
@@ -893,7 +859,7 @@ $(document).ready(function () {
 
 
 
-///////////////////////////////////////////////////////// Dynamic Dropdown and Show Hide Form ///////////////////////////
+///////////////////////////////////////////////////////// Dynamic Activity Type Dropdown and Show Hide Form ///////////////////////////
 
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
@@ -905,7 +871,6 @@ $(document).ready(function () {
             if (category === 'Client Calls' && selectedValue === 'POC (Proof of Concept)') {
                 document.getElementById('POC').style.display = '';
             }
-
 
             if (category === 'Skills Development' && (selectedValue === 'Technical Certification' || selectedValue === 'Sales Certification' )) {
                 document.getElementById('skillsTech').style.display = '';
@@ -944,10 +909,11 @@ $(document).ready(function () {
         $('#reportDropdown1').off('change').on('change', function () {
             const category = document.querySelector('#reportDropdown1').value.replace(/\//g, '_');
             // console.log("Report:", category);
-
+            
             // Clear the #Activity_Type dropdown
             $('#Activity_Type').val(null).empty();
-
+            $('#program').val(null).empty();
+          
             // Initialize select2 for #Activity_Type
             $('#Activity_Type').select2({
                 width: '60%',
@@ -968,10 +934,41 @@ $(document).ready(function () {
                 }
             });
 
+            $('#program').select2({
+                width: '60%',
+                dropdownParent: $('#exampleModal .modal-content'),
+                ajax: {
+                    url: `/getProgram/${encodeURIComponent(category)}`,
+                    dataType: 'json',
+                    processResults: function (data) {
+                        return {
+                            results: $.map(data, function (program) {
+                                return {
+                                    id: program,
+                                    text: program
+                                };
+                            })
+                        };
+                    }
+                },
+                success: function (data) {
+                    console.log("Success:", data); // Log successful response
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error:", status, error); // Log AJAX error
+                }
+            });
+
             // Add the onchange event listener for #Activity_Type
             $('#Activity_Type').off('change').on('change', function () {
                 var selectedValue = $(this).val();
                 console.log('Activity Type:', selectedValue);
+                handleFormDisplay(category, selectedValue);
+            });
+             // Add the onchange event listener for #Activity_Type
+             $('#program').off('change').on('change', function () {
+                var selectedValue = $(this).val();
+                console.log('Program:', selectedValue);
                 handleFormDisplay(category, selectedValue);
             });
         });
@@ -984,6 +981,56 @@ $(document).ready(function () {
         }
     });
 });
+
+//////////////////// Dynamic Program Dropdown /////////////////////////
+$(document).ready(function () {
+    $('#exampleModal').on('shown.bs.modal', function () {
+        const category = $('#report_category .report').text().replace(/\//g, '_').trim(); // Ensure category is properly trimmed
+
+        console.log(category);
+        // Ensure category is not empty
+        $('#program').select2({
+            width: '60%',
+            dropdownParent: $('#exampleModal .modal-content'),
+            ajax: {
+                url: `/getProgram/${encodeURIComponent(category)}`,
+                dataType: 'json',
+                processResults: function (data) {
+                    return {
+                        results: $.map(data, function (program) {
+                            return {
+                                id: program,
+                                text: program
+                            };
+                        })
+                    };
+                }
+            },
+            success: function (data) {
+                console.log("Success:", data); // Log successful response
+            },
+            error: function (xhr, status, error) {
+                console.error("Error:", status, error); // Log AJAX error
+            }
+        });
+
+    });
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
