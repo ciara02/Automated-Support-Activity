@@ -13,7 +13,6 @@
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <form id="updateForm" method="POST" action="{{ route('tab-activity.store') }}" enctype="multipart/form-data">
     @csrf
-
     <div class="container mb-5"  style="margin-left:20%">
         <div class="row justify-content-center">
             <div class="col-6 col-md-4 mb-3 mt-3">
@@ -829,7 +828,12 @@
                 </div>
             </div>
           
-
+            <div id="loadingScreen" style="display: none;">
+                <p>Please wait, your request is being processed...</p>
+                <div class="progress" style="width: 80%;">
+                  <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 100%;"></div>
+                </div>
+              </div>
 
 
         </form>

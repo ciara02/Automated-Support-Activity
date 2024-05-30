@@ -719,7 +719,7 @@ $(document).ready(function() {
 document.getElementById('updateForm').addEventListener('submit', function(event) {
   // Prevent the form from submitting
   event.preventDefault();
-  
+
   // Reset previous indicators
   resetIndicators();
   
@@ -1112,8 +1112,9 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   
  }
 
-  // If all fields pass validation, allow form submission
-  this.submit();
+   // If all fields pass validation, show the loading screen and submit the form
+ document.getElementById('loadingScreen').style.display = 'flex';
+   this.submit();
 });
 
 function scrollToElement(element) {
@@ -1217,11 +1218,6 @@ function resetIndicators() {
       input.style.border = '';
   });
 }
-  ////automatic close alert message
-  $(document).ready(function() {
-    // Auto hide the success message after 5 seconds (5000 milliseconds)
-    $('#successAlert').delay(2000).fadeOut('slow');
-});
 
 const Filevalidation = () => {
   const fi = document.getElementById('act_reportFile');
