@@ -277,18 +277,18 @@ $(document).ready(function () {
                 programdropdown.empty(); // Clear existing options
 
                 if (response) {
-                // Parse JSON response
-                var Program = response.split(','); // Assuming product lines are comma-separated
+                    // Parse JSON response
+                    var Program = response.split(','); // Assuming product lines are comma-separated
 
-                Program.forEach(function (program) {
-                    // Append each product line as an option to the dropdown
-                    programdropdown.append(new Option(program, program, true, true));
-                });
-            }
+                    Program.forEach(function (program) {
+                        // Append each product line as an option to the dropdown
+                        programdropdown.append(new Option(program, program, true, true));
+                    });
+                }
 
                 programdropdown.trigger('change'); // Update the Select2 dropdown
             },
-                
+
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
             },
@@ -338,14 +338,14 @@ $(document).ready(function () {
                 productlineDropdown.empty(); // Clear existing options
 
                 if (response) {
-                // Parse JSON response
-                var productlines = response.split(','); // Assuming product lines are comma-separated
+                    // Parse JSON response
+                    var productlines = response.split(','); // Assuming product lines are comma-separated
 
-                productlines.forEach(function (productline) {
-                    // Append each product line as an option to the dropdown
-                    productlineDropdown.append(new Option(productline, productline, true, true));
-                });
-            }
+                    productlines.forEach(function (productline) {
+                        // Append each product line as an option to the dropdown
+                        productlineDropdown.append(new Option(productline, productline, true, true));
+                    });
+                }
 
                 productlineDropdown.trigger('change'); // Update the Select2 dropdown
             },
@@ -566,36 +566,36 @@ $(document).ready(function () {
             complete: trackProgress
         }));
 
-        
+
         ajaxRequests.push($.ajax({
-                    url: '/tab-activity/index/getFile',
-                    type: 'GET',
-                    data: { refNo: referenceNumber },
-                    success: function (response) {
-                        console.log('Response from server: ', response);
-                        if (response.retrieve_file) {
-                            let filePath = 'uploads/' + response.retrieve_file; // Adjust the path as needed
-                            console.log(filePath);
-                            $('#fileDisplay').html(`
+            url: '/tab-activity/index/getFile',
+            type: 'GET',
+            data: { refNo: referenceNumber },
+            success: function (response) {
+                console.log('Response from server: ', response);
+                if (response.retrieve_file) {
+                    let filePath = 'uploads/' + response.retrieve_file; // Adjust the path as needed
+                    console.log(filePath);
+                    $('#fileDisplay').html(`
                                 <a href="${filePath}" target="_blank">${response.retrieve_file}</a>
                             `);
-                        } else {
-                            $('#fileDisplay').html('<p>No file found.</p>');
-                        }
-                    },
-                    error: function (xhr, status, error) {
-                        console.error('AJAX error:', status, error);
-                    },
-                    complete: trackProgress
-                }));
+                } else {
+                    $('#fileDisplay').html('<p>No file found.</p>');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('AJAX error:', status, error);
+            },
+            complete: trackProgress
+        }));
 
         // // $('#exampleModal').modal('show');
         //    $.when.apply($, ajaxRequests).done(function() {
         //     $("#loading-overlay").hide();
         //     $('#exampleModal').modal('show');
-          
-        });
+
     });
+});
 
 
 
@@ -770,8 +770,8 @@ $(document).ready(function () {
                 }
             }
         });
-          // Add the onchange event listener
-          $('#Activity_Type').on('change', function () {
+        // Add the onchange event listener
+        $('#Activity_Type').on('change', function () {
             var selectedValue = $(this).val();
             console.log('Report:', category);
             console.log('Activity Type:', selectedValue);
@@ -899,55 +899,66 @@ $(document).ready(function () {
 
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
-        const category = $('#report_category .report').text().replace(/\//g, '_');
-        $('#Activity_Type').select2({
-            width: '60%',
-            dropdownParent: $('#exampleModal .modal-content'),
-            ajax: {
-                url: `/getActivityTypes/${encodeURIComponent(category)}`,
-                dataType: 'json',
-                processResults: function (data) {
-                    return {
-                        results: $.map(data, function (activityType) {
-                            return {
-                                id: activityType,
-                                text: activityType
-                            };
-                        })
-                    };
+
+        // const category = $('#report_category .report').text().replace(/\//g, '_');
+
+        $('#reportDropdown1').off('change').on('change', function () {
+            const category = document.querySelector('#reportDropdown1').value;
+            console.log("Report:", category);
+
+            // Clear the #Activity_Type dropdown
+            $('#Activity_Type').val(null).empty();
+
+            $('#Activity_Type').select2({
+                width: '60%',
+                dropdownParent: $('#exampleModal .modal-content'),
+                ajax: {
+                    url: `/getActivityTypes/${encodeURIComponent(category)}`,
+                    dataType: 'json',
+                    processResults: function (data) {
+                        return {
+                            results: $.map(data, function (activityType) {
+                                return {
+                                    id: activityType,
+                                    text: activityType
+                                };
+                            })
+                        };
+                    }
                 }
-            }
-        });
-                 // Add the onchange event listener
-                 $('#Activity_Type').off('change').on('change', function () {
-                    var selectedValue = $(this).val();
 
-                    console.log('Activity Type:', selectedValue);
-                    // Hide all form elements initially
-                    $('#othersDigiKnow, #otherInternalProject, #otherAttendance, #otherMemo, #otherFeedback, #otherTrainToRetain').hide();
+            });
+            // Add the onchange event listener
+            $('#Activity_Type').off('change').on('change', function () {
+                var selectedValue = $(this).val();
 
-                    
-                   if(category === 'Others' && selectedValue === 'DIGIKnow') {
+                console.log('Activity Type:', selectedValue);
+                // Hide all form elements initially
+                $('#othersDigiKnow, #otherInternalProject, #otherAttendance, #otherMemo, #otherFeedback, #otherTrainToRetain').hide();
+
+
+                if (category === 'Others' && selectedValue === 'DIGIKnow') {
                     document.getElementById('othersDigiKnow').style.display = '';
-                   }
-                   if(category === 'Others' && selectedValue === 'Internal Project') {
+                }
+                if (category === 'Others' && selectedValue === 'Internal Project') {
                     document.getElementById('otherInternalProject').style.display = '';
-                   }
-                   if(category === 'Others' && selectedValue === 'Perfect Attendance under Merit') {
+                }
+                if (category === 'Others' && selectedValue === 'Perfect Attendance under Merit') {
                     document.getElementById('otherAttendance').style.display = '';
-                   }
-                   if(category === 'Others' && selectedValue === 'Memo from HR under Demerit') {
+                }
+                if (category === 'Others' && selectedValue === 'Memo from HR under Demerit') {
                     document.getElementById('otherMemo').style.display = '';
-                   }
-                   if(category === 'Others' && selectedValue === 'Feedback On Engineer') {
+                }
+                if (category === 'Others' && selectedValue === 'Feedback On Engineer') {
                     document.getElementById('otherFeedback').style.display = '';
-                   }
-                   if(category === 'Others' && selectedValue === 'Train To Retain (T2R)') {
+                }
+                if (category === 'Others' && selectedValue === 'Train To Retain (T2R)') {
                     document.getElementById('otherTrainToRetain').style.display = '';
-                   }
-                });
+                }
+            });
+        });
     });
-     
+
 });
 
 
