@@ -375,43 +375,215 @@
                     </div>
                 </div>
 
-                <div class=" mt-3 mb-3 row input-note  align-items-center" id="Attachment">
+    <!--------------------------------------------------------- Others Form Fields -------------------------------------------- -->
+                <div class="card mt-3" id="othersDigiKnow" style="display: none">
+                    <div class="card-header">
+                        DigiKnow
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="form-group">
+                                <label for="digiknowFlyersattachment" class="mt-2 me-2">Attach DIGIKnow Flyer:</label>
+                                <input type="file" class="form-control" id="digiknowFlyersattachment"
+                                    name="digiknowFlyers" aria-describedby="digiknowFlyersattachment">
 
-                    <div class="col-md-5">
-                        <div class="input-group">
-                            <input type="file" class="form-control" id="upload_file">
+                                <div class="align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                                    <div class="mt-3 d-flex justify-content-left align-items-center">
+                                        <div class="input-group" style="width:fit-content;margin-right:10px;">
+                                            <div class="input-group-text">Recipients:</div>
+                                        </div>
+                                        <div style="margin-left: 2%" class="mt-2">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="checkbox"
+                                                    name="BPsInputDigiknow" id="bpDigiCheckbox" value="1">
+                                                <label class="form-check-label" for="bpCheckbox">BPs</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="checkbox"
+                                                    name="EUsInputDigiknow" id="euDigiCheckbox" value="1">
+                                                <label class="form-check-label" for="euCheckbox">EUs</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
+                </div>
 
-                    <div class="col-md-5">
-                        <small class="text" style="color: red;">Note: The file should be less than 10MB.</small>
+                <div class="card mt-3" id="otherInternalProject" style="display: none">
+                    <div class="card-header">
+                        Internal Project
+                    </div>
+                    <div class="card-body">
+                        <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="input-group mb-2">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">MSI Project Name:</div>
+                                </div>
+                                <input type="text" class="form-control" id="MSIProjName" name="MSIProjName">
+                            </div>
+                        </div>
+
+                        <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="input-group mb-2">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">Compliance Percentage:</div>
+                                </div>
+                                <input type="text" class="form-control" id="CompliancePercentage"
+                                    name="CompliancePercentage">
+                            </div>
+                        </div>
                     </div>
                 </div>
 
+                <div class="card mt-3" id="otherAttendance" style="display: none">
+                    <div class="card-header">
+                       Perfect Attendance
+                    </div>
 
-                {{-- /////////////////////// File Viewing /////////////////////////// --}}
-                <p class="text" style="color: rgb(0, 0, 0);">Attachments:</p>
-                <div id="fileDisplay" class="mt-3"></div>
-
-
-                <div class="d-flex justify-content-center gap-2 custom-position">
-                    <button type="button" id="editbutton" class="btn btn-primary">Edit</button>
-                    <button type="button" id="forwardButton2" class="btn btn-warning" data-bs-toggle="modal"
-                        data-bs-target="#forwardmodal">Forward</button>
-                    <button type="button" id="cloneButton" class="btn btn-info">Clone</button>
-                    <button type="button" id="saveCloneButton" class="btn btn-success">Save Clone</button>
-
-                    <button type="button" id="saveButton" class="btn btn-success">Save</button>
-                    <button type="button" id="cancelButton" class="btn btn-danger">Cancel</button>
-
-                    <button type="button" id="" class="btn btn-secondary"
-                        data-bs-dismiss="modal">Close</button>
+                    <div id="attendancePerfect">
+                        <div class="col align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="input-group mb-2">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">Perfect Attendance:</div>
+                                </div>
+                                <input type="month" class="form-control" id="perfectAttendance"  name="perfectAttendance" value="">
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
+                <div class="card mt-3" id="otherMemo" style="display: none">
+                    <div class="card-header">
+                      Memo
+                    </div>
+
+                    <div id="othersMemo">
+                        <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="input-group mb-2">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">Memo Issued:</div>
+                                </div>
+                                <input type="date" class="form-control" id="memoIssued"  name="memoIssued">
+                            </div>
+                        </div>
+                        <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="input-group mb-2">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">Memo Details:</div>
+                                </div>
+                                <input type="text" class="form-control" id="memoDetails"  name="memoDetails">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="card mt-3" id="otherFeedback" style="display: none">
+                    <div class="card-header">
+                      Feedback On Engineer
+                    </div>
+
+                    <div id="engrFeedback">
+                        <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="input-group mb-2">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">Feedback On Engineer:</div>
+                                </div>
+                                <input type="text" class="form-control" id="engrFeedbackInput"  name="engrFeedbackInput">
+                            </div>
+                        </div>
+                        <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="input-group mb-2">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">Rating:</div>
+                                </div>
+                                <select class="form-control" id="other_rating" id="other_rating" style="width: 200px;" name="rating_input">
+                                    <option value="" hidden > <--- Select Rating ---> </option>
+                                    <option value="1">1 Very Satifactory</option>
+                                    <option value="2">2 Satisfactory</option>
+                                    <option value="3">3 Just Right</option>
+                                    <option value="4">4 Unsatisfactory</option>
+                                    <option value="5">5 Very Unsatifactory</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3" id="otherTrainToRetain" style="">
+                    <div class="card-header">
+                     Train to Retain (T2R)
+                    </div>
+
+                    <div id="topic_input">
+                        <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="input-group mb-2">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">Topic:</div>
+                                </div>
+                                <input type="text" class="form-control" id="topicName" name="topicName">
+                            </div>
+                        </div>
+                    </div>
+                   
+                        <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="input-group mb-2">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">Date Start:</div>
+                                </div>
+                                <input type="date" class="form-control" id="dateStart" name="dateStart">
+                            </div>
+                        </div>
+        
+                        <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="input-group mb-2">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">Date End:</div>
+                                </div>
+                                <input type="date" class="form-control" id="dateEnd" name="dateEnd">
+                            </div>
+                        </div> 
+                </div>   
+    <!--------------------------------------------------------- End of Others Form Fields -------------------------------------------- -->
+
+            <div class=" mt-3 mb-3 row input-note  align-items-center" id="Attachment">
+
+                <div class="col-md-5">
+                    <div class="input-group">
+                        <input type="file" class="form-control" id="upload_file">
+                    </div>
+                </div>
+
+                <div class="col-md-5">
+                    <small class="text" style="color: red;">Note: The file should be less than 10MB.</small>
+                </div>
+            </div>
+
+            {{-- /////////////////////// File Viewing /////////////////////////// --}}
+            <p class="text" style="color: rgb(0, 0, 0);">Attachments:</p>
+            <div id="fileDisplay" class="mt-3"></div>
+
+
+            <div class="d-flex justify-content-center gap-2 custom-position">
+                <button type="button" id="editbutton" class="btn btn-primary">Edit</button>
+                <button type="button" id="forwardButton2" class="btn btn-warning" data-bs-toggle="modal"
+                    data-bs-target="#forwardmodal">Forward</button>
+                <button type="button" id="cloneButton" class="btn btn-info">Clone</button>
+                <button type="button" id="saveCloneButton" class="btn btn-success">Save Clone</button>
+
+                <button type="button" id="saveButton" class="btn btn-success">Save</button>
+                <button type="button" id="cancelButton" class="btn btn-danger">Cancel</button>
+
+                <button type="button" id="" class="btn btn-secondary"
+                    data-bs-dismiss="modal">Close</button>
             </div>
 
         </div>
+
     </div>
+</div>
 </div>
 
 <!-- Second Modal -->

@@ -707,12 +707,6 @@ $(document).ready(function () {
             }
         });
 
-        console.log("Data:", ActionPlanRecommendation);
-
-        console.log("Time Reported:", Time_reported1);
-        console.log("Time Expected:", Time_expected1);
-        console.log("Time Exited:", Time_exited1);
-
 
         $.ajaxSetup({
             headers: {

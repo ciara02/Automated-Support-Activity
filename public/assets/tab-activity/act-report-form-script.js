@@ -171,8 +171,6 @@ $(document).ready(function () {
                 $('#exampleModal').modal('show'); // Show the modal after all requests are complete
             }
         }
-
-
         //////////////////////////////////// Get Project Name and Type ////////////////////////
         $.ajaxSetup({
             headers: {
@@ -754,7 +752,6 @@ document.addEventListener('DOMContentLoaded', function () {
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         const category = $('#report_category .report').text().replace(/\//g, '_');
-        console.log(category);
         $('#Activity_Type').select2({
             width: '60%',
             dropdownParent: $('#exampleModal .modal-content'),
@@ -772,6 +769,12 @@ $(document).ready(function () {
                     };
                 }
             }
+        });
+          // Add the onchange event listener
+          $('#Activity_Type').on('change', function () {
+            var selectedValue = $(this).val();
+            console.log('Report:', category);
+            console.log('Activity Type:', selectedValue);
         });
     });
 });
@@ -890,7 +893,62 @@ $(document).ready(function () {
 
 
 
+///////////////////////////////////////////////////////// Dynamic Dropdown and Show Hide Form ///////////////////////////
 
+// ////////////////// Dynamic Activity Type Dropdown /////////////////////////
+
+$(document).ready(function () {
+    $('#exampleModal').on('shown.bs.modal', function () {
+        const category = $('#report_category .report').text().replace(/\//g, '_');
+        $('#Activity_Type').select2({
+            width: '60%',
+            dropdownParent: $('#exampleModal .modal-content'),
+            ajax: {
+                url: `/getActivityTypes/${encodeURIComponent(category)}`,
+                dataType: 'json',
+                processResults: function (data) {
+                    return {
+                        results: $.map(data, function (activityType) {
+                            return {
+                                id: activityType,
+                                text: activityType
+                            };
+                        })
+                    };
+                }
+            }
+        });
+                 // Add the onchange event listener
+                 $('#Activity_Type').off('change').on('change', function () {
+                    var selectedValue = $(this).val();
+
+                    console.log('Activity Type:', selectedValue);
+                    // Hide all form elements initially
+                    $('#othersDigiKnow, #otherInternalProject, #otherAttendance, #otherMemo, #otherFeedback, #otherTrainToRetain').hide();
+
+                    
+                   if(category === 'Others' && selectedValue === 'DIGIKnow') {
+                    document.getElementById('othersDigiKnow').style.display = '';
+                   }
+                   if(category === 'Others' && selectedValue === 'Internal Project') {
+                    document.getElementById('otherInternalProject').style.display = '';
+                   }
+                   if(category === 'Others' && selectedValue === 'Perfect Attendance under Merit') {
+                    document.getElementById('otherAttendance').style.display = '';
+                   }
+                   if(category === 'Others' && selectedValue === 'Memo from HR under Demerit') {
+                    document.getElementById('otherMemo').style.display = '';
+                   }
+                   if(category === 'Others' && selectedValue === 'Feedback On Engineer') {
+                    document.getElementById('otherFeedback').style.display = '';
+                   }
+                   if(category === 'Others' && selectedValue === 'Train To Retain (T2R)') {
+                    document.getElementById('otherTrainToRetain').style.display = '';
+                   }
+                });
+    });
+     
+});
 
 
 
