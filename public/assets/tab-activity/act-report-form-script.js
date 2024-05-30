@@ -864,15 +864,26 @@ $(document).ready(function () {
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         // Function to handle form display based on selected values
-        function handleFormDisplay(category, selectedValue) {
+        // let sTraCertVisible = false;
+
+        function handleFormDisplay(category, selectedValue, source) {
             // Hide all form elements initially
             $('#othersDigiKnow, #otherInternalProject, #otherAttendance, #otherMemo, #otherFeedback, #otherTrainToRetain, #skillsTech, #TechAndSkillsDevt, #POC').hide();
 
+            // Show sTraCert if it should be visible
+    
+            if (source === 'program') {
+                if (category === 'Partner Enablement_Recruitment' && selectedValue === 'sTraCert') {
+                    document.getElementById('sTracert').style.display = '';
+                }else{
+                    $('#sTracert').hide();
+                }
+            } 
             if (category === 'Client Calls' && selectedValue === 'POC (Proof of Concept)') {
                 document.getElementById('POC').style.display = '';
             }
 
-            if (category === 'Skills Development' && (selectedValue === 'Technical Certification' || selectedValue === 'Sales Certification' )) {
+            if (category === 'Skills Development' && (selectedValue === 'Technical Certification' || selectedValue === 'Sales Certification')) {
                 document.getElementById('skillsTech').style.display = '';
             }
 
@@ -880,8 +891,8 @@ $(document).ready(function () {
                 document.getElementById('TechAndSkillsDevt').style.display = '';
             }
 
-            if (category === 'Skills Development' && (selectedValue === 'Vendor Training' || selectedValue === 'Bootcamp Attended' 
-              || selectedValue === 'TCT (Technology Cross Training)-Attended' )) {
+            if (category === 'Skills Development' && (selectedValue === 'Vendor Training' || selectedValue === 'Bootcamp Attended'
+                || selectedValue === 'TCT (Technology Cross Training)-Attended')) {
                 document.getElementById('SkillsDevOthers').style.display = '';
             }
 
@@ -904,16 +915,15 @@ $(document).ready(function () {
                 document.getElementById('otherTrainToRetain').style.display = '';
             }
         }
-
         // Set up event listener for reportDropdown1 change
         $('#reportDropdown1').off('change').on('change', function () {
             const category = document.querySelector('#reportDropdown1').value.replace(/\//g, '_');
             // console.log("Report:", category);
-            
+
             // Clear the #Activity_Type dropdown
             $('#Activity_Type').val(null).empty();
             $('#program').val(null).empty();
-          
+
             // Initialize select2 for #Activity_Type
             $('#Activity_Type').select2({
                 width: '60%',
@@ -962,17 +972,20 @@ $(document).ready(function () {
             // Add the onchange event listener for #Activity_Type
             $('#Activity_Type').off('change').on('change', function () {
                 var selectedValue = $(this).val();
-                console.log('Activity Type:', selectedValue);
+
                 handleFormDisplay(category, selectedValue);
             });
+
              // Add the onchange event listener for #Activity_Type
-             $('#program').off('change').on('change', function () {
-                var selectedValue = $(this).val();
-                console.log('Program:', selectedValue);
-                handleFormDisplay(category, selectedValue);
-            });
+          $('#program').on('change', function () {
+            var selectedValue = $(this).val();
+
+            handleFormDisplay(category, selectedValue,'program');
+           });
+
         });
 
+         
         // Check if #Activity_Type already has a selected value when the modal is shown
         var existingCategory = $('#reportDropdown1').val();
         var existingActivityType = $('#Activity_Type').val();
@@ -985,7 +998,8 @@ $(document).ready(function () {
 //////////////////// Dynamic Program Dropdown /////////////////////////
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
-        const category = $('#report_category .report').text().replace(/\//g, '_').trim(); // Ensure category is properly trimmed
+        // const category = $('#report_category .report').text().replace(/\//g, '_').trim(); // Ensure category is properly trimmed
+        const category = document.querySelector('#reportDropdown1').value.replace(/\//g, '_');
 
         console.log(category);
         // Ensure category is not empty
@@ -1016,31 +1030,4 @@ $(document).ready(function () {
 
     });
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
