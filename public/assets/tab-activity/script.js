@@ -314,7 +314,7 @@ $(document).ready(function () {
       showForms([
         "act_form", "contract_details", "act_summary_report", "MultiParticipant",
         "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment",
-        "newAct_Btn", "time_form", "venue_form"
+        "newAct_Btn", "time_form", "venue_form", "new_Activity_ProjNameDropdown", "new_Activity_ProjTypeDropdown" 
       ]);
     } else if (status === "na") {
       // If status is "na", handle it differently
@@ -334,10 +334,11 @@ $(document).ready(function () {
       ]);
     } else {
       // Check if status is one of the specified values
-      if (["1", "2", "4", "5"].includes(status)) {
-        showForms(["act_form", "contract_details", "act_summary_report", "newAct_Btn", "time_form", "venue_form"]);
+      if (["2", "4", "5"].includes(status)) {
+        showForms(["act_form", "contract_details", "act_summary_report", "newAct_Btn", "MultiParticipant",
+        "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment", "time_form", "venue_form"]);
       } else {
-        showForms(["act_form", "contract_details", "act_summary_report", "newAct_Btn" , "time_form", "venue_form"]);
+        showForms(["act_form", "contract_details", "act_summary_report", "newAct_Btn" , "time_form", "venue_form" ]);
       }
     }
   }
@@ -409,13 +410,13 @@ $(document).ready(function () {
     if (selectedValue === "DIGIKnow") {
       showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "othersDigiKnow"]);
     } else if (selectedValue === "Internal Project") {
-      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "dateStartEnd", "otherInternalProject"]);
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "otherInternalProject"]);
     } else if (selectedValue === "Perfect Attendance under Merit") {
-      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "dateStartEnd", "attendancePerfect"]);
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "attendancePerfect"]);
     } else if (selectedValue === "Memo from HR under Demerit") {
-      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "dateStartEnd", "othersMemo"]);
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "othersMemo"]);
     } else if (selectedValue === "Feedback On Engineer") {
-      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "dateStartEnd", "engrFeedback"]);
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "engrFeedback"]);
     } else if (selectedValue === "Train To Retain (T2R)") {
       showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "dateStartEnd",]);
     }
@@ -726,7 +727,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   var activityInput = document.getElementById('activityinput');
   if (activityInput && activityInput.offsetParent !== null && activityInput.value.trim() === '') {
       // If the field is visible and empty, show an error message
-      alert('Please fill out the activity field.');
+      alert('Please specify the activity details.');
       // Add indicator
       addIndicator(activityInput);
       // Scroll to the location of the indicator error
@@ -747,7 +748,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
    // Check if Engineers Only field is filled out
    var EngineersSelect = document.getElementById('engineer');
    if (EngineersSelect  && EngineersSelect.offsetParent !== null && EngineersSelect.value.length === 0) {
-     alert('Please select at least one engineer.');
+     alert('Please Specify Engineer Involve.');
      addIndicator(EngineersSelect);
      // Scroll to the location of the indicator error
      scrollToElement(EngineersSelect);
@@ -757,7 +758,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   // Check if Copy to field is filled out
   var sendCopyToSelect = document.getElementById('send_copy_to');
   if (sendCopyToSelect && sendCopyToSelect.offsetParent !== null && sendCopyToSelect.value.length === 0) {
-      alert('Please select at least one recipient for copy.');
+      alert('Please notify the Manager, Supervisor, and / or Secondary Engineer for the PL. Kindly fill up Copy To field.');
       // Add indicator
       addIndicator(sendCopyToSelect);
       // Scroll to the location of the indicator error
@@ -768,7 +769,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   // Check if Resellers field is filled out
   var resellersInput = document.getElementById('resellers');
   if (resellersInput && resellersInput.offsetParent !== null && resellersInput.value.trim() === '') {
-      alert('Please fill out the Resellers field.');
+      alert('Please Specify the reseller.');
       // Add indicator
       addIndicator(resellersInput);
       // Scroll to the location of the indicator error
@@ -779,7 +780,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   // Check if Resellers Contact # field is filled out
   var resellersContactInput = document.getElementById('resellersContact');
   if (resellersContactInput && resellersContactInput.offsetParent !== null && resellersContactInput.value.trim() === '') {
-      alert('Please fill out the Resellers Contact # field.');
+      alert('Please Specify the person to talk in ' + $('#resellers').val());
       // Add indicator
       addIndicator(resellersContactInput);
       // Scroll to the location of the indicator error
@@ -790,13 +791,326 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   // Check if Resellers Email field is filled out
   var resellersEmailInput = document.getElementById('resellersEmail');
   if (resellersEmailInput && resellersEmailInput.offsetParent !== null && resellersEmailInput.value.trim() === '') {
-      alert('Please fill out the Resellers Email field.');
+      alert('Please Specify contact details of ' + $('#resellersContact').val());
       // Add indicator
       addIndicator(resellersEmailInput);
       // Scroll to the location of the indicator error
       scrollToElement(resellersEmailInput);
       return;
   }
+
+  var reportVal = document.getElementById('reportDropdown').value;
+  var activityTypeDropdownValue = document.getElementById('Activity_Type_Create').value;
+
+   if (reportVal !== '1'){
+  var programdropdown = document.getElementById('Program_Create');
+  if (programdropdown  && programdropdown.offsetParent !== null && programdropdown.value.length === 0) {
+    alert('Please specify a program the activity is related to. Click NONE if it is not related to anything.');
+    addIndicator(programdropdown);
+    // Scroll to the location of the indicator error
+    scrollToElement(programdropdown);
+    return;
+  }
+ }
+
+ if (reportVal === '6'){
+  var activityTypeDropdown = document.getElementById('Activity_Type_Create');
+  if (activityTypeDropdown  && activityTypeDropdown.offsetParent !== null && activityTypeDropdown.value.length === 0) {
+    alert('Please specify the activity type.');
+    addIndicator(activityTypeDropdown);
+    // Scroll to the location of the indicator error
+    scrollToElement(activityTypeDropdown);
+    return;
+  }
+ }
+
+ if (reportVal === '3'){
+    var prodModelInput = document.getElementById('prodModel');
+    var assetCodeInput = document.getElementById('assetCode');
+    var dateStart = document.getElementById('dateStart');
+    var dateEnd = document.getElementById('dateEnd');
+
+  if (activityTypeDropdownValue === 'POC (Proof of Concept)') {
+    if (prodModelInput  && prodModelInput.offsetParent !== null && prodModelInput.value.trim() === '') {
+      alert('Please specify the product model.');
+      addIndicator(prodModelInput);
+      // Scroll to the location of the indicator error
+      scrollToElement(prodModelInput);
+      return;
+    }
+    if (assetCodeInput  && assetCodeInput.offsetParent !== null && assetCodeInput.value.trim() === '') {
+      alert('Please specify the asset code.');
+      addIndicator(assetCodeInput);
+      // Scroll to the location of the indicator error
+      scrollToElement(assetCodeInput);
+      return;
+    }
+    if (dateStart  && dateStart.offsetParent !== null && dateStart.value.trim() === '') {
+      alert('Please specify the start date.');
+      addIndicator(dateStart);
+      // Scroll to the location of the indicator error
+      scrollToElement(dateStart);
+      return;
+    }
+    if (dateEnd  && dateEnd.offsetParent !== null && dateEnd.value.trim() === '') {
+      alert('Please specify the end date.');
+      addIndicator(dateEnd);
+      // Scroll to the location of the indicator error
+      scrollToElement(dateEnd);
+      return;
+    }
+  }
+  
+ }
+
+ if (reportVal === '7'){
+    var prodLineValue = document.getElementById('product_line_select');
+    var skillActType = document.getElementById('Activity_Type_Create');
+
+    if (skillActType  && skillActType.offsetParent !== null && skillActType.value.length === 0) {
+      alert('Please Activity type cannot be blank.');
+      addIndicator(skillActType);
+      // Scroll to the location of the indicator error
+      scrollToElement(skillActType);
+      return;
+    }
+    if (prodLineValue  && prodLineValue.offsetParent !== null && prodLineValue.value.length === 0) {
+      alert('Please specify the product line involve.');
+      addIndicator(prodLineValue);
+      // Scroll to the location of the indicator error
+      scrollToElement(prodLineValue);
+      return;
+    }
+
+    // txtTitle selTakeStatus selScore selIncentiveDetails txtIncentiveAmount
+    if (activityTypeDropdownValue === "Sales Certification" || activityTypeDropdownValue === "Technical Certification") {
+      var examCodeInput = document.getElementById('examCode');
+      var takeStatusDropdownInput = document.getElementById('takeStatusDropdown');
+      var scoreDropdownInput = document.getElementById('scoreDropdown');
+      var incentiveDetailsDropdown = document.getElementById('incentiveDetailsDropdown');
+      var titleInput = document.getElementById('title');
+      var amountInput = document.getElementById('amount');
+      var takeStatusValue = document.getElementById('takeStatusDropdown').value;
+      var scoreDropdownValue = document.getElementById('scoreDropdown').value;
+      var incentiveValue = incentiveDetailsDropdown ? incentiveDetailsDropdown.value : '';
+      var amountValue = amountInput ? amountInput.value.trim() : '';
+
+
+      if (examCodeInput  && examCodeInput.offsetParent !== null && examCodeInput.value.trim() === '') {
+        alert('Please Specify the Exam Code and Name.');
+        addIndicator(examCodeInput);
+        // Scroll to the location of the indicator error
+        scrollToElement(examCodeInput);
+        return;
+      }
+      if (takeStatusDropdownInput  && takeStatusDropdownInput.offsetParent !== null && takeStatusDropdownInput.value.length === 0) {
+        alert('How many times did you take the exam? Be honest.');
+        addIndicator(takeStatusDropdownInput);
+        // Scroll to the location of the indicator error
+        scrollToElement(takeStatusDropdownInput);
+        return;
+      }
+      if (scoreDropdownInput  && scoreDropdownInput.offsetParent !== null && scoreDropdownInput.value.length === 0) {
+        alert('Is it Failed or Passed. Please specify.');
+        addIndicator(scoreDropdownInput);
+        // Scroll to the location of the indicator error
+        scrollToElement(scoreDropdownInput);
+        return;
+      }
+      if (
+        (incentiveValue.length !== 0) || 
+        (amountValue !== '')
+      ) {
+        if (
+          (titleInput && titleInput.offsetParent !== null && titleInput.value.trim() === '') || 
+          (takeStatusValue && takeStatusValue.offsetParent !== null && takeStatusValue.value !== '1') || 
+          (scoreDropdownValue && scoreDropdownValue.offsetParent !== null && scoreDropdownValue.value === 'Failed')
+        ) {
+          alert('No Incentive for a Failed Exam or Exam with NO title or Exam that is taken more than once');
+          addIndicator(incentiveDetailsDropdown);
+          scrollToElement(incentiveDetailsDropdown);
+
+          if (titleInput && titleInput.offsetParent !== null && titleInput.value.trim() === '') {
+            addIndicator(titleInput);
+            scrollToElement(titleInput);
+          }
+    
+          if (takeStatusValue && takeStatusValue.offsetParent !== null && takeStatusValue.value !== '1') {
+            addIndicator(takeStatusValue);
+            scrollToElement(takeStatusValue);
+          }
+    
+          if (scoreDropdownValue && scoreDropdownValue.offsetParent !== null && scoreDropdownValue.value === 'Failed') {
+            addIndicator(scoreDropdown);
+            scrollToElement(scoreDropdownValue);
+          }
+          
+          return; // Prevent form submission
+        }
+      }
+    }
+    
+    if (activityTypeDropdownValue === 'Technology or Product Skills Devt') {//for Technology or Product Skills Devt
+      var techprodLearnedInput = document.getElementById('techprodLearned');
+      if (techprodLearnedInput  && techprodLearnedInput.offsetParent !== null && techprodLearnedInput.value.trim() === '') {
+        alert('Please specify the Technology or Product learned.');
+        addIndicator(techprodLearnedInput);
+        // Scroll to the location of the indicator error
+        scrollToElement(techprodLearnedInput);
+        return;
+      }
+    }else{
+      var trainingNameInput = document.getElementById('trainingName');
+      var locationInput = document.getElementById('location');
+      var speakerInput = document.getElementById('speaker');
+
+      var chkAttendess = document.querySelectorAll('input.chkAttendess:checked');
+      if (chkAttendess.length === 0) {
+        var firstCheckbox = document.querySelector('input.chkAttendess');
+        alert('Please select at least one attendee.');
+        addIndicator(firstCheckbox);
+        scrollToElement(firstCheckbox);
+        return; // Prevent form submission
+      }
+
+      if (trainingNameInput  && trainingNameInput.offsetParent !== null && trainingNameInput.value.trim() === '') {
+        alert('Please specify Training Name.');
+        addIndicator(trainingNameInput);
+        // Scroll to the location of the indicator error
+        scrollToElement(trainingNameInput);
+        return;
+      }
+      else if (locationInput  && locationInput.offsetParent !== null && locationInput.value.trim() === '') {
+        alert('Please Specify the Training Venue.');
+        addIndicator(locationInput);
+        // Scroll to the location of the indicator error
+        scrollToElement(locationInput);
+        return;
+      }
+      else if (speakerInput  && speakerInput.offsetParent !== null && speakerInput.value.trim() === '') {
+        alert('Please specify the speakers.');
+        addIndicator(speakerInput);
+        // Scroll to the location of the indicator error
+        scrollToElement(speakerInput);
+        return;
+      }
+    }
+ }
+// Others
+ if (reportVal ==='8') { 
+  if (activityTypeDropdownValue != '') {
+    // digiknow
+    var digiknowFlyersattValid = document.getElementById('digiknowFlyersattValid');
+    if (activityTypeDropdownValue === "DIGIKnow") {
+      var  recChekcbox = document.querySelectorAll('input.recipientsChk:checked');
+      if (recChekcbox.length === 0) {
+        var firstrecCheckbox = document.querySelector('input.recipientsChk');
+        alert('Please indicate the recipients.');
+        addIndicator(firstrecCheckbox);
+        scrollToElement(firstrecCheckbox);
+        return; // Prevent form submission
+      }
+    } 
+    if (digiknowFlyersattValid && digiknowFlyersattValid.offsetParent !== null && digiknowFlyersattValid.value.trim() === '') {
+      alert('Please attach the DIGIKnow Flyer.');
+      addIndicator(digiknowFlyersattValid);
+      // Scroll to the location of the indicator error
+      scrollToElement(digiknowFlyersattValid);
+      return;
+    }
+  } 
+  if (activityTypeDropdownValue === "Internal Project") {
+    var MSIProjNameInput = document.getElementById('MSIProjName'); 
+    var CompliancePercentageInput = document.getElementById('CompliancePercentage');
+
+    if (MSIProjNameInput  && MSIProjNameInput.offsetParent !== null && MSIProjNameInput.value.trim() === '') {
+      alert('Please specify Training Name.');
+      addIndicator(MSIProjNameInput);
+      // Scroll to the location of the indicator error
+      scrollToElement(MSIProjNameInput);
+      return;
+    }
+    if (CompliancePercentageInput  && CompliancePercentageInput.offsetParent !== null && CompliancePercentageInput.value.trim() === '') {
+      alert('Please specify Training Name.');
+      addIndicator(CompliancePercentageInput);
+      // Scroll to the location of the indicator error
+      scrollToElement(CompliancePercentageInput);
+      return;
+    }
+  }
+
+  var perfectAtt = document.getElementById('perfectAttendance'); 
+  var engrFeedbackInput = document.getElementById('engrFeedbackInput');
+  var memoIssuedInput = document.getElementById('memoIssued');
+  var other_ratingInput = document.getElementById('other_rating');
+  var topicNameInput = document.getElementById('topicName');
+  var dateStartInput = document.getElementById('dateStart');
+  var dateEndInput = document.getElementById('dateEnd');
+ 
+
+  if (activityTypeDropdownValue === "Perfect Attendance under Merit") {
+    if (perfectAtt  && perfectAtt.offsetParent !== null && perfectAtt.value.trim() === '') {
+      alert('Please specify the PA month and year.');
+      addIndicator(perfectAtt);
+      // Scroll to the location of the indicator error
+      scrollToElement(perfectAtt);
+      return;
+    }  
+  }else if (activityTypeDropdownValue === "Memo from HR under Demerit") {
+    if (memoIssuedInput  && memoIssuedInput.offsetParent !== null && memoIssuedInput.value.trim() === '') {
+      alert('Please specify the MEMO effectivity month and year.');
+      addIndicator(memoIssuedInput);
+      // Scroll to the location of the indicator error
+      scrollToElement(memoIssuedInput);
+      return;
+    }
+
+  }else if (activityTypeDropdownValue === "Feedback On Engineer") {
+    if (engrFeedbackInput  && engrFeedbackInput.offsetParent !== null && engrFeedbackInput.value.trim() === '') {
+      alert('Please specify the feedback on Engineer.');
+      addIndicator(engrFeedbackInput);
+      // Scroll to the location of the indicator error
+      scrollToElement(engrFeedbackInput);
+      return;
+    } 
+    else if (other_ratingInput  && other_ratingInput.offsetParent !== null && other_ratingInput.value.trim() === '') {
+      alert('Please specify Training Name.');
+      addIndicator(other_ratingInput);
+      // Scroll to the location of the indicator error
+      scrollToElement(other_ratingInput);
+      return;
+    }
+  }else if (activityTypeDropdownValue === "Train To Retain (T2R)") {
+    if (topicNameInput  && topicNameInput.offsetParent !== null && topicNameInput.value.trim() === '') {
+      alert('Please specify the topic..');
+      addIndicator(topicNameInput);
+      // Scroll to the location of the indicator error
+      scrollToElement(topicNameInput);
+      return;
+    }else if (dateStartInput  && dateStartInput.offsetParent !== null && dateStartInput.value.trim() === '') {
+      alert('Please specify the start date.');
+      addIndicator(dateStartInput);
+      // Scroll to the location of the indicator error
+      scrollToElement(dateStartInput);
+      return;
+    }else if (dateEndInput  && dateEndInput.offsetParent !== null && dateEndInput.value.trim() === '') {
+      alert('Please specify the end date.');
+      addIndicator(dateEndInput);
+      // Scroll to the location of the indicator error
+      scrollToElement(dateEndInput);
+      return;
+    }
+  } 
+  var othersActType = document.getElementById('Activity_Type_Create');
+  if (othersActType  && othersActType.offsetParent !== null && othersActType.value.length === 0) {   
+    alert('Please Activity type cannot be blank.');
+    addIndicator(othersActType);
+    // Scroll to the location of the indicator error
+    scrollToElement(othersActType);
+    return;
+  }
+  
+ }
 
   // If all fields pass validation, allow form submission
   this.submit();
@@ -867,7 +1181,7 @@ function removeIndicator(inputElement) {
     });
   }
 }
-$('#prod_engineers, #send_copy_to').on('select2:select select2:unselect', function() {
+$('#prod_engineers, #send_copy_to, #Activity_Type_Create, #product_line_select, #Program_Create, #engineer').on('select2:select select2:unselect', function() {
   var selectedOptions = $(this).val();
   if (selectedOptions !== null && selectedOptions.length > 0) {
     // If options are selected, remove the indicator

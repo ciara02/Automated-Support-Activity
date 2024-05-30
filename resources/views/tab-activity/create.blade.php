@@ -233,27 +233,14 @@
                              </select>                              
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
+                        <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="Program_Create" class="form-label">Program</label>
                             <select class="form-control" id="Program_Create" name="program_Input">
                                 <!-- Options will be dynamically populated -->
                             </select>
                         </div>
-
-
-                        <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                            <label for="product_line_select" class="form-label">Product Line:<small style="color:rgb(156, 156, 156);"><i>(Select Product Lines)</i></small></label>
-                            <select class="form-select" id="product_line_select" placeholder="" value="" ></select>
-                        </div>
-                        <input type="hidden" id="product_line_input" name="productLines[]" >
                         
-                        <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                            <label for="prod_code" class="form-label">Product Code:</label>
-                            <input type="text" class="form-control" id="prod_code" placeholder="" value=""  disabled >
-                        </div>
-                        <input type="hidden" id="prod_code_input"  name="productCodes[]">
-                        
-                        <div class="row mb-2 mt-2" id="time_form" >
+                        <div class="row mt-2" id="time_form" >
                             <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                                 <label for="time_expected" class="form-label">Time Expected From Client:</label>
                                 <select class="form-select get_time" id="time_expected" aria-describedby="time_expected" name="time_expected_Input">
@@ -280,32 +267,45 @@
     
                         </div>
 
-                        <div class="row  mb-3 mt-3 ">
-                            <div class="col-md-3 " id="venue_form">
-                                <div class="d-flex align-items-center">
-                                    <label for="venue" class="form-label me-2">Venue:</label>
-                                    <input type="text" class="form-control gap-2" id="venue" placeholder="" value="" name="venue_Input"> 
-                                </div>
+                     <div class="row  mt-3 ">     
+                        <div class="col-md-4 align-items-center gap-2 mt-2">
+                            <div class="mb-3">
+                              <label for="product_line_select" class="form-label">Product Line: 
+                                <small style="color:rgb(156, 156, 156);"><i>(Select Product Lines)</i></small>
+                              </label>
+                              <select class="form-select" id="product_line_select" placeholder="" value=""></select>
                             </div>
-                            <div class="col-md-3 gap-2">
-                                <div class="d-flex align-items-center">
+                            
+                            <div class="mb-3">
+                              <label for="prod_code" class="form-label">Product Code:</label>
+                              <input type="text" class="form-control" id="prod_code" placeholder="" value="" disabled>
+                            </div>
+                          </div>
+                          
+                            <input type="hidden" id="product_line_input" name="productLines[]" >
+                            <input type="hidden" id="prod_code_input"  name="productCodes[]">
+                        
+                           <div class="col align-items-center gap-2 ">
+                                <div class=" align-items-center mt-2">
                                     <label for="engineer" class="form-label me-2">Engineer:</label>
-                                    <select class="form-select gap-2" id="engineer" name="engineer_Input[]" value="{{ Auth::user()->name }}" aria-describedby="engineer">
+                                    <select class="form-select gap-2" id="engineer" name="engineer_Input[]" value="{{ Auth::user()->name }}" aria-describedby="engineer" style="height: 75px;">
                                     </select>
                                 </div>
-                            </div>
-                            <div class="col-md-6 gap-2">
-                                <div class="d-flex align-items-center">
-                                <label for="validationServer12" class="form-label">Send Copy To:</label>
-                                <input type="text" class="form-control" id="send_copy_To" name="send_copy_To"
-                                    placeholder="Enter email addresses separated by comma, for internal and external contacts"
-                                    value="" >
+                                <div class="align-items-center mt-3">
+                                    <label for="send_copy_To" class="form-label">Send Copy To:</label>
+                                    <textarea class="form-control" id="send_copy_To" name="send_copy_To"
+                                              placeholder="Enter email addresses separated by comma, for internal and external contacts"
+                                              style="height: 50px;"></textarea>
                                 </div>
                             </div>
+                           
+                     </div>
+                     <div class="col-md-4 " id="venue_form">
+                        <div class=" align-items-center">
+                            <label for="venue" class="form-label me-2">Venue:</label>
+                            <input type="text" class="form-control gap-2" id="venue" placeholder="" value="" name="venue_Input"> 
                         </div>
-
-                      
-
+                    </div>
                     </div>
                 </div>
             </div>
@@ -359,15 +359,15 @@
                             </div>
                             <div style="margin-left: 2%" class="mt-2">
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="checkbox" name="BPsInput" id="bpCheckbox" value="1">
+                                    <input class="form-check-input chkAttendess" type="checkbox" name="BPsInput" id="bpCheckbox" value="1">
                                     <label class="form-check-label" for="bpCheckbox">BPs</label>
                                   </div>
                                   <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="checkbox" name="EUsInput" id="euCheckbox" value="1">
+                                    <input class="form-check-input chkAttendess" type="checkbox" name="EUsInput" id="euCheckbox" value="1">
                                     <label class="form-check-label" for="euCheckbox">EUs</label>
                                   </div>
                                   <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="checkbox" name="MSIInput" id="MSICheckbox" value="1">
+                                    <input class="form-check-input chkAttendess" type="checkbox" name="MSIInput" id="MSICheckbox" value="1">
                                     <label class="form-check-label" for="MSICheckbox">MSI</label>
                                   </div>
                             </div>  
@@ -455,7 +455,7 @@
                         <select class="form-select" id="incentiveDetailsDropdown"
                             data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
                              name="incentiveDetailsDropdown">
-                            <option value="" selected >Select Option </option>
+                            <option value="" > </option>
                             <option value="1">Preferred - Complex (1 exam track) => P5000
                             </option>
                             <option value="2">Preferred - Complex (2 or more exams track) =>
@@ -573,11 +573,11 @@
                                 </div>
                                 <div style="margin-left: 2%" class="mt-2">
                                     <div class="form-check form-check-inline">
-                                        <input class="form-check-input" type="checkbox" name="BPsInputDigiknow" id="bpDigiCheckbox" value="1">
+                                        <input class="form-check-input recipientsChk" type="checkbox" name="BPsInputDigiknow" id="bpDigiCheckbox" value="1">
                                         <label class="form-check-label" for="bpCheckbox">BPs</label>
                                       </div>
                                       <div class="form-check form-check-inline">
-                                        <input class="form-check-input" type="checkbox" name="EUsInputDigiknow" id="euDigiCheckbox" value="1">
+                                        <input class="form-check-input recipientsChk" type="checkbox" name="EUsInputDigiknow" id="euDigiCheckbox" value="1">
                                         <label class="form-check-label" for="euCheckbox">EUs</label>
                                       </div>
                                 </div>  
@@ -649,7 +649,7 @@
                                 <div class="input-group-prepend">
                                     <div class="input-group-text">Rating:</div>
                                 </div>
-                                <select class="form-control" id="other_rating" id="other_rating" style="width: 200px;" name="rating_input">
+                                <select class="form-control" id="other_rating" style="width: 200px;" name="rating_input">
                                     <option value="" hidden > <--- Select Rating ---> </option>
                                     <option value="1">1 Very Satifactory</option>
                                     <option value="2">2 Satisfactory</option>
