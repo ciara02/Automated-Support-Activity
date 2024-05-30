@@ -900,7 +900,12 @@ $(document).ready(function () {
         // Function to handle form display based on selected values
         function handleFormDisplay(category, selectedValue) {
             // Hide all form elements initially
-            $('#othersDigiKnow, #otherInternalProject, #otherAttendance, #otherMemo, #otherFeedback, #otherTrainToRetain, #skillsTech, #TechAndSkillsDevt').hide();
+            $('#othersDigiKnow, #otherInternalProject, #otherAttendance, #otherMemo, #otherFeedback, #otherTrainToRetain, #skillsTech, #TechAndSkillsDevt, #POC').hide();
+
+            if (category === 'Client Calls' && selectedValue === 'POC (Proof of Concept)') {
+                document.getElementById('POC').style.display = '';
+            }
+
 
             if (category === 'Skills Development' && (selectedValue === 'Technical Certification' || selectedValue === 'Sales Certification' )) {
                 document.getElementById('skillsTech').style.display = '';
@@ -914,8 +919,6 @@ $(document).ready(function () {
               || selectedValue === 'TCT (Technology Cross Training)-Attended' )) {
                 document.getElementById('SkillsDevOthers').style.display = '';
             }
-
-
 
             if (category === 'Others' && selectedValue === 'DIGIKnow') {
                 document.getElementById('othersDigiKnow').style.display = '';
