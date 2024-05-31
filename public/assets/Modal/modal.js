@@ -30,6 +30,10 @@ $(document).ready(function () {
             console.log("Report Status:",reportValue);
             $('#projecttype').show();
             $('#projectname').show();
+
+            $('#projtype_button1').prop('disabled', true);
+            $('#myDropdown1').prop('disabled', true);
+    
         } 
     });
 });
@@ -103,10 +107,7 @@ $(document).ready(function () {
                 }
             });
 
-        } else {
-            // If no project type selected, disable and empty the second dropdown
-            $('#myDropdown1').prop('disabled', true).empty();
-        }
+        } 
     });
 });
 
@@ -306,6 +307,9 @@ $(document).ready(function () {
         $('#reportDropdown1').prop('disabled', false);
         $('#statusDropdown1').prop('disabled', false);
 
+        $('#projtype_button1').prop('disabled', false);
+        $('#myDropdown1').prop('disabled', false);
+
     });
 
       // Edit button click event
@@ -330,6 +334,9 @@ $(document).ready(function () {
         //Enable the report name and report status dropdown
         $('#reportDropdown1').prop('disabled', false);
         $('#statusDropdown1').prop('disabled', false);
+
+        $('#projtype_button1').prop('disabled', false);
+        $('#myDropdown1').prop('disabled', false);
 
         $.ajaxSetup({
             headers: {
@@ -366,6 +373,7 @@ $(document).ready(function () {
         //Enable the report name and report status dropdown
         $('#reportDropdown1').prop('disabled', true);
         $('#statusDropdown1').prop('disabled', true);
+
         $('#projtype_button1').prop('disabled', true);
         $('#myDropdown1').prop('disabled', true);
 
