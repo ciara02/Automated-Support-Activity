@@ -878,6 +878,11 @@ $(document).ready(function () {
                 }else{
                     $('#sTracert').hide();
                 }
+                if (category === 'Internal Enablement' && selectedValue === 'PKOC / MSLC') {
+                    document.getElementById('sTracert').style.display = '';
+                }else{
+                    $('#sTracert').hide();
+                }
             } 
             if (category === 'Client Calls' && selectedValue === 'POC (Proof of Concept)') {
                 document.getElementById('POC').style.display = '';
@@ -979,7 +984,6 @@ $(document).ready(function () {
              // Add the onchange event listener for #Activity_Type
           $('#program').on('change', function () {
             var selectedValue = $(this).val();
-
             handleFormDisplay(category, selectedValue,'program');
            });
 
@@ -998,7 +1002,6 @@ $(document).ready(function () {
 //////////////////// Dynamic Program Dropdown /////////////////////////
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
-        // const category = $('#report_category .report').text().replace(/\//g, '_').trim(); // Ensure category is properly trimmed
         const category = document.querySelector('#reportDropdown1').value.replace(/\//g, '_');
 
         console.log(category);
