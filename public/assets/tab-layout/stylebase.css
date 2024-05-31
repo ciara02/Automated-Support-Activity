@@ -198,11 +198,6 @@ div.dataTables_wrapper div.dataTables_length select {
     margin-bottom: 100px;
 } */
 
- /* Ensure the table fits into the view */
- .dataTables_wrapper {
-   height: 100vh;
-   overflow: hidden;
- }
 
 .dataTables_scrollBody {
     max-height: calc(100vh - 200px); /* Adjust this value based on your header/footer height */
