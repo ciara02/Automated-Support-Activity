@@ -121,7 +121,7 @@
 
                         <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">Activity:</label>
-                            <input type="text" class="form-control" id="validationServer12" name="activity_Input"
+                            <input type="text" class="form-control" id="activitybodyInput" name="activity_Input"
                                 placeholder="Enter MSI if Internal Enablement" value="" > 
                         </div>
 

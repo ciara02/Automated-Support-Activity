@@ -719,10 +719,13 @@ $(document).ready(function() {
 document.getElementById('updateForm').addEventListener('submit', function(event) {
   // Prevent the form from submitting
   event.preventDefault();
-
   // Reset previous indicators
   resetIndicators();
-  
+
+  var reportVal = document.getElementById('reportDropdown').value;
+  var activityTypeDropdownValue = document.getElementById('Activity_Type_Create').value;
+  var statusDropdownValue = document.getElementById('statusDropdown').value;
+
   // Check if the activity input field is visible and required
   var activityInput = document.getElementById('activityinput');
   if (activityInput && activityInput.offsetParent !== null && activityInput.value.trim() === '') {
@@ -734,6 +737,18 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
       scrollToElement(activityInput);
       return; // Prevent form submission
   }
+
+    // Check if the activity input field is visible and required
+    var activitybodyInput = document.getElementById('activitybodyInput');
+    if (activitybodyInput && activitybodyInput.offsetParent !== null && activitybodyInput.value.trim() === '') {
+        // If the field is visible and empty, show an error message
+        alert('Please specify the activity details.');
+        // Add indicator
+        addIndicator(activitybodyInput);
+        // Scroll to the location of the indicator error
+        scrollToElement(activitybodyInput);
+        return; // Prevent form submission
+    }
   
   // Check if Product Engineers Only field is filled out
   var prodEngineersSelect = document.getElementById('prod_engineers');
@@ -799,10 +814,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
       return;
   }
 
-  var reportVal = document.getElementById('reportDropdown').value;
-  var activityTypeDropdownValue = document.getElementById('Activity_Type_Create').value;
-
-   if (reportVal !== '1'){
+  if (reportVal !== '1'){
   var programdropdown = document.getElementById('Program_Create');
   if (programdropdown  && programdropdown.offsetParent !== null && programdropdown.value.length === 0) {
     alert('Please specify a program the activity is related to. Click NONE if it is not related to anything.');
@@ -811,7 +823,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     scrollToElement(programdropdown);
     return;
   }
- }
+  }
 
  if (reportVal === '6'){
   var activityTypeDropdown = document.getElementById('Activity_Type_Create');
@@ -830,7 +842,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     var dateStart = document.getElementById('dateStart');
     var dateEnd = document.getElementById('dateEnd');
 
-  if (activityTypeDropdownValue === 'POC (Proof of Concept)') {
+   if (activityTypeDropdownValue === 'POC (Proof of Concept)') {
     if (prodModelInput  && prodModelInput.offsetParent !== null && prodModelInput.value.trim() === '') {
       alert('Please specify the product model.');
       addIndicator(prodModelInput);
@@ -859,8 +871,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
       scrollToElement(dateEnd);
       return;
     }
-  }
-  
+   }
  }
 
  if (reportVal === '7'){
@@ -880,7 +891,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
       // Scroll to the location of the indicator error
       scrollToElement(prodLineValue);
       return;
-    }
+    } 
 
     // txtTitle selTakeStatus selScore selIncentiveDetails txtIncentiveAmount
     if (activityTypeDropdownValue === "Sales Certification" || activityTypeDropdownValue === "Technical Certification") {
@@ -1109,7 +1120,16 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     scrollToElement(othersActType);
     return;
   }
-  
+  else  if (statusDropdownValue === '1' || reportVal === '7' && statusDropdownValue === '4') {
+    var programdropdown2 = document.getElementById('Program_Create');
+    if (programdropdown2  && programdropdown2.offsetParent !== null && programdropdown2.value.length === 0) {
+      alert('Please specify a program the activity is related to. Click NONE if it is not related to anything.');
+      addIndicator(programdropdown2);
+      // Scroll to the location of the indicator error
+      scrollToElement(programdropdown2);
+      return;
+    } 
+  }
  }
 
    // If all fields pass validation, show the loading screen and submit the form
@@ -1156,6 +1176,11 @@ function addIndicator(inputElement) {
       'box-shadow': '0 0 2px red' // Example glow effect for Select2 dropdown
     });
   }
+  // Remove the indicator after 3 seconds
+  setTimeout(function() {
+  removeIndicator(inputElement);
+  }, 1000);
+
 }
 
 // Function to remove the indicator from the input element
