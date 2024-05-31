@@ -771,11 +771,11 @@ $(document).ready(function () {
             }
         });
         // Add the onchange event listener
-        $('#Activity_Type').on('change', function () {
-            var selectedValue = $(this).val();
-            console.log('Report:', category);
-            console.log('Activity Type:', selectedValue);
-        });
+        // $('#Activity_Type').on('change', function () {
+        //     var selectedValue = $(this).val();
+        //     console.log('Report:', category);
+        //     console.log('Activity Type:', selectedValue);
+        // });
     });
 });
 
@@ -859,73 +859,83 @@ $(document).ready(function () {
 
 
 
-///////////////////////////////////////////////////////// Dynamic Activity Type Dropdown and Show Hide Form ///////////////////////////
+///////////////////////////////////////////////////////// Dynamic Activity Type / Program  Dropdown and Show Hide Form ///////////////////////////
 
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         // Function to handle form display based on selected values
-        // let sTraCertVisible = false;
-
         function handleFormDisplay(category, selectedValue, source) {
             // Hide all form elements initially
-            $('#othersDigiKnow, #otherInternalProject, #otherAttendance, #otherMemo, #otherFeedback, #otherTrainToRetain, #skillsTech, #TechAndSkillsDevt, #POC').hide();
+         
 
-            // Show sTraCert if it should be visible
+            if (source === 'activity_type') {
+                   $('#othersDigiKnow, #otherInternalProject, #otherAttendance, #otherMemo, #otherFeedback, #otherTrainToRetain, #skillsTech, #TechAndSkillsDevt, #POC').hide();
+                if (category === 'Client Calls' && selectedValue === 'POC (Proof of Concept)') {
+                    document.getElementById('POC').style.display = '';
+                }
     
+                if (category === 'Skills Development' && (selectedValue === 'Technical Certification' || selectedValue === 'Sales Certification')) {
+                    document.getElementById('skillsTech').style.display = '';
+                }
+    
+                if (category === 'Skills Development' && selectedValue === 'Technology or Product Skills Devt') {
+                    document.getElementById('TechAndSkillsDevt').style.display = '';
+                }
+    
+                if (category === 'Skills Development' && (selectedValue === 'Vendor Training' || selectedValue === 'Bootcamp Attended' || selectedValue === 'TCT (Technology Cross Training)-Attended')) {
+                    document.getElementById('SkillsDevOthers').style.display = '';
+                }
+    
+                if (category === 'Others' && selectedValue === 'DIGIKnow') {
+                    document.getElementById('othersDigiKnow').style.display = '';
+                }
+                if (category === 'Others' && selectedValue === 'Internal Project') {
+                    document.getElementById('otherInternalProject').style.display = '';
+                }
+                if (category === 'Others' && selectedValue === 'Perfect Attendance under Merit') {
+                    document.getElementById('otherAttendance').style.display = '';
+                }
+                if (category === 'Others' && selectedValue === 'Memo from HR under Demerit') {
+                    document.getElementById('otherMemo').style.display = '';
+                }
+                if (category === 'Others' && selectedValue === 'Feedback On Engineer') {
+                    document.getElementById('otherFeedback').style.display = '';
+                }
+                if (category === 'Others' && selectedValue === 'Train To Retain (T2R)') {
+                    document.getElementById('otherTrainToRetain').style.display = '';
+                }
+            }
+
             if (source === 'program') {
                 if (category === 'Partner Enablement_Recruitment' && selectedValue === 'sTraCert') {
                     document.getElementById('sTracert').style.display = '';
-                }else{
-                    $('#sTracert').hide();
-                }
-                if (category === 'Internal Enablement' && selectedValue === 'PKOC / MSLC') {
+                } else if (category === 'Internal Enablement' && selectedValue === 'PKOC / MSLC') {
                     document.getElementById('sTracert').style.display = '';
-                }else{
+                } else {
                     $('#sTracert').hide();
                 }
-            } 
-            if (category === 'Client Calls' && selectedValue === 'POC (Proof of Concept)') {
-                document.getElementById('POC').style.display = '';
             }
+    }
 
-            if (category === 'Skills Development' && (selectedValue === 'Technical Certification' || selectedValue === 'Sales Certification')) {
-                document.getElementById('skillsTech').style.display = '';
-            }
+        // Add the onchange event listener for #Activity_Type
+        $('#Activity_Type').on('change', function () {
+            var category = document.querySelector('#reportDropdown1').value.replace(/\//g, '_');
+            var selectedValue = $(this).val();
+            handleFormDisplay(category, selectedValue, 'activity_type');
+        });
 
-            if (category === 'Skills Development' && selectedValue === 'Technology or Product Skills Devt') {
-                document.getElementById('TechAndSkillsDevt').style.display = '';
-            }
+        // Add the onchange event listener for #program
+        $('#program').on('change', function () {
+            var category = document.querySelector('#reportDropdown1').value.replace(/\//g, '_');
+            var selectedValue = $(this).val();
+            handleFormDisplay(category, selectedValue, 'program');
+        });
 
-            if (category === 'Skills Development' && (selectedValue === 'Vendor Training' || selectedValue === 'Bootcamp Attended'
-                || selectedValue === 'TCT (Technology Cross Training)-Attended')) {
-                document.getElementById('SkillsDevOthers').style.display = '';
-            }
-
-            if (category === 'Others' && selectedValue === 'DIGIKnow') {
-                document.getElementById('othersDigiKnow').style.display = '';
-            }
-            if (category === 'Others' && selectedValue === 'Internal Project') {
-                document.getElementById('otherInternalProject').style.display = '';
-            }
-            if (category === 'Others' && selectedValue === 'Perfect Attendance under Merit') {
-                document.getElementById('otherAttendance').style.display = '';
-            }
-            if (category === 'Others' && selectedValue === 'Memo from HR under Demerit') {
-                document.getElementById('otherMemo').style.display = '';
-            }
-            if (category === 'Others' && selectedValue === 'Feedback On Engineer') {
-                document.getElementById('otherFeedback').style.display = '';
-            }
-            if (category === 'Others' && selectedValue === 'Train To Retain (T2R)') {
-                document.getElementById('otherTrainToRetain').style.display = '';
-            }
-        }
         // Set up event listener for reportDropdown1 change
-        $('#reportDropdown1').off('change').on('change', function () {
+        $('#reportDropdown1').on('change', function () {
             const category = document.querySelector('#reportDropdown1').value.replace(/\//g, '_');
-            // console.log("Report:", category);
 
-            // Clear the #Activity_Type dropdown
+            // Clear the #Activity_Type and #program dropdowns
             $('#Activity_Type').val(null).empty();
             $('#program').val(null).empty();
 
@@ -949,6 +959,7 @@ $(document).ready(function () {
                 }
             });
 
+            // Initialize select2 for #program
             $('#program').select2({
                 width: '60%',
                 dropdownParent: $('#exampleModal .modal-content'),
@@ -973,28 +984,61 @@ $(document).ready(function () {
                     console.error("Error:", status, error); // Log AJAX error
                 }
             });
-
-            // Add the onchange event listener for #Activity_Type
-            $('#Activity_Type').off('change').on('change', function () {
-                var selectedValue = $(this).val();
-
-                handleFormDisplay(category, selectedValue);
-            });
-
-             // Add the onchange event listener for #Activity_Type
-          $('#program').on('change', function () {
-            var selectedValue = $(this).val();
-            handleFormDisplay(category, selectedValue,'program');
-           });
-
         });
 
-         
-        // Check if #Activity_Type already has a selected value when the modal is shown
-        var existingCategory = $('#reportDropdown1').val();
+        var existingCategory = $('#reportDropdown1').val().replace(/\//g, '_');
         var existingActivityType = $('#Activity_Type').val();
-        if (existingCategory && existingActivityType) {
-            handleFormDisplay(existingCategory, existingActivityType);
+        var existingProgram = $('#program').val();
+
+        if (existingCategory) {
+            var hasHandled = false;
+
+            if (existingActivityType) {
+                var matchActivityTypeCondition = false;
+                // Check if Activity_Type matches the condition
+                if (existingCategory === 'Client Calls' && existingActivityType === 'POC (Proof of Concept)') {
+                    matchActivityTypeCondition = true;
+                }
+                if (existingCategory === 'Skills Development' && 
+                    (existingActivityType === 'Technical Certification' || 
+                     existingActivityType === 'Sales Certification' ||
+                     existingActivityType === 'Technology or Product Skills Devt' ||
+                     existingActivityType === 'Vendor Training' ||
+                     existingActivityType === 'Bootcamp Attended' ||
+                     existingActivityType === 'TCT (Technology Cross Training)-Attended')) {
+                    matchActivityTypeCondition = true;
+                }
+                if (existingCategory === 'Others' && 
+                    (existingActivityType === 'DIGIKnow' || 
+                     existingActivityType === 'Internal Project' ||
+                     existingActivityType === 'Perfect Attendance under Merit' ||
+                     existingActivityType === 'Memo from HR under Demerit' ||
+                     existingActivityType === 'Feedback On Engineer' ||
+                     existingActivityType === 'Train To Retain (T2R)')) {
+                    matchActivityTypeCondition = true;
+                }
+
+                if (matchActivityTypeCondition) {
+                    handleFormDisplay(existingCategory, existingActivityType, 'activity_type');
+                    hasHandled = true;
+                }
+            }
+
+            if (!hasHandled && existingProgram) {
+                var matchProgramCondition = false;
+                // Check if Program matches the condition
+                if (existingCategory === 'Partner Enablement_Recruitment' && existingProgram === 'sTraCert') {
+                    matchProgramCondition = true;
+                }
+                if (existingCategory === 'Internal Enablement' && existingProgram === 'PKOC / MSLC') {
+                    matchProgramCondition = true;
+                }
+
+                if (matchProgramCondition) {
+                    handleFormDisplay(existingCategory, existingProgram, 'program');
+                    hasHandled = true;
+                }
+            }
         }
     });
 });
@@ -1004,7 +1048,7 @@ $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         const category = document.querySelector('#reportDropdown1').value.replace(/\//g, '_');
 
-        console.log(category);
+        // console.log(category);
         // Ensure category is not empty
         $('#program').select2({
             width: '60%',

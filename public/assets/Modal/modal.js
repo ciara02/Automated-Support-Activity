@@ -901,7 +901,7 @@ function validateFormData() {
             { element: $('#end_user_loc'), name: 'End User Location' },
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
-            { element: $('#program'), name: 'Program' },
+            // { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#time_expected1'), name: 'Time Expected From Client' },
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
@@ -937,7 +937,7 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            { element: $('#program'), name: 'Program' },
+            // { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#time_expected1'), name: 'Time Expected From Client' },
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
@@ -964,11 +964,11 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            { element: $('#program'), name: 'Program' },
+            // { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            { element: $('#time_expected1'), name: 'Time Expected From Client' },
-            { element: $('#time_reported1'), name: 'Time Reported From Client' },
-            { element: $('#time_exited1'), name: 'Time Exited From Client' },
+            // { element: $('#time_expected1'), name: 'Time Expected From Client' },
+            // { element: $('#time_reported1'), name: 'Time Reported From Client' },
+            // { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
             { element: $('#sendcopyto'), name: 'Send Copy To' }
@@ -995,7 +995,7 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            { element: $('#program'), name: 'Program' },
+            // { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#time_expected1'), name: 'Time Expected From Client' },
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
@@ -1026,7 +1026,7 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            { element: $('#program'), name: 'Program' },
+            // { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#time_expected1'), name: 'Time Expected From Client' },
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
@@ -1048,7 +1048,7 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            { element: $('#program'), name: 'Program' },
+            // { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#time_expected1'), name: 'Time Expected From Client' },
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
@@ -1066,7 +1066,7 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            { element: $('#program'), name: 'Program' },
+            // { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#time_expected1'), name: 'Time Expected From Client' },
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
@@ -1088,7 +1088,7 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            { element: $('#program'), name: 'Program' },
+            // { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
