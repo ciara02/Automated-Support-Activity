@@ -55,13 +55,29 @@ class Activity_Competion_Acceptance extends Model
                 'tbl_activityReport.ar_endUser',
                 'tbl_report_list.report_name',
                 'tbl_activityType_list.type_name',
-                'tbl_activityAcceptanceApproval.aaa_status',
+                'tbl_activityAcceptance.aa_status',
                 'tbl_activityAcceptance.aa_created_by',
                 'tbl_activityAcceptance.aa_date_created',
                 'tbl_productLine.ProductLine',
                 'tbl_activityAcceptanceApproval.aaa_name'
             )
             ->whereNotNull('tbl_activityAcceptance.aa_activity_report');
+    }
+
+    public function getAaStatusAttribute()
+    {
+        switch ($this->attributes['aa_status']) {
+            case 1:
+                return 'Draft';
+            case 2:
+                return 'For Approval';
+            case 3:
+                return 'Approved';
+            case 4:
+                return 'Disapproved';
+            default:
+                return '';
+        }
     }
     
 }

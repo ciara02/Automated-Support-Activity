@@ -18,7 +18,7 @@ use Carbon\Carbon;
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
 
-
+    <div class="allbody">
         <div class="row d-flex flex-row justify-content-center align-items-center">
 
             <p class="title">ACTIVITY COMPLETION ACCEPTANCE</p>
@@ -90,7 +90,7 @@ use Carbon\Carbon;
                         <td>{{ $result->report_name }}</td>
                         <td>{{ $result->type_name }}</td>
                         <td>{{ $result->ProductLine }}</td>
-                        <td>{{ $result->aaa_status }}</td>
+                        <td>{{ $result->aa_status }}</td>
                         <td>{{ $result->aa_created_by }}</td>
                         <td>{{ $result->proj_name }}</td>
                         <td>{{ $result->rs_contact }}</td>
@@ -104,7 +104,7 @@ use Carbon\Carbon;
             </table>
         </div>
     </div>
-
+<div class="allbody">
 
     <!-- Click DataTable Row Modal -->
     <div class="modal fade" id="edit_datatable_row" tabindex="-1" aria-labelledby="edit_datatable_row" aria-hidden="true">

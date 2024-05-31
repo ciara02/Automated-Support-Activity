@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         { title: "Category",  data: "report_name" },
                         { title: "Activity Type",  data: "type_name" },
                         { title: "Product Line",  data: "ProductLine" },
-                        { title: "Status",  data: "aaa_status" },
+                        { title: "Status",  data: "aa_status" },
                         { title: "Created By",  data: "aa_created_by" },
                         { title: "Project Name",  data: "proj_name" },
                         { title: "Reseller Contact",  data: "rs_contact" },
@@ -197,7 +197,10 @@ document.addEventListener('DOMContentLoaded', function() {
                                 }
                             }
                         },
-                        { title: "Activity Done",  data: "ar_activityDone" },
+                        { title: "Activity Done",  data: "ar_activityDone", className: "truncate" ,  render: function(data, type, row) {
+                            // Remove <br /> tags from the data
+                            return data ? data.replace(/<br\s*\/?>/gi, '') : '';
+                        }},
                         { title: "Approver Name",  data: "aaa_name" }, 
                     ];
 
