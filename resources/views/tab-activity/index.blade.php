@@ -113,7 +113,23 @@
                 </tr>
             </thead>
             <tbody>
-
+                @foreach ($results as $result)
+                <tr>
+                    <td>{{ $result->ar_activityDate }}</td>
+                    <td>{{ $result->ar_refNo }}</td>
+                    <td>{{ $result->engr_name }}</td>
+                    <td>{{ $result->time_reported }}</td>
+                    <td>{{ $result->time_exited }}</td>
+                    <td>{{ $result->report_name }}</td>
+                    <td>{{ $result->type_name }}</td>
+                    <td>{{ $result->ProductLine }}</td>
+                    <td>{{ $result->ar_activity }}</td>
+                    <td>{{ $result->ar_resellers }}</td>
+                    <td>{{ $result->ar_venue }}</td>
+                    <td>{{ $result->status_name }}</td>
+                    <td>{{ $result->program_name }}</td>
+                </tr>
+            @endforeach
             </tbody>
         </table>
     </div>

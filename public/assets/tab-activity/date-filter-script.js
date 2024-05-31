@@ -1,4 +1,12 @@
 $(document).ready(function () {
+    $('#datatable1').DataTable({
+        scrollX: true,
+        order: [[0, 'ASC']],
+    });
+});
+
+
+$(document).ready(function () {
     // Function to disable dateFrom if StartDate is empty
     function disableDateTo() {
         var startDate = $("#startDate").val();
