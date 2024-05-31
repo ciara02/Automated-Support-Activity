@@ -12,6 +12,9 @@ use Carbon\Carbon;
     {{-- Select2 CDN --}}
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
+    <!-- Include DataTables Buttons CSS -->
+   <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.7.1/css/buttons.dataTables.min.css">
+
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
 
@@ -49,10 +52,6 @@ use Carbon\Carbon;
 
 
         </div>
-      
-        
-    
-
 
     <div class="row d-flex flex-row justify-content-center align-items-center mt-2 ps-3 pe-3">
         <div class="table-responsive">
@@ -270,4 +269,10 @@ use Carbon\Carbon;
     <!-- Include your script.js file -->
     <script src="{{ asset('assets/tab-activity/act-com-accept-script.js') }}"></script>
     <script src="{{ asset('assets/tab-activity/act-com-accept-modal.js') }}"></script>
+
+<script src="https://cdn.datatables.net/buttons/1.7.1/js/dataTables.buttons.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.print.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
 @endsection

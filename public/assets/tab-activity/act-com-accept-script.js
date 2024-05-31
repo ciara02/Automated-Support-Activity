@@ -1,16 +1,82 @@
 $(document).ready(function () {
     $('#activity-accept-table').DataTable({
-        dom: 'Bfrtip',
-        buttons: [{
-            text: '<span>Excel</span>',
-            extend: 'excel',
-            className: 'link-excel btn btn-success'
-        }],
         responsive: true,
         deferRender: true,
         scrollX: true,
         scrollCollapse: true,
         fixedColumns: true,
+        dom: 'Bfrtip',
+        buttons: [
+            {
+                extend: 'print',
+                text: '<i class="bi bi-printer"></i> Print',
+                className: 'buttons-print btn btn-success',
+                title: function () {
+                    var currentDate = new Date();
+                    var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                    return 'ASA Activity Completion Report - ' + formattedDate;
+                },
+                customize: function (win) {
+                    // Add styles to the print view
+                    $(win.document.head).append('<style>head.dt-print-view h1 { text-align: center; margin: 1em; }</style>');
+                    $(win.document.head).append('<style>table.dataTable th, table.dataTable td { word-wrap: break-word; white-space: normal; }</style>');
+                    
+                    // Remove DataTables default heading
+                    $(win.document.head).append('<style>.dt-print-view h1 { display: none; }</style>');
+                    
+                     // Use an absolute path for the logo
+                     var imgSrc = "/assets/img/official-logo.png"; // Ensure the path is absolute
+                     console.log('Image path:', imgSrc);  // Debugging: Log the image path to console
+ 
+                     // Image styling for fade effect and centering vertically and horizontally
+                     var imgStyle = 'position:fixed; top:50%; left:50%; transform: translate(-50%, -50%); max-width: 50%; max-height: 50%; opacity:0.2;';
+                     
+                     // Create an image element and set its source
+                     var img = new Image();
+                     img.src = imgSrc;
+                     img.style = imgStyle;
+ 
+                     // Add load event listener to ensure the image is fully loaded
+                     img.onload = function() {
+                         console.log('Image loaded successfully');
+                         $(win.document.body).prepend(img.outerHTML);
+                     };
+ 
+                     img.onerror = function() {
+                         console.error('Failed to load image:', imgSrc);
+                     };
+                    
+                    // Get the total row count
+                    var rowCount = $('#activity-accept-table').DataTable().rows().count();
+                    
+                    // Append total row count to every page
+                    $(win.document.body).prepend('<div id="row-count" style="position: fixed; top: 0px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
+                    
+                    // Apply styles to the table
+                    $(win.document.body)
+                        .css('font-size', '10pt')
+                        .find('table')
+                        .addClass('compact')
+                        .css({'font-size': 'inherit', 'z-index': '1'}); // Adjusting z-index of the table
+                    
+                    // Apply word-wrap to each column
+                    $(win.document.body)
+                        .find('table')
+                        .find('th, td')
+                        .css('word-wrap', 'break-word');
+                }
+            },
+            {
+                extend: 'excel',
+                text: '<i class="bi bi-file-earmark-excel"></i> Excel',
+                className: 'buttons-excel btn btn-primary',
+                filename: function () {
+                    var currentDate = new Date();
+                    var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                    return 'ASA Activity Completion Report- ' + formattedDate;
+                }
+            }
+        ],
     });
 });
 
@@ -139,7 +205,67 @@ document.addEventListener('DOMContentLoaded', function() {
                         {
                             scrollX: true,
                             data: response,
-                            columns: columns
+                            columns: columns,
+                            dom: 'Bfrtip',
+                            buttons: [
+                                {
+                                    extend: 'print',
+                                    text: '<i class="bi bi-printer"></i> Print',
+                                    className: 'buttons-print btn btn-success',
+                                    title: function () {
+                                        var currentDate = new Date();
+                                        var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                                        return 'ASA Activity Completion Report - ' + formattedDate;
+                                    },
+                                    customize: function (win) {
+                                        // Add styles to the print view
+                                        $(win.document.head).append('<style>head.dt-print-view h1 { text-align: center; margin: 1em; }</style>');
+                                        $(win.document.head).append('<style>table.dataTable th, table.dataTable td { word-wrap: break-word; white-space: normal; }</style>');
+                                        
+                                        // Remove DataTables default heading
+                                        $(win.document.head).append('<style>.dt-print-view h1 { display: none; }</style>');
+                                        
+                                        // Add logo to the top of the document
+                                        var imgSrc = "/assets/img/official-logo.png";
+                                        console.log('Image path:', imgSrc);  // Debugging: Log the image path to console
+                                        
+                                        // Image styling for fade effect and centering vertically and horizontally
+                                        var imgStyle = 'position:fixed; top:50%; left:50%; transform: translate(-50%, -50%); max-width: 50%; max-height: 50%; opacity:0.2;';
+                                        
+                                        // Prepend the image as a background to the body
+                                        $(win.document.body).prepend('<img src="' + imgSrc + '" style="' + imgStyle + '" />');
+                                        
+                                        // Get the total row count
+                                        var rowCount = $('#activity-accept-table').DataTable().rows().count();
+                                        
+                                        // Append total row count to every page
+                                        $(win.document.body).prepend('<div id="row-count" style="position: fixed; top: 0px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
+                                        
+                                        // Apply styles to the table
+                                        $(win.document.body)
+                                            .css('font-size', '10pt')
+                                            .find('table')
+                                            .addClass('compact')
+                                            .css({'font-size': 'inherit', 'z-index': '1'}); // Adjusting z-index of the table
+                                        
+                                        // Apply word-wrap to each column
+                                        $(win.document.body)
+                                            .find('table')
+                                            .find('th, td')
+                                            .css('word-wrap', 'break-word');
+                                    }
+                                },
+                                {
+                                    extend: 'excel',
+                                    text: '<i class="bi bi-file-earmark-excel"></i> Excel',
+                                    className: 'buttons-excel btn btn-primary',
+                                    filename: function () {
+                                        var currentDate = new Date();
+                                        var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                                        return 'ASA Activity Completion Report- ' + formattedDate;
+                                    }
+                                }
+                            ],
                         });
                 },
                 error: function (xhr, status, error) {
