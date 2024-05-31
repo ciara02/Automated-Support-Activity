@@ -27,8 +27,9 @@
 
         <div class="mx-auto mt-3" style="width:90%">   
             @if (session()->has('success'))
-            <div class="alert alert-success alert-dismissible" id="successAlert">
+            <div class="alert alert-success alert-dismissible">
                 {{ session()->get('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
             @endif
             </div>

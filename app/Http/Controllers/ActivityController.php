@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\tbl_actionPlan;
+use App\Models\tbl_digiKnow_flyer;
 use Illuminate\Http\Request;
 use App\Models\tbl_engineers;
 use App\Models\tbl_project_type_list;
@@ -20,11 +21,10 @@ use App\Models\tbl_productLine;
 use App\Models\tbl_program_list;
 use App\Models\tbl_project_list;
 use Carbon\Carbon;
-
+use Exception;
+use Illuminate\Support\Facades\Auth;
 use App\Models\crud_model;
 use Illuminate\Support\Facades\DB;
-
-
 
 class ActivityController extends Controller
 {
@@ -992,7 +992,8 @@ class ActivityController extends Controller
                 'time_reported_Input' => 'nullable',
                 'time_exited_Input' => 'nullable',
                 'venue_Input' => 'nullable',
-
+                'send_copy_To' => ['nullable', 'string'],
+                
                 //participants/position
                 'participant_Input' => 'nullable',
                 'position_Input' => 'nullable',
@@ -1013,6 +1014,54 @@ class ActivityController extends Controller
 
                 'image' => 'nullable|mimes:jpeg,png,jpg,gif,pdf,xlsx,xls,pptx,txt,html,htm,ppt,pptx,doc,docx|max:10000',
 
+                // New Created Fields
+                // ---------------------------------------------------
+                // Technology Prod
+                'techProdLearnedInput' => 'nullable',
+
+                // Training name
+                'training_Name_Input' => 'nullable',
+                'training_location' => 'nullable',
+                'training_speaker' => 'nullable',
+                
+                // Attendees
+                'BPsInput' => 'nullable',
+                'EUsInput' => 'nullable',
+                'MSIInput' => 'nullable',
+
+                //Exam Status
+                'exam_title' => 'nullable',
+                'exam_code' => 'nullable',
+                'takeStatusDropdown' => 'nullable',
+                'score_type' => 'nullable',
+                'examTypeDropdown' => 'nullable',
+                'incentiveStatusDropdown' => 'nullable',
+                'incentiveDetailsDropdown' => 'nullable',
+                'incentive_amt' => 'nullable',
+
+                // Topic
+                'topicName' => 'nullable',
+                'prod_model' => 'nullable',
+                'asset_code' => 'nullable',
+                'dateStart' => 'nullable',
+                'dateEnd' => 'nullable',
+
+                //DigiKnow
+                'digiknowFlyers' => 'nullable|mimes:jpeg,png,jpg,gif,pdf,xlsx,xls,pptx,txt,html,htm,ppt,pptx,doc,docx|max:10000',
+                'BPsInputDigiknow' => 'nullable',
+                'EUsInputDigiknow' => 'nullable',
+
+                // Internal Project
+                'MSIProjName' => 'nullable',
+                'CompliancePercentage' => 'nullable',
+                'perfectAttendance' => 'nullable',
+
+                // Memo
+                'memoIssued' => 'nullable',
+                'memoDetails' => 'nullable',
+                'engrFeedbackInput' => 'nullable',
+                'rating_input' => 'nullable',
+
             ]);
 
 
@@ -1020,7 +1069,7 @@ class ActivityController extends Controller
             $productCodes = $request->input('productCodes');
             $productLinesArray = explode(',', $productLines[0]);
             $productCodesArray = explode(',', $productCodes[0]);
-            $engr_name = $request->input('engineer_Input');
+            $engr_input = $request->input('engineer_Input');
             $prod_engr_name = $request->input('prod_engineers_Input');
             $participants = $request->input('participant_Input');
             $position = $request->input('position_Input');
@@ -1061,8 +1110,17 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_status = $validatedData['status_Dropdown_Input'];
 
             // activity details    
-            $tbl_activityCreate->ar_activity =  isset($validatedData['activityForm_Input']) ? $validatedData['activityForm_Input'] : null;
-            $tbl_activityCreate->ar_activity =  isset($validatedData['activity_Input']) ? $validatedData['activity_Input'] : null;
+            // Check if 'activityForm_Input' is set and not null
+            if (isset($validatedData['activityForm_Input']) && $validatedData['activityForm_Input'] !== null) {
+                $tbl_activityCreate->ar_activity = $validatedData['activityForm_Input'];
+            } elseif (isset($validatedData['activity_Input']) && $validatedData['activity_Input'] !== null) {
+                // If 'activityForm_Input' is not set or null, check 'activity_Input'
+                $tbl_activityCreate->ar_activity = $validatedData['activity_Input'];
+            } else {
+                // If neither is set, you can set it to null or handle it accordingly
+                $tbl_activityCreate->ar_activity = null;
+            }
+
             $tbl_activityCreate->ar_requester = $validatedData['requester_Input'];
             $tbl_activityCreate->ar_instruction = $validatedData['special_instruct_Input'];
             $tbl_activityCreate->ar_refNo = $validatedData['reference_No'];
@@ -1088,6 +1146,72 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_venue = isset($validatedData['venue_Input']) ? $validatedData['venue_Input'] : null;
             $tbl_activityCreate->prod_engr_name;
 
+            // Get the input value
+            $sendCopyTo = $request->input('send_copy_To');
+
+            if (!empty($sendCopyTo)) {
+                $emailArray = array_map('trim', explode(',', $sendCopyTo));
+            
+                // Validate each email
+                foreach ($emailArray as $email) {
+                    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                        return back()->withErrors(['send_copy_To' => 'Please enter valid email addresses separated by commas.']);
+                    }
+                }
+            
+                // Convert the array back to a comma-separated string
+                $emailString = implode(', ', $emailArray);
+            } else {
+                $emailString = null;
+            }
+            
+            // Store the string in the database
+            $tbl_activityCreate->ar_sendCopyTo = $emailString;
+            
+
+            // New Createad fields
+            // -----------------------------------------
+            // Tech Prod
+            $tbl_activityCreate->ar_prodLearned = isset($validatedData['techProdLearnedInput']) ? $validatedData['techProdLearnedInput'] : null;
+            // Training Name
+            $tbl_activityCreate->ar_trainingName = isset($validatedData['training_Name_Input']) ? $validatedData['training_Name_Input'] : null;
+            $tbl_activityCreate->ar_location = isset($validatedData['training_location']) ? $validatedData['training_location'] : null;
+            $tbl_activityCreate->ar_speakers = isset($validatedData['training_speaker']) ? $validatedData['training_speaker'] : null;
+            // Attendees
+            $tbl_activityCreate->ar_attendeesBPs = $request->has('BPsInput') ? ($request->input('BPsInput') === '1' ? true : false) : null;
+            $tbl_activityCreate->ar_attendeesEUs = $request->has('EUsInput') ? ($request->input('EUsInput') === '1' ? true : false) : null;
+            $tbl_activityCreate->ar_attendeesMSI = $request->has('MSIInput') ? ($request->input('MSIInput') === '1' ? true : false) : null;
+             //Exam Status
+             $tbl_activityCreate->ar_title = isset($validatedData['exam_title']) ? $validatedData['exam_title'] : null;
+             $tbl_activityCreate->ar_examName = isset($validatedData['exam_code']) ? $validatedData['exam_code'] : null;
+             $tbl_activityCreate->ar_takeStatus = isset($validatedData['takeStatusDropdown']) ? $validatedData['takeStatusDropdown'] : null;
+             $tbl_activityCreate->ar_score = isset($validatedData['score_type']) ? $validatedData['score_type'] : null;
+             $tbl_activityCreate->ar_examType = isset($validatedData['examTypeDropdown']) ? $validatedData['examTypeDropdown'] : null;
+             $tbl_activityCreate->ar_incStatus = isset($validatedData['incentiveStatusDropdown']) ? $validatedData['incentiveStatusDropdown'] : null;
+             $tbl_activityCreate->ar_incDetails = isset($validatedData['incentiveDetailsDropdown']) ? $validatedData['incentiveDetailsDropdown'] : null;
+             $tbl_activityCreate->ar_incAmount = isset($validatedData['incentive_amt']) ? $validatedData['incentive_amt'] : null;
+
+            //  Topic
+            $tbl_activityCreate->ar_topic = isset($validatedData['topicName']) ? $validatedData['topicName'] : null;
+            $tbl_activityCreate->ar_POCproductModel = isset($validatedData['prod_model']) ? $validatedData['prod_model'] : null;
+            $tbl_activityCreate->ar_POCassetOrCode = isset($validatedData['asset_code']) ? $validatedData['asset_code'] : null;
+            $tbl_activityCreate->ar_POCdateStart = isset($validatedData['dateStart']) ? $validatedData['dateStart'] : null;
+            $tbl_activityCreate->ar_POCdateEnd = isset($validatedData['dateEnd']) ? $validatedData['dateEnd'] : null;
+
+            // DigiKnow
+            $tbl_activityCreate->ar_recipientBPs = $request->has('BPsInputDigiknow') ? ($request->input('BPsInputDigiknow') === '1' ? true : false) : null;
+            $tbl_activityCreate->ar_recipientEUs = $request->has('EUsInputDigiknow') ? ($request->input('EUsInputDigiknow') === '1' ? true : false) : null;
+
+             // Internal Project
+             $tbl_activityCreate->ar_projName = isset($validatedData['MSIProjName']) ? $validatedData['MSIProjName'] : null;
+             $tbl_activityCreate->ar_compPercent = isset($validatedData['CompliancePercentage']) ? $validatedData['CompliancePercentage'] : null;
+             $tbl_activityCreate->ar_perfectAtt = isset($validatedData['perfectAttendance']) ? $validatedData['perfectAttendance'] : null;
+
+            // Memo
+             $tbl_activityCreate->ar_memoIssued = isset($validatedData['memoIssued']) ? $validatedData['memoIssued'] : null;
+             $tbl_activityCreate->ar_memoDetails = isset($validatedData['memoDetails']) ? $validatedData['memoDetails'] : null;
+             $tbl_activityCreate->ar_feedbackEngr = isset($validatedData['engrFeedbackInput']) ? $validatedData['engrFeedbackInput'] : null;
+             $tbl_activityCreate->ar_rating = isset($validatedData['rating_input']) ? $validatedData['rating_input'] : null;
 
             //Customer Requirements
             $tbl_activityCreate->ar_custRequirements = isset($validatedData['cust_requirements_Input']) ? $validatedData['cust_requirements_Input'] : null;
@@ -1116,49 +1240,82 @@ class ActivityController extends Controller
            $tbl_project_list->proj_type_id = $tbl_activityCreate->ar_project;
            $tbl_project_list->save();
            
+         ///////////////////////////////////////////////////////////////////////////////
 
-
-           
             // Retrieve the uploaded file
+            $act_digiFlyers = $request->file('digiknowFlyers');
             $act_reportfile = $request->file('image');
 
-           //////////// // Check if a file has been uploaded
-            if ($act_reportfile) {
-                // Generate a unique filename
-                $act_filename = uniqid() . '_' . $act_reportfile->getClientOriginalName();
+            try {
+                if ($act_digiFlyers) {
+                    $act_digiFlyername = uniqid() . '_' . $act_digiFlyers->getClientOriginalName();
+                    $destinationPath = public_path('uploads');
 
-                // Specify the destination path
-                $destinationPath = storage_path('app/public/uploads');
+                    if (!file_exists($destinationPath)) {
+                        mkdir($destinationPath, 0755, true);
+                    }
 
-                // Move the uploaded file to the destination path
-                $act_reportfile->move($destinationPath, $act_filename);
+                    $act_digiFlyers->move($destinationPath, $act_digiFlyername);
 
-                // Save the file path to the database
-                $act_imageModel = new tbl_attachments();
-                $act_imageModel->att_ar_id = $tbl_activityCreate->ar_id;
-                $act_imageModel->att_name = $act_filename;
-                $act_imageModel->save();
-            } else {
-                // Handle the case where no file has been uploaded
-                // For example, you can display a message to the user or perform other actions
-                // Here, we're setting a default value for the filename
-                $act_filename = null;
+                    if (isset($tbl_activityCreate) && isset($tbl_activityCreate->ar_id)) {
+                        $tbl_digiKnow_flyer = new tbl_digiKnow_flyer();
+                        $tbl_digiKnow_flyer->ar_id = $tbl_activityCreate->ar_id;
+                        $tbl_digiKnow_flyer->attachment = $act_digiFlyername;
+                        $tbl_digiKnow_flyer->save();
+                    } else {
+                        throw new Exception('Activity ID not found.');
+                    }
+                } else {
+                    $act_digiFlyername = null;
+                }
 
-                // You can also display a message to the user if needed
-                // For example:
-                // return redirect()->back()->with('error', 'No file uploaded.');
+                if ($act_reportfile) {
+                    $act_filename = uniqid() . '_' . $act_reportfile->getClientOriginalName();
+                    $destinationPath = public_path('uploads');
+
+                    if (!file_exists($destinationPath)) {
+                        mkdir($destinationPath, 0755, true);
+                    }
+
+                    $act_reportfile->move($destinationPath, $act_filename);
+
+                    if (isset($tbl_activityCreate) && isset($tbl_activityCreate->ar_id)) {
+                        $act_imageModel = new tbl_attachments();
+                        $act_imageModel->att_ar_id = $tbl_activityCreate->ar_id;
+                        $act_imageModel->att_name = $act_filename;
+                        $act_imageModel->save();
+                    } else {
+                        throw new Exception('Activity ID not found.');
+                    }
+                } else {
+                    $act_filename = null;
+                }
+            } catch (Exception $e) {
+                Log::error('File upload failed: ' . $e->getMessage());
+                return redirect()->back()->with('error', 'File upload failed.');
             }
-            //////////////////////////////////////////////////////
+        //////////////////////////////////////////////////////////////////////////
 
-            if (is_array($engr_name) && count($engr_name)) {
-                // Iterate over the array of engineers' names
-                for ($i = 0; $i < count($engr_name); $i++) {
+
+             // Check if engineer input is provided and is an array
+                if (is_array($engr_input) && count($engr_input)) {
+                    // Iterate over the array of engineers' names
+                    foreach ($engr_input as $engr_name) {
+                        $engineer = new tbl_engineers();
+                        $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                        $engineer->engr_name = $engr_name; // Set the engineer's name
+                        $engineer->save();
+                    }
+                } else {
+                    // If input is not an array, use the authenticated user's name
+                    $engr_name = $engr_input ?? Auth::user()->name;
+
+                    // Create a single engineer record
                     $engineer = new tbl_engineers();
                     $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
-                    $engineer->engr_name = $engr_name[$i]; // Set the engineer's name
+                    $engineer->engr_name = $engr_name; // Set the engineer's name
                     $engineer->save();
                 }
-            }
 
             if (is_array($prod_engr_name) && count($prod_engr_name)) {
                 // Iterate over the array of engineers' names
