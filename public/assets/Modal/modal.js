@@ -898,7 +898,6 @@ function validateFormData() {
             { element: $('#end_user_loc'), name: 'End User Location' },
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
-            { element: $('#Activity_Type'), name: 'Activity Type' },
             { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#time_expected1'), name: 'Time Expected From Client' },

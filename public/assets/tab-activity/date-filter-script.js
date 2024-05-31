@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     $('#datatable1 thead').empty();
 
                     columns = [
-                        { title: "Date", data: "ar_date_filed" },
+                        { title: "Date", data: "ar_activityDate" },
                         { title: "Reference #", data: "ar_refNo" },
                         { title: "Engineer Name", data: "engr_name" },
                         { title: "From", data: "time_reported" },
@@ -124,13 +124,13 @@ document.addEventListener('DOMContentLoaded', function () {
                         { title: "Reseller", data: "ar_resellers" },
                         { title: "Venue", data: "ar_venue" },
                         { title: "Status", data: "status_name" },
-                        { title: "Program", data: "program_name" },
                     ];
 
                     $('#datatable1').DataTable({
                         scrollX: true,
                         data: response,
                         columns: columns,
+                        order: [[0, 'ASC']],
                         dom: 'Bfrtip',
                         autoWidth: true,
                         buttons: [

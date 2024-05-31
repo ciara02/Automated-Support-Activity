@@ -102,31 +102,6 @@ $(document).ready(function () {
 
     }
 
-    ///////////////////////// Program //////////////////////////////
-    function setProgram(clickedRow = null) {
-
-        var program_type;
-        if (clickedRow) {
-            // If a row is clicked in the DataTable
-            program_type = $(clickedRow).find('td').eq(12).text();
-        } else {
-            // Default to modal's context if no row is clicked
-            program_type = $('#exampleModal').find('td').eq(12).text();
-        }
-
-        if (program_type) {
-            var Program_type = program_type.split(',');
-            var program_type_dropdown = $('#program');
-            program_type_dropdown.empty(); // Clear existing options
-            Program_type.forEach(function (value) {
-                program_type_dropdown.append(new Option(value.trim(), value.trim(), true, true));
-            });
-            program_type_dropdown.trigger('change'); // Update the Select2 dropdown
-        }
-
-    }
-
-
     // Initialize the DataTable
     $('#datatable1').DataTable();
 
@@ -160,12 +135,11 @@ $(document).ready(function () {
         $('#prod_code').val(productCode);
         $('#Ref_No').val(referenceNumber);
         ///////////////////////// Auto-Populate Callout Dropdown Functions //////////////////////////////
-        // setProductLine(this);
+
         setEngineerName(this);
         setTimeReported(this);
         setTimeExited(this);
         setActivityType(this);
-        setProgram(this);
 
         //////////////////////////////////// Get Project Name and Type ////////////////////////
         $.ajaxSetup({
@@ -252,6 +226,35 @@ $(document).ready(function () {
                 }
                 engineersDropdown.trigger('change'); // Update the Select2 dropdown
             },
+            error: function (xhr, status, error) {
+                console.error('AJAX error:', status, error);
+            }
+        });
+
+        //////////////////////// Get Program /////////////////////////////////////////
+         $.ajax({
+            url: '/tab-activity/index/GetProgramActReport',
+            type: 'GET',
+            data: { refNo: referenceNumber },
+            success: function (response) {
+                console.log('Response from server Program: ', response);
+
+                var programdropdown = $('#program');
+                programdropdown.empty(); // Clear existing options
+
+                if (response) {
+                // Parse JSON response
+                var Program = response.split(','); // Assuming product lines are comma-separated
+
+                Program.forEach(function (program) {
+                    // Append each product line as an option to the dropdown
+                    programdropdown.append(new Option(program, program, true, true));
+                });
+            }
+
+                programdropdown.trigger('change'); // Update the Select2 dropdown
+            },
+                
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
             }
