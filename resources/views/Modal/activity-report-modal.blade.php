@@ -47,10 +47,10 @@
                             </div>
                         </div>
 
-                        <div class="col-6 col-md-4 mb-3 mt-3">
+                        <div id="projecttype" class="col-6 col-md-4 mb-3 mt-3 " style="display: none">
                             <div class="dropdown proj_type_dropdown">
                                 <label for="projectTypeDropdown">Project Type:</label>
-                                <select class="form-control" id="projtype_button1" disabled data-bs-toggle="dropdown"
+                                <select class="form-control" id="projtype_button1" data-bs-toggle="dropdown"
                                     aria-haspopup="true" aria-expanded="false" name="projectType_Dropdown_Input">
                                     <option value="" selected>--Select Project Type--</option>
                                     <option value="Implementation" class="Implementation">Implementation</option>
@@ -79,10 +79,10 @@
                             </div>
                         </div>
 
-                        <div class="col-6 col-md-4 mb-3">
+                        <div id="projectname" class="col-6 col-md-4 mb-3" style="display: none">
                             <div class="dropdown">
                                 <label for="projectNameDropdown">Project Name:</label>
-                                <select class="form-control custom-drop-down" id="myDropdown1" disabled
+                                <select class="form-control custom-drop-down" id="myDropdown1" 
                                     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     <option value="" selected>--Select Project Name--</option>
                                 </select>

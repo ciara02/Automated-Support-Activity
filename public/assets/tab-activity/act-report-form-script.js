@@ -857,8 +857,6 @@ $(document).ready(function () {
     }
 });
 
-
-
 ///////////////////////////////////////////////////////// Dynamic Activity Type / Program  Dropdown and Show Hide Form ///////////////////////////
 
 $(document).ready(function () {
