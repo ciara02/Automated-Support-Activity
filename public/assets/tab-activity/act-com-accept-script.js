@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         { title: "Category",  data: "report_name" },
                         { title: "Activity Type",  data: "type_name" },
                         { title: "Product Line",  data: "ProductLine" },
-                        { title: "Status",  data: "aa_status" },
+                        { title: "Status",  data: "aaa_status" },
                         { title: "Created By",  data: "aa_created_by" },
                         { title: "Project Name",  data: "proj_name" },
                         { title: "Reseller Contact",  data: "rs_contact" },

@@ -334,4 +334,15 @@ table.table-for-print {
     font-size: 1.2rem; /* Adjust font size as needed */
     color: #000; /* Adjust color as needed */
   }
-  
+
+.truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px; /* Adjust as needed */
+}
+
+.truncate:hover {
+    white-space: normal;
+    overflow: visible;
+}

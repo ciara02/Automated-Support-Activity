@@ -1,5 +1,8 @@
 @extends('layouts.base')
 @section('content')
+@php
+use Carbon\Carbon;
+@endphp
     <!-- Include DataTables CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
 
@@ -53,7 +56,7 @@
 
     <div class="row d-flex flex-row justify-content-center align-items-center mt-2 ps-3 pe-3">
         <div class="table-responsive">
-            <table id="activity-accept-table" class="table table-striped" style="width:100%">
+            <table id="activity-accept-table" class="cell-border table table-striped" style="width:100%">
 
                 <thead>
                     <tr>
@@ -77,7 +80,27 @@
                     </tr>
                 </thead>
                 <tbody>
-       
+                    @foreach ($results as $result)
+                    <tr>
+                        <td>{{ $result->ar_activityDate }}</td>
+                        <td>{{ $result->engr_name }}</td>
+                        <td>{{ $result->ar_refNo }}</td>
+                        <td>{{ $result->ar_activity }}</td>
+                        <td>{{ $result->ar_resellers }}</td>
+                        <td>{{ $result->ar_endUser }}</td>
+                        <td>{{ $result->report_name }}</td>
+                        <td>{{ $result->type_name }}</td>
+                        <td>{{ $result->ProductLine }}</td>
+                        <td>{{ $result->aaa_status }}</td>
+                        <td>{{ $result->aa_created_by }}</td>
+                        <td>{{ $result->proj_name }}</td>
+                        <td>{{ $result->rs_contact }}</td>
+                        <td>{{ $result->eu_contact }}</td>
+                        <td>{{ Carbon::parse($result->aa_date_created)->format('Y-m-d') }}</td>
+                        <td class="truncate">{{ str_replace('<br />', '', $result->ar_activityDone) }}</td>
+                        <td>{{ $result->aaa_name }}</td>
+                    </tr>
+                @endforeach
                 </tbody>
             </table>
         </div>
