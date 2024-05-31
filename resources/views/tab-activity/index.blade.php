@@ -80,9 +80,9 @@
         <!-- Button trigger modal -->
 
     
-        <div class="table-btn-container">
+        <div class="table-btn-container mt-4">
             <div id="printButtonContainer"></div> <!-- Placeholder for the print button -->
-            <a class="btn btn-success" href="{{ route('tab-activity.create') }}" role="button">New Activity</a>
+            <a class="btn btn-success new-activity" href="{{ route('tab-activity.create') }}" role="button"><i class="bi bi-plus-lg"></i> New Activity</a>
             <button type="button" class="btn btn-primary" style="margin-left:10px;" id="quick_add_activitybtn" data-bs-toggle="modal"
             data-bs-target="#add_quick_activity">
             Quick Add Activity
@@ -94,7 +94,7 @@
         {{-- <link href="{{ asset('assets/Modal/modal.css') }}" rel="stylesheet"> --}}
         {{-- <a href="{{ asset('uploads/664704ca3de83_LOGO2.png') }}" class="href">File</a> --}}
 
-        <table id="datatable1" class="table table-striped" style="width:100%">
+        <table id="datatable1" class="cell-border table table-striped " style="width:100%; overflow-x: auto;">
             <thead>
                 <tr>
                     <th>Date</th>
@@ -125,12 +125,6 @@
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
 
-    <!-- Include DataTables JavaScript -->
-    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
-
-    <!-- Include DataTables Bootstrap 5 Integration -->
-    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
-
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
     <!-- Include your script.js file -->
@@ -138,7 +132,6 @@
     <script src="{{ asset('assets/tab-activity/act-report-engr-script.js') }}"></script>
     <script src="{{ asset('assets/tab-activity/script.js') }}"></script>
 
-   
     <script src="{{ asset('assets/tab-activity/date-filter-script.js') }}"></script>
 
     <script src="{{ asset('assets/tab-activity/act-report-form-script.js') }}"></script>

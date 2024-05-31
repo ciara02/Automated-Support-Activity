@@ -33,8 +33,8 @@ body {
 }
 
 .allbody {
-    padding-right: 20px;
-    padding-left: 20px;
+    padding-right:40px;
+    padding-left: 40px;
 }
 
 /* FLEX, MARGINS, & POSITIONS */
@@ -198,6 +198,17 @@ div.dataTables_wrapper div.dataTables_length select {
     margin-bottom: 100px;
 } */
 
+ /* Ensure the table fits into the view */
+ .dataTables_wrapper {
+   height: 100vh;
+   overflow: hidden;
+ }
+
+.dataTables_scrollBody {
+    max-height: calc(100vh - 200px); /* Adjust this value based on your header/footer height */
+    overflow-y: auto;
+}
+
 .footer {
     position: relative;
     min-height: 75px;
@@ -243,26 +254,37 @@ table.table-for-print {
     background-color: var(--accent-color);
 }
 
-/* Custom CSS for DataTables print button */
-.buttons-print {
-    border: solid 1px rgb(161, 161, 161) !important; /* No border */
-    border-radius: 6px !important; /* Rounded corners */
-    font-size: 16px !important; /* Font size */
+/* Custom CSS for DataTables buttons to mimic Bootstrap's btn-success and btn-primary classes */
+.buttons-print,
+.buttons-excel {
+    border: solid 1px #198754 !important; /* Border for btn-success */
+    background-color: #198754 !important; /* Background for btn-success */
+    color: white !important; /* Text color for btn-success */
+    border-radius: .25rem !important; /* Border radius for btn-success */
+    font-size: 1rem !important; /* Font size for buttons */
     display: inline-block !important;
-    margin-left: 10px !important; /* Adjust the margin as needed */
-    height: 100% !important;
-    font-family: Verdana, sans-serif !important;
+    height: auto !important;
+    padding: .375rem .75rem !important; /* Padding for buttons */
+    font-family: inherit !important; /* Use inherited font family */
+    transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out !important; /* Add transitions */
+    margin-right: 5px;
+}
+
+.buttons-print:hover,
+.buttons-excel:hover {
+    background-color: #157347 !important; /* Darker shade for hover, similar to btn-success hover */
+    border-color: #146c43 !important; /* Border color on hover to match btn-success */
+}
+
+.buttons-print:focus,
+.buttons-excel:focus {
+    outline: none !important;
+    box-shadow: 0 0 0 0.25rem rgba(60, 153, 110, 0.5) !important; /* Focus shadow similar to btn-success */
 }
 
 #printButtonContainer {
-    margin-right: 5px;; /* Push the print button to the far right */
+    margin-right: 6px; /* Push the print button to the far right */
 }
-
-/* Adjust padding for anchor */
-.btn.btn-success {
-    padding: 10px 16px; /* Example padding values */
-}
-
 
 /* PRINT */
 .print-btn {
