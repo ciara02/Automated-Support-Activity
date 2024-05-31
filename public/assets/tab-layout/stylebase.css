@@ -3,6 +3,10 @@
     --accent-color: #d3e4dc;
 }
 
+.error {
+    border: 2px solid red !important;
+  }
+
 textarea#Act_Done {
     line-height: 0.5;
     /* Adjust this value as needed */

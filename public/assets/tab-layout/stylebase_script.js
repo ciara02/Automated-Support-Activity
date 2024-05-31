@@ -1,1 +1,3 @@
-
+.error {
+    border: 2px solid red !important;
+  }

@@ -41,10 +41,6 @@ $(document).ready(function () {
 });
 
 
-
-
-
-
 ///////////////////////////// Engineer Name ////////////////////
 
 $(document).ready(function () {
@@ -187,3 +183,86 @@ $(document).ready(function () {
         });
     });
 });
+
+
+$(document).ready(function () {
+
+    $("#SaveChanges").off("click").on("click", function () {
+        if (validateFormData()) {
+            alert("Data Validation Passed");
+        }
+    });
+});
+
+
+////////////////////// Validation ////////////////////////////////
+
+function validateFormData() {
+
+    var requiredFields = [];
+
+
+    // Reset all fields to remove previous error class
+    $('input, select, textarea').removeClass('error');
+    $('.select2-selection').removeClass('error');
+
+        requiredFields.push(
+            { element: $('#refno'), name: 'Reference Number' },
+            { element: $('#date'), name: 'Date Created' },
+            { element: $('#created_by'), name: 'Created By' },
+            { element: $('#Proj_Name'), name: 'Project Name' },
+            { element: $('#reseller'), name: 'Reseller' },
+            { element: $('#reseller_contact'), name: 'Reseller Contact' },
+            { element: $('#activity_date'), name: 'Activity Date' },
+            { element: $('#end_user'), name: 'End User' },
+            { element: $('#EU_Contact'), name: 'End User Contact' },
+            { element: $('#engineer'), name: 'Engineers' },
+            { element: $('#activity_details'), name: 'Activity Details' },
+            { element: $('#Act_Done'), name: 'Activity Done' },
+
+            { element: $('#company_name'), name: 'Company Name' },
+            { element: $('#approver_name'), name: 'Approver Name' },
+            { element: $('#position'), name: 'Position' },
+            { element: $('#email_add'), name: 'Email' },  
+        );
+
+    for (var i = 0; i < requiredFields.length; i++) {
+        var field = requiredFields[i];
+        var value = field.element.val();
+
+
+        if (value === undefined || value === "" || (field.element.is("select") && !field.element.find("option:selected").val())) {
+            alert(field.name + " is required.");
+            if (field.element.hasClass('select2-hidden-accessible')) {
+                field.element.next('.select2-container').find('.select2-selection').addClass('error'); // Add error class to Select2
+            } else {
+                field.element.addClass('error'); // Add error class to regular elements
+            }
+
+            return false;
+        }
+
+        if ((field.name === 'Reseller Contact' || field.name === 'End User Contact')) {
+            if (!/^\+?\d+$/.test(value)) { 
+                alert(field.name + " should contain only numbers");
+                field.element.addClass('error');
+                return false;
+            } 
+            
+            if (!/^\+?\d{0,12}$/.test(value)) { // Check if it has more than 12 digits after optional "+"
+                alert(field.name + " contains too many numbers.");
+                field.element.addClass('error');
+                return false;
+            }
+        }
+
+          // Check if the field should only contain valid email addresses
+          if (field.name === 'Email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+            alert(field.name + " should contain a valid email address.");
+            field.element.addClass('error');
+            return false;
+        }
+    }
+
+    return true;
+}
