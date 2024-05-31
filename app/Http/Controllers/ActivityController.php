@@ -662,47 +662,48 @@ class ActivityController extends Controller
         $endDate = $request->input('endDate');
         $engineerName = $request->input('engineerName');
 
-
-        $ActCompletionAcceptance = tbl_activityReport::leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
+       
+        $ActCompletionAcceptance = tbl_activityReport::leftjoin('tbl_activityAcceptance', 'tbl_activityReport.ar_id', '=', 'tbl_activityAcceptance.aa_activity_report')
+            ->leftjoin('tbl_activityAcceptanceApproval', 'tbl_activityAcceptance.aa_id', '=', 'tbl_activityAcceptanceApproval.aaa_id')
+            ->leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id') // Assuming 'ar_engineer' in tbl_activityReport is foreign key
             ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
             ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
-            ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
+            ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id') // Assuming 'ar_id' matches in both tables
             ->leftjoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
-            ->leftjoin('tbl_activityAcceptance', 'tbl_activityReport.ar_id', '=', 'tbl_activityAcceptance.aa_activity_report')
-            ->leftjoin('tbl_activityAcceptanceApproval', 'tbl_activityAcceptance.aa_id', '=', 'tbl_activityAcceptanceApproval.aaa_activityAcceptance')
             ->select(
-                'ar_activityDate',
-                'engr_name',
-                'ar_refNo',
-                'ar_activity',
-                'ar_resellers',
-                'ar_endUser',
-                'report_name',
-                'type_name',
-                'ProductLine',
-                'aa_status',
-                'aa_created_by',
-                'proj_name',
-                'rs_contact',
-                'eu_contact',
-                'aa_date_created',
-                'ar_activityDone',
-                'aaa_name',
+                'tbl_activityReport.ar_id',
+                'tbl_activityReport.ar_activityDate',
+                'tbl_activityReport.ar_activityDone',
+                'tbl_project_list.rs_contact',
+                'tbl_project_list.eu_contact',
+                'tbl_project_list.proj_name',
+                'tbl_engineers.engr_name',
+                'tbl_activityReport.ar_refNo',
+                'tbl_activityReport.ar_activity',
+                'tbl_activityReport.ar_resellers',
+                'tbl_activityReport.ar_endUser',
+                'tbl_report_list.report_name',
+                'tbl_activityType_list.type_name',
+                'tbl_activityAcceptance.aa_status',
+                'tbl_activityAcceptance.aa_status',
+                'tbl_activityAcceptance.aa_created_by',
+                'tbl_activityAcceptance.aa_date_created',
+                'tbl_productLine.ProductLine',
+                'tbl_activityAcceptanceApproval.aaa_name'
             )
-            ->orderByRaw('ar_activityDate DESC');
+            ->whereNotNull('tbl_activityAcceptance.aa_activity_report');
 
-
-        if (!empty($startDate) && !empty($endDate)) {
-            $ActCompletionAcceptance = $ActCompletionAcceptance->whereBetween('ar_activityDate', [$startDate, $endDate]);
-        }
-        if (!empty($engineerName)) {
-            $ActCompletionAcceptance = $ActCompletionAcceptance->where('tbl_engineers.engr_name', 'like', '%' . $engineerName . '%');
-        }
-
-        $ActCompletionAcceptance = $ActCompletionAcceptance->get();
-
-        return response()->json($ActCompletionAcceptance);
+    if (!empty($startDate) && !empty($endDate)) {
+        $ActCompletionAcceptance = $ActCompletionAcceptance->whereBetween('tbl_activityReport.ar_activityDate', [$startDate, $endDate]);
     }
+    if (!empty($engineerName)) {
+        $ActCompletionAcceptance = $ActCompletionAcceptance->where('tbl_engineers.engr_name', 'like', '%' . $engineerName . '%');
+    }
+
+    $ActCompletionAcceptance = $ActCompletionAcceptance->get();
+
+    return response()->json($ActCompletionAcceptance);
+}
 
     public function storeModal(Request $request)
     {
