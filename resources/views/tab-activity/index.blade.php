@@ -43,7 +43,7 @@
 
         <div id="loading-progress" class="progress-overlay">
             <div class="spinner-container">
-                <div class="spinner" id="spinner"></div>
+                <div class="spinner-modal" id="spinner"></div>
                 <div class="spinner-text" id="spinner-text">0%</div>
             </div>
         </div>
