@@ -14,27 +14,44 @@ $('#exampleModal').on('hidden.bs.modal', function () {
 });
 
 $('#exampleModal').on('hidden.bs.modal', function () {
-    $('#projtype_button1').prop('disabled', true);
-    $('#myDropdown1').prop('disabled', true);
+    $('#exampleModal').on('hidden.bs.modal', function () {
+        $('#projecttype').hide();
+        $('#projectname').hide();
+    });
+    
 });
+
+//////////////////// Dynamic Program Dropdown /////////////////////////
+$(document).ready(function () {
+    $('#exampleModal').on('shown.bs.modal', function () {
+        const reportValue = document.querySelector('#reportDropdown1').value.replace(/\//g, '_');
+
+        if (reportValue === 'iSupport Services' || reportValue === '2') {
+            console.log("Report Status:",reportValue);
+            $('#projecttype').show();
+            $('#projectname').show();
+        } 
+    });
+});
+
 
 //////////////////////////////////////// Disable Project Name and Project Type ///////////////////////////
 document.getElementById('reportDropdown1').addEventListener('change', function () {
     var reportValue = this.value;
-    var projTypeDropdown = document.getElementById('projtype_button1');
-    var projectNameDropdown = document.getElementById('myDropdown1');
+    // var projTypeDropdown = document.getElementById('projtype_button1');
+    // var projectNameDropdown = document.getElementById('myDropdown1');
 
 
     // Check if the selected report is 'iSupport Services'
     if (reportValue === 'iSupport Services' || reportValue === '2') {
-        // Enable the other two buttons
-        projTypeDropdown.disabled = false;
-        projectNameDropdown.disabled = false;
-
+        console.log("Report Status:",reportValue);
+        $('#projecttype').show();
+        $('#projectname').show();
     } else {
         // Disable the other two buttons
-        projTypeDropdown.disabled = true;
-        projectNameDropdown.disabled = true;
+        $('#projecttype').hide();
+        $('#projectname').hide();
+
         $("#projtype_button1").val("");
         $('#myDropdown1').empty();
     }
