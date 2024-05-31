@@ -107,7 +107,7 @@
 
                                 <div class="col-md-4 d-flex align-items-center gap-2">
                                     <label for="date" class="form-label">Date Created:</label>
-                                    <input type="text" class="form-control" id="date" required>
+                                    <input type="date" class="form-control" id="date" required>
                                 </div>
 
                                 <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
@@ -136,7 +136,7 @@
 
                                 <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                                     <label for="activity_date" class="form-label">Activity Date:</label>
-                                    <input type="text" class="form-control" id="activity_date" placeholder=""
+                                    <input type="date" class="form-control" id="activity_date" placeholder=""
                                         value="" required>
                                 </div>
 
@@ -154,8 +154,8 @@
 
                                 <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                                     <label for="engineer" class="form-label">Engineers:</label>
-                                    <input type="text" class="form-control" id="engineer" placeholder=""
-                                        value="" required>
+                                    <select class="form-control" id="engineer" name="engineer[]"
+                                    multiple="multiple" required></select>
                                 </div>
 
                                 <div class="col-md-8 d-flex align-items-center gap-2  mt-2">
@@ -218,10 +218,11 @@
 
             </div>
 
-                    <div class="modal-footer">
+                    <div class="d-flex justify-content-center gap-2 mt-2 custom-position">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-primary">Edit</button>
-                        <button type="button" class="btn btn-success">Save changes</button>
+                        <button type="button" id = "EditButton" class="btn btn-primary">Edit</button>
+                        <button type="button" id = "SaveChanges" class="btn btn-success">Save Changes</button>
+                        <button type="button" id = "Cancel" class="btn btn-danger">Cancel</button>
                     </div>
 
                 </div>
@@ -245,4 +246,5 @@
 
     <!-- Include your script.js file -->
     <script src="{{ asset('assets/tab-activity/act-com-accept-script.js') }}"></script>
+    <script src="{{ asset('assets/tab-activity/act-com-accept-modal.js') }}"></script>
 @endsection
