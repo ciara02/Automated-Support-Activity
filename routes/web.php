@@ -84,8 +84,11 @@ Route::get('/tab-activity/index/getFile', [ActivityController::class, 'getFile']
 Route::post('/tab-activity/index/getImage', [EditandCloneController::class, 'GetImage']);
 Route::post('/tab-activity/index/editImage', [EditandCloneController::class, 'editImage']);
 
-// Send Email
+// Send Email Activity Report
 Route::post('/EmailTemplate/Act-Report-Email-Forward/send', [EmailSendingController::class, 'ForwardtoEmail'])->name('forward.email');
+
+// Send Email Activity Completion Acceptance
+Route::post('/EmailTemplate/Act-Report-Email-Forward/sendtoclient', [EmailSendingController::class, 'SendtoClient'])->name('sendtoclient.email');
 
 // ACTIVITY COMPLETION ACCEPTANCE
 Route::get('/tab-activity/act-completion-accept', [ActivityController::class, 'ActCompletionAcceptanceIndex'])->name('tab-activity-completion-acceptance.index');

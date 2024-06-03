@@ -13,10 +13,10 @@ $(document).ready(function () {
      function toggleButtons(editMode) {
         if (editMode) {
             // Show save and cancel buttons
-            $('#SaveChanges, #Cancel').show();
+            $('#SaveChanges, #Cancel, #SendtoClient').show();
             $('#EditButton').hide();
         } else {
-            $('#SaveChanges, #Cancel').hide();
+            $('#SaveChanges, #Cancel, #SendtoClient').hide();
             $('#EditButton').show();
         }
     }
@@ -213,17 +213,6 @@ function validateFormData() {
 
         requiredFields.push(
             { element: $('#refno'), name: 'Reference Number' },
-            { element: $('#date'), name: 'Date Created' },
-            { element: $('#created_by'), name: 'Created By' },
-            { element: $('#Proj_Name'), name: 'Project Name' },
-            { element: $('#reseller'), name: 'Reseller' },
-            { element: $('#reseller_contact'), name: 'Reseller Contact' },
-            { element: $('#activity_date'), name: 'Activity Date' },
-            { element: $('#end_user'), name: 'End User' },
-            { element: $('#EU_Contact'), name: 'End User Contact' },
-            { element: $('#engineer'), name: 'Engineers' },
-            { element: $('#activity_details'), name: 'Activity Details' },
-            { element: $('#Act_Done'), name: 'Activity Done' },
 
             { element: $('#company_name'), name: 'Company Name' },
             { element: $('#approver_name'), name: 'Approver Name' },
@@ -271,3 +260,75 @@ function validateFormData() {
 
     return true;
 }
+
+$(document).ready(function () {
+    $("#SendtoClient").off("click").on("click", function () {
+
+        $("#loading-overlay").show();
+        
+        function validateEmail(email) {
+            var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function getValidEmails(input) {
+            return input.split(',')
+                        .map(email => email.trim())
+                        .filter(email => email !== '' && validateEmail(email));
+        }
+
+
+        var Project_Name = $('#Proj_Name').val();
+        var Reseller = $('#reseller').val();
+        var Reseller_Contact = $('#reseller_contact').val();
+        var ActivityDate = $('#activity_date').val();
+        var EndUser = $('#end_user').val();
+        var EndUser_Contact = $('#EU_Contact').val();
+        var Activity_Details = $('#activity_details').val();
+
+        var EngineerName = $('#engineer option:selected')
+        .map(function () {
+            return $(this).text().trim();
+        })
+        .get()
+        .join(', ');
+
+        
+        var ActivityDone = $('#Act_Done').val();
+
+
+        var ApproverEmail = getValidEmails($('#email_add').val());
+        var ApproverName = $('#approver_name').val();
+
+   
+        // Storing data in sessionStorage
+        var CompletionAcceptanceDataStore = {
+            Project_Name,Reseller,Reseller_Contact,ActivityDate,EndUser,EndUser_Contact,Activity_Details,EngineerName,ActivityDone,ApproverEmail,ApproverName
+        };
+
+        $.ajax({
+            type: 'POST',
+            url: '/EmailTemplate/Act-Report-Email-Forward/sendtoclient',
+            data: {
+                CompletionData: JSON.stringify(CompletionAcceptanceDataStore),
+                _token: $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function (response) {
+                if (response.success) {
+                    alert('Email sent successfully.');
+                    $("#loading-overlay").hide();
+                } else {
+                    console.log('Server response error:', response);
+                    alert('Failed to send email.');
+                    $("#loading-overlay").hide();
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                alert('An error occurred.');
+                console.error('AJAX error:', textStatus, errorThrown);
+                console.log('Response text:', jqXHR.responseText);
+                $("#loading-overlay").hide();
+            }
+        });
+    });
+});

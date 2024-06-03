@@ -346,3 +346,7 @@ table.table-for-print {
     white-space: normal;
     overflow: visible;
 }
+
+.error {
+    border: 2px solid red !important;
+  }

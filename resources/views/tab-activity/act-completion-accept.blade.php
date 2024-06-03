@@ -17,8 +17,14 @@ use Carbon\Carbon;
 
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/Modal/modal.css') }}" rel="stylesheet">
 
     <div class="allbody">
+
+        <div id="loading-overlay" style="display:none;">
+            <div class="spinner"></div>
+        </div>
+
         <div class="row d-flex flex-row justify-content-center align-items-center">
 
             <p class="title">ACTIVITY COMPLETION ACCEPTANCE</p>
@@ -244,6 +250,7 @@ use Carbon\Carbon;
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                         <button type="button" id = "EditButton" class="btn btn-primary">Edit</button>
                         <button type="button" id = "SaveChanges" class="btn btn-success">Save Changes</button>
+                        <button type="button" id = "SendtoClient" class="btn btn-success">Send to Client</button>
                         <button type="button" id = "Cancel" class="btn btn-danger">Cancel</button>
                     </div>
 
