@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Activity_Competion_Acceptance;
 use App\Models\tbl_actionPlan;
 use App\Models\tbl_digiKnow_flyer;
 use Illuminate\Http\Request;
@@ -17,7 +18,6 @@ use App\Models\tbl_activityType_list;
 use App\Models\tbl_copyTo;
 use App\Models\tbl_participants;
 use App\Models\tbl_productLine;
-
 use App\Models\tbl_program_list;
 use App\Models\tbl_project_list;
 use Carbon\Carbon;
@@ -231,7 +231,8 @@ class ActivityController extends Controller
 
     public function ActCompletionAcceptanceIndex()
     {
-        return view('tab-activity.act-completion-accept');
+        $results = Activity_Competion_Acceptance::getLimitedCompletionAcceptanceReport();
+        return view('tab-activity.act-completion-accept', ['results' => $results]);
     }
 
     public function getSearch(Request $request)
@@ -656,53 +657,17 @@ class ActivityController extends Controller
 }
 
 
-    public function searchActCompletionAcceptanceReport(Request $request)
-    {
-        $startDate = $request->input('startDate');
-        $endDate = $request->input('endDate');
-        $engineerName = $request->input('engineerName');
+public function searchActCompletionAcceptanceReport(Request $request)
+{
+    $startDate = $request->input('startDate');
+    $endDate = $request->input('endDate');
+    $engineerName = $request->input('engineerName');
 
+    $results = Activity_Competion_Acceptance::searchCompletionAcceptanceReport($startDate, $endDate, $engineerName);
 
-        $ActCompletionAcceptance = tbl_activityReport::leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
-            ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
-            ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
-            ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
-            ->leftjoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
-            ->leftjoin('tbl_activityAcceptance', 'tbl_activityReport.ar_id', '=', 'tbl_activityAcceptance.aa_activity_report')
-            ->leftjoin('tbl_activityAcceptanceApproval', 'tbl_activityAcceptance.aa_id', '=', 'tbl_activityAcceptanceApproval.aaa_activityAcceptance')
-            ->select(
-                'ar_activityDate',
-                'engr_name',
-                'ar_refNo',
-                'ar_activity',
-                'ar_resellers',
-                'ar_endUser',
-                'report_name',
-                'type_name',
-                'ProductLine',
-                'aa_status',
-                'aa_created_by',
-                'proj_name',
-                'rs_contact',
-                'eu_contact',
-                'aa_date_created',
-                'ar_activityDone',
-                'aaa_name',
-            )
-            ->orderByRaw('ar_activityDate DESC');
+    return response()->json($results);
+}
 
-
-        if (!empty($startDate) && !empty($endDate)) {
-            $ActCompletionAcceptance = $ActCompletionAcceptance->whereBetween('ar_activityDate', [$startDate, $endDate]);
-        }
-        if (!empty($engineerName)) {
-            $ActCompletionAcceptance = $ActCompletionAcceptance->where('tbl_engineers.engr_name', 'like', '%' . $engineerName . '%');
-        }
-
-        $ActCompletionAcceptance = $ActCompletionAcceptance->get();
-
-        return response()->json($ActCompletionAcceptance);
-    }
 
     public function storeModal(Request $request)
     {
