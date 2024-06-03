@@ -5,6 +5,10 @@ $(document).ready(function () {
         $('.modal-body input, .modal-body textarea, .modal-body select').prop('disabled', disabled);
     }
 
+    function toggleApproversInputs(disabled) {
+        $('#MultiParticipant input').prop('disabled', disabled);
+    }
+
      // Function to toggle visibility of buttons
      function toggleButtons(editMode) {
         if (editMode) {
@@ -27,8 +31,9 @@ $(document).ready(function () {
     // Edit button click event
     $('#EditButton').click(function () {
 
-        toggleInputs(false); // Enable inputs
+        toggleInputs(true); // Enable inputs
         toggleButtons(true);
+        toggleApproversInputs(false);
     });
 
     // Cancel button click event
