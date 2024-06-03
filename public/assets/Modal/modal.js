@@ -14,27 +14,48 @@ $('#exampleModal').on('hidden.bs.modal', function () {
 });
 
 $('#exampleModal').on('hidden.bs.modal', function () {
-    $('#projtype_button1').prop('disabled', true);
-    $('#myDropdown1').prop('disabled', true);
+    $('#exampleModal').on('hidden.bs.modal', function () {
+        $('#projecttype').hide();
+        $('#projectname').hide();
+    });
+    
 });
+
+//////////////////// Dynamic Program Dropdown /////////////////////////
+$(document).ready(function () {
+    $('#exampleModal').on('shown.bs.modal', function () {
+        const reportValue = document.querySelector('#reportDropdown1').value.replace(/\//g, '_');
+
+        if (reportValue === 'iSupport Services' || reportValue === '2') {
+            console.log("Report Status:",reportValue);
+            $('#projecttype').show();
+            $('#projectname').show();
+
+            $('#projtype_button1').prop('disabled', true);
+            $('#myDropdown1').prop('disabled', true);
+    
+        } 
+    });
+});
+
 
 //////////////////////////////////////// Disable Project Name and Project Type ///////////////////////////
 document.getElementById('reportDropdown1').addEventListener('change', function () {
     var reportValue = this.value;
-    var projTypeDropdown = document.getElementById('projtype_button1');
-    var projectNameDropdown = document.getElementById('myDropdown1');
+    // var projTypeDropdown = document.getElementById('projtype_button1');
+    // var projectNameDropdown = document.getElementById('myDropdown1');
 
 
     // Check if the selected report is 'iSupport Services'
     if (reportValue === 'iSupport Services' || reportValue === '2') {
-        // Enable the other two buttons
-        projTypeDropdown.disabled = false;
-        projectNameDropdown.disabled = false;
-
+        console.log("Report Status:",reportValue);
+        $('#projecttype').show();
+        $('#projectname').show();
     } else {
         // Disable the other two buttons
-        projTypeDropdown.disabled = true;
-        projectNameDropdown.disabled = true;
+        $('#projecttype').hide();
+        $('#projectname').hide();
+
         $("#projtype_button1").val("");
         $('#myDropdown1').empty();
     }
@@ -86,10 +107,7 @@ $(document).ready(function () {
                 }
             });
 
-        } else {
-            // If no project type selected, disable and empty the second dropdown
-            $('#myDropdown1').prop('disabled', true).empty();
-        }
+        } 
     });
 });
 
@@ -252,10 +270,10 @@ $(document).ready(function () {
             // Show save and cancel buttons
             $('#saveButton, #cancelButton').show();
             // Hide forward and clone buttons
-            $('#forwardButton, #cloneButton, #editbutton, #saveCloneButton').hide();
+            $('#forwardButton2, #cloneButton, #editbutton, #saveCloneButton').hide();
         } else {
             // Show forward and clone buttons
-            $('#forwardButton, #cloneButton, #editbutton').show();
+            $('#forwardButton2, #cloneButton, #editbutton').show();
             // Hide save and cancel buttons
             $('#saveButton, #cancelButton, #saveCloneButton').hide();
         }
@@ -263,7 +281,7 @@ $(document).ready(function () {
 
     function cloneButton(cloneMode) {
         if (cloneMode) {
-            $('#forwardButton, #cloneButton, #editbutton, #saveButton ').hide();
+            $('#forwardButton2, #cloneButton, #editbutton, #saveButton ').hide();
             // Show save Clone Button
             $('#saveCloneButton, #cancelButton').show();
         }
@@ -289,7 +307,21 @@ $(document).ready(function () {
         $('#reportDropdown1').prop('disabled', false);
         $('#statusDropdown1').prop('disabled', false);
 
+        $('#projtype_button1').prop('disabled', false);
+        $('#myDropdown1').prop('disabled', false);
+
     });
+
+      // Edit button click event
+      $('#forwardButton2').click(function () {
+
+        // Toggle the disabled attribute of input fields
+        toggleInputs(false); // Enable inputs
+        // toggleButtons(true); // Show save and cancel buttons
+
+    });
+
+    
 
 
     // Edit button click event
@@ -302,6 +334,9 @@ $(document).ready(function () {
         //Enable the report name and report status dropdown
         $('#reportDropdown1').prop('disabled', false);
         $('#statusDropdown1').prop('disabled', false);
+
+        $('#projtype_button1').prop('disabled', false);
+        $('#myDropdown1').prop('disabled', false);
 
         $.ajaxSetup({
             headers: {
@@ -327,11 +362,7 @@ $(document).ready(function () {
 
     });
 
-    // // Save button click event
-    // $('#saveButton').click(function () {
-    //     toggleInputs(true); // Disable inputs
-    //     toggleButtons(false); // Show forward and clone buttons
-    // });
+
 
     // Cancel button click event
     $('#cancelButton').click(function () {
@@ -342,6 +373,7 @@ $(document).ready(function () {
         //Enable the report name and report status dropdown
         $('#reportDropdown1').prop('disabled', true);
         $('#statusDropdown1').prop('disabled', true);
+
         $('#projtype_button1').prop('disabled', true);
         $('#myDropdown1').prop('disabled', true);
 
@@ -373,6 +405,7 @@ $(document).ready(function () {
 
             ///////////////////// 2nd phase Activity Details //////////////////////////
             var act_details = $('#Activity_details').val();
+            console.log("aCTIVITY: ", act_details );
             var act_details_req = $('#act_details_requester').val();
             var product_engr = $('#engineers_modal option:selected')
                 .map(function () {
@@ -608,6 +641,7 @@ $(document).ready(function () {
 
         ///////////////////// 2nd phase Activity Details //////////////////////////
         var act_details = $('#Activity_details').val();
+        console.log("aCTIVITY: ", act_details );
         var act_details_req = $('#act_details_requester').val();
         var product_engr = $('#engineers_modal option:selected')
             .map(function () {
@@ -697,12 +731,6 @@ $(document).ready(function () {
                 ActionPlanRecommendation.push({ plantarget: plantarget, details: details, planowner: planowner });
             }
         });
-
-        console.log("Data:", ActionPlanRecommendation);
-
-        console.log("Time Reported:", Time_reported1);
-        console.log("Time Expected:", Time_expected1);
-        console.log("Time Exited:", Time_exited1);
 
 
         $.ajaxSetup({
@@ -898,7 +926,7 @@ function validateFormData() {
             { element: $('#end_user_loc'), name: 'End User Location' },
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
-            { element: $('#program'), name: 'Program' },
+            // { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#time_expected1'), name: 'Time Expected From Client' },
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
@@ -934,7 +962,7 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            { element: $('#program'), name: 'Program' },
+            // { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#time_expected1'), name: 'Time Expected From Client' },
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
@@ -961,11 +989,11 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            { element: $('#program'), name: 'Program' },
+            // { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            { element: $('#time_expected1'), name: 'Time Expected From Client' },
-            { element: $('#time_reported1'), name: 'Time Reported From Client' },
-            { element: $('#time_exited1'), name: 'Time Exited From Client' },
+            // { element: $('#time_expected1'), name: 'Time Expected From Client' },
+            // { element: $('#time_reported1'), name: 'Time Reported From Client' },
+            // { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
             { element: $('#sendcopyto'), name: 'Send Copy To' }
@@ -992,7 +1020,7 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            { element: $('#program'), name: 'Program' },
+            // { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#time_expected1'), name: 'Time Expected From Client' },
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
@@ -1023,7 +1051,7 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            { element: $('#program'), name: 'Program' },
+            // { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#time_expected1'), name: 'Time Expected From Client' },
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
@@ -1045,7 +1073,7 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            { element: $('#program'), name: 'Program' },
+            // { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#time_expected1'), name: 'Time Expected From Client' },
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
@@ -1063,7 +1091,7 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            { element: $('#program'), name: 'Program' },
+            // { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#time_expected1'), name: 'Time Expected From Client' },
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
@@ -1085,11 +1113,8 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            { element: $('#program'), name: 'Program' },
+            // { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            { element: $('#time_expected1'), name: 'Time Expected From Client' },
-            { element: $('#time_reported1'), name: 'Time Reported From Client' },
-            { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
             { element: $('#sendcopyto'), name: 'Send Copy To' }
@@ -1144,6 +1169,9 @@ function validateFormData() {
 
     return true;
 }
+
+
+
 
 
 

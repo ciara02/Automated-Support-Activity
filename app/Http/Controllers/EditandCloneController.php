@@ -563,10 +563,17 @@ class EditandCloneController extends Controller
             $activityReport->ar_project = $project->id; // Use the ID of tbl_project_list
 
             ///////////// Activity Details /////////
-            $activityReport->ar_activity = $activity_detailsClone;
+
+            if (!empty($ActivityDetailsActivityClone)) {
+                $activityReport->ar_activity = $ActivityDetailsActivityClone;
+            } elseif (!empty($activity_detailsClone)) {
+                $activityReport->ar_activity = $activity_detailsClone;
+            } else {
+                $activityReport->ar_activity = null;
+            }
             $activityReport->ar_requester = $act_details_requesterClone;
             $activityReport->ar_date_filed = $DatefiledClone;
-            $activityReport->ar_activity = $ActivityDetailsActivityClone;
+
             $activityReport->ar_date_needed = $DateNeededClone;
             $activityReport->ar_instruction = $SpecialInstructionClone;
 
@@ -739,7 +746,7 @@ class EditandCloneController extends Controller
         $imageModel = tbl_attachments::where('att_ar_id', $ar_id)->first();
 
         if (!$imageModel) {
-     
+
             Log::info("Existing Record not found, Save file Instead");
 
             // Generate a unique filename
@@ -759,7 +766,6 @@ class EditandCloneController extends Controller
 
             // Return success message
             return response()->json(['message' => 'File Data saved successfully'], 200);
-            
         }
 
         // Check if a file has been uploaded
@@ -798,6 +804,4 @@ class EditandCloneController extends Controller
             return response()->json(['error' => 'Error while uploading file'], 400);
         }
     }
-
-   
 }

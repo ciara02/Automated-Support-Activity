@@ -15,6 +15,8 @@
 <!-- Include DataTables Buttons CSS -->
 <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.7.1/css/buttons.dataTables.min.css">
 
+<meta name="csrf-token" content="{{ csrf_token() }}">
+
 
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
@@ -39,10 +41,14 @@
         <div id="loading-overlay" style="display:none;">
             <div class="spinner"></div>
         </div>
-       
 
+        <div id="loading-progress" class="progress-overlay">
+            <div class="spinner-container">
+                <div class="spinner-modal" id="spinner"></div>
+                <div class="spinner-text" id="spinner-text">0%</div>
+            </div>
+        </div>
        
-        
             <div class="row d-flex flex-row justify-content-center align-items-center">
 
                 <p class="title">ACTIVITY REPORTS</p>
@@ -153,6 +159,10 @@
 
     <script src="{{ asset('assets/tab-activity/act-report-quickadd.js') }}"></script>
     <script src="{{ asset('assets/Modal/modal2.js') }}"></script>
+
+
+        <!-- Send Form -->
+    <script src="{{ asset('assets/template/forward.js') }}"></script>
     
 <!-- Include DataTables Buttons Extension JavaScript -->
 <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>

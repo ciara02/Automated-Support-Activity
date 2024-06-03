@@ -105,13 +105,29 @@ $(document).ready(function () {
     // Initialize the DataTable
     $('#datatable1').DataTable();
 
+    function showProgressSpinner() {
+        $('#loading-progress').show();
+        $('#spinner-text').text('0%');
+    }
+
+    // Update the progress spinner
+    function updateProgressSpinner(percent) {
+        var wholePercent = Math.floor(percent); // Convert to whole number
+        $('#spinner-text').text(wholePercent + '%');
+    }
+
+    // Hide the progress spinner
+    function hideProgressSpinner() {
+        $('#loading-progress').hide();
+    }
+
+
     // Row click event
     $('#datatable1 tbody').on('click', 'tr', function () {
+        showProgressSpinner();
         var category = $(this).find('td').eq(5).text();
         var status = $(this).find('td').eq(11).text();
         var referenceNumber = $(this).find('td').eq(1).text();
-
-
 
         var date = $(this).find('td').eq(0).text();
         var act_details = $(this).find('td').eq(8).text();
@@ -141,6 +157,20 @@ $(document).ready(function () {
         setTimeExited(this);
         setActivityType(this);
 
+        var ajaxRequests = [];
+        var totalRequests = 7; // Total number of AJAX requests
+        var completedRequests = 0;
+
+        // Function to update the progress
+        function trackProgress() {
+            completedRequests++;
+            var percentComplete = (completedRequests / totalRequests) * 100;
+            updateProgressSpinner(percentComplete);
+            if (completedRequests === totalRequests) {
+                hideProgressSpinner();
+                $('#exampleModal').modal('show'); // Show the modal after all requests are complete
+            }
+        }
         //////////////////////////////////// Get Project Name and Type ////////////////////////
         $.ajaxSetup({
             headers: {
@@ -149,7 +179,7 @@ $(document).ready(function () {
         });
 
         // Get Project Name and Project Type
-        $.ajax({
+        ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getProjName',  // update this URL as per your route
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -168,11 +198,12 @@ $(document).ready(function () {
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
-            }
-        });
+            },
+            complete: trackProgress
+        }));
 
         // Send Get Contract Details
-        $.ajax({
+        ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getContractDetails',  // update this URL as per your route
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -201,10 +232,12 @@ $(document).ready(function () {
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
-            }
-        });
+            },
+            complete: trackProgress
+        }));
+
         /////////////////////////////// Get Product Engineer ////////////////////////  
-        $.ajax({
+        ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getProdEngr',
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -228,11 +261,12 @@ $(document).ready(function () {
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
-            }
-        });
+            },
+            complete: trackProgress
+        }));
 
         //////////////////////// Get Program /////////////////////////////////////////
-         $.ajax({
+        ajaxRequests.push($.ajax({
             url: '/tab-activity/index/GetProgramActReport',
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -243,25 +277,26 @@ $(document).ready(function () {
                 programdropdown.empty(); // Clear existing options
 
                 if (response) {
-                // Parse JSON response
-                var Program = response.split(','); // Assuming product lines are comma-separated
+                    // Parse JSON response
+                    var Program = response.split(','); // Assuming product lines are comma-separated
 
-                Program.forEach(function (program) {
-                    // Append each product line as an option to the dropdown
-                    programdropdown.append(new Option(program, program, true, true));
-                });
-            }
+                    Program.forEach(function (program) {
+                        // Append each product line as an option to the dropdown
+                        programdropdown.append(new Option(program, program, true, true));
+                    });
+                }
 
                 programdropdown.trigger('change'); // Update the Select2 dropdown
             },
-                
+
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
-            }
-        });
+            },
+            complete: trackProgress
+        }));
 
         /////////////////////////////// Get Copy To Engineer ////////////////////////  
-        $.ajax({
+        ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getCopyToEngr',
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -286,11 +321,13 @@ $(document).ready(function () {
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
-            }
-        });
+            },
+            complete: trackProgress
+        }));
+
 
         /////////////////////////////// Get Product Line ////////////////////////  
-        $.ajax({
+        ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getProdline',
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -301,23 +338,23 @@ $(document).ready(function () {
                 productlineDropdown.empty(); // Clear existing options
 
                 if (response) {
-                // Parse JSON response
-                var productlines = response.split(','); // Assuming product lines are comma-separated
+                    // Parse JSON response
+                    var productlines = response.split(','); // Assuming product lines are comma-separated
 
-                productlines.forEach(function (productline) {
-                    // Append each product line as an option to the dropdown
-                    productlineDropdown.append(new Option(productline, productline, true, true));
-                });
-            }
+                    productlines.forEach(function (productline) {
+                        // Append each product line as an option to the dropdown
+                        productlineDropdown.append(new Option(productline, productline, true, true));
+                    });
+                }
 
                 productlineDropdown.trigger('change'); // Update the Select2 dropdown
-            }
-        });
+            },
+            complete: trackProgress
+        }));
 
 
         ///////////////////////////////////  Action Plan / Recommendation Modal  //////////////////////////////////////////////////////
-
-        $.ajax({
+        ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getContractDetails_actionplan',  // 
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -413,10 +450,11 @@ $(document).ready(function () {
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
-            }
-        });
+            },
+            complete: trackProgress
+        }));
         ///////////////////////////////////  Participant/Position Modal  //////////////////////////////////////////////////////
-        $.ajax({
+        ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getSummaryReport',
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -497,11 +535,11 @@ $(document).ready(function () {
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
-            }
-        });
-
+            },
+            complete: trackProgress
+        }));
         //////////////////////////////////////////////////  Activity Report Get Time Expected //////////////////////////////////////////////////////
-        $.ajax({
+        ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getSummaryReport_time',
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -524,35 +562,42 @@ $(document).ready(function () {
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
-            }
-        });
+            },
+            complete: trackProgress
+        }));
 
-        
-                $.ajax({
-                    url: '/tab-activity/index/getFile',
-                    type: 'GET',
-                    data: { refNo: referenceNumber },
-                    success: function (response) {
-                        console.log('Response from server: ', response);
-                        if (response.retrieve_file) {
-                            let filePath = 'uploads/' + response.retrieve_file; // Adjust the path as needed
-                            console.log(filePath);
-                            $('#fileDisplay').html(`
+
+        ajaxRequests.push($.ajax({
+            url: '/tab-activity/index/getFile',
+            type: 'GET',
+            data: { refNo: referenceNumber },
+            success: function (response) {
+                console.log('Response from server: ', response);
+                if (response.retrieve_file) {
+                    let filePath = 'uploads/' + response.retrieve_file; // Adjust the path as needed
+                    console.log(filePath);
+                    $('#fileDisplay').html(`
                                 <a href="${filePath}" target="_blank">${response.retrieve_file}</a>
                             `);
-                        } else {
-                            $('#fileDisplay').html('<p>No file found.</p>');
-                        }
-                    },
-                    error: function (xhr, status, error) {
-                        console.error('AJAX error:', status, error);
-                    }
-                });
+                } else {
+                    $('#fileDisplay').html('<p>No file found.</p>');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('AJAX error:', status, error);
+            },
+            complete: trackProgress
+        }));
 
-        $('#exampleModal').modal('show');
+        // // $('#exampleModal').modal('show');
+        //    $.when.apply($, ajaxRequests).done(function() {
+        //     $("#loading-overlay").hide();
+        //     $('#exampleModal').modal('show');
+
     });
-
 });
+
+
 
 ////////////////////////// Clone Participants and Position //////////////////////////////////
 
@@ -624,6 +669,10 @@ document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('.modal-body .card').forEach(card => card.style.display = 'none');
         attachmentSection.style.display = 'none';
 
+        $('#time_expected1').prop('disabled', false);
+        $('#time_reported1').prop('disabled', false);
+        $('#time_exited1').prop('disabled', false);
+
         // Show the required cards if conditions are met
         ///////////////////////////// Support Request //////////////////////////
         if (category === 'Support Request' && status === 'Pending') {
@@ -686,6 +735,11 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('quick_addActivity1').style.display = '';
             document.getElementById('Act_summary_report').style.display = '';
             attachmentSection.style.display = '';
+
+            $('#time_expected1').prop('disabled', true);
+            $('#time_reported1').prop('disabled', true);
+            $('#time_exited1').prop('disabled', true);
+           
         }
     }
     // Function to handle change event on dropdowns
@@ -707,7 +761,6 @@ document.addEventListener('DOMContentLoaded', function () {
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         const category = $('#report_category .report').text().replace(/\//g, '_');
-        console.log(category);
         $('#Activity_Type').select2({
             width: '60%',
             dropdownParent: $('#exampleModal .modal-content'),
@@ -726,43 +779,15 @@ $(document).ready(function () {
                 }
             }
         });
+        // Add the onchange event listener
+        // $('#Activity_Type').on('change', function () {
+        //     var selectedValue = $(this).val();
+        //     console.log('Report:', category);
+        //     console.log('Activity Type:', selectedValue);
+        // });
     });
 });
 
-// ////////////////// Dynamic Program Dropdown /////////////////////////
-$(document).ready(function () {
-    $('#exampleModal').on('shown.bs.modal', function () {
-        const category = $('#report_category .report').text().replace(/\//g, '_').trim(); // Ensure category is properly trimmed
-
-        console.log(category);
-        // Ensure category is not empty
-        $('#program').select2({
-            width: '60%',
-            dropdownParent: $('#exampleModal .modal-content'),
-            ajax: {
-                url: `/getProgram/${encodeURIComponent(category)}`,
-                dataType: 'json',
-                processResults: function (data) {
-                    return {
-                        results: $.map(data, function (program) {
-                            return {
-                                id: program,
-                                text: program
-                            };
-                        })
-                    };
-                }
-            },
-            success: function (data) {
-                console.log("Success:", data); // Log successful response
-            },
-            error: function (xhr, status, error) {
-                console.error("Error:", status, error); // Log AJAX error
-            }
-        });
-
-    });
-});
 
 ////////// Dynamic Productline Dropdown /////////////////////////
 
@@ -841,18 +866,222 @@ $(document).ready(function () {
     }
 });
 
+///////////////////////////////////////////////////////// Dynamic Activity Type / Program  Dropdown and Show Hide Form ///////////////////////////
 
+$(document).ready(function () {
+    $('#exampleModal').on('shown.bs.modal', function () {
+        // Function to handle form display based on selected values
+        function handleFormDisplay(category, selectedValue, source) {
+            // Hide all form elements initially
+         
 
+            if (source === 'activity_type') {
+                   $('#othersDigiKnow, #otherInternalProject, #otherAttendance, #otherMemo, #otherFeedback, #otherTrainToRetain, #skillsTech, #TechAndSkillsDevt, #POC').hide();
+                if (category === 'Client Calls' && selectedValue === 'POC (Proof of Concept)') {
+                    document.getElementById('POC').style.display = '';
+                }
+    
+                if (category === 'Skills Development' && (selectedValue === 'Technical Certification' || selectedValue === 'Sales Certification')) {
+                    document.getElementById('skillsTech').style.display = '';
+                }
+    
+                if (category === 'Skills Development' && selectedValue === 'Technology or Product Skills Devt') {
+                    document.getElementById('TechAndSkillsDevt').style.display = '';
+                }
+    
+                if (category === 'Skills Development' && (selectedValue === 'Vendor Training' || selectedValue === 'Bootcamp Attended' || selectedValue === 'TCT (Technology Cross Training)-Attended')) {
+                    document.getElementById('SkillsDevOthers').style.display = '';
+                }
+    
+                if (category === 'Others' && selectedValue === 'DIGIKnow') {
+                    document.getElementById('othersDigiKnow').style.display = '';
+                }
+                if (category === 'Others' && selectedValue === 'Internal Project') {
+                    document.getElementById('otherInternalProject').style.display = '';
+                }
+                if (category === 'Others' && selectedValue === 'Perfect Attendance under Merit') {
+                    document.getElementById('otherAttendance').style.display = '';
+                }
+                if (category === 'Others' && selectedValue === 'Memo from HR under Demerit') {
+                    document.getElementById('otherMemo').style.display = '';
+                }
+                if (category === 'Others' && selectedValue === 'Feedback On Engineer') {
+                    document.getElementById('otherFeedback').style.display = '';
+                }
+                if (category === 'Others' && selectedValue === 'Train To Retain (T2R)') {
+                    document.getElementById('otherTrainToRetain').style.display = '';
+                }
+            }
 
+            if (source === 'program') {
+                if (category === 'Partner Enablement_Recruitment' && selectedValue === 'sTraCert') {
+                    document.getElementById('sTracert').style.display = '';
+                } else if (category === 'Internal Enablement' && selectedValue === 'PKOC / MSLC') {
+                    document.getElementById('sTracert').style.display = '';
+                } else {
+                    $('#sTracert').hide();
+                }
+            }
+    }
 
+        // Add the onchange event listener for #Activity_Type
+        $('#Activity_Type').on('change', function () {
+            var category = document.querySelector('#reportDropdown1').value.replace(/\//g, '_');
+            var selectedValue = $(this).val();
+            handleFormDisplay(category, selectedValue, 'activity_type');
+        });
 
+        // Add the onchange event listener for #program
+        $('#program').on('change', function () {
+            var category = document.querySelector('#reportDropdown1').value.replace(/\//g, '_');
+            var selectedValue = $(this).val();
+            handleFormDisplay(category, selectedValue, 'program');
+        });
 
+        // Set up event listener for reportDropdown1 change
+        $('#reportDropdown1').on('change', function () {
+            const category = document.querySelector('#reportDropdown1').value.replace(/\//g, '_');
 
+            // Clear the #Activity_Type and #program dropdowns
+            $('#Activity_Type').val(null).empty();
+            $('#program').val(null).empty();
 
+            // Initialize select2 for #Activity_Type
+            $('#Activity_Type').select2({
+                width: '60%',
+                dropdownParent: $('#exampleModal .modal-content'),
+                ajax: {
+                    url: `/getActivityTypes/${encodeURIComponent(category)}`,
+                    dataType: 'json',
+                    processResults: function (data) {
+                        return {
+                            results: $.map(data, function (activityType) {
+                                return {
+                                    id: activityType,
+                                    text: activityType
+                                };
+                            })
+                        };
+                    }
+                }
+            });
 
+            // Initialize select2 for #program
+            $('#program').select2({
+                width: '60%',
+                dropdownParent: $('#exampleModal .modal-content'),
+                ajax: {
+                    url: `/getProgram/${encodeURIComponent(category)}`,
+                    dataType: 'json',
+                    processResults: function (data) {
+                        return {
+                            results: $.map(data, function (program) {
+                                return {
+                                    id: program,
+                                    text: program
+                                };
+                            })
+                        };
+                    }
+                },
+                success: function (data) {
+                    console.log("Success:", data); // Log successful response
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error:", status, error); // Log AJAX error
+                }
+            });
+        });
 
+        var existingCategory = $('#reportDropdown1').val().replace(/\//g, '_');
+        var existingActivityType = $('#Activity_Type').val();
+        var existingProgram = $('#program').val();
 
+        if (existingCategory) {
+            var hasHandled = false;
 
+            if (existingActivityType) {
+                var matchActivityTypeCondition = false;
+                // Check if Activity_Type matches the condition
+                if (existingCategory === 'Client Calls' && existingActivityType === 'POC (Proof of Concept)') {
+                    matchActivityTypeCondition = true;
+                }
+                if (existingCategory === 'Skills Development' && 
+                    (existingActivityType === 'Technical Certification' || 
+                     existingActivityType === 'Sales Certification' ||
+                     existingActivityType === 'Technology or Product Skills Devt' ||
+                     existingActivityType === 'Vendor Training' ||
+                     existingActivityType === 'Bootcamp Attended' ||
+                     existingActivityType === 'TCT (Technology Cross Training)-Attended')) {
+                    matchActivityTypeCondition = true;
+                }
+                if (existingCategory === 'Others' && 
+                    (existingActivityType === 'DIGIKnow' || 
+                     existingActivityType === 'Internal Project' ||
+                     existingActivityType === 'Perfect Attendance under Merit' ||
+                     existingActivityType === 'Memo from HR under Demerit' ||
+                     existingActivityType === 'Feedback On Engineer' ||
+                     existingActivityType === 'Train To Retain (T2R)')) {
+                    matchActivityTypeCondition = true;
+                }
 
+                if (matchActivityTypeCondition) {
+                    handleFormDisplay(existingCategory, existingActivityType, 'activity_type');
+                    hasHandled = true;
+                }
+            }
 
+            if (!hasHandled && existingProgram) {
+                var matchProgramCondition = false;
+                // Check if Program matches the condition
+                if (existingCategory === 'Partner Enablement_Recruitment' && existingProgram === 'sTraCert') {
+                    matchProgramCondition = true;
+                }
+                if (existingCategory === 'Internal Enablement' && existingProgram === 'PKOC / MSLC') {
+                    matchProgramCondition = true;
+                }
+
+                if (matchProgramCondition) {
+                    handleFormDisplay(existingCategory, existingProgram, 'program');
+                    hasHandled = true;
+                }
+            }
+        }
+    });
+});
+
+//////////////////// Dynamic Program Dropdown /////////////////////////
+$(document).ready(function () {
+    $('#exampleModal').on('shown.bs.modal', function () {
+        const category = document.querySelector('#reportDropdown1').value.replace(/\//g, '_');
+
+        // console.log(category);
+        // Ensure category is not empty
+        $('#program').select2({
+            width: '60%',
+            dropdownParent: $('#exampleModal .modal-content'),
+            ajax: {
+                url: `/getProgram/${encodeURIComponent(category)}`,
+                dataType: 'json',
+                processResults: function (data) {
+                    return {
+                        results: $.map(data, function (program) {
+                            return {
+                                id: program,
+                                text: program
+                            };
+                        })
+                    };
+                }
+            },
+            success: function (data) {
+                console.log("Success:", data); // Log successful response
+            },
+            error: function (xhr, status, error) {
+                console.error("Error:", status, error); // Log AJAX error
+            }
+        });
+
+    });
+});
 
