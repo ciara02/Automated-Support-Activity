@@ -4,6 +4,13 @@
     <link href="{{ asset('assets/tab-point-system/point_system.css') }}" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
+    <div id="loadingScreen" style="display: none;">
+        <p>Please wait, your request is being processed...</p>
+        <div class="progress" style="width: 80%;">
+          <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 100%;"></div>
+        </div>
+      </div>
+      
     <div class="container" style="margin-top: 5%;">
 
         @if (session()->has('status'))
@@ -19,7 +26,7 @@
                 MERIT AND DEMERIT CREATE NEW FORM
             </div>
 
-            <form method="POST" action="{{ route('tab-point-system.store') }}" required class="custom-style">
+            <form id="create-form" method="POST" action="{{ route('tab-point-system.store') }}" required class="custom-style">
 
                 @csrf
                 <div class="card-body p-4">
@@ -64,7 +71,7 @@
                         </div>
                     </div>
                     <div class="card-body-radio">
-                        <label for="pointSystemradiobutn" class="pointSystemradiobutn col-md-1 ">Severity:</label>
+                        <label id="severityLabel" for="pointSystemradiobutn" class="pointSystemradiobutn col-md-1 ">Severity:</label>
                         <div class="card-body-custom">
                             <div class="card-body-custom2 ">
                                 <div class="form-check">

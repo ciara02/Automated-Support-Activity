@@ -17,6 +17,13 @@
             @endif
         </div>
 
+        <div id="loadingScreen" style="display: none;">
+            <p>Please wait, your request is being processed...</p>
+            <div class="progress" style="width: 80%;">
+              <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 100%;"></div>
+            </div>
+          </div>
+          
         <form id="editform" action="{{ route('tab-point-system.update', ['id' => $record->id]) }}" method="POST">
             @method('PUT')
             @csrf
@@ -75,7 +82,7 @@
                             </div>
                         </div>
                         <div class="card-body-radio">
-                            <label for="pointSystemradiobutn" class="pointSystemradiobutn">Severity:</label>
+                            <label id="severityLabel" for="pointSystemradiobutn" class="pointSystemradiobutn col-md-1">Severity:</label>
                             <div class="card-body-custom">
                                 <div class="card-body-custom2">
                                     <div class="form-check">

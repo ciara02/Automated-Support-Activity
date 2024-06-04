@@ -1,5 +1,26 @@
 ////////////////// Point System /////////////////////////////////////////////////////
+document.addEventListener('DOMContentLoaded', function() {
+    var dropdown = document.getElementById('pointSystemDropdown');
+    var severityLabel = document.getElementById('severityLabel');
 
+    console.log(dropdown.value);
+
+    dropdown.addEventListener('change', function() {
+        var selectedValue = this.value;
+
+        console.log("Selected value: " + selectedValue);
+
+        if (selectedValue === '1') {
+            severityLabel.textContent = 'Merit Type:';
+        } else if (selectedValue === '0') {
+            severityLabel.textContent = 'Demerit Type:';
+        } else {
+            severityLabel.textContent = 'Severity:';
+        }
+
+        console.log("Updated label text: " + severityLabel.textContent);
+    });
+});
 /////////////////////////////////// Data Table ////////////////////
 $(document).ready(function () {
     var table = $('#meritdemeritTable').DataTable({
@@ -188,7 +209,9 @@ $(document).ready(function () {
         }
     });
 });
-
+document.getElementById('create-form').addEventListener('submit', function(event) {
+    document.getElementById('loadingScreen').style.display = 'flex';
+});
 //////////////////////////(/////-ajax success message-/////////////////////////////
 $(document).ready(function () {
     $('#editform').submit(function (e) {
@@ -203,6 +226,9 @@ $(document).ready(function () {
         // Serialize form data
         var formData = $(this).serialize();
 
+        // Show the loading screen
+        $('#loadingScreen').css('display', 'flex');
+
         // Make an Ajax request
         $.ajax({
             type: 'PUT',
@@ -212,6 +238,9 @@ $(document).ready(function () {
             },
             data: formData,
             success: function (response) {
+                // Hide the loading screen
+                $('#loadingScreen').css('display', 'none');
+
                 // Handle the response based on the status and show an alert
                 if (response.status === 'success') {
                     // Create a success alert dynamically
@@ -236,6 +265,9 @@ $(document).ready(function () {
                 }
             },
             error: function (xhr, status, error) {
+                // Hide the loading screen
+                $('#loadingScreen').css('display', 'none');
+
                 // Handle the Ajax error if needed
                 console.error(xhr.responseText);
             }
@@ -250,3 +282,4 @@ document.getElementById('removeButton').addEventListener('click', function () {
     document.getElementById('meritdemeritDropdown').selectedIndex = 0;
     document.getElementById('approvalDropdown').selectedIndex = 0;
 });
+

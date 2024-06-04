@@ -20,6 +20,7 @@
 
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/Modal/modal.css') }}" rel="stylesheet">
 
 
