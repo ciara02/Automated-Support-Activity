@@ -15,6 +15,15 @@
     <link href="{{ asset('assets/tab-point-system/point_system.css') }}" rel="stylesheet">
     <div class="pscontainer p-5">
 
+       <div id="alerts-container">
+        @if (session()->has('status'))
+            <div class="alert alert-success alert-dismissible">
+                {{ session()->get('status') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+    </div>
+
         <p class="title">Merit / Demerit View - All</p>
         <div class="row d-flex flex-row justify-content-center align-items-center">
             <div class="col-2 d-flex p-1 align-items-center">

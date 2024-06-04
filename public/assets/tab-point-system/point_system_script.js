@@ -209,9 +209,7 @@ $(document).ready(function () {
         }
     });
 });
-document.getElementById('create-form').addEventListener('submit', function(event) {
-    document.getElementById('loadingScreen').style.display = 'flex';
-});
+
 //////////////////////////(/////-ajax success message-/////////////////////////////
 $(document).ready(function () {
     $('#editform').submit(function (e) {
@@ -243,21 +241,12 @@ $(document).ready(function () {
 
                 // Handle the response based on the status and show an alert
                 if (response.status === 'success') {
-                    // Create a success alert dynamically
-                    var alertHtml = '<div class="alert alert-success alert-dismissible">';
-                    alertHtml += response.message;
-                    alertHtml += '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
-
-                    // Replace the existing alert in the HTML with the new one
-                    $('#alerts-container').html(alertHtml);
-
-                    // Scroll to the top of the page
-                    $('html, body').animate({ scrollTop: 0 }, 'slow');
-
-                    // Disable form inputs after successful submission
-                    $('#editform :input').attr('disabled', true);
-
-                    // You can redirect or perform additional actions here
+                    if (response.redirect) {
+                        // Redirect to the specified route with the message as a query parameter
+                        window.location.href = response.redirect + '?message=' + encodeURIComponent(response.message);
+                    } else {
+                        // Handle other success scenarios (if needed)
+                    }
                 } else if (response.status === 'info') {
                     alert(response.message);
                 } else if (response.status === 'error') {
@@ -275,6 +264,27 @@ $(document).ready(function () {
     });
 });
 
+// On the redirected page
+$(document).ready(function () {
+    // Parse the query parameters from the URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const message = urlParams.get('message');
+
+    if (message) {
+        // Create a success alert dynamically
+        var alertHtml = '<div class="alert alert-success alert-dismissible">';
+        alertHtml += decodeURIComponent(message);
+        alertHtml += '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
+
+        // Replace the existing alert in the HTML with the new one
+        $('#alerts-container').html(alertHtml);
+    }
+});
+
+
+document.getElementById('create-form').addEventListener('submit', function(event) {
+    document.getElementById('loadingScreen').style.display = 'flex';
+});
 
 
 //////////////////////////////////refresh button////////////////////////////////////
@@ -282,4 +292,3 @@ document.getElementById('removeButton').addEventListener('click', function () {
     document.getElementById('meritdemeritDropdown').selectedIndex = 0;
     document.getElementById('approvalDropdown').selectedIndex = 0;
 });
-

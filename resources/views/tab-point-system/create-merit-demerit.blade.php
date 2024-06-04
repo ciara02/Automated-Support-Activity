@@ -13,13 +13,6 @@
       
     <div class="container" style="margin-top: 5%;">
 
-        @if (session()->has('status'))
-            <div class="alert alert-success alert-dismissible">
-                {{ session()->get('status') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        @endif
-
         <div class="card">
 
             <div class="card-header custom-background">

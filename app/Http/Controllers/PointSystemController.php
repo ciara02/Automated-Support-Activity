@@ -92,9 +92,9 @@ class PointSystemController extends Controller
 
             // Check if the save operation was successful
             if ($tbl_pointSystem) {
-                return redirect()->route('tab-point-system.create-merit-demerit')->with('status', 'You have successfully created a merit and demerit request. Kindly wait for approval. Thank you');
+                return redirect()->route('tab-point-system.index')->with('status', 'You have successfully created a merit and demerit request. Kindly wait for approval. Thank you');
             } else {
-                return redirect()->route('tab-point-system.create-merit-demerit')->with('status', 'Failed to Create Record');
+                return redirect()->route('tab-point-system.index')->with('status', 'Failed to Create Record');
             }
         } catch (\Exception $e) {
             // Handle exceptions, you may want to log or display an error message
@@ -139,10 +139,10 @@ class PointSystemController extends Controller
             if ($changesMade) {
                 // If it's an Ajax request, return a JSON response
                 if ($request->ajax()) {
-                    return response()->json(['status' => 'success', 'message' => 'You have successfully updated a merit and demerit request. Kindly wait for approval. Thank you']);
+                    return response()->json(['status' => 'success', 'redirect' => route('tab-point-system.index'), 'message' => 'You have successfully updated a merit and demerit request. Kindly wait for approval. Thank you']);
                 }
                 // If it's a regular request, redirect back with a session message
-                return redirect()->back()->with('status', 'You have successfully updated a merit and demerit request. Kindly wait for approval. Thank you');
+                return redirect()->route('tab-point-system.index')->with('status', 'You have successfully updated a merit and demerit request. Kindly wait for approval. Thank you');
             }
 
             // If it's an Ajax request and no changes were made, return a JSON response
@@ -151,7 +151,7 @@ class PointSystemController extends Controller
             }
 
             // If it's a regular request and no changes were made, show a Bootstrap alert
-            return redirect()->back()->with('status', 'No changes were made. Request not saved.');
+            return redirect()->route('tab-point-system.index')->with('status', 'No changes were made. Request not saved.');
         } catch (\Exception $e) {
             // Handle exceptions, you may want to log or display an error message
             // If it's an Ajax request, return a JSON response with an error message

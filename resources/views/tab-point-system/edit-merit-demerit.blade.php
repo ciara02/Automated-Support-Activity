@@ -8,14 +8,7 @@
     <link href="{{ asset('assets/tab-point-system/point_system.css') }}" rel="stylesheet">
     <div class="container" style="margin-top: 5%;">
 
-        <div id="alerts-container">
-            @if (session()->has('status'))
-                <div class="alert alert-success alert-dismissible">
-                    {{ session()->get('status') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            @endif
-        </div>
+
 
         <div id="loadingScreen" style="display: none;">
             <p>Please wait, your request is being processed...</p>
