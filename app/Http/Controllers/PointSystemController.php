@@ -14,6 +14,11 @@ use Illuminate\Support\Facades\Session;
 
 use App\Models\tbl_engineers;
 
+use Illuminate\Support\Facades\Auth;
+
+use App\Models\User;
+
+
 class PointSystemController extends Controller
 {
     public function index()
@@ -107,9 +112,25 @@ class PointSystemController extends Controller
 
     public function edit(int $id)
     {
-        $record = tbl_pointSystem::findOrFail($id);
-        return view('tab-point-system.edit-merit-demerit', compact('record'));
+        try {
+            // Get the authenticated user
+            $user = Auth::user();
+    
+            // Define the allowed email addresses
+            $allowedEmails = ['ciara_dymosco@msi-ecs.com.ph', 'another@example.com']; ///add for more
+    
+            // Check if the user's email is allowed to edit
+            $isAllowedToEdit = in_array($user->email, $allowedEmails);
+    
+            $record = tbl_pointSystem::findOrFail($id);
+    
+            return view('tab-point-system.edit-merit-demerit', compact('record', 'isAllowedToEdit'));
+        } catch (\Exception $e) {
+            // Handle exceptions, you may want to log or display an error message
+            dd($e->getMessage());
+        }
     }
+    
 
     public function update(Request $request, int $id)
     {

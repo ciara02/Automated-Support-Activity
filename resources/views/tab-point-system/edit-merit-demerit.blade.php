@@ -154,8 +154,9 @@
                 <a href="{{ route('tab-point-system.index') }}" class="btn btn-danger col-md-1" id="cancel"
                     type="button">Back</a>
 
+                @if($isAllowedToEdit)
                 <button class="btn btn-primary col-md-1" id="edit-merit" type="button">Edit</button>
-
+                @endif
                 <button class="btn btn-success col-md-1" id="save-merit" type="submit" disabled>Save</button>
 
             </div>
