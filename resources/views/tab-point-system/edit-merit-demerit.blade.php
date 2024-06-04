@@ -31,14 +31,14 @@
                         <div class="row">
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="validateAuthour" class="form-label">Author:</label>
-                                <input type="text" class="form-control" id="validateAuthour" name="author"
-                                    value="{{ Auth::user()->name }}" readonly>
+                                <input type="text" class="form-control always-readonly" id="validateAuthour" name="author" readonly
+                                    value="{{ Auth::user()->name }}">
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-4">
                                 <label for="validateCreateddate" class="form-label col-md-4">Created On:</label>
-                                <input type="text" class="form-control" id="validateCreateddate" name="createdDate"
-                                    value="{{ $record->created_date }}" readonly>
+                                <input type="text" class="form-control always-readonly" id="validateCreateddate" name="createdDate" readonly
+                                    value="{{ $record->created_date }}">
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
@@ -140,7 +140,7 @@
                         <div>
                             <div class="col-md-4 d-flex align-items-center gap-2" style="margin-top: 2%;">
                                 <label for="statusvalidation" class="form-label">Status:</label>
-                                <h1 style="font-size: 15px; font-weight: bold;">{{ $record->status }}</h1>
+                                <h1 id="statusValue" style="font-size: 15px; font-weight: bold;">{{ $record->status }}</h1>
                             </div>
                         </div>
 

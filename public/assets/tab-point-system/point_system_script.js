@@ -21,6 +21,24 @@ document.addEventListener('DOMContentLoaded', function() {
         console.log("Updated label text: " + severityLabel.textContent);
     });
 });
+
+document.addEventListener("DOMContentLoaded", function() {
+    // Get the element by its ID
+    var statusElement = document.getElementById("statusValue");
+    
+    // Get the text content of the element
+    var statusValue = statusElement.textContent;
+
+    // Log the status value
+    console.log("Status Value:", statusValue);
+
+    // Check the status value and show/hide elements accordingly
+    if (statusValue.trim() === 'Approved') {
+        $('#edit-merit, #save-merit').hide();
+    } else {
+        $('#edit-merit, #save-merit').show();
+    }
+});
 /////////////////////////////////// Data Table ////////////////////
 $(document).ready(function () {
     var table = $('#meritdemeritTable').DataTable({
@@ -128,10 +146,22 @@ $(document).ready(function () {
 
 ////////////////////////////////////////-disable form-//////////////////////////////////////////////////
 document.addEventListener("DOMContentLoaded", function () {
-    // Disable form elements
+    // Get all form elements
     var formElements = document.querySelectorAll('#editform input, #editform select, #editform textarea');
+
+    // Set input and textarea elements to readonly and disable select and radio
     formElements.forEach(function (element) {
-        element.setAttribute('disabled', true);
+        if (!element.classList.contains('always-readonly')) {
+            if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                if (element.type === 'radio') {
+                    element.setAttribute('disabled', true);
+                } else {
+                    element.setAttribute('readonly', true);
+                }
+            } else if (element.tagName === 'SELECT') {
+                element.setAttribute('disabled', true);
+            }
+        }
     });
 
     // Enable the form on "Edit" button click
@@ -140,14 +170,23 @@ document.addEventListener("DOMContentLoaded", function () {
     if (editMeritButton) {
         editMeritButton.addEventListener('click', function () {
             formElements.forEach(function (element) {
-                element.removeAttribute('disabled');
+                if (!element.classList.contains('always-readonly')) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        if (element.type === 'radio') {
+                            element.removeAttribute('disabled');
+                        } else {
+                            element.removeAttribute('readonly');
+                        }
+                    } else if (element.tagName === 'SELECT') {
+                        element.removeAttribute('disabled');
+                    }
+                }
             });
             document.getElementById('save-merit').removeAttribute('disabled');
             this.setAttribute('disabled', true); // Disable the "Edit" button
         });
     }
 });
-
 //////////////////////////////////////show engineers////////////////////////////////
 $(document).ready(function () {
     $('#engineers').select2({
@@ -278,8 +317,14 @@ $(document).ready(function () {
 
         // Replace the existing alert in the HTML with the new one
         $('#alerts-container').html(alertHtml);
+
+        // Remove the message parameter from the URL
+        urlParams.delete('message');
+        const newUrl = window.location.pathname + '?' + urlParams.toString();
+        window.history.replaceState({}, document.title, newUrl);
     }
 });
+
 
 
 document.getElementById('create-form').addEventListener('submit', function(event) {
