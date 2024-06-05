@@ -1,22 +1,12 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use App\Models\tbl_pointSystem;
-
 use Illuminate\Http\Request;
-
-use Yajra\DataTables\Facades\DataTables;
-
-use Illuminate\Support\Facades\Log;
-
-use Illuminate\Support\Facades\Session;
-
 use App\Models\tbl_engineers;
-
 use Illuminate\Support\Facades\Auth;
-
-use App\Models\User;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\MeritUpdateNotification; // Import your mail class
 
 
 class PointSystemController extends Controller
@@ -113,31 +103,50 @@ class PointSystemController extends Controller
     public function edit(int $id)
     {
         try {
-            // Get the authenticated user
             $user = Auth::user();
-    
-            // Define the allowed email addresses
-            $allowedEmails = ['ciara_dymosco@msi-ecs.com.ph', 'another@example.com']; ///add for more
-    
-            // Check if the user's email is allowed to edit
+            $allowedEmails = ['ciara_dymosco@msi-ecs.com.ph', 'another@example.com'];
             $isAllowedToEdit = in_array($user->email, $allowedEmails);
-    
+
             $record = tbl_pointSystem::findOrFail($id);
-    
-            return view('tab-point-system.edit-merit-demerit', compact('record', 'isAllowedToEdit'));
+            $action = route('tab-point-system.update', ['id' => $record->id]);
+
+            return view('tab-point-system.edit-merit-demerit', compact('record', 'isAllowedToEdit', 'action'));
         } catch (\Exception $e) {
-            // Handle exceptions, you may want to log or display an error message
             dd($e->getMessage());
         }
     }
-    
+
+    public function editForApproval(int $id)
+    {
+        try {
+            $user = Auth::user();
+            $allowedEmails = ['ciara_dymosco@msi-ecs.com.ph', 'another@example.com'];
+            $isAllowedToEdit = in_array($user->email, $allowedEmails);
+
+            $record = tbl_pointSystem::findOrFail($id);
+            $action = route('tab-point-system.update-approval', ['id' => $record->id]);
+
+            return view('tab-point-system.edit-merit-demerit', compact('record', 'isAllowedToEdit', 'action'));
+        } catch (\Exception $e) {
+            dd($e->getMessage());
+        }
+    }
 
     public function update(Request $request, int $id)
+    {
+        return $this->processUpdate($request, $id, false);
+    }
+
+    public function updateForApproval(Request $request, int $id)
+    {
+        return $this->processUpdate($request, $id, true);
+    }
+
+    private function processUpdate(Request $request, int $id, bool $isApproval)
     {
         try {
             $record = tbl_pointSystem::findOrFail($id);
 
-            // Validate the request data
             $request->validate([
                 'type' => 'required|in:0,1',
                 'details' => 'required',
@@ -148,38 +157,35 @@ class PointSystemController extends Controller
                 'createdDate' => 'required',
             ]);
 
-            // Update the specific attributes
             $record->update($request->only([
                 'type', 'details', 'defense', 'amount', 'points', 'author', 'createdDate'
             ]));
 
-            // Check if changes were made
             $changesMade = $record->wasChanged();
 
-            // If changes were made, show a Bootstrap alert
             if ($changesMade) {
-                // If it's an Ajax request, return a JSON response
+                $record = tbl_pointSystem::findOrFail($id);
+                $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
+
+                Mail::to('ciara_dymosco@msi-ecs.com.ph')->send(new MeritUpdateNotification($record, $editUrl));
+
                 if ($request->ajax()) {
                     return response()->json(['status' => 'success', 'redirect' => route('tab-point-system.index'), 'message' => 'You have successfully updated a merit and demerit request. Kindly wait for approval. Thank you']);
                 }
-                // If it's a regular request, redirect back with a session message
+
                 return redirect()->route('tab-point-system.index')->with('status', 'You have successfully updated a merit and demerit request. Kindly wait for approval. Thank you');
             }
 
-            // If it's an Ajax request and no changes were made, return a JSON response
             if ($request->ajax()) {
                 return response()->json(['status' => 'info', 'message' => 'No changes were made. Request not saved.']);
             }
 
-            // If it's a regular request and no changes were made, show a Bootstrap alert
             return redirect()->route('tab-point-system.index')->with('status', 'No changes were made. Request not saved.');
         } catch (\Exception $e) {
-            // Handle exceptions, you may want to log or display an error message
-            // If it's an Ajax request, return a JSON response with an error message
             if ($request->ajax()) {
                 return response()->json(['status' => 'error', 'message' => $e->getMessage()]);
             }
-            // If it's a regular request, you can handle the error as needed (e.g., redirect to an error page)
+
             dd($e->getMessage());
         }
     }

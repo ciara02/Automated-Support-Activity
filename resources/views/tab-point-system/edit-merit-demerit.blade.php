@@ -149,16 +149,17 @@
                 </div>
 
             </div>
+            <!-- Show default buttons -->
             <div class="row mt-3 justify-content-center d-flex gap-5">
-
-                <a href="{{ route('tab-point-system.index') }}" class="btn btn-danger col-md-1" id="cancel"
-                    type="button">Back</a>
-
+                <a href="{{ route('tab-point-system.index') }}" class="btn btn-danger col-md-1" id="cancel" type="button">Back</a>
                 @if($isAllowedToEdit)
-                <button class="btn btn-primary col-md-1" id="edit-merit" type="button">Edit</button>
+                    <button class="btn btn-primary col-md-1" id="edit-merit" type="button">Edit</button>
                 @endif
                 <button class="btn btn-success col-md-1" id="save-merit" type="submit" disabled>Save</button>
-
+                @if(Route::currentRouteName() == 'tab-point-system.edit-approval')
+                <button class="btn btn-success col-md-1" id="approve-merit" type="button">Approve</button>
+                <button class="btn btn-danger col-md-1" id="disapprove-merit" type="button">Disapprove</button>
+                  @endif
             </div>
         </form>
 
