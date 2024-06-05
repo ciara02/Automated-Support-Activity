@@ -33,7 +33,7 @@ class MeritUpdateNotification extends Mailable
      */
     public function build()
     {
-        return $this->subject('Merit and Demerit Request Updated')
+        return $this->subject('ASA Merit and Demerit Request Updated')
                     ->view('EmailTemplate.Merit-Demerit-Email');
     }
 }

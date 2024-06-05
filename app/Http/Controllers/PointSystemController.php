@@ -153,7 +153,7 @@ class PointSystemController extends Controller
 
         // Perform other necessary actions...
 
-        return redirect()->route('tab-point-system.update-approval')->with('status', 'The record has been approved.');
+        return redirect()->route('tab-point-system.edit-approval', ['id' => $id])->with('status', 'The record has been approved.');
     } catch (\Exception $e) {
         // Log the error
         Log::error('Error approving record: ' . $e->getMessage());
@@ -173,7 +173,7 @@ public function disapprove(Request $request, int $id)
 
         // Perform other necessary actions...
 
-        return redirect()->route('tab-point-system.update-approval')->with('status', 'The record has been disapproved.');
+        return redirect()->route('tab-point-system.edit-approval', ['id' => $id])->with('status', 'The record has been disapproved.');
     } catch (\Exception $e) {
         // Log the error
         Log::error('Error disapproving record: ' . $e->getMessage());
@@ -241,4 +241,26 @@ public function disapprove(Request $request, int $id)
 
         return response()->json(['data' => $engineers]);
     }   
+
+    public function severityUpdate(Request $request, $id)
+    {
+        try {
+            $record = tbl_pointSystem::findOrFail($id);
+    
+            $request->validate([
+                'points' => 'required',
+            ]);
+    
+            // Update only the points field
+            $record->update([
+                'points' => $request->input('points'),
+            ]);
+    
+            return redirect()->route('tab-point-system.edit-approval', ['id' => $id])->with('status', 'Points updated successfully.');
+        } catch (\Exception $e) {
+            return redirect()->route('tab-point-system.edit-approval', ['id' => $id])->with('error', 'Error updating points: ' . $e->getMessage());
+        }
+    }
+    
+
 }

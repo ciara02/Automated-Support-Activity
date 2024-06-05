@@ -108,6 +108,7 @@ Route::put('/tab-point-system/edit-merit-demerit-approval/edit/{id}', [PointSyst
 Route::get('/tab-point-system/print-merit-demerit/', [PointSystemController::class, 'meritdemeritPrint']);
 Route::post('/tab-point-system/approve/{id}', [PointSystemController::class, 'approve'])->name('tab-point-system.approve');
 Route::post('/tab-point-system/disapprove/{id}', [PointSystemController::class, 'disapprove'])->name('tab-point-system.disapprove');
+Route::put('/tab-point-system/levelUpdate/{id}', [PointSystemController::class, 'severityUpdate'])->name('tab-point-system.updateLevel');
 
 
 // ISUPPORT SERVICES
