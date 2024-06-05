@@ -6,6 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\EmailSender;
 use App\Mail\SendtoClient;
+use App\Models\tbl_activityAcceptanceApproval;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Log;
 use App\Mail\EmailSenderDummy;
 
 class EmailSendingController extends Controller
@@ -54,7 +57,7 @@ class EmailSendingController extends Controller
     }
 
 
-    public function SendtoClient(Request $request)
+public function SendtoClient(Request $request)
 {
     try {
         // Decode the JSON data
@@ -66,7 +69,7 @@ class EmailSendingController extends Controller
         }
 
         // Validate the email addresses
-        $emailsTo = array_filter($Act_CompletionData['ApproverEmail'], function($email) {
+        $emailsTo = array_filter((array)$Act_CompletionData['ApproverEmail'], function($email) {
             return filter_var($email, FILTER_VALIDATE_EMAIL);
         });
 
@@ -75,8 +78,31 @@ class EmailSendingController extends Controller
             throw new \Exception('No valid email addresses found.');
         }
 
+         $emailsAsString = implode(',', $emailsTo);
+
+        // Generate a random hash
+        $randomHash = Str::random(64);
+
+        // Extract necessary fields from the data
+        // $ApproverEmail = $Act_CompletionData['ApproverEmail'];
+        $ApproverName = $Act_CompletionData['ApproverName'];
+        $CompanyName = $Act_CompletionData['CompanyName'];
+        $Position = $Act_CompletionData['Position'];
+
+        // Save to the database
+        $activityAcceptanceApproval = new tbl_activityAcceptanceApproval();
+        // $activityAcceptanceApproval->aaa_email = $ApproverEmail;
+        $activityAcceptanceApproval-> aaa_activityAcceptance = 20;
+        $activityAcceptanceApproval->aaa_email = $emailsAsString;
+        $activityAcceptanceApproval->aaa_name = $ApproverName;
+        $activityAcceptanceApproval->aaa_company = $CompanyName;
+        $activityAcceptanceApproval->aaa_position = $Position;
+        $activityAcceptanceApproval->aaa_status = "FOR APPROVAL";
+        $activityAcceptanceApproval->aaa_link_hash = $randomHash;
+        $activityAcceptanceApproval->save();
+
         // Create a new email instance
-        $email = new SendtoClient($Act_CompletionData);
+        $email = new SendtoClient($Act_CompletionData, $randomHash);
 
         // Send the email to multiple recipients
         Mail::to($emailsTo)->send($email);
@@ -87,5 +113,29 @@ class EmailSendingController extends Controller
     }
 }
 
+public function approve(Request $request, $hash)
+{
+    // Find the approval record based on aaa_link_hash
+    $approvalRecord = tbl_activityAcceptanceApproval::where('aaa_link_hash', $hash)->first();
+
+    // Check if a record was found
+    if (!$approvalRecord) {
+
+        return response()->json(['message' => 'Approval not found'], 404);
+    }
+
+    // Update the aaa_status to "APPROVED"
+    $approvalRecord->aaa_status = "APPROVED";
+    $approvalRecord->save();
+
+    return response()->json(['message' => 'Activity approved successfully']);
+}
+
 
 }
+
+
+
+
+	
+	

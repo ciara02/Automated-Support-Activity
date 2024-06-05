@@ -84,84 +84,6 @@
 </head>
 
 <body>
-
-    {{-- <div class="row" style="margin: 2% 0% 2% 3%;">
-    </div>
-    <center>
-        <div class="container">
-            <div class="header d-flex justify-content-center align-items-center">
-                <img src="cid:logo-new.png" class="img-responsive" style="height: 75px;">
-            </div>
-
-            <div class="main">
-                <div class="message">
-                    <p>Hi <b><i>{{ $Act_CompletionData['ApproverName'] }}</i></b>,</p>
-                    <p class="body">Good day. Requesting for your approval on activity
-                        <b><i>{{ $Act_CompletionData['Activity_Details'] }}</i></b>
-                        delivered on {{ $Act_CompletionData['ActivityDate'] }} by
-                        <b><i>{{ $Act_CompletionData['EngineerName'] }}</i></b>.
-                        Kindly review activity details below. Thank you.</p>
-                </div>
-
-                <div class="details">
-                    <table>
-                        <tr>
-                            <td class="w-50">
-                                <span class="tlabel">Project :</span>
-                                <span class="tdata"> {{ $Act_CompletionData['Project_Name'] }} </span>
-                            </td>
-                            <td class="w-50">
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td class="w-50">
-                                <span class="tlabel">Reseller :</span>
-                                <span class="tdata"> {{ $Act_CompletionData['Reseller'] }} </span>
-                            </td>
-                            <td class="w-50">
-                                <span class="tlabel">End User :</span>
-                                <span class="tdata"> {{ $Act_CompletionData['EndUser'] }} </span>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td class="w-50">
-                                <span class="tlabel">Reseller Contact :</span>
-                                <span class="tdata"> {{ $Act_CompletionData['Reseller_Contact'] }}</span>
-                            </td>
-                            <td class="w-50">
-                                <span class="tlabel">End User Contact :</span>
-                                <span class="tdata"> {{ $Act_CompletionData['EndUser_Contact'] }} </span>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td class="w-50">
-                                <span class="tlabel">Activity Date :</span>
-                                <span class="tdata"> {{ $Act_CompletionData['ActivityDate'] }} </span>
-                            </td>
-                            <td class="w-50">
-                                <span class="tlabel">Engineers :</span>
-                                <span class="tdata"> {{ $Act_CompletionData['EngineerName'] }} </span>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="w-100" colspan="2">
-                                <div>Activity Done :</div>
-                                <div> {{ $Act_CompletionData['ActivityDone'] }} </div>
-                            </td>
-                        </tr>
-                    </table>
-
-                    
-                </div>
-            </div>
-         
-
-        </div>
-    </center> --}}
-
     <div class="row" style="margin: 2% 0% 2% 3%;"></div>
 <center>
     <div class="container">
@@ -233,7 +155,7 @@
 
         <div style="margin-top: 20px;">
             <button style="background-color: #ec0c00; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-right:1rem; ">Comment</button>
-            <button style="background-color: #096b2b; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">Approve</button>
+            <a href="{{ route('approve', ['hash' => $randomHash]) }}">Approve</a>
         </div>
     </div>
 </center>

@@ -299,11 +299,14 @@ $(document).ready(function () {
 
         var ApproverEmail = getValidEmails($('#email_add').val());
         var ApproverName = $('#approver_name').val();
+        var CompanyName = $('#company_name').val();
+        var Position = $('#position').val();
 
    
+        console.log("Email", ApproverEmail);
         // Storing data in sessionStorage
         var CompletionAcceptanceDataStore = {
-            Project_Name,Reseller,Reseller_Contact,ActivityDate,EndUser,EndUser_Contact,Activity_Details,EngineerName,ActivityDone,ApproverEmail,ApproverName
+            Project_Name,Reseller,Reseller_Contact,ActivityDate,EndUser,EndUser_Contact,Activity_Details,EngineerName,ActivityDone,ApproverEmail,ApproverName,CompanyName,Position
         };
 
         $.ajax({

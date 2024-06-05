@@ -12,10 +12,12 @@ class SendtoClient extends Mailable
     use Queueable, SerializesModels;
 
     public $Act_CompletionData;
+    public $randomHash;
 
-    public function __construct($Act_CompletionData)
+    public function __construct($Act_CompletionData, $randomHash)
     {
         $this->Act_CompletionData = $Act_CompletionData;
+        $this->randomHash = $randomHash;
         $this->subject = "ASA System: VSTECS Phils., Inc. Activity Completion Acceptance";
     }
 
@@ -24,6 +26,7 @@ class SendtoClient extends Mailable
        
         return $this->view('EmailTemplate.Send-to-Client')
         ->with('Act_CompletionData', $this->Act_CompletionData)
+        ->with('randomHash', $this->randomHash)
         ->subject($this->subject);
        
     }
