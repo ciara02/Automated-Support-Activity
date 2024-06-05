@@ -7,6 +7,7 @@ use App\Models\tbl_engineers;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\MeritUpdateNotification; // Import your mail class
+use App\Mail\MeritCreatedNotification; // Import your mail class
 use Illuminate\Support\Facades\Log;
 
 
@@ -83,6 +84,11 @@ class PointSystemController extends Controller
                 $engineer->engr_ar_id = $tbl_pointSystem->id; // Associate with tbl_pointSystem ID
                 $engineer->engr_name = $engineerName;
                 $engineer->save();
+
+
+                $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $tbl_pointSystem->id);
+
+                Mail::to(['ciara_dymosco@msi-ecs.com.ph', 'mak-mak_canta@msi-ecs.com.ph'])->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl));
             }
             // dd($request->all());
 
@@ -207,7 +213,7 @@ public function disapprove(Request $request, int $id)
                 $record = tbl_pointSystem::findOrFail($id);
                 $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
 
-                Mail::to('ciara_dymosco@msi-ecs.com.ph')->send(new MeritUpdateNotification($record, $editUrl));
+                Mail::to(['ciara_dymosco@msi-ecs.com.ph', 'mak-mak_canta@msi-ecs.com.ph'])->send(new MeritUpdateNotification($record, $editUrl));
 
                 if ($request->ajax()) {
                     return response()->json(['status' => 'success', 'redirect' => route('tab-point-system.index'), 'message' => 'You have successfully updated a merit and demerit request. Kindly wait for approval. Thank you']);

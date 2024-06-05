@@ -164,7 +164,7 @@
                 @if($isAllowedToEdit)
                     <button class="btn btn-primary col-md-1" id="edit-merit" type="button">Edit</button>
                 @endif
-                <button class="btn btn-success col-md-1" id="save-merit" type="submit" disabled name="save-all">Save</button>
+                <button class="btn btn-info col-md-2" id="save-merit" type="submit" disabled name="save-all">Save & Notify</button>
                 @endif                              
             </div>
         </form>

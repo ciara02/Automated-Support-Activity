@@ -134,7 +134,7 @@
 
         <a href="{{ route('tab-point-system.index') }}" class="btn btn-danger col-md-1" type="button">Cancel</a>
 
-        <button class="btn btn-success col-md-1" id="saveData"type="submit">Save
+        <button class="btn btn-info col-md-2" id="saveData"type="submit">Save & Notify
         </button>
 
     </div>
