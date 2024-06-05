@@ -59,3 +59,11 @@
 .pscontainer {
     width: 100%;
   }
+
+  /* Add custom CSS to display forms and buttons inline */
+#approve-form,
+#disapprove-form {
+    display: inline;
+    margin-right: 10px; /* Adjust margin as needed */
+    width:auto;
+}

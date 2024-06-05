@@ -7,6 +7,7 @@ use App\Models\tbl_engineers;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\MeritUpdateNotification; // Import your mail class
+use Illuminate\Support\Facades\Log;
 
 
 class PointSystemController extends Controller
@@ -142,6 +143,45 @@ class PointSystemController extends Controller
         return $this->processUpdate($request, $id, true);
     }
 
+    public function approve(Request $request, int $id)
+{
+    try {
+        $record = tbl_pointSystem::findOrFail($id);
+
+        // Update status to 'Approved'
+        $record->update(['status' => 'Approved']);
+
+        // Perform other necessary actions...
+
+        return redirect()->route('tab-point-system.update-approval')->with('status', 'The record has been approved.');
+    } catch (\Exception $e) {
+        // Log the error
+        Log::error('Error approving record: ' . $e->getMessage());
+
+        // Handle exceptions
+        return redirect()->back()->with('error', 'An error occurred while approving the record. Please try again.');
+    }
+}
+
+public function disapprove(Request $request, int $id)
+{
+    try {
+        $record = tbl_pointSystem::findOrFail($id);
+
+        // Update status to 'Disapproved'
+        $record->update(['status' => 'Disapproved']);
+
+        // Perform other necessary actions...
+
+        return redirect()->route('tab-point-system.update-approval')->with('status', 'The record has been disapproved.');
+    } catch (\Exception $e) {
+        // Log the error
+        Log::error('Error disapproving record: ' . $e->getMessage());
+
+        // Handle exceptions
+        return redirect()->back()->with('error', 'An error occurred while disapproving the record. Please try again.');
+    }
+}
     private function processUpdate(Request $request, int $id, bool $isApproval)
     {
         try {
@@ -154,7 +194,7 @@ class PointSystemController extends Controller
                 'amount' => 'required',
                 'points' => 'required',
                 'author' => 'required',
-                'createdDate' => 'required',
+                'createdDate' => 'required'
             ]);
 
             $record->update($request->only([
@@ -200,5 +240,5 @@ class PointSystemController extends Controller
             ->pluck('engr_name');
 
         return response()->json(['data' => $engineers]);
-    }
+    }   
 }

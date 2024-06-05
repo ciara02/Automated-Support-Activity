@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     // Check the status value and show/hide elements accordingly
     if (statusValue.trim() === 'Approved') {
-        $('#edit-merit, #save-merit').hide();
+        $('#edit-merit, #save-merit, #approve-merit, #disapprove-merit').hide();
     } else {
         $('#edit-merit, #save-merit').show();
     }
@@ -166,7 +166,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Enable the form on "Edit" button click
     var editMeritButton = document.getElementById('edit-merit');
-
     if (editMeritButton) {
         editMeritButton.addEventListener('click', function () {
             formElements.forEach(function (element) {
@@ -184,6 +183,21 @@ document.addEventListener("DOMContentLoaded", function () {
             });
             document.getElementById('save-merit').removeAttribute('disabled');
             this.setAttribute('disabled', true); // Disable the "Edit" button
+        });
+    }
+
+    var severityMeritButton = document.getElementById('severity-merit');
+    $('#severity-update').hide();
+    if (severityMeritButton) {
+        severityMeritButton.addEventListener('click', function () {
+            formElements.forEach(function (element) {
+                        if (element.type === 'radio') {
+                            element.removeAttribute('disabled');
+                        }
+            });
+            $('#severity-merit').hide();
+            $('#severity-update').show();
+
         });
     }
 });
@@ -336,4 +350,18 @@ document.getElementById('create-form').addEventListener('submit', function(event
 document.getElementById('removeButton').addEventListener('click', function () {
     document.getElementById('meritdemeritDropdown').selectedIndex = 0;
     document.getElementById('approvalDropdown').selectedIndex = 0;
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('approve-merit').addEventListener('click', function(event) {
+        if (!confirm('Are you sure you want to approve this merit?')) {
+            event.preventDefault();
+        }
+    });
+
+    document.getElementById('disapprove-merit').addEventListener('click', function(event) {
+        if (!confirm('Are you sure you want to disapprove this merit?')) {
+            event.preventDefault();
+        }
+    });
 });

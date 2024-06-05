@@ -8,7 +8,14 @@
     <link href="{{ asset('assets/tab-point-system/point_system.css') }}" rel="stylesheet">
     <div class="container" style="margin-top: 5%;">
 
-
+        <div id="alerts-container">
+            @if (session()->has('status'))
+                <div class="alert alert-success alert-dismissible">
+                    {{ session()->get('status') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+        </div>
 
         <div id="loadingScreen" style="display: none;">
             <p>Please wait, your request is being processed...</p>
@@ -151,18 +158,37 @@
             </div>
             <!-- Show default buttons -->
             <div class="row mt-3 justify-content-center d-flex gap-5">
+                @if(Route::currentRouteName() == 'tab-point-system.edit')
                 <a href="{{ route('tab-point-system.index') }}" class="btn btn-danger col-md-1" id="cancel" type="button">Back</a>
                 @if($isAllowedToEdit)
                     <button class="btn btn-primary col-md-1" id="edit-merit" type="button">Edit</button>
                 @endif
                 <button class="btn btn-success col-md-1" id="save-merit" type="submit" disabled>Save</button>
-                @if(Route::currentRouteName() == 'tab-point-system.edit-approval')
-                <button class="btn btn-success col-md-1" id="approve-merit" type="button">Approve</button>
-                <button class="btn btn-danger col-md-1" id="disapprove-merit" type="button">Disapprove</button>
-                  @endif
+                @endif                                   
             </div>
         </form>
 
+        <div class="row d-flex gap-5 justify-content-center">
+            @if(Route::currentRouteName() == 'tab-point-system.edit-approval')
+                @if($isAllowedToEdit)
+                    @if($record->status === 'Approved' || $record->status === 'Disapproved')
+                        <button class="btn btn-success col-md-2" id="severity-merit" type="button">Update Severity Level</button>
+                        <button class="btn btn-success col-md-2" id="severity-update" type="button">Update</button>
+                        <a href="{{ route('tab-point-system.index') }}" class="btn btn-danger col-md-1" id="cancel" type="button">Cancel</a>
+                    @endif
+                @endif    
+                <form action="{{ route('tab-point-system.approve', ['id' => $record->id]) }}" method="POST" class="d-inline" id="approve-form">
+                    @csrf
+                    <button class="btn btn-success" id="approve-merit" type="submit">Approve</button>
+                </form>
+                <form action="{{ route('tab-point-system.disapprove', ['id' => $record->id]) }}" method="POST" class="d-inline" id="disapprove-form">
+                    @csrf
+                    <button class="btn btn-danger " id="disapprove-merit" type="submit">Disapprove</button>
+                </form>
+            @endif
+        </div>        
+        
+        
 
     </div>
     @if ($errors->any())
