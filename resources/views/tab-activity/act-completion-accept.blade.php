@@ -214,7 +214,7 @@ use Carbon\Carbon;
                     Approvers
                 </div>
 
-                <div class="card-body">
+                {{-- <div class="card-body">
                     <div class="row">
 
                         <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
@@ -242,8 +242,40 @@ use Carbon\Carbon;
                         </div>
 
                     </div>
-                </div>
+                </div> --}}
 
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-2 mt-2">
+                            <div class="form-group">
+                                <label for="company_name" class="form-label mb-2">Company Name:</label>
+                                <input type="text" class="form-control" id="company_name" placeholder="" value="" required>
+                            </div>
+                        </div>
+            
+                        <div class="col-md-2 mt-2">
+                            <div class="form-group">
+                                <label for="approver_name" class="form-label mb-2">Approver Name:</label>
+                                <input type="text" class="form-control" id="approver_name" placeholder="" value="" required>
+                            </div>
+                        </div>
+            
+                        <div class="col-md-2 mt-2">
+                            <div class="form-group">
+                                <label for="position" class="form-label mb-2">Position:</label>
+                                <input type="text" class="form-control" id="position" placeholder="" value="" required>
+                            </div>
+                        </div>
+            
+                        <div class="col-md-3 mt-2">
+                            <div class="form-group">
+                                <label for="email_add" class="form-label mb-2">Email:</label>
+                                <input type="text" class="form-control" id="email_add" placeholder="" value="" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
             </div>
 
                     <div class="d-flex justify-content-center gap-2 mt-2 custom-position">

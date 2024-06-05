@@ -17,24 +17,42 @@ $('#exampleModal').on('hidden.bs.modal', function () {
     $('#exampleModal').on('hidden.bs.modal', function () {
         $('#projecttype').hide();
         $('#projectname').hide();
+        $('#completion_acceptance').hide();
     });
-    
+
 });
 
-//////////////////// Dynamic Program Dropdown /////////////////////////
+//////////////////// Check if Report Name is Isupport Upon Opening Modal /////////////////////////
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         const reportValue = document.querySelector('#reportDropdown1').value.replace(/\//g, '_');
 
-        if (reportValue === 'iSupport Services' || reportValue === '2') {
-            console.log("Report Status:",reportValue);
+
+        if ((reportValue === 'iSupport Services' || reportValue === '2')) {
+            console.log("Report Status:", reportValue);
             $('#projecttype').show();
             $('#projectname').show();
+            $('#completion_acceptance').show();
+
 
             $('#projtype_button1').prop('disabled', true);
             $('#myDropdown1').prop('disabled', true);
-    
-        } 
+        }
+
+    });
+});
+
+$(document).ready(function () {
+    $('#exampleModal').on('shown.bs.modal', function () {
+        const statusValue = $('#statusDropdown1').val();
+
+        console.log(statusValue);
+
+        if (statusValue === 'Completed') {
+            $('#completion_acceptance').show();
+        } else {
+            $('#completion_acceptance').hide();
+        }
     });
 });
 
@@ -42,13 +60,10 @@ $(document).ready(function () {
 //////////////////////////////////////// Disable Project Name and Project Type ///////////////////////////
 document.getElementById('reportDropdown1').addEventListener('change', function () {
     var reportValue = this.value;
-    // var projTypeDropdown = document.getElementById('projtype_button1');
-    // var projectNameDropdown = document.getElementById('myDropdown1');
-
 
     // Check if the selected report is 'iSupport Services'
     if (reportValue === 'iSupport Services' || reportValue === '2') {
-        console.log("Report Status:",reportValue);
+        console.log("Report Status:", reportValue);
         $('#projecttype').show();
         $('#projectname').show();
     } else {
@@ -60,6 +75,27 @@ document.getElementById('reportDropdown1').addEventListener('change', function (
         $('#myDropdown1').empty();
     }
 });
+
+// document.getElementById('statusDropdown1').addEventListener('change', function () {
+//     var statusValue = this.value;
+
+//     console.log("Status Status:",statusValue); 
+
+//     // Check if the selected report is 'iSupport Services'
+//     if (statusValue === 'Completed') {
+//         $('#completion_acceptance').show();
+//     } else {
+//         // Disable the other two buttons
+//         $('#completion_acceptance').hide();
+//     }
+// });
+
+
+
+
+
+
+
 
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
@@ -107,7 +143,7 @@ $(document).ready(function () {
                 }
             });
 
-        } 
+        }
     });
 });
 
@@ -299,9 +335,10 @@ $(document).ready(function () {
     // Edit button click event
     $('#editbutton').click(function () {
 
-        // Toggle the disabled attribute of input fields
         toggleInputs(false); // Enable inputs
         toggleButtons(true); // Show save and cancel buttons
+
+        $('#completion_acceptance').hide();
 
         //Enable the report name and report status dropdown
         $('#reportDropdown1').prop('disabled', false);
@@ -312,8 +349,8 @@ $(document).ready(function () {
 
     });
 
-      // Edit button click event
-      $('#forwardButton2').click(function () {
+    // Edit button click event
+    $('#forwardButton2').click(function () {
 
         // Toggle the disabled attribute of input fields
         toggleInputs(false); // Enable inputs
@@ -321,7 +358,17 @@ $(document).ready(function () {
 
     });
 
-    
+
+    // Edit button click event
+    $('#completion_acceptance').click(function () {
+
+        // Toggle the disabled attribute of input fields
+        toggleInputs(false); // Enable inputs
+        // toggleButtons(true); // Show save and cancel buttons
+
+    });
+
+
 
 
     // Edit button click event
@@ -370,6 +417,8 @@ $(document).ready(function () {
         toggleInputs(true); // Disable inputs
         toggleButtons(false); // Show forward and clone buttons
 
+        $('#completion_acceptance').show();
+
         //Enable the report name and report status dropdown
         $('#reportDropdown1').prop('disabled', true);
         $('#statusDropdown1').prop('disabled', true);
@@ -405,7 +454,7 @@ $(document).ready(function () {
 
             ///////////////////// 2nd phase Activity Details //////////////////////////
             var act_details = $('#Activity_details').val();
-            console.log("aCTIVITY: ", act_details );
+            console.log("aCTIVITY: ", act_details);
             var act_details_req = $('#act_details_requester').val();
             var product_engr = $('#engineers_modal option:selected')
                 .map(function () {
@@ -641,7 +690,7 @@ $(document).ready(function () {
 
         ///////////////////// 2nd phase Activity Details //////////////////////////
         var act_details = $('#Activity_details').val();
-        console.log("aCTIVITY: ", act_details );
+        console.log("aCTIVITY: ", act_details);
         var act_details_req = $('#act_details_requester').val();
         var product_engr = $('#engineers_modal option:selected')
             .map(function () {
@@ -1144,12 +1193,12 @@ function validateFormData() {
         }
 
         if ((field.name === 'Reseller Contact' || field.name === 'End User Contact')) {
-            if (!/^\+?\d+$/.test(value)) { 
+            if (!/^\+?\d+$/.test(value)) {
                 alert(field.name + " should contain only numbers or start with a '+' sign.");
                 field.element.addClass('error');
                 return false;
-            } 
-            
+            }
+
             if (!/^\+?\d{0,12}$/.test(value)) { // Check if it has more than 12 digits after optional "+"
                 alert(field.name + " contains too many numbers.");
                 field.element.addClass('error');
