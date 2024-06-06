@@ -80,6 +80,9 @@ Route::get('/tab-activity/index/GetProgramActReport', [ActivityController::class
 // Get File 
 Route::get('/tab-activity/index/getFile', [ActivityController::class, 'getFile']);
 
+Route::get('/tab-activity/index/getOthers', [ActivityController::class, 'getOthers']);
+Route::get('/tab-activity/index/get_skills_dev', [ActivityController::class, 'get_skills_dev']);
+
 // Activity Report Save Image
 Route::post('/tab-activity/index/getImage', [EditandCloneController::class, 'GetImage']);
 Route::post('/tab-activity/index/editImage', [EditandCloneController::class, 'editImage']);

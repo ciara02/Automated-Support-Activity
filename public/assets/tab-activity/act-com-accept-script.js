@@ -3,6 +3,7 @@ $(document).ready(function () {
         responsive: true,
         deferRender: true,
         scrollX: true,
+        order: [[0, 'ASC']],
         scrollCollapse: true,
         fixedColumns: true,
         dom: 'Bfrtip',

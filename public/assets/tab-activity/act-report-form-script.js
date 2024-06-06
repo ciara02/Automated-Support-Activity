@@ -158,7 +158,7 @@ $(document).ready(function () {
         setActivityType(this);
 
         var ajaxRequests = [];
-        var totalRequests = 7; // Total number of AJAX requests
+        var totalRequests = 9; // Total number of AJAX requests
         var completedRequests = 0;
 
         // Function to update the progress
@@ -593,6 +593,120 @@ $(document).ready(function () {
         //    $.when.apply($, ajaxRequests).done(function() {
         //     $("#loading-overlay").hide();
         //     $('#exampleModal').modal('show');
+
+
+        /////////////////////////Get Others/////////////////////////////////////////////////
+        ajaxRequests.push($.ajax({
+            url: '/tab-activity/index/getOthers',
+            type: 'GET',
+            data: { refNo: referenceNumber },
+               success: function (response) {
+                console.log('Response from server: ', response);
+                // Set the Others in the modal
+                // Digiknow
+                if (response.digiknow_flyers) {
+                    let digiknow_file_path = 'uploads/' + response.digiknow_flyers; // Adjust the path as needed
+                    console.log(digiknow_file_path);
+                    $('#modal_digiknowFlyersattachment').html(`
+                                <a href="${digiknow_file_path}" target="_blank">${response.digiknow_flyers}</a>
+                            `);
+                } else {
+                    $('#modal_digiknowFlyersattachment').html('<p>No file found.</p>');
+                }
+                if (response.receipentBP === '1') {
+                    $('#modal_bpDigiCheckbox').prop('checked', true);
+                } else {
+                    $('#modal_bpDigiCheckbox').prop('checked', false);
+                }
+                if (response.recipientEU === '1') {
+                    $('#modal_euDigiCheckbox').prop('checked', true);
+                } else{
+                    $('#modal_euDigiCheckbox').prop('checked', false);
+                }
+
+                // Internal
+                $('#modal_MSIProjName').val(response.msi_proj);
+                $('#modal_CompliancePercentage').val(response.percentage);
+
+                // Attendance
+                $('#modalperfectAttendance').val(response.perfect_att);
+
+                // Memo
+                $('#modal_memoIssued').val(response.memo_issued);
+                $('#modal_memoDetails').val(response.memo_details);
+
+                // Feedback
+                $('#modal_engrFeedbackInput').val(response.engr_feedback);
+                $('#modal_other_rating').val(response.engr_rating);
+
+                //Train To Retain including PKOC /MSCLC , sTracert
+                $('#modal_topicName').val(response.topic);
+                $('#modal_dateStart').val(response.dateStart);
+                $('#modal_dateEnd').val(response.dateEnd);
+
+                // Stracert
+                $('#stra_topicName').val(response.topic);
+                $('#stra_dateStart').val(response.dateStart);
+                $('#stra_dateEnd').val(response.dateEnd);
+
+                ///POC
+                $('#modal_prodModel').val(response.product_model);
+                $('#modal_assetCode').val(response.asset_code);
+                $('#modal_poc_dateStart').val(response.poc_dateStart);
+                $('#modal_poc_dateEnd').val(response.poc_dateEnd);
+            },
+            error: function (xhr, status, error) {
+                console.error('AJAX error:', status, error);
+            },
+            complete: trackProgress
+        }));
+
+        ajaxRequests.push($.ajax({
+            url: '/tab-activity/index/get_skills_dev',
+            type: 'GET',
+            data: { refNo: referenceNumber },
+               success: function (response) {
+                console.log('Response from server1: ', response); 
+
+                // Tech or Prod Skills
+                $('#modal_techprodLearned').val(response.prod_learned);
+
+                // Training Name
+                $('#modal_trainingName').val(response.training_name);
+                $('#modal_location').val(response.training_location);
+                $('#modal_speaker').val(response.training_speaker);
+                if (response.bp_attendees === '1') {
+                    $('#bpCheckbox').prop('checked', true);
+                } else {
+                    $('#bpCheckbox').prop('checked', false);
+                }
+                if (response.eu_attendees === '1') {
+                    $('#euCheckbox').prop('checked', true);
+                } else{
+                    $('#euCheckbox').prop('checked', false);
+                }
+                if (response.msi_attendees === '1') {
+                    $('#MSICheckbox').prop('checked', true);
+                } else{
+                    $('#MSICheckbox').prop('checked', false);
+                }
+
+                // Exam Status
+                $('#modal_title').val(response.exam_title);
+                $('#modal_examCode').val(response.exam_name);
+                $('#modal_takeStatusDropdown').val(response.take_status);
+                $('#modal_scoreDropdown').val(response.exam_score);
+                $('#modal_examTypeDropdown').val(response.exam_type);
+                $('#modal_incentiveStatusDropdown').val(response.exam_incStatus);
+                $('#modal_incentiveDetailsDropdown').val(response.exam_incdetails);
+                $('#modal_amount').val(response.exam_incAmount);
+
+            },
+            error: function (xhr, status, error) {
+                console.error('AJAX error:', status, error);
+            },
+            complete: trackProgress
+        }));
 
     });
 });

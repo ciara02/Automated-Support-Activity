@@ -1,4 +1,13 @@
-  
+$(document).ready(function() {
+  // Log the value of the dropdown when changed
+  $('#takeStatusDropdown').on('change', function() {
+      console.log('Take Status:', $(this).val());
+  });
+
+  $('#scoreDropdown').on('change', function() {
+      console.log('Score:', $(this).val());
+  });
+});
   // Trigger the modal when the button is clicked
 $('#quick_add_activitybtn').on('click', openModal);
    
@@ -715,7 +724,6 @@ $(document).ready(function() {
 });
 
 
-
 document.getElementById('updateForm').addEventListener('submit', function(event) {
   // Prevent the form from submitting
   event.preventDefault();
@@ -901,12 +909,12 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
       var incentiveDetailsDropdown = document.getElementById('incentiveDetailsDropdown');
       var titleInput = document.getElementById('title');
       var amountInput = document.getElementById('amount');
-      var takeStatusValue = document.getElementById('takeStatusDropdown').value;
-      var scoreDropdownValue = document.getElementById('scoreDropdown').value;
+      var takeStatusValue = takeStatusDropdownInput ? takeStatusDropdownInput.value : '';
+      var scoreDropdownValue = scoreDropdownInput ? scoreDropdownInput.value : '';
       var incentiveValue = incentiveDetailsDropdown ? incentiveDetailsDropdown.value : '';
       var amountValue = amountInput ? amountInput.value.trim() : '';
 
-
+   
       if (examCodeInput  && examCodeInput.offsetParent !== null && examCodeInput.value.trim() === '') {
         alert('Please Specify the Exam Code and Name.');
         addIndicator(examCodeInput);
@@ -935,7 +943,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
         if (
           (titleInput && titleInput.offsetParent !== null && titleInput.value.trim() === '') || 
           (takeStatusValue && takeStatusValue.offsetParent !== null && takeStatusValue.value !== '1') || 
-          (scoreDropdownValue && scoreDropdownValue.offsetParent !== null && scoreDropdownValue.value === 'Failed')
+          (scoreDropdownValue && scoreDropdownValue.offsetParent !== null && scoreDropdownValue.value !== 'Passed')
         ) {
           alert('No Incentive for a Failed Exam or Exam with NO title or Exam that is taken more than once');
           addIndicator(incentiveDetailsDropdown);
@@ -961,7 +969,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
       }
     }
     
-    if (activityTypeDropdownValue === 'Technology or Product Skills Devt') {//for Technology or Product Skills Devt
+    else if (activityTypeDropdownValue === 'Technology or Product Skills Devt') {//for Technology or Product Skills Devt
       var techprodLearnedInput = document.getElementById('techprodLearned');
       if (techprodLearnedInput  && techprodLearnedInput.offsetParent !== null && techprodLearnedInput.value.trim() === '') {
         alert('Please specify the Technology or Product learned.');

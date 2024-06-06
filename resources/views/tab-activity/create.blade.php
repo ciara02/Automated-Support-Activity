@@ -512,6 +512,24 @@
                                 <input type="text" class="form-control" id="topicName" name="topicName">
                             </div>
                         </div>
+
+                        <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="input-group mb-2">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">Date Start:</div>
+                                </div>
+                                <input type="date" class="form-control" id="dateStart" name="dateStart">
+                            </div>
+                        </div>
+        
+                        <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="input-group mb-2">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">Date End:</div>
+                                </div>
+                                <input type="date" class="form-control" id="dateEnd" name="dateEnd">
+                            </div>
+                        </div>
                     </div>
 
                     {{-- (POC) Proof Of Concept --}}
@@ -532,27 +550,25 @@
                                     <input type="text" class="form-control" id="assetCode" name="asset_code">
                                 </div>
                             </div>   
-                        </div>
-        
-                    <div id="dateStartEnd">
-                        <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
-                            <div class="input-group mb-2">
-                                <div class="input-group-prepend">
-                                    <div class="input-group-text">Date Start:</div>
+
+                            <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                                <div class="input-group mb-2">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">Date Start:</div>
+                                    </div>
+                                    <input type="date" class="form-control" id="dateStart" name="poc_dateStart">
                                 </div>
-                                <input type="date" class="form-control" id="dateStart" name="dateStart">
                             </div>
-                        </div>
-        
-                        <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
-                            <div class="input-group mb-2">
-                                <div class="input-group-prepend">
-                                    <div class="input-group-text">Date End:</div>
+            
+                            <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                                <div class="input-group mb-2">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">Date End:</div>
+                                    </div>
+                                    <input type="date" class="form-control" id="dateEnd" name="poc_dateEnd">
                                 </div>
-                                <input type="date" class="form-control" id="dateEnd" name="dateEnd">
                             </div>
-                        </div>
-                    </div>                 
+                        </div>           
 
                     <div id="othersDigiKnow">
                         <div class="row align-items-center" id="digiknowFlyersattachment">

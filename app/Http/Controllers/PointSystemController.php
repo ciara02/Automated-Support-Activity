@@ -111,7 +111,7 @@ class PointSystemController extends Controller
     {
         try {
             $user = Auth::user();
-            $allowedEmails = ['ciara_dymosco@msi-ecs.com.ph', 'another@example.com'];
+            $allowedEmails = ['ciara_dymosco@msi-ecs.com.ph', 'GDelCastillo@msi-ecs.com.ph', 'scalimutan@msi-ecs.com.ph', 'JDionisio@msi-ecs.com.ph']; //assistant manager
             $isAllowedToEdit = in_array($user->email, $allowedEmails);
 
             $record = tbl_pointSystem::findOrFail($id);
