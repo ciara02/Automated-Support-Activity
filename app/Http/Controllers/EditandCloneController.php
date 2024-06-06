@@ -126,10 +126,10 @@ class EditandCloneController extends Controller
                 $statusconvert = 2;
                 break;
             case "Activity Report being created":
-                $statusconvert = 3;
+                $statusconvert = 4;
                 break;
             case "Completed":
-                $statusconvert = 4;
+                $statusconvert = 5;
                 break;
             default:
                 // Handle default case
@@ -523,10 +523,10 @@ class EditandCloneController extends Controller
                 $statusconvert = 2;
                 break;
             case "Activity Report being created":
-                $statusconvert = 3;
+                $statusconvert = 4;
                 break;
             case "Completed":
-                $statusconvert = 4;
+                $statusconvert = 5;
                 break;
             default:
                 // Handle default case
@@ -804,4 +804,32 @@ class EditandCloneController extends Controller
             return response()->json(['error' => 'Error while uploading file'], 400);
         }
     }
+
+
+    public function CompletionAcceptance(Request $request)
+    {
+        $refNo = $request->reportnumber;
+
+        $getCompletionAcceptance = tbl_activityReport::getCompletionAcceptance($refNo);
+
+        return response()->json($getCompletionAcceptance);
+    }
+
+    public function GetEngr (Request $request)
+    {
+        $refNo = $request->refNo;
+
+        $getEngr = tbl_activityReport::leftJoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
+            ->select('engr_name')
+            ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+            ->get();
+
+        $engineerNames = $getEngr->pluck('engr_name')->toArray();
+
+
+        $engineerString = implode(',', $engineerNames);
+
+        return response()->json($engineerString);
+    }
+
 }

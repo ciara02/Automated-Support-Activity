@@ -48,6 +48,9 @@ Route::get('/tab-activity/create-activity/getTime_update', [ActivityController::
 Route::get('/tab-activity/index/getProjName', [ActivityController::class, 'getProjName']);
 Route::get('tab-activity/print', [ActivityController::class, 'print']);
 
+Route::get('/tab-activity/index/getCompletionAcceptance', [EditandCloneController::class, 'CompletionAcceptance']);
+Route::get('/tab-activity/index/getEngr', [EditandCloneController::class, 'GetEngr']);
+
 Route::get('/tab-activity/index/getcloneReference', [EditandCloneController::class, 'getReferenceforCloning']);
 Route::post('/tab-activity/index/saveclonedata', [EditandCloneController::class, 'saveCloneModal']);
 Route::post('/tab-activity/index/editModal', [EditandCloneController::class, 'editModal']);

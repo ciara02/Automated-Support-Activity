@@ -545,6 +545,7 @@ $(document).ready(function () {
                 }
             });
 
+            // console.log('Report Status: ', status );
             // Make the first AJAX request
             $.ajax({
                 type: 'POST',
@@ -1223,6 +1224,108 @@ function validateFormData() {
 
 
 
+$(document).ready(function () {
+
+    $("#completion_acceptance").off("click").on("click", function () {
+
+        // var report = $('#reference_no').val();
+        var reportnumber = $('#reference_no .reference_no').text();
+        console.log('Reference No:', reportnumber);
+
+
+        $.ajax({
+            url: '/tab-activity/index/getCompletionAcceptance',
+            type: 'GET',
+            data: {
+                reportnumber: reportnumber
+            },
+            success: function (response) {
+                console.log('Response for server:', response);
+
+
+                // Populate modal fields
+                $('#refno').val(response.ar_refNo).prop('disabled', true);
+                $('#date').val(response.ar_date_filed).prop('disabled', true);
+                $('#created_by').val(response.ar_requester).prop('disabled', true);
+                $('#reseller').val(response.ar_resellers).prop('disabled', true);
+                $('#reseller_contact').val(response.ar_resellers_contact).prop('disabled', true);
+                $('#activity_date').val(response.ar_activityDate).prop('disabled', true);
+                $('#end_user').val(response.ar_endUser).prop('disabled', true);
+                $('#EU_Contact').val(response.ar_endUser_contact).prop('disabled', true);
+                $('#actcompletion_activity').val(response.ar_activity).prop('disabled', true);
+                $('#activity_done').val(response.ar_activityDone).prop('disabled', true);
+                $('#Proj_Name').val(response.proj_name).prop('disabled', true);
+
+                // Show the modal
+                $('#CompletionAcceptanceModal').modal('show');
+            },
+            error: function (xhr) {
+                console.log(xhr.responseText);
+            }
+        });
+
+
+        // Fetch product engineers
+        $.ajax({
+            url: '/tab-activity/index/getEngr',
+            type: 'GET',
+            data: { refNo: reportnumber },
+            success: function (response) {
+                console.log('Response from server Engineer Only: ', response);
+
+                var engineersDropdown = $('#Act_Completion_Engineer').prop('disabled', true);
+                engineersDropdown.empty(); // Clear existing options
+
+                if (response) {
+                    var engineerNames = response.split(','); // Split response by comma
+
+                    engineerNames.forEach(function (engineer) {
+                        engineersDropdown.append(new Option(engineer, engineer, true, true));
+                    });
+                }
+                // Update the Select2 dropdown
+                engineersDropdown.trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error('AJAX error:', status, error);
+            }
+        });
+
+    });
+});
+
+$(document).ready(function () {
+    $('#CompletionAcceptanceModal').on('shown.bs.modal', function () {
+        $('#Act_Completion_Engineer').select2({
+            width: '60%',
+            dropdownParent: $('#CompletionAcceptanceModal .modal-content'),
+            multiple: true,
+            ajax: {
+                url: '/ldap',
+                dataType: 'json',
+                delay: 250,
+                data: function (params) {
+                    return {
+                        search: params.term // send the typed search term to the server
+                    };
+                },
+                processResults: function (data) {
+                    // processing data
+                    return {
+                        results: $.map(data, function (item) {
+                            return {
+                                id: item.engineer,
+                                text: item.engineer
+                            };
+                        }).sort(function (a, b) {
+                            return a.text.localeCompare(b.text);
+                        })
+                    };
+                }
+            }
+        });
+    });
+});
 
 
 

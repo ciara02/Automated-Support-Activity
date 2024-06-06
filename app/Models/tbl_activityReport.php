@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class tbl_activityReport extends Model
 {
@@ -275,4 +276,33 @@ class tbl_activityReport extends Model
         return $this->hasMany(tbl_engineers::class, 'engr_ar_id', 'ar_id');
     }
    
+
+
+
+    public static function getCompletionAcceptance($refNo)
+    {
+        return self::leftjoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
+        ->select(
+                'ar_refNo',
+                'ar_date_filed',
+                'ar_requester',
+                'ar_resellers',
+                'ar_resellers_contact',
+                'ar_activityDate',
+                'ar_endUser',
+                'ar_endUser_contact',
+                'ar_activity',
+                'ar_activityDone',
+                'proj_name'
+            )
+            ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+            ->first();
+
+
+    }
+
 }
+
+
+
+

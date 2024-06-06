@@ -1002,21 +1002,23 @@
                                     value="" required>
                             </div>
 
-                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                <label for="engineer" class="form-label">Engineers:</label>
-                                <select class="form-control" id="engineer" name="engineer[]" multiple="multiple"
-                                    required></select>
+                            <div class="col-md-4 d-flex align-items-center gap-2">
+                                <label for="Act_Completion_Engineer" class="form-label">Engineers:</label>
+                                <select class="form-control" id="Act_Completion_Engineer" name="Act_Completion_Engineer[]"
+                                    multiple="multiple" required></select>
                             </div>
 
+
+
                             <div class="col-md-8 d-flex align-items-center gap-2  mt-2">
-                                <label for="activity_details"> Activity Details:</label>
-                                <textarea class="form-control" id="activity_details" rows="3"></textarea>
+                                <label for="activity_details"> Activity:</label>
+                                <textarea class="form-control" id="actcompletion_activity" rows="3"></textarea>
                             </div>
 
                             
                             <div class="col-md-12 d-flex align-items-center gap-2  mt-2">
                                 <label for="activity_details"> Activity Done:</label>
-                                <textarea class="form-control" id="activity_details" rows="3"></textarea>
+                                <textarea class="form-control" id="activity_done" rows="3"></textarea>
                             </div>
 
                         </div>
@@ -1038,21 +1040,21 @@
                             </div>
                         </div>
             
-                        <div class="col-md-2 mt-2">
+                        <div class="col-md-3 mt-2">
                             <div class="form-group">
                                 <label for="approver_name" class="form-label mb-2">Approver Name:</label>
                                 <input type="text" class="form-control" id="approver_name" placeholder="" value="" required>
                             </div>
                         </div>
-            
-                        <div class="col-md-2 mt-2">
+
+                        <div class="col-md-3 mt-2">
                             <div class="form-group">
                                 <label for="position" class="form-label mb-2">Position:</label>
                                 <input type="text" class="form-control" id="position" placeholder="" value="" required>
                             </div>
                         </div>
             
-                        <div class="col-md-3 mt-2">
+                        <div class="col-md-2 mt-2">
                             <div class="form-group">
                                 <label for="email_add" class="form-label mb-2">Email:</label>
                                 <input type="text" class="form-control" id="email_add" placeholder="" value="" required>
