@@ -19,7 +19,7 @@ $('#exampleModal').on('hidden.bs.modal', function () {
         $('#projectname').hide();
         $('#completion_acceptance').hide();
         $('#SentToClient').prop('disabled', true);
-        
+
     });
 
 });
@@ -308,7 +308,7 @@ $(document).ready(function () {
     // Show modal event
     $('#exampleModal').on('shown.bs.modal', function () {
         // Disable input fields initially
-   
+
         toggleInputs(true);
         // Show forward and clone buttons
         toggleButtons(false);
@@ -321,7 +321,7 @@ $(document).ready(function () {
         toggleButtons(true); // Show save and cancel buttons
 
         $('#completion_acceptance').hide();
-   
+
 
         //Enable the report name and report status dropdown
         $('#reportDropdown1').prop('disabled', false);
@@ -345,9 +345,9 @@ $(document).ready(function () {
     // Edit button click event
     $('#completion_acceptance').click(function () {
 
-   
+
         toggleInputs(false); // Enable inputs
-    
+
 
     });
 
@@ -1356,14 +1356,14 @@ $(document).ready(function () {
         // Set the value of the hidden time input
         $('#time').val(currentTime);
 
-        var Ar_id =($('#ArId').val());
+        var Ar_id = ($('#ArId').val());
 
-        var CreatedBy =($('#created_by').val());
-        var CreatedDate =($('#date').val());
-        var CreatedTime =($('#time').val());
+        var CreatedBy = ($('#created_by').val());
+        var CreatedDate = ($('#date').val());
+        var CreatedTime = ($('#time').val());
         var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
-  
-        var Email =($('#ApproverEmail').val());
+
+        var Email = ($('#ApproverEmail').val());
         var Name = $('#ApproverName').val();
         var ApproverCompanyName = $('#CompanyName').val();
         var ApproverPosition = $('#ApproverPosition').val();
@@ -1380,13 +1380,13 @@ $(document).ready(function () {
         // console.log('Position:',ApproverPosition);
 
         var StoreData = {
-            Ar_id:Ar_id,
+            Ar_id: Ar_id,
             Email: Email,
             Name: Name,
             ApproverCompanyName: ApproverCompanyName,
             ApproverPosition: ApproverPosition,
-            CreatedBy:CreatedBy,
-            CreatedDateTime:CreatedDateTime
+            CreatedBy: CreatedBy,
+            CreatedDateTime: CreatedDateTime
         };
 
         $.ajax({
@@ -1421,6 +1421,100 @@ $(document).ready(function () {
 
 
 
+
+
+$(document).ready(function () {
+    $("#SentToClient").off("click").on("click", function () {
+
+        $("#loading-overlay").show();
+
+        function validateEmail(email) {
+            var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function getValidEmails(input) {
+            return input.split(',')
+                .map(email => email.trim())
+                .filter(email => email !== '' && validateEmail(email));
+        }
+
+        var approval_refno = $('#refno').val();
+
+        var Project_Name = $('#Proj_Name').val();
+        var Reseller = $('#reseller').val();
+        var Reseller_Contact = $('#reseller_contact').val();
+        var ActivityDate = $('#activity_date').val();
+        var EndUser = $('#end_user').val();
+        var EndUser_Contact = $('#EU_Contact').val();
+        var Activity_Details = $('#actcompletion_activity').val();
+
+        var EngineerName = $('#Act_Completion_Engineer option:selected')
+            .map(function () {
+                return $(this).text().trim();
+            })
+            .get()
+            .join(', ');
+
+
+        var ActivityDone = $('#activity_done').val();
+
+
+        var ApproverEmail = getValidEmails($('#ApproverEmail').val());
+        var ApproverName = $('#ApproverName').val();
+        var CompanyName = $('#CompanyName').val();
+        var Position = $('#ApproverPosition').val();
+
+
+        // console.log("Approval Reference Number: ", approval_refno);
+        // console.log("Project Name: ", Project_Name);
+        // console.log("Reseller: ", Reseller);
+        // console.log("Reseller Contact: ", Reseller_Contact);
+        // console.log("Activity Date: ", ActivityDate);
+        // console.log("End User: ", EndUser);
+        // console.log("End User Contact: ", EndUser_Contact);
+        // console.log("Activity Details: ", Activity_Details);
+        // console.log("Engineer Name: ", EngineerName);
+        // console.log("Activity Done: ", ActivityDone);
+        // console.log("Approver Email: ", ApproverEmail);
+        // console.log("Approver Name: ", ApproverName);
+        // console.log("Company Name: ", CompanyName);
+        // console.log("Position: ", Position);
+
+
+
+        // Storing data in sessionStorage
+        var CompletionAcceptanceDataStore = {
+            Project_Name, Reseller, Reseller_Contact, ActivityDate, EndUser, EndUser_Contact, Activity_Details,
+            EngineerName, ActivityDone, ApproverEmail, ApproverName, CompanyName, Position, approval_refno
+        };
+
+        $.ajax({
+            type: 'POST',
+            url: '/EmailTemplate/Act-Report-Email-Forward/sendtoclient',
+            data: {
+                CompletionData: JSON.stringify(CompletionAcceptanceDataStore),
+                _token: $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function (response) {
+                if (response.success) {
+                    alert('Email sent successfully.');
+                    $("#loading-overlay").hide();
+                } else {
+                    console.log('Server response error:', response);
+                    alert('Failed to send email.');
+                    $("#loading-overlay").hide();
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                alert('An error occurred.');
+                console.error('AJAX error:', textStatus, errorThrown);
+                console.log('Response text:', jqXHR.responseText);
+                $("#loading-overlay").hide();
+            }
+        });
+    });
+});
 
 
 
