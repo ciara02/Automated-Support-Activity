@@ -180,8 +180,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         { title: "Status",  data: "aa_status" },
                         { title: "Created By",  data: "aa_created_by" },
                         { title: "Project Name",  data: "proj_name" },
-                        { title: "Reseller Contact",  data: "rs_contact" },
-                        { title: "End User Contact",  data: "eu_contact" },
+                        { title: "Reseller Contact",  data: "ar_resellers_contact" },
+                        { title: "End User Contact",  data: "ar_endUser_contact" },
                         { 
                             title: "Date Created",
                             data: "aa_date_created",
@@ -201,7 +201,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             // Remove <br /> tags from the data
                             return data ? data.replace(/<br\s*\/?>/gi, '') : '';
                         }},
-                        { title: "Approver Name",  data: "aaa_name" }, 
+                    
                     ];
 
                     $('#activity-accept-table').DataTable(

@@ -45,6 +45,8 @@ class Activity_Competion_Acceptance extends Model
                 'tbl_activityReport.ar_id',
                 'tbl_activityReport.ar_activityDate',
                 'tbl_activityReport.ar_activityDone',
+                'tbl_activityReport.ar_resellers_contact',
+                'tbl_activityReport.ar_endUser_contact',
                 'tbl_project_list.rs_contact',
                 'tbl_project_list.eu_contact',
                 'tbl_project_list.proj_name',
@@ -59,7 +61,7 @@ class Activity_Competion_Acceptance extends Model
                 'tbl_activityAcceptance.aa_created_by',
                 'tbl_activityAcceptance.aa_date_created',
                 'tbl_productLine.ProductLine',
-                'tbl_activityAcceptanceApproval.aaa_name'
+                
             )
             ->whereNotNull('tbl_activityAcceptance.aa_activity_report');
     }

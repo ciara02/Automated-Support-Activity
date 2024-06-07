@@ -81,7 +81,7 @@ use Carbon\Carbon;
                         <th>End User Contact</th>
                         <th>Date Created</th>
                         <th>Activity Done</th>
-                        <th>Approver Name</th>
+                      
                     </tr>
                 </thead>
                 <tbody>
@@ -99,11 +99,11 @@ use Carbon\Carbon;
                         <td>{{ $result->aa_status }}</td>
                         <td>{{ $result->aa_created_by }}</td>
                         <td>{{ $result->proj_name }}</td>
-                        <td>{{ $result->rs_contact }}</td>
-                        <td>{{ $result->eu_contact }}</td>
+                        <td>{{ $result->ar_endUser_contact }}</td>
+                        <td>{{ $result->ar_endUser_contact }}</td>
                         <td>{{ Carbon::parse($result->aa_date_created)->format('Y-m-d') }}</td>
                         <td class="truncate">{{ str_replace('<br />', '', $result->ar_activityDone) }}</td>
-                        <td>{{ $result->aaa_name }}</td>
+                  
                     </tr>
                 @endforeach
                 </tbody>
