@@ -953,11 +953,13 @@
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="refno" class="form-label">Reference No:</label>
                                 <input type="text" class="form-control" id="refno" required>
+                                <input type="hidden" id="ArId" name="ArId">
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="date" class="form-label">Date Created:</label>
                                 <input type="date" class="form-control" id="date" required>
+                                <input type="hidden" id="time" name="time">
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
@@ -1004,8 +1006,8 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="Act_Completion_Engineer" class="form-label">Engineers:</label>
-                                <select class="form-control" id="Act_Completion_Engineer" name="Act_Completion_Engineer[]"
-                                    multiple="multiple" required></select>
+                                <select class="form-control" id="Act_Completion_Engineer"
+                                    name="Act_Completion_Engineer[]" multiple="multiple" required></select>
                             </div>
 
 
@@ -1015,7 +1017,7 @@
                                 <textarea class="form-control" id="actcompletion_activity" rows="3"></textarea>
                             </div>
 
-                            
+
                             <div class="col-md-12 d-flex align-items-center gap-2  mt-2">
                                 <label for="activity_details"> Activity Done:</label>
                                 <textarea class="form-control" id="activity_done" rows="3"></textarea>
@@ -1030,48 +1032,49 @@
                 <div class="card-header">
                     Approvers
                 </div>
-            
                 <div class="card-body">
-                    <div class="row">
+                    <div class="row approver-fields">
                         <div class="col-md-2 mt-2">
                             <div class="form-group">
                                 <label for="company_name" class="form-label mb-2">Company Name:</label>
-                                <input type="text" class="form-control" id="company_name" placeholder="" value="" required>
+                                <input type="text" class="form-control" id="CompanyName" name="company_name[]" placeholder="" value="" required>
                             </div>
                         </div>
-            
                         <div class="col-md-3 mt-2">
                             <div class="form-group">
                                 <label for="approver_name" class="form-label mb-2">Approver Name:</label>
-                                <input type="text" class="form-control" id="approver_name" placeholder="" value="" required>
+                                <input type="text" class="form-control" id="ApproverName" name="approver_name[]" placeholder="" value="" required>
                             </div>
                         </div>
-
                         <div class="col-md-3 mt-2">
                             <div class="form-group">
                                 <label for="position" class="form-label mb-2">Position:</label>
-                                <input type="text" class="form-control" id="position" placeholder="" value="" required>
+                                <input type="text" class="form-control" id="ApproverPosition" name="position[]" placeholder="" value="" required>
                             </div>
                         </div>
-            
                         <div class="col-md-2 mt-2">
                             <div class="form-group">
                                 <label for="email_add" class="form-label mb-2">Email:</label>
-                                <input type="text" class="form-control" id="email_add" placeholder="" value="" required>
+                                <input type="text" class="form-control" id="ApproverEmail" name="email_add[]" placeholder="" value="" required>
+                            </div>
+                        </div>
+                        <div class="col-md-2 mt-2 d-flex align-items-end justify-content-start">
+                            <div class="form-group">
+                                <button class="btn btn-success add-approver-field" type="button">Add</button>
+                                <button class="btn btn-danger remove-approver-field" type="button">Remove</button>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             
-
-
-            <div class="modal-footer d-flex justify-content-center gap-2 custom-position">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="button" id="Back" class="btn btn-warning" data-bs-toggle="modal"
+  
+        <div class="modal-footer d-flex justify-content-center gap-2 custom-position">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="button" id="Back" class="btn btn-warning" data-bs-toggle="modal"
                 data-bs-target="#exampleModal">Cancel</button>
-                <button type="button" id = "SaveChanges" class="btn btn-success">Save</button>
-            </div>
+            <button type="button" id = "SaveChanges" class="btn btn-success">Save</button>
         </div>
     </div>
+</div>
 </div>

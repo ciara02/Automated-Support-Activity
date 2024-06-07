@@ -283,6 +283,7 @@ class tbl_activityReport extends Model
     {
         return self::leftjoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
         ->select(
+                'ar_id',
                 'ar_refNo',
                 'ar_date_filed',
                 'ar_requester',

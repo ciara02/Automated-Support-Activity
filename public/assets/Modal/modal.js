@@ -1222,7 +1222,7 @@ function validateFormData() {
 
 
 
-
+//////////////////////////////////////////////// Completion Acceptance Modal and Display //////////////////////////////////////////
 
 $(document).ready(function () {
 
@@ -1244,6 +1244,7 @@ $(document).ready(function () {
 
 
                 // Populate modal fields
+                $('#ArId').val(response.ar_id).prop('disabled', true);
                 $('#refno').val(response.ar_refNo).prop('disabled', true);
                 $('#date').val(response.ar_date_filed).prop('disabled', true);
                 $('#created_by').val(response.ar_requester).prop('disabled', true);
@@ -1327,14 +1328,111 @@ $(document).ready(function () {
     });
 });
 
+/////////////////////////// Approvers Dynamic Cloning Function //////////////////////////////////////////
+
+$(document).ready(function () {
+    // Add new approver field
+    $(".card-body").on("click", ".add-approver-field", function () {
+        var newFields = $(this).closest('.approver-fields').clone();
+
+        // Clear input values in the cloned fields
+        newFields.find('input').val('');
+
+        // Show both "Add" and "Remove" buttons in the new clone
+        newFields.find('.add-approver-field, .remove-approver-field').show();
+
+        // Append the clones to their respective containers
+        $(this).closest('.approver-fields').after(newFields);
+    });
+
+    // Remove approver field
+    $(".card-body").on("click", ".remove-approver-field", function () {
+        $(this).closest('.approver-fields').remove();
+    });
+
+    // Initially hide the "Remove" button in the template
+    $(".approver-fields:first .remove-approver-field").hide();
+});
 
 
 
+//////////////////////////////////////////////// End of  Completion Acceptance Modal and Display //////////////////////////////////////////
 
 
 
+//////////////////////////////////////////////// Saving of Completion Acceptance  //////////////////////////////////////////
+
+$(document).ready(function () {
+
+    $("#SaveChanges").off("click").on("click", function () {
+
+        $("#loading-overlay").show();
+
+        // Capture the current time
+        var currentTime = new Date().toLocaleTimeString('en-GB', { hour12: false });
+        // Set the value of the hidden time input
+        $('#time').val(currentTime);
+
+        var Ar_id =($('#ArId').val());
+
+        var CreatedBy =($('#created_by').val());
+        var CreatedDate =($('#date').val());
+        var CreatedTime =($('#time').val());
+        var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
+  
+        var Email =($('#ApproverEmail').val());
+        var Name = $('#ApproverName').val();
+        var ApproverCompanyName = $('#CompanyName').val();
+        var ApproverPosition = $('#ApproverPosition').val();
 
 
+        // console.log('Ar Id:', Ar_id);
+        // console.log('Created By:',CreatedBy);
+        // console.log('Created Date:',CreatedDate);
+        // console.log('Created Date and Time:', CreatedDateTime);
+
+        // console.log('Approver Email:',Email);
+        // console.log('Approver Name:',Name);
+        // console.log('Company Name:',ApproverCompanyName);
+        // console.log('Position:',ApproverPosition);
+
+        var StoreData = {
+            Ar_id:Ar_id,
+            Email: Email,
+            Name: Name,
+            ApproverCompanyName: ApproverCompanyName,
+            ApproverPosition: ApproverPosition,
+            CreatedBy:CreatedBy,
+            CreatedDateTime:CreatedDateTime
+        };
+
+        $.ajax({
+            type: 'POST',
+            url: '/EmailTemplate/Act-Report-Email-Forward/SendforPendingActivityAcceptance',
+            data: {
+                StoreData: StoreData,
+                _token: $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function (response) {
+                if (response.success) {
+                    alert('Sent for Completion Acceptance');
+                    $("#loading-overlay").hide();
+                } else {
+                    console.log('Server response error:', response);
+                    alert('Sent for Completion Acceptance');
+                    $("#loading-overlay").hide();
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                alert('An error occurred.');
+                console.error('AJAX error:', textStatus, errorThrown);
+                console.log('Response text:', jqXHR.responseText);
+                $("#loading-overlay").hide();
+            }
+        });
+
+    });
+});
 
 
 

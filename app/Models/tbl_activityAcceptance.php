@@ -8,7 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class tbl_activityAcceptance extends Model
 {
     protected $table = 'tbl_activityAcceptance';
+    protected $primaryKey = 'aa_id';
     use HasFactory;
+    public $timestamps = false;
 
     public function Approval()
     {

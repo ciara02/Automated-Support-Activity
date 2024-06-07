@@ -92,6 +92,7 @@ Route::post('/EmailTemplate/Act-Report-Email-Forward/send', [EmailSendingControl
 
 // Send Email Activity Completion Acceptance
 Route::post('/EmailTemplate/Act-Report-Email-Forward/sendtoclient', [EmailSendingController::class, 'SendtoClient'])->name('sendtoclient.email');
+Route::post('/EmailTemplate/Act-Report-Email-Forward/SendforPendingActivityAcceptance', [EmailSendingController::class, 'SendforPendingActivityAcceptance'])->name('SendforApproval.email');
 
 // Route::get('/approve/{hash}', [EmailSendingController::class, 'approve'])->name('approve');
 Route::get('/approve/{hash}', [EmailSendingController::class, 'approve'])->name('approve');
