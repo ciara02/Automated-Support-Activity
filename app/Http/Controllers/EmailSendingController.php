@@ -149,21 +149,33 @@ class EmailSendingController extends Controller
             }
 
             ////////////////// Store Data to tbl_activityAcceptanceApproval ///////////////////////
-            $Email = $StoreData['Email'];
-            $Name = $StoreData['Name'];
-            $ApproverCompanyName = $StoreData['ApproverCompanyName'];
-            $ApproverPosition = $StoreData['ApproverPosition'];
+            $Emails = $StoreData['Email'];
+            $Names = $StoreData['Name'];
+            $ApproverCompanyNames = $StoreData['ApproverCompanyName'];
+            $ApproverPositions = $StoreData['ApproverPosition'];
 
+            // $activityAcceptanceApproval = new tbl_activityAcceptanceApproval();
+
+            // $activityAcceptanceApproval->aaa_activityAcceptance = $aa_id;
+            // $activityAcceptanceApproval->aaa_email = $Email;
+            // $activityAcceptanceApproval->aaa_name = $Name;
+            // $activityAcceptanceApproval->aaa_company = $ApproverCompanyName;
+            // $activityAcceptanceApproval->aaa_position = $ApproverPosition;
+            // $activityAcceptanceApproval->aaa_status = "PENDING";
+
+            // $activityAcceptanceApproval->save();
+
+               // Loop through each approver and save their data
+        foreach ($Emails as $index => $Email) {
             $activityAcceptanceApproval = new tbl_activityAcceptanceApproval();
-
             $activityAcceptanceApproval->aaa_activityAcceptance = $aa_id;
             $activityAcceptanceApproval->aaa_email = $Email;
-            $activityAcceptanceApproval->aaa_name = $Name;
-            $activityAcceptanceApproval->aaa_company = $ApproverCompanyName;
-            $activityAcceptanceApproval->aaa_position = $ApproverPosition;
+            $activityAcceptanceApproval->aaa_name = $Names[$index];
+            $activityAcceptanceApproval->aaa_company = $ApproverCompanyNames[$index];
+            $activityAcceptanceApproval->aaa_position = $ApproverPositions[$index];
             $activityAcceptanceApproval->aaa_status = "PENDING";
-
             $activityAcceptanceApproval->save();
+        }
 
             return response()->json([
                 'success' => true,

@@ -1363,21 +1363,33 @@ $(document).ready(function () {
         var CreatedTime = ($('#time').val());
         var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
 
-        var Email = ($('#ApproverEmail').val());
-        var Name = $('#ApproverName').val();
-        var ApproverCompanyName = $('#CompanyName').val();
-        var ApproverPosition = $('#ApproverPosition').val();
+        // var Email = ($('#ApproverEmail').val());
+        // var Name = $('#ApproverName').val();
+        // var ApproverCompanyName = $('#CompanyName').val();
+        // var ApproverPosition = $('#ApproverPosition').val();
 
+        var Email = $('input[name="email_add[]"]').map(function() {
+            return $(this).val();
+        }).get();
+        var Name = $('input[name="approver_name[]"]').map(function() {
+            return $(this).val();
+        }).get();
+        var ApproverCompanyName = $('input[name="company_name[]"]').map(function() {
+            return $(this).val();
+        }).get();
+        var ApproverPosition = $('input[name="position[]"]').map(function() {
+            return $(this).val();
+        }).get();
 
         // console.log('Ar Id:', Ar_id);
         // console.log('Created By:',CreatedBy);
         // console.log('Created Date:',CreatedDate);
         // console.log('Created Date and Time:', CreatedDateTime);
 
-        // console.log('Approver Email:',Email);
-        // console.log('Approver Name:',Name);
-        // console.log('Company Name:',ApproverCompanyName);
-        // console.log('Position:',ApproverPosition);
+        console.log('Approver Email:',Email);
+        console.log('Approver Name:',Name);
+        console.log('Company Name:',ApproverCompanyName);
+        console.log('Position:',ApproverPosition);
 
         var StoreData = {
             Ar_id: Ar_id,
