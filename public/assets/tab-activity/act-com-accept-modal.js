@@ -190,15 +190,6 @@ $(document).ready(function () {
 });
 
 
-$(document).ready(function () {
-
-    $("#SaveChanges").off("click").on("click", function () {
-        if (validateFormData()) {
-            alert("Data Validation Passed");
-        }
-    });
-});
-
 
 ////////////////////// Validation ////////////////////////////////
 

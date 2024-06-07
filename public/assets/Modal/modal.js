@@ -18,6 +18,8 @@ $('#exampleModal').on('hidden.bs.modal', function () {
         $('#projecttype').hide();
         $('#projectname').hide();
         $('#completion_acceptance').hide();
+        $('#SentToClient').prop('disabled', true);
+        
     });
 
 });
@@ -75,27 +77,6 @@ document.getElementById('reportDropdown1').addEventListener('change', function (
         $('#myDropdown1').empty();
     }
 });
-
-// document.getElementById('statusDropdown1').addEventListener('change', function () {
-//     var statusValue = this.value;
-
-//     console.log("Status Status:",statusValue); 
-
-//     // Check if the selected report is 'iSupport Services'
-//     if (statusValue === 'Completed') {
-//         $('#completion_acceptance').show();
-//     } else {
-//         // Disable the other two buttons
-//         $('#completion_acceptance').hide();
-//     }
-// });
-
-
-
-
-
-
-
 
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
@@ -327,6 +308,7 @@ $(document).ready(function () {
     // Show modal event
     $('#exampleModal').on('shown.bs.modal', function () {
         // Disable input fields initially
+   
         toggleInputs(true);
         // Show forward and clone buttons
         toggleButtons(false);
@@ -339,6 +321,7 @@ $(document).ready(function () {
         toggleButtons(true); // Show save and cancel buttons
 
         $('#completion_acceptance').hide();
+   
 
         //Enable the report name and report status dropdown
         $('#reportDropdown1').prop('disabled', false);
@@ -362,9 +345,9 @@ $(document).ready(function () {
     // Edit button click event
     $('#completion_acceptance').click(function () {
 
-        // Toggle the disabled attribute of input fields
+   
         toggleInputs(false); // Enable inputs
-        // toggleButtons(true); // Show save and cancel buttons
+    
 
     });
 
@@ -1415,11 +1398,13 @@ $(document).ready(function () {
             },
             success: function (response) {
                 if (response.success) {
-                    alert('Sent for Completion Acceptance');
+                    alert('Successfully Created for Completion Acceptance');
+                    $('#SentToClient').prop('disabled', false);
                     $("#loading-overlay").hide();
                 } else {
                     console.log('Server response error:', response);
-                    alert('Sent for Completion Acceptance');
+                    alert('Error when Created for Completion Acceptance');
+                    // $('#SentToClient').hide();
                     $("#loading-overlay").hide();
                 }
             },

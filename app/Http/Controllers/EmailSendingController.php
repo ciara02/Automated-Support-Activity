@@ -59,65 +59,6 @@ class EmailSendingController extends Controller
         }
     }
 
-
-    // public function SendtoClient(Request $request)
-    // {
-    //     try {
-    //         // Decode the JSON data
-    //         $Act_CompletionData = json_decode($request->input('CompletionData'), true);
-
-    //         // Ensure the data is not null and contains the expected keys
-    //         if (is_null($Act_CompletionData) || !isset($Act_CompletionData['ApproverEmail'])) {
-    //             throw new \Exception('Invalid completion data.');
-    //         }
-
-    //         // Validate the email addresses
-    //         $emailsTo = array_filter((array)$Act_CompletionData['ApproverEmail'], function ($email) {
-    //             return filter_var($email, FILTER_VALIDATE_EMAIL);
-    //         });
-
-    //         // Ensure there are valid emails
-    //         if (empty($emailsTo)) {
-    //             throw new \Exception('No valid email addresses found.');
-    //         }
-
-    
-    //         $ApprovalReferenceNumber = $Act_CompletionData['approval_refno'];
-
-    //         $getApprovalId = tbl_activityReport::leftJoin('tbl_activityAcceptance', 'tbl_activityReport.ar_id', '=', 'tbl_activityAcceptance.aa_activity_report')
-    //             ->leftJoin('tbl_activityAcceptanceApproval', 'tbl_activityAcceptance.aa_id', '=', 'tbl_activityAcceptanceApproval.aaa_activityAcceptance')
-    //             ->select('tbl_activityAcceptanceApproval.aaa_activityAcceptance')
-    //             ->where('tbl_activityReport.ar_refNo', '=', $ApprovalReferenceNumber)
-    //             ->first();
-
-        
-    //         if ($getApprovalId) {
-    //             $aaa_activityAcceptance = $getApprovalId->aaa_activityAcceptance;
-    //         } else {
-    //             abort(500, 'Failed to retrieve the aa_activity_report .');
-    //         }
-       
-    //         $activityAcceptanceApproval = tbl_activityAcceptanceApproval::where('aaa_activityAcceptance', $aaa_activityAcceptance)->first();
-    //           // Generate a random hash
-    //           $randomHash = Str::random(64);
-
-
-    //         $activityAcceptanceApproval->aaa_status = "FOR APPROVAL";
-    //         $activityAcceptanceApproval->aaa_link_hash = $randomHash;
-    //         $activityAcceptanceApproval->save();
-
-    //         // Create a new email instance
-    //         $email = new SendtoClient($Act_CompletionData, $randomHash);
-
-    //         // Send the email to multiple recipients
-    //         Mail::to($emailsTo)->send($email);
-
-    //         return response()->json(['success' => true]);
-    //     } catch (\Exception $e) {
-    //         return response()->json(['success' => false, 'error' => $e->getMessage()]);
-    //     }
-    // }
-
     public function SendtoClient(Request $request)
 {
     try {
