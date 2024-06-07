@@ -277,6 +277,7 @@ $(document).ready(function () {
                         .filter(email => email !== '' && validateEmail(email));
         }
 
+        var approval_refno = $('#refno').val();
 
         var Project_Name = $('#Proj_Name').val();
         var Reseller = $('#reseller').val();
@@ -304,9 +305,12 @@ $(document).ready(function () {
 
    
         console.log("Email", ApproverEmail);
+
+        console.log("RefNo:", approval_refno);
         // Storing data in sessionStorage
         var CompletionAcceptanceDataStore = {
-            Project_Name,Reseller,Reseller_Contact,ActivityDate,EndUser,EndUser_Contact,Activity_Details,EngineerName,ActivityDone,ApproverEmail,ApproverName,CompanyName,Position
+            Project_Name,Reseller,Reseller_Contact,ActivityDate,EndUser,EndUser_Contact,Activity_Details,
+            EngineerName,ActivityDone,ApproverEmail,ApproverName,CompanyName,Position,approval_refno
         };
 
         $.ajax({
