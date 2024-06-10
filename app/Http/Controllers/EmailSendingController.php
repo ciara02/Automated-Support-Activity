@@ -96,25 +96,32 @@ class EmailSendingController extends Controller
             abort(500, 'Failed to retrieve the aa_activity_report .');
         }
 
-        $activityAcceptanceApproval = tbl_activityAcceptanceApproval::where('aaa_activityAcceptance', $aaa_activityAcceptance)->first();
-        
-        if (!$activityAcceptanceApproval) {
-            abort(500, 'Failed to retrieve the activity acceptance approval.');
-        }
-
-        // Generate a random hash
         $randomHash = (string) Str::random(64); // Cast as string
 
-        $activityAcceptanceApproval->aaa_status = "FOR APPROVAL";
-        $activityAcceptanceApproval->aaa_link_hash = $randomHash;
-        $activityAcceptanceApproval->save();
 
-        // Create a new email instance
-        $email = new SendtoClient($Act_CompletionData, $randomHash);
+foreach ($emailsTo as $index => $email) {
 
-        // Send the email to multiple recipients
-        Mail::to($emailsTo)->send($email);
+     // Retrieve or create a new instance for each approver
+     $activityAcceptanceApproval = tbl_activityAcceptanceApproval::firstOrNew(
+        ['aaa_activityAcceptance' => $aaa_activityAcceptance, 'aaa_email' => $email]
+    );
+    $activityAcceptanceApproval->aaa_status = "FOR APPROVAL";
+    $activityAcceptanceApproval->aaa_link_hash = $randomHash;
+    $activityAcceptanceApproval->save();
 
+
+    $individualData = $Act_CompletionData;
+    $individualData['ApproverName'] = $Act_CompletionData['ApproverName'][$index];
+    $individualData['ApproverEmail'] = $email;
+    $individualData['CompanyName'] = $Act_CompletionData['CompanyName'][$index];
+    $individualData['Position'] = $Act_CompletionData['Position'][$index];
+
+    // Create a new email instance
+    $emailInstance = new SendtoClient($individualData, $randomHash);
+
+    // Send the email to the current approver
+    Mail::to($email)->send($emailInstance);
+}
         return response()->json(['success' => true]);
     } catch (\Exception $e) {
         return response()->json(['success' => false, 'error' => $e->getMessage()]);

@@ -1440,16 +1440,18 @@ $(document).ready(function () {
 
         $("#loading-overlay").show();
 
-        function validateEmail(email) {
-            var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return re.test(email);
-        }
+        // function validateEmail(email) {
+        //     var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        //     return re.test(email);
+        // }
 
-        function getValidEmails(input) {
-            return input.split(',')
-                .map(email => email.trim())
-                .filter(email => email !== '' && validateEmail(email));
-        }
+        // function getValidEmails(input) {
+        //     return input.split(',')
+        //         .map(email => email.trim())
+        //         .filter(email => email !== '' && validateEmail(email));
+        // }
+
+       
 
         var approval_refno = $('#refno').val();
 
@@ -1471,28 +1473,22 @@ $(document).ready(function () {
 
         var ActivityDone = $('#activity_done').val();
 
-
-        var ApproverEmail = getValidEmails($('#ApproverEmail').val());
-        var ApproverName = $('#ApproverName').val();
-        var CompanyName = $('#CompanyName').val();
-        var Position = $('#ApproverPosition').val();
-
-
-        // console.log("Approval Reference Number: ", approval_refno);
-        // console.log("Project Name: ", Project_Name);
-        // console.log("Reseller: ", Reseller);
-        // console.log("Reseller Contact: ", Reseller_Contact);
-        // console.log("Activity Date: ", ActivityDate);
-        // console.log("End User: ", EndUser);
-        // console.log("End User Contact: ", EndUser_Contact);
-        // console.log("Activity Details: ", Activity_Details);
-        // console.log("Engineer Name: ", EngineerName);
-        // console.log("Activity Done: ", ActivityDone);
-        // console.log("Approver Email: ", ApproverEmail);
-        // console.log("Approver Name: ", ApproverName);
-        // console.log("Company Name: ", CompanyName);
-        // console.log("Position: ", Position);
-
+        var ApproverEmail = $('input[name="email_add[]"]').map(function() {
+            return $(this).val();
+        }).get();
+        // var ApproverEmail = getValidEmails($('#ApproverEmail').val());
+        // var ApproverName = $('#ApproverName').val();
+        // var CompanyName = $('#CompanyName').val();
+        // var Position = $('#ApproverPosition').val();
+        var ApproverName = $('input[name="approver_name[]"]').map(function() {
+            return $(this).val();
+        }).get();
+        var CompanyName = $('input[name="company_name[]"]').map(function() {
+            return $(this).val();
+        }).get();
+        var Position = $('input[name="position[]"]').map(function() {
+            return $(this).val();
+        }).get();
 
 
         // Storing data in sessionStorage
