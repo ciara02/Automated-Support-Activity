@@ -131,11 +131,13 @@ use Carbon\Carbon;
                                 <div class="col-md-4 d-flex align-items-center gap-2">
                                     <label for="refno" class="form-label">Reference No:</label>
                                     <input type="text" class="form-control" id="refno" required>
+                                    <input type="hidden" id="Ar_IdCompletion" name="Ar_IdCompletion">
                                 </div>
 
                                 <div class="col-md-4 d-flex align-items-center gap-2">
                                     <label for="date" class="form-label">Date Created:</label>
                                     <input type="date" class="form-control" id="date" required>
+                                    <input type="hidden" id="time_completion" name="time_completion">
                                 </div>
 
                                 <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
@@ -209,43 +211,17 @@ use Carbon\Carbon;
                     </div>
 
                     
+
             <div class="card mt-2" id="MultiParticipant">
                 <div class="card-header">
                     Approvers
                 </div>
-
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-2 mt-2">
-                            <div class="form-group">
-                                <label for="company_name" class="form-label mb-2">Company Name:</label>
-                                <input type="text" class="form-control" id="company_name" placeholder="" value="" required>
-                            </div>
-                        </div>
-            
-                        <div class="col-md-2 mt-2">
-                            <div class="form-group">
-                                <label for="approver_name" class="form-label mb-2">Approver Name:</label>
-                                <input type="text" class="form-control" id="approver_name" placeholder="" value="" required>
-                            </div>
-                        </div>
-            
-                        <div class="col-md-2 mt-2">
-                            <div class="form-group">
-                                <label for="position" class="form-label mb-2">Position:</label>
-                                <input type="text" class="form-control" id="position" placeholder="" value="" required>
-                            </div>
-                        </div>
-            
-                        <div class="col-md-3 mt-2">
-                            <div class="form-group">
-                                <label for="email_add" class="form-label mb-2">Email:</label>
-                                <input type="text" class="form-control" id="email_add" placeholder="" value="" required>
-                            </div>
-                        </div>
-                    </div>
+                <div class="card-body" id="approvers-container">
+                    <!-- This is where the approvers will be dynamically inserted -->
                 </div>
-                
+                <div class="card-footer">
+                    <button type="button" class="btn btn-primary" id="add-approver">Add</button>
+                </div>
             </div>
 
                     <div class="d-flex justify-content-center gap-2 mt-2 custom-position">

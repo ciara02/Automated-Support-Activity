@@ -9,8 +9,8 @@ $(document).ready(function () {
         $('#MultiParticipant input').prop('disabled', disabled);
     }
 
-     // Function to toggle visibility of buttons
-     function toggleButtons(editMode) {
+    // Function to toggle visibility of buttons
+    function toggleButtons(editMode) {
         if (editMode) {
             // Show save and cancel buttons
             $('#SaveChanges, #Cancel, #SendtoClient').show();
@@ -147,10 +147,44 @@ $(document).ready(function () {
 
 
 ////////////////////////////////// Get Approvers /////////////////////////////////////
+
 $(document).ready(function () {
+    function generateApproverRow(index, data = {}) {
+        return `
+            <div class="row approver-row mt-2">
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="company_name_${index}" class="form-label mb-2">Company Name:</label>
+                        <input type="text" class="form-control" id="company_name_${index}" value="${data.aaa_company || ''}" required>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="approver_name_${index}" class="form-label mb-2">Approver Name:</label>
+                        <input type="text" class="form-control" id="approver_name_${index}" value="${data.aaa_name || ''}" required>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="position_${index}" class="form-label mb-2">Position:</label>
+                        <input type="text" class="form-control" id="position_${index}" value="${data.aaa_position || ''}" required>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="email_add_${index}" class="form-label mb-2">Email:</label>
+                        <input type="text" class="form-control" id="email_add_${index}" value="${data.aaa_email || ''}" required>
+                    </div>
+                </div>
+                <div class="col-md-2 mt-2 d-flex align-items-end justify-content-start">
+                    <button type="button" class="btn btn-danger delete-approver">Delete</button>
+                </div>
+            </div>
+        `;
+    }
 
+    // Attach click event only once for the table rows
     $('#activity-accept-table tbody').on('click', 'tr', function () {
-
         var Ref_No = $(this).find('td:eq(2)').text();
 
         $.ajaxSetup({
@@ -167,25 +201,37 @@ $(document).ready(function () {
             },
             success: function (response) {
 
-                // Checking if response contains expected data
-                if (response.activity_acceptance && response.activity_acceptance.approver) {
-                    // Get the approver 
-                    let companyName = response.activity_acceptance.approver.aaa_company;
-                    let approverName = response.activity_acceptance.approver.aaa_name;
-                    let positionName = response.activity_acceptance.approver.aaa_position;
-                    let emailName = response.activity_acceptance.approver.aaa_email;
+                var container = $('#approvers-container');
+                container.empty();
 
-                    $('#company_name').val(companyName);
-                    $('#approver_name').val(approverName);
-                    $('#position').val(positionName);
-                    $('#email_add').val(emailName);
+                if (response && response.length > 0) {
+                    var ar_id = response[0].ar_id;
+                    $('#Ar_IdCompletion').val(ar_id).prop('disabled', true);
+                    console.log("Response From Approver Server Id", ar_id);
+
+                    response.forEach(function (data, index) {
+                        container.append(generateApproverRow(index, data));
+                    });
+                } else {
+                    container.append(generateApproverRow(0));
                 }
-
             },
             error: function (xhr, status, error) {
                 console.error('Error:', xhr.responseText);
             }
         });
+    });
+
+    // Attach click event only once for the "Add Approver" button
+    $('#add-approver').on('click', function () {
+        var container = $('#approvers-container');
+        var index = container.children('.approver-row').length;
+        container.append(generateApproverRow(index));
+    });
+
+    // Delegate event listener for delete buttons
+    $('#approvers-container').on('click', '.delete-approver', function () {
+        $(this).closest('.approver-row').remove();
     });
 });
 
@@ -202,14 +248,14 @@ function validateFormData() {
     $('input, select, textarea').removeClass('error');
     $('.select2-selection').removeClass('error');
 
-        requiredFields.push(
-            { element: $('#refno'), name: 'Reference Number' },
+    requiredFields.push(
+        { element: $('#refno'), name: 'Reference Number' },
 
-            { element: $('#company_name'), name: 'Company Name' },
-            { element: $('#approver_name'), name: 'Approver Name' },
-            { element: $('#position'), name: 'Position' },
-            { element: $('#email_add'), name: 'Email' },  
-        );
+        { element: $('#company_name'), name: 'Company Name' },
+        { element: $('#approver_name'), name: 'Approver Name' },
+        { element: $('#position'), name: 'Position' },
+        { element: $('#email_add'), name: 'Email' },
+    );
 
     for (var i = 0; i < requiredFields.length; i++) {
         var field = requiredFields[i];
@@ -228,12 +274,12 @@ function validateFormData() {
         }
 
         if ((field.name === 'Reseller Contact' || field.name === 'End User Contact')) {
-            if (!/^\+?\d+$/.test(value)) { 
+            if (!/^\+?\d+$/.test(value)) {
                 alert(field.name + " should contain only numbers");
                 field.element.addClass('error');
                 return false;
-            } 
-            
+            }
+
             if (!/^\+?\d{0,12}$/.test(value)) { // Check if it has more than 12 digits after optional "+"
                 alert(field.name + " contains too many numbers.");
                 field.element.addClass('error');
@@ -241,8 +287,8 @@ function validateFormData() {
             }
         }
 
-          // Check if the field should only contain valid email addresses
-          if (field.name === 'Email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        // Check if the field should only contain valid email addresses
+        if (field.name === 'Email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
             alert(field.name + " should contain a valid email address.");
             field.element.addClass('error');
             return false;
@@ -253,10 +299,11 @@ function validateFormData() {
 }
 
 $(document).ready(function () {
-    $("#SendtoClient").off("click").on("click", function () {
+    $("#SaveChanges").off("click").on("click", function () {
 
+     
         $("#loading-overlay").show();
-        
+
         function validateEmail(email) {
             var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             return re.test(email);
@@ -264,8 +311,118 @@ $(document).ready(function () {
 
         function getValidEmails(input) {
             return input.split(',')
-                        .map(email => email.trim())
-                        .filter(email => email !== '' && validateEmail(email));
+                .map(email => email.trim())
+                .filter(email => email !== '' && validateEmail(email));
+        }
+
+        // Capture the current time
+        var currentTime = new Date().toLocaleTimeString('en-GB', { hour12: false });
+        // Set the value of the hidden time input
+        $('#time_completion').val(currentTime);
+
+        var Ar_id = ($('#Ar_IdCompletion').val());
+
+        var CreatedBy = ($('#created_by').val());
+        var CreatedDate = ($('#date').val());
+        var CreatedTime = ($('#time_completion').val());
+        var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
+
+        // var Email = $('input[name="email_add[]"]').map(function() {
+        //     return $(this).val();
+        // }).get();
+        // var Name = $('input[name="approver_name[]"]').map(function() {
+        //     return $(this).val();
+        // }).get();
+        // var ApproverCompanyName = $('input[name="company_name[]"]').map(function() {
+        //     return $(this).val();
+        // }).get();
+        // var ApproverPosition = $('input[name="position[]"]').map(function() {
+        //     return $(this).val();
+        // }).get();
+
+              // Collecting data from dynamic approver fields
+              var Email = [];
+              var Name = [];
+              var ApproverCompanyName = [];
+              var ApproverPosition = [];
+      
+              $('.approver-row').each(function () {
+                  var company = $(this).find('input[id^="company_name"]').val();
+                  var name = $(this).find('input[id^="approver_name"]').val();
+                  var position = $(this).find('input[id^="position"]').val();
+                  var email = $(this).find('input[id^="email_add"]').val();
+                  var validEmails = getValidEmails(email);
+      
+                  if (company || name || position || validEmails.length > 0) {
+                      ApproverCompanyName.push(company);
+                      Name.push(name);
+                      ApproverPosition.push(position);
+                      Email.push(validEmails.join(', '));
+                  }
+              });
+
+        console.log('Approver Email:',Email);
+        console.log('Approver Name:',Name);
+        console.log('Company Name:',ApproverCompanyName);
+        console.log('Position:',ApproverPosition);
+        console.log('Ar Id:',Ar_id);
+
+        var StoreData = {
+            Ar_id: Ar_id,
+            Email: Email,
+            Name: Name,
+            ApproverCompanyName: ApproverCompanyName,
+            ApproverPosition: ApproverPosition,
+            CreatedBy: CreatedBy,
+            CreatedDateTime: CreatedDateTime
+        };
+
+        $.ajax({
+            type: 'POST',
+            url: '/EmailTemplate/Act-Report-Email-Forward/SendforPendingActivityAcceptance',
+            data: {
+                StoreData: StoreData,
+                _token: $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function (response) {
+                if (response.success) {
+                    alert('Successfully Created for Completion Acceptance');
+                    $('#SentToClient').prop('disabled', false);
+                    $("#loading-overlay").hide();
+                } else {
+                    console.log('Server response error:', response);
+                    alert('Error when Created for Completion Acceptance');
+                    // $('#SentToClient').hide();
+                    $("#loading-overlay").hide();
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                alert('An error occurred.');
+                console.error('AJAX error:', textStatus, errorThrown);
+                console.log('Response text:', jqXHR.responseText);
+                $("#loading-overlay").hide();
+            }
+        });
+
+    });
+});
+
+
+
+$(document).ready(function () {
+    $("#SendtoClient").off("click").on("click", function () {
+
+        $("#loading-overlay").show();
+
+        function validateEmail(email) {
+            var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function getValidEmails(input) {
+            return input.split(',')
+                .map(email => email.trim())
+                .filter(email => email !== '' && validateEmail(email));
         }
 
         var approval_refno = $('#refno').val();
@@ -279,29 +436,41 @@ $(document).ready(function () {
         var Activity_Details = $('#activity_details').val();
 
         var EngineerName = $('#engineer option:selected')
-        .map(function () {
-            return $(this).text().trim();
-        })
-        .get()
-        .join(', ');
+            .map(function () {
+                return $(this).text().trim();
+            })
+            .get()
+            .join(', ');
 
-        
+
         var ActivityDone = $('#Act_Done').val();
 
 
-        var ApproverEmail = getValidEmails($('#email_add').val());
-        var ApproverName = $('#approver_name').val();
-        var CompanyName = $('#company_name').val();
-        var Position = $('#position').val();
+        // Collecting data from dynamic approver fields
+        var ApproverEmail = [];
+        var ApproverName = [];
+        var CompanyName = [];
+        var Position = [];
 
-   
-        console.log("Email", ApproverEmail);
+        $('.approver-row').each(function () {
+            var company = $(this).find('input[id^="company_name"]').val();
+            var name = $(this).find('input[id^="approver_name"]').val();
+            var position = $(this).find('input[id^="position"]').val();
+            var email = $(this).find('input[id^="email_add"]').val();
+            var validEmails = getValidEmails(email);
 
-        console.log("RefNo:", approval_refno);
+            if (company || name || position || validEmails.length > 0) {
+                CompanyName.push(company);
+                ApproverName.push(name);
+                Position.push(position);
+                ApproverEmail.push(validEmails.join(', '));
+            }
+        });
+
         // Storing data in sessionStorage
         var CompletionAcceptanceDataStore = {
-            Project_Name,Reseller,Reseller_Contact,ActivityDate,EndUser,EndUser_Contact,Activity_Details,
-            EngineerName,ActivityDone,ApproverEmail,ApproverName,CompanyName,Position,approval_refno
+            Project_Name, Reseller, Reseller_Contact, ActivityDate, EndUser, EndUser_Contact, Activity_Details,
+            EngineerName, ActivityDone, ApproverEmail, ApproverName, CompanyName, Position, approval_refno
         };
 
         $.ajax({

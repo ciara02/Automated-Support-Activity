@@ -11,4 +11,7 @@ class tbl_activityAcceptanceApproval extends Model
     use HasFactory;
     public $timestamps = false;
     protected $primaryKey = 'aaa_id';
+    
 }
+
+

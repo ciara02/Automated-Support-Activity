@@ -96,10 +96,9 @@ class EmailSendingController extends Controller
             abort(500, 'Failed to retrieve the aa_activity_report .');
         }
 
-        $randomHash = (string) Str::random(64); // Cast as string
-
-
 foreach ($emailsTo as $index => $email) {
+
+    $randomHash = (string) Str::random(64); // Cast as string
 
      // Retrieve or create a new instance for each approver
      $activityAcceptanceApproval = tbl_activityAcceptanceApproval::firstOrNew(
@@ -108,7 +107,6 @@ foreach ($emailsTo as $index => $email) {
     $activityAcceptanceApproval->aaa_status = "FOR APPROVAL";
     $activityAcceptanceApproval->aaa_link_hash = $randomHash;
     $activityAcceptanceApproval->save();
-
 
     $individualData = $Act_CompletionData;
     $individualData['ApproverName'] = $Act_CompletionData['ApproverName'][$index];
@@ -127,7 +125,6 @@ foreach ($emailsTo as $index => $email) {
         return response()->json(['success' => false, 'error' => $e->getMessage()]);
     }
 }
-
 
 
     public function SendforPendingActivityAcceptance(Request $request)
@@ -160,18 +157,7 @@ foreach ($emailsTo as $index => $email) {
             $Names = $StoreData['Name'];
             $ApproverCompanyNames = $StoreData['ApproverCompanyName'];
             $ApproverPositions = $StoreData['ApproverPosition'];
-
-            // $activityAcceptanceApproval = new tbl_activityAcceptanceApproval();
-
-            // $activityAcceptanceApproval->aaa_activityAcceptance = $aa_id;
-            // $activityAcceptanceApproval->aaa_email = $Email;
-            // $activityAcceptanceApproval->aaa_name = $Name;
-            // $activityAcceptanceApproval->aaa_company = $ApproverCompanyName;
-            // $activityAcceptanceApproval->aaa_position = $ApproverPosition;
-            // $activityAcceptanceApproval->aaa_status = "PENDING";
-
-            // $activityAcceptanceApproval->save();
-
+            
                // Loop through each approver and save their data
         foreach ($Emails as $index => $Email) {
             $activityAcceptanceApproval = new tbl_activityAcceptanceApproval();

@@ -1363,11 +1363,6 @@ $(document).ready(function () {
         var CreatedTime = ($('#time').val());
         var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
 
-        // var Email = ($('#ApproverEmail').val());
-        // var Name = $('#ApproverName').val();
-        // var ApproverCompanyName = $('#CompanyName').val();
-        // var ApproverPosition = $('#ApproverPosition').val();
-
         var Email = $('input[name="email_add[]"]').map(function() {
             return $(this).val();
         }).get();
@@ -1380,11 +1375,6 @@ $(document).ready(function () {
         var ApproverPosition = $('input[name="position[]"]').map(function() {
             return $(this).val();
         }).get();
-
-        // console.log('Ar Id:', Ar_id);
-        // console.log('Created By:',CreatedBy);
-        // console.log('Created Date:',CreatedDate);
-        // console.log('Created Date and Time:', CreatedDateTime);
 
         console.log('Approver Email:',Email);
         console.log('Approver Name:',Name);
@@ -1440,19 +1430,6 @@ $(document).ready(function () {
 
         $("#loading-overlay").show();
 
-        // function validateEmail(email) {
-        //     var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        //     return re.test(email);
-        // }
-
-        // function getValidEmails(input) {
-        //     return input.split(',')
-        //         .map(email => email.trim())
-        //         .filter(email => email !== '' && validateEmail(email));
-        // }
-
-       
-
         var approval_refno = $('#refno').val();
 
         var Project_Name = $('#Proj_Name').val();
@@ -1476,10 +1453,7 @@ $(document).ready(function () {
         var ApproverEmail = $('input[name="email_add[]"]').map(function() {
             return $(this).val();
         }).get();
-        // var ApproverEmail = getValidEmails($('#ApproverEmail').val());
-        // var ApproverName = $('#ApproverName').val();
-        // var CompanyName = $('#CompanyName').val();
-        // var Position = $('#ApproverPosition').val();
+
         var ApproverName = $('input[name="approver_name[]"]').map(function() {
             return $(this).val();
         }).get();
