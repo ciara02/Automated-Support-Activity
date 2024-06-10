@@ -68,6 +68,7 @@ $(document).ready(function () {
     //clickable row
     // Handle click event on table row
     $(document).on('click', '.clickable-row', function () {
+    
         var row = $(this).closest('tr');
         var releaseStatusClass = ".release-status";
         var incentiveStatusClass = ".incentive-status";
@@ -87,18 +88,28 @@ $(document).ready(function () {
 
         var refNo = data[0];
         var productCodes = data[1].split(', '); // Split multiple product codes by comma and space
+        
         var programName = data[2].trim();
+        var programDropdown = $('#program');
+        // Remove existing options (if any)
+        programDropdown.empty();
+        // Add the new engineer option
+        programDropdown.append(new Option(programName, programName, true, true));
+        // Trigger change event to update Select2 dropdown
+        programDropdown.trigger('change');
+
         var reportName = data[3].trim();
         var status_report = data[4].trim();
+        var attachments = data[5].trim();
+        var ar_activityName = data[6].trim();
 
-
-///////////////////////////////////////////FETCH FILE /////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////FETCH FILE /////////////////////////////////////////////////////////////////////
 
 // Clear the contents of #fetchFile
-$('#fetchFile').empty();
+$('#fileDisplay').empty();
 
 // Your existing code for extracting attachment name and file type
-var attachments = data[5].trim();
+
 var attachmentParts = attachments.split('.');
 var attachmentName = attachmentParts.slice(0, -1).join('.'); // Join all parts except the last one
 var fileType = attachmentParts.slice(-1)[0];
@@ -167,9 +178,9 @@ downloadLink.style.textAlign = "center"; // Center-align the contents
 downloadLink.style.marginBottom = "10px"; // Add some margin below the link
 
 // Append the text node to #fetchFile
-$('#fetchFile').append(attachmentText);
+$('#fileDisplay').append(attachmentText);
 // Append the download link to #fetchFile
-$('#fetchFile').append(downloadLink);
+$('#fileDisplay').append(downloadLink);
 
 // Create a span element for the attachment name
 var attachmentSpan = document.createElement("span");
@@ -183,16 +194,12 @@ attachmentSpan.style.fontSize = "inherit"; // Inherit font size from parent (sam
 
 
 // Append the attachment name to #fetchFile
-$('#fetchFile').append(attachmentSpan);
-} else {
-    // Set link text for other file types
-    emptyAttachmentText.textContent = "Attachment: ";
-    $('#fetchFile').append(emptyAttachmentText);
+$('#fileDisplay').append(attachmentSpan);
 }
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         // Update modal content with reference number
-        $('#refNo').text('Reference No: ' + refNo);
+        $('#reference_no').text('Reference No: ' + refNo);
 
         // Update product code textarea if product codes are available
         if (productCodes.length > 0) {
@@ -203,52 +210,32 @@ $('#fetchFile').append(attachmentSpan);
             $('#productCodes').val('N/A');
         }
 
-        var dropdownValue = programName.trim(); // Remove leading and trailing whitespace
-        var optionProgram;
-
-        switch (dropdownValue) {
-            case "VSTECS Experience Center":
-                optionProgram = "experience";
-                break;
-            case "None":
-                optionProgram = "none";
-                break;
-            default:
-                console.log('Unknown program name:', dropdownValue); // Debugging statement
-                // Set a default option value in case of unknown program name
-                optionProgram = ""; // You can set it to any default value as needed
-                break;
-        }
-
-        console.log('Dropdown value:', optionProgram); // Debugging statement
-        $('#programDropdown').val(optionProgram);
-
 
         var reportdropdownOption;
         switch (reportName) {
             case "Support Request":
-                reportdropdownOption = "suppReq";
+                reportdropdownOption = "Support Request";
                 break;
             case "iSupport Services":
-                reportdropdownOption = "suppSer";
+                reportdropdownOption = "iSupport Services";
                 break;
             case "Client Calls":
-                reportdropdownOption = "client";
+                reportdropdownOption = "Client Calls";
                 break;
             case "Internal Enablement":
-                reportdropdownOption = "internal";
+                reportdropdownOption = "Internal Enablement";
                 break;
             case "Partner Enablement/Recruitment":
-                reportdropdownOption = "partner";
+                reportdropdownOption = "Partner Enablement/Recruitment";
                 break;
             case "Supporting Activity":
-                reportdropdownOption = "suppAct";
+                reportdropdownOption = "Supporting Activity";
                 break;
             case "Skills Development":
-                reportdropdownOption = "skillDev";
+                reportdropdownOption = "Skills Development";
                 break;
             case "Others":
-                reportdropdownOption = "others";
+                reportdropdownOption = "Others";
                 break;
             default:
                 console.log('Unknown report name:', reportName); // Debugging statement
@@ -258,21 +245,21 @@ $('#fetchFile').append(attachmentSpan);
         }
 
         console.log('Dropdown value:', reportdropdownOption); // Corrected the variable name
-        $('#reportDropdown').val(reportdropdownOption);
+        $('#reportDropdown1').val(reportdropdownOption);
 
         var statusdropdownOption;
         switch (status_report) {
             case "Pending":
-                statusdropdownOption = "pending";
+                statusdropdownOption = "Pending";
                 break;
             case "Cancelled":
-                statusdropdownOption = "cancelled";
+                statusdropdownOption = "Cancelled";
                 break;
             case "Activity Report being created":
-                statusdropdownOption = "activity_created";
+                statusdropdownOption = "Activity Report being created";
                 break;
             case "Completed":
-                statusdropdownOption = "completed";
+                statusdropdownOption = "Completed";
                 break;
             default:
                 console.log('Unknown status:', status_report); // Debugging statement
@@ -282,7 +269,7 @@ $('#fetchFile').append(attachmentSpan);
         }
 
         console.log('Dropdown value:', statusdropdownOption); // Debugging statement
-        $('#statusDropdown').val(statusdropdownOption);
+        $('#statusDropdown1').val(statusdropdownOption);
 
 
         // Get data from the clicked row
@@ -292,13 +279,13 @@ $('#fetchFile').append(attachmentSpan);
         var optionValue;
         switch (incentiveStatus) {
             case "For HR Request":
-                optionValue = "request";
+                optionValue = "1";
                 break;
             case "Collected":
-                optionValue = "collected";
+                optionValue = "2";
                 break;
             case "No Incentive":
-                optionValue = "noIncentive";
+                optionValue = "3";
                 break;
             default:
                 optionValue = ""; // Handle unknown values
@@ -308,7 +295,7 @@ $('#fetchFile').append(attachmentSpan);
 
         var engineer = row.find(engineerClass).text().trim();
         console.log("Engineer name:", engineer);
-        var engineersDropdown = $('#engineers');
+        var engineersDropdown = $('#engineers_modal_two');
         // Remove existing options (if any)
         engineersDropdown.empty();
         // Add the new engineer option
@@ -317,58 +304,33 @@ $('#fetchFile').append(attachmentSpan);
         engineersDropdown.trigger('change');
 
         var activityType = row.find(typeClass).text().trim();
-        // Define a variable to hold the mapped option value
-        var activityTypeDropdownOption;
-
-        // Switch case to map the selected activity type value to its corresponding option
-        switch (activityType) {
-            case "Technical Certification":
-                activityTypeDropdownOption = "techCert";
-                break;
-            case "Sales Certification":
-                activityTypeDropdownOption = "sales";
-                break;
-            case "Technology or Product Skills Devt":
-                activityTypeDropdownOption = "technology";
-                break;
-            case "Vendor Training":
-                activityTypeDropdownOption = "vendor";
-                break;
-            case "Bootcamp Attended":
-                activityTypeDropdownOption = "bootcamp";
-                break;
-            case "TCT (Technology Cross Training) - Attended":
-                activityTypeDropdownOption = "tct";
-                break;
-            case "TPS Led Softskills Training":
-                activityTypeDropdownOption = "tps";
-                break;
-            case "HR-Led Training":
-                activityTypeDropdownOption = "hr";
-                break;
-            default:
-                activityTypeDropdownOption = ""; // Handle unknown values
-                break;
-        }
+        var activityTypeDropdown = $('#Activity_Type');
+        // Remove existing options (if any)
+        activityTypeDropdown.empty();
+        // Add the new engineer option
+        activityTypeDropdown.append(new Option(activityType, activityType, true, true));
+        // Trigger change event to update Select2 dropdown
+        activityTypeDropdown.trigger('change');
+       
 
         // Use the mapped option value as needed
-        console.log("Mapped activity type:", activityTypeDropdownOption);
+        console.log("Mapped activity type:", activityType);
 
         var examType = row.find(examTypeClass).text().trim();
         var examTypeOption;
 
         switch (examType) {
             case "Prometric Technical Exam":
-                examTypeOption = "promTech";
+                examTypeOption = "1";
                 break;
             case "Prometric Sales Exam":
-                examTypeOption = "promSales";
+                examTypeOption = "2";
                 break;
             case "Online Technical Exam":
-                examTypeOption = "olTech";
+                examTypeOption = "3";
                 break;
             case "Online Sales Exam":
-                examTypeOption = "olSales";
+                examTypeOption = "4";
                 break;
             default:
                 examTypeOption = "";
@@ -377,28 +339,28 @@ $('#fetchFile').append(attachmentSpan);
         var optionDetails;
         switch (incentiveDetails) {
             case "Preferred - Complex (1 exam track) => P5000":
-                optionDetails = "complex1";
+                optionDetails = "1";
                 break;
             case "Preferred - Complex (2 or more exams track) => P10000":
-                optionDetails = "complex2";
+                optionDetails = "2";
                 break;
             case "Preferred - Simple (1 exam track) => P3000":
-                optionDetails = "simple1";
+                optionDetails = "3";
                 break;
             case "Preferred - Simple (2 or more exams track) => P5000":
-                optionDetails = "simple2";
+                optionDetails = "4";
                 break;
             case "Supplemental - Complex (1 exam track) => P2000":
-                optionDetails = "suppComp1";
+                optionDetails = "5";
                 break;
             case "Supplemental - Complex (2 or more exams track) => P3000":
-                optionDetails = "suppComp2";
+                optionDetails = "6";
                 break;
             case "Supplemental - Simple (1 exam track) => P500":
-                optionDetails = "suppSimp1";
+                optionDetails = "7";
                 break;
             case "Supplemental - Simple (2 or more exams track) => P1000":
-                optionDetails = "suppSimp2";
+                optionDetails = "8";
                 break;
             default:
                 optionDetails = "";
@@ -414,10 +376,10 @@ $('#fetchFile').append(attachmentSpan);
         var scoreOption;
         switch (score) {
             case "Passed":
-                scoreOption = "passed";
+                scoreOption = "Passed";
                 break;
             case "Failed":
-                scoreOption = "failed";
+                scoreOption = "Failed";
                 break;
             default:
                 scoreOption = "";
@@ -429,11 +391,11 @@ $('#fetchFile').append(attachmentSpan);
         // Determine the takesOption based on ar_takeStatus
         var takesOption;
         if (ar_takeStatus === 1) {
-            takesOption = "take1";
+            takesOption = "1";
         } else if (ar_takeStatus === "nth") {
-            takesOption = "ntTake";
+            takesOption = "nth";
         } else if (parseInt(ar_takeStatus) > 1) {
-            takesOption = "take2";
+            takesOption = "2";
         } else {
             takesOption = "";
         }
@@ -441,23 +403,23 @@ $('#fetchFile').append(attachmentSpan);
 
 
 
-
         // Populate modal with the data
         $("#releaseStatus").val(releaseStatus);
-        $("#incentiveStatusDropdown").val(optionValue);
+        $("#modal_incentiveStatusDropdown").val(optionValue);
         $("#date").val(date);
-        $("#engineer").val(engineer);
-        $("#activityTypeDropdown").val(activityTypeDropdownOption);
-        $("#examTypeDropdown").val(examTypeOption);
-        $("#incentiveDetailsDropdown").val(optionDetails);
-        $("#amount").val(amount);
+        $("#engineers_modal_two").val(engineer);
+        $("#Activity_Type").val(activityType);
+        $("#modal_examTypeDropdown").val(examTypeOption);
+        $("#modal_incentiveDetailsDropdown").val(optionDetails);
+        $("#modal_amount").val(amount);
         $("#productLine").val(productLine);
-        $("#title").val(title);
-        $("#examCode").val(examCode);
-        $("#scoreDropdown").val(scoreOption);
-        $("#takeStatusDropdown").val(takesOption);
+        $("#modal_title").val(title);
+        $("#modal_examCode").val(examCode);
+        $("#modal_scoreDropdown").val(scoreOption);
+        $("#modal_takeStatusDropdown").val(takesOption);
         console.log("Dropdown value:", $("#takeStatusDropdown").val());
-        $("#activityTitle").val(title);
+        $("#Activity_details").val(ar_activityName);
+        $('#exampleModal').modal('show');
     });
 });
 
@@ -520,10 +482,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 ///////////////////Select Engineers//////////////////////////////////
 $(document).ready(function () {
-    $('#certificationModal').on('shown.bs.modal', function () {
+    $('#exampleModal').on('shown.bs.modal', function () {
         $('#engineers').select2({
             width: '80%',
-            dropdownParent: $('#certificationModal .modal-content'),
+            dropdownParent: $('#exampleModal .modal-content'),
             dropdownCssClass: 'custom-select2-dropdown',
             multiple: true,
             ajax: {
