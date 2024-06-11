@@ -327,19 +327,6 @@ $(document).ready(function () {
         var CreatedTime = ($('#time_completion').val());
         var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
 
-        // var Email = $('input[name="email_add[]"]').map(function() {
-        //     return $(this).val();
-        // }).get();
-        // var Name = $('input[name="approver_name[]"]').map(function() {
-        //     return $(this).val();
-        // }).get();
-        // var ApproverCompanyName = $('input[name="company_name[]"]').map(function() {
-        //     return $(this).val();
-        // }).get();
-        // var ApproverPosition = $('input[name="position[]"]').map(function() {
-        //     return $(this).val();
-        // }).get();
-
               // Collecting data from dynamic approver fields
               var Email = [];
               var Name = [];
@@ -379,7 +366,7 @@ $(document).ready(function () {
 
         $.ajax({
             type: 'POST',
-            url: '/EmailTemplate/Act-Report-Email-Forward/SendforPendingActivityAcceptance',
+            url: '/EmailTemplate/Act-Report-Email-Forward/EditforPendingActivityAcceptance',
             data: {
                 StoreData: StoreData,
                 _token: $('meta[name="csrf-token"]').attr('content')
@@ -426,6 +413,7 @@ $(document).ready(function () {
         }
 
         var approval_refno = $('#refno').val();
+        var Ar_id = ($('#Ar_IdCompletion').val());
 
         var Project_Name = $('#Proj_Name').val();
         var Reseller = $('#reseller').val();
@@ -470,7 +458,7 @@ $(document).ready(function () {
         // Storing data in sessionStorage
         var CompletionAcceptanceDataStore = {
             Project_Name, Reseller, Reseller_Contact, ActivityDate, EndUser, EndUser_Contact, Activity_Details,
-            EngineerName, ActivityDone, ApproverEmail, ApproverName, CompanyName, Position, approval_refno
+            EngineerName, ActivityDone, ApproverEmail, ApproverName, CompanyName, Position, approval_refno,Ar_id
         };
 
         $.ajax({
