@@ -1478,7 +1478,7 @@ $(document).ready(function () {
                 CompletionData: JSON.stringify(CompletionAcceptanceDataStore),
                 _token: $('meta[name="csrf-token"]').attr('content')
             },
-            success: function (response) {
+            success: function (response) {`.`
                 if (response.success) {
                     alert('Email sent successfully.');
                     $("#loading-overlay").hide();

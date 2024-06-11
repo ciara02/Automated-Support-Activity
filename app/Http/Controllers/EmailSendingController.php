@@ -118,59 +118,6 @@ class EmailSendingController extends Controller
 
     //////////////////////////// Edit Pending Completion Acceptance ////////////////////////////////////////
 
-    // public function EditforPendingActivityAcceptance(Request $request)
-    // {
-    //     try {
-    //         // Decode the JSON data
-    //         $StoreData = json_decode($request->input('$StoreData'), true);
-
-
-    //         $ApprovalReferenceNumber = $StoreData['Ar_id'];
-
-    //         $getApprovalId = tbl_activityReport::leftJoin('tbl_activityAcceptance', 'tbl_activityReport.ar_id', '=', 'tbl_activityAcceptance.aa_activity_report')
-    //             ->leftJoin('tbl_activityAcceptanceApproval', 'tbl_activityAcceptance.aa_id', '=', 'tbl_activityAcceptanceApproval.aaa_activityAcceptance')
-    //             ->select('tbl_activityAcceptanceApproval.aaa_activityAcceptance')
-    //             ->where('tbl_activityReport.ar_refNo', '=', $ApprovalReferenceNumber)
-    //             ->first();
-
-    //         if ($getApprovalId) {
-    //             $aaa_activityAcceptance = $getApprovalId->aaa_activityAcceptance;
-    //         } else {
-    //             abort(500, 'Failed to retrieve the aa_activity_report .');
-    //         }
-
-    //        //////////////////////////// Update Data to tbl_activityAcceptanceApproval ////////////////////////////////////////
-
-    //        $activityAcceptance  = tbl_activityAcceptance::where('aa_activity_report', $ApprovalReferenceNumber);
-    //        $activityAcceptance->aa_status = 1;
-    //        $activityAcceptance->save();
-
-    //         ////////////////// Update Data to tbl_activityAcceptanceApproval ///////////////////////
-    //         $Emails = $StoreData['Email'];
-    //         $Names = $StoreData['Name'];
-    //         $ApproverCompanyNames = $StoreData['ApproverCompanyName'];
-    //         $ApproverPositions = $StoreData['ApproverPosition'];
-
-    //         foreach ($Emails as $index => $Email) {
-    //             // Retrieve or create a new instance for each approver
-    //             $activityAcceptanceApproval = tbl_activityAcceptanceApproval::firstOrNew(
-    //                 ['aaa_activityAcceptance' => $aaa_activityAcceptance, 'aaa_email' => $Emails]
-    //             );
-
-    //             $activityAcceptanceApproval->aaa_email = $Email;
-    //             $activityAcceptanceApproval->aaa_name = $Names[$index];
-    //             $activityAcceptanceApproval->aaa_company = $ApproverCompanyNames[$index];
-    //             $activityAcceptanceApproval->aaa_position = $ApproverPositions[$index];
-    //             $activityAcceptanceApproval->aaa_status = "PENDING";
-    //             $activityAcceptanceApproval->save();
-    //         }
-
-    //         return response()->json(['success' => true]);
-    //     } catch (\Exception $e) {
-    //         return response()->json(['success' => false, 'error' => $e->getMessage()]);
-    //     }
-    // }
-
     public function EditforPendingActivityAcceptance(Request $request)
     {
         try {
@@ -186,17 +133,15 @@ class EmailSendingController extends Controller
                 ->where('tbl_activityReport.ar_id', '=', $ActivityReportId)
                 ->first();
 
-
-
             // Update tbl_activityAcceptance
             $activityAcceptance = tbl_activityAcceptance::where('aa_activity_report', $ActivityReportId)->first();
             if (!$activityAcceptance) {
                 return response()->json(['success' => false, 'error' => 'Failed to retrieve the activity acceptance.']);
             }
-            $activityAcceptance->aa_status = 2;
+            $activityAcceptance->aa_status = 1;
             $activityAcceptance->save();
 
-            // Update tbl_activityAcceptanceApproval
+            //////////////////////// Update tbl_activityAcceptanceApproval /////////////////////////////////////////
 
             // Assuming $StoreData has the new data
             $Emails = $StoreData['Email'];

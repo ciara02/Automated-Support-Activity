@@ -228,7 +228,7 @@ use Carbon\Carbon;
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                         <button type="button" id = "EditButton" class="btn btn-primary">Edit</button>
                         <button type="button" id = "SaveChanges" class="btn btn-success">Save Changes</button>
-                        <button type="button" id = "SendtoClient" class="btn btn-success">Send to Client</button>
+                        <button type="button" id = "SendtoClient" class="btn btn-success" disabled>Send to Client</button>
                         <button type="button" id = "Cancel" class="btn btn-danger">Cancel</button>
                     </div>
 
