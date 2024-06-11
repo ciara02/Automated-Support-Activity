@@ -264,14 +264,13 @@ class EmailSendingController extends Controller
 
 
     //////////////////////////// Approval Completion Acceptance ////////////////////////////////////////
-    public function approve(Request $request, $hash)
+    public function approve(Request $request, $hash, $type, $action)
     {
         // Find the approval record based on aaa_link_hash
         $approvalRecord = tbl_activityAcceptanceApproval::where('aaa_link_hash', $hash)->first();
 
         // Check if a record was found
         if (!$approvalRecord) {
-
             return response()->json(['message' => 'Approval not found'], 404);
         }
 
@@ -279,6 +278,8 @@ class EmailSendingController extends Controller
         $approvalRecord->aaa_status = "APPROVED";
         $approvalRecord->save();
 
-        return response()->json(['message' => 'Activity approved successfully']);
+        // return response()->json(['message' => 'Activity approved successfully']);
+        // Pass the required data to the view
+         return view('EmailTemplate.Approve-Message', compact('type', 'action'));
     }
 }

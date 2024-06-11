@@ -20,7 +20,7 @@ use App\Http\Controllers\EmailSendingController;
 Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout');
 
 //Approve
-Route::get('/approve/{hash}', [EmailSendingController::class, 'approve'])->name('approve');
+Route::get('/approve/{hash}/{type}/{action}', [EmailSendingController::class, 'approve'])->name('approve');
 
 Route::group(['middleware'=>['AuthExisted']], function(){
 Route::get('/', [AzureController::class, 'login'])->name('login.page');

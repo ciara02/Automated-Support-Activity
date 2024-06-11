@@ -155,7 +155,9 @@
 
         <div style="margin-top: 20px;">
             <button style="background-color: #ec0c00; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-right:1rem; ">Comment</button>
-            <a href="{{ route('approve', ['hash' => $randomHash]) }}">Approve</a>
+            {{-- <a href="{{ route('approve', ['hash' => $randomHash]) }}">Approve</a> --}}
+            <a href="{{ route('approve', ['hash' => $randomHash, 'type' => 'ACTIVITY', 'action' => 'APPROVE']) }}">Approve</a>
+
         </div>
     </div>
 </center>
