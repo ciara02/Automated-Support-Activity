@@ -63,6 +63,8 @@ class tbl_activityReport extends Model
         'ar_memoDetails',
         'ar_feedbackEngr',
         'ar_rating',
+        'ar_dateStart',
+        'ar_dateEnd',
 
     ];
     protected $table = 'tbl_activityReport';
