@@ -19,6 +19,9 @@ use App\Http\Controllers\EmailSendingController;
 //Log Out
 Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout');
 
+//Approve
+Route::get('/approve/{hash}', [EmailSendingController::class, 'approve'])->name('approve');
+
 Route::group(['middleware'=>['AuthExisted']], function(){
 Route::get('/', [AzureController::class, 'login'])->name('login.page');
 Route::get('/azure', [AzureController::class, 'handleRedirect'])->name('azure-auth');
@@ -95,13 +98,8 @@ Route::post('/EmailTemplate/Act-Report-Email-Forward/sendtoclient', [EmailSendin
 Route::post('/EmailTemplate/Act-Report-Email-Forward/SendforPendingActivityAcceptance', [EmailSendingController::class, 'SendforPendingActivityAcceptance'])->name('SendforApproval.email');
 Route::post('/EmailTemplate/Act-Report-Email-Forward/EditforPendingActivityAcceptance', [EmailSendingController::class, 'EditforPendingActivityAcceptance'])->name('EditApproval.email');
 
-
-
-
-
-
 // Route::get('/approve/{hash}', [EmailSendingController::class, 'approve'])->name('approve');
-Route::get('/approve/{hash}', [EmailSendingController::class, 'approve'])->name('approve');
+
 
 
 // ACTIVITY COMPLETION ACCEPTANCE

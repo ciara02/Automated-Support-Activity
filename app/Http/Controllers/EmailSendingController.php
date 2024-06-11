@@ -186,39 +186,45 @@ class EmailSendingController extends Controller
                 ->where('tbl_activityReport.ar_id', '=', $ActivityReportId)
                 ->first();
 
-            if (!$getApprovalId) {
-                return response()->json(['success' => false, 'error' => 'Failed to retrieve the aa_activity_report.']);
-            }
 
-            $aaa_activityAcceptance = $getApprovalId->aaa_activityAcceptance;
 
             // Update tbl_activityAcceptance
             $activityAcceptance = tbl_activityAcceptance::where('aa_activity_report', $ActivityReportId)->first();
-            if ($activityAcceptance) {
-                $activityAcceptance->aa_status = 1;
-                $activityAcceptance->save();
-            } else {
+            if (!$activityAcceptance) {
                 return response()->json(['success' => false, 'error' => 'Failed to retrieve the activity acceptance.']);
             }
+            $activityAcceptance->aa_status = 2;
+            $activityAcceptance->save();
 
             // Update tbl_activityAcceptanceApproval
+
+            // Assuming $StoreData has the new data
             $Emails = $StoreData['Email'];
             $Names = $StoreData['Name'];
             $ApproverCompanyNames = $StoreData['ApproverCompanyName'];
             $ApproverPositions = $StoreData['ApproverPosition'];
 
-            foreach ($Emails as $index => $Email) {
-                // Retrieve or create a new instance for each approver
-                $activityAcceptanceApproval = tbl_activityAcceptanceApproval::firstOrNew(
-                    ['aaa_activityAcceptance' => $aaa_activityAcceptance, 'aaa_email' => $Email]
-                );
+            // Check if we got a result
+            if ($getApprovalId) {
+                // Extract the activity acceptance ID
+                $approvalId = $getApprovalId->aaa_activityAcceptance;
 
-                $activityAcceptanceApproval->aaa_email = $Email;
-                $activityAcceptanceApproval->aaa_name = $Names[$index];
-                $activityAcceptanceApproval->aaa_company = $ApproverCompanyNames[$index];
-                $activityAcceptanceApproval->aaa_position = $ApproverPositions[$index];
-                $activityAcceptanceApproval->aaa_status = "PENDING";
-                $activityAcceptanceApproval->save();
+                // Delete existing data with matching aaa_activityAcceptance
+                tbl_activityAcceptanceApproval::where('aaa_activityAcceptance', $approvalId)->delete();
+
+                // Populate the table with new data
+                for ($i = 0; $i < count($Emails); $i++) {
+                    $activityAcceptanceApproval = new tbl_activityAcceptanceApproval();
+                    $activityAcceptanceApproval->aaa_email = $Emails[$i];
+                    $activityAcceptanceApproval->aaa_name = $Names[$i];
+                    $activityAcceptanceApproval->aaa_company = $ApproverCompanyNames[$i];
+                    $activityAcceptanceApproval->aaa_position = $ApproverPositions[$i];
+                    $activityAcceptanceApproval->aaa_status = "PENDING";
+                    $activityAcceptanceApproval->aaa_activityAcceptance = $approvalId;
+                    $activityAcceptanceApproval->save();
+                }
+            } else {
+                throw new \Exception('No matching activity acceptance ID found.');
             }
 
             return response()->json(['success' => true]);
@@ -255,7 +261,7 @@ class EmailSendingController extends Controller
 
             $ApprovalReferenceNumber = $Act_CompletionData['approval_refno'];
             $ApprovalId = $Act_CompletionData['Ar_id'];
-          
+
 
             $getApprovalId = tbl_activityReport::leftJoin('tbl_activityAcceptance', 'tbl_activityReport.ar_id', '=', 'tbl_activityAcceptance.aa_activity_report')
                 ->leftJoin('tbl_activityAcceptanceApproval', 'tbl_activityAcceptance.aa_id', '=', 'tbl_activityAcceptanceApproval.aaa_activityAcceptance')

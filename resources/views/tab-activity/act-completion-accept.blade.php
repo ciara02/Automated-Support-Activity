@@ -220,7 +220,7 @@ use Carbon\Carbon;
                     <!-- This is where the approvers will be dynamically inserted -->
                 </div>
                 <div class="card-footer">
-                    <button type="button" class="btn btn-primary" id="add-approver">Add</button>
+                    <button type="button" class="btn btn-primary" id="add-approver" disabled>Add</button>
                 </div>
             </div>
 

@@ -6,8 +6,10 @@ $(document).ready(function () {
     }
 
     function toggleApproversInputs(disabled) {
-        $('#MultiParticipant input').prop('disabled', disabled);
+        $('#approvers-container').find('input, button').prop('disabled', disabled);
+        $('#add-approver').prop('disabled', disabled);
     }
+    
 
     // Function to toggle visibility of buttons
     function toggleButtons(editMode) {
@@ -33,13 +35,14 @@ $(document).ready(function () {
 
         toggleInputs(true); // Enable inputs
         toggleButtons(true);
-        toggleApproversInputs(false);
+        // toggleApproversInputs(false);
     });
 
     // Cancel button click event
     $('#Cancel').click(function () {
         toggleInputs(true); // Disable inputs
         toggleButtons(false); // Show forward and clone buttons
+        toggleApproversInputs(true);
     });
 
 
@@ -148,36 +151,127 @@ $(document).ready(function () {
 
 ////////////////////////////////// Get Approvers /////////////////////////////////////
 
+// $(document).ready(function () {
+//     function generateApproverRow(index, data = {}) {
+//         return `
+//             <div class="row approver-row mt-2">
+//                 <div class="col-md-2">
+//                     <div class="form-group">
+//                         <label for="company_name_${index}" class="form-label mb-2">Company Name:</label>
+//                         <input type="text" class="form-control" id="company_name_${index}" value="${data.aaa_company || ''}"  required >
+//                     </div>
+//                 </div>
+//                 <div class="col-md-2">
+//                     <div class="form-group">
+//                         <label for="approver_name_${index}" class="form-label mb-2">Approver Name:</label>
+//                         <input type="text" class="form-control" id="approver_name_${index}" value="${data.aaa_name || ''}"  required>
+//                     </div>
+//                 </div>
+//                 <div class="col-md-2">
+//                     <div class="form-group">
+//                         <label for="position_${index}" class="form-label mb-2">Position:</label>
+//                         <input type="text" class="form-control" id="position_${index}" value="${data.aaa_position || ''}"  required>
+//                     </div>
+//                 </div>
+//                 <div class="col-md-3">
+//                     <div class="form-group">
+//                         <label for="email_add_${index}" class="form-label mb-2">Email:</label>
+//                         <input type="text" class="form-control" id="email_add_${index}" value="${data.aaa_email || ''}"  required>
+//                     </div>
+//                 </div>
+//                 <div class="col-md-2 mt-2 d-flex align-items-end justify-content-start">
+//                     <button type="button" class="btn btn-danger delete-approver" >Delete</button>
+//                 </div>
+//             </div>
+//         `;
+//     }
+
+//     // Attach click event only once for the table rows
+//     $('#activity-accept-table tbody').on('click', 'tr', function () {
+     
+//         var Ref_No = $(this).find('td:eq(2)').text();
+       
+//         $.ajaxSetup({
+//             headers: {
+//                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+//             }
+//         });
+
+//         $.ajax({
+//             url: '/tab-activity/getRefNumber',
+//             method: 'POST',
+//             data: {
+//                 refNumber: Ref_No
+//             },
+//             success: function (response) {
+
+//                 var container = $('#approvers-container');
+//                 container.empty();
+
+//                 if (response && response.length > 0) {
+//                     var ar_id = response[0].ar_id;
+//                     $('#Ar_IdCompletion').val(ar_id).prop('disabled', true);
+//                     console.log("Response From Approver Server Id", ar_id);
+
+//                     response.forEach(function (data, index) {
+//                         container.append(generateApproverRow(index, data,true));
+//                     });
+//                 } else {
+//                     container.append(generateApproverRow(0,{}));
+//                 }
+//             },
+//             error: function (xhr, status, error) {
+//                 console.error('Error:', xhr.responseText);
+//             }
+//         });
+//     });
+
+//     // Attach click event only once for the "Add Approver" button
+//     $('#add-approver').on('click', function () {
+//         var container = $('#approvers-container');
+//         var index = container.children('.approver-row').length;
+//         container.append(generateApproverRow(index,{}));
+    
+//     });
+
+//     // Delegate event listener for delete buttons
+//     $('#approvers-container').on('click', '.delete-approver', function () {
+//         $(this).closest('.approver-row').remove();
+//     });
+
+// });
+
 $(document).ready(function () {
-    function generateApproverRow(index, data = {}) {
+    function generateApproverRow(index, data = {}, disabled = true) {
+        const disableAttr = disabled ? 'disabled' : '';
         return `
             <div class="row approver-row mt-2">
                 <div class="col-md-2">
                     <div class="form-group">
                         <label for="company_name_${index}" class="form-label mb-2">Company Name:</label>
-                        <input type="text" class="form-control" id="company_name_${index}" value="${data.aaa_company || ''}" required>
+                        <input type="text" class="form-control" id="company_name_${index}" value="${data.aaa_company || ''}" ${disableAttr} required >
                     </div>
                 </div>
                 <div class="col-md-2">
                     <div class="form-group">
                         <label for="approver_name_${index}" class="form-label mb-2">Approver Name:</label>
-                        <input type="text" class="form-control" id="approver_name_${index}" value="${data.aaa_name || ''}" required>
+                        <input type="text" class="form-control" id="approver_name_${index}" value="${data.aaa_name || ''}" ${disableAttr} required>
                     </div>
                 </div>
                 <div class="col-md-2">
                     <div class="form-group">
                         <label for="position_${index}" class="form-label mb-2">Position:</label>
-                        <input type="text" class="form-control" id="position_${index}" value="${data.aaa_position || ''}" required>
+                        <input type="text" class="form-control" id="position_${index}" value="${data.aaa_position || ''}" ${disableAttr} required>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="form-group">
                         <label for="email_add_${index}" class="form-label mb-2">Email:</label>
-                        <input type="text" class="form-control" id="email_add_${index}" value="${data.aaa_email || ''}" required>
+                        <input type="text" class="form-control" id="email_add_${index}" value="${data.aaa_email || ''}" ${disableAttr} required>
                     </div>
                 </div>
                 <div class="col-md-2 mt-2 d-flex align-items-end justify-content-start">
-                    <button type="button" class="btn btn-danger delete-approver">Delete</button>
+                    <button type="button" class="btn btn-danger delete-approver" ${disableAttr}>Delete</button>
                 </div>
             </div>
         `;
@@ -186,7 +280,6 @@ $(document).ready(function () {
     // Attach click event only once for the table rows
     $('#activity-accept-table tbody').on('click', 'tr', function () {
         var Ref_No = $(this).find('td:eq(2)').text();
-
         $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -200,7 +293,6 @@ $(document).ready(function () {
                 refNumber: Ref_No
             },
             success: function (response) {
-
                 var container = $('#approvers-container');
                 container.empty();
 
@@ -210,11 +302,14 @@ $(document).ready(function () {
                     console.log("Response From Approver Server Id", ar_id);
 
                     response.forEach(function (data, index) {
-                        container.append(generateApproverRow(index, data));
+                        container.append(generateApproverRow(index, data, true));
                     });
                 } else {
-                    container.append(generateApproverRow(0));
+                    container.append(generateApproverRow(0, {}, true));
                 }
+
+                // Disable the add button initially
+                $('#add-approver').prop('disabled', true);
             },
             error: function (xhr, status, error) {
                 console.error('Error:', xhr.responseText);
@@ -226,14 +321,22 @@ $(document).ready(function () {
     $('#add-approver').on('click', function () {
         var container = $('#approvers-container');
         var index = container.children('.approver-row').length;
-        container.append(generateApproverRow(index));
+        container.append(generateApproverRow(index, {}, false));
     });
 
     // Delegate event listener for delete buttons
     $('#approvers-container').on('click', '.delete-approver', function () {
         $(this).closest('.approver-row').remove();
     });
+
+    // Enable fields and buttons when Edit button is clicked
+    $('#EditButton').on('click', function () {
+        $('#approvers-container input').prop('disabled', false);
+        $('#approvers-container button').prop('disabled', false);
+        $('#add-approver').prop('disabled', false);
+    });
 });
+
 
 
 
