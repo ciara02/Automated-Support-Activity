@@ -589,6 +589,28 @@ $(document).ready(function () {
             complete: trackProgress
         }));
 
+        ajaxRequests.push($.ajax({
+            url: '/tab-activity/index/getDigiknowFile',
+            type: 'GET',
+            data: { refNo: referenceNumber },
+            success: function (response) {
+                console.log('Response from server: ', response);
+                if (response.retrieve_digiknowfile) {
+                    let filePath = 'uploads/' + response.retrieve_digiknowfile; // Adjust the path as needed
+                    console.log(filePath);
+                    $('#digiknowfileDisplay').html(`
+                                <a href="${filePath}" target="_blank">${response.retrieve_digiknowfile}</a>
+                            `);
+                } else {
+                    $('#digiknowfileDisplay').html('<p>No file found.</p>');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('AJAX error:', status, error);
+            },
+            complete: trackProgress
+        }));
+
         // // $('#exampleModal').modal('show');
         //    $.when.apply($, ajaxRequests).done(function() {
         //     $("#loading-overlay").hide();

@@ -85,6 +85,51 @@ class EditandCloneController extends Controller
 
         $ActionPlanandRecommendation = $request->input('ActionPlanRecommendation');
 
+        
+        $Stra_TopicName = $request->input('Stra_TopicName');
+        $Stra_DateStart = $request->input('Stra_DateStart');
+        $Stra_DateEnd = $request->input('Stra_DateEnd');
+
+        $POC_ProdModel = $request->input('POC_ProdModel');
+        $POC_AssetCode = $request->input('POC_AssetCode');
+        $POC_DateStart = $request->input('POC_DateStart');
+        $POC_DateEnd = $request->input('POC_DateEnd');
+
+        $Tech_Title = $request->input('Tech_Title');
+        $Tech_examCode = $request->input('Tech_examCode');
+        $Tech_status = $request->input('Tech_status');
+        $Tech_ScoreDropdown = $request->input('Tech_ScoreDropdown');
+        $Tech_examType = $request->input('Tech_examType');
+        $Tech_incStatus = $request->input('Tech_incStatus');
+        $Tect_incDetails = $request->input('Tect_incDetails');
+        $Tech_examAmount = $request->input('Tech_examAmount');
+
+        $Tech_ProdLearned = $request->input('Tech_ProdLearned');
+
+        $Skills_trainingName = $request->input('Skills_trainingName');
+        $Skills_speaker = $request->input('Skills_speaker');
+        $Skills_location = $request->input('Skills_location');
+        $Skill_bpcheckBox = $request->input('Skill_bpcheckBox');
+        $Skills_eucheckbox = $request->input('Skills_eucheckbox');
+        $Skill_msicheckbox = $request->input('Skill_msicheckbox');
+
+        $Bp_digiCheckbox = $request->input('Bp_digiCheckbox');
+        $Eu_digiCheckbox = $request->input('Eu_digiCheckbox');
+
+        $Internal_Msi = $request->input('Internal_Msi');
+        $Internal_Percent = $request->input('Internal_Percent');
+        $Internal_Attendance = $request->input('Internal_Attendance');
+
+        $Memo_Issued = $request->input('Memo_Issued');
+        $Memo_Details = $request->input('Memo_Details');
+
+        $Engr_feedback = $request->input('Engr_feedback');
+        $Engr_rating = $request->input('Engr_rating');
+
+        $T2R_topic = $request->input('T2R_topic');
+        $T2R_datestart = $request->input('T2R_datestart');
+        $T2R_dateEnd = $request->input('T2R_dateEnd');
+
         $reportconvert = 0;
         $statusconvert = 0;
         $projtypeconvert = 0;
@@ -193,6 +238,61 @@ class EditandCloneController extends Controller
             $activityReport->ar_custRequirements = $CustomerRequirements;
             $activityReport->ar_activityDone = $ActivityDone;
             $activityReport->ar_agreements = $Agreements_modal;
+
+             ////////////////////StraCert //////////////////////////////////
+             $activityReport->ar_topic = $Stra_TopicName;
+             $activityReport->ar_dateStart = $Stra_DateStart;
+             $activityReport->ar_dateEnd = $Stra_DateEnd;
+ 
+             ///////////////////POC/////////////////////////////////////////
+             $activityReport->ar_POCproductModel = $POC_ProdModel;
+             $activityReport->ar_POCassetOrCode = $POC_AssetCode;
+             $activityReport->ar_POCdateStart = $POC_DateStart;
+             $activityReport->ar_POCdateEnd = $POC_DateEnd;
+ 
+             ///////////////////Tech Certificate/////////////////////////////////////////
+             $activityReport->ar_title = $Tech_Title;
+             $activityReport->ar_examName = $Tech_examCode;
+             $activityReport->ar_takeStatus = $Tech_status;
+             $activityReport->ar_score = $Tech_ScoreDropdown;
+             $activityReport->ar_examType = $Tech_examType;
+             $activityReport->ar_incStatus = $Tech_incStatus;
+             $activityReport->ar_incDetails = $Tect_incDetails;
+             $activityReport->ar_incAmount = $Tech_examAmount;
+ 
+             ////////////////////TechLearned///////////////////////////////////////
+             $activityReport->ar_prodLearned = $Tech_ProdLearned;
+ 
+             /////////////////////Skills Dev/////////////////////////////////////
+             $activityReport->ar_trainingName = $Skills_trainingName;
+             $activityReport->ar_speakers = $Skills_speaker;
+             $activityReport->ar_location = $Skills_location;
+             $activityReport->ar_attendeesBPs = $Skill_bpcheckBox;
+             $activityReport->ar_attendeesEUs = $Skills_eucheckbox;
+             $activityReport->ar_attendeesMSI = $Skill_msicheckbox;
+ 
+             /////////////////////DigiKnow/////////////////////////////////////
+             $activityReport->ar_recipientBPs = $Bp_digiCheckbox;
+             $activityReport->ar_recipientEUs = $Eu_digiCheckbox;
+ 
+             /////////////////////Internal Proj/////////////////////////////////////
+             $activityReport->ar_projName = $Internal_Msi;
+             $activityReport->ar_compPercent = $Internal_Percent;
+             $activityReport->ar_perfectAtt = $Internal_Attendance;
+ 
+              /////////////////////Memo/////////////////////////////////////
+              $activityReport->ar_memoIssued = $Memo_Issued;
+              $activityReport->ar_memoDetails = $Memo_Details;
+ 
+             /////////////////////Engr Feedback/////////////////////////////////////
+              $activityReport->ar_feedbackEngr = $Engr_feedback;
+              $activityReport->ar_rating = $Engr_rating;
+ 
+             /////////////////////T2R/////////////////////////////////////
+              $activityReport->ar_topic = $T2R_topic;
+              $activityReport->ar_dateStart = $T2R_datestart;
+              $activityReport->ar_dateEnd = $T2R_dateEnd;
+ 
 
             /////////////////// Time Expected, Reported, Exited //////////////////
 
@@ -401,24 +501,40 @@ class EditandCloneController extends Controller
     public function GetImage(Request $request)
     {
         $file = $request->file('file');
+        $digiknow_file = $request->file('digiknow_file'); // Retrieve digiknow_file
         $ar_id = $request->input('ar_id'); // Get the ar_id from the request
 
-        // Check if a file has been uploaded
-        if ($file) {
-            // Generate a unique filename
+        // Check if the record with the given ar_id exists
+        $imageModel = tbl_attachments::where('att_ar_id', $ar_id)->first();
+        $digiKnow_imageModel = tbl_digiKnow_flyer::where('att_ar_id', $ar_id)->first();
+
+        if (!$imageModel) {
+            // No existing record found, save the file instead
+
+            Log::info("Existing Record not found, Save file Instead");
+
+            // Generate unique filenames
             $filename = uniqid() . '_' . $file->getClientOriginalName();
+            $digiKnow_filename = uniqid() . '_' . $digiknow_file->getClientOriginalName();
 
             // Specify the destination path
             $destinationPath = public_path('uploads');
 
-            // Move the uploaded file to the destination path
+            // Move the uploaded files to the destination path
             $file->move($destinationPath, $filename);
+            $digiknow_file->move($destinationPath, $digiKnow_filename);
 
-            // Save the file path to the database
+            // Save the file paths to the database
             $imageModel = new tbl_attachments();
             $imageModel->att_ar_id = $ar_id;
             $imageModel->att_name = $filename;
             $imageModel->save();
+
+            $digiKnow_imageModel = new tbl_digiKnow_flyer();
+            $digiKnow_imageModel->ar_id = $ar_id;
+            $digiKnow_imageModel->attachment = $digiKnow_filename;
+            $digiKnow_imageModel->save();
+
 
             // Return success message
             return response()->json(['message' => 'File Data saved successfully'], 200);

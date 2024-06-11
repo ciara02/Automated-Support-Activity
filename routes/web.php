@@ -79,6 +79,7 @@ Route::get('/tab-activity/index/GetProgramActReport', [ActivityController::class
 
 // Get File 
 Route::get('/tab-activity/index/getFile', [ActivityController::class, 'getFile']);
+Route::get('/tab-activity/index/getDigiknowFile', [ActivityController::class, 'getDigiknowFile']);
 
 Route::get('/tab-activity/index/getOthers', [ActivityController::class, 'getOthers']);
 Route::get('/tab-activity/index/get_skills_dev', [ActivityController::class, 'get_skills_dev']);
