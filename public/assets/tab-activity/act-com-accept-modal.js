@@ -329,6 +329,11 @@ $(document).ready(function () {
                 .filter(email => email !== '' && validateEmail(email));
         }
 
+        // Function to check for duplicates in an array of Emails
+        function hasDuplicates(array) {
+            return new Set(array).size !== array.length;
+             }
+
         // Capture the current time
         var currentTime = new Date().toLocaleTimeString('en-GB', { hour12: false });
         // Set the value of the hidden time input
@@ -358,15 +363,16 @@ $(document).ready(function () {
                       ApproverCompanyName.push(company);
                       Name.push(name);
                       ApproverPosition.push(position);
-                      Email.push(validEmails.join(', '));
+                      Email.push(email);
                   }
               });
 
-        console.log('Approver Email:',Email);
-        console.log('Approver Name:',Name);
-        console.log('Company Name:',ApproverCompanyName);
-        console.log('Position:',ApproverPosition);
-        console.log('Ar Id:',Ar_id);
+               /// Check for duplicate emails
+        if (hasDuplicates(Email)) {
+            alert("Duplicate Email for Approvers");
+            $("#loading-overlay").hide();
+            return false; // Abort the process
+        }
 
         var StoreData = {
             Ar_id: Ar_id,

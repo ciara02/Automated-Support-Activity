@@ -135,11 +135,23 @@ class EmailSendingController extends Controller
 
             // Update tbl_activityAcceptance
             $activityAcceptance = tbl_activityAcceptance::where('aa_activity_report', $ActivityReportId)->first();
-            if (!$activityAcceptance) {
-                return response()->json(['success' => false, 'error' => 'Failed to retrieve the activity acceptance.']);
-            }
-            $activityAcceptance->aa_status = 1;
-            $activityAcceptance->save();
+              // If it exists, delete it
+              if ($activityAcceptance) {
+            $activityAcceptance->delete();
+              }
+
+            $AcceptanceCreatedBy = $StoreData['CreatedBy'];
+            $AcceptanceCreatedDate = $StoreData['CreatedDateTime'];
+            $AcceptanceReportId = $StoreData['Ar_id'];
+
+            $newActivityAcceptance = new tbl_activityAcceptance();
+            $newActivityAcceptance->aa_activity_report = $AcceptanceReportId;
+            $newActivityAcceptance->aa_created_by = $AcceptanceCreatedBy;
+            $newActivityAcceptance->aa_date_created = $AcceptanceCreatedDate;
+            $newActivityAcceptance->aa_status = 1;
+            $newActivityAcceptance->save();
+
+            $aa_id = $newActivityAcceptance->aa_id;
 
             //////////////////////// Update tbl_activityAcceptanceApproval /////////////////////////////////////////
 
@@ -150,16 +162,18 @@ class EmailSendingController extends Controller
             $ApproverPositions = $StoreData['ApproverPosition'];
 
             // Check if we got a result
-            if ($getApprovalId) {
-                // Extract the activity acceptance ID
-                $approvalId = $getApprovalId->aaa_activityAcceptance;
-
+            if ($aa_id) {
+                // Previous aaa_activityAcceptance id so that I can delete it in the database
+                $PreviousId = $getApprovalId->aaa_activityAcceptance;
+                //Current aaa_activityAcceptance id I got after saving the new Approvers
+                $approvalId = $aa_id;
                 // Delete existing data with matching aaa_activityAcceptance
-                tbl_activityAcceptanceApproval::where('aaa_activityAcceptance', $approvalId)->delete();
+                $activityAcceptanceApproval=tbl_activityAcceptanceApproval::where('aaa_activityAcceptance', $PreviousId)->delete();
 
                 // Populate the table with new data
                 for ($i = 0; $i < count($Emails); $i++) {
                     $activityAcceptanceApproval = new tbl_activityAcceptanceApproval();
+                    $activityAcceptanceApproval->aaa_activityAcceptance = $approvalId ;
                     $activityAcceptanceApproval->aaa_email = $Emails[$i];
                     $activityAcceptanceApproval->aaa_name = $Names[$i];
                     $activityAcceptanceApproval->aaa_company = $ApproverCompanyNames[$i];

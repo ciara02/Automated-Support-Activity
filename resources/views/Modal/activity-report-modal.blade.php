@@ -1027,47 +1027,18 @@
                     </div>
                 </div>
             </div>
-
-            <div class="card mt-2" id="Company">
+             
+            <div class="card mt-2" id="MultiParticipant1">
                 <div class="card-header">
                     Approvers
                 </div>
-                <div class="card-body">
-                    <div class="row approver-fields">
-                        <div class="col-md-2 mt-2">
-                            <div class="form-group">
-                                <label for="company_name" class="form-label mb-2">Company Name:</label>
-                                <input type="text" class="form-control" id="CompanyName" name="company_name[]" placeholder="" value="" required>
-                            </div>
-                        </div>
-                        <div class="col-md-3 mt-2">
-                            <div class="form-group">
-                                <label for="approver_name" class="form-label mb-2">Approver Name:</label>
-                                <input type="text" class="form-control" id="ApproverName" name="approver_name[]" placeholder="" value="" required>
-                            </div>
-                        </div>
-                        <div class="col-md-3 mt-2">
-                            <div class="form-group">
-                                <label for="position" class="form-label mb-2">Position:</label>
-                                <input type="text" class="form-control" id="ApproverPosition" name="position[]" placeholder="" value="" required>
-                            </div>
-                        </div>
-                        <div class="col-md-2 mt-2">
-                            <div class="form-group">
-                                <label for="email_add" class="form-label mb-2">Email:</label>
-                                <input type="text" class="form-control" id="ApproverEmail" name="email_add[]" placeholder="" value="" required>
-                            </div>
-                        </div>
-                        <div class="col-md-2 mt-2 d-flex align-items-end justify-content-start">
-                            <div class="form-group">
-                                <button class="btn btn-success add-approver-field" type="button">Add</button>
-                                <button class="btn btn-danger remove-approver-field" type="button">Remove</button>
-                            </div>
-                        </div>
-                    </div>
+                <div class="card-body" id="approvers-container1">
+                    <!-- This is where the approvers will be dynamically inserted -->
+                </div>
+                <div class="card-footer">
+                    <button type="button" class="btn btn-primary" id="add-approver1">Add</button>
                 </div>
             </div>
-            
   
         <div class="modal-footer d-flex justify-content-center gap-2 custom-position">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
