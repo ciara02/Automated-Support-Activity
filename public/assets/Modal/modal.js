@@ -1431,7 +1431,8 @@ $(document).ready(function () {
         $("#loading-overlay").show();
 
         var approval_refno = $('#refno').val();
-
+        var Ar_id = $('#ArId').val();
+        console.log("Activity Report:", Ar_id);
         var Project_Name = $('#Proj_Name').val();
         var Reseller = $('#reseller').val();
         var Reseller_Contact = $('#reseller_contact').val();
@@ -1468,7 +1469,7 @@ $(document).ready(function () {
         // Storing data in sessionStorage
         var CompletionAcceptanceDataStore = {
             Project_Name, Reseller, Reseller_Contact, ActivityDate, EndUser, EndUser_Contact, Activity_Details,
-            EngineerName, ActivityDone, ApproverEmail, ApproverName, CompanyName, Position, approval_refno
+            EngineerName, ActivityDone, ApproverEmail, ApproverName, CompanyName, Position, approval_refno,Ar_id
         };
 
         $.ajax({
