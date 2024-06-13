@@ -941,6 +941,9 @@
                 <h5 class="modal-title" id="CompletionAcceptanceModal">Completion Acceptance</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
+            <div class="mt-2 ps-2">
+                <p class="reportstatus" id="completionstatus">Status: <span class="status" name="status"></span></p>
+            </div>
             <div class="act_completion">
                 <div class="card" id="Activity Completion">
                     <div class="card-header">

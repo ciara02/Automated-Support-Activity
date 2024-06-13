@@ -1324,6 +1324,11 @@ $(document).ready(function () {
                     var ar_id = response[0].ar_id;
                     console.log("Response From Approver Server Id", ar_id);
 
+                    var status = response[0].aa_status;
+
+                    var displayText = getStatusHtml(status);
+                    $('#completionstatus .status').html(displayText);
+
                     response.forEach(function (data, index) {
                         container.append(generateApproverRow(index, data));
                     });
@@ -1336,6 +1341,19 @@ $(document).ready(function () {
                 console.error('Error:', xhr.responseText);
             }
         });
+
+        function getStatusHtml(status) {
+            switch (status) {
+                case '1':
+                    return "<div class='alert-warning'>DRAFT</div>";
+                case '2':
+                    return "<div class='alert-info'>SENT</div>";
+                case '3':
+                    return "<div class='alert-success'>APPROVED</div>";
+                default:
+                    return "<div class='alert-danger'>DISAPPROVED</div>";
+            }
+        }
     });
 
     // Attach click event only once for the "Add Approver" button

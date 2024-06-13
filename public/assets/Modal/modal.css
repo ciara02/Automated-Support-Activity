@@ -99,3 +99,37 @@
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
+
+
+
+.reportstatus {
+  display: flex;
+  align-items: center;
+}
+.status {
+  margin-left: 10px;
+}
+.alert-warning {
+  background-color: #ffc107; /* Bootstrap warning color */
+  color: #212529; /* Bootstrap dark color */
+  padding: 3px;
+  border-radius: 2px;
+}
+.alert-info {
+  background-color: #17a2b8; /* Bootstrap info color */
+  color: #fff; /* White text */
+  padding: 3px;
+  border-radius: 2px;
+}
+.alert-success {
+  background-color: #28a745; /* Bootstrap success color */
+  color: #fff; /* White text */
+  padding: 3px;
+  border-radius: 2px;
+}
+.alert-danger {
+  background-color: #dc3545; /* Bootstrap danger color */
+  color: #fff; /* White text */
+  padding: 3px;
+  border-radius: 2px;
+}
