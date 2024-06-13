@@ -88,7 +88,7 @@
 <center>
     <div class="container">
         <div class="header d-flex justify-content-center align-items-center">
-            <img src="cid:logo-new.png" class="img-responsive" style="height: 75px;">
+            <img src="cid:official-logo.png" class="img-responsive" style="height: 75px;">
         </div>
 
         <div class="main">
@@ -154,9 +154,10 @@
         </div>
 
         <div style="margin-top: 20px;">
-            <button style="background-color: #ec0c00; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-right:1rem; ">Comment</button>
+            <a href="{{ route('disapprove', ['hash' => $randomHash]) }}" style="background-color: #ec0c00; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-right:1rem; text-decoration: none; display: inline-block;">Comment</a>
+
             {{-- <a href="{{ route('approve', ['hash' => $randomHash]) }}">Approve</a> --}}
-            <a href="{{ route('approve', ['hash' => $randomHash, 'type' => 'ACTIVITY', 'action' => 'APPROVE']) }}">Approve</a>
+            <a href="{{ route('approve', ['hash' => $randomHash, 'type' => 'ACTIVITY', 'action' => 'APPROVE']) }}" style="background-color: #38a041; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-right:1rem; text-decoration: none; display: inline-block;">Approve</a>
 
         </div>
     </div>

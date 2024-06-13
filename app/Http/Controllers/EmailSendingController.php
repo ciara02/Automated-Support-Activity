@@ -135,10 +135,10 @@ class EmailSendingController extends Controller
 
             // Update tbl_activityAcceptance
             $activityAcceptance = tbl_activityAcceptance::where('aa_activity_report', $ActivityReportId)->first();
-              // If it exists, delete it
-              if ($activityAcceptance) {
-            $activityAcceptance->delete();
-              }
+            // If it exists, delete it
+            if ($activityAcceptance) {
+                $activityAcceptance->delete();
+            }
 
             $AcceptanceCreatedBy = $StoreData['CreatedBy'];
             $AcceptanceCreatedDate = $StoreData['CreatedDateTime'];
@@ -168,12 +168,12 @@ class EmailSendingController extends Controller
                 //Current aaa_activityAcceptance id I got after saving the new Approvers
                 $approvalId = $aa_id;
                 // Delete existing data with matching aaa_activityAcceptance
-                $activityAcceptanceApproval=tbl_activityAcceptanceApproval::where('aaa_activityAcceptance', $PreviousId)->delete();
+                $activityAcceptanceApproval = tbl_activityAcceptanceApproval::where('aaa_activityAcceptance', $PreviousId)->delete();
 
                 // Populate the table with new data
                 for ($i = 0; $i < count($Emails); $i++) {
                     $activityAcceptanceApproval = new tbl_activityAcceptanceApproval();
-                    $activityAcceptanceApproval->aaa_activityAcceptance = $approvalId ;
+                    $activityAcceptanceApproval->aaa_activityAcceptance = $approvalId;
                     $activityAcceptanceApproval->aaa_email = $Emails[$i];
                     $activityAcceptanceApproval->aaa_name = $Names[$i];
                     $activityAcceptanceApproval->aaa_company = $ApproverCompanyNames[$i];
@@ -288,12 +288,55 @@ class EmailSendingController extends Controller
             return response()->json(['message' => 'Approval not found'], 404);
         }
 
+        if ($approvalRecord->aaa_status == "APPROVED" || $approvalRecord->aaa_status == "DISAPPROVED") {
+            // If already approved or disapproved
+            return view('EmailTemplate.AlreadyEvaluated');
+        }
+
         // Update the aaa_status to "APPROVED"
         $approvalRecord->aaa_status = "APPROVED";
         $approvalRecord->save();
 
-        // return response()->json(['message' => 'Activity approved successfully']);
-        // Pass the required data to the view
-         return view('EmailTemplate.Approve-Message', compact('type', 'action'));
+        return view('EmailTemplate.Approve-Message', compact('type', 'action'));
+    }
+
+    public function disapprovepage($hash)
+    {
+
+        $approvalRecord = tbl_activityAcceptanceApproval::where('aaa_link_hash', $hash)->first();
+
+        if ($approvalRecord->aaa_status == "APPROVED" || $approvalRecord->aaa_status == "DISAPPROVED") {
+            // If already approved or disapproved
+            return view('EmailTemplate.AlreadyEvaluated');
+        }
+
+
+        return view('EmailTemplate.disapprove-Message', ['hash' => $hash]);
+       
+    }
+
+    public function saveComment(Request $request)
+    {
+        // Validate the request
+        $request->validate([
+            'txtDisapproveReason' => 'required|string',
+            'hash' => 'required|string'
+        ]);
+
+        // Find the approval record based on aaa_link_hash
+        $approvalRecord = tbl_activityAcceptanceApproval::where('aaa_link_hash', $request->hash)->first();
+
+        // Check if a record was found
+        if (!$approvalRecord) {
+            return response()->json(['message' => 'Approval not found'], 404);
+        }
+
+        // Update the record
+        $approvalRecord->aaa_disapprove_reason = $request->txtDisapproveReason;
+        $approvalRecord->aaa_status = "DISAPPROVED";
+        $approvalRecord->save();
+
+        return view('EmailTemplate.disapprove-notification');
+
     }
 }

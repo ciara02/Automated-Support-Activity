@@ -22,6 +22,10 @@ Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout')
 //Approve
 Route::get('/approve/{hash}/{type}/{action}', [EmailSendingController::class, 'approve'])->name('approve');
 
+//Disapprove
+Route::get('/disapprove/{hash}', [EmailSendingController::class, 'disapprovepage'])->name('disapprove');
+Route::post('/save-comment', [EmailSendingController::class, 'saveComment'])->name('save-comment');
+
 Route::group(['middleware'=>['AuthExisted']], function(){
 Route::get('/', [AzureController::class, 'login'])->name('login.page');
 Route::get('/azure', [AzureController::class, 'handleRedirect'])->name('azure-auth');
