@@ -1193,56 +1193,45 @@ $(document).ready(function () {
     });
 });
 
-$(document).ready(function () {
-    // Check if there is a file present
-    if ($('#modal_digiknowFlyersattachment').prop('files').length === 0) {
-        $('#deleteImageButton').hide();
-    } else {
-        $('#deleteImageButton').prop('disabled', true);
-    }
+$(document).ready(function () {    
+    // Handle delete button click
+    $('#saveButton').click(function () {
+        var ar_id = $("#ar_id").val(); // Assuming ar_id is retrieved from a hidden input or relevant field
+        var digiknow_file_data = $('#modal_digiknowFlyersattachment').prop('files')[0];
 
-    // Enable the delete button when the edit button is clicked
-    $('#editbutton').click(function () {
-            $('#deleteImageButton').prop('disabled', false).show();
+        console.log('ar_id:', ar_id);
+        console.log('digiknow_file:', digiknow_file_data ? digiknow_file_data.name : null);
+
+        if (ar_id) {
+            $.ajax({
+                url: '/tab-activity/index/deleteImage', // Endpoint to delete the image
+                type: 'POST',
+                data: {
+                    ar_id: ar_id,
+                    digiknow_file: digiknow_file_data ? digiknow_file_data.name : null,
+                    _token: $('meta[name="csrf-token"]').attr('content') // Include CSRF token
+                },
+                success: function (response) {
+                    console.log('Image deleted successfully:', response);
+                    // Assuming there is an image element to remove
+                    $('#imageElement').fadeOut('slow', function() {
+                        $(this).remove();
+                    });
+                    // Hide and show appropriate elements after deletion
+                    $('#digiknowfileDisplay').hide();
+                    $('#modal_digiknowFlyersattachment').show();
+                    // Hide the delete button after successful deletion
+                    $('#deleteImageButton').hide();
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error deleting image:', error);
+                }
+            });
+        } else {
+            console.error("Error: ar_id is not available.");
+        }
     });
-    
-        $('#deleteImageButton').click(function () {
-            console.log('Delete button clicked');
-            var ar_id = $("#ar_id").val(); // Get the ar_id value from a hidden input or relevant field
-            var digiknow_file_data = $('#modal_digiknowFlyersattachment').prop('files')[0];
-    
-            console.log('ar_id:', ar_id);
-            console.log('digiknow_file:', digiknow_file_data ? digiknow_file_data.name : null);
-    
-            if (ar_id) {
-                $.ajax({
-                    url: '/tab-activity/index/deleteImage', // Your delete endpoint
-                    type: 'POST',
-                    data: {
-                        ar_id: ar_id,
-                        digiknow_file: digiknow_file_data ? digiknow_file_data.name : null, // Send the digiknow file name if available
-                        _token: $('meta[name="csrf-token"]').attr('content') // Correctly include the CSRF token
-                    },
-                    success: function (response) {
-                        console.log('Image deleted successfully:', response);
-                        // Smoothly remove the image element from the view
-                        $('#imageElement').fadeOut('slow', function() {
-                            $(this).remove();
-                        });
-                        // Hide the digiknowfileDisplay and show the file input
-                        $('#digiknowfileDisplay').hide();
-                        $('#modal_digiknowFlyersattachment').show();
-                    },
-                    error: function (xhr, status, error) {
-                        console.error('Error deleting image:', error, xhr.responseText);
-                    }
-                });
-            } else {
-                console.error("Error: ar_id is not available.");
-            }
-        });
-    });
-    
+});
 
 
 

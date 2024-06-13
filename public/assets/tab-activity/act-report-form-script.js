@@ -590,7 +590,7 @@ $(document).ready(function () {
             complete: trackProgress
         }));
 
-        ajaxRequests.push($.ajax({
+        $.ajax({
             url: '/tab-activity/index/getDigiknowFile',
             type: 'GET',
             data: { refNo: referenceNumber },
@@ -598,46 +598,78 @@ $(document).ready(function () {
                 console.log('Response from server: ', response);
         
                 if (response.retrieve_digiknowfile) {
-                    let filePath = 'uploads/' + response.retrieve_digiknowfile; // Adjust the path as needed
+                    let filePath = 'uploads/' + response.retrieve_digiknowfile;
                     let mimeType = xhr.getResponseHeader('Content-Type');
                     console.log('MIME Type: ', mimeType);
         
-                    // Map MIME types to corresponding icons
                     const mimeToIcon = {
                         'application/pdf': '/assets/img/pdf.png',
                         'image/png': '/assets/img/jpg.png',
                         'image/jpeg': '/assets/img/jpg.png',
                         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': '/assets/img/excel.png',
-                        'image/svg+xml': '/assets/img/svg.png',
+                        'image/svg+xml': '/assets/img/jpg.png',
                         'application/msword': '/assets/img/doc.png',
                         'text/plain': '/assets/img/txt.png'
                         // Add more mappings as needed
                     };
         
-                    // Default icon path
                     let iconPath = '/assets/img/jpg.png';
-        
-                    // Determine the appropriate icon path based on MIME type
                     if (mimeToIcon[mimeType]) {
                         iconPath = mimeToIcon[mimeType];
                     }
         
-                    // Set up the HTML to display the icon and file link
-                    $('#digiknowfileDisplay').html(`
-                        <div style="position: relative; display: inline-block;">
-                            <img src="${iconPath}" alt="File Icon" style="width:50px;height:50px;">
-                        </div>
-                        <a href="${filePath}" target="_blank">${response.retrieve_digiknowfile}</a>
-                    `);
+                    // Function to set the display for the file
+                    function setFileDisplay() {
+                        $('#digiknowfileDisplay').html(`
+                            <div style="margin-left: 2%;"> 
+                                <div style="position: relative; display: inline-block; margin-left:8%;" >
+                                    <img src="${iconPath}" alt="File Icon" style="width:50px;height:50px;">
+                                     <button id="removeFileButton" class="btn btn-danger btn-sm remove-button" style="position: absolute; top: -9px; right: 0; width: 20px; height: 20px; border-radius: 50%; padding: 0;"><i class="bi bi-x"></i></button>
+                                </div>
+                                <div>
+                                    <a href="${filePath}" target="_blank">${response.retrieve_digiknowfile}</a>
+                                </div>
+                            </div>
+                        `);
+        
+                        // Handle remove file button click
+                        $('#removeFileButton').click(function () {
+                            ar_id = ""; // Clear other associated data as needed
+                            digiknow_file_data = null; // Clear the file data
+                            $('#digiknowfileDisplay').empty(); // Clear the displayed file
+                            $('#removeFileButton').hide(); // Hide remove button after removal
+                        });
+        
+                        $('#removeFileButton').hide(); // Initially hide remove button
+                        // Handle edit button click to show remove button
+                        $('#editbutton').click(function () {
+                            $('#removeFileButton').show(); // Show remove button on edit
+                        });
+                        $('#cloneButton').click(function () {
+                            $('#removeFileButton').show(); // Show remove button on edit
+                        });
+                    }
+        
+                    setFileDisplay(); // Set the file display initially
+        
+                    // Handle cancel button click to restore empty state
+                    $('#cancelButton').click(function () {
+                        setFileDisplay(); // Set the file display initially
+                        $('#removeFileButton').hide(); // Hide remove button if no file found
+                    });
                 } else {
+                    // No file found case
                     $('#digiknowfileDisplay').html('<p>No file found.</p>');
+                    $('#removeFileButton').hide(); // Ensure remove button is hidden if no file found
                 }
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);
+                $('#digiknowfileDisplay').html('<p>Error fetching file.</p>');
             },
-            complete: trackProgress
-        }));       
+            complete: trackProgress // Optional function for handling completion
+        });        
+
 
         // // $('#exampleModal').modal('show');
         //    $.when.apply($, ajaxRequests).done(function() {
