@@ -1432,6 +1432,9 @@ $(document).ready(function () {
                var Name = [];
                var ApproverCompanyName = [];
                var ApproverPosition = [];
+
+               var hasEmptyFields = false;
+
        
                $('.approver-row').each(function () {
                    var company = $(this).find('input[id^="act_company_name"]').val();
@@ -1440,13 +1443,24 @@ $(document).ready(function () {
                    var email = $(this).find('input[id^="act_email_add"]').val();
                    var validEmails = getValidEmails(email);
        
-                   if (company || name || position || validEmails.length > 0) {
-                       ApproverCompanyName.push(company);
-                       Name.push(name);
-                       ApproverPosition.push(position);
-                       Email.push(email);
-                   }
-               });
+                   if (!company || !name || !position || validEmails.length === 0) {
+                    hasEmptyFields = true;
+                    return false; // Exit the each loop
+                }
+    
+                ApproverCompanyName.push(company);
+                Name.push(name);
+                ApproverPosition.push(position);
+                Email.push(email);
+            });
+    
+
+        if (hasEmptyFields) {
+            alert("All approver fields must be filled out.");
+            $("#loading-overlay").hide();
+            return false; // Abort the process
+        }
+
 
         /// Check for duplicate emails
         if (hasDuplicates(Email)) {
