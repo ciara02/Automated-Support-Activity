@@ -5,7 +5,7 @@
             <div class="modal-header">
                 <h1 class="modal-title fs-5" id="exampleModal">Activity Report</h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-
+            <input type="hidden" id="ar_id" name="ar_id_hidden">
             </div>
 
             <div class="Reports">
@@ -678,8 +678,8 @@
                                     <input type="file" class="form-control" id="modal_digiknowFlyersattachment"
                                         name="modal_digiknowFlyersattachment" aria-describedby="digiknowFlyersattachment">
                                         <p class="text" style="color: rgb(0, 0, 0);">Attachments:</p>
-                                      <div id="digiknowfileDisplay" class="mt-3"></div>
-
+                                      <div id="digiknowfileDisplay" class="mt-3" name="digiknowfileDisplay"> </div>
+                                      <button type="button" class="btn btn-danger mt-3" id="deleteImageButton" >Delete Image</i></button>
                                     <div class="align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                         <div class="mt-3 d-flex justify-content-left align-items-center">
                                             <div class="input-group" style="width:fit-content;margin-right:10px;">

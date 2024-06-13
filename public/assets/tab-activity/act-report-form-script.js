@@ -227,6 +227,7 @@ $(document).ready(function () {
                 $('#customerReqfield').val(response.cust_requirements);
                 $('#activity_donefield').val(response.activity_done.replace(/<br\s*\/?>/g, '\n'));
                 $('#Agreementsfield').val(response.agreements);
+                $('#ar_id').val(response.ar_id);
 
 
             },
@@ -593,14 +594,41 @@ $(document).ready(function () {
             url: '/tab-activity/index/getDigiknowFile',
             type: 'GET',
             data: { refNo: referenceNumber },
-            success: function (response) {
+            success: function (response, status, xhr) {
                 console.log('Response from server: ', response);
+        
                 if (response.retrieve_digiknowfile) {
                     let filePath = 'uploads/' + response.retrieve_digiknowfile; // Adjust the path as needed
-                    console.log(filePath);
+                    let mimeType = xhr.getResponseHeader('Content-Type');
+                    console.log('MIME Type: ', mimeType);
+        
+                    // Map MIME types to corresponding icons
+                    const mimeToIcon = {
+                        'application/pdf': '/assets/img/pdf.png',
+                        'image/png': '/assets/img/jpg.png',
+                        'image/jpeg': '/assets/img/jpg.png',
+                        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': '/assets/img/excel.png',
+                        'image/svg+xml': '/assets/img/svg.png',
+                        'application/msword': '/assets/img/doc.png',
+                        'text/plain': '/assets/img/txt.png'
+                        // Add more mappings as needed
+                    };
+        
+                    // Default icon path
+                    let iconPath = '/assets/img/jpg.png';
+        
+                    // Determine the appropriate icon path based on MIME type
+                    if (mimeToIcon[mimeType]) {
+                        iconPath = mimeToIcon[mimeType];
+                    }
+        
+                    // Set up the HTML to display the icon and file link
                     $('#digiknowfileDisplay').html(`
-                                <a href="${filePath}" target="_blank">${response.retrieve_digiknowfile}</a>
-                            `);
+                        <div style="position: relative; display: inline-block;">
+                            <img src="${iconPath}" alt="File Icon" style="width:50px;height:50px;">
+                        </div>
+                        <a href="${filePath}" target="_blank">${response.retrieve_digiknowfile}</a>
+                    `);
                 } else {
                     $('#digiknowfileDisplay').html('<p>No file found.</p>');
                 }
@@ -609,7 +637,7 @@ $(document).ready(function () {
                 console.error('AJAX error:', status, error);
             },
             complete: trackProgress
-        }));
+        }));       
 
         // // $('#exampleModal').modal('show');
         //    $.when.apply($, ajaxRequests).done(function() {

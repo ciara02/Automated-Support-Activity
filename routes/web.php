@@ -87,6 +87,9 @@ Route::get('/tab-activity/index/get_skills_dev', [ActivityController::class, 'ge
 // Activity Report Save Image
 Route::post('/tab-activity/index/getImage', [EditandCloneController::class, 'GetImage']);
 Route::post('/tab-activity/index/editImage', [EditandCloneController::class, 'editImage']);
+Route::post('/tab-activity/index/GetDigiknowImage', [EditandCloneController::class, 'GetDigiknowImage']);
+Route::post('/tab-activity/index/editDigiknowImage', [EditandCloneController::class, 'editDigiknowImage']);
+Route::post('/tab-activity/index/deleteImage', [EditandCloneController::class, 'deleteImage']);
 
 // Send Email
 Route::post('/EmailTemplate/Act-Report-Email-Forward/send', [EmailSendingController::class, 'ForwardtoEmail'])->name('forward.email');

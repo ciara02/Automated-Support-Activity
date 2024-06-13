@@ -501,12 +501,10 @@ class EditandCloneController extends Controller
     public function GetImage(Request $request)
     {
         $file = $request->file('file');
-        $digiknow_file = $request->file('digiknow_file'); // Retrieve digiknow_file
         $ar_id = $request->input('ar_id'); // Get the ar_id from the request
 
         // Check if the record with the given ar_id exists
         $imageModel = tbl_attachments::where('att_ar_id', $ar_id)->first();
-        $digiKnow_imageModel = tbl_digiKnow_flyer::where('att_ar_id', $ar_id)->first();
 
         if (!$imageModel) {
             // No existing record found, save the file instead
@@ -515,20 +513,47 @@ class EditandCloneController extends Controller
 
             // Generate unique filenames
             $filename = uniqid() . '_' . $file->getClientOriginalName();
-            $digiKnow_filename = uniqid() . '_' . $digiknow_file->getClientOriginalName();
 
             // Specify the destination path
             $destinationPath = public_path('uploads');
 
             // Move the uploaded files to the destination path
             $file->move($destinationPath, $filename);
-            $digiknow_file->move($destinationPath, $digiKnow_filename);
 
             // Save the file paths to the database
             $imageModel = new tbl_attachments();
             $imageModel->att_ar_id = $ar_id;
             $imageModel->att_name = $filename;
             $imageModel->save();
+
+
+            // Return success message
+            return response()->json(['message' => 'File Data saved successfully'], 200);
+        } else {
+            Log::error("Error in Saving Image");
+            return response()->json(['error' => 'Error while uploading file'], 400);
+        }
+    }
+
+    public function GetDigiknowImage(Request $request)
+    {
+        $digiknow_file = $request->file('digiknow_file'); // Retrieve digiknow_file
+        $ar_id = $request->input('ar_id'); // Get the ar_id from the request
+
+        $digiKnow_imageModel = tbl_digiKnow_flyer::where('ar_id', $ar_id)->first();
+
+        if (!$digiKnow_imageModel) {
+            // No existing record found, save the file instead
+
+            Log::info("Existing Record not found, Save file Instead");
+
+            // Generate unique filenames
+            $digiKnow_filename = uniqid() . '_' . $digiknow_file->getClientOriginalName();
+
+            // Specify the destination path
+            $destinationPath = public_path('uploads');
+         
+            $digiknow_file->move($destinationPath, $digiKnow_filename);
 
             $digiKnow_imageModel = new tbl_digiKnow_flyer();
             $digiKnow_imageModel->ar_id = $ar_id;
@@ -960,7 +985,6 @@ class EditandCloneController extends Controller
 
         // Check if the record with the given ar_id exists
         $imageModel = tbl_attachments::where('att_ar_id', $ar_id)->first();
-        $digiKnow_imageModel = tbl_digiKnow_flyer::where('att_ar_id', $ar_id)->first();
 
         if (!$imageModel) {
             // No existing record found, save the file instead
@@ -969,20 +993,52 @@ class EditandCloneController extends Controller
 
             // Generate unique filenames
             $filename = uniqid() . '_' . $file->getClientOriginalName();
-            $digiKnow_filename = uniqid() . '_' . $digiknow_file->getClientOriginalName();
 
             // Specify the destination path
             $destinationPath = public_path('uploads');
 
             // Move the uploaded files to the destination path
             $file->move($destinationPath, $filename);
-            $digiknow_file->move($destinationPath, $digiKnow_filename);
 
             // Save the file paths to the database
             $imageModel = new tbl_attachments();
             $imageModel->att_ar_id = $ar_id;
             $imageModel->att_name = $filename;
             $imageModel->save();
+
+            // Return success message
+            return response()->json(['message' => 'Files saved successfully'], 200);
+        }
+
+    
+        // Handle updating existing records (if needed)
+        // For simplicity, I'll skip this part assuming your logic for updating existing records is correct.
+    
+        // Return success message
+        return response()->json(['message' => 'Files updated successfully'], 200);
+    }
+
+    public function editDigiknowImage(Request $request)
+    {
+        $digiknow_file = $request->file('digiknow_file'); // Retrieve digiknow_file
+        $ar_id = $request->input('ar_id'); // Get the ar_id from the request
+
+        // Check if the record with the given ar_id exists
+        $digiKnow_imageModel = tbl_digiKnow_flyer::where('ar_id', $ar_id)->first();
+
+        if (!$digiKnow_imageModel) {
+            // No existing record found, save the file instead
+
+            Log::info("Existing Record not found, Save file Instead");
+
+            // Generate unique filenames
+            $digiKnow_filename = uniqid() . '_' . $digiknow_file->getClientOriginalName();
+
+            // Specify the destination path
+            $destinationPath = public_path('uploads');
+
+            // Move the uploaded files to the destination path
+            $digiknow_file->move($destinationPath, $digiKnow_filename);
 
             $digiKnow_imageModel = new tbl_digiKnow_flyer();
             $digiKnow_imageModel->ar_id = $ar_id;
@@ -993,11 +1049,48 @@ class EditandCloneController extends Controller
             return response()->json(['message' => 'Files saved successfully'], 200);
         }
 
+
+    
         // Handle updating existing records (if needed)
         // For simplicity, I'll skip this part assuming your logic for updating existing records is correct.
-
+    
         // Return success message
         return response()->json(['message' => 'Files updated successfully'], 200);
     }
+    
 
+    public function deleteImage(Request $request)
+    {
+        $ar_id = $request->input('ar_id');
+        $file = $request->input('file');
+        $digiknow_file = $request->input('digiknow_file');
+    
+        Log::info("Delete request received", ['ar_id' => $ar_id, 'file' => $file, 'digiknow_file' => $digiknow_file]);
+    
+        if ($ar_id) {
+            // Delete the files from the file system
+            if ($file) {
+                $filePath = public_path('uploads/' . $file);
+                if (file_exists($filePath)) {
+                    unlink($filePath);
+                }
+            }
+    
+            if ($digiknow_file) {
+                $digiknowFilePath = public_path('uploads/' . $digiknow_file);
+                if (file_exists($digiknowFilePath)) {
+                    unlink($digiknowFilePath);
+                }
+            }
+    
+            // Delete the records from the database
+            tbl_attachments::where('att_ar_id', $ar_id)->delete();
+            tbl_digiKnow_flyer::where('ar_id', $ar_id)->delete();
+    
+            return response()->json(['message' => 'Files and records deleted successfully'], 200);
+        } else {
+            return response()->json(['message' => 'ar_id is required'], 400);
+        }
+    }
+    
 }
