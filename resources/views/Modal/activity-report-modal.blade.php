@@ -675,8 +675,7 @@
                                 <div class="form-group">
                                     <label for="digiknowFlyersattachment" class="mt-2 me-2">Attach DIGIKnow
                                         Flyer:</label>
-                                    <input type="file" class="form-control" id="modal_digiknowFlyersattachment"
-                                        name="modal_digiknowFlyersattachment" aria-describedby="digiknowFlyersattachment">
+                                        <input type="file" class="form-control" id="modal_digiknowFlyersattachment" multiple name="modal_digiknowFlyersattachment[]" aria-describedby="digiknowFlyersattachment">
                                         <p class="text" style="color: rgb(0, 0, 0);">Attachments:</p>
                                       <div id="digiknowfileDisplay" class="mt-3" name="digiknowfileDisplay"> </div>
                                     <div class="align-items-center gap-2 mb-2" style="margin-top: 15px;">

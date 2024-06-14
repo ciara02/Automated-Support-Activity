@@ -514,12 +514,19 @@ class ActivityController extends Controller
     public function getDigiknowFile(Request $request)
     {
         $refNo = $request->refNo;
-        $getdigiknowfile = tbl_activityReport::leftjoin('tbl_digiKnow_flyer', 'tbl_activityReport.ar_id', '=', 'tbl_digiKnow_flyer.ar_id')
-            ->select('attachment')
+        $getdigiknowfile = tbl_activityReport::leftJoin('tbl_digiKnow_flyer', 'tbl_activityReport.ar_id', '=', 'tbl_digiKnow_flyer.ar_id')
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+            ->select('attachment')
             ->first();
-            return response()->json(['retrieve_digiknowfile' => $getdigiknowfile->attachment ?? '']);
+
+        // Check if attachment exists
+        if ($getdigiknowfile) {
+            return response()->json(['retrieve_digiknowfile' => $getdigiknowfile->attachment]);
+        } else {
+            return response()->json(['retrieve_digiknowfile' => '']);
+        }
     }
+
 
     public function getOthers(Request $request)
     {

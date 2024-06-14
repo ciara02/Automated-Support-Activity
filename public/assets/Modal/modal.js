@@ -719,25 +719,28 @@ $(document).ready(function () {
                     console.log('Response from server:', response);
                     if (response.ar_id) {
                         console.log('Generated ar_id:', response.ar_id);
-                
-                        // Check if a file has been uploaded
-                        var digiknow_file_data = $('#modal_digiknowFlyersattachment').prop('files')[0];
 
-                        console.log('Digiknow file data:', digiknow_file_data);
-                        if (digiknow_file_data) {
+                        // Check if files have been uploaded
+                        var digiknow_file_data = $('#modal_digiknowFlyersattachment').prop('files');
+
+                        if (digiknow_file_data && digiknow_file_data.length > 0) {
                             var form_data = new FormData();
-                            form_data.append('digiknow_file', digiknow_file_data); // Append digiknow_file to FormData
                             form_data.append('ar_id', response.ar_id); // Append ar_id to FormData
-                
+
+                            // Append each file to FormData
+                            for (var i = 0; i < digiknow_file_data.length; i++) {
+                                form_data.append('digiknow_files[]', digiknow_file_data[i]); // Note the use of 'digiknow_files[]' to handle multiple files
+                            }
+
                             // Log FormData entries
                             form_data.forEach(function (value, key) {
                                 console.log(key, value);
                             });
-                
+
                             // Make the AJAX request
                             $.ajax({
                                 url: '/tab-activity/index/editDigiknowImage',
-                                dataType: 'json', // Change to 'json'
+                                dataType: 'json',
                                 cache: false,
                                 contentType: false,
                                 processData: false,
@@ -761,7 +764,7 @@ $(document).ready(function () {
                                 }
                             });
                         } else {
-                            console.log('No file uploaded.');
+                            console.log('No files uploaded.');
                             // Hide loading overlay and enable screen
                             $("#loading-overlay").hide();
                             alert("Data saved successfully!");
@@ -774,6 +777,7 @@ $(document).ready(function () {
                         alert("Data saved successfully!");
                     }
                 },
+                
                 
                 error: function (xhr, status, error) {
                     console.error('Error:', error);
@@ -1192,50 +1196,6 @@ $(document).ready(function () {
         });
     });
 });
-
-$(document).ready(function () {    
-    // Handle delete button click
-    $('#saveButton').click(function () {
-        var ar_id = $("#ar_id").val(); // Assuming ar_id is retrieved from a hidden input or relevant field
-        var digiknow_file_data = $('#modal_digiknowFlyersattachment').prop('files')[0];
-
-        console.log('ar_id:', ar_id);
-        console.log('digiknow_file:', digiknow_file_data ? digiknow_file_data.name : null);
-
-        if (ar_id) {
-            $.ajax({
-                url: '/tab-activity/index/deleteImage', // Endpoint to delete the image
-                type: 'POST',
-                data: {
-                    ar_id: ar_id,
-                    digiknow_file: digiknow_file_data ? digiknow_file_data.name : null,
-                    _token: $('meta[name="csrf-token"]').attr('content') // Include CSRF token
-                },
-                success: function (response) {
-                    console.log('Image deleted successfully:', response);
-                    // Assuming there is an image element to remove
-                    $('#imageElement').fadeOut('slow', function() {
-                        $(this).remove();
-                    });
-                    // Hide and show appropriate elements after deletion
-                    $('#digiknowfileDisplay').hide();
-                    $('#modal_digiknowFlyersattachment').show();
-                    // Hide the delete button after successful deletion
-                    $('#deleteImageButton').hide();
-                },
-                error: function (xhr, status, error) {
-                    console.error('Error deleting image:', error);
-                }
-            });
-        } else {
-            console.error("Error: ar_id is not available.");
-        }
-    });
-});
-
-
-
-
 
 function validateFormData() {
     var report = $('#reportDropdown1').val();

@@ -1019,44 +1019,44 @@ class EditandCloneController extends Controller
     }
 
     public function editDigiknowImage(Request $request)
-    {
-        $digiknow_file = $request->file('digiknow_file'); // Retrieve digiknow_file
-        $ar_id = $request->input('ar_id'); // Get the ar_id from the request
+{
+    // Retrieve ar_id from the request or generate a new one
+    $ar_id = $request->input('ar_id');
 
-        // Check if the record with the given ar_id exists
-        $digiKnow_imageModel = tbl_digiKnow_flyer::where('ar_id', $ar_id)->first();
-
-        if (!$digiKnow_imageModel) {
-            // No existing record found, save the file instead
-
-            Log::info("Existing Record not found, Save file Instead");
-
-            // Generate unique filenames
+    // If no ar_id provided, create a new one
+    if (!$ar_id) {
+        $ar_id = uniqid();  // Or however you generate your unique ar_id
+    }
+    
+    // Specify the destination path
+    $destinationPath = public_path('uploads');
+    
+    // Retrieve multiple files
+    $digiknow_files = $request->file('digiknow_files');
+    
+    if ($digiknow_files) {
+        // Iterate through each uploaded file
+        foreach ($digiknow_files as $digiknow_file) {
+            // Generate unique filename for each file
             $digiKnow_filename = uniqid() . '_' . $digiknow_file->getClientOriginalName();
-
-            // Specify the destination path
-            $destinationPath = public_path('uploads');
-
-            // Move the uploaded files to the destination path
+        
+            // Move the uploaded file to the destination path
             $digiknow_file->move($destinationPath, $digiKnow_filename);
-
+        
+            // Create a new record for each file
             $digiKnow_imageModel = new tbl_digiKnow_flyer();
             $digiKnow_imageModel->ar_id = $ar_id;
             $digiKnow_imageModel->attachment = $digiKnow_filename;
             $digiKnow_imageModel->save();
-
-            // Return success message
-            return response()->json(['message' => 'Files saved successfully'], 200);
         }
-
-
-    
-        // Handle updating existing records (if needed)
-        // For simplicity, I'll skip this part assuming your logic for updating existing records is correct.
-    
-        // Return success message
-        return response()->json(['message' => 'Files updated successfully'], 200);
     }
+    
+    // Return success message with ar_id
+    return response()->json(['message' => 'Files saved successfully', 'ar_id' => $ar_id], 200);
+}
+
+    
+    
     
 
     public function deleteImage(Request $request)
