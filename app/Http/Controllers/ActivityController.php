@@ -504,29 +504,39 @@ class ActivityController extends Controller
     public function getFile(Request $request)
     {
         $refNo = $request->refNo;
-        $getfile = tbl_activityReport::leftjoin('tbl_attachments', 'tbl_activityReport.ar_id', '=', 'tbl_attachments.att_ar_id')
-            ->select('att_name')
+    
+        // Fetch all attachments associated with the given $refNo
+        $getfiles = tbl_activityReport::leftJoin('tbl_attachments', 'tbl_activityReport.ar_id', '=', 'tbl_attachments.att_ar_id')
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
-            ->first();
-            return response()->json(['retrieve_file' => $getfile->att_name ?? '']);
+            ->select('att_name')
+            ->get();
+    
+        $files = [];
+        foreach ($getfiles as $file) {
+            $files[] = $file->att_name; // Assuming 'att_name' is the column containing the file name or path
+        }
+    
+        return response()->json(['retrieve_files' => $files]);
     }
 
     public function getDigiknowFile(Request $request)
     {
         $refNo = $request->refNo;
-        $getdigiknowfile = tbl_activityReport::leftJoin('tbl_digiKnow_flyer', 'tbl_activityReport.ar_id', '=', 'tbl_digiKnow_flyer.ar_id')
+    
+        // Fetch all attachments associated with the given $refNo
+        $getdigiknowfiles = tbl_activityReport::leftJoin('tbl_digiKnow_flyer', 'tbl_activityReport.ar_id', '=', 'tbl_digiKnow_flyer.ar_id')
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->select('attachment')
-            ->first();
-
-        // Check if attachment exists
-        if ($getdigiknowfile) {
-            return response()->json(['retrieve_digiknowfile' => $getdigiknowfile->attachment]);
-        } else {
-            return response()->json(['retrieve_digiknowfile' => '']);
+            ->get();
+    
+        $files = [];
+        foreach ($getdigiknowfiles as $file) {
+            $files[] = $file->attachment; // Assuming 'attachment' is the column containing the file name or path
         }
+    
+        return response()->json(['retrieve_digiknowfiles' => $files]);
     }
-
+    
 
     public function getOthers(Request $request)
     {
