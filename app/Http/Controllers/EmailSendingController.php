@@ -289,6 +289,17 @@ class EmailSendingController extends Controller
             return view('EmailTemplate.AlreadyEvaluated');
         }
 
+        $aa_id = $approvalRecord->aaa_activityAcceptance;
+
+        $ApproveCompletionAcceptance = tbl_activityAcceptance::where('aa_id', $aa_id)->first();
+            if ($ApproveCompletionAcceptance) {
+                $ApproveCompletionAcceptance->aa_status = 3;
+                $ApproveCompletionAcceptance->save();
+            } else {
+                abort(500, 'Failed to retrieve the activity acceptance record.');
+            }
+
+
         // Update the aaa_status to "APPROVED"
         $approvalRecord->aaa_status = "APPROVED";
         $approvalRecord->save();
@@ -326,6 +337,17 @@ class EmailSendingController extends Controller
         if (!$approvalRecord) {
             return response()->json(['message' => 'Approval not found'], 404);
         }
+
+        $aa_id = $approvalRecord->aaa_activityAcceptance;
+
+        $ApproveCompletionAcceptance = tbl_activityAcceptance::where('aa_id', $aa_id)->first();
+            if ($ApproveCompletionAcceptance) {
+                $ApproveCompletionAcceptance->aa_status = 4;
+                $ApproveCompletionAcceptance->save();
+            } else {
+                abort(500, 'Failed to retrieve the activity acceptance record.');
+            }
+
 
         // Update the record
         $approvalRecord->aaa_disapprove_reason = $request->txtDisapproveReason;
