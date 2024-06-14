@@ -979,37 +979,35 @@ class EditandCloneController extends Controller
 
     public function editImage(Request $request)
     {
-        $file = $request->file('file');
-        $digiknow_file = $request->file('digiknow_file'); // Retrieve digiknow_file
+       
         $ar_id = $request->input('ar_id'); // Get the ar_id from the request
 
-        // Check if the record with the given ar_id exists
-        $imageModel = tbl_attachments::where('att_ar_id', $ar_id)->first();
-
-        if (!$imageModel) {
-            // No existing record found, save the file instead
-
-            Log::info("Existing Record not found, Save file Instead");
-
-            // Generate unique filenames
-            $filename = uniqid() . '_' . $file->getClientOriginalName();
-
-            // Specify the destination path
-            $destinationPath = public_path('uploads');
-
-            // Move the uploaded files to the destination path
-            $file->move($destinationPath, $filename);
-
-            // Save the file paths to the database
-            $imageModel = new tbl_attachments();
-            $imageModel->att_ar_id = $ar_id;
-            $imageModel->att_name = $filename;
-            $imageModel->save();
-
-            // Return success message
-            return response()->json(['message' => 'Files saved successfully'], 200);
+         // If no ar_id provided, create a new one
+        if (!$ar_id) {
+            $ar_id = uniqid();  // Or however you generate your unique ar_id
         }
 
+        $destinationPath = public_path('uploads');
+    
+        // Retrieve multiple files
+        $file = $request->file('file_data');
+
+        if ($file) {
+            // Iterate through each uploaded file
+            foreach ($file as $file_upload) {
+                // Generate unique filename for each file
+                $fileup_filename = uniqid() . '_' . $file_upload->getClientOriginalName();
+            
+                // Move the uploaded file to the destination path
+                $file_upload->move($destinationPath, $fileup_filename);
+            
+                // Create a new record for each file
+                $fileupload_Model = new tbl_attachments();
+                $fileupload_Model->att_ar_id = $ar_id;
+                $fileupload_Model->att_name = $fileup_filename;
+                $fileupload_Model->save();
+            }
+        }
     
         // Handle updating existing records (if needed)
         // For simplicity, I'll skip this part assuming your logic for updating existing records is correct.
