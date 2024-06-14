@@ -140,6 +140,12 @@
   border-radius: 2px;
 }
 
+.alert-danger {
+  background-color: #cf3636; /* Bootstrap danger color */
+  color: #fff; /* White text */
+  padding: 3px;
+  border-radius: 2px;
+}
 
 /* Activity Report Completion Acceptance Approver layout */
 
