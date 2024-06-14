@@ -60,10 +60,10 @@
                     <div class="message">
                         @if($action == "APPROVE")
                             @if($type == "ACTIVITY")
-                                <p>This will serve as the final confirmation that you approved the activity summary report and the activity is completed.</p>
+                                <p>This will serve as the final confirmation that you <b>APPROVED</b> the activity summary report and the activity is completed.</p>
                             @endif
                             @if($type == "PROJECT")
-                                <p>This will serve as the final confirmation that you approved the project and the project is completed.</p>
+                                <p>This will serve as the final confirmation that you <b>APPROVED</b> the project and the project is completed.</p>
                             @endif
                             <p>Thank you for availing VSTECS iSupport services.</p>
                         @endif

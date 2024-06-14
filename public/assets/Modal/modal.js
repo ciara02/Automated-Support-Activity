@@ -31,7 +31,7 @@ $(document).ready(function () {
 
 
         if ((reportValue === 'iSupport Services' || reportValue === '2')) {
-            console.log("Report Status:", reportValue);
+            
             $('#projecttype').show();
             $('#projectname').show();
             $('#completion_acceptance').show();
@@ -1273,13 +1273,6 @@ $(document).ready(function () {
 
         // var report = $('#reference_no').val();
         var reportnumber = $('#reference_no .reference_no').text();
-
-        // var Validationstatus = $('#statusDropdown1').val();
-        
-        //     if (Validationstatus !== 'Completed') {
-        //             alert("For Status Completed Only");
-        //             return false; // Prevent the modal from showing
-        //         }
       
         $.ajax({
             url: '/tab-activity/index/getCompletionAcceptance',
@@ -1448,6 +1441,14 @@ $(document).ready(function () {
     $("#SaveChanges").off("click").on("click", function () {
 
         $("#loading-overlay").show();
+
+        var completionStatus = $('#completionstatus .status').text().trim();
+
+        if (completionStatus === "APPROVED") {
+            alert("Cannot be Modified Anymore, already Approved");
+            $("#loading-overlay").hide();
+            return false; 
+        }
 
         function validateEmail(email) {
             var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

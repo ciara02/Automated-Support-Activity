@@ -56,10 +56,10 @@
                 </div>
 
                 <div class="main">
-                    <img src="{{ asset('assets/img/close.png') }}" class="img-responsive" style="height: 75px;" />
+                    <img src="{{ asset('assets/img/check.svg') }}" class="img-responsive" style="height: 75px;" />
                     <div class="message">
                      
-                            <p>This will serve as the final confirmation that you DISAPPROVED the activity summary report and the activity is rejected.</p>
+                            <p>This will serve as the final confirmation that you <b>DISAPPROVED</b> the activity summary report and the activity is rejected.</p>
                             <p>Thank you for availing VSTECS iSupport services.</p>
                      
                     </div>

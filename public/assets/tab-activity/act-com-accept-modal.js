@@ -33,6 +33,13 @@ $(document).ready(function () {
     // Edit button click event
     $('#EditButton').click(function () {
 
+        var completionStatus = $('#completionstatus .status').text().trim();
+
+        if (completionStatus === "APPROVED") {
+            alert("Cannot be Modified Anymore, already Approved");
+            return false;
+        }
+
         toggleInputs(true); // Enable inputs
         toggleButtons(true);
 
