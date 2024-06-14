@@ -91,7 +91,7 @@
   border-top: 12px solid #346ca3;
   border-radius: 50%;
   animation: spin 1s linear infinite;
-}
+} 
 
 .spinner-text {
   position: absolute;
