@@ -341,8 +341,6 @@ $(document).ready(function () {
 
     });
 
-
-    // Edit button click event
     $('#completion_acceptance').click(function () {
 
 
@@ -400,8 +398,13 @@ $(document).ready(function () {
         toggleInputs(true); // Disable inputs
         toggleButtons(false); // Show forward and clone buttons
 
-        $('#completion_acceptance').show();
-
+        const statusValue = $('#statusDropdown1').val();
+        if (statusValue === 'Completed') {
+            $('#completion_acceptance').show();
+        } else {
+            $('#completion_acceptance').hide();
+        }
+    
         //Enable the report name and report status dropdown
         $('#reportDropdown1').prop('disabled', true);
         $('#statusDropdown1').prop('disabled', true);
@@ -1212,7 +1215,7 @@ $(document).ready(function () {
     function generateApproverRow(index, data = {}) {
         var approverStatusHtml = getStatusHtmlApprover(data.aaa_status || '');
 
-    return `
+        return `
     <div class="row approver-row mt-2">
         <div class="col-md-2">
             <div class="form-group">
@@ -1266,14 +1269,18 @@ $(document).ready(function () {
         }
     }
 
-
     $("#completion_acceptance").off("click").on("click", function () {
 
         // var report = $('#reference_no').val();
         var reportnumber = $('#reference_no .reference_no').text();
-        console.log('Reference No:', reportnumber);
 
-
+        // var Validationstatus = $('#statusDropdown1').val();
+        
+        //     if (Validationstatus !== 'Completed') {
+        //             alert("For Status Completed Only");
+        //             return false; // Prevent the modal from showing
+        //         }
+      
         $.ajax({
             url: '/tab-activity/index/getCompletionAcceptance',
             type: 'GET',
@@ -1478,7 +1485,7 @@ $(document).ready(function () {
 
         var hasEmptyFields = false;
 
-        
+
         $('.approver-row').each(function () {
             var company = $(this).find('input[id^="act_company_name"]').val();
             var name = $(this).find('input[id^="act_approver_name"]').val();
@@ -1573,8 +1580,8 @@ $(document).ready(function () {
                 .filter(email => email !== '' && validateEmail(email));
         }
 
-         // Function to check for duplicates in an array of Emails
-         function hasDuplicates(array) {
+        // Function to check for duplicates in an array of Emails
+        function hasDuplicates(array) {
             return new Set(array).size !== array.length;
         }
 
@@ -1614,17 +1621,17 @@ $(document).ready(function () {
             var email = $(this).find('input[id^="act_email_add"]').val();
             var validEmails = getValidEmails(email);
 
-      
-        if (!company || !name || !position || validEmails.length === 0) {
-            hasEmptyFields = true;
-            return false; // Exit the each loop
-        }
 
-        CompanyName.push(company);
-        ApproverName.push(name);
-        Position.push(position);
-        ApproverEmail.push(email);
-    });
+            if (!company || !name || !position || validEmails.length === 0) {
+                hasEmptyFields = true;
+                return false; // Exit the each loop
+            }
+
+            CompanyName.push(company);
+            ApproverName.push(name);
+            Position.push(position);
+            ApproverEmail.push(email);
+        });
 
         if (hasEmptyFields) {
             alert("All approver fields must be filled out.");
@@ -1632,11 +1639,11 @@ $(document).ready(function () {
             return false; // Abort the process
         }
 
-         /// Check for duplicate emails
-       if (hasDuplicates(ApproverEmail)) {
-        alert("Duplicate Email for Approvers");
-        $("#loading-overlay").hide();
-        return false; // Abort the process
+        /// Check for duplicate emails
+        if (hasDuplicates(ApproverEmail)) {
+            alert("Duplicate Email for Approvers");
+            $("#loading-overlay").hide();
+            return false; // Abort the process
         }
 
         // Storing data in sessionStorage

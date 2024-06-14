@@ -867,7 +867,7 @@
                     <button type="button" id="completion_acceptance" class="btn btn-success" data-bs-toggle="modal"
                         data-bs-target="#CompletionAcceptanceModal" style="display: none">Completion
                         Acceptance</button>
-
+                      
                     <button type="button" id="cloneButton" class="btn btn-info">Clone</button>
                     <button type="button" id="saveCloneButton" class="btn btn-success">Save Clone</button>
 
@@ -932,7 +932,7 @@
 </div>
 
 
-<!-- Second Modal -->
+<!-- 3rd Modal -->
 <div class="modal fade" id="CompletionAcceptanceModal" tabindex="-1"
     aria-labelledby="CompletionAcceptanceModal"aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered  modal-xl">
