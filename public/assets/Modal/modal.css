@@ -100,7 +100,7 @@
   100% { transform: rotate(360deg); }
 }
 
-
+/* Activity Report Completion Acceptance Status Color */
 
 .reportstatus {
   display: flex;
@@ -127,9 +127,27 @@
   padding: 3px;
   border-radius: 2px;
 }
-.alert-danger {
-  background-color: #dc3545; /* Bootstrap danger color */
+.alert-primary {
+  background-color: #709275; /* Bootstrap danger color */
   color: #fff; /* White text */
   padding: 3px;
   border-radius: 2px;
+}
+.alert-secondary {
+  background-color: #3454e3; /* Bootstrap danger color */
+  color: #fff; /* White text */
+  padding: 3px;
+  border-radius: 2px;
+}
+
+
+/* Activity Report Completion Acceptance Approver layout */
+
+.small-label {
+  font-size: 1rem;
+}
+
+.form-control-sm {
+  padding: 0.25rem 1rem;
+  font-size: 1rem;
 }

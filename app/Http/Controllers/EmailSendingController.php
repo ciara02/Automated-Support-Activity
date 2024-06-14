@@ -134,12 +134,8 @@ class EmailSendingController extends Controller
                 ->first();
 
             // Update tbl_activityAcceptance
-            $activityAcceptance = tbl_activityAcceptance::where('aa_activity_report', $ActivityReportId)->first();
-            // If it exists, delete it
-            if ($activityAcceptance) {
-                $activityAcceptance->delete();
-            }
-
+            $newActivityAcceptance = tbl_activityAcceptance::where('aa_activity_report', $ActivityReportId)->delete();
+         
             $AcceptanceCreatedBy = $StoreData['CreatedBy'];
             $AcceptanceCreatedDate = $StoreData['CreatedDateTime'];
             $AcceptanceReportId = $StoreData['Ar_id'];

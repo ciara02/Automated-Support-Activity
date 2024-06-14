@@ -1210,39 +1210,62 @@ function validateFormData() {
 $(document).ready(function () {
 
     function generateApproverRow(index, data = {}) {
-      
-        return `
-            <div class="row approver-row mt-2">
-                <div class="col-md-2">
-                    <div class="form-group">
-                        <label for="company_name_${index}" class="form-label mb-2">Company Name:</label>
-                        <input type="text" class="form-control" id="act_company_name_${index}" value="${data.aaa_company || ''}"  required >
-                    </div>
-                </div>
-                <div class="col-md-2">
-                    <div class="form-group">
-                        <label for="approver_name_${index}" class="form-label mb-2">Approver Name:</label>
-                        <input type="text" class="form-control" id="act_approver_name_${index}" value="${data.aaa_name || ''}"  required>
-                    </div>
-                </div>
-                <div class="col-md-2">
-                    <div class="form-group">
-                        <label for="position_${index}" class="form-label mb-2">Position:</label>
-                        <input type="text" class="form-control" id="act_position_${index}" value="${data.aaa_position || ''}"  required>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="form-group">
-                        <label for="email_add_${index}" class="form-label mb-2">Email:</label>
-                        <input type="text" class="form-control" id="act_email_add_${index}" value="${data.aaa_email || ''}"  required>
-                    </div>
-                </div>
-                <div class="col-md-2 mt-2 d-flex align-items-end justify-content-start">
-                    <button type="button" class="btn btn-danger act_delete-approver">Delete</button>
-                </div>
+        var approverStatusHtml = getStatusHtmlApprover(data.aaa_status || '');
+
+    return `
+    <div class="row approver-row mt-2">
+        <div class="col-md-2">
+            <div class="form-group">
+                <label for="company_name_${index}" class="form-label mb-1 small-label">Company Name:</label>
+                <input type="text" class="form-control form-control-sm" id="act_company_name_${index}" value="${data.aaa_company || ''}" required>
             </div>
-        `;
+        </div>
+        <div class="col-md-2">
+            <div class="form-group">
+                <label for="approver_name_${index}" class="form-label mb-1 small-label">Approver Name:</label>
+                <input type="text" class="form-control form-control-sm" id="act_approver_name_${index}" value="${data.aaa_name || ''}" required>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="form-group">
+                <label for="position_${index}" class="form-label mb-1 small-label">Position:</label>
+                <input type="text" class="form-control form-control-sm" id="act_position_${index}" value="${data.aaa_position || ''}" required>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="form-group">
+                <label for="email_add_${index}" class="form-label mb-1 small-label">Email:</label>
+                <input type="text" class="form-control form-control-sm" id="act_email_add_${index}" value="${data.aaa_email || ''}" required>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="form-group text-center">
+                <label for="approver_status_${index}" class="form-label mb-1 small-label">Status:</label>
+                ${approverStatusHtml}
+            </div>
+        </div>
+        <div class="col-md-2 mt-2 d-flex align-items-end justify-content-start">
+            <button type="button" class="btn btn-danger btn-sm act_delete-approver">Delete</button>
+        </div>
+    </div>
+`;
     }
+
+    function getStatusHtmlApprover(Approverstatus) {
+        switch (Approverstatus) {
+            case 'PENDING':
+                return "<div class='alert-primary'>Pending</div>";
+            case 'FOR APPROVAL':
+                return "<div class='alert-secondary'>Sent</div>";
+            case 'APPROVED':
+                return "<div class='alert-success'>Approved</div>";
+            case 'DISAPPROVED':
+                return "<div class='alert-warning'>Commented</div>";
+            default:
+                return "<div class='alert-info'>Unknown</div>";
+        }
+    }
+
 
     $("#completion_acceptance").off("click").on("click", function () {
 
@@ -1322,12 +1345,13 @@ $(document).ready(function () {
 
                 if (response && response.length > 0) {
                     var ar_id = response[0].ar_id;
-                    console.log("Response From Approver Server Id", ar_id);
 
+                    //-----------------------------------------------------------------
                     var status = response[0].aa_status;
 
                     var displayText = getStatusHtml(status);
                     $('#completionstatus .status').html(displayText);
+                    //-----------------------------------------------------------------
 
                     response.forEach(function (data, index) {
                         container.append(generateApproverRow(index, data));
@@ -1354,6 +1378,7 @@ $(document).ready(function () {
                     return "<div class='alert-danger'>DISAPPROVED</div>";
             }
         }
+
     });
 
     // Attach click event only once for the "Add Approver" button
@@ -1428,10 +1453,10 @@ $(document).ready(function () {
                 .filter(email => email !== '' && validateEmail(email));
         }
 
-         // Function to check for duplicates in an array of Emails
+        // Function to check for duplicates in an array of Emails
         function hasDuplicates(array) {
-        return new Set(array).size !== array.length;
-         }
+            return new Set(array).size !== array.length;
+        }
 
         // Capture the current time
         var currentTime = new Date().toLocaleTimeString('en-GB', { hour12: false });
@@ -1445,33 +1470,33 @@ $(document).ready(function () {
         var CreatedTime = ($('#time').val());
         var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
 
-               // Collecting data from dynamic approver fields
-               var Email = [];
-               var Name = [];
-               var ApproverCompanyName = [];
-               var ApproverPosition = [];
+        // Collecting data from dynamic approver fields
+        var Email = [];
+        var Name = [];
+        var ApproverCompanyName = [];
+        var ApproverPosition = [];
 
-               var hasEmptyFields = false;
+        var hasEmptyFields = false;
 
-       
-               $('.approver-row').each(function () {
-                   var company = $(this).find('input[id^="act_company_name"]').val();
-                   var name = $(this).find('input[id^="act_approver_name"]').val(); 
-                   var position = $(this).find('input[id^="act_position"]').val();
-                   var email = $(this).find('input[id^="act_email_add"]').val();
-                   var validEmails = getValidEmails(email);
-       
-                   if (!company || !name || !position || validEmails.length === 0) {
-                    hasEmptyFields = true;
-                    return false; // Exit the each loop
-                }
-    
-                ApproverCompanyName.push(company);
-                Name.push(name);
-                ApproverPosition.push(position);
-                Email.push(email);
-            });
-    
+        
+        $('.approver-row').each(function () {
+            var company = $(this).find('input[id^="act_company_name"]').val();
+            var name = $(this).find('input[id^="act_approver_name"]').val();
+            var position = $(this).find('input[id^="act_position"]').val();
+            var email = $(this).find('input[id^="act_email_add"]').val();
+            var validEmails = getValidEmails(email);
+
+            if (!company || !name || !position || validEmails.length === 0) {
+                hasEmptyFields = true;
+                return false; // Exit the each loop
+            }
+
+            ApproverCompanyName.push(company);
+            Name.push(name);
+            ApproverPosition.push(position);
+            Email.push(email);
+        });
+
 
         if (hasEmptyFields) {
             alert("All approver fields must be filled out.");
@@ -1536,7 +1561,7 @@ $(document).ready(function () {
 
         $("#loading-overlay").show();
 
-        
+
         function validateEmail(email) {
             var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             return re.test(email);
@@ -1546,6 +1571,11 @@ $(document).ready(function () {
             return input.split(',')
                 .map(email => email.trim())
                 .filter(email => email !== '' && validateEmail(email));
+        }
+
+         // Function to check for duplicates in an array of Emails
+         function hasDuplicates(array) {
+            return new Set(array).size !== array.length;
         }
 
         var approval_refno = $('#refno').val();
@@ -1569,27 +1599,45 @@ $(document).ready(function () {
 
         var ActivityDone = $('#activity_done').val();
 
-                // Collecting data from dynamic approver fields
-                var ApproverEmail = [];
-                var ApproverName = [];
-                var CompanyName = [];
-                var Position = [];
-        
-                $('.approver-row').each(function () {
-                    var company = $(this).find('input[id^="act_company_name"]').val();
-                    var name = $(this).find('input[id^="act_approver_name"]').val();
-                    var position = $(this).find('input[id^="act_position"]').val();
-                    var email = $(this).find('input[id^="act_email_add"]').val();
-                    var validEmails = getValidEmails(email);
-        
-                    if (company || name || position || validEmails.length > 0) {
-                        CompanyName.push(company);
-                        ApproverName.push(name);
-                        Position.push(position);
-                        ApproverEmail.push(validEmails.join(', '));
-                    }
-                });
-        
+        // Collecting data from dynamic approver fields
+        var ApproverEmail = [];
+        var ApproverName = [];
+        var CompanyName = [];
+        var Position = [];
+
+        var hasEmptyFields = false;
+
+        $('.approver-row').each(function () {
+            var company = $(this).find('input[id^="act_company_name"]').val();
+            var name = $(this).find('input[id^="act_approver_name"]').val();
+            var position = $(this).find('input[id^="act_position"]').val();
+            var email = $(this).find('input[id^="act_email_add"]').val();
+            var validEmails = getValidEmails(email);
+
+      
+        if (!company || !name || !position || validEmails.length === 0) {
+            hasEmptyFields = true;
+            return false; // Exit the each loop
+        }
+
+        CompanyName.push(company);
+        ApproverName.push(name);
+        Position.push(position);
+        ApproverEmail.push(email);
+    });
+
+        if (hasEmptyFields) {
+            alert("All approver fields must be filled out.");
+            $("#loading-overlay").hide();
+            return false; // Abort the process
+        }
+
+         /// Check for duplicate emails
+       if (hasDuplicates(ApproverEmail)) {
+        alert("Duplicate Email for Approvers");
+        $("#loading-overlay").hide();
+        return false; // Abort the process
+        }
 
         // Storing data in sessionStorage
         var CompletionAcceptanceDataStore = {
@@ -1609,6 +1657,7 @@ $(document).ready(function () {
                 if (response.success) {
                     alert('Email sent successfully.');
                     $("#loading-overlay").hide();
+                    location.reload();
                 } else {
                     console.log('Server response error:', response);
                     alert('Failed to send email.');

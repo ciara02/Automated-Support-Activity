@@ -120,6 +120,9 @@ use Carbon\Carbon;
                     <h1 class="modal-title fs-5" id="edit_datatable_row"> ACTIVITY COMPLETION ACCEPTANCE </h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
+                <div class="mt-2 ps-2">
+                    <p class="reportstatus" id="completionstatus">Status: <span class="status" name="status"></span></p>
+                </div>
                 <div class="modal-body">
                     <div class="card" id="quick_addActivity">
                         <div class="card-header">
