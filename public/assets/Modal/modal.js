@@ -681,7 +681,7 @@ $(document).ready(function () {
                                 // Make the AJAX request
                                 $.ajax({
                                     url: url,
-                                    dataType: 'json',
+                                    dataType: 'text',
                                     cache: false,
                                     contentType: false,
                                     processData: false,
