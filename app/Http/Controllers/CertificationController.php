@@ -82,11 +82,11 @@ class CertificationController extends Controller
 
         // Concatenate the unique product lines into a single string
         foreach ($processedIncentives as $key => $incentive) {
-            $processedIncentives[$key]->ProductLine = implode(', ', $incentive->ProductLines);
+            $processedIncentives[$key]->ProductLine = implode(',', $incentive->ProductLines);
             unset($processedIncentives[$key]->ProductLines); // Remove the temporary array
 
             // Concatenate the unique product codes into a single string
-            $processedIncentives[$key]->ProductCode = implode(', ', $incentive->ProductCodes);
+            $processedIncentives[$key]->ProductCode = implode(',', $incentive->ProductCodes);
             unset($processedIncentives[$key]->ProductCodes); // Remove the temporary array
         }
 

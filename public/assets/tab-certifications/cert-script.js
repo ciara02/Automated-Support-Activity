@@ -319,16 +319,16 @@ $('#fileDisplay').append(attachmentSpan);
             amount = "NA";
         }
 
-        var productLine = row.find(productLineClass).text().trim();
+        var productLine = $(this).find('td').eq(8).text();
         var prodLineDropdown = $('#product_line');
         // Remove existing options (if any)
         prodLineDropdown.empty();
         // Split the fetched value into an array of individual values
-        var prodLineValues = productLine.split(',').map(value => value.trim());
+        var prodLineValues = productLine.split(',').map(value => value.trim()).filter(value => value.length > 0);
         console.log("prodLineValues:", prodLineValues);
         // Add options for each value
         prodLineValues.forEach(function(value) {
-            prodLineDropdown.append(new Option(value, value));
+            prodLineDropdown.append(new Option(value.trim(), value.trim(), true, true));
         });
         // Set the value of the dropdown to the array of values
         $("#product_line").val(prodLineValues);
