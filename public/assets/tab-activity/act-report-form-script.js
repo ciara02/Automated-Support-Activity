@@ -1163,11 +1163,21 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('quick_addActivity1').style.display = '';
             document.getElementById('Act_summary_report').style.display = '';
             attachmentSection.style.display = '';
-
-            $('#time_expected1').prop('disabled', true);
-            $('#time_reported1').prop('disabled', true);
-            $('#time_exited1').prop('disabled', true);
-           
+            
+            $('#editbutton').click(function () {
+                //Enable the report name and report status dropdown
+                      $('#time_expected1').prop('disabled', true);
+                      $('#time_reported1').prop('disabled', true);
+                      $('#time_exited1').prop('disabled', true);
+               });
+        }
+        else{
+            $('#editbutton').click(function () {
+                //Enable the report name and report status dropdown
+                      $('#time_expected1').prop('disabled', false);
+                      $('#time_reported1').prop('disabled', false);
+                      $('#time_exited1').prop('disabled', false);
+               });
         }
     }
     // Function to handle change event on dropdowns

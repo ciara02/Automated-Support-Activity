@@ -211,66 +211,11 @@ $('#fileDisplay').append(attachmentSpan);
         }
 
 
-        var reportdropdownOption;
-        switch (reportName) {
-            case "Support Request":
-                reportdropdownOption = "Support Request";
-                break;
-            case "iSupport Services":
-                reportdropdownOption = "iSupport Services";
-                break;
-            case "Client Calls":
-                reportdropdownOption = "Client Calls";
-                break;
-            case "Internal Enablement":
-                reportdropdownOption = "Internal Enablement";
-                break;
-            case "Partner Enablement/Recruitment":
-                reportdropdownOption = "Partner Enablement/Recruitment";
-                break;
-            case "Supporting Activity":
-                reportdropdownOption = "Supporting Activity";
-                break;
-            case "Skills Development":
-                reportdropdownOption = "Skills Development";
-                break;
-            case "Others":
-                reportdropdownOption = "Others";
-                break;
-            default:
-                console.log('Unknown report name:', reportName); // Debugging statement
-                // Set a default option value in case of unknown report name
-                reportdropdownOption = ""; // You can set it to any default value as needed
-                break;
-        }
+        $('#reportDropdown1').val(reportName);
 
-        console.log('Dropdown value:', reportdropdownOption); // Corrected the variable name
-        $('#reportDropdown1').val(reportdropdownOption);
-
-        var statusdropdownOption;
-        switch (status_report) {
-            case "Pending":
-                statusdropdownOption = "Pending";
-                break;
-            case "Cancelled":
-                statusdropdownOption = "Cancelled";
-                break;
-            case "Activity Report being created":
-                statusdropdownOption = "Activity Report being created";
-                break;
-            case "Completed":
-                statusdropdownOption = "Completed";
-                break;
-            default:
-                console.log('Unknown status:', status_report); // Debugging statement
-                // Set a default option value in case of unknown status
-                statusdropdownOption = ""; // You can set it to any default value as needed
-                break;
-        }
-
-        console.log('Dropdown value:', statusdropdownOption); // Debugging statement
-        $('#statusDropdown1').val(statusdropdownOption);
-
+        $('#statusDropdown1').val(status_report);
+        console.log('Display report name:', reportName);
+        console.log('Display status:', status_report);
 
         // Get data from the clicked row
         var releaseStatus = row.find(releaseStatusClass).text().trim();
@@ -417,65 +362,9 @@ $('#fileDisplay').append(attachmentSpan);
         $("#modal_examCode").val(examCode);
         $("#modal_scoreDropdown").val(scoreOption);
         $("#modal_takeStatusDropdown").val(takesOption);
-        console.log("Dropdown value:", $("#takeStatusDropdown").val());
         $("#Activity_details").val(ar_activityName);
         $('#exampleModal').modal('show');
     });
-});
-
-document.addEventListener("DOMContentLoaded", function () {
-    // Disable form elements
-    var formElements = document.querySelectorAll('#editform input, #editform select, #editform textarea');
-    formElements.forEach(function (element) {
-        element.setAttribute('disabled', true);
-    });
-
-    // Enable the form on "Edit" button click
-    var editCertModal = document.getElementById('editCert');
-    if (editCertModal) {
-        editCertModal.addEventListener('click', function () {
-            var isEditMode = editCertModal.textContent.trim().toLowerCase() === 'edit';
-
-            if (isEditMode) {
-                // Enable form elements for editing
-                formElements.forEach(function (element) {
-                    element.removeAttribute('disabled');
-                });
-                editCertModal.textContent = 'Save'; // Change button text to "Save"
-            } else {
-                // Save functionality here
-                // You can put your save logic here
-                // After saving, you can disable form elements and change button text back to "Edit"
-                formElements.forEach(function (element) {
-                    element.setAttribute('disabled', true);
-                });
-                editCertModal.textContent = 'Edit'; // Change button text back to "Edit"
-            }
-        });
-    }
-    var modalElement = document.getElementById('editform'); // Replace 'editform' with the actual ID of your modal
-    var closeButn = document.getElementById('closeButtn');
-    if (modalElement && closeButn) {
-        // Detect clicks outside the modal
-        document.body.addEventListener('click', function (event) {
-            // Exclude clicks on elements with the class select2-selection__choice__remove
-            if (!modalElement.contains(event.target) && event.target !== closeButn && !event.target.closest('.select2-selection__choice__remove')) {
-                formElements.forEach(function (element) {
-                    element.setAttribute('disabled', true);
-                });
-                editCertModal.removeAttribute('disabled');
-                editCertModal.textContent = 'Edit';
-            }
-        });
-
-        closeButn.addEventListener('click', function () {
-            formElements.forEach(function (element) {
-                element.setAttribute('disabled', true);
-            });
-            editCertModal.removeAttribute('disabled');
-            editCertModal.textContent = 'Edit';
-        });
-    }
 });
 
 
