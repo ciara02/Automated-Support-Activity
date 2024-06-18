@@ -267,7 +267,10 @@
             </div>
             <div class="d-flex justify-content-center gap-2 mb-4">
                 <button type="button" class="btn btn-primary" id="edit_button">Edit</button>
-                <button type="button" class="btn btn-warning" id="proj_completedBtn">Project Completed</button>
+             
+                <button type="button" id="proj_completedBtn" class="btn btn-warning" data-bs-toggle="modal"
+                data-bs-target="#completeOption">Project Completed</button>
+
                 <button type="button" class="btn btn-warning" id="proj_signOffBtn">View Project Signoff</button>
                 <button type="button" class="btn btn-secondary"id="backBtn" data-bs-dismiss="modal">Back</button>
                 <button type="button" class="btn btn-success" id="saveBtn">Save</button>
@@ -281,3 +284,111 @@
         </form>
     </div>
   </div>
+
+
+
+<!-- Second Modal -->
+<div class="modal fade" id="completeOption" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Project Completed</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="container text-center">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="project-completion-option" id="uploadSignoffBtn">
+                                <img class="mb-2" src="{{ asset('assets/img/upload.svg') }}" height="50"/>
+                                <div>Upload Project Signoff Document</div>
+                                <button type="button" class="btn btn-primary" id="upload_button">Enter</button>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                                <div class="project-completion-option" id="createSignoffBtn"></div>
+                                <img class="mb-2" src="{{ asset('assets/img/create.svg') }}" height="50"/>
+                                <div>Create Project Signoff Document</div>
+                              
+                                <button type="button" id="create_button" class="btn btn-warning" data-bs-toggle="modal"
+                                data-bs-target="#signoffForm">Create</button>
+
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Create Signoff Document Modal -->
+<div class="modal fade" id="signoffForm" tabindex="-1" aria-labelledby="signoffFormLabel" aria-hidden="true">
+    <div class="modal-dialog" style="max-width: 70vw;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="signoffFormLabel">Create Project Signoff Document</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="signoff_form" method="POST" action="" enctype="multipart/form-data">
+                @csrf
+                <div class="modal-body" style="max-height: 80vh; overflow-y: auto;">
+                    <div class="row">
+                        <input type="hidden" name="txtProjectId" value=""/>
+                        <div class="col-md-12 mb-3">
+                            <div class="input-group">
+                                <span class="input-group-text"><b>Project</b></span>
+                                <input class="form-control" type="text" name="txtProject" placeholder="Required." required readonly autocomplete="off" value=""/>
+                            </div>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <div class="input-group">
+                                <span class="input-group-text"><b>Reseller:</b></span>
+                                <input class="form-control" type="text" name="txtReseller" placeholder="Reseller" required readonly autocomplete="off" value=""/>
+                            </div>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <div class="input-group">
+                                <span class="input-group-text"><b>End User</b></span>
+                                <input class="form-control" type="text" name="txtEndUser" placeholder="End User" required readonly autocomplete="off" value=""/>
+                            </div>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <div class="form-group">
+                                <label for="txtDeliverables">Deliverables</label>
+                                <textarea class="form-control" id="txtDeliverables" name="txtDeliverables" rows="10" placeholder="Required." required autocomplete="off"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <div class="form-group">
+                                <label for="attachments">Attachments</label>
+                                <input type="file" name="images[]" class="form-control" id="attachments" multiple/>
+                            </div>
+                        </div>
+                       <!-- Approvers -->
+                       <div class="col-md-12 mb-3">
+                        <label>Approvers</label>
+                        <div class="divApprovers" id="divApprovers">
+                            <div class="cloned-fields d-flex align-items-center mb-2">
+                                <input autocomplete="off" type="text" class="form-control me-2" name="txtCompany[]" placeholder="Company" required/>
+                                <input autocomplete="off" type="text" class="form-control me-2" name="txtApprover[]" placeholder="Name" required/>
+                                <input autocomplete="off" type="text" class="form-control me-2" name="txtPositions[]" placeholder="Position" required/>
+                                <input autocomplete="off" type="email" class="form-control me-2" name="txtEmail[]" placeholder="Email Address" required/>
+                                <button type="button" class="btn btn-sm btn-danger me-2 remove-field"><i class="bi bi-dash"></i></button>
+                                <button type="button" class="btn btn-sm btn-success add-field"><i class="bi bi-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Approvers -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

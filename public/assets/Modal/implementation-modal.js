@@ -871,3 +871,30 @@ $(document).ready(function() {
         }
     });
 });
+
+/////////////////////////////// Cloning /////////////////////////
+
+$(document).ready(function () {
+    // Add new participant and position field
+    $("#divApprovers").on("click", ".add-field", function () {
+        var newFields = $(".cloned-fields:first").clone();
+
+        // Show both "Add" and "Remove" buttons in the new clone
+        newFields.find('.add-field, .remove-field').show();
+
+        // Clear the values in the cloned fields
+        newFields.find('input').val('');
+
+        // Append the clones to their respective containers
+        $(this).closest('.cloned-fields').after(newFields);
+    });
+
+    // Remove participant and position field
+    $("#divApprovers").on("click", ".remove-field", function () {
+        $(this).closest('.cloned-fields').remove();
+    });
+
+    // Initially hide the "Remove" button in the template
+    $(".cloned-fields:first .remove-field").hide();
+
+});
