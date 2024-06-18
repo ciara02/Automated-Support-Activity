@@ -102,6 +102,9 @@ $(document).ready(function () {
         var status_report = data[4].trim();
         var attachments = data[5].trim();
         var ar_activityName = data[6].trim();
+        var ar_activityDate = data[7].trim();
+        var ar_venue = data[8].trim();
+        var ar_sendcopyTo = data[9].trim();
 
 //////////////////////////////////////////FETCH FILE /////////////////////////////////////////////////////////////////////
 
@@ -199,7 +202,8 @@ $('#fileDisplay').append(attachmentSpan);
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         // Update modal content with reference number
-        $('#reference_no').text('Reference No: ' + refNo);
+        $('#reference_no .reference_no').text(refNo);
+        console.log(refNo);
 
         // Update product code textarea if product codes are available
         if (productCodes.length > 0) {
@@ -314,7 +318,24 @@ $('#fileDisplay').append(attachmentSpan);
         if (amount === "0") {
             amount = "NA";
         }
+
         var productLine = row.find(productLineClass).text().trim();
+        var prodLineDropdown = $('#product_line');
+        // Remove existing options (if any)
+        prodLineDropdown.empty();
+        // Split the fetched value into an array of individual values
+        var prodLineValues = productLine.split(',').map(value => value.trim());
+        console.log("prodLineValues:", prodLineValues);
+        // Add options for each value
+        prodLineValues.forEach(function(value) {
+            prodLineDropdown.append(new Option(value, value));
+        });
+        // Set the value of the dropdown to the array of values
+        $("#product_line").val(prodLineValues);
+        // Trigger change event to update Select2 dropdown
+        prodLineDropdown.trigger('change');
+        
+
         var title = row.find(titleClass).text().trim();
         var examCode = row.find(examCodeClass).text().trim();
         var score = row.find(scoreClass).text().trim();
@@ -357,13 +378,17 @@ $('#fileDisplay').append(attachmentSpan);
         $("#modal_examTypeDropdown").val(examTypeOption);
         $("#modal_incentiveDetailsDropdown").val(optionDetails);
         $("#modal_amount").val(amount);
-        $("#productLine").val(productLine);
         $("#modal_title").val(title);
         $("#modal_examCode").val(examCode);
         $("#modal_scoreDropdown").val(scoreOption);
         $("#modal_takeStatusDropdown").val(takesOption);
         $("#Activity_details").val(ar_activityName);
+        $("#act_date").val(ar_activityDate);
+        $("#venue").val(ar_venue);
+        $("#sendcopyto").val(ar_sendcopyTo);
         $('#exampleModal').modal('show');
+
+        console.log("Ar activity: " , ar_activityName)
     });
 });
 

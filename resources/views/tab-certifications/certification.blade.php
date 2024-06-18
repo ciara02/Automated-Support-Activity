@@ -20,6 +20,17 @@
     <link href="{{ asset('assets/tab-certifications/certification.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/Modal/modal.css') }}" rel="stylesheet">
 
+    @if (session()->has('success'))
+    <div class="alert alert-success alert-dismissible">
+        {{ session()->get('success') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    @endif
+    </div>
+
+    <div id="loading-overlay" style="display:none;">
+        <div class="spinner"></div>
+    </div>
 
     <div class="allbody">
         <p class="title ">CERTIFICATIONS</p>
@@ -66,7 +77,7 @@
                 @if (isset($incentives))
                     @foreach ($incentives as $incentive)
                         <tr class="clickable-row" data-toggle="modal"
-                                    data-refNo="{{ $incentive->ar_refNo . '|' . $incentive->ProductCode . '|' . $incentive->program_name . '|' . $incentive->report_name . '|' . $incentive->status_name . '|' . $incentive->att_name . '|' . $incentive->ar_activity }}  "
+                                    data-refNo="{{ $incentive->ar_refNo . '|' . $incentive->ProductCode . '|' . $incentive->program_name . '|' . $incentive->report_name . '|' . $incentive->status_name . '|' . $incentive->att_name . '|' . $incentive->ar_activity . '|' . $incentive->ar_activityDate . '|' . $incentive->ar_venue . '|' . $incentive->ar_sendCopyTo}}  "
                             data-ar-take-status="{{ $incentive->ar_takeStatus }}">                
                             <td class="release-status"></td>
                             <td class="incentive-status">{{ $incentive->incStatus_name }}</td>
@@ -79,7 +90,7 @@
                                 {{ empty($incentive->ar_incAmount) ? 0 : $incentive->ar_incAmount }}
 
                             </td>
-                            <td class="prod_Line" style="height: 50px; white-space: pre-wrap;">
+                            <td class="prod_Line">
                                 {{ $incentive->ProductLine }}</td>
                             <td class="inc_title" style="width: 10%; max-width: 100px; white-space: normal;">
                                 {{ $incentive->ar_title }}

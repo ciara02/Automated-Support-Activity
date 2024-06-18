@@ -36,7 +36,10 @@ class CertificationController extends Controller
             'ar_status',
             'status_name',
             'att_name',
-            'att_id'
+            'att_id',
+            'ar_activity',
+            'ar_venue',
+            'ar_sendCopyTo'
         )
             ->leftJoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
             ->leftJoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
@@ -57,7 +60,6 @@ class CertificationController extends Controller
             ->get();
 
 
-        // Process the incentives data to merge product lines for the same date and name
         // Process the incentives data to merge product lines and product codes for the same date and name
         $processedIncentives = [];
         foreach ($incentives as $incentive) {
