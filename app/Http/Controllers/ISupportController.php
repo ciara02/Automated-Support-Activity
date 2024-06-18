@@ -58,6 +58,8 @@ class ISupportController extends Controller
                 'eu_location',
             )
             ->where('proj_type_id', $projTypeId)
+            ->orderBy('status', 'asc')
+            ->orderBy('proj_name', 'asc')
             ->get()
             ->map(function ($project) {
                 $status = optional($project->project_signoff)->status ?? null;
