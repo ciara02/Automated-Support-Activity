@@ -20,6 +20,19 @@
     <div class="allbody">
         <p class="title">Maintenance Agreement</p>
 
+        <div class="row d-flex flex-row justify-content-center align-items-center">
+            <p class="title">Select Status</p>
+        
+            <div class="col-2 d-flex p-2 align-items-center">
+                <select class="form-control" name="Status" id="status">
+                    <option value="All">All</option>
+                    <option value="Completed">Completed</option>
+                    <option value="On Going">On Going</option>
+                </select>
+            </div>
+        </div>
+
+
         <div class="table-btn-container">
             <a class="btn btn-success" href="{{ route('tab-isupport-service.maintenance-agreement.print') }}" role="button" target="_blank">Print</a>
             <a class="btn btn-primary" href="{{ route('tab-isupport-service.maintenance-agreement.create') }}" role="button">New

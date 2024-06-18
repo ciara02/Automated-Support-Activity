@@ -852,3 +852,22 @@ $(document).ready(function() {
         });
     });
 });
+
+/////////////////////////////// Filtering Function /////////////////////////
+
+$(document).ready(function() {
+    var table = $('#implementation-datatable').DataTable(); // Initialize DataTable
+
+    $('#status').change(function() {
+        var selectedStatus = $(this).val(); // Get the selected status from the dropdown
+
+        // Apply filter based on selectedStatus
+        if (selectedStatus === 'All') {
+            // Clear any existing search and redraw the table to show all rows
+            table.search('').columns().search('').draw();
+        } else {
+            // Apply filter to the "Completed" column based on selectedStatus
+            table.column(15).search(selectedStatus).draw();
+        }
+    });
+});
