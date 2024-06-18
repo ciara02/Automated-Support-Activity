@@ -158,13 +158,14 @@ class ISupportController extends Controller
 
         $projects = tbl_projectSignOff::select(
             'tbl_project_list.*',
+            'tbl_project_list.id',
             'tbl_business_unit.business_unit',
             'tbl_projectSignoff.date_created',
             'tbl_projectSignoff.deliverables',
-            'tbl_projectSignoff.project_id',
-            'tbl_projectSignoffApproval.company',
-            'tbl_projectSignoffApproval.name',
-            'tbl_projectSignoffApproval.position',
+            // 'tbl_projectSignoff.project_id',
+            // 'tbl_projectSignoffApproval.company',
+            // 'tbl_projectSignoffApproval.name',
+            // 'tbl_projectSignoffApproval.position',
             'tbl_project_signoff_attachment.attachment',
             DB::raw("STUFF((SELECT ', ' + eng_name
                 FROM tbl_projectMember
@@ -174,7 +175,7 @@ class ISupportController extends Controller
         )
             ->join('tbl_project_list', 'tbl_project_list.id', '=', 'tbl_projectSignoff.project_id')
             ->join('tbl_business_unit', 'tbl_project_list.business_unit_id', '=', 'tbl_business_unit.id')
-            ->leftJoin('tbl_projectSignoffApproval', 'tbl_projectSignoffApproval.project_signoff_id', '=', 'tbl_projectSignoff.id')
+            // ->leftJoin('tbl_projectSignoffApproval', 'tbl_projectSignoffApproval.project_signoff_id', '=', 'tbl_projectSignoff.id')
             ->leftJoin('tbl_project_signoff_attachment', 'tbl_project_signoff_attachment.project_id', '=', 'tbl_projectSignoff.project_id')
             ->when($dateFrom && $dateTo, function ($query) use ($dateFrom, $dateTo) {
                 $query->whereBetween('tbl_projectSignoff.date_created', [$dateFrom, $dateTo]);
