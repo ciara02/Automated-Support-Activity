@@ -900,6 +900,8 @@ $(document).ready(function () {
 });
 
 
+
+
 //////////////////////////// Fetch Isupport Project , Reseller, End User, id, date created ////////////////////////
 $(document).ready(function () {
     var table = $('#implementation-datatable').DataTable();
@@ -1008,7 +1010,15 @@ $(document).ready(function () {
                 if (response.success) {
                     alert('Saved successfully.');
                     $("#loading-overlay").hide();
-                    location.reload();
+
+                     var routeUrl = $('#completionApprovalRoute').val();
+                     var projectId = $('#Projectlist_id').val();
+                      
+                     // Construct the URL with query parameter
+                    var redirectUrl = routeUrl + '?Projectlist_id=' + projectId;
+
+                     window.open(redirectUrl, '_blank');
+                     
                 } else {
                     console.log('Server response error:', response);
                     alert('Failed to Save');

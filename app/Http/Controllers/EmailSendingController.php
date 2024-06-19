@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
 use App\Models\tbl_activityReport;
 use App\Models\tbl_projectSignoff;
 use App\Models\tbl_projectSignoffApproval;
+use App\Models\tbl_project_list;
 use Illuminate\Support\Facades\Log;
 use App\Mail\EmailSenderDummy;
 
@@ -384,18 +385,17 @@ class EmailSendingController extends Controller
             $ProjectSignOffSave->status = 1;
             $ProjectSignOffSave->save();
 
-            $project_signoff_id = $ProjectSignOffSave->id;
 
             //////////////////////// Update tbl_projectSignoffApproval /////////////////////////////////////////
 
-            $ProjectSignOffSave = tbl_projectSignoffApproval::where('project_signoff_id', $project_signoff_id)->delete();
+            $ProjectSignOffSave = tbl_projectSignoffApproval::where('project_signoff_id', $Project_id)->delete();
 
             // Save approvers
             $Approvers = $StoreData['approversArray'];
 
             foreach ($Approvers as $approver) {
                  $ProjectSignOffSave = new tbl_projectSignoffApproval();
-                 $ProjectSignOffSave->project_signoff_id = $project_signoff_id;
+                 $ProjectSignOffSave->project_signoff_id = $Project_id;
                  $ProjectSignOffSave->company = $approver['company'];
                  $ProjectSignOffSave->name = $approver['approver'];
                  $ProjectSignOffSave->position = $approver['position'];
@@ -409,4 +409,32 @@ class EmailSendingController extends Controller
             return response()->json(['success' => false, 'error' => $e->getMessage()]);
         }
     }
+
+    public function ProjectSignOffView(Request $request){
+
+        $projectId = $request->input('Projectlist_id');
+
+        $Getprojects= tbl_project_list::leftJoin('tbl_projectSignoff', 'tbl_project_list.id', '=', 'tbl_projectSignoff.project_id')
+        ->leftJoin('tbl_projectSignoffApproval', 'tbl_projectSignoff.project_id', '=', 'tbl_projectSignoffApproval.project_signoff_id')
+        ->select(
+        'tbl_project_list.proj_name',
+        'tbl_project_list.created_by', 
+        'tbl_project_list.created_date', 
+        'tbl_project_list.reseller',
+        'tbl_project_list.endUser',
+        
+        'tbl_projectSignoff.deliverables',
+
+        'tbl_projectSignoffApproval.company',
+        'tbl_projectSignoffApproval.name',
+        'tbl_projectSignoffApproval.position',
+        'tbl_projectSignoffApproval.email_address'
+        )
+
+        ->where('tbl_project_list.id', '=',  $projectId )
+        ->get();
+ 
+        return view('tab-isupport-service.project-sign-off.Completion-Acceptance-Approval', compact('Getprojects'));
+    }
+  
 }

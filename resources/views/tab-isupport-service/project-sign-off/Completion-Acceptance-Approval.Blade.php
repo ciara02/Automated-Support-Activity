@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Include Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Sign-Off View</title>
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <!-- Project Sign-off Card -->
+                <div class="card mb-4">
+                    <div class="card-header text-center" style="background-color: #0056b3; color: white;">
+                        <h8><b>Project Sign-off</b></h5>
+                    </div>
+                    <div class="card-body">
+                        <input type="hidden" autocomplete="off" class="form-control" name="txtProjectId" disabled value=""/>
+                        <div class="row mb-3">
+                            <div class="col-md-6 mb-3">
+                                
+                                <div class="input-group">
+                                    <span class="input-group-text" style="font-size: 14px;"><b><i>Created By:</i></b></span>
+                                    <input type="text" autocomplete="off" class="form-control" name="txtCreatedBy" value="{{ $Getprojects[0]->created_by }}" disabled/>
+                                </div>
+                               
+                            </div>
+                            <div class="col-md-6 mb-3">
+                       
+                                <div class="input-group">
+                                    <span class="input-group-text" style="font-size: 14px;" ><b><i>Date Created:</i></b></span>
+                                    <input type="text" autocomplete="off" class="form-control" name="txtDateCreated" value="{{ $Getprojects[0]->created_date }}" disabled/>
+                                </div>
+                          
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-12 mb-3">
+                       
+                                <div class="input-group">
+                                    <span class="input-group-text" style="font-size: 14px;"><b><i>Project Title :</i></b></span>
+                                    <input type="text" autocomplete="off" class="form-control" name="txtProjectTitle" disabled value="{{ $Getprojects[0]->proj_name }}"/>
+                                </div>
+                          
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6 mb-3">
+                       
+                                <div class="input-group">
+                                    <span class="input-group-text" style="font-size: 14px;" ><b><i>Reseller :</i></b></span>
+                                    <input type="text" autocomplete="off" class="form-control" name="txtReseller" value="{{ $Getprojects[0]->reseller }}" disabled/>
+                                </div>
+                          
+                            </div>
+                            <div class="col-md-6 mb-3">
+                       
+                                <div class="input-group">
+                                    <span class="input-group-text"style="font-size: 14px;"><b><i>End User:</i></b></span>
+                                    <input type="text" autocomplete="off" class="form-control" name="txtEndUser" disabled value="{{ $Getprojects[0]->endUser }}"/>
+                                </div>
+                          
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Project Sign-off Card -->
+
+                <!-- Deliverables Card -->
+                <div class="card mb-4">
+                    <div class="card-header text-center" style="background-color: #0056b3; color: white;">
+                        <h8><b>Deliverables</b></h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-4">
+                     
+                            <div class="col-12 border p-3">
+                                <textarea class="form-control" id="txtDeliverables" name="txtDeliverables" rows="5" placeholder="Required." required autocomplete="off" disabled>{{$Getprojects[0]->deliverables }}</textarea>
+                            </div>
+                          
+                        </div>
+                    </div>
+                </div>
+                <!-- End Deliverables Card -->
+
+                <!-- Attachments Card -->
+                <div class="card mb-4">
+                    <div class="card-header text-left" style="background-color: #0056b3; color: white;">
+                        <h8><b>Attachments:</b></h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-inline-block text-center">
+                            <!-- Content for attachments goes here -->
+                        </div>
+                    </div>
+                </div>
+                <!-- End Attachments Card -->
+
+                <!-- Approvers Card -->
+                <div class="card mb-4">
+                    <div class="card-header text-center" style="background-color: #0056b3; color: white;">
+                        <h8><b>Approvers</b></h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="divApprovers" class="row mb-4">
+                            <div class="divApprovers" id="divApprovers">
+                                @foreach ($Getprojects as $index => $project)
+                                <div class="cloned-fields d-flex align-items-center mb-2">
+                                    <input autocomplete="off" type="text" class="form-control me-2" name="txtCompany[]" placeholder="Company" value="{{ $project->company }}" required/>
+                                    <input autocomplete="off" type="text" class="form-control me-2" name="txtApprover[]" placeholder="Name" value="{{ $project->name }}" required/>
+                                    <input autocomplete="off" type="text" class="form-control me-2" name="txtPositions[]" placeholder="Position" value="{{ $project->position }}" required/>
+                                    <input autocomplete="off" type="email" class="form-control me-2" name="txtEmail[]" placeholder="Email Address" value="{{ $project->email_address }}" required/>
+                                    <button type="button" class="btn btn-sm btn-danger me-2 remove-field">Delete</button>
+                                    @if ($index === 0) <!-- Add button for the first approver field only -->
+                                        <button type="button" class="btn btn-sm btn-success add-field">Add</button>
+                                    @endif
+                                </div>
+                            @endforeach
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Approvers Card -->
+
+                <!-- Buttons -->
+                <div class="row mb-4">
+                    <div class="col text-center">
+                        <button type="button" class="btn btn-warning" id="editBtn">Edit</button>
+                        <button type="button" class="btn btn-success" id="confirmBtn">For Approval</button>
+                    </div>
+                </div>
+                <!-- End Buttons -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Include jQuery before other scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+
+    <script src="{{ asset('assets/Modal/implementation-modal.js') }}"></script>
+
+    <!-- Include Bootstrap Bundle JS -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
