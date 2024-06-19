@@ -340,19 +340,19 @@
                         <div class="col-md-12 mb-3">
                             <div class="input-group">
                                 <span class="input-group-text"><b>Project</b></span>
-                                <input class="form-control" type="text" name="txtProject" placeholder="Required." required readonly autocomplete="off" value=""/>
+                                <input class="form-control" type="text" name="txtProject" id="completion_proj" placeholder="Required." disabled value=""/>
                             </div>
                         </div>
                         <div class="col-md-12 mb-3">
                             <div class="input-group">
                                 <span class="input-group-text"><b>Reseller:</b></span>
-                                <input class="form-control" type="text" name="txtReseller" placeholder="Reseller" required readonly autocomplete="off" value=""/>
+                                <input class="form-control" type="text" name="txtReseller"  id="completion_reseller"  placeholder="Reseller" disabled value=""/>
                             </div>
                         </div>
                         <div class="col-md-12 mb-3">
                             <div class="input-group">
                                 <span class="input-group-text"><b>End User</b></span>
-                                <input class="form-control" type="text" name="txtEndUser" placeholder="End User" required readonly autocomplete="off" value=""/>
+                                <input class="form-control" type="text" name="txtEndUser" id="completion_enduser" placeholder="End User" disabled value=""/>
                             </div>
                         </div>
                         <div class="col-md-12 mb-3">
