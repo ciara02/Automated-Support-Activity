@@ -1030,7 +1030,7 @@ class EditandCloneController extends Controller
     $destinationPath = public_path('uploads');
     
     // Retrieve multiple files
-    $digiknow_files = $request->file('digiknow_files');
+    $digiknow_files = $request->file('file_data');
     
     if ($digiknow_files) {
         // Iterate through each uploaded file

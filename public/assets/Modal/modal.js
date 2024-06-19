@@ -659,25 +659,25 @@ $(document).ready(function () {
                     console.log('Response from server:', response);
                     if (response.ar_id) {
                         console.log('Generated ar_id:', response.ar_id);
-        
+                
                         // Define a function to handle file uploads
-                        function handleFileUpload(fileInputId, url) {
+                        function handleFileUpload(fileInputId, url, callback) {
                             var file_data = $(fileInputId).prop('files');
                             console.log('File data:', file_data);
-        
+                
                             if (file_data && file_data.length > 0) {
                                 var form_data = new FormData();
                                 form_data.append('ar_id', response.ar_id);
-        
+                
                                 for (var i = 0; i < file_data.length; i++) {
                                     form_data.append('file_data[]', file_data[i]);
                                 }
-        
+                
                                 // Log FormData entries
                                 form_data.forEach(function (value, key) {
                                     console.log(key, value);
                                 });
-        
+                
                                 // Make the AJAX request
                                 $.ajax({
                                     url: url,
@@ -689,10 +689,7 @@ $(document).ready(function () {
                                     type: 'post',
                                     success: function (output) {
                                         console.log('Response from server:', output);
-                                        $("#loading-overlay").hide();
-                                        alert("Data saved successfully!");
-                                        $('#exampleModal').modal('hide');
-                                        location.reload();
+                                        if (callback) callback();
                                     },
                                     error: function (xhr, status, error) {
                                         console.error('Error:', error);
@@ -702,14 +699,35 @@ $(document).ready(function () {
                                 });
                             } else {
                                 console.log('No files uploaded.');
+                                if (callback) callback();
                             }
                         }
-        
+                
+                        // Define a function to handle the final success message
+                        function finalSuccessMessage() {
+                            $("#loading-overlay").hide();
+                            alert("Data saved successfully!");
+                            $('#exampleModal').modal('hide');
+                            location.reload();
+                        }
+                
+                        // Counter to keep track of completed uploads
+                        var uploadCounter = 0;
+                        var totalUploads = 2; // Number of file upload inputs
+                
+                        // Callback function to check if all uploads are done
+                        function uploadCallback() {
+                            uploadCounter++;
+                            if (uploadCounter === totalUploads) {
+                                finalSuccessMessage();
+                            }
+                        }
+                
                         // Handle the first file upload scenario
-                        handleFileUpload('#upload_file', '/tab-activity/index/editImage');
-        
+                        handleFileUpload('#upload_file', '/tab-activity/index/editImage', uploadCallback);
+                
                         // Handle the second file upload scenario
-                        handleFileUpload('#modal_digiknowFlyersattachment', '/tab-activity/index/editDigiknowImage');
+                        handleFileUpload('#modal_digiknowFlyersattachment', '/tab-activity/index/editDigiknowImage', uploadCallback);                
                     } else {
                         $("#loading-overlay").hide();
                         alert("Data saved successfully!");
@@ -1006,116 +1024,75 @@ $(document).ready(function () {
                 if (response.ar_id) {
                     console.log('Generated ar_id:', response.ar_id);
             
-                    // Check if a file has been uploaded
-                    var file_data = $('#upload_file').prop('files')[0];
-
-                    console.log('File data:', file_data);
-                    if (file_data) {
-                        var form_data = new FormData();
-                        form_data.append('file', file_data);
-                        form_data.append('ar_id', response.ar_id); // Append ar_id to FormData
+                    // Define a function to handle file uploads
+                    function handleFileUpload(fileInputId, url, callback) {
+                        var file_data = $(fileInputId).prop('files');
+                        console.log('File data:', file_data);
             
-                        // Log FormData entries
-                        form_data.forEach(function (value, key) {
-                            console.log(key, value);
-                        });
+                        if (file_data && file_data.length > 0) {
+                            var form_data = new FormData();
+                            form_data.append('ar_id', response.ar_id);
             
-                        // Make the AJAX request
-                        $.ajax({
-                            url: '/tab-activity/index/getImage',
-                            dataType: 'text', // Change to 'json'
-                            cache: false,
-                            contentType: false,
-                            processData: false,
-                            data: form_data,
-                            type: 'post',
-                            success: function (output) {
-                                console.log('Response from server:', output);
-                                // Hide loading overlay and enable screen
-                                $("#loading-overlay").hide();
-                                alert("Data saved successfully!");
-                                // Close the modal
-                                $('#exampleModal').modal('hide');
-                                // Refresh the page
-                                location.reload();
-                            },
-                            error: function (xhr, status, error) {
-                                console.error('Error:', error);
-                                // Hide loading overlay and enable screen
-                                $("#loading-overlay").hide();
-                                alert("Error saving file.");
+                            for (var i = 0; i < file_data.length; i++) {
+                                form_data.append('file_data[]', file_data[i]);
                             }
-                        });
-                    } else {
-                        console.log('No file uploaded.');
-                        // Hide loading overlay and enable screen
+            
+                            // Log FormData entries
+                            form_data.forEach(function (value, key) {
+                                console.log(key, value);
+                            });
+            
+                            // Make the AJAX request
+                            $.ajax({
+                                url: url,
+                                dataType: 'text',
+                                cache: false,
+                                contentType: false,
+                                processData: false,
+                                data: form_data,
+                                type: 'post',
+                                success: function (output) {
+                                    console.log('Response from server:', output);
+                                    if (callback) callback();
+                                },
+                                error: function (xhr, status, error) {
+                                    console.error('Error:', error);
+                                    $("#loading-overlay").hide();
+                                    alert("Error saving file.");
+                                }
+                            });
+                        } else {
+                            console.log('No files uploaded.');
+                            if (callback) callback();
+                        }
+                    }
+            
+                    // Define a function to handle the final success message
+                    function finalSuccessMessage() {
                         $("#loading-overlay").hide();
                         alert("Data saved successfully!");
                         $('#exampleModal').modal('hide');
                         location.reload();
                     }
-                } else {
-                    // Hide loading overlay and enable screen
-                    $("#loading-overlay").hide();
-                    alert("Data saved successfully!");
-                }
-            },
-
-            success: function (response) {
-                console.log('Response from server:', response);
-                if (response.ar_id) {
-                    console.log('Generated ar_id:', response.ar_id);
             
-                    // Check if a file has been uploaded
-                    var digiknow_file_data = $('#modal_digiknowFlyersattachment').prop('files')[0];
-
-                    console.log('Digiknow file data:', digiknow_file_data);
-                    if (digiknow_file_data) {
-                        var form_data = new FormData();
-                        form_data.append('digiknow_file', digiknow_file_data); // Append digiknow_file to FormData
-                        form_data.append('ar_id', response.ar_id); // Append ar_id to FormData
+                    // Counter to keep track of completed uploads
+                    var uploadCounter = 0;
+                    var totalUploads = 2; // Number of file upload inputs
             
-                        // Log FormData entries
-                        form_data.forEach(function (value, key) {
-                            console.log(key, value);
-                        });
-            
-                        // Make the AJAX request
-                        $.ajax({
-                            url: '/tab-activity/index/GetDigiknowImage',
-                            dataType: 'text', // Change to 'json'
-                            cache: false,
-                            contentType: false,
-                            processData: false,
-                            data: form_data,
-                            type: 'post',
-                            success: function (output) {
-                                console.log('Response from server:', output);
-                                // Hide loading overlay and enable screen
-                                $("#loading-overlay").hide();
-                                alert("Data saved successfully!");
-                                // Close the modal
-                                $('#exampleModal').modal('hide');
-                                // Refresh the page
-                                location.reload();
-                            },
-                            error: function (xhr, status, error) {
-                                console.error('Error:', error);
-                                // Hide loading overlay and enable screen
-                                $("#loading-overlay").hide();
-                                alert("Error saving file.");
-                            }
-                        });
-                    } else {
-                        console.log('No file uploaded.');
-                        // Hide loading overlay and enable screen
-                        $("#loading-overlay").hide();
-                        alert("Data saved successfully!");
-                        $('#exampleModal').modal('hide');
-                        location.reload();
+                    // Callback function to check if all uploads are done
+                    function uploadCallback() {
+                        uploadCounter++;
+                        if (uploadCounter === totalUploads) {
+                            finalSuccessMessage();
+                        }
                     }
+            
+                    // Handle the first file upload scenario
+                    handleFileUpload('#upload_file', '/tab-activity/index/editImage', uploadCallback);
+            
+                    // Handle the second file upload scenario
+                    handleFileUpload('#modal_digiknowFlyersattachment', '/tab-activity/index/editDigiknowImage', uploadCallback);                
                 } else {
-                    // Hide loading overlay and enable screen
                     $("#loading-overlay").hide();
                     alert("Data saved successfully!");
                 }

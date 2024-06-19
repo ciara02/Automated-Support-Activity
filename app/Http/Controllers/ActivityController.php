@@ -529,12 +529,12 @@ class ActivityController extends Controller
             ->select('attachment')
             ->get();
     
-        $files = [];
+        $digiknowfiles = [];
         foreach ($getdigiknowfiles as $file) {
-            $files[] = $file->attachment; // Assuming 'attachment' is the column containing the file name or path
+            $digiknowfiles[] = $file->attachment; // Assuming 'attachment' is the column containing the file name or path
         }
     
-        return response()->json(['retrieve_digiknowfiles' => $files]);
+        return response()->json(['retrieve_digiknowfiles' => $digiknowfiles]);
     }
     
 
