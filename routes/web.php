@@ -134,6 +134,9 @@ Route::get('/tab-isupport-service/create/implementation/getEngineers', [ISupport
 Route::post('/tab-isupport-service/getapproversName', [ISupportController::class, 'getapproversName']);
 Route::get('/tab-isupport-service/implementation/print', [ISupportController::class, 'implementationPrint'])->name('tab-isupport-service.implementation.print');
 
+// Send Email Activity Completion Acceptance
+Route::post('/EmailTemplate/Act-Report-Email-Forward/projectsavepending', [EmailSendingController::class, 'projectsavepending'])->name('project.save');
+
 //ProjectQuery
 Route::get('/tab-isupport-service/getProjectCode', [ISupportController::class, 'getERPprojectCode']);
 Route::get('/tab-isupport-service/getBusinessUnit', [ISupportController::class, 'getERPBusinessUnit']);

@@ -332,8 +332,8 @@
                 <h5 class="modal-title" id="signoffFormLabel">Create Project Signoff Document</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form id="signoff_form" method="POST" action="" enctype="multipart/form-data">
-                @csrf
+            {{-- <form id="signoff_form" method="POST" action="" enctype="multipart/form-data">
+                @csrf --}}
                 <div class="modal-body" style="max-height: 80vh; overflow-y: auto;">
                     <div class="row">
                         <input type="hidden" name="txtProjectId" value=""/>
@@ -341,6 +341,9 @@
                             <div class="input-group">
                                 <span class="input-group-text"><b>Project</b></span>
                                 <input class="form-control" type="text" name="txtProject" id="completion_proj" placeholder="Required." disabled value=""/>
+                                <input type="hidden" id="Projectlist_id" name="Projectlist_id">
+                                <input type="hidden" id="CreatedDate" name="CreatedDate">
+                                <input type="hidden" id="time" name="time">
                             </div>
                         </div>
                         <div class="col-md-12 mb-3">
@@ -386,9 +389,9 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-success">Save</button>
+                    <button type="submit" id="ProjectSave" class="btn btn-success">Save</button>
                 </div>
-            </form>
+            {{-- </form> --}}
         </div>
     </div>
 </div>

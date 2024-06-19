@@ -29,6 +29,10 @@
 
     <div class="allbody">
 
+        <div id="loading-overlay" style="display:none;">
+            <div class="spinner"></div>
+        </div>
+
         <p class="title">Implementation</p>
 
         <div class="row d-flex flex-row justify-content-center align-items-center">
@@ -76,6 +80,7 @@
                     <th>Doer & Engineers</th>
                     <th>Sign-off Status</th>
                     <th>Special Instruction</th>
+                    <th class="d-none">Id</th> <!-- Hidden column for project list ID -->
                 </tr>
             </thead>
             <tbody>
@@ -112,6 +117,7 @@
                             </td>
                             <td class="signoff-status">{{ $project->signoff }}</td>
                             <td class="special_ins">{!! nl2br($project->special_instruction) !!}</td>
+                            <td class="d-none">{{ $project->id }}</td> <!-- Hidden column value -->
                         </tr>
                     @endforeach
                 @endif

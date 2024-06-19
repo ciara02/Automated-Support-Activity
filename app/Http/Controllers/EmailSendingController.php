@@ -10,6 +10,8 @@ use App\Models\tbl_activityAcceptanceApproval;
 use App\Models\tbl_activityAcceptance;
 use Illuminate\Support\Str;
 use App\Models\tbl_activityReport;
+use App\Models\tbl_projectSignoff;
+use App\Models\tbl_projectSignoffApproval;
 use Illuminate\Support\Facades\Log;
 use App\Mail\EmailSenderDummy;
 
@@ -135,7 +137,7 @@ class EmailSendingController extends Controller
 
             // Update tbl_activityAcceptance
             $newActivityAcceptance = tbl_activityAcceptance::where('aa_activity_report', $ActivityReportId)->delete();
-         
+
             $AcceptanceCreatedBy = $StoreData['CreatedBy'];
             $AcceptanceCreatedDate = $StoreData['CreatedDateTime'];
             $AcceptanceReportId = $StoreData['Ar_id'];
@@ -292,12 +294,12 @@ class EmailSendingController extends Controller
         $aa_id = $approvalRecord->aaa_activityAcceptance;
 
         $ApproveCompletionAcceptance = tbl_activityAcceptance::where('aa_id', $aa_id)->first();
-            if ($ApproveCompletionAcceptance) {
-                $ApproveCompletionAcceptance->aa_status = 3;
-                $ApproveCompletionAcceptance->save();
-            } else {
-                abort(500, 'Failed to retrieve the activity acceptance record.');
-            }
+        if ($ApproveCompletionAcceptance) {
+            $ApproveCompletionAcceptance->aa_status = 3;
+            $ApproveCompletionAcceptance->save();
+        } else {
+            abort(500, 'Failed to retrieve the activity acceptance record.');
+        }
 
 
         // Update the aaa_status to "APPROVED"
@@ -319,7 +321,6 @@ class EmailSendingController extends Controller
 
 
         return view('EmailTemplate.disapprove-Message', ['hash' => $hash]);
-       
     }
 
     public function saveComment(Request $request)
@@ -341,12 +342,12 @@ class EmailSendingController extends Controller
         $aa_id = $approvalRecord->aaa_activityAcceptance;
 
         $ApproveCompletionAcceptance = tbl_activityAcceptance::where('aa_id', $aa_id)->first();
-            if ($ApproveCompletionAcceptance) {
-                $ApproveCompletionAcceptance->aa_status = 4;
-                $ApproveCompletionAcceptance->save();
-            } else {
-                abort(500, 'Failed to retrieve the activity acceptance record.');
-            }
+        if ($ApproveCompletionAcceptance) {
+            $ApproveCompletionAcceptance->aa_status = 4;
+            $ApproveCompletionAcceptance->save();
+        } else {
+            abort(500, 'Failed to retrieve the activity acceptance record.');
+        }
 
 
         // Update the record
@@ -355,6 +356,57 @@ class EmailSendingController extends Controller
         $approvalRecord->save();
 
         return view('EmailTemplate.disapprove-notification');
+    }
 
+
+    //////////////////////////// Project Completion Acceptance ////////////////////////////////////////
+
+    public function projectsavepending(Request $request)
+    {
+
+        try {
+            // Decode the JSON data
+            $StoreData = json_decode($request->input('CompletionData'), true);
+
+            $Project_id = $StoreData['project_id'];
+
+            $ProjectSignOffSave = tbl_projectSignoff::where('project_id', $Project_id)->delete();
+
+            $SignoffDeliverables = $StoreData['Deliverables'];
+            $SignoffCreated_by = $StoreData['Created_By'];
+            $SignoffCreated_date = $StoreData['CreatedDateTime'];
+
+            $ProjectSignOffSave = new tbl_projectSignoff();
+            $ProjectSignOffSave->project_id = $Project_id;
+            $ProjectSignOffSave->deliverables = $SignoffDeliverables;
+            $ProjectSignOffSave->created_by = $SignoffCreated_by;
+            $ProjectSignOffSave->date_created = $SignoffCreated_date;
+            $ProjectSignOffSave->status = 1;
+            $ProjectSignOffSave->save();
+
+            $project_signoff_id = $ProjectSignOffSave->id;
+
+            //////////////////////// Update tbl_projectSignoffApproval /////////////////////////////////////////
+
+            $ProjectSignOffSave = tbl_projectSignoffApproval::where('project_signoff_id', $project_signoff_id)->delete();
+
+            // Save approvers
+            $Approvers = $StoreData['approversArray'];
+
+            foreach ($Approvers as $approver) {
+                 $ProjectSignOffSave = new tbl_projectSignoffApproval();
+                 $ProjectSignOffSave->project_signoff_id = $project_signoff_id;
+                 $ProjectSignOffSave->company = $approver['company'];
+                 $ProjectSignOffSave->name = $approver['approver'];
+                 $ProjectSignOffSave->position = $approver['position'];
+                 $ProjectSignOffSave->email_address = $approver['email'];
+                 $ProjectSignOffSave->status = "PENDING";
+                 $ProjectSignOffSave->save();
+            }
+
+            return response()->json(['success' => true]);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'error' => $e->getMessage()]);
+        }
     }
 }

@@ -900,7 +900,7 @@ $(document).ready(function () {
 });
 
 
-//////////////////////////// Fetch Isupport Project , Reseller and End User
+//////////////////////////// Fetch Isupport Project , Reseller, End User, id, date created ////////////////////////
 $(document).ready(function () {
     var table = $('#implementation-datatable').DataTable();
     var selectedData = null;
@@ -908,6 +908,7 @@ $(document).ready(function () {
     // Store the data when a row is clicked
     $('#implementation-datatable tbody').on('click', 'tr', function () {
         selectedData = table.row(this).data();
+
     });
 
     // Show the modal and populate the fields when the button is clicked
@@ -915,13 +916,21 @@ $(document).ready(function () {
         if (selectedData) {
             // Assuming data[1] is Project, data[16] is Reseller, and data[17] is End User
             var project = selectedData[1];
+            var created_date = selectedData[2];
             var reseller = selectedData[16];
             var endUser = selectedData[17];
+            var projectListId = selectedData[23];
 
             // Set the values to the input fields
             $('#completion_proj').val(project);
             $('#completion_reseller').val(reseller);
             $('#completion_enduser').val(endUser);
+
+            $('#Projectlist_id').val(projectListId);
+            $('#CreatedDate').val(created_date);
+
+            // Display the project list id in the console
+            // console.log('Project List ID:', projectListId);
 
             // Show the modal
             $('#signoffForm').modal('show');
@@ -932,5 +941,88 @@ $(document).ready(function () {
 
     $('#signoffForm').on('hidden.bs.modal', function () {
         $('body').addClass('modal-open');
+    });
+});
+
+
+/////////////////////////////// Send to Database the Project Signoff Document //////////////////
+
+$(document).ready(function () {
+
+    $("#ProjectSave").off("click").on("click", function () {
+
+        $("#loading-overlay").show();
+
+        // Capture the current time
+        var currentTime = new Date().toLocaleTimeString('en-GB', { hour12: false });
+        // Set the value of the hidden time input
+        $('#time').val(currentTime);
+
+        var project_id = ($('#Projectlist_id').val());
+        var Created_By = ($('#createdBy').val());
+        var Deliverables = ($('#txtDeliverables').val());
+        var CreatedDate = ($('#CreatedDate').val());
+        var CreatedTime = ($('#time').val());
+        var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
+
+        var Project = ($('#completion_proj').val());
+        var Reseller = ($('#completion_reseller').val());
+        var EndUser = ($('#completion_enduser').val());
+
+        // Initialize an array to store the approvers' details
+        var approversArray = [];
+
+        // Get and log details of all Approvers fields
+        $('#divApprovers .cloned-fields').each(function (index, element) {
+            var company = $(element).find('input[name="txtCompany[]"]').val();
+            var approver = $(element).find('input[name="txtApprover[]"]').val();
+            var position = $(element).find('input[name="txtPositions[]"]').val();
+            var email = $(element).find('input[name="txtEmail[]"]').val();
+
+            // Create an object for the current approver
+            var approverDetails = {
+                company: company,
+                approver: approver,
+                position: position,
+                email: email
+            };
+
+            // Add the object to the array
+            approversArray.push(approverDetails);
+
+        });
+
+        var ProjectCompletion = {
+            project_id, Deliverables,Created_By, CreatedDateTime,Project,Reseller,EndUser,approversArray
+        };
+
+        $.ajax({
+            type: 'POST',
+            url: '/EmailTemplate/Act-Report-Email-Forward/projectsavepending',
+            data: {
+                CompletionData: JSON.stringify(ProjectCompletion),
+                _token: $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function (response) {
+                `.`
+                if (response.success) {
+                    alert('Saved successfully.');
+                    $("#loading-overlay").hide();
+                    location.reload();
+                } else {
+                    console.log('Server response error:', response);
+                    alert('Failed to Save');
+                    $("#loading-overlay").hide();
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                alert('An error occurred.');
+                console.error('AJAX error:', textStatus, errorThrown);
+                console.log('Response text:', jqXHR.responseText);
+                $("#loading-overlay").hide();
+            }
+        });
+
+
     });
 });
