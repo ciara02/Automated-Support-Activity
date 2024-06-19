@@ -77,7 +77,8 @@
                 @if (isset($incentives))
                     @foreach ($incentives as $incentive)
                         <tr class="clickable-row" data-toggle="modal"
-                                    data-refNo="{{ $incentive->ar_refNo . '|' . $incentive->ProductCode . '|' . $incentive->program_name . '|' . $incentive->report_name . '|' . $incentive->status_name . '|' . $incentive->att_name . '|' . $incentive->ar_activity . '|' . $incentive->ar_activityDate . '|' . $incentive->ar_venue . '|' . $incentive->ar_sendCopyTo}}  "
+                            data-refNo="{{ $incentive->ar_refNo . '|' . $incentive->ProductCode . '|' . $incentive->program_name . '|' . $incentive->report_name . '|' . $incentive->status_name . '|' . $incentive->ar_activity . '|' . $incentive->ar_activityDate . '|' . $incentive->ar_venue . '|' . $incentive->ar_sendCopyTo}}  "
+                             data-attachments="{{ $incentive->att_name }}"
                             data-ar-take-status="{{ $incentive->ar_takeStatus }}">                
                             <td class="release-status"></td>
                             <td class="incentive-status">{{ $incentive->incStatus_name }}</td>

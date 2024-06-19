@@ -100,105 +100,199 @@ $(document).ready(function () {
 
         var reportName = data[3].trim();
         var status_report = data[4].trim();
-        var attachments = data[5].trim();
-        var ar_activityName = data[6].trim();
-        var ar_activityDate = data[7].trim();
-        var ar_venue = data[8].trim();
-        var ar_sendcopyTo = data[9].trim();
+        var ar_activityName = data[5].trim();
+        var ar_activityDate = data[6].trim();
+        var ar_venue = data[7].trim();
+        var ar_sendcopyTo = data[8].trim();
 
-//////////////////////////////////////////FETCH FILE /////////////////////////////////////////////////////////////////////
+        $(document).ready(function () {
+            let removedFilesHTML = []; // Array to store removed file HTML
+            let removeButtonClicked = false; // Variable to track if remove button was clicked
+            let originalFilesHTML = []; // Array to store original file HTML before edit
+        
+            // AJAX request to get the files
+            $.ajax({
+                url: '/tab-activity/index/getFile',
+                type: 'GET',
+                data: { refNo: refNo },
+                success: function (response) {
+                    console.log('Response from server: ', response);
 
-// Clear the contents of #fetchFile
-$('#fileDisplay').empty();
+                    if (response.retrieve_files && response.retrieve_files.length > 0) {
+                        // Clear the container before appending new files
+                        $('#fileDisplay').empty();
+                      
+                        response.retrieve_files.forEach(function (file) {
+                            if (file) {
+                                let filePath = 'uploads/' + file; // Adjust the path as needed
+                                let fileName = file.split('/').pop(); // Extract filename from filePath
+            
+                                // Determine MIME type based on filename extension
+                                let mimeType = getMimeType(fileName);
+            
+                                // Define icon path based on MIME type
+                                let iconPath = getIconPath(mimeType);
+            
+                                // Function to set the display for each file
+                                function setFileDisplay(fileName, filePath, iconPath) {
+                                    // Shorten the filename for display if needed
+                                    let displayName = fileName.length > 20 ?
+                                        fileName.substring(0, 17) + '...' :
+                                        fileName;
+            
+                                    // Append each file display to the container
+                                    $('#fileDisplay').append(`
+                                        <div class="file-container" style="margin-left: 2%;"> 
+                                            <div style="position: relative; display: inline-block;" >
+                                                <img src="${iconPath}" alt="File Icon" style="width:50px;height:50px;">
+                                                <button class="btn btn-danger btn-sm remove-button" style="position: absolute; top: -9px; right: 0; width: 20px; height: 20px; border-radius: 50%; padding: 0;"><i class="bi bi-x"></i></button>
+                                            </div>
+                                            <a href="${filePath}" target="_blank">${displayName}</a>
+                                        </div>
+                                    `);
+                                }
+                                originalFilesHTML = $('#fileDisplay').html();
+                                setFileDisplay(fileName, filePath, iconPath); // Set the file display for each file
+                                $('.remove-button').hide(); // Initially hide remove button
+            
+                                // Handle edit button click to show respective remove button
+                                $('#editbutton').click(function () {
+                                      originalFilesHTML = $('#fileDisplay').html();
+                                    $('.remove-button').show(); // Show remove button on edit
+                                });
+            
+                                $('#cloneButton').click(function () {
+                                   $('#fileDisplay').empty();
+                                });
+            
+                                // Handle remove file button click (using event delegation)
+                                $(document).on('click', '.remove-button', function () {
+                                    console.log('Remove button clicked');
+                                    // Store the removed file container HTML
+                                    removedFilesHTML.push($(this).closest('.file-container').prop('outerHTML'));
+                                    // Remove the file display container from DOM
+                                    $(this).closest('.file-container').remove();
+                                    removeButtonClicked = true; // Set removeButtonClicked to true
+                                });
+            
+                                // Handle save button click
+                                $('#saveButton').click(function () {
+                                    // Assuming ar_id is retrieved from a hidden input or relevant field
+                                    var ar_id = $("#ar_id").val();
+                                    // Assuming this retrieves the file data
+                                    var digiknow_file_data = $('#modal_digiknowFlyersattachment').prop('files')[0];
+            
+                                    console.log('ar_id:', ar_id);
+                                    console.log('digiknow_file:', digiknow_file_data ? digiknow_file_data.name : null);
+            
+                                    // Conditionally delete the file if remove button was clicked
+                                    if (removeButtonClicked) {
+                                        // AJAX call to delete the file
+                                        if (ar_id) {
+                                            $.ajax({
+                                                url: '/tab-activity/index/deleteImage',
+                                                type: 'POST',
+                                                data: {
+                                                    ar_id: ar_id,
+                                                    digiknow_file: digiknow_file_data ? digiknow_file_data.name : null,
+                                                    _token: $('meta[name="csrf-token"]').attr('content') // Include CSRF token
+                                                },
+                                                success: function (response) {
+                                                    console.log('File deleted successfully:', response);
+                                                    // Assuming there is an image element to remove
+                                                    $('#imageElement').fadeOut('slow', function () {
+                                                        $(this).remove();
+                                                    });
+                                                    // Hide and show appropriate elements after deletion
+                                                    $('#fileDisplay').hide();
+                                                    $('#modal_digiknowFlyersattachment').show();
+                                                    // Hide the delete button after successful deletion
+                                                    $('.remove-button').hide(); // Hide remove buttons after deletion
+                                                },
+                                                error: function (xhr, status, error) {
+                                                    console.error('Error deleting file:', error);
+                                                }
+                                            });
+                                        } else {
+                                            console.error("Error: ar_id is not available.");
+                                        }
+                                    }
+            
+                                    // Reset flag after handling deletion
+                                    removeButtonClicked = false;
+                                });
+                            }
+                        });
+        
+                    } else {
+                        // No files found case
+                        $('#fileDisplay').html('<p>No files found.</p>');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('AJAX error:', status, error);
+                    $('#fileDisplay').html('<p>Error fetching files.</p>');
+                },
+            });
+        
+            // Handle cancel button click to restore removed files
+            $('#cancelButton').click(function () {            
+                $('#fileDisplay').empty();
 
-// Your existing code for extracting attachment name and file type
+                // Append the original files HTML
+               $('#fileDisplay').append(originalFilesHTML);
 
-var attachmentParts = attachments.split('.');
-var attachmentName = attachmentParts.slice(0, -1).join('.'); // Join all parts except the last one
-var fileType = attachmentParts.slice(-1)[0];
+               // Hide remove buttons after cancel
+               $('.remove-button').hide();
+            });
+        });
+        function getMimeType(fileName) {
+            // Implement logic to determine MIME type based on file extension or other criteria
+            // Example implementation:
+            if (fileName.endsWith('.pdf')) {
+                return 'application/pdf';
+            } else if (fileName.endsWith('.png')) {
+                return 'image/png';
+            } else if (fileName.endsWith('.jpg') || fileName.endsWith('.jpeg')) {
+                return 'image/jpeg';
+            } else if (fileName.endsWith('.xlsx') || fileName.endsWith('.xls')) {
+                return 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+            } else if (fileName.endsWith('.svg')) {
+                return 'image/svg+xml';
+            } else if (fileName.endsWith('.doc') || fileName.endsWith('.docx')) {
+                return 'application/msword';
+            } else if (fileName.endsWith('.txt')) {
+                return 'text/plain';
+            } else if (fileName.endsWith('.csv')) {
+                return 'text/csv';
+            } else {
+                return 'application/json'; // Default MIME type if none match
+            }
+        }
+        
+        function getIconPath(mimeType) {
+            // Define icon paths based on MIME type
+            const mimeToIcon = {
+                'application/pdf': '/assets/img/pdf.png',
+                'image/png': '/assets/img/png.png',
+                'image/jpeg': '/assets/img/jpg.png',
+                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': '/assets/img/excel.png',
+                'image/svg+xml': '/assets/img/svg.png',
+                'application/msword': '/assets/img/doc.png',
+                'text/plain': '/assets/img/txt.png',
+                'text/csv': '/assets/img/csv.png'
+                // Add more mappings as needed
+            };
+        
+            // Default icon path
+            let iconPath = '/assets/img/download.png';
+            if (mimeToIcon[mimeType]) {
+                iconPath = mimeToIcon[mimeType];
+            }
+        
+            return iconPath;
+        }
 
-// Map file extensions to MIME types
-var mimeTypes = {
-    'pdf': 'application/pdf',
-    'png': 'image/png',
-    'jpg': 'image/jpeg',
-    'xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    'svg': 'image/svg+xml',
-    'doc': 'application/msword',
-    'txt': 'text/plain'
-    // Add more file types as needed
-};
-
-// Map file types to their corresponding image paths
-var imagePaths = {
-    'png': '/assets/img/jpg.png',
-    'pdf': '/assets/img/pdf.png',
-    'jpg': '/assets/img/jpg.png',
-    'xlsx': '/assets/img/excel.png',
-    'svg':'/assets/img/jpg.png',
-    'doc':'/assets/img/doc.png',
-    'txt':'/assets/img/txt.png'
-    // Add more file types and image paths as needed
-};
-var attachmentText = document.createElement("strong")
-var emptyAttachmentText = document.createElement("strong");
-attachmentText.textContent = "Attachment: ";
-
-
-// Determine MIME type based on file type
-var mimeType = mimeTypes[fileType] || 'application/octet-stream';
-
-// Create a Blob object representing the data to be downloaded
-var blob = new Blob([""], { type: mimeType });
-
-// Create a temporary URL for the Blob object
-var url = URL.createObjectURL(blob);
-
-// Create a download link
-var downloadLink = document.createElement("a");
-
-if (fileType in imagePaths) {
-    // Create an image element
-    var imageElement = document.createElement("img");
-
-    // Set the source (URL) of the image based on the file type
-    imageElement.src = imagePaths[fileType]; // Set the image source based on file type
-
-    // Set the width and height of the image
-    imageElement.style.width = "50px"; // Adjust the width as needed
-    imageElement.style.height = "50px"; // Adjust the height as needed
-
-    // Append the image element to the download link
-    downloadLink.appendChild(imageElement);
-
-
-// Set download link attributes
-downloadLink.href = url;
-downloadLink.download =  attachmentName  // Set the file name
-// Apply CSS styles to the download link
-downloadLink.style.display = "block"; // Make it a block-level element
-downloadLink.style.textAlign = "center"; // Center-align the contents
-downloadLink.style.marginBottom = "10px"; // Add some margin below the link
-
-// Append the text node to #fetchFile
-$('#fileDisplay').append(attachmentText);
-// Append the download link to #fetchFile
-$('#fileDisplay').append(downloadLink);
-
-// Create a span element for the attachment name
-var attachmentSpan = document.createElement("span");
-attachmentSpan.textContent = attachmentName + "." + fileType;
-
-// Apply CSS styles to the attachment span
-attachmentSpan.style.display = "inline-block"; // Make it behave like a block element
-attachmentSpan.style.maxWidth = "300px" // Allow the name to wrap onto the next line
-attachmentSpan.style.verticalAlign = "middle"; // Align vertically to the middle
-attachmentSpan.style.fontSize = "inherit"; // Inherit font size from parent (same size as image)
-
-
-// Append the attachment name to #fetchFile
-$('#fileDisplay').append(attachmentSpan);
-}
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         // Update modal content with reference number
