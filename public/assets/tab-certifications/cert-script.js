@@ -359,6 +359,7 @@ $(document).ready(function () {
         // Update modal content with reference number
         $('#reference_no .reference_no').text(refNo);
         console.log(refNo);
+        $(document).trigger('referenceNoSet');
 
         // Update product code textarea if product codes are available
         if (productCodes.length > 0) {

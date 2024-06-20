@@ -1,3 +1,16 @@
+var reference_num = null;
+var isReferenceNoSet = false;
+$(document).ready(function () {
+    // Handle the custom event referenceNoSet
+    $(document).on('referenceNoSet', function () {
+        reference_num = $('#reference_no .reference_no').text();
+        console.log("referenceNoSet event triggered, reference_num:", reference_num);
+        isReferenceNoSet = true;
+    });
+
+    // Example of triggering the event (you should trigger this event where you set the reference number)
+    // $(document).trigger('referenceNoSet');
+});
 
 $(document).ready(function () {
     $("#sendactivity").off("click").on("click", function () {
@@ -33,7 +46,20 @@ $(document).ready(function () {
         var status = $('#statusDropdown1').val();
         var projtype = $('#projtype_button1').val();
         var projname = $('#myDropdown1  option:selected').text().trim();
-        var reference_num = $('#reference_no .reference_no').text();
+        // var reference_num = $('#reference_no .reference_no').text();
+        // Check if the reference number has been set by the custom event
+        if (!isReferenceNoSet) {
+            // Fetch the reference number directly as a fallback
+            reference_num = $('#reference_no .reference_no').text();
+            console.log("Fallback fetching reference_num:", reference_num);
+
+            // You can add an additional check here if the reference number is still null or empty
+            if (!reference_num) {
+                alert("Reference number is not set yet.");
+                $("#loading-overlay").hide();
+                return;
+            }
+        }
 
         var act_details = $('#Activity_details').val();
         var act_details_req = $('#act_details_requester').val();
