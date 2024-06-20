@@ -50,10 +50,10 @@
 
         <div class="table-btn-container">
             {{-- <a class="btn btn-success btn-print"  href="{{ route('tab-certifications.print') }}" role="button" target="_blank">Print</a> --}}
-            <a class="btn btn-success btn-print" href="#" role="button" target="_blank">Print</a>
+            {{-- <a class="btn btn-success btn-print" href="#" role="button" target="_blank">Print</a> --}}
         </div>
 
-        <table id="certificationTable" class="table table-striped">
+        <table id="certificationTable" class="table table-striped custom-table">
             <thead>
                 <tr>
                     <th style="width:10%">Release Status</th>
@@ -116,29 +116,30 @@
     </script>
     @endif
 
-    <!-- Include jQuery before other scripts -->
-    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+   <!-- Include jQuery before other scripts -->
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 
-    <!-- Include DataTables JavaScript -->
-    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<!-- Include DataTables JavaScript -->
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
 
-    <!-- Include your script.js file -->
-    <script src="{{ asset('assets/tab-certifications/cert-script.js') }}"></script>
-    <script src="{{ asset('assets/Modal/modal.js') }}"></script>
-    <script src="{{ asset('assets/tab-activity/act-report-form-script.js') }}"></script>
-    
+<!-- Include your script.js file -->
+<script src="{{ asset('assets/tab-certifications/cert-script.js') }}"></script>
+<script src="{{ asset('assets/Modal/modal.js') }}"></script>
+<script src="{{ asset('assets/tab-activity/act-report-form-script.js') }}"></script>
 
-    <!-- DataTables Buttons Extension -->
-    <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.colVis.min.js"></script>
+<!-- DataTables Buttons Extension -->
+<script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.print.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.colVis.min.js"></script>
 
-    <!-- Bootstrap JavaScript -->
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-    <!-- Include DataTables ColReorder extension -->
-    <script src="https://cdn.datatables.net/colreorder/1.7.0/js/dataTables.colReorder.min.js"></script>
+<!-- Bootstrap JavaScript -->
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<!-- Include DataTables ColReorder extension -->
+<script src="https://cdn.datatables.net/colreorder/1.7.0/js/dataTables.colReorder.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
 @endsection
