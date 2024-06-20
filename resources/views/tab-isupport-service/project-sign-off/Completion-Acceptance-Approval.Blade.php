@@ -111,14 +111,12 @@
                             <div class="divApprovers" id="divApprovers">
                                 @foreach ($Getprojects as $index => $project)
                                 <div class="cloned-fields d-flex align-items-center mb-2">
-                                    <input autocomplete="off" type="text" class="form-control me-2" name="txtCompany[]" placeholder="Company" value="{{ $project->company }}" required/>
-                                    <input autocomplete="off" type="text" class="form-control me-2" name="txtApprover[]" placeholder="Name" value="{{ $project->name }}" required/>
-                                    <input autocomplete="off" type="text" class="form-control me-2" name="txtPositions[]" placeholder="Position" value="{{ $project->position }}" required/>
-                                    <input autocomplete="off" type="email" class="form-control me-2" name="txtEmail[]" placeholder="Email Address" value="{{ $project->email_address }}" required/>
-                                    <button type="button" class="btn btn-sm btn-danger me-2 remove-field">Delete</button>
-                                    @if ($index === 0) <!-- Add button for the first approver field only -->
-                                        <button type="button" class="btn btn-sm btn-success add-field">Add</button>
-                                    @endif
+                                    <input autocomplete="off" type="text" class="form-control me-2" name="txtCompany[]" placeholder="Company" value="{{ $project->company }}" required disabled/>
+                                    <input autocomplete="off" type="text" class="form-control me-2" name="txtApprover[]" placeholder="Name" value="{{ $project->name }}" required disabled/>
+                                    <input autocomplete="off" type="text" class="form-control me-2" name="txtPositions[]" placeholder="Position" value="{{ $project->position }}" required disabled/>
+                                    <input autocomplete="off" type="email" class="form-control me-2" name="txtEmail[]" placeholder="Email Address" value="{{ $project->email_address }}" required disabled/>
+                                    <button type="button" class="btn btn-sm btn-danger me-2 remove-field" disabled>Delete</button>
+                                    <button type="button" class="btn btn-sm btn-success add-field" disabled>Add</button>
                                 </div>
                             @endforeach
                             </div>
@@ -130,6 +128,7 @@
                 <!-- Buttons -->
                 <div class="row mb-4">
                     <div class="col text-center">
+                        <button type="button" class="btn btn-danger" id="cancelBtn">Cancel</button>
                         <button type="button" class="btn btn-warning" id="editBtn">Edit</button>
                         <button type="button" class="btn btn-success" id="confirmBtn">For Approval</button>
                     </div>

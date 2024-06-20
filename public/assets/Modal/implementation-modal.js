@@ -1036,3 +1036,30 @@ $(document).ready(function () {
 
     });
 });
+
+
+
+
+
+$(document).ready(function () {
+
+    $("#cancelBtn").hide();
+
+    $("#editBtn").off("click").on("click", function () {
+        // $("input, textarea, button").removeAttr("disabled");
+        $("#txtDeliverables").removeAttr("disabled");
+        $("#divApprovers input").removeAttr("disabled");
+        $("#divApprovers button").removeAttr("disabled");
+
+        $("#cancelBtn").show();
+    });
+
+    $("#cancelBtn").off("click").on("click", function () {
+        $("#txtDeliverables").attr("disabled", "disabled");
+        $("#divApprovers input").attr("disabled", "disabled");
+        $("#divApprovers button").attr("disabled", "disabled");
+
+        $("#cancelBtn").hide();
+    });
+});
+
