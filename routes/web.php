@@ -21,6 +21,9 @@ Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout')
 
 //Approve
 Route::get('/approve/{hash}/{type}/{action}', [EmailSendingController::class, 'approve'])->name('approve');
+//Approve Project
+Route::get('/approve/{hash}/{type}/{action}', [EmailSendingController::class, 'projectapprove'])->name('projectapprove');
+
 
 //Disapprove
 Route::get('/disapprove/{hash}', [EmailSendingController::class, 'disapprovepage'])->name('disapprove');

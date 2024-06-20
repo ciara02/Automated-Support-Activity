@@ -125,7 +125,7 @@
     <!-- End Attachments Card -->
 
     <div style="text-align: center; margin-top: 20px;">
-        <button style="background-color: #2b6b2d; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px;">Approve</button>
+        <a href="{{ route('projectapprove', ['hash' => $randomHash, 'type' => 'PROJECT', 'action' => 'APPROVE']) }}"  style="background-color: #2b6b2d; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px;">Approve</a>
         <button style="background-color: #b84d4d; color: white; padding: 10px 20px; border: none; cursor: pointer;">Comment</button>
     </div>
     
