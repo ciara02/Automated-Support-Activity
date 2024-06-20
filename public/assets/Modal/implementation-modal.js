@@ -1037,6 +1037,78 @@ $(document).ready(function () {
     });
 });
 
+$(document).ready(function () {
+
+    $("#confirmBtn").off("click").on("click", function () {
+
+        
+        $("#loading-overlay").show();
+
+        var id = ($('#projectlist_id').val());
+        var CreatedBy= ($('#createdby_approval').val());
+        var CreatedDate = ($('#createddate_approval').val());
+        var ProjectTitle = ($('#projtitle_approval').val());
+        var Reseller = ($('#reseller_approval').val());
+        var EndUser = ($('#enduser_approval').val());
+
+        var Deliverables = ($('#txtDeliverables').val());
+
+        var approversArray = [];
+
+        // Get and log details of all Approvers fields
+        $('#divApprovers .cloned-fields').each(function (index, element) {
+            var company = $(element).find('input[name="txtCompany[]"]').val();
+            var approver = $(element).find('input[name="txtApprover[]"]').val();
+            var position = $(element).find('input[name="txtPositions[]"]').val();
+            var email = $(element).find('input[name="txtEmail[]"]').val();
+
+            // Create an object for the current approver
+            var approverDetails = {
+                company: company,
+                approver: approver,
+                position: position,
+                email: email
+            };
+
+            // Add the object to the array
+            approversArray.push(approverDetails);
+
+        });
+
+        var ForApprovalData = {
+            id, CreatedBy, CreatedDate, ProjectTitle,Reseller,EndUser, Deliverables, approversArray
+        };
+
+
+        $.ajax({
+            type: 'POST',
+            url: '/EmailTemplate/Act-Report-Email-Forward/ProjectSenttoClient',
+            data: {
+                CompletionData: JSON.stringify(ForApprovalData),
+                _token: $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function (response) {
+
+                if (response.success) {
+                    alert('Email sent successfully.');
+                    $("#loading-overlay").hide();
+                    location.reload();
+                } else {
+                    console.log('Server response error:', response);
+                    alert('Failed to send email.');
+                    $("#loading-overlay").hide();
+                }
+                },
+                
+            error: function (jqXHR, textStatus, errorThrown) {
+                alert('An error occurred.');
+                console.error('AJAX error:', textStatus, errorThrown);
+                console.log('Response text:', jqXHR.responseText);
+                $("#loading-overlay").hide();
+            }
+        });
+    });
+});
 
 
 
@@ -1044,7 +1116,9 @@ $(document).ready(function () {
 $(document).ready(function () {
 
     $("#cancelBtn").hide();
-
+    $("#saveBtn").hide();
+    $("#confirmBtn").show();
+    
     $("#editBtn").off("click").on("click", function () {
         // $("input, textarea, button").removeAttr("disabled");
         $("#txtDeliverables").removeAttr("disabled");
@@ -1052,6 +1126,9 @@ $(document).ready(function () {
         $("#divApprovers button").removeAttr("disabled");
 
         $("#cancelBtn").show();
+        $("#saveBtn").show();
+        $("#confirmBtn").hide();
+        
     });
 
     $("#cancelBtn").off("click").on("click", function () {
@@ -1060,6 +1137,8 @@ $(document).ready(function () {
         $("#divApprovers button").attr("disabled", "disabled");
 
         $("#cancelBtn").hide();
+        $("#saveBtn").hide();
+        $("#confirmBtn").show();
     });
 });
 

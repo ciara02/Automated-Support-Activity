@@ -9,8 +9,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Project Sign-Off View</title>
+
+    <link href="{{ asset('assets/tab-isupport-service/implementation-maintenance.css') }}" rel="stylesheet">
+
 </head>
 <body>
+
+    
+    <div id="loading-overlay" style="display:none;">
+        <div class="spinner"></div>
+    </div>
+    
     <div class="container mt-4">
         <div class="row justify-content-center">
             <div class="col-md-8">
@@ -26,7 +35,8 @@
                                 
                                 <div class="input-group">
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Created By:</i></b></span>
-                                    <input type="text" autocomplete="off" class="form-control" name="txtCreatedBy" value="{{ $Getprojects[0]->created_by }}" disabled/>
+                                    <input type="text" autocomplete="off" class="form-control" id="createdby_approval" name="txtCreatedBy" value="{{ $Getprojects[0]->created_by }}" disabled/>
+                                    <input type="hidden" name="projectlist_id" id="projectlist_id" value="{{ $Getprojects[0]->id }}">
                                 </div>
                                
                             </div>
@@ -34,7 +44,7 @@
                        
                                 <div class="input-group">
                                     <span class="input-group-text" style="font-size: 14px;" ><b><i>Date Created:</i></b></span>
-                                    <input type="text" autocomplete="off" class="form-control" name="txtDateCreated" value="{{ $Getprojects[0]->created_date }}" disabled/>
+                                    <input type="text" autocomplete="off" class="form-control"  id="createddate_approval" name="txtDateCreated" value="{{ $Getprojects[0]->created_date }}" disabled/>
                                 </div>
                           
                             </div>
@@ -44,7 +54,7 @@
                        
                                 <div class="input-group">
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Project Title :</i></b></span>
-                                    <input type="text" autocomplete="off" class="form-control" name="txtProjectTitle" disabled value="{{ $Getprojects[0]->proj_name }}"/>
+                                    <input type="text" autocomplete="off" class="form-control"  id="projtitle_approval" name="txtProjectTitle" disabled value="{{ $Getprojects[0]->proj_name }}"/>
                                 </div>
                           
                             </div>
@@ -54,7 +64,7 @@
                        
                                 <div class="input-group">
                                     <span class="input-group-text" style="font-size: 14px;" ><b><i>Reseller :</i></b></span>
-                                    <input type="text" autocomplete="off" class="form-control" name="txtReseller" value="{{ $Getprojects[0]->reseller }}" disabled/>
+                                    <input type="text" autocomplete="off" class="form-control"  id="reseller_approval" name="txtReseller" value="{{ $Getprojects[0]->reseller }}" disabled/>
                                 </div>
                           
                             </div>
@@ -62,7 +72,7 @@
                        
                                 <div class="input-group">
                                     <span class="input-group-text"style="font-size: 14px;"><b><i>End User:</i></b></span>
-                                    <input type="text" autocomplete="off" class="form-control" name="txtEndUser" disabled value="{{ $Getprojects[0]->endUser }}"/>
+                                    <input type="text" autocomplete="off" class="form-control" id = "enduser_approval" name="txtEndUser" disabled value="{{ $Getprojects[0]->endUser }}"/>
                                 </div>
                           
                             </div>
@@ -130,7 +140,8 @@
                     <div class="col text-center">
                         <button type="button" class="btn btn-danger" id="cancelBtn">Cancel</button>
                         <button type="button" class="btn btn-warning" id="editBtn">Edit</button>
-                        <button type="button" class="btn btn-success" id="confirmBtn">For Approval</button>
+                        <button type="button" class="btn btn-success" id="saveBtn">Save</button>
+                        <button type="button" class="btn btn-info" id="confirmBtn">For Approval</button>
                     </div>
                 </div>
                 <!-- End Buttons -->

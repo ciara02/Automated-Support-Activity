@@ -1661,7 +1661,6 @@ $(document).ready(function () {
                 _token: $('meta[name="csrf-token"]').attr('content')
             },
             success: function (response) {
-                `.`
                 if (response.success) {
                     alert('Email sent successfully.');
                     $("#loading-overlay").hide();

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\EmailSender;
 use App\Mail\SendtoClient;
+use App\Mail\ProjectSendtoClient;
 use App\Models\tbl_activityAcceptanceApproval;
 use App\Models\tbl_activityAcceptance;
 use Illuminate\Support\Str;
@@ -417,6 +418,7 @@ class EmailSendingController extends Controller
         $Getprojects= tbl_project_list::leftJoin('tbl_projectSignoff', 'tbl_project_list.id', '=', 'tbl_projectSignoff.project_id')
         ->leftJoin('tbl_projectSignoffApproval', 'tbl_projectSignoff.project_id', '=', 'tbl_projectSignoffApproval.project_signoff_id')
         ->select(
+        'tbl_project_list.id',
         'tbl_project_list.proj_name',
         'tbl_project_list.created_by', 
         'tbl_project_list.created_date', 
@@ -436,5 +438,59 @@ class EmailSendingController extends Controller
  
         return view('tab-isupport-service.project-sign-off.Completion-Acceptance-Approval', compact('Getprojects'));
     }
-  
+
+    public function ProjectSenttoClient(Request $request) {
+        try {
+            // Decode the JSON data
+            $Act_CompletionData = json_decode($request->input('CompletionData'), true);
+    
+            $ApprovalId = $Act_CompletionData['id'];
+    
+            // Retrieve the instance of the model
+            $signOffApproval = tbl_projectSignoff::where('project_id', $ApprovalId)->first();
+            if ($signOffApproval) {
+                $signOffApproval->status = 2;
+                $signOffApproval->save();
+            } else {
+                abort(500, 'Failed to retrieve the activity acceptance record.');
+            }
+    
+            $Approvers = $Act_CompletionData['approversArray'];
+            $emailsTo = array_column($Approvers, 'email');
+    
+            foreach ($emailsTo as $index => $email) {
+                $randomHash = Str::random(64);
+    
+                // Retrieve or create a new instance for each approver
+                $signOffApproval = tbl_projectSignoffApproval::firstOrNew(
+                    ['project_signoff_id' => $ApprovalId, 'email_address' => $email]
+                );
+    
+                $signOffApproval->status = "FOR APPROVAL";
+                $signOffApproval->link_hash = $randomHash;
+                $signOffApproval->save();
+    
+              
+                $approversArray = $Act_CompletionData['approversArray'];
+
+                foreach ($approversArray as $index => $approverData) {
+                    $Approvers = [
+                        'name' => $approverData['approver'],
+                        'email' => $approverData['email'] 
+                    ];
+
+                // Create a new email instance
+                $emailInstance = new ProjectSendtoClient( $Approvers, $Act_CompletionData, $randomHash);
+    
+                // Send the email to the current approver
+                // Mail::to($email)->send($emailInstance);
+                Mail::to($Approvers['email'])->send($emailInstance);
+                }
+            }
+    
+            return response()->json(['success' => true]);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'error' => $e->getMessage()]);
+        }
+    }
 }
