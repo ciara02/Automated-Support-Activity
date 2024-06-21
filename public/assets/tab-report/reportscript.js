@@ -9,7 +9,8 @@ $(document).ready(function () {
 
 $(document).ready(function () {
     $('#project-table').DataTable();
-
+    $("#newproj_opportunity").hide();
+    
     $('#project-table tbody').on('click', 'tr', function () {
         // Get the column data
         var projectCode = $(this).find('td:eq(0)').text();
@@ -78,13 +79,14 @@ $(document).ready(function () {
 $(document).ready(function () {
     $(".projcategory").change(function () {
         var projcatdropdown = $("#projectcategorydropdown").val();
+        console.log(projcatdropdown);
 
         var newproj_opportunitybtn = $("#newproj_opportunity");
 
         if (projcatdropdown === "Maintain Projects") {
-            newproj_opportunitybtn.prop('disabled', false).removeClass('disabled');
+            newproj_opportunitybtn.show();
         } else {
-            newproj_opportunitybtn.prop('disabled', true).addClass('disabled');
+            newproj_opportunitybtn.hide();
         }
     });
 });
