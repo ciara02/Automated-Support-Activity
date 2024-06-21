@@ -2,9 +2,12 @@ $(document).ready(function () {
     $('#datatable1').DataTable({
         scrollX: true,
         order: [[0, 'ASC']],
+        createdRow: function(row, data, dataIndex) {
+            // Add the highlight-hover class to each row
+            $(row).addClass('highlight-hover');
+        },
     });
 });
-
 
 $(document).ready(function () {
     // Function to disable dateFrom if StartDate is empty
@@ -133,6 +136,10 @@ document.addEventListener('DOMContentLoaded', function () {
                         order: [[0, 'ASC']],
                         dom: 'Bfrtip',
                         autoWidth: true,
+                        createdRow: function(row, data, dataIndex) {
+                            // Add the highlight-hover class to each row
+                            $(row).addClass('highlight-hover');
+                        },
                         buttons: [
                             {
                                 extend: 'print',

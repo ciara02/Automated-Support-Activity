@@ -4,6 +4,10 @@
     /* Add any other styles you want for the hover effect */
 }
 
+.clickable-row:hover td{
+background-color: #d3e4dc;
+}
+
 .merit-demerit-table-btn{
     position: absolute;   
     left: 9rem;

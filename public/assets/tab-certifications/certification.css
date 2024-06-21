@@ -16,6 +16,10 @@
     text-decoration:underline;
     /* Add any other styles you want for the hover effect */
 }
+.clickable-row:hover td{
+   background-color: #d3e4dc;
+    /* Add any other styles you want for the hover effect */
+}
 
 .vst-logo{
     width:300%;

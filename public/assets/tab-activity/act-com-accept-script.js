@@ -6,6 +6,10 @@ $(document).ready(function () {
         order: [[0, 'ASC']],
         scrollCollapse: true,
         fixedColumns: true,
+        createdRow: function(row, data, dataIndex) {
+            // Add the highlight-hover class to each row
+            $(row).addClass('highlight-hover');
+        },
         dom: 'Bfrtip',
         buttons: [
             {
@@ -210,6 +214,10 @@ document.addEventListener('DOMContentLoaded', function() {
                             scrollX: true,
                             data: response,
                             columns: columns,
+                            createdRow: function(row, data, dataIndex) {
+                                // Add the highlight-hover class to each row
+                                $(row).addClass('highlight-hover');
+                            },
                             dom: 'Bfrtip',
                             buttons: [
                                 {
