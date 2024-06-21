@@ -426,11 +426,13 @@ class EmailSendingController extends Controller
         'tbl_project_list.endUser',
         
         'tbl_projectSignoff.deliverables',
+        'tbl_projectSignoff.status',
 
         'tbl_projectSignoffApproval.company',
         'tbl_projectSignoffApproval.name',
         'tbl_projectSignoffApproval.position',
-        'tbl_projectSignoffApproval.email_address'
+        'tbl_projectSignoffApproval.email_address',
+         'tbl_projectSignoffApproval.status AS ApproverStatus'
         )
 
         ->where('tbl_project_list.id', '=',  $projectId )

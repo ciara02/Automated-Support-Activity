@@ -23,6 +23,13 @@
     <div class="container mt-4">
         <div class="row justify-content-center">
             <div class="col-md-8">
+
+                <div class="mt-2 ps-2">
+                    <p class="reportstatus" id="completionstatus" style="display: flex; align-items: center;">
+                        Status: <span class="status" id="projstatus" name="status">{{ $Getprojects[0]->status }}</span>
+                    </p>
+                </div>
+
                 <!-- Project Sign-off Card -->
                 <div class="card mb-4">
                     <div class="card-header text-center" style="background-color: #0056b3; color: white;">
@@ -127,10 +134,13 @@
                                     <input type="text" class="form-control me-2" name="txtApprover[]" placeholder="Name" value="{{ $project->name }}" required disabled/>
                                     <input type="text" class="form-control me-2" name="txtPositions[]" placeholder="Position" value="{{ $project->position }}" required disabled/>
                                     <input type="email" class="form-control me-2" name="txtEmail[]" placeholder="Email Address" value="{{ $project->email_address }}" required disabled/>
-                                    <button type="button" class="btn btn-sm btn-danger me-2 remove-field" disabled>Delete</button>
-                                    <button type="button" class="btn btn-sm btn-success add-field" disabled>Add</button>
+                                    <p class="status-wrapper" style="margin: 0;">
+                                        <span class="approverstatus" name="approverstatus">{{ $project->ApproverStatus }}</span>
+                                    </p>
+                                    <button type="button" class="btn btn-sm btn-danger ms-2 me-2 remove-field" disabled>Delete</button>
+                                    <button type="button" class="btn btn-sm btn-success ms-2 add-field" disabled>Add</button>
                                 </div>
-                            @endforeach
+                                @endforeach
                             </div>
                         </div>
                     </div>

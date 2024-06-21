@@ -114,3 +114,29 @@
     100% { transform: rotate(360deg); }
   }
   
+/*   Status color */
+  .alert-warning {
+    background-color: #ffc107;
+    color: #212529;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+}
+.alert-info {
+    background-color: #17a2b8;
+    color: #fff;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+}
+.alert-success {
+    background-color: #28a745;
+    color: #fff;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+}
+.alert-danger {
+    background-color: #dc3545;
+    color: #fff;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+}
+

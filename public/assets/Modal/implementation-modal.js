@@ -1197,9 +1197,84 @@ $(document).ready(function () {
     });
 });
 
+document.addEventListener('DOMContentLoaded', function() {
+    // Get the numerical status from the span element
+    const statusElement = document.querySelector('#projstatus');
+    const numericalStatus = statusElement.textContent.trim();
 
+    // Convert numerical status to words and corresponding CSS class
+    let statusWord;
+    let alertClass;
 
+    switch (numericalStatus) {
+        case '1':
+            statusWord = 'DRAFT';
+            alertClass = 'alert-warning';
+            break;
+        case '2':
+            statusWord = 'SENT';
+            alertClass = 'alert-info';
+            break;
+        case '3':
+            statusWord = 'APPROVED';
+            alertClass = 'alert-success';
+            break;
+        default:
+            statusWord = 'DISAPPROVED';
+            alertClass = 'alert-danger';
+            break;
+    }
 
+    // Update the HTML content
+    statusElement.innerHTML = `<div class='${alertClass}'>${statusWord}</div>`;
+});
+
+    // Approvers Status
+    
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all elements with the class 'approverstatus'
+    const approverStatusElements = document.querySelectorAll('.approverstatus');
+
+    // Loop through each element
+    approverStatusElements.forEach(function(ApprStatus) {
+        const statusText = ApprStatus.textContent.trim();  // Get the status text
+
+        // Initialize variables for background color and text color
+        let bgColor;
+        let textColor;
+
+        // Determine the colors based on the status
+        switch (statusText) {
+            case "PENDING":
+                bgColor = '#ffc107';
+                textColor = '#212529';
+                break;
+            case "FOR APPROVAL":
+                bgColor = '#17a2b8';
+                textColor = '#fff';
+                break;
+            case "APPROVED":
+                bgColor = '#28a745';
+                textColor = '#fff';
+                break;
+            case "DISAPPROVED":
+                bgColor = '#dc3545';
+                textColor = '#fff';
+                break;
+            default:
+                bgColor = '#dc3545';
+                textColor = '#fff';
+                break;
+        }
+
+        // Update the HTML content with inline styles for color
+        ApprStatus.style.backgroundColor = bgColor;
+        ApprStatus.style.color = textColor;
+        ApprStatus.style.padding = '0.2rem 0.5rem';
+        ApprStatus.style.borderRadius = '0.25rem';
+        ApprStatus.style.display = 'inline-block';
+    });
+});
 
 
 $(document).ready(function () {
