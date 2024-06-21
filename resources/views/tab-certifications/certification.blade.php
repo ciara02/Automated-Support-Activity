@@ -53,18 +53,18 @@
             {{-- <a class="btn btn-success btn-print" href="#" role="button" target="_blank">Print</a> --}}
         </div>
 
-        <table id="certificationTable" class="table table-striped custom-table">
+        <table id="certificationTable" class="cell-border table table-striped custom-table">
             <thead>
                 <tr>
-                    <th style="width:10%">Release Status</th>
-                    <th style="width:10%">Incentive Status</th>
-                    <th style="width:10%">Date</th>
-                    <th style="width:10%">Engineer</th>
-                    <th style="width:10%">Type</th>
-                    <th style="width:10%">Exam Type</th>
+                    <th>Release Status</th>
+                    <th>Incentive Status</th>
+                    <th>Date</th>
+                    <th>Engineer</th>
+                    <th>Type</th>
+                    <th>Exam Type</th>
                     <th>Incentive Details</th>
                     <th>Amount</th>
-                    <th style="width:10%">Product Line</th>
+                    <th>Product Line</th>
                     <th>Title</th>
                     <th>Exam Code</th>
                     <th>Score</th>
@@ -80,23 +80,23 @@
                             data-refNo="{{ $incentive->ar_refNo . '|' . $incentive->ProductCode . '|' . $incentive->program_name . '|' . $incentive->report_name . '|' . $incentive->status_name . '|' . $incentive->ar_activity . '|' . $incentive->ar_activityDate . '|' . $incentive->ar_venue . '|' . $incentive->ar_sendCopyTo}}  "
                              data-attachments="{{ $incentive->att_name }}"
                             data-ar-take-status="{{ $incentive->ar_takeStatus }}">                
-                            <td class="release-status"></td>
-                            <td class="incentive-status">{{ $incentive->incStatus_name }}</td>
+                            <td class="release-status">Un-realeased</td>
+                            <td class="incentive-status">{{ $incentive->incStatus_name ?? 'Undefined' }}</td>
                             <td class="date">{{ $incentive->ar_activityDate }}</td>
                             <td class="engr">{{ $incentive->engr_name }}</td>
                             <td class="type">{{ $incentive->type_name }}</td>
                             <td class="exam_type">{{ $incentive->exam_name }}</td>
-                            <td class="incentive-details">{{ $incentive->incDetails_name }}</td>
+                            <td class="incentive-details" style=" white-space: normal;">{{ $incentive->incDetails_name }}</td>
                             <td class="amt">
                                 {{ empty($incentive->ar_incAmount) ? 0 : $incentive->ar_incAmount }}
 
                             </td>
                             <td class="prod_Line">
                                 {{ $incentive->ProductLine }}</td>
-                            <td class="inc_title" style="width: 10%; max-width: 100px; white-space: normal;">
+                            <td class="inc_title" style="width: 30%; white-space: normal;">
                                 {{ $incentive->ar_title }}
                             </td>
-                            <td class="exam_code" style="width: 10%;">{{ $incentive->ar_examName }}</td>
+                            <td class="exam_code" style=" white-space: normal;">{{ $incentive->ar_examName }}</td>
                             <td class="score">{{ $incentive->ar_score }}</td>
                             <td class="takes" id="takeStatus">
                                 {{ $incentive->ar_takeStatus }}

@@ -1,5 +1,7 @@
 $(document).ready(function () {
     var table = $('#certificationTable').DataTable({
+        responsive: true, // Enable responsive design
+        autoWidth: false,
         dom: 'Bfrtip',
         buttons: [
             {
