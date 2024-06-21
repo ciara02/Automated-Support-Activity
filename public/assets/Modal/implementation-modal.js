@@ -1037,6 +1037,93 @@ $(document).ready(function () {
     });
 });
 
+
+/////////////////////////// Save Edit Button ////////////////////////////////////
+
+$(document).ready(function () {
+
+    $("#saveEditBtn").off("click").on("click", function () {
+
+        $("#loading-overlay").show();
+
+        // Capture the current time
+        var currentTime = new Date().toLocaleTimeString('en-GB', { hour12: false });
+        // Set the value of the hidden time input
+        $('#time').val(currentTime);
+
+        var project_id = ($('#projectlist_id').val());
+        var Created_By = ($('#createdby_approval').val());
+
+        var Deliverables = ($('#txtDeliverables').val());
+        var CreatedDate = ($('#CreatedDate').val());
+        var CreatedTime = ($('#time').val());
+        var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
+
+        var Project = ($('#projtitle_approval').val());
+        var Reseller = ($('#reseller_approval').val());
+        var EndUser = ($('#enduser_approval').val());
+
+        // Initialize an array to store the approvers' details
+        var approversArray = [];
+
+        // Get and log details of all Approvers fields
+        $('#divApprovers .cloned-fields').each(function (index, element) {
+            var company = $(element).find('input[name="txtCompany[]"]').val();
+            var approver = $(element).find('input[name="txtApprover[]"]').val();
+            var position = $(element).find('input[name="txtPositions[]"]').val();
+            var email = $(element).find('input[name="txtEmail[]"]').val();
+
+            // Create an object for the current approver
+            var approverDetails = {
+                company: company,
+                approver: approver,
+                position: position,
+                email: email
+            };
+
+            // Add the object to the array
+            approversArray.push(approverDetails);
+
+        });
+
+        var ProjectCompletion = {
+            project_id, Deliverables,Created_By, CreatedDateTime,Project,Reseller,EndUser,approversArray
+        };
+
+        $.ajax({
+            type: 'POST',
+            url: '/EmailTemplate/Act-Report-Email-Forward/projectsavepending',
+            data: {
+                CompletionData: JSON.stringify(ProjectCompletion),
+                _token: $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function (response) {
+                `.`
+                if (response.success) {
+                    alert('Saved successfully.');
+                    $("#loading-overlay").hide();    
+                    location.reload();                 
+                } else {
+                    console.log('Server response error:', response);
+                    alert('Failed to Save');
+                    $("#loading-overlay").hide();
+                    location.reload();
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                alert('An error occurred.');
+                console.error('AJAX error:', textStatus, errorThrown);
+                console.log('Response text:', jqXHR.responseText);
+                $("#loading-overlay").hide();
+            }
+        });
+
+
+    });
+});
+
+///////////////////// End Save Edit Button ////////////////////////////////////
+
 $(document).ready(function () {
 
     $("#confirmBtn").off("click").on("click", function () {
@@ -1113,11 +1200,14 @@ $(document).ready(function () {
 
 
 
+
+
 $(document).ready(function () {
 
     $("#cancelBtn").hide();
-    $("#saveBtn").hide();
+    $("#saveEditBtn").hide();
     $("#confirmBtn").show();
+    $("#editBtn").show();
     
     $("#editBtn").off("click").on("click", function () {
         // $("input, textarea, button").removeAttr("disabled");
@@ -1126,8 +1216,9 @@ $(document).ready(function () {
         $("#divApprovers button").removeAttr("disabled");
 
         $("#cancelBtn").show();
-        $("#saveBtn").show();
+        $("#saveEditBtn").show();
         $("#confirmBtn").hide();
+        $("#editBtn").hide();
         
     });
 
@@ -1137,8 +1228,10 @@ $(document).ready(function () {
         $("#divApprovers button").attr("disabled", "disabled");
 
         $("#cancelBtn").hide();
-        $("#saveBtn").hide();
+        $("#saveEditBtn").hide();
         $("#confirmBtn").show();
+        $("#editBtn").show();
     });
 });
+
 

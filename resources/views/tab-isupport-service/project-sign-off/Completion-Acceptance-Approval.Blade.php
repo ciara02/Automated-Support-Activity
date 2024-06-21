@@ -37,6 +37,8 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Created By:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control" id="createdby_approval" name="txtCreatedBy" value="{{ $Getprojects[0]->created_by }}" disabled/>
                                     <input type="hidden" name="projectlist_id" id="projectlist_id" value="{{ $Getprojects[0]->id }}">
+                                    <input type="hidden" id="CreatedDate" name="CreatedDate">
+                                    <input type="hidden" id="time" name="time">
                                 </div>
                                
                             </div>
@@ -140,7 +142,7 @@
                     <div class="col text-center">
                         <button type="button" class="btn btn-danger" id="cancelBtn">Cancel</button>
                         <button type="button" class="btn btn-warning" id="editBtn">Edit</button>
-                        <button type="button" class="btn btn-success" id="saveBtn">Save</button>
+                        <button type="button" class="btn btn-success" id="saveEditBtn">Save</button>
                         <button type="button" class="btn btn-info" id="confirmBtn">For Approval</button>
                     </div>
                 </div>
