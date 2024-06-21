@@ -362,7 +362,7 @@
                         <div class="col-md-12 mb-3">
                             <div class="form-group">
                                 <label for="txtDeliverables">Deliverables</label>
-                                <textarea class="form-control" id="txtDeliverables" name="txtDeliverables" rows="10" placeholder="Required." required autocomplete="off"></textarea>
+                                <textarea class="form-control" id="txtDeliverables" name="txtDeliverables" rows="10" placeholder="Required." required></textarea>
                             </div>
                         </div>
                         <div class="col-md-12 mb-3">
@@ -376,10 +376,10 @@
                         <label>Approvers</label>
                         <div class="divApprovers" id="divApprovers">
                             <div class="cloned-fields d-flex align-items-center mb-2">
-                                <input autocomplete="off" type="text" class="form-control me-2" name="txtCompany[]" placeholder="Company" required/>
-                                <input autocomplete="off" type="text" class="form-control me-2" name="txtApprover[]" placeholder="Name" required/>
-                                <input autocomplete="off" type="text" class="form-control me-2" name="txtPositions[]" placeholder="Position" required/>
-                                <input autocomplete="off" type="email" class="form-control me-2" name="txtEmail[]" placeholder="Email Address" required/>
+                                <input  type="text" class="form-control me-2" name="txtCompany[]" placeholder="Company" required/>
+                                <input  type="text" class="form-control me-2" name="txtApprover[]" placeholder="Name" required/>
+                                <input  type="text" class="form-control me-2" name="txtPositions[]" placeholder="Position" required/>
+                                <input  type="email" class="form-control me-2" name="txtEmail[]" placeholder="Email Address" required/>
                                 <button type="button" class="btn btn-sm btn-danger me-2 remove-field"><i class="bi bi-dash"></i></button>
                                 <button type="button" class="btn btn-sm btn-success add-field"><i class="bi bi-plus"></i></button>
                             </div>

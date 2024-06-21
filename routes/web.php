@@ -21,8 +21,13 @@ Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout')
 
 //Approve
 Route::get('/approve/{hash}/{type}/{action}', [EmailSendingController::class, 'approve'])->name('approve');
+
 //Approve Project
-Route::get('/approve/{hash}/{type}/{action}', [EmailSendingController::class, 'projectapprove'])->name('projectapprove');
+Route::get('/approve/{hash}/{type}/{action}', [EmailSendingController::class, 'projectapprove'])->name('projectapprove'); 
+//Project Disapprove-Redirect to Disapprove page link
+Route::get('/disapprove/project/{hash}', [EmailSendingController::class, 'projectdisapprovedpage'])->name('projectdisapprovedpage');
+//Project Disapprove-Save-Comment
+Route::post('/save-comment-project', [EmailSendingController::class, 'savecommentproject'])->name('save-comment-project');
 
 
 //Disapprove

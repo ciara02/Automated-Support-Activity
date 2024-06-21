@@ -121,10 +121,10 @@
                             <div class="divApprovers" id="divApprovers">
                                 @foreach ($Getprojects as $index => $project)
                                 <div class="cloned-fields d-flex align-items-center mb-2">
-                                    <input autocomplete="off" type="text" class="form-control me-2" name="txtCompany[]" placeholder="Company" value="{{ $project->company }}" required disabled/>
-                                    <input autocomplete="off" type="text" class="form-control me-2" name="txtApprover[]" placeholder="Name" value="{{ $project->name }}" required disabled/>
-                                    <input autocomplete="off" type="text" class="form-control me-2" name="txtPositions[]" placeholder="Position" value="{{ $project->position }}" required disabled/>
-                                    <input autocomplete="off" type="email" class="form-control me-2" name="txtEmail[]" placeholder="Email Address" value="{{ $project->email_address }}" required disabled/>
+                                    <input type="text" class="form-control me-2" name="txtCompany[]" placeholder="Company" value="{{ $project->company }}" required disabled/>
+                                    <input type="text" class="form-control me-2" name="txtApprover[]" placeholder="Name" value="{{ $project->name }}" required disabled/>
+                                    <input type="text" class="form-control me-2" name="txtPositions[]" placeholder="Position" value="{{ $project->position }}" required disabled/>
+                                    <input type="email" class="form-control me-2" name="txtEmail[]" placeholder="Email Address" value="{{ $project->email_address }}" required disabled/>
                                     <button type="button" class="btn btn-sm btn-danger me-2 remove-field" disabled>Delete</button>
                                     <button type="button" class="btn btn-sm btn-success add-field" disabled>Add</button>
                                 </div>

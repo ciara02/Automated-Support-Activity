@@ -26,11 +26,6 @@ class ProjectSendtoClient extends Mailable
 
     public function build()
     {
-        // return $this->view('EmailTemplate.SendtoClientProject')
-        // ->with(['Approvers' => $this->Approvers])
-        // ->with('Act_CompletionData', $this->Act_CompletionData)
-        // ->with('randomHash', $this->randomHash)
-        // ->subject($this->subject);
 
         return $this->view('EmailTemplate.SendtoClientProject')
         ->with([

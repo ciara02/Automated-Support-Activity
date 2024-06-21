@@ -439,60 +439,6 @@ class EmailSendingController extends Controller
         return view('tab-isupport-service.project-sign-off.Completion-Acceptance-Approval', compact('Getprojects'));
     }
 
-    // public function ProjectSenttoClient(Request $request) {
-    //     try {
-    //         // Decode the JSON data
-    //         $Act_CompletionData = json_decode($request->input('CompletionData'), true);
-    
-    //         $ApprovalId = $Act_CompletionData['id'];
-    
-    //         // Retrieve the instance of the model
-    //         $signOffApproval = tbl_projectSignoff::where('project_id', $ApprovalId)->first();
-    //         if ($signOffApproval) {
-    //             $signOffApproval->status = 2;
-    //             $signOffApproval->save();
-    //         } else {
-    //             abort(500, 'Failed to retrieve the activity acceptance record.');
-    //         }
-    
-    //         $Approvers = $Act_CompletionData['approversArray'];
-    //         $emailsTo = array_column($Approvers, 'email');
-    
-    //         foreach ($emailsTo as $index => $email) {
-    //             $randomHash = Str::random(64);
-    
-    //             // Retrieve or create a new instance for each approver
-    //             $signOffApproval = tbl_projectSignoffApproval::firstOrNew(
-    //                 ['project_signoff_id' => $ApprovalId, 'email_address' => $email]
-    //             );
-    
-    //             $signOffApproval->status = "FOR APPROVAL";
-    //             $signOffApproval->link_hash = $randomHash;
-    //             $signOffApproval->save();
-    
-              
-    //             $approversArray = $Act_CompletionData['approversArray'];
-
-    //             foreach ($approversArray as $index => $approverData) {
-    //                 $Approvers = [
-    //                     'name' => $approverData['approver'],
-    //                     'email' => $approverData['email'] 
-    //                 ];
-
-    //             // Create a new email instance
-    //             $emailInstance = new ProjectSendtoClient( $Approvers, $Act_CompletionData, $randomHash);
-    
-    //             // Send the email to the current approver
-    //             // Mail::to($email)->send($emailInstance);
-    //             Mail::to($Approvers['email'])->send($emailInstance);
-    //             }
-    //         }
-    
-    //         return response()->json(['success' => true]);
-    //     } catch (\Exception $e) {
-    //         return response()->json(['success' => false, 'error' => $e->getMessage()]);
-    //     }
-    // }
 
     public function ProjectSenttoClient(Request $request) {
         try {
@@ -567,12 +513,61 @@ class EmailSendingController extends Controller
        }
 
 
-       // Update the aaa_status to "APPROVED"ssss
+       // Update the aaa_status to "APPROVED"
        $approvalRecord->status = "APPROVED";
        $approvalRecord->save();
 
        return view('EmailTemplate.Approve-Message', compact('type', 'action'));
 
+   }
+
+   public function projectdisapprovedpage($hash)
+   {
+
+       $approvalRecord = tbl_projectSignoffApproval::where('link_hash', $hash)->first();
+
+       if ($approvalRecord->status == "APPROVED" || $approvalRecord->status == "DISAPPROVED") {
+           // If already approved or disapproved
+           return view('EmailTemplate.AlreadyEvaluated');
+       }
+
+       return view('EmailTemplate.disapprove-Message-project', ['hash' => $hash]);
+   }
+
+
+
+   public function savecommentproject (Request $request)
+   {
+       // Validate the request
+       $request->validate([
+           'txtDisapproveReason' => 'required|string',
+           'hash' => 'required|string'
+       ]);
+
+       // Find the approval record based on aaa_link_hash
+       $approvalRecord = tbl_projectSignoffApproval::where('link_hash', $request->hash)->first();
+
+       // Check if a record was found
+       if (!$approvalRecord) {
+           return response()->json(['message' => 'Approval not found'], 404);
+       }
+
+       $project_signoff_id = $approvalRecord->project_signoff_id;
+
+       $ApproveCompletionAcceptance = tbl_projectSignoff::where('project_id',  $project_signoff_id)->first();
+       if ($ApproveCompletionAcceptance) {
+           $ApproveCompletionAcceptance->status = 4;
+           $ApproveCompletionAcceptance->save();
+       } else {
+           abort(500, 'Failed to retrieve the activity acceptance record.');
+       }
+
+       // Update the record
+       $approvalRecord->disapprove_reason = $request->txtDisapproveReason;
+       $approvalRecord->status = "DISAPPROVED";
+       $approvalRecord->save();
+
+       return view('EmailTemplate.disapprove-notification-project');
    }
 
     
