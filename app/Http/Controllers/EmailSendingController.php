@@ -16,6 +16,7 @@ use App\Models\tbl_projectSignoffApproval;
 use App\Models\tbl_project_list;
 use App\Models\tbl_project_signoff_attachment;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\File;
 use App\Mail\EmailSenderDummy;
 
 class EmailSendingController extends Controller
@@ -414,36 +415,80 @@ class EmailSendingController extends Controller
 
     //////////////////////////// Attachment File ////////////////////////////////////////
 
+    // public function SignoffAttachment(Request $request)
+    // {
+    //     $files = $request->file('files');
+    //     $project_id = $request->input('project_id');
+
+    //     if ($files && count($files) > 0) {
+    //         foreach ($files as $file) {
+    //             // Generate a unique filename
+    //             $filename = uniqid() . '_' . $file->getClientOriginalName();
+
+    //             // Specify the destination path
+    //             $destinationPath = public_path('uploads/Sign-off-Attachments');
+
+    //             // Move the uploaded file to the destination path
+    //             $file->move($destinationPath, $filename);
+
+    //             // Save the file path to the database
+    //             $imageModel = new tbl_project_signoff_attachment();
+    //             $imageModel->project_id = $project_id;
+    //             $imageModel->attachment = $filename;
+    //             $imageModel->save();
+    //         }
+
+    //         // Return success message
+    //         return response()->json(['message' => 'Files saved successfully'], 200);
+    //     } else {
+    //         Log::error("Error in Saving Files");
+    //         return response()->json(['error' => 'Error while uploading files'], 400);
+    //     }
+    // }
+
     public function SignoffAttachment(Request $request)
-    {
-        $files = $request->file('files');
-        $project_id = $request->input('project_id');
+{
+    $files = $request->file('files');
+    $project_id = $request->input('project_id');
 
-        if ($files && count($files) > 0) {
-            foreach ($files as $file) {
-                // Generate a unique filename
-                $filename = uniqid() . '_' . $file->getClientOriginalName();
+    // Retrieve existing attachments from the database
+    $existingAttachments = tbl_project_signoff_attachment::where('project_id', $project_id)->get();
 
-                // Specify the destination path
-                $destinationPath = public_path('uploads/Sign-off-Attachments');
-
-                // Move the uploaded file to the destination path
-                $file->move($destinationPath, $filename);
-
-                // Save the file path to the database
-                $imageModel = new tbl_project_signoff_attachment();
-                $imageModel->project_id = $project_id;
-                $imageModel->attachment = $filename;
-                $imageModel->save();
-            }
-
-            // Return success message
-            return response()->json(['message' => 'Files saved successfully'], 200);
-        } else {
-            Log::error("Error in Saving Files");
-            return response()->json(['error' => 'Error while uploading files'], 400);
+    // Delete existing files from the directory and remove the database records
+    foreach ($existingAttachments as $attachment) {
+        $filePath = public_path('uploads/Sign-off-Attachments/' . $attachment->attachment);
+        if (File::exists($filePath)) {
+            File::delete($filePath);  // Delete the file from the directory
         }
+        $attachment->delete();  // Delete the record from the database
     }
+
+    if ($files && count($files) > 0) {
+        foreach ($files as $file) {
+            // Generate a unique filename
+            $filename = uniqid() . '_' . $file->getClientOriginalName();
+
+            // Specify the destination path
+            $destinationPath = public_path('uploads/Sign-off-Attachments');
+
+            // Move the uploaded file to the destination path
+            $file->move($destinationPath, $filename);
+
+            // Save the file path to the database
+            $imageModel = new tbl_project_signoff_attachment();
+            $imageModel->project_id = $project_id;
+            $imageModel->attachment = $filename;
+            $imageModel->save();
+        }
+
+        // Return success message
+        return response()->json(['message' => 'Files saved successfully'], 200);
+    } else {
+        Log::error("Error in Saving Files");
+        return response()->json(['error' => 'Error while uploading files'], 400);
+    }
+}
+
 
     public function RetrieveAttachment(Request $request)
 {

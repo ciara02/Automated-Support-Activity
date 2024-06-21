@@ -1061,7 +1061,7 @@ $(document).ready(function () {
             });
 
             $.ajax({
-                url: '/EmailTemplate/Act-Report-Email-Forward/RetrieveAttachment',
+                url: '/EmailTemplate/Act-Report-Email-Forward/SignoffAttachment',
                 dataType: 'json',
                 cache: false,
                 contentType: false,
