@@ -14,6 +14,7 @@ use App\Models\tbl_activityReport;
 use App\Models\tbl_projectSignoff;
 use App\Models\tbl_projectSignoffApproval;
 use App\Models\tbl_project_list;
+use App\Models\tbl_project_signoff_attachment;
 use Illuminate\Support\Facades\Log;
 use App\Mail\EmailSenderDummy;
 
@@ -395,14 +396,14 @@ class EmailSendingController extends Controller
             $Approvers = $StoreData['approversArray'];
 
             foreach ($Approvers as $approver) {
-                 $ProjectSignOffSave = new tbl_projectSignoffApproval();
-                 $ProjectSignOffSave->project_signoff_id = $Project_id;
-                 $ProjectSignOffSave->company = $approver['company'];
-                 $ProjectSignOffSave->name = $approver['approver'];
-                 $ProjectSignOffSave->position = $approver['position'];
-                 $ProjectSignOffSave->email_address = $approver['email'];
-                 $ProjectSignOffSave->status = "PENDING";
-                 $ProjectSignOffSave->save();
+                $ProjectSignOffSave = new tbl_projectSignoffApproval();
+                $ProjectSignOffSave->project_signoff_id = $Project_id;
+                $ProjectSignOffSave->company = $approver['company'];
+                $ProjectSignOffSave->name = $approver['approver'];
+                $ProjectSignOffSave->position = $approver['position'];
+                $ProjectSignOffSave->email_address = $approver['email'];
+                $ProjectSignOffSave->status = "PENDING";
+                $ProjectSignOffSave->save();
             }
 
             return response()->json(['success' => true]);
@@ -411,44 +412,96 @@ class EmailSendingController extends Controller
         }
     }
 
-    public function ProjectSignOffView(Request $request){
+    //////////////////////////// Attachment File ////////////////////////////////////////
+
+    public function SignoffAttachment(Request $request)
+    {
+        $files = $request->file('files');
+        $project_id = $request->input('project_id');
+
+        if ($files && count($files) > 0) {
+            foreach ($files as $file) {
+                // Generate a unique filename
+                $filename = uniqid() . '_' . $file->getClientOriginalName();
+
+                // Specify the destination path
+                $destinationPath = public_path('uploads/Sign-off-Attachments');
+
+                // Move the uploaded file to the destination path
+                $file->move($destinationPath, $filename);
+
+                // Save the file path to the database
+                $imageModel = new tbl_project_signoff_attachment();
+                $imageModel->project_id = $project_id;
+                $imageModel->attachment = $filename;
+                $imageModel->save();
+            }
+
+            // Return success message
+            return response()->json(['message' => 'Files saved successfully'], 200);
+        } else {
+            Log::error("Error in Saving Files");
+            return response()->json(['error' => 'Error while uploading files'], 400);
+        }
+    }
+
+    public function RetrieveAttachment(Request $request)
+{
+    $project_id = $request->input('project_id');
+
+    if ($project_id) {
+        $getfiles = tbl_project_signoff_attachment::select('attachment')
+            ->where('project_id', '=', $project_id)
+            ->get();
+        
+        return response()->json(['success' => true, 'attachments' => $getfiles]);
+    } else {
+        Log::error("Missing Project Id");
+        return response()->json(['success' => false, 'error' => 'Error while uploading files'], 400);
+    }
+}
+
+
+    public function ProjectSignOffView(Request $request)
+    {
 
         $projectId = $request->input('Projectlist_id');
 
-        $Getprojects= tbl_project_list::leftJoin('tbl_projectSignoff', 'tbl_project_list.id', '=', 'tbl_projectSignoff.project_id')
-        ->leftJoin('tbl_projectSignoffApproval', 'tbl_projectSignoff.project_id', '=', 'tbl_projectSignoffApproval.project_signoff_id')
-        ->select(
-        'tbl_project_list.id',
-        'tbl_project_list.proj_name',
-        'tbl_project_list.created_by', 
-        'tbl_project_list.created_date', 
-        'tbl_project_list.reseller',
-        'tbl_project_list.endUser',
-        
-        'tbl_projectSignoff.deliverables',
-        'tbl_projectSignoff.status',
+        $Getprojects = tbl_project_list::leftJoin('tbl_projectSignoff', 'tbl_project_list.id', '=', 'tbl_projectSignoff.project_id')
+            ->leftJoin('tbl_projectSignoffApproval', 'tbl_projectSignoff.project_id', '=', 'tbl_projectSignoffApproval.project_signoff_id')
+            ->select(
+                'tbl_project_list.id',
+                'tbl_project_list.proj_name',
+                'tbl_project_list.created_by',
+                'tbl_project_list.created_date',
+                'tbl_project_list.reseller',
+                'tbl_project_list.endUser',
 
-        'tbl_projectSignoffApproval.company',
-        'tbl_projectSignoffApproval.name',
-        'tbl_projectSignoffApproval.position',
-        'tbl_projectSignoffApproval.email_address',
-         'tbl_projectSignoffApproval.status AS ApproverStatus'
-        )
+                'tbl_projectSignoff.deliverables',
+                'tbl_projectSignoff.status',
 
-        ->where('tbl_project_list.id', '=',  $projectId )
-        ->get();
- 
+                'tbl_projectSignoffApproval.company',
+                'tbl_projectSignoffApproval.name',
+                'tbl_projectSignoffApproval.position',
+                'tbl_projectSignoffApproval.email_address',
+                'tbl_projectSignoffApproval.status AS ApproverStatus'
+            )
+
+            ->where('tbl_project_list.id', '=',  $projectId)
+            ->get();
+
         return view('tab-isupport-service.project-sign-off.Completion-Acceptance-Approval', compact('Getprojects'));
     }
 
 
-    public function ProjectSenttoClient(Request $request) {
+    public function ProjectSenttoClient(Request $request)
+    {
         try {
             // Decode the JSON data
             $Act_CompletionData = json_decode($request->input('CompletionData'), true);
-    
+
             $ApprovalId = $Act_CompletionData['id'];
-    
+
             // Retrieve the instance of the model
             $signOffApproval = tbl_projectSignoff::where('project_id', $ApprovalId)->first();
             if ($signOffApproval) {
@@ -457,120 +510,118 @@ class EmailSendingController extends Controller
             } else {
                 abort(500, 'Failed to retrieve the activity acceptance record.');
             }
-    
+
             $Approvers = $Act_CompletionData['approversArray'];
-    
+
             foreach ($Approvers as $approverData) {
                 $email = $approverData['email'];
                 $randomHash = Str::random(64);
-    
+
                 // Retrieve or create a new instance for each approver
                 $signOffApproval = tbl_projectSignoffApproval::firstOrNew(
                     ['project_signoff_id' => $ApprovalId, 'email_address' => $email]
                 );
-    
+
                 $signOffApproval->status = "FOR APPROVAL";
                 $signOffApproval->link_hash = $randomHash;
                 $signOffApproval->save();
-    
+
                 $ApproversInfo = [
                     'name' => $approverData['approver'],
                     'email' => $approverData['email']
                 ];
-    
+
                 // Create a new email instance
                 $emailInstance = new ProjectSendtoClient($ApproversInfo, $Act_CompletionData, $randomHash);
-    
+
                 // Send the email to the current approver
                 Mail::to($ApproversInfo['email'])->send($emailInstance);
             }
-    
+
             return response()->json(['success' => true]);
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'error' => $e->getMessage()]);
         }
     }
 
-    public function projectapprove (Request $request, $hash, $type, $action){
+    public function projectapprove(Request $request, $hash, $type, $action)
+    {
         // Find the approval record based on aaa_link_hash
         $approvalRecord = tbl_projectSignoffApproval::where('link_hash', $hash)->first();
 
         if (!$approvalRecord) {
-           return response()->json(['message' => 'Approval not found'], 404);
-       }
+            return response()->json(['message' => 'Approval not found'], 404);
+        }
 
-       if ($approvalRecord->status == "APPROVED" || $approvalRecord->status == "DISAPPROVED") {
-           // If already approved or disapproved
-           return view('EmailTemplate.AlreadyEvaluated');
-       }
+        if ($approvalRecord->status == "APPROVED" || $approvalRecord->status == "DISAPPROVED") {
+            // If already approved or disapproved
+            return view('EmailTemplate.AlreadyEvaluated');
+        }
 
-       $project_signoff_id = $approvalRecord->project_signoff_id;
+        $project_signoff_id = $approvalRecord->project_signoff_id;
 
-       $ProjectSignedOff = tbl_projectSignoff::where('project_id', $project_signoff_id)->first();
-       if ($ProjectSignedOff) {
-           $ProjectSignedOff->status = 3;
-           $ProjectSignedOff->save();
-       } else {
-           abort(500, 'Failed to retrieve the activity acceptance record.');
-       }
-
-
-       // Update the aaa_status to "APPROVED"
-       $approvalRecord->status = "APPROVED";
-       $approvalRecord->save();
-
-       return view('EmailTemplate.Approve-Message', compact('type', 'action'));
-
-   }
-
-   public function projectdisapprovedpage($hash)
-   {
-
-       $approvalRecord = tbl_projectSignoffApproval::where('link_hash', $hash)->first();
-
-       if ($approvalRecord->status == "APPROVED" || $approvalRecord->status == "DISAPPROVED") {
-           // If already approved or disapproved
-           return view('EmailTemplate.AlreadyEvaluated');
-       }
-
-       return view('EmailTemplate.disapprove-Message-project', ['hash' => $hash]);
-   }
+        $ProjectSignedOff = tbl_projectSignoff::where('project_id', $project_signoff_id)->first();
+        if ($ProjectSignedOff) {
+            $ProjectSignedOff->status = 3;
+            $ProjectSignedOff->save();
+        } else {
+            abort(500, 'Failed to retrieve the activity acceptance record.');
+        }
 
 
+        // Update the aaa_status to "APPROVED"
+        $approvalRecord->status = "APPROVED";
+        $approvalRecord->save();
 
-   public function savecommentproject (Request $request)
-   {
-       // Validate the request
-       $request->validate([
-           'txtDisapproveReason' => 'required|string',
-           'hash' => 'required|string'
-       ]);
+        return view('EmailTemplate.Approve-Message', compact('type', 'action'));
+    }
 
-       // Find the approval record based on aaa_link_hash
-       $approvalRecord = tbl_projectSignoffApproval::where('link_hash', $request->hash)->first();
+    public function projectdisapprovedpage($hash)
+    {
 
-       // Check if a record was found
-       if (!$approvalRecord) {
-           return response()->json(['message' => 'Approval not found'], 404);
-       }
+        $approvalRecord = tbl_projectSignoffApproval::where('link_hash', $hash)->first();
 
-       $project_signoff_id = $approvalRecord->project_signoff_id;
+        if ($approvalRecord->status == "APPROVED" || $approvalRecord->status == "DISAPPROVED") {
+            // If already approved or disapproved
+            return view('EmailTemplate.AlreadyEvaluated');
+        }
 
-       $ApproveCompletionAcceptance = tbl_projectSignoff::where('project_id',  $project_signoff_id)->first();
-       if ($ApproveCompletionAcceptance) {
-           $ApproveCompletionAcceptance->status = 4;
-           $ApproveCompletionAcceptance->save();
-       } else {
-           abort(500, 'Failed to retrieve the activity acceptance record.');
-       }
+        return view('EmailTemplate.disapprove-Message-project', ['hash' => $hash]);
+    }
 
-       // Update the record
-       $approvalRecord->disapprove_reason = $request->txtDisapproveReason;
-       $approvalRecord->status = "DISAPPROVED";
-       $approvalRecord->save();
 
-       return view('EmailTemplate.disapprove-notification-project');
-   }
 
-    
+    public function savecommentproject(Request $request)
+    {
+        // Validate the request
+        $request->validate([
+            'txtDisapproveReason' => 'required|string',
+            'hash' => 'required|string'
+        ]);
+
+        // Find the approval record based on aaa_link_hash
+        $approvalRecord = tbl_projectSignoffApproval::where('link_hash', $request->hash)->first();
+
+        // Check if a record was found
+        if (!$approvalRecord) {
+            return response()->json(['message' => 'Approval not found'], 404);
+        }
+
+        $project_signoff_id = $approvalRecord->project_signoff_id;
+
+        $ApproveCompletionAcceptance = tbl_projectSignoff::where('project_id',  $project_signoff_id)->first();
+        if ($ApproveCompletionAcceptance) {
+            $ApproveCompletionAcceptance->status = 4;
+            $ApproveCompletionAcceptance->save();
+        } else {
+            abort(500, 'Failed to retrieve the activity acceptance record.');
+        }
+
+        // Update the record
+        $approvalRecord->disapprove_reason = $request->txtDisapproveReason;
+        $approvalRecord->status = "DISAPPROVED";
+        $approvalRecord->save();
+
+        return view('EmailTemplate.disapprove-notification-project');
+    }
 }

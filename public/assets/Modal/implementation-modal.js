@@ -995,7 +995,7 @@ $(document).ready(function () {
         });
 
         var ProjectCompletion = {
-            project_id, Deliverables,Created_By, CreatedDateTime,Project,Reseller,EndUser,approversArray
+            project_id, Deliverables, Created_By, CreatedDateTime, Project, Reseller, EndUser, approversArray
         };
 
         $.ajax({
@@ -1011,14 +1011,14 @@ $(document).ready(function () {
                     alert('Saved successfully.');
                     $("#loading-overlay").hide();
 
-                     var routeUrl = $('#completionApprovalRoute').val();
-                     var projectId = $('#Projectlist_id').val();
-                      
-                     // Construct the URL with query parameter
+                    var routeUrl = $('#completionApprovalRoute').val();
+                    var projectId = $('#Projectlist_id').val();
+
+                    // Construct the URL with query parameter
                     var redirectUrl = routeUrl + '?Projectlist_id=' + projectId;
 
-                     window.open(redirectUrl, '_blank');
-                     
+                    window.open(redirectUrl, '_blank');
+
                 } else {
                     console.log('Server response error:', response);
                     alert('Failed to Save');
@@ -1037,6 +1037,54 @@ $(document).ready(function () {
     });
 });
 
+////////////////////////// File Saving ///////////////////////////
+
+$(document).ready(function () {
+    $("#UploadFile").off("click").on("click", function () {
+        // Get selected files
+        var fileInput = $('#attachments')[0].files;
+        var project_id = $('#Projectlist_id').val();
+
+        // Show the spinner
+        $("#spinner").show();
+
+        if (fileInput.length > 0) {
+            var form_data = new FormData();
+            for (var i = 0; i < fileInput.length; i++) {
+                form_data.append('files[]', fileInput[i]);
+            }
+            form_data.append('project_id', project_id);
+
+            // Log FormData entries
+            form_data.forEach(function (value, key) {
+                console.log(key, value);
+            });
+
+            $.ajax({
+                url: '/EmailTemplate/Act-Report-Email-Forward/RetrieveAttachment',
+                dataType: 'json',
+                cache: false,
+                contentType: false,
+                processData: false,
+                data: form_data,
+                type: 'post',
+                success: function (output) {
+                    console.log('Response from server:', output);
+                    alert("Files saved successfully!");
+                    $("#spinner").hide();
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error:', error);
+                    alert("Error saving files.");
+                    $("#spinner").hide();
+                }
+            });
+        } else {
+            alert("Please select at least one file to upload.");
+            $("#spinner").hide();
+        }
+    });
+});
 
 /////////////////////////// Save Edit Button ////////////////////////////////////
 
@@ -1087,7 +1135,7 @@ $(document).ready(function () {
         });
 
         var ProjectCompletion = {
-            project_id, Deliverables,Created_By, CreatedDateTime,Project,Reseller,EndUser,approversArray
+            project_id, Deliverables, Created_By, CreatedDateTime, Project, Reseller, EndUser, approversArray
         };
 
         $.ajax({
@@ -1101,8 +1149,8 @@ $(document).ready(function () {
                 `.`
                 if (response.success) {
                     alert('Saved successfully.');
-                    $("#loading-overlay").hide();    
-                    location.reload();                 
+                    $("#loading-overlay").hide();
+                    location.reload();
                 } else {
                     console.log('Server response error:', response);
                     alert('Failed to Save');
@@ -1128,11 +1176,11 @@ $(document).ready(function () {
 
     $("#confirmBtn").off("click").on("click", function () {
 
-        
+
         $("#loading-overlay").show();
 
         var id = ($('#projectlist_id').val());
-        var CreatedBy= ($('#createdby_approval').val());
+        var CreatedBy = ($('#createdby_approval').val());
         var CreatedDate = ($('#createddate_approval').val());
         var ProjectTitle = ($('#projtitle_approval').val());
         var Reseller = ($('#reseller_approval').val());
@@ -1163,7 +1211,7 @@ $(document).ready(function () {
         });
 
         var ForApprovalData = {
-            id, CreatedBy, CreatedDate, ProjectTitle,Reseller,EndUser, Deliverables, approversArray
+            id, CreatedBy, CreatedDate, ProjectTitle, Reseller, EndUser, Deliverables, approversArray
         };
 
 
@@ -1185,8 +1233,8 @@ $(document).ready(function () {
                     alert('Failed to send email.');
                     $("#loading-overlay").hide();
                 }
-                },
-                
+            },
+
             error: function (jqXHR, textStatus, errorThrown) {
                 alert('An error occurred.');
                 console.error('AJAX error:', textStatus, errorThrown);
@@ -1197,7 +1245,7 @@ $(document).ready(function () {
     });
 });
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     // Get the numerical status from the span element
     const statusElement = document.querySelector('#projstatus');
     const numericalStatus = statusElement.textContent.trim();
@@ -1229,14 +1277,14 @@ document.addEventListener('DOMContentLoaded', function() {
     statusElement.innerHTML = `<div class='${alertClass}'>${statusWord}</div>`;
 });
 
-    // Approvers Status
-    
-document.addEventListener('DOMContentLoaded', function() {
+// Approvers Status
+
+document.addEventListener('DOMContentLoaded', function () {
     // Get all elements with the class 'approverstatus'
     const approverStatusElements = document.querySelectorAll('.approverstatus');
 
     // Loop through each element
-    approverStatusElements.forEach(function(ApprStatus) {
+    approverStatusElements.forEach(function (ApprStatus) {
         const statusText = ApprStatus.textContent.trim();  // Get the status text
 
         // Initialize variables for background color and text color
@@ -1283,7 +1331,7 @@ $(document).ready(function () {
     $("#saveEditBtn").hide();
     $("#confirmBtn").show();
     $("#editBtn").show();
-    
+
     $("#editBtn").off("click").on("click", function () {
         // $("input, textarea, button").removeAttr("disabled");
         $("#txtDeliverables").removeAttr("disabled");
@@ -1294,7 +1342,7 @@ $(document).ready(function () {
         $("#saveEditBtn").show();
         $("#confirmBtn").hide();
         $("#editBtn").hide();
-        
+
     });
 
     $("#cancelBtn").off("click").on("click", function () {
