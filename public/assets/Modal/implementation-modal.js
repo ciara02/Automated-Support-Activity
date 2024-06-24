@@ -953,6 +953,11 @@ $(document).ready(function () {
 
     $("#ProjectSave").off("click").on("click", function () {
 
+        if ($('#attachments')[0].files.length > 0) {
+            alert("Please Click Import if you want to attach file");
+            return false;
+        }
+
         $("#loading-overlay").show();
 
         // Capture the current time
@@ -1072,6 +1077,7 @@ $(document).ready(function () {
                     console.log('Response from server:', output);
                     alert("Files saved successfully!");
                     $("#spinner").hide();
+                    $("#attachments").val('');
                 },
                 error: function (xhr, status, error) {
                     console.error('Error:', error);
