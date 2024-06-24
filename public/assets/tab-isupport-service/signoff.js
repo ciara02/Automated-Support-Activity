@@ -1,5 +1,4 @@
 
-
 document.addEventListener('DOMContentLoaded', function () {
     var project_id = $('#projectlist_id').val();
 

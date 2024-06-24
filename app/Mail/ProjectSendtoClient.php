@@ -16,11 +16,12 @@ class ProjectSendtoClient extends Mailable
     public $Act_CompletionData;
     public $randomHash;
 
-    public function __construct( $Approvers, $Act_CompletionData, $randomHash)
+    public function __construct($Approvers, $Act_CompletionData, $randomHash)
     {
         $this->Approvers = $Approvers;
         $this->Act_CompletionData = $Act_CompletionData;
         $this->randomHash = $randomHash;
+
         $this->subject = "ASA System: VSTECS Phils., Inc. Project Completion Acceptance";
     }
 
@@ -33,5 +34,7 @@ class ProjectSendtoClient extends Mailable
             'Act_CompletionData' => $this->Act_CompletionData,
             'randomHash' => $this->randomHash,
         ]);
+
+
     }
 }

@@ -1172,6 +1172,8 @@ $(document).ready(function () {
 
 ///////////////////// End Save Edit Button ////////////////////////////////////
 
+
+///////////////////////// Send to Client /////////////////////////////////////
 $(document).ready(function () {
 
     $("#confirmBtn").off("click").on("click", function () {
@@ -1210,10 +1212,13 @@ $(document).ready(function () {
 
         });
 
+        var attachmentsArray = gatherAttachmentsData();
+
         var ForApprovalData = {
-            id, CreatedBy, CreatedDate, ProjectTitle, Reseller, EndUser, Deliverables, approversArray
+            id, CreatedBy, CreatedDate, ProjectTitle, Reseller, EndUser, Deliverables, approversArray, attachmentsArray
         };
 
+        console.log(" Data Sent: ", ForApprovalData);
 
         $.ajax({
             type: 'POST',
@@ -1243,7 +1248,25 @@ $(document).ready(function () {
             }
         });
     });
+
+    // Function to gather attachments data from the container
+    function gatherAttachmentsData() {
+        var attachmentsArray = [];
+        $('#attachments-container .attachment-item').each(function (index, element) {
+            var attachmentLink = $(element).find('a');
+            var filename = attachmentLink.text();
+            var path = attachmentLink.attr('href');
+            attachmentsArray.push({
+                filename: filename,
+                path: path
+            });
+        });
+        return attachmentsArray;
+    }
+
 });
+
+///////////////////////// End Send to Client /////////////////////////////////////
 
 document.addEventListener('DOMContentLoaded', function () {
     // Get the numerical status from the span element

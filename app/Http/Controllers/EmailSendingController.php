@@ -556,9 +556,14 @@ class EmailSendingController extends Controller
                 abort(500, 'Failed to retrieve the activity acceptance record.');
             }
 
+         
+
             $Approvers = $Act_CompletionData['approversArray'];
 
             foreach ($Approvers as $approverData) {
+
+         
+
                 $email = $approverData['email'];
                 $randomHash = Str::random(64);
 

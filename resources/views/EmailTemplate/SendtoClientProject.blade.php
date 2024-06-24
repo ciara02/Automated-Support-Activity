@@ -14,6 +14,8 @@
 
         <p>Hi Sir/Ma'am <b><i>{{ $Approvers['name'] }}</i></b>,</p>
 
+        {{-- <p>With Id:<b><i>{{ $Act_CompletionData['id'] }}</i></b>,</p> --}}
+
         <p class="body">Good day! We are glad to inform you that our project
             <b><i>{{ $Act_CompletionData['ProjectTitle'] }}</i></b> is ready for closing.
             All deliverables were delivered and there's no pending action item. We would like to seek your approval on
@@ -109,18 +111,23 @@
         </div>
     </div>
 
-        <!-- Attachments Card -->
-        <div style="margin-bottom: 16px; border: 1px solid #dee2e6;">
-            <div style="text-align: left; background-color: #0056b3; color: white; padding: 16px;">
-                <h5 style="margin: 0; font-size: 16px; font-weight: bold;">Attachments:</h5>
-            </div>
-            <div style="padding: 16px;">
-                <div style="display: inline-block; text-align: center;">
-                    <!-- Content for attachments goes here -->
-                </div>
+  <!-- Start Attachments Card -->
+    <div style="margin-bottom: 16px; border: 1px solid #dee2e6;">
+        <div style="text-align: left; background-color: #0056b3; color: white; padding: 16px;">
+            <h5 style="margin: 0; font-size: 16px; font-weight: bold;">Attachments:</h5>
+        </div>
+        <div style="padding: 16px;">
+            <div style="display: inline-block; text-align: center;">
+                @foreach($Act_CompletionData['attachmentsArray'] as $attachment)
+                    <p>
+                        <a href="{{ url($attachment['path']) }}" target="_blank">{{ $attachment['filename'] }}</a>
+                    </p>
+                @endforeach
             </div>
         </div>
-        <!-- End Attachments Card -->
+    </div>
+
+    <!-- End Attachments Card -->
 
     <!-- End Deliverables Card -->
 
@@ -130,6 +137,7 @@
         <a href="{{ route('projectdisapprovedpage', ['hash' => $randomHash]) }}"
             style="background-color: #b84d4d; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px;">Comment</a>
     </div>
+
 </body>
 
 </html>
