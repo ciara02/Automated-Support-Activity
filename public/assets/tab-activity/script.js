@@ -1,4 +1,4 @@
-  
+
   // Trigger the modal when the button is clicked
 $('#quick_add_activitybtn').on('click', openModal);
    
@@ -713,8 +713,16 @@ $(document).ready(function() {
     });
   });
 });
+ // Add event listener to scoreDropdown
+ document.getElementById('scoreDropdown').addEventListener('change', function() {
+  var scoreDropdownValue = this.value; // Fetch the selected value
+  console.log('Selected Score:', scoreDropdownValue); // Log the value to console
+});
 
-
+// You can also log the initial value if needed
+var scoreDropdownInput = document.getElementById('scoreDropdown');
+var initialScoreDropdownValue = scoreDropdownInput ? scoreDropdownInput.value : '';
+console.log('Initial Selected Score:', initialScoreDropdownValue);
 
 document.getElementById('updateForm').addEventListener('submit', function(event) {
   // Prevent the form from submitting
@@ -901,67 +909,72 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
       var incentiveDetailsDropdown = document.getElementById('incentiveDetailsDropdown');
       var titleInput = document.getElementById('title');
       var amountInput = document.getElementById('amount');
-      var takeStatusValue = document.getElementById('takeStatusDropdown').value;
-      var scoreDropdownValue = document.getElementById('scoreDropdown').value;
+      var takeStatusValue = takeStatusDropdownInput ? takeStatusDropdownInput.value : '';
+      var scoreDropdownValue = scoreDropdownInput ? scoreDropdownInput.value : '';
       var incentiveValue = incentiveDetailsDropdown ? incentiveDetailsDropdown.value : '';
       var amountValue = amountInput ? amountInput.value.trim() : '';
 
-
-      if (examCodeInput  && examCodeInput.offsetParent !== null && examCodeInput.value.trim() === '') {
-        alert('Please Specify the Exam Code and Name.');
-        addIndicator(examCodeInput);
-        // Scroll to the location of the indicator error
-        scrollToElement(examCodeInput);
-        return;
-      }
-      if (takeStatusDropdownInput  && takeStatusDropdownInput.offsetParent !== null && takeStatusDropdownInput.value.length === 0) {
-        alert('How many times did you take the exam? Be honest.');
-        addIndicator(takeStatusDropdownInput);
-        // Scroll to the location of the indicator error
-        scrollToElement(takeStatusDropdownInput);
-        return;
-      }
-      if (scoreDropdownInput  && scoreDropdownInput.offsetParent !== null && scoreDropdownInput.value.length === 0) {
-        alert('Is it Failed or Passed. Please specify.');
-        addIndicator(scoreDropdownInput);
-        // Scroll to the location of the indicator error
-        scrollToElement(scoreDropdownInput);
-        return;
-      }
-      if (
-        (incentiveValue.length !== 0) || 
-        (amountValue !== '')
-      ) {
-        if (
-          (titleInput && titleInput.offsetParent !== null && titleInput.value.trim() === '') || 
-          (takeStatusValue && takeStatusValue.offsetParent !== null && takeStatusValue.value !== '1') || 
-          (scoreDropdownValue && scoreDropdownValue.offsetParent !== null && scoreDropdownValue.value === 'Failed')
-        ) {
-          alert('No Incentive for a Failed Exam or Exam with NO title or Exam that is taken more than once');
-          addIndicator(incentiveDetailsDropdown);
-          scrollToElement(incentiveDetailsDropdown);
-
-          if (titleInput && titleInput.offsetParent !== null && titleInput.value.trim() === '') {
-            addIndicator(titleInput);
-            scrollToElement(titleInput);
-          }
-    
-          if (takeStatusValue && takeStatusValue.offsetParent !== null && takeStatusValue.value !== '1') {
-            addIndicator(takeStatusValue);
-            scrollToElement(takeStatusValue);
-          }
-    
-          if (scoreDropdownValue && scoreDropdownValue.offsetParent !== null && scoreDropdownValue.value === 'Failed') {
-            addIndicator(scoreDropdown);
-            scrollToElement(scoreDropdownValue);
-          }
-          
-          return; // Prevent form submission
+           // Check for required fields
+           if (examCodeInput && examCodeInput.offsetParent !== null && examCodeInput.value.trim() === '') {
+            alert('Please Specify the Exam Code and Name.');
+            addIndicator(examCodeInput);
+            scrollToElement(examCodeInput);
+            return;
         }
-      }
+        if (takeStatusDropdownInput && takeStatusDropdownInput.offsetParent !== null && takeStatusDropdownInput.value.length === 0) {
+            alert('How many times did you take the exam? Be honest.');
+            addIndicator(takeStatusDropdownInput);
+            scrollToElement(takeStatusDropdownInput);
+            return;
+        }
+        if (scoreDropdownInput && scoreDropdownInput.offsetParent !== null && scoreDropdownInput.value.length === 0) {
+            alert('Is it Failed or Passed. Please specify.');
+            addIndicator(scoreDropdownInput);
+            scrollToElement(scoreDropdownInput);
+            return;
+        }
+
+        // Check incentive conditions
+        if ((incentiveValue.length !== 0) || (amountValue !== '')) {
+            if (
+                (titleInput && titleInput.offsetParent !== null && titleInput.value.trim() === '') ||
+                (takeStatusValue && takeStatusValue.offsetParent !== null && takeStatusValue !== '1') ||
+                (scoreDropdownValue && scoreDropdownValue.offsetParent !== null && scoreDropdownValue === "Failed")
+            ) {
+                alert('No Incentive for a Failed Exam or Exam with NO title or Exam that is taken more than once');
+                addIndicator(incentiveDetailsDropdown);
+                scrollToElement(incentiveDetailsDropdown);
+
+                if (titleInput && titleInput.offsetParent !== null && titleInput.value.trim() === '') {
+                    addIndicator(titleInput);
+                    scrollToElement(titleInput);
+                }
+
+                if (takeStatusValue && takeStatusValue.offsetParent !== null && takeStatusValue !== '1') {
+                    addIndicator(takeStatusDropdownInput);
+                    scrollToElement(takeStatusDropdownInput);
+                }
+
+                if (scoreDropdownValue && scoreDropdownValue.offsetParent !== null && scoreDropdownValue === "Failed") {
+                    addIndicator(scoreDropdownInput);
+                    scrollToElement(scoreDropdownInput);
+                }
+
+                return; // Prevent form submission
+            }
+        }
+
+        // Submit form if passed
+        if (scoreDropdownValue === 'Passed') {
+            console.log('Form submitted because the score is Passed.');
+            // Submit form logic here, e.g. document.getElementById('yourForm').submit();
+        } else {
+            console.log('Form not submitted because the score is not Passed.');
+        }
     }
+
     
-    if (activityTypeDropdownValue === 'Technology or Product Skills Devt') {//for Technology or Product Skills Devt
+    else if (activityTypeDropdownValue === 'Technology or Product Skills Devt') {//for Technology or Product Skills Devt
       var techprodLearnedInput = document.getElementById('techprodLearned');
       if (techprodLearnedInput  && techprodLearnedInput.offsetParent !== null && techprodLearnedInput.value.trim() === '') {
         alert('Please specify the Technology or Product learned.');

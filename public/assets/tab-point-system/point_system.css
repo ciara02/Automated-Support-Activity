@@ -14,6 +14,16 @@
     padding-bottom: 7px;
     /* margin-left: 20px; */
     margin-top: 41px;
+    border: solid 1px #198754 !important; /* Border for btn-success */
+    background-color: #198754 !important; /* Background for btn-success */
+    color: white !important; /* Text color for btn-success */
+    border-radius: .25rem !important; /* Border radius for btn-success */
+    font-size: 1rem !important; /* Font size for buttons */
+    display: inline-block !important;
+    height: auto !important;
+    padding: .375rem .75rem !important; /* Padding for buttons */
+    font-family: inherit !important; /* Use inherited font family */
+    transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out !important; /* Add transitions */
 }
 .custom-button{
     margin-left: 5px;
@@ -49,3 +59,11 @@
 .pscontainer {
     width: 100%;
   }
+
+  /* Add custom CSS to display forms and buttons inline */
+#approve-form,
+#disapprove-form {
+    display: inline;
+    margin-right: 10px; /* Adjust margin as needed */
+    width:auto;
+}

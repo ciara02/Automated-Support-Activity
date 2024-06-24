@@ -80,6 +80,9 @@ Route::get('/tab-activity/index/GetProgramActReport', [ActivityController::class
 // Get File 
 Route::get('/tab-activity/index/getFile', [ActivityController::class, 'getFile']);
 
+Route::get('/tab-activity/index/getOthers', [ActivityController::class, 'getOthers']);
+Route::get('/tab-activity/index/get_skills_dev', [ActivityController::class, 'get_skills_dev']);
+
 // Activity Report Save Image
 Route::post('/tab-activity/index/getImage', [EditandCloneController::class, 'GetImage']);
 Route::post('/tab-activity/index/editImage', [EditandCloneController::class, 'editImage']);
@@ -103,7 +106,12 @@ Route::post('/tab-point-system/create-merit-demerit', [PointSystemController::cl
 Route::get('/tab-point-system/create-merit-demerit/getEngineers', [PointSystemController::class, 'getEngineers']);
 Route::get('/tab-point-system/edit-merit-demerit/edit/{id}', [PointSystemController::class, 'edit'])->name('tab-point-system.edit');
 Route::put('/tab-point-system/edit-merit-demerit/edit/{id}', [PointSystemController::class, 'update'])->name('tab-point-system.update');
+Route::get('/tab-point-system/edit-merit-demerit-approval/edit/{id}', [PointSystemController::class, 'editForApproval'])->name('tab-point-system.edit-approval');
+Route::put('/tab-point-system/edit-merit-demerit-approval/edit/{id}', [PointSystemController::class, 'updateForApproval'])->name('tab-point-system.update-approval');
 Route::get('/tab-point-system/print-merit-demerit/', [PointSystemController::class, 'meritdemeritPrint']);
+Route::post('/tab-point-system/approve/{id}', [PointSystemController::class, 'approve'])->name('tab-point-system.approve');
+Route::post('/tab-point-system/disapprove/{id}', [PointSystemController::class, 'disapprove'])->name('tab-point-system.disapprove');
+Route::put('/tab-point-system/levelUpdate/{id}', [PointSystemController::class, 'severityUpdate'])->name('tab-point-system.updateLevel');
 
 
 // ISUPPORT SERVICES

@@ -17,6 +17,7 @@ use Carbon\Carbon;
 
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">
 
     <div class="allbody">
         <div class="row d-flex flex-row justify-content-center align-items-center">

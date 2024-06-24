@@ -106,3 +106,34 @@
     box-shadow: 0 0 2px rgb(180, 0, 0);
     padding: 8px; /* Adjust padding as needed */
 }
+/* Custom CSS for DataTables buttons to mimic Bootstrap's btn-success and btn-primary classes */
+.buttons-print,
+.buttons-excel {
+    border: solid 1px #198754 !important; /* Border for btn-success */
+    background-color: #198754 !important; /* Background for btn-success */
+    color: white !important; /* Text color for btn-success */
+    border-radius: .25rem !important; /* Border radius for btn-success */
+    font-size: 1rem !important; /* Font size for buttons */
+    display: inline-block !important;
+    height: auto !important;
+    padding: .375rem .75rem !important; /* Padding for buttons */
+    font-family: inherit !important; /* Use inherited font family */
+    transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out !important; /* Add transitions */
+    margin-right: 5px;
+}
+
+.buttons-print:hover,
+.buttons-excel:hover {
+    background-color: #157347 !important; /* Darker shade for hover, similar to btn-success hover */
+    border-color: #146c43 !important; /* Border color on hover to match btn-success */
+}
+
+.buttons-print:focus,
+.buttons-excel:focus {
+    outline: none !important;
+    box-shadow: 0 0 0 0.25rem rgba(60, 153, 110, 0.5) !important; /* Focus shadow similar to btn-success */
+}
+
+#printButtonContainer {
+    margin-right: 6px; /* Push the print button to the far right */
+}

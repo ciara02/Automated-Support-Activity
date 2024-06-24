@@ -508,6 +508,76 @@ class ActivityController extends Controller
             return response()->json(['retrieve_file' => $getfile->att_name ?? '']);
     }
 
+    public function getOthers(Request $request)
+    {
+        $refNo = $request->refNo;
+        $getOtherInputFields = tbl_activityReport::leftjoin('tbl_digiKnow_flyer', 'tbl_activityReport.ar_id', '=', 'tbl_digiKnow_flyer.ar_id')
+        ->select(
+            'ar_projName',
+            'ar_compPercent',
+            'ar_perfectAtt',
+            'ar_memoIssued',
+            'ar_memoDetails',
+            'ar_feedbackEngr',
+            'ar_rating',
+            'ar_topic',
+            'ar_dateStart',
+            'ar_dateEnd',
+            'ar_POCproductModel',
+            'ar_POCassetOrCode',
+            'ar_POCdateStart',
+            'ar_POCdateEnd',
+            'attachment',
+            'ar_recipientBPs',
+            'ar_recipientEUs',
+            
+        )
+            ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+            ->first();
+
+        return response()->json([
+            'msi_proj' => $getOtherInputFields->ar_projName ?? '', 'percentage' => $getOtherInputFields->ar_compPercent ?? '', 'perfect_att' => $getOtherInputFields->ar_perfectAtt ?? '', 'memo_issued' => $getOtherInputFields->ar_memoIssued ?? '', 'memo_details' => $getOtherInputFields->ar_memoDetails ?? '', 
+            'engr_feedback' => $getOtherInputFields->ar_feedbackEngr ?? '',  'engr_rating' => $getOtherInputFields->ar_rating ?? '', 'topic' => $getOtherInputFields->ar_topic ?? '', 'dateStart' => $getOtherInputFields->ar_dateStart ?? '', 'dateEnd' => $getOtherInputFields->ar_dateEnd ?? '',
+            //POC
+            'product_model' => $getOtherInputFields->ar_POCproductModel ?? '', 'asset_code' => $getOtherInputFields->ar_POCassetOrCode ?? '', 'poc_dateStart' => $getOtherInputFields->ar_POCdateStart ?? '', 'poc_dateEnd' => $getOtherInputFields->ar_POCdateEnd ?? '',
+            // Digiknow
+            'digiknow_flyers' => $getOtherInputFields->attachment ?? '', 'receipentBP' => $getOtherInputFields->ar_recipientBPs ?? '', 'recipientEU' => $getOtherInputFields->ar_recipientEUs ?? '',
+        ]);
+    }
+
+    public function get_skills_dev(Request $request)
+    {
+        $refNo = $request->refNo;
+        $getOtherInputFields = tbl_activityReport::select(
+            'ar_prodLearned',
+            'ar_trainingName',
+            'ar_location',
+            'ar_speakers',
+            'ar_attendeesBPs',
+            'ar_attendeesEUs',
+            'ar_attendeesMSI',
+            'ar_title',
+            'ar_examName',
+            'ar_takeStatus',
+            'ar_score',
+            'ar_examType',
+            'ar_incStatus',
+            'ar_incDetails',
+            'ar_incAmount',
+            
+        )
+            ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+            ->first();
+
+        return response()->json([
+            'prod_learned' => $getOtherInputFields->ar_prodLearned ?? '', 'training_name' => $getOtherInputFields->ar_trainingName ?? '', 'training_location' => $getOtherInputFields->ar_location ?? '', 'training_speaker' => $getOtherInputFields->ar_speakers ?? '', 'bp_attendees' => $getOtherInputFields->ar_attendeesBPs ?? '', 
+            'eu_attendees' => $getOtherInputFields->ar_attendeesEUs ?? '',  'msi_attendees' => $getOtherInputFields->ar_attendeesMSI ?? '', 'exam_title' => $getOtherInputFields->ar_title ?? '', 'exam_name' => $getOtherInputFields->ar_examName ?? '', 'take_status' => $getOtherInputFields->ar_takeStatus ?? '',
+            'exam_score' => $getOtherInputFields->ar_score ?? '', 'exam_type' => $getOtherInputFields->ar_examType ?? '', 'exam_incStatus' => $getOtherInputFields->ar_incStatus ?? '', 'exam_incdetails' => $getOtherInputFields->ar_incDetails ?? '',
+            'exam_incAmount' => $getOtherInputFields->ar_incAmount ?? '',
+        ]);
+    }
+
+
 
     //////////// Activity Report Activity Type Dynamic Dropdown /////////////////////////
 
@@ -1006,10 +1076,15 @@ public function searchActCompletionAcceptanceReport(Request $request)
 
                 // Topic
                 'topicName' => 'nullable',
-                'prod_model' => 'nullable',
-                'asset_code' => 'nullable',
                 'dateStart' => 'nullable',
                 'dateEnd' => 'nullable',
+
+                // POC
+                'poc_dateStart'=> 'nullable',
+                'poc_dateEnd'=> 'nullable',
+                'prod_model' => 'nullable',
+                'asset_code' => 'nullable',
+                
 
                 //DigiKnow
                 'digiknowFlyers' => 'nullable|mimes:jpeg,png,jpg,gif,pdf,xlsx,xls,pptx,txt,html,htm,ppt,pptx,doc,docx|max:10000',
@@ -1158,10 +1233,14 @@ public function searchActCompletionAcceptanceReport(Request $request)
 
             //  Topic
             $tbl_activityCreate->ar_topic = isset($validatedData['topicName']) ? $validatedData['topicName'] : null;
+            $tbl_activityCreate->ar_dateStart = isset($validatedData['dateStart']) ? $validatedData['dateStart'] : null;
+            $tbl_activityCreate->ar_dateEnd = isset($validatedData['dateEnd']) ? $validatedData['dateEnd'] : null;
+
+            // Internal Enablement
             $tbl_activityCreate->ar_POCproductModel = isset($validatedData['prod_model']) ? $validatedData['prod_model'] : null;
             $tbl_activityCreate->ar_POCassetOrCode = isset($validatedData['asset_code']) ? $validatedData['asset_code'] : null;
-            $tbl_activityCreate->ar_POCdateStart = isset($validatedData['dateStart']) ? $validatedData['dateStart'] : null;
-            $tbl_activityCreate->ar_POCdateEnd = isset($validatedData['dateEnd']) ? $validatedData['dateEnd'] : null;
+            $tbl_activityCreate->ar_POCdateStart = isset($validatedData['poc_dateStart']) ? $validatedData['poc_dateStart'] : null;
+            $tbl_activityCreate->ar_POCdateEnd = isset($validatedData['poc_dateEnd']) ? $validatedData['poc_dateEnd'] : null;
 
             // DigiKnow
             $tbl_activityCreate->ar_recipientBPs = $request->has('BPsInputDigiknow') ? ($request->input('BPsInputDigiknow') === '1' ? true : false) : null;

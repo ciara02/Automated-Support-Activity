@@ -1,5 +1,44 @@
 ////////////////// Point System /////////////////////////////////////////////////////
+document.addEventListener('DOMContentLoaded', function() {
+    var dropdown = document.getElementById('pointSystemDropdown');
+    var severityLabel = document.getElementById('severityLabel');
 
+    console.log(dropdown.value);
+
+    dropdown.addEventListener('change', function() {
+        var selectedValue = this.value;
+
+        console.log("Selected value: " + selectedValue);
+
+        if (selectedValue === '1') {
+            severityLabel.textContent = 'Merit Type:';
+        } else if (selectedValue === '0') {
+            severityLabel.textContent = 'Demerit Type:';
+        } else {
+            severityLabel.textContent = 'Severity:';
+        }
+
+        console.log("Updated label text: " + severityLabel.textContent);
+    });
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+    // Get the element by its ID
+    var statusElement = document.getElementById("statusValue");
+    
+    // Get the text content of the element
+    var statusValue = statusElement.textContent;
+
+    // Log the status value
+    console.log("Status Value:", statusValue);
+
+    // Check the status value and show/hide elements accordingly
+    if (statusValue.trim() === 'Approved' || statusValue.trim() === 'Disapproved') {
+        $('#edit-merit, #save-merit, #approve-merit, #disapprove-merit').hide();
+    } else {
+        $('#edit-merit, #save-merit').show();
+    }
+});
 /////////////////////////////////// Data Table ////////////////////
 $(document).ready(function () {
     var table = $('#meritdemeritTable').DataTable({
@@ -107,26 +146,92 @@ $(document).ready(function () {
 
 ////////////////////////////////////////-disable form-//////////////////////////////////////////////////
 document.addEventListener("DOMContentLoaded", function () {
-    // Disable form elements
+    // Get all form elements
     var formElements = document.querySelectorAll('#editform input, #editform select, #editform textarea');
+
+    // Set input and textarea elements to readonly and disable select and radio
     formElements.forEach(function (element) {
-        element.setAttribute('disabled', true);
+        if (!element.classList.contains('always-readonly')) {
+            if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                if (element.type === 'radio') {
+                    element.setAttribute('disabled', true);
+                } else {
+                    element.setAttribute('readonly', true);
+                }
+            } else if (element.tagName === 'SELECT') {
+                element.setAttribute('disabled', true);
+            }
+        }
     });
 
     // Enable the form on "Edit" button click
     var editMeritButton = document.getElementById('edit-merit');
-
     if (editMeritButton) {
         editMeritButton.addEventListener('click', function () {
             formElements.forEach(function (element) {
-                element.removeAttribute('disabled');
+                if (!element.classList.contains('always-readonly')) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        if (element.type === 'radio') {
+                            element.removeAttribute('disabled');
+                        } else {
+                            element.removeAttribute('readonly');
+                        }
+                    } else if (element.tagName === 'SELECT') {
+                        element.removeAttribute('disabled');
+                    }
+                }
             });
             document.getElementById('save-merit').removeAttribute('disabled');
             this.setAttribute('disabled', true); // Disable the "Edit" button
         });
     }
+
 });
 
+document.addEventListener("DOMContentLoaded", function () {
+    // Get all form elements
+    var updateformElements = document.querySelectorAll('#updateLevelForm input, #updateLevelForm select, #updateLevelForm textarea');
+
+    // Set input and textarea elements to readonly and disable select and radio
+    updateformElements.forEach(function (element) {
+        if (!element.classList.contains('always-readonly')) {
+            if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                if (element.type === 'radio') {
+                    element.setAttribute('disabled', true);
+                } else {
+                    element.setAttribute('readonly', true);
+                }
+            } else if (element.tagName === 'SELECT') {
+                element.setAttribute('disabled', true);
+            }
+        }
+    });
+
+    // Enable the form on "Update Severity" button click
+    var updateeditMeritButton = document.getElementById('severity-merit');
+    $('#save-points').hide();
+    if (updateeditMeritButton) {
+        updateeditMeritButton.addEventListener('click', function () {
+            updateformElements.forEach(function (element) {
+                if (!element.classList.contains('always-readonly')) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        if (element.type === 'radio') {
+                            element.removeAttribute('disabled');
+                        } else {
+                            element.removeAttribute('readonly');
+                        }
+                    } else if (element.tagName === 'SELECT') {
+                        element.removeAttribute('disabled');
+                    }
+                }
+            });
+             $('#severity-merit').hide();
+             $('#save-points').show();
+
+        });
+    }
+
+});
 //////////////////////////////////////show engineers////////////////////////////////
 $(document).ready(function () {
     $('#engineers').select2({
@@ -203,6 +308,9 @@ $(document).ready(function () {
         // Serialize form data
         var formData = $(this).serialize();
 
+        // Show the loading screen
+        $('#loadingScreen').css('display', 'flex');
+
         // Make an Ajax request
         $.ajax({
             type: 'PUT',
@@ -212,23 +320,17 @@ $(document).ready(function () {
             },
             data: formData,
             success: function (response) {
+                // Hide the loading screen
+                $('#loadingScreen').css('display', 'none');
+
                 // Handle the response based on the status and show an alert
                 if (response.status === 'success') {
-                    // Create a success alert dynamically
-                    var alertHtml = '<div class="alert alert-success alert-dismissible">';
-                    alertHtml += response.message;
-                    alertHtml += '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
-
-                    // Replace the existing alert in the HTML with the new one
-                    $('#alerts-container').html(alertHtml);
-
-                    // Scroll to the top of the page
-                    $('html, body').animate({ scrollTop: 0 }, 'slow');
-
-                    // Disable form inputs after successful submission
-                    $('#editform :input').attr('disabled', true);
-
-                    // You can redirect or perform additional actions here
+                    if (response.redirect) {
+                        // Redirect to the specified route with the message as a query parameter
+                        window.location.href = response.redirect + '?message=' + encodeURIComponent(response.message);
+                    } else {
+                        // Handle other success scenarios (if needed)
+                    }
                 } else if (response.status === 'info') {
                     alert(response.message);
                 } else if (response.status === 'error') {
@@ -236,6 +338,9 @@ $(document).ready(function () {
                 }
             },
             error: function (xhr, status, error) {
+                // Hide the loading screen
+                $('#loadingScreen').css('display', 'none');
+
                 // Handle the Ajax error if needed
                 console.error(xhr.responseText);
             }
@@ -243,6 +348,33 @@ $(document).ready(function () {
     });
 });
 
+// On the redirected page
+$(document).ready(function () {
+    // Parse the query parameters from the URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const message = urlParams.get('message');
+
+    if (message) {
+        // Create a success alert dynamically
+        var alertHtml = '<div class="alert alert-success alert-dismissible">';
+        alertHtml += decodeURIComponent(message);
+        alertHtml += '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
+
+        // Replace the existing alert in the HTML with the new one
+        $('#alerts-container').html(alertHtml);
+
+        // Remove the message parameter from the URL
+        urlParams.delete('message');
+        const newUrl = window.location.pathname + '?' + urlParams.toString();
+        window.history.replaceState({}, document.title, newUrl);
+    }
+});
+
+
+
+document.getElementById('create-form').addEventListener('submit', function(event) {
+    document.getElementById('loadingScreen').style.display = 'flex';
+});
 
 
 //////////////////////////////////refresh button////////////////////////////////////
@@ -250,3 +382,4 @@ document.getElementById('removeButton').addEventListener('click', function () {
     document.getElementById('meritdemeritDropdown').selectedIndex = 0;
     document.getElementById('approvalDropdown').selectedIndex = 0;
 });
+

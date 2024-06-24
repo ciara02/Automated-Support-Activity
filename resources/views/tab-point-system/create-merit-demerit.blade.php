@@ -4,14 +4,14 @@
     <link href="{{ asset('assets/tab-point-system/point_system.css') }}" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
+    <div id="loadingScreen" style="display: none;">
+        <p>Please wait, your request is being processed...</p>
+        <div class="progress" style="width: 80%;">
+          <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 100%;"></div>
+        </div>
+      </div>
+      
     <div class="container" style="margin-top: 5%;">
-
-        @if (session()->has('status'))
-            <div class="alert alert-success alert-dismissible">
-                {{ session()->get('status') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        @endif
 
         <div class="card">
 
@@ -19,7 +19,7 @@
                 MERIT AND DEMERIT CREATE NEW FORM
             </div>
 
-            <form method="POST" action="{{ route('tab-point-system.store') }}" required class="custom-style">
+            <form id="create-form" method="POST" action="{{ route('tab-point-system.store') }}" required class="custom-style">
 
                 @csrf
                 <div class="card-body p-4">
@@ -64,7 +64,7 @@
                         </div>
                     </div>
                     <div class="card-body-radio">
-                        <label for="pointSystemradiobutn" class="pointSystemradiobutn col-md-1 ">Severity:</label>
+                        <label id="severityLabel" for="pointSystemradiobutn" class="pointSystemradiobutn col-md-1 ">Severity:</label>
                         <div class="card-body-custom">
                             <div class="card-body-custom2 ">
                                 <div class="form-check">
@@ -134,7 +134,7 @@
 
         <a href="{{ route('tab-point-system.index') }}" class="btn btn-danger col-md-1" type="button">Cancel</a>
 
-        <button class="btn btn-success col-md-1" id="saveData"type="submit">Save
+        <button class="btn btn-info col-md-2" id="saveData"type="submit">Save & Notify
         </button>
 
     </div>

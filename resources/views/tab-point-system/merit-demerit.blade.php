@@ -15,6 +15,15 @@
     <link href="{{ asset('assets/tab-point-system/point_system.css') }}" rel="stylesheet">
     <div class="pscontainer p-5">
 
+       <div id="alerts-container">
+        @if (session()->has('status'))
+            <div class="alert alert-success alert-dismissible">
+                {{ session()->get('status') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+    </div>
+
         <p class="title">Merit / Demerit View - All</p>
         <div class="row d-flex flex-row justify-content-center align-items-center">
             <div class="col-2 d-flex p-1 align-items-center">
@@ -45,8 +54,8 @@
         </div>
 
         <div class="merit-demerit-table-btn">
-            <a id="printButton" class="btn btn-secondary custom-button" href="#" role="button" target="_blank">Print</a>
-            <a class="btn btn-secondary custom-button" href="{{ route('tab-point-system.create-merit-demerit') }}"
+            <a id="printButton" class="btn btn-success custom-button" href="#" role="button" target="_blank"><i class="bi bi-printer"></i>Print</a>
+            <a class="btn btn-success custom-button" href="{{ route('tab-point-system.create-merit-demerit') }}"
                 role="button"><i class="bi bi-plus"></i>New
                 Merit/Demerit Form</a>
 
@@ -100,8 +109,11 @@
     <script src="{{ asset('assets/tab-point-system/point_system_script.js') }}"></script>
 
     <!-- DataTables Buttons Extension -->
-    <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.7.1/js/dataTables.buttons.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.colVis.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.print.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
 @endsection

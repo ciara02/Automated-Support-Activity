@@ -382,23 +382,23 @@
                        STRACERT
                     </div>
                     <div class="card-body">
-                        <div id="topic_input">
+                       
                             <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                 <div class="input-group mb-2">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Topic:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="topicName" name="topicName">
+                                    <input type="text" class="form-control" id="stra_topicName" name="topicName">
                                 </div>
                             </div>
-                        </div>
+                      
 
                         <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                             <div class="input-group mb-2">
                                 <div class="input-group-prepend">
                                     <div class="input-group-text">Date Start:</div>
                                 </div>
-                                <input type="date" class="form-control" id="dateStart" name="dateStart">
+                                <input type="date" class="form-control" id="stra_dateStart" name="dateStart">
                             </div>
                         </div>
 
@@ -407,7 +407,7 @@
                                 <div class="input-group-prepend">
                                     <div class="input-group-text">Date End:</div>
                                 </div>
-                                <input type="date" class="form-control" id="dateEnd" name="dateEnd">
+                                <input type="date" class="form-control" id="stra_dateEnd" name="dateEnd">
                             </div>
                         </div>
                     </div>
@@ -428,7 +428,7 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Product Model:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="prodModel" name="prod_model">
+                                    <input type="text" class="form-control" id="modal_prodModel" name="prod_model">
                                 </div>
                             </div>
                             <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
@@ -436,18 +436,16 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Asset or Code:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="assetCode" name="asset_code">
+                                    <input type="text" class="form-control" id="modal_assetCode" name="asset_code">
                                 </div>
                             </div>
 
-
-                            <div id="dateStartEnd">
                                 <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                     <div class="input-group mb-2">
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">Date Start:</div>
                                         </div>
-                                        <input type="date" class="form-control" id="dateStart" name="dateStart">
+                                        <input type="date" class="form-control" id="modal_poc_dateStart" name="poc_dateStart">
                                     </div>
                                 </div>
 
@@ -456,10 +454,10 @@
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">Date End:</div>
                                         </div>
-                                        <input type="date" class="form-control" id="dateEnd" name="dateEnd">
+                                        <input type="date" class="form-control" id="modal_poc_dateEnd" name="poc_dateEnd">
                                     </div>
                                 </div>
-                            </div>
+
                         </div>
                     </div>
 
@@ -477,7 +475,7 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Title:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="title" name="exam_title">
+                                    <input type="text" class="form-control" id="modal_title" name="exam_title">
                                 </div>
                             </div>
                             <div class="w-100"></div>
@@ -486,14 +484,14 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Exam Code/Name:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="examCode" name="exam_code">
+                                    <input type="text" class="form-control" id="modal_examCode" name="exam_code">
                                 </div>
                             </div>
 
                             <div class="w-100"></div>
                             <div class="col-md-4 d-flex align-items-center gap-4 mb-4">
                                 <label for="takeStatusDropdown" class="col-md-4">Take Status:</label>
-                                <select class="form-select" id="takeStatusDropdown" data-bs-toggle="dropdown"
+                                <select class="form-select" id="modal_takeStatusDropdown" data-bs-toggle="dropdown"
                                     aria-haspopup="true" aria-expanded="false" style="width: 300px;" required
                                     name="takeStatusDropdown" data-ar-take-status="">
                                     <option value="1">Take 1 </option>
@@ -504,7 +502,7 @@
 
                             <div class="col-md-3 d-flex align-items-center gap-2 mb-4">
                                 <label for="scoreDropdown" class="me-2">Score:</label>
-                                <select class="form-select " id="scoreDropdown" data-bs-toggle="dropdown"
+                                <select class="form-select " id="modal_scoreDropdown" data-bs-toggle="dropdown"
                                     aria-haspopup="true" aria-expanded="false" style="width: 300px;" required
                                     name="score_type">
                                     <option value="Passed">Passed</option>
@@ -514,7 +512,7 @@
                             </div>
                             <div class="col-md-5 d-flex align-items-center gap-3 mb-4">
                                 <label for="examTypeDropdown" class="col-md-3">Exam Type:</label>
-                                <select class="form-select " id="examTypeDropdown" data-bs-toggle="dropdown"
+                                <select class="form-select " id="modal_examTypeDropdown" data-bs-toggle="dropdown"
                                     aria-haspopup="true" aria-expanded="false" style="width: 300px;" required
                                     name="examTypeDropdown">
                                     <option value="1">Prometric Technical Exam</option>
@@ -527,7 +525,7 @@
                             <div class="col-md-5 d-flex align-items-center mb-4" style="margin-top: 15px;">
                                 <label for="incentiveStatusDropdown" class="col-md-5">Incentive
                                     Status:</label>
-                                <select class="form-select " id="incentiveStatusDropdown" data-bs-toggle="dropdown"
+                                <select class="form-select " id="modal_incentiveStatusDropdown" data-bs-toggle="dropdown"
                                     aria-haspopup="true" aria-expanded="false" style="width: 300px;" required
                                     name="incentiveStatusDropdown">
                                     <option value="1">For HR Request</option>
@@ -540,7 +538,7 @@
                             <div class="col-md-7 d-flex align-items-center mb-4" style="margin-top: 15px;">
                                 <label for="incentiveDetailsDropdown" class="col-md-3  ">Incentive
                                     Details:</label>
-                                <select class="form-select" id="incentiveDetailsDropdown" data-bs-toggle="dropdown"
+                                <select class="form-select" id="modal_incentiveDetailsDropdown" data-bs-toggle="dropdown"
                                     aria-haspopup="true" aria-expanded="false" required
                                     name="incentiveDetailsDropdown">
                                     <option value="1">Preferred - Complex (1 exam track) => P5000
@@ -576,7 +574,7 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Incentive Amount:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="amount" name="incentive_amt">
+                                    <input type="text" class="form-control" id="modal_amount" name="incentive_amt">
                                 </div>
                             </div>
                         </div>
@@ -593,7 +591,7 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Technology/ Product Learned:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="techprodLearned"
+                                    <input type="text" class="form-control" id="modal_techprodLearned"
                                         name="techProdLearnedInput">
                                 </div>
                             </div>
@@ -611,7 +609,7 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Training Name:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="trainingName"
+                                    <input type="text" class="form-control" id="modal_trainingName"
                                         name="training_Name_Input">
                                 </div>
                             </div>
@@ -620,7 +618,7 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Location:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="location"
+                                    <input type="text" class="form-control" id="modal_location"
                                         name="training_location">
                                 </div>
                             </div>
@@ -629,7 +627,7 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Speaker/s:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="speaker"
+                                    <input type="text" class="form-control" id="modal_speaker"
                                         name="training_speaker">
                                 </div>
                             </div>
@@ -677,8 +675,8 @@
                                 <div class="form-group">
                                     <label for="digiknowFlyersattachment" class="mt-2 me-2">Attach DIGIKnow
                                         Flyer:</label>
-                                    <input type="file" class="form-control" id="digiknowFlyersattachment"
-                                        name="digiknowFlyers" aria-describedby="digiknowFlyersattachment">
+                                    <input type="file" class="form-control" id="modal_digiknowFlyersattachment"
+                                        name="modal_digiknowFlyersattachment" aria-describedby="digiknowFlyersattachment">
 
                                     <div class="align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                         <div class="mt-3 d-flex justify-content-left align-items-center">
@@ -688,12 +686,12 @@
                                             <div style="margin-left: 2%" class="mt-2">
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="checkbox"
-                                                        name="BPsInputDigiknow" id="bpDigiCheckbox" value="1">
+                                                        name="BPsInputDigiknow" id="modal_bpDigiCheckbox" value="1">
                                                     <label class="form-check-label" for="bpCheckbox">BPs</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="checkbox"
-                                                        name="EUsInputDigiknow" id="euDigiCheckbox" value="1">
+                                                        name="EUsInputDigiknow" id="modal_euDigiCheckbox" value="1">
                                                     <label class="form-check-label" for="euCheckbox">EUs</label>
                                                 </div>
                                             </div>
@@ -714,7 +712,7 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">MSI Project Name:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="MSIProjName" name="MSIProjName">
+                                    <input type="text" class="form-control" id="modal_MSIProjName" name="modal_MSIProjName">
                                 </div>
                             </div>
 
@@ -723,8 +721,8 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Compliance Percentage:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="CompliancePercentage"
-                                        name="CompliancePercentage">
+                                    <input type="text" class="form-control" id="modal_CompliancePercentage"
+                                        name="modal_CompliancePercentage">
                                 </div>
                             </div>
                         </div>
@@ -735,14 +733,14 @@
                             Perfect Attendance
                         </div>
 
-                        <div id="attendancePerfect">
+                        <div class="card-body">
                             <div class="col align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                 <div class="input-group mb-2">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Perfect Attendance:</div>
                                     </div>
-                                    <input type="month" class="form-control" id="perfectAttendance"
-                                        name="perfectAttendance" value="">
+                                    <input type="month" class="form-control" id="modalperfectAttendance"
+                                        name="modalperfectAttendance" value="">
                                 </div>
                             </div>
                         </div>
@@ -753,13 +751,13 @@
                             Memo
                         </div>
 
-                        <div id="othersMemo">
+                        <div class="card-body">
                             <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                 <div class="input-group mb-2">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Memo Issued:</div>
                                     </div>
-                                    <input type="date" class="form-control" id="memoIssued" name="memoIssued">
+                                    <input type="date" class="form-control" id="modal_memoIssued" name="modal_memoIssued">
                                 </div>
                             </div>
                             <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
@@ -767,7 +765,7 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Memo Details:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="memoDetails" name="memoDetails">
+                                    <input type="text" class="form-control" id="modal_memoDetails" name="modal_memoDetails">
                                 </div>
                             </div>
                         </div>
@@ -779,14 +777,14 @@
                             Feedback On Engineer
                         </div>
 
-                        <div id="engrFeedback">
+                        <div class="card-body">
                             <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                 <div class="input-group mb-2">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Feedback On Engineer:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="engrFeedbackInput"
-                                        name="engrFeedbackInput">
+                                    <input type="text" class="form-control" id="modal_engrFeedbackInput"
+                                        name="modal_engrFeedbackInput">
                                 </div>
                             </div>
                             <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
@@ -794,8 +792,8 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Rating:</div>
                                     </div>
-                                    <select class="form-control" id="other_rating" id="other_rating"
-                                        style="width: 200px;" name="rating_input">
+                                    <select class="form-control" id="modal_other_rating" id="other_rating"
+                                        style="width: 200px;" name="modal_other_rating">
                                         <option value="" hidden> <--- Select Rating ---> </option>
                                         <option value="1">1 Very Satifactory</option>
                                         <option value="2">2 Satisfactory</option>
@@ -813,23 +811,23 @@
                             Train to Retain (T2R)
                         </div>
 
-                        <div id="topic_input">
+                        <div class="card-body">
                             <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                 <div class="input-group mb-2">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Topic:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="topicName" name="topicName">
+                                    <input type="text" class="form-control" id="modal_topicName" name="modal_topicName">
                                 </div>
                             </div>
-                        </div>
+                        
 
                         <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                             <div class="input-group mb-2">
                                 <div class="input-group-prepend">
                                     <div class="input-group-text">Date Start:</div>
                                 </div>
-                                <input type="date" class="form-control" id="dateStart" name="dateStart">
+                                <input type="date" class="form-control" id="modal_dateStart" name="modal_dateStart">
                             </div>
                         </div>
 
@@ -838,9 +836,11 @@
                                 <div class="input-group-prepend">
                                     <div class="input-group-text">Date End:</div>
                                 </div>
-                                <input type="date" class="form-control" id="dateEnd" name="dateEnd">
+                                <input type="date" class="form-control" id="modal_dateEnd" name="modal_dateEnd">
                             </div>
                         </div>
+                        </div>
+                           
                     </div>
                     <!--------------------------------------------------------- End of Others Form Fields -------------------------------------------- -->
 
