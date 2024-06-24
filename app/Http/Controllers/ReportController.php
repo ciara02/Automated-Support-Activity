@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\tbl_project_list;
 use App\Models\tbl_activityReport;
 use App\Models\tbl_engineers;
+use App\Models\tbl_productLine;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
@@ -108,7 +109,68 @@ class ReportController extends Controller
         $endDate = $request->input('endDate');
         $projectCategory = $request->input('projectCategory');
 
-        if ($projectCategory == 'DigiKnow Per Product Line' || $projectCategory == 'DigiKnow Per Engineer') {
+        if ($projectCategory == 'DigiKnow') {
+
+            $DigiknowEngr = tbl_activityReport::join('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
+            ->join('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
+            ->leftJoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
+            ->join('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
+            ->join('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+            ->select(
+                'engr_name',
+                'ar_activityDate',
+                'ProductLine',
+                'ar_activity',
+                'report_name',
+                'type_name',
+                'ar_resellers',
+                'ar_endUser',
+                'status_name',
+                'ar_venue',
+                'ar_status',
+                'ar_timeReported',
+                'ar_timeExited',
+            )
+            ->where('ar_activityType', 43)
+            ->orderByDesc('ar_activityDate');
+
+            if (!empty($startDate) && !empty($endDate)) {
+                $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
+            }
+        } 
+        elseif ($projectCategory == 'DigiKnow Per Engineer') {
+
+            
+            $DigiknowEngr = tbl_activityReport::join('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
+                ->join('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
+                ->leftJoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
+                ->join('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
+                ->join('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+                ->select(
+                    'engr_name',
+                    'ar_activityDate',
+                    'ProductLine',
+                    'ar_activity',
+                    'report_name',
+                    'type_name',
+                    'ar_resellers',
+                    'ar_endUser',
+                    'status_name',
+                    'ar_venue',
+                    'ar_status',
+                    'ar_timeReported',
+                    'ar_timeExited',
+                )
+                ->where('ar_activityType', 43)
+                ->orderByRaw('YEAR(ar_activityDate) DESC,
+                MONTH(ar_activityDate) DESC, 
+                DAY(ar_activityDate) DESC');
+
+            // Apply date range condition if both start date and end date are provided
+            if (!empty($startDate) && !empty($endDate)) {
+                $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
+            }
+        }  elseif ($projectCategory == 'DigiKnow Per Product Line') {
 
 
             $DigiknowEngr = tbl_activityReport::leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
@@ -116,7 +178,6 @@ class ReportController extends Controller
                 ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
                 ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
                 ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
-                ->leftjoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
                 ->select(
                     'engr_name',
                     'ar_activityDate',
@@ -138,7 +199,7 @@ class ReportController extends Controller
             if (!empty($startDate) && !empty($endDate)) {
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
-        } elseif ($projectCategory == 'Ongoing Projects') {
+        }elseif ($projectCategory == 'Ongoing Projects') {
             $DigiknowEngr = tbl_project_list::select(
                 'proj_name',
                 'proj_startDate',

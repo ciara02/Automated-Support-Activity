@@ -61,7 +61,7 @@ $(document).ready(function () {
         $('#special_instruction').val(special_ins);
 
         // Activate the modal
-        $('#edit_datatable_row').modal('show');
+        $('#exampleModal').modal('show');
     });
 
     $('#project-table td').on('click', function () {
@@ -176,7 +176,6 @@ $(document).ready(function() {
 });
 
 //////////////////////////// Report Filter /////////////////////////////
-
 $(document).ready(function () {
     $('#filterButton').click(function () {
 
@@ -231,12 +230,28 @@ $(document).ready(function () {
                     $('#project-table thead').empty();
 
                     var columns;
+                    if (projectCategory === "DigiKnow") {
+                        columns = [
+
+                            { title: "Activity Date", data: "ar_activityDate" },
+                            { title: "Product Line", data: "ProductLine" },
+                            { title: "Engineer Name", data: "engr_name" },
+                            { title: "Activity Details", data: "ar_activity" },
+                            { title: "Category", data: "report_name" },
+                            { title: "Activity Type", data: "type_name" },
+                            { title: "Reseller", data: "ar_resellers" },
+                            { title: "End User", data: "ar_endUser" },
+                            { title: "Status", data: "status_name" },
+                            { title: "Venue", data: "ar_venue" }
+                        
+                        ];
+                    }
 
                     if (projectCategory === "DigiKnow Per Product Line") {
                         columns = [
                             { title: "Product Line", data: "ProductLine" },
                             { title: "Activity Date", data: "ar_activityDate" },
-                            { title: "Engineer Name", data: "engr_name" },
+                            { title: "Engineer Name", data: "tbl_engineers.engr_name" },
                             { title: "Activity Details", data: "ar_activity" },
                             { title: "Category", data: "report_name" },
                             { title: "Activity Type", data: "type_name" },

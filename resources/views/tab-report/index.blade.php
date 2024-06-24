@@ -1,5 +1,6 @@
 @extends('layouts.base')
 @section('content')
+@include('Modal.activity-report-modal')
     <!-- Include DataTables CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
 
@@ -26,6 +27,7 @@
                 <select class="form-control projcategory" id="projectcategorydropdown" data-bs-toggle="dropdown"
                     aria-haspopup="true" aria-expanded="false" required>
                     <option value="">--Select Project Category--</option>
+                    <option value="DigiKnow">DigiKnow</option>\
                     <option value="DigiKnow Per Engineer">DigiKnow Per Engineer</option>
                     <option value="DigiKnow Per Product Line">DigiKnow Per Product Line</option>
                     <option value="Maintain Projects">Maintain Projects</option>
@@ -63,7 +65,7 @@
     
     
             <div class="table-responsive">
-                <table id="project-table" class="table table-striped" style="width:100%">
+                <table id="project-table" class="cell-border table table-striped" style="width:100%">
     
                     <thead>
                         <tr>
