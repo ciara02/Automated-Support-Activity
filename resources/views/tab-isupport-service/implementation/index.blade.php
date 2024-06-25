@@ -1,6 +1,6 @@
 @extends('layouts.base')
 @section('content')
-@include('tab-isupport-service.implementation.implementation-modal')
+    @include('tab-isupport-service.implementation.implementation-modal')
     <!-- Include Bootstrap CSS -->
     <link rel="stylesheet" type="text/css"
         href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
@@ -13,19 +13,22 @@
 
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
+    <!-- Include DataTables Buttons CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.7.1/css/buttons.dataTables.min.css">
+
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/tab-isupport-service/implementation-maintenance.css') }}" rel="stylesheet">
-   
 
-    <div class="mx-auto mt-3" style="width:90%">   
+
+    <div class="mx-auto mt-3" style="width:90%">
         @if (session()->has('success'))
-        <div class="alert alert-success alert-dismissible">
-            {{ session()->get('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
+            <div class="alert alert-success alert-dismissible">
+                {{ session()->get('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
         @endif
-        </div>
+    </div>
 
     <div class="allbody">
 
@@ -37,7 +40,7 @@
 
         <div class="row d-flex flex-row justify-content-center align-items-center">
             <p class="title">Select Status</p>
-        
+
             <div class="col-2 d-flex p-2 align-items-center">
                 <select class="form-control" name="Status" id="status">
                     <option value="All">All</option>
@@ -45,13 +48,18 @@
                     <option value="On Going">On Going</option>
                 </select>
             </div>
-        
+
         </div>
-        
-        <div class="table-btn-container">
-            <a class="btn btn-success" href="{{ route('tab-isupport-service.implementation.print') }}" role="button" target="_blank">Print</a>
+
+        <div class="table-btn-container d-flex justify-content-start gap-2 mb-3">
+          
+           {{--  <a class="btn btn-success" href="{{ route('tab-isupport-service.implementation.print') }}" role="button" target="_blank">Print</a> --}}
+               
+            <div id="printButtonContainer" class="dt-buttons"></div>
+
             <a class="btn btn-primary" href="{{ route('tab-isupport-service.implementation.create') }}" role="button">New
                 Project/Opportunity</a>
+       
         </div>
 
         <table id="implementation-datatable" class="table table-striped">
@@ -87,11 +95,17 @@
                 {{-- table rows loops here --}}
                 @if (isset($implementationProjects))
                     @foreach ($implementationProjects as $project)
-                        <tr data-createdby="{{$project->created_by}}" data-proj="{{$project->proj_code}}" data-id="@foreach($project->getTeamMember as $teamMemberID){{ $teamMemberID->project_id }}, @endforeach" data-type="{{optional($project->project_type)->name}}" data-manager="{{$project->PM}}"  data-members="@foreach($project->getTeamMember as $teamMember){{ $teamMember->eng_name }}, @endforeach" data-value="{{optional($project->cashAdvance)->cash_advance .'|'. $project->rs_contact . '|' . $project->rs_email . '|' . $project->endUser . '|' . $project->eu_contact . '|' . $project->eu_email . '|' . $project->project_net . '|' . $project->manday_cost}}" data-euloc="{{$project->eu_location}}" data-attachments="@foreach($project->proj_attachments as $projAttachments){{ $projAttachments->attachment }}, @endforeach">
+                        <tr data-createdby="{{ $project->created_by }}" data-proj="{{ $project->proj_code }}"
+                            data-id="@foreach ($project->getTeamMember as $teamMemberID){{ $teamMemberID->project_id }}, @endforeach"
+                            data-type="{{ optional($project->project_type)->name }}" data-manager="{{ $project->PM }}"
+                            data-members="@foreach ($project->getTeamMember as $teamMember){{ $teamMember->eng_name }}, @endforeach"
+                            data-value="{{ optional($project->cashAdvance)->cash_advance . '|' . $project->rs_contact . '|' . $project->rs_email . '|' . $project->endUser . '|' . $project->eu_contact . '|' . $project->eu_email . '|' . $project->project_net . '|' . $project->manday_cost }}"
+                            data-euloc="{{ $project->eu_location }}"
+                            data-attachments="@foreach ($project->proj_attachments as $projAttachments){{ $projAttachments->attachment }}, @endforeach">
                             <td class="proj_code">{{ $project->proj_code }}</td>
                             <td class="proj_name">{{ $project->proj_name }}</td>
                             <td class="created_date">{{ $project->created_date }}</td>
-                            <td class="business_unit">{{ optional($project->businessUnit)->business_unit}}</td>
+                            <td class="business_unit">{{ optional($project->businessUnit)->business_unit }}</td>
                             <td class="prod_Line">{{ $project->product_line }}</td>
                             <td class="service_category">{{ $project->service_category }}</td>
                             <td class="or">{{ $project->original_receipt }}</td>
@@ -110,10 +124,10 @@
                             <td class="financial_stat">{{ optional($project->financial_status)->payment_status }}</td>
                             <td class="doer_eng">
                                 @if ($project->doer_engineers && $project->doer_engineers->isNotEmpty())
-                                {!! implode('<br><br>', $project->doer_engineers->pluck('eng_name')->toArray()) !!}
-                            @else
-                                No Doers/Engineers
-                            @endif
+                                    {!! implode('<br><br>', $project->doer_engineers->pluck('eng_name')->toArray()) !!}
+                                @else
+                                    No Doers/Engineers
+                                @endif
                             </td>
                             <td class="signoff-status">{{ $project->signoff }}</td>
                             <td class="special_ins">{!! nl2br($project->special_instruction) !!}</td>
@@ -126,15 +140,15 @@
     </div>
 
     @if ($errors->any())
-    <div class="alert alert-danger">
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
+        <div class="alert alert-danger">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
     @endif
-    
+
 
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
@@ -150,9 +164,15 @@
     <script src="{{ asset('assets/Modal/implementation-modal.js') }}"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    <!-- DataTables Buttons Extension -->
-    <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
+
+    <!-- Include DataTables Buttons Extension JavaScript -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.7.1/js/dataTables.buttons.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.colVis.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.print.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
+
+
 @endsection
