@@ -139,4 +139,8 @@
     padding: 0.2rem 0.5rem;
     border-radius: 0.25rem;
 }
-
+/* 
+.status-wrapper {
+  flex: 1 1 150px; 
+  font-size: 12px; 
+} */

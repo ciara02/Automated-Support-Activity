@@ -951,6 +951,20 @@ $(document).ready(function () {
 
 $(document).ready(function () {
 
+    // Function to get the current date and time
+    function getCurrentDateTime() {
+        var now = new Date();
+        var year = now.getFullYear();
+        var month = ('0' + (now.getMonth() + 1)).slice(-2); // Add leading zero
+        var day = ('0' + now.getDate()).slice(-2); // Add leading zero
+        var hours = ('0' + now.getHours()).slice(-2); // Add leading zero
+        var minutes = ('0' + now.getMinutes()).slice(-2); // Add leading zero
+        var seconds = ('0' + now.getSeconds()).slice(-2); // Add leading zero
+
+        return year + '-' + month + '-' + day + ' ' + hours + ':' + minutes + ':' + seconds;
+    }
+
+
     $("#ProjectSave").off("click").on("click", function () {
 
         if ($('#attachments')[0].files.length > 0) {
@@ -960,17 +974,15 @@ $(document).ready(function () {
 
         $("#loading-overlay").show();
 
-        // Capture the current time
-        var currentTime = new Date().toLocaleTimeString('en-GB', { hour12: false });
-        // Set the value of the hidden time input
-        $('#time').val(currentTime);
+        var currentDateTime = getCurrentDateTime();
+        $('#time').val(currentDateTime);
 
         var project_id = ($('#Projectlist_id').val());
         var Created_By = ($('#createdBy').val());
         var Deliverables = ($('#txtDeliverables').val());
-        var CreatedDate = ($('#CreatedDate').val());
-        var CreatedTime = ($('#time').val());
-        var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
+        // var CreatedDate = ($('#CreatedDate').val());
+        var CreatedDateTime = ($('#time').val());
+        // var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
 
         var Project = ($('#completion_proj').val());
         var Reseller = ($('#completion_reseller').val());
@@ -1098,20 +1110,31 @@ $(document).ready(function () {
 
     $("#saveEditBtn").off("click").on("click", function () {
 
+        function getCurrentDateTime() {
+            var now = new Date();
+            var year = now.getFullYear();
+            var month = ('0' + (now.getMonth() + 1)).slice(-2); // Add leading zero
+            var day = ('0' + now.getDate()).slice(-2); // Add leading zero
+            var hours = ('0' + now.getHours()).slice(-2); // Add leading zero
+            var minutes = ('0' + now.getMinutes()).slice(-2); // Add leading zero
+            var seconds = ('0' + now.getSeconds()).slice(-2); // Add leading zero
+    
+            return year + '-' + month + '-' + day + ' ' + hours + ':' + minutes + ':' + seconds;
+        }
+    
+
         $("#loading-overlay").show();
 
-        // Capture the current time
-        var currentTime = new Date().toLocaleTimeString('en-GB', { hour12: false });
-        // Set the value of the hidden time input
-        $('#time').val(currentTime);
+        var currentDateTime = getCurrentDateTime();
+        $('#time').val(currentDateTime);
 
         var project_id = ($('#projectlist_id').val());
         var Created_By = ($('#createdby_approval').val());
 
         var Deliverables = ($('#txtDeliverables').val());
-        var CreatedDate = ($('#CreatedDate').val());
-        var CreatedTime = ($('#time').val());
-        var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
+        // var CreatedDate = ($('#CreatedDate').val());
+        var CreatedDateTime = ($('#time').val());
+        // var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
 
         var Project = ($('#projtitle_approval').val());
         var Reseller = ($('#reseller_approval').val());

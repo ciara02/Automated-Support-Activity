@@ -65,6 +65,7 @@
                     <th>Doer & Engineers</th>
                     <th>Sign-off Status</th>
                     <th>Special Instruction</th>
+                    <th class="d-none">Id</th>
                 </tr>
             </thead>
             <tbody>
@@ -101,6 +102,7 @@
                             </td>
                             <td class="signoff-status">{{ $project->signoff }}</td>
                             <td class="special_ins">{!! nl2br($project->special_instruction) !!}</td>
+                            <td class="d-none">{{ $project->id }}</td>
                         </tr>
                     @endforeach
                 @endif

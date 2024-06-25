@@ -80,7 +80,7 @@
                 @if (isset($projects))
                     @foreach ($projects as $project)
                     <tr data-toggle="modal" data-target="#porjectSignOffModal" data-project-id="{{ $project->id }}" data-created="{{ $project->created_by }}" data-deliverables="{{$project->deliverables}}" data-attachment="{{$project->attachment}}">
-                            <td>{{ $project->created_date }}</td>
+                            <td>{{ $project->date_created }}</td>
                             <td>{{ $project->proj_name }}</td>
                             <td>{{ $project->business_unit }}</td>
                             <td>{{ $project->product_line }}</td>

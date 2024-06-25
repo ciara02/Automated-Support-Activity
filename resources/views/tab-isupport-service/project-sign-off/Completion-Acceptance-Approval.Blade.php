@@ -23,7 +23,7 @@
 
     <div class="container mt-4">
         <div class="row justify-content-center">
-            <div class="col-md-8">
+            <div class="col-md-10">
 
                 <div class="mt-2 ps-2">
                     <p class="reportstatus" id="completionstatus" style="display: flex; align-items: center;">
@@ -136,7 +136,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- End Attachments Card -->
 
                 <!-- Approvers Card -->
@@ -144,25 +144,25 @@
                     <div class="card-header text-center" style="background-color: #0056b3; color: white;">
                         <h8><b>Approvers</b></h5>
                     </div>
-                    <div class="card-body">
+                    <div class="card-body" >
                         <div id="divApprovers" class="row mb-4">
                             <div class="divApprovers" id="divApprovers">
                                 @foreach ($Getprojects as $index => $project)
                                     <div class="cloned-fields d-flex align-items-center mb-2">
                                         <input type="text" class="form-control me-2" name="txtCompany[]"
                                             placeholder="Company" value="{{ $project->company }}" required
-                                            disabled />
+                                            disabled  style="width: 150px;"  />
                                         <input type="text" class="form-control me-2" name="txtApprover[]"
                                             placeholder="Name" value="{{ $project->name }}" required disabled />
                                         <input type="text" class="form-control me-2" name="txtPositions[]"
                                             placeholder="Position" value="{{ $project->position }}" required
-                                            disabled />
+                                            disabled   style="width: 150px;" />
                                         <input type="email" class="form-control me-2" name="txtEmail[]"
                                             placeholder="Email Address" value="{{ $project->email_address }}"
                                             required disabled />
-                                        <p class="status-wrapper" style="margin: 0;">
+                                        <p class="approvers" style="margin: 0;">
                                             <span class="approverstatus"
-                                                name="approverstatus">{{ $project->ApproverStatus }}</span>
+                                                name="approverstatus" style="font-size: 12px;" >{{ $project->ApproverStatus }}</span>
                                         </p>
                                         <button type="button" class="btn btn-sm btn-danger ms-2 me-2 remove-field"
                                             disabled>Delete</button>
@@ -173,7 +173,8 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> 
+
                 <!-- End Approvers Card -->
 
                 <!-- Buttons -->
