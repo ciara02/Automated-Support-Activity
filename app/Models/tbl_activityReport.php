@@ -56,7 +56,7 @@ class tbl_activityReport extends Model
         'ar_POCdateEnd',
         'ar_recipientBPs',
         'ar_recipientEUs',
-        'ar_projName',
+        'ar_project',
         'ar_compPercent',
         'ar_perfectAtt',
         'ar_memoIssued',
@@ -277,4 +277,75 @@ class tbl_activityReport extends Model
         return $this->hasMany(tbl_engineers::class, 'engr_ar_id', 'ar_id');
     }
    
+    /////REPORT TAB
+
+    public function report_Engr(){
+        return $this->belongsTo(tbl_engineers::class, 'ar_id', 'engr_ar_id');
+    }
+    
+    public function report_timeFrom()
+    {
+        return $this->belongsTo(tbl_time_list::class, 'ar_timeReported', 'key_id');
+    }
+
+    public function report_timeTo()
+    {
+        return $this->belongsTo(tbl_time_list::class, 'ar_timeExited', 'key_id');
+    }
+
+    public function report_timeExpected()
+    {
+        return $this->belongsTo(tbl_time_list::class, 'ar_timeExpected', 'key_id');
+    }
+
+
+    public function report_category()
+    {
+
+        return $this->belongsTo(tbl_report_list::class, 'ar_report', 'report_id');
+    }
+
+    public function report_activitytype()
+    {
+        return $this->belongsTo(tbl_activityType_list::class, 'ar_activityType', 'type_id');
+    }
+
+  public function report_statustype()
+    {
+        return $this->belongsTo(tbl_status_list::class, 'ar_status', 'status_id');
+    }
+
+    public function report_productLines()
+    {
+        return $this->belongsTo(tbl_productLine::class, 'ar_id', 'ar_id');
+    }
+
+    public function report_projectname()
+    {
+        return $this->belongsTo(tbl_project_list::class, 'ar_project', 'id');
+    }
+
+    public function report_program()
+    {
+        return $this->belongsTo(tbl_program_list::class, 'ar_program', 'program_id');
+    }
+
+    public function report_manyparticipants()
+    {
+        return $this->hasMany(tbl_participants::class, 'ar_id', 'ar_id');
+    }
+
+    public function report_incStatus()
+    {
+        return $this->belongsTo(tbl_incentives_status::class, 'ar_incStatus', 'incStatus_id');
+    }
+    public function report_incDetails()
+    {
+        return $this->belongsTo(tbl_incentives_details::class, 'ar_incDetails', 'incDetails_id');
+    }
+    public function report_examType()
+    {
+        return $this->belongsTo(tbl_exam_list::class, 'ar_examType', 'exam_id');
+    }
+
 }

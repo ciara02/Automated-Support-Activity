@@ -16,44 +16,91 @@ class ReportController extends Controller
     public function index()
     {
 
-        $projects = tbl_project_list::with('businessUnit', 'financial_status', 'project_signoff', 'doer_engineers')
-            ->select(
-                'proj_code',
-                'proj_name',
-                'created_date',
-                'business_unit_id',
-                'product_line',
-                'service_category',
-                'original_receipt',
-                'inv',
-                'mbs',
-                'po_number',
-                'so_number',
-                'ft_number',
-                'proj_startDate',
-                'proj_endDate',
-                'proj_amount',
-                'status',
-                'reseller',
-                'endUser',
-                'manday',
-                'id',
-                'special_instruction'
-            )
-            ->get();
+        $projects = tbl_activityReport::with('report_Engr', 'report_timeFrom', 'report_timeTo', 'report_category', 'report_activitytype', 'report_statustype', 'report_productLines', 'report_projectname','report_incStatus','report_incDetails', 'report_examType')
+        ->select(
+            'ar_id',
+            'ar_refNo',
+            'ar_requester',
+            'ar_date_filed',
+            'ar_date_needed',
+            'ar_activity',
+            'ar_instruction',
+            'ar_sendCopyTo',
+            'ar_resellers',
+            'ar_resellers_contact',
+            'ar_resellers_phoneEmail',
+            'ar_endUser',
+            'ar_endUser_contact',
+            'ar_endUser_loc',
+            'ar_activityDate',
+            'ar_timeReported',
+            'ar_timeExited',
+            'ar_productLine',
+            'ar_productCode',
+            'ar_timeExpected',
+            'ar_venue',
+            'ar_activityType',
+            'ar_program',
+            'ar_venue',
+            'ar_prodLearned',
+            'ar_trainingName',
+            'ar_location',
+            'ar_speakers',
+            'ar_attendeesBPs',
+            'ar_attendeesEUs',
+            'ar_attendeesMSI',
+            'ar_title',
+            'ar_examName',
+            'ar_takeStatus',
+            'ar_score',
+            'ar_examType',
+            'ar_incDetails',
+            'ar_incAmount',
+            'ar_incStatus',
+            'ar_topic',
+            'ar_POCproductModel',
+            'ar_POCassetOrCode',
+            'ar_POCdateStart',
+            'ar_POCdateEnd',
+            'ar_recipientBPs',
+            'ar_recipientEUs',
+            'ar_project',
+            'ar_compPercent',
+            'ar_perfectAtt',
+            'ar_memoIssued',
+            'ar_memoDetails',
+            'ar_feedbackEngr',
+            'ar_rating',
+            'ar_dateStart',
+            'ar_dateEnd'
+            
+        )
+        ->take(100)
+        ->orderByRaw('YEAR(ar_activityDate) DESC,
+                MONTH(ar_activityDate) DESC, 
+                DAY(ar_activityDate) DESC')
+        ->get();
 
         //-------------------------------------------------------------------------------
         $projects = $projects->map(function ($project) {
-            $status = optional($project->project_signoff)->status ?? null;
-            $project->signoff = $this->convertStatusToWord($status);
+            $takestatus = $project->ar_takeStatus ?? null;
+            $project->ar_takeStatus = $this->convertTakeStatusToWord($takestatus);
 
+            if ($project->report_projectname) {
+                $project->report_projectname->orderBy('proj_name', 'desc');
+                $project->proj_name_sorted = $project->report_projectname->first();
+                
+                $project->report_projectname->orderBy('proj_code', 'desc');
+                $project->proj_code_sorted = $project->report_projectname->first();
+            }
             //-------------------------------------------------------------------------------
 
             // Store eng_name in the project object
-            $doerEngineers = $project->doer_engineers ?? collect([]);
-            $project->stored_values = $doerEngineers->map(function ($engineer) {
+            $participant_position = $project->report_manyparticipants ?? collect([]);
+            $project->stored_values = $participant_position->map(function ($participant) {
                 return [
-                    'engName' => $engineer->eng_name,
+                    'participant' => $participant->participant,
+                    'position' => $participant->position,
                 ];
             });
 
@@ -63,19 +110,15 @@ class ReportController extends Controller
         return view('tab-report.index', compact('projects'));
     }
 
-    private function convertStatusToWord($status)
+    private function convertTakeStatusToWord($takestatus)
     {
-        switch ($status) {
+        switch ($takestatus) {
             case 1:
-                return 'Draft';
+                return '1 Take';
             case 2:
-                return 'For Approval';
-            case 3:
-                return 'Approved';
-            case 4:
-                return 'Disapproved';
+                return '2 Takes';
             default:
-                return 'Unknown Status';
+                return 'Nth Take';
         }
     }
 
@@ -130,6 +173,7 @@ class ReportController extends Controller
                 'ar_status',
                 'ar_timeReported',
                 'ar_timeExited',
+                'ar_refNo'
             )
             ->where('ar_activityType', 43)
             ->orderByDesc('ar_activityDate');
@@ -193,7 +237,10 @@ class ReportController extends Controller
                     'ar_timeReported',
                     'ar_timeExited',
                 )
-                ->where('ar_activityType', 43);
+                ->where('ar_activityType', 43)
+                ->orderByRaw('YEAR(ar_activityDate) DESC,
+                MONTH(ar_activityDate) DESC, 
+                DAY(ar_activityDate) DESC');
 
             // Apply date range condition if both start date and end date are provided
             if (!empty($startDate) && !empty($endDate)) {

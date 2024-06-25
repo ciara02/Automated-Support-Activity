@@ -53,7 +53,180 @@
         </div>
     
         <div class="mt-3 ps-3 pe-3">
+                <!-- Click DataTable Row Modal -->
+            <div class="modal fade" id="edit_datatable_row" tabindex="-1" aria-labelledby="edit_datatable_row"
+                aria-hidden="true">
+                <div class="modal-dialog  modal-xl">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="edit_datatable_row"> Project/Opportunity Form</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="card" id="quick_addActivity">
+                                <div class="card-header">
+                                    Edit Project
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-4 align-items-center gap-2 mb-2">
+                                            <label for="project_code" class="form-label">Project Code</label>
+                                            <input type="text" class="form-control" id="project_code" value=""
+                                                required>
+                                        </div>
     
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="project_name" class="form-label">Project Name:</label>
+                                            <input type="text" class="form-control" id="project_name" value=""
+                                                required readonly>
+                                        </div>
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="validationServer10" class="form-label">Date Filed:</label>
+                                            <input type="date" class="form-control" id="date_filed" value=""
+                                                required>
+                                        </div>
+    
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="business_unit" class="form-label">Business Unit:</label>
+                                            <input type="text" class="form-control" id="business_unit" value=""
+                                                required>
+                                        </div>
+    
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="product_line" class="form-label">Product Line:</label>
+                                            <input type="text" class="form-control" id="product_line" value=""
+                                                required>
+                                        </div>
+    
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="serv_category" class="form-label">Service Category:</label>
+                                            <input type="text" class="form-control" id="serv_category" value=""
+                                                required>
+                                        </div>
+    
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="orig_receipt" class="form-label">OR:</label>
+                                            <input type="text" class="form-control" id="orig_receipt" value=""
+                                                required>
+                                        </div>
+    
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="inv" class="form-label">INV:</label>
+                                            <input type="text" class="form-control" id="inv" value=""
+                                                required>
+                                        </div>
+    
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="mbs" class="form-label">MBS:</label>
+                                            <input type="text" class="form-control" id="mbs" value=""
+                                                required>
+                                        </div>
+    
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="po" class="form-label">PO:</label>
+                                            <input type="text" class="form-control" id="po" value=""
+                                                required>
+                                        </div>
+    
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="so" class="form-label">SO:</label>
+                                            <input type="text" class="form-control" id="so" value=""
+                                                required>
+                                        </div>
+    
+    
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="ft" class="form-label">FT:</label>
+                                            <input type="text" class="form-control" id="ft" value=""
+                                                required>
+                                        </div>
+    
+    
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="start_date" class="form-label">Start Date:</label>
+                                            <input type="date" class="form-control" id="start_date" value=""
+                                                required>
+                                        </div>
+    
+    
+    
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="end_date" class="form-label">End Date:</label>
+                                            <input type="date" class="form-control" id="end_date" value=""
+                                                required>
+                                        </div>
+    
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="proj_amount" class="form-label">Project Amount:</label>
+                                            <input type="text" class="form-control" id="proj_amount" value=""
+                                                required>
+                                        </div>
+    
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="completed" class="form-label">Completed:</label>
+                                            <input type="text" class="form-control" id="completed" value=""
+                                                required>
+                                        </div>
+    
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="reseller" class="form-label">Reseller:</label>
+                                            <input type="text" class="form-control" id="reseller" value=""
+                                                required>
+                                        </div>
+    
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="end_user" class="form-label">End User:</label>
+                                            <input type="text" class="form-control" id="end_user" value=""
+                                                required>
+                                        </div>
+    
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="proj_manday" class="form-label">Project Manday:</label>
+                                            <input type="text" class="form-control" id="proj_manday" value=""
+                                                required>
+                                        </div>
+    
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="financial_status" class="form-label">Financial Status:</label>
+                                            <input type="text" class="form-control" id="financial_status" value=""
+                                                required>
+                                        </div>
+    
+                                        <div class="col-md-4  align-items-center gap-2 mb-2">
+                                            <label for="sign-off_status" class="form-label">Sign-off Status:</label>
+                                            <input type="text" class="form-control" id="sign-off_status" value=""
+                                                required>
+                                        </div>
+    
+                                        <div class="col-md-12  align-items-center gap-2 mb-2">
+                                            <label for="special_instruction" class="form-label">Special Instruction:</label>
+                                            <textarea class="form-control" id="special_instruction" rows="3" required></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+    
+                            <div class="card mt-2" id="EngrMandayForm">
+                                <div class="card-header">
+                                    Engineer
+                                </div>
+                                <div class="card-body">
+                                    <div id="engineerInputsContainer" class="row">
+                                        <!-- Dynamic engineer name fields will be appended here -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <button type="button" class="btn btn-primary">Edit</button>
+                                <button type="button" class="btn btn-success">Save changes</button>
+                            </div>
+    
+                        </div>
+                    </div>
+                </div>
+            </div>
     
             <div class="row mt-4  cancel justify-content-start d-flex gap-2 mb-3">
                 <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a>
@@ -69,29 +242,71 @@
     
                     <thead>
                         <tr>
-                            <th>Project Code</th>
+                            <th>Date</th>
                             <th>Project Name</th>
-                            <th>Date Filed</th>
-                            <th>Business Unit</th>
+                            <th>Reference #</th>
+                            <th>Engineer</th>
+                            <th>Time Expected</th>
+                            <th>From</th>
+                            <th>To</th>
+
+                            <th>Category</th>
+                            <th>Activity Details</th>
+                            <th>Program</th>
                             <th>Product Line</th>
-                            <th>Service Category</th>
-                            <th>OR</th>
-                            <th>INV</th>
-                            <th>MBS</th>
-                            <th>PO</th>
-                            <th>SO</th>
-                            <th>FT</th>
-                            <th>Start Date</th>
-                            <th>End Date</th>
-                            <th>Project Amount</th>
-                            <th>Status</th>
+                            <th>Product Code</th>
                             <th>Reseller</th>
-                            <th>End User</th>
-                            <th>Project Manday</th>
-                            <th>Financial Status</th>
-                            <th>Doer & Engineers</th>
-                            <th>Project Sign Off</th>
-                            <th>Special Instruction</th>
+                            <th>Reseller Contact</th>
+
+                            <th>Reseller Email/Phone</th>
+                            <th>EndUser</th>
+                            <th>EndUser Contact</th>
+                            <th>EndUser Location</th>
+                            <th>EndUser Email/Phone</th>
+                            <th>Customer Requirements</th>
+                            <th>Participants & Position</th>
+
+                            <th>Activity Done</th>
+                            <th>Agreements</th>
+                            <th>Target Date</th>
+                            <th>Plan Details</th>
+                            <th>Owner</th>
+                            <th>Activity Type</th>
+                            <th>Exam Title</th>
+
+                            <th>Exam Name</th>
+                            <th>Exam Take Status</th>
+                            <th>Exam Score</th>
+                            <th>Exam Type</th>
+                            <th>Incentive Details</th>
+                            <th>Incentive Amount</th>
+                            <th>Incentive Status</th>
+
+                            <th>Technology/Product Learned</th>
+                            <th>Training Name</th> <!-- ar_trainingName -->
+                            <th>Location</th> <!-- ar_location -->
+                            <th>Speaker</th> <!-- ar_speakers -->
+                            <th>MSI Project Name</th> <!-- ar_projName -->
+                            <th>Compliance Percentage</th> <!-- ar_compPercent -->
+                            <th>Perfect Attendance</th> <!-- ar_perfectAtt -->
+
+                            <th>Memo Details</th> <!-- ar_memoDetails -->
+                            <th>Memo Issued Date</th> <!-- ar_memoIssued -->
+                            <th>Feedback on Engineer</th> <!-- ar_feedbackEngr -->
+                            <th>Feedback Rating</th> <!-- ar_rating -->
+                            <th>Product Model (POC)</th> <!-- ar_POCproductModel -->
+                            <th>Asset/Code (POC)</th> <!-- ar_POCassetOrCode -->
+                            <th>Start Date (POC)</th> <!-- ar_POCdateStart -->
+
+                            <th>End Date (POC)</th> <!-- ar_POCdateEnd -->
+                            <th>Topic (sTraCert)</th> <!-- ar_topic -->
+                            <th>Start Date (sTraCert)</th> <!-- ar_dateStart -->
+                            <th>End Date (sTraCert)</th> <!-- ar_dateEnd -->
+                            <th>Venue</th> <!-- ar_venue -->
+                            <th>Creator</th> <!--ar_requester -->
+                            <th>Project Code</th> <!-- ar_project -->
+
+                            <th>Status</th> <!-- status -->
                         </tr>
                     </thead>
     
@@ -99,37 +314,79 @@
                         @if (isset($projects))
                             @foreach ($projects as $project)
                                 <tr>
-                                    <td>{{ $project->proj_code }}</td>
-                                    <td>{{ $project->proj_name }}</td>
-                                    <td>{{ $project->created_date }}</td>
-                                    <td>{{ optional($project->businessUnit)->business_unit }}</td>
+                                    <td>{{ $project->ar_activityDate }}</td>
+                                    <td>{{ optional($project->report_projectname)->proj_name }}</td>
+                                    <td>{{ $project->ar_refNo  }}</td>
+                                    <td>{{ optional($project->report_Engr)->engr_name}}</td>
+                                    <td>{{ optional($project->report_timeExpected)->key_time  }}</td>
+                                    <td>{{ optional($project->report_timeFrom)->key_time }}</td>
+                                    <td>{{ optional($project->report_timeTo)->key_time }}</td>
+
+                                    <td>{{ optional($project->report_category)->report_name }}</td>
+                                    <td>{{ $project->ar_activity }}</td>
+                                    <td>{{ optional($project->report_program)->program_name  }}</td>
+                                    <td>{{ optional($project->report_productLines)->ProductLine  }}</td>
+                                    <td>{{ optional($project->report_productLines)->ProductCode  }}</td>
+                                    <td>{{ $project->ar_resellers }}</td>
+                                    <td>{{ $project->ar_resellers_contact }}</td>
                                     
-                                    <td>{{ $project->product_line }}</td>
-                                    <td>{{ $project->service_category }}</td>
-                                    <td>{{ $project->original_receipt }}</td>
-                                    <td>{{ $project->inv }}</td>
-                                    <td>{{ $project->mbs }}</td>
-                                    <td>{{ $project->po_number }}</td>
-                                    <td>{{ $project->so_number }}</td>
-                                    <td>{{ $project->ft_number }}</td>
-                                    <td>{{ $project->proj_startDate }}</td>
-                                    <td>{{ $project->proj_endDate }}</td>
-    
-                                    <td>{{ number_format($project->proj_amount, 2) }}</td>
-                                    <td>{{ $project->status }}</td>
-                                    <td>{{ $project->reseller }}</td>
-                                    <td>{{ $project->endUser }}</td>
-                                    <td>{{ $project->manday }}</td>
-                                    <td>{{ optional($project->financial_status)->payment_status }}</td>
+                                    <td>{{ $project->ar_resellers_phoneEmail}}</td>
+                                    <td>{{ $project->ar_endUser}}</td>
+                                    <td>{{ $project->ar_endUser_contact}}</td>
+                                    <td>{{ $project->ar_endUser_loc}}</td>
+                                    <td>{{ $project->ar_endUser_phoneEmail}}</td>
+                                    <td>{{ $project->ar_custRequirements}}</td>
                                     <td>
-                                        @if ($project->doer_engineers && $project->doer_engineers->isNotEmpty())
-                                            {!! implode('<br><br>', $project->doer_engineers->pluck('eng_name')->toArray()) !!}
+                                        @if ($project->participant_position && $project->participant_position->isNotEmpty())
+                                            {!! $project->participant_position->map(function ($item) {
+                                                return $item['participant'] . ' - ' . $item['position'];
+                                            })->implode('<br><br>') !!}
                                         @else
-                                            No Doers/Engineers
+                                            
                                         @endif
                                     </td>
-                                    <td>{{ $project->signoff }}</td>
-                                    <td>{!! nl2br($project->special_instruction) !!}</td>
+                                    
+                                    <td>{{ $project->ar_activityDone}}</td>
+                                    <td>{{ $project->ar_agreements}}</td>
+                                    <td>{{ $project->ar_targetDate}}</td>
+                                    <td>{{ $project->ar_details}}</td>
+                                    <td>{{ $project->ar_owner}}</td>
+                                    <td>{{ optional($project->report_activitytype)->type_name }}</td>
+                                    <td>{{ $project->ar_title}}</td>
+                                    
+                                    <td>{{ $project->ar_examName}}</td>
+                                    <td>{{ $project->ar_takeStatus}}</td>
+                                    <td>{{ $project->ar_score}}</td>
+                                    <td>{{ optional($project->report_examType)->exam_name}}</td>
+                                    <td>{{ optional($project->report_incDetails)->incDetails_name}}</td>
+                                    <td>{{ $project->ar_incAmount}}</td>
+                                    <td>{{ optional($project->report_incStatus)->incStatus_name}}</td>
+                                    
+                                    <td>{{ $project->ar_prodLearned}}</td>
+                                    <td>{{ $project->ar_trainingName}}</td>
+                                    <td>{{ $project->ar_location}}</td>
+                                    <td>{{ $project->ar_speakers}}</td>
+                                    <td>{{ $project->ar_projname}}</td>
+                                    <td>{{ $project->ar_compPercent}}</td>
+                                    <td>{{ $project->ar_perfectAtt}}</td>
+                                    
+                                    <td>{{ $project->ar_memoDetails}}</td>
+                                    <td>{{ $project->ar_memoIssued}}</td>
+                                    <td>{{ $project->ar_feedbackEngr}}</td>
+                                    <td>{{ $project->ar_rating}}</td>
+                                    <td>{{ $project->ar_POCproductModel}}</td>
+                                    <td>{{ $project->ar_POCassetOrCode}}</td>
+                                    <td>{{ $project->ar_POCdateStart}}</td>
+                                    
+                                    <td>{{ $project->ar_POCdateEnd }}</td>
+                                    <td>{{ $project->ar_topic }}</td>
+                                    <td>{{ $project->ar_dateStart }}</td>
+                                    <td>{{ $project->ar_dateEnd }}</td>
+                                    <td>{{ $project->ar_venue }}</td>
+                                    <td>{{ $project->ar_requester }}</td>
+                                    <td>{{ optional($project->report_projectname)->proj_code }}</td>
+                                    
+                                    <td>{{ $project->ar_status }}</td>
                                 </tr>
                             @endforeach
                         @endif
@@ -156,4 +413,7 @@
     <script src="{{ asset('assets/tab-report/reportscript.js') }}"></script>
 
     <script src="{{ asset('assets/tab-report/compiledreport.js') }}"></script>
+    <script src="{{ asset('assets/Modal/modal.js') }}"></script>
+    <script src="{{ asset('assets/tab-activity/act-report-form-script.js') }}"></script>
+    <script src="{{ asset('assets/template/forward.js') }}"></script>
 @endsection
