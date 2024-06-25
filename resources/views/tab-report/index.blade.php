@@ -25,7 +25,7 @@
                 <input type="date" class="form-control" name="EndDate" id="endDate" required />
             </div>
     
-            <div class="col-2 d-flex p-2 align-items-center">
+            <div class="col-2 d-flex p-2 align-items-center" id="projectcatDropdownContainer">
                 <select class="form-control projcategory" id="projectcategorydropdown" data-bs-toggle="dropdown"
                     aria-haspopup="true" aria-expanded="false" required>
                     <option value="">--Select Project Category--</option>
@@ -42,9 +42,9 @@
                 </select>
             </div>
 
-            <div class="col-2 d-flex p-2 align-items-center" id="engineerDropdown">
+            <div class="col-2 d-flex p-2 align-items-center engineerDropdown" id="engineerDropdownContainer">
                 <select class="form-control" id="engineername" name="engineers[]"></select>
-            </div>
+            </div>            
     
             <div class="col-1 p-2" id="filterContainer">
                 <button id="filterButton" class="btn btn-primary">Filter</button>

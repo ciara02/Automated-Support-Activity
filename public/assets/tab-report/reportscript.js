@@ -108,19 +108,37 @@ $(document).ready(function () {
 //////////////////////////Enable/Disable New Project/Opportunity Button/////////////////////////////
 
 $(document).ready(function () {
+    // Create a temporary storage for the element
+    var tempStorage = $('<div></div>');
+
     $(".projcategory").change(function () {
         var projcatdropdown = $("#projectcategorydropdown").val();
-        console.log(projcatdropdown);
+        console.log(projcatdropdown);  // Check if the value is correctly logged
 
         var newproj_opportunitybtn = $("#newproj_opportunity");
+        var projectcatDropdownContainer = $("#projectcatDropdownContainer");
+        var engineerDropdownContainer = $("#engineerDropdownContainer");
 
         if (projcatdropdown === "Maintain Projects") {
             newproj_opportunitybtn.show();
+            tempStorage.append(engineerDropdownContainer);  // Move to temp storage
         } else {
             newproj_opportunitybtn.hide();
         }
+
+        if (projcatdropdown === "Maintain Projects" || projcatdropdown === "Ongoing Projects" || projcatdropdown === "Project Progress Report") {
+            if ($("#engineerDropdownContainer").length > 0) {
+                tempStorage.append(engineerDropdownContainer);  // Move to temp storage
+            }
+        } else {
+            if ($("#engineerDropdownContainer").length === 0) {
+                projectcatDropdownContainer.after(tempStorage.children());  // Move back from temp storage
+            }
+        }
     });
 });
+
+
 
 
 ////////////////////////// Get Project Name use as parameters /////////////////////////////
