@@ -151,6 +151,7 @@ class ReportController extends Controller
         $startDate = $request->input('startDate');
         $endDate = $request->input('endDate');
         $projectCategory = $request->input('projectCategory');
+        $engineers = $request->input('engineers');
 
         if ($projectCategory == 'DigiKnow') {
 
@@ -180,6 +181,9 @@ class ReportController extends Controller
 
             if (!empty($startDate) && !empty($endDate)) {
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
+            }
+            if (!empty($engineers)) {
+                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', $engineers);
             }
         } 
         elseif ($projectCategory == 'DigiKnow Per Engineer') {
@@ -214,6 +218,9 @@ class ReportController extends Controller
             if (!empty($startDate) && !empty($endDate)) {
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
+            if (!empty($engineers)) {
+                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', $engineers);
+            }
         }  elseif ($projectCategory == 'DigiKnow Per Product Line') {
 
 
@@ -245,6 +252,9 @@ class ReportController extends Controller
             // Apply date range condition if both start date and end date are provided
             if (!empty($startDate) && !empty($endDate)) {
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
+            }
+            if (!empty($engineers)) {
+                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', $engineers);
             }
         }elseif ($projectCategory == 'Ongoing Projects') {
             $DigiknowEngr = tbl_project_list::select(
@@ -320,6 +330,9 @@ class ReportController extends Controller
             if (!empty($startDate) && !empty($endDate)) {
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
+            if (!empty($engineers)) {
+                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', $engineers);
+            }
 
             // Group the results by activity date and concatenate 
             $DigiknowEngr = $DigiknowEngr->groupBy('ar_activityDate')->map(function ($group) {
@@ -375,6 +388,9 @@ class ReportController extends Controller
             if (!empty($startDate) && !empty($endDate)) {
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
+            if (!empty($engineers)) {
+                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', $engineers);
+            }
         } elseif ($projectCategory == 'sTraCert') {
             $DigiknowEngr = tbl_activityReport::leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
                 ->leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
@@ -398,6 +414,9 @@ class ReportController extends Controller
 
             if (!empty($startDate) && !empty($endDate)) {
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
+            }
+            if (!empty($engineers)) {
+                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', $engineers);
             }
         } elseif ($projectCategory == 'Compiled Reports') {
             $DigiknowEngr = tbl_activityReport::leftjoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
@@ -478,6 +497,9 @@ class ReportController extends Controller
 
             if (!empty($startDate) && !empty($endDate)) {
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
+            }
+            if (!empty($engineers)) {
+                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', $engineers);
             }
         } elseif ($projectCategory == 'Maintain Projects') {
             $DigiknowEngr = tbl_project_list::leftjoin('tbl_business_unit as BU', 'tbl_project_list.business_unit_id', '=', 'BU.id')

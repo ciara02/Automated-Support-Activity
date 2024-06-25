@@ -7,6 +7,8 @@
     <!-- Include DataTables Bootstrap 5 CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
 
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/tab-report/report.css') }}" rel="stylesheet">
@@ -38,6 +40,10 @@
                     <option value="sTraCert">sTraCert</option>
                     <option value="Compiled Reports">Compiled Reports</option>
                 </select>
+            </div>
+
+            <div class="col-2 d-flex p-2 align-items-center" id="engineerDropdown">
+                <select class="form-control" id="engineername" name="engineers[]"></select>
             </div>
     
             <div class="col-1 p-2" id="filterContainer">
@@ -407,6 +413,8 @@
 
     <!-- Include DataTables Bootstrap 5 Integration -->
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
     <!-- Include your script.js file -->
 

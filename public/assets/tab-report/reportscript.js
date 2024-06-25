@@ -73,6 +73,37 @@ $(document).ready(function () {
         $(this).parent('tr').addClass("highlight");
     });
 });
+//////////////////////////////Engineer name////////////////////////////////////////////////////
+$(document).ready(function () {
+    $('#engineername').select2({
+        width: '100%',
+        multiple: true,
+        tags: true,
+        ajax: {
+            url: '/ldap',
+            dataType: 'json',
+            delay: 50,
+            data: function (params) {
+                return {
+                    search: params.term // Search term
+                };
+            },
+            processResults: function (data) {
+                return {
+                    results: $.map(data, function (item) { 
+                        return {
+                            id: item.engineer, 
+                            text: item.engineer 
+                        };
+                    }).sort(function(a, b) {
+                        // Compare the engineer names (text) to sort them alphabetically
+                        return a.text.localeCompare(b.text);
+                    })
+                };
+            }
+        }
+    });
+});
 
 //////////////////////////Enable/Disable New Project/Opportunity Button/////////////////////////////
 
@@ -182,6 +213,7 @@ $(document).ready(function () {
         var startDate = $('#startDate').val();
         var endDate = $('#endDate').val();
         var projectCategory = $('.projcategory').val();
+        var engineername = $('#engineername').val();
 
         if (startDate === '' || endDate === '' || projectCategory === '') {
             alert('Please provide Start Date, End Date, and Project Category');
@@ -193,6 +225,7 @@ $(document).ready(function () {
             document.getElementById('startDate').value = startDate;
             document.getElementById('endDate').value = endDate;
             document.getElementById('projectcategorydropdown').value = projectCategory;
+            document.getElementById('engineername').value = engineername;
         }
 
         // Parse the startDate and endDate to JavaScript Date objects
@@ -217,7 +250,8 @@ $(document).ready(function () {
                 data: {
                     startDate: startDate,
                     endDate: endDate,
-                    projectCategory: projectCategory
+                    projectCategory: projectCategory,
+                    engineers: engineername
                 },
                 success: function (response) {
                     console.log('Success', response);
@@ -251,7 +285,7 @@ $(document).ready(function () {
                         columns = [
                             { title: "Product Line", data: "ProductLine" },
                             { title: "Activity Date", data: "ar_activityDate" },
-                            { title: "Engineer Name", data: "tbl_engineers.engr_name" },
+                            { title: "Engineer Name", data: "engr_name" },
                             { title: "Activity Details", data: "ar_activity" },
                             { title: "Category", data: "report_name" },
                             { title: "Activity Type", data: "type_name" },
