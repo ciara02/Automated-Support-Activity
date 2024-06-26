@@ -320,67 +320,155 @@ $(document).ready(function () {
                     if (projectCategory === "DigiKnow") {
                         columns = [
 
-                            { title: "Activity Date", data: "ar_activityDate" },
-                            { title: "Product Line", data: "ProductLine" },
-                            { title: "Engineer Name", data: "engr_name" },
-                            { title: "Activity Details", data: "ar_activity" },
-                            { title: "Category", data: "report_name" },
-                            { title: "Activity Type", data: "type_name" },
-                            { title: "Reseller", data: "ar_resellers" },
-                            { title: "End User", data: "ar_endUser" },
-                            { title: "Status", data: "status_name" },
-                            { title: "Venue", data: "ar_venue" }
+                            { title: "Activity Date", data: "ar_activityDate" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Product Line", data: "ProductLine" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Engineer Name", data: "engr_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Activity Details", data: "ar_activity" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Category", data: "report_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Activity Type", data: "type_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Reseller", data: "ar_resellers" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "End User", data: "ar_endUser" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Status", data: "status_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Venue", data: "ar_venue" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }}
                         
                         ];
                     }
 
                     if (projectCategory === "DigiKnow Per Product Line") {
                         columns = [
-                            { title: "Product Line", data: "ProductLine" },
-                            { title: "Activity Date", data: "ar_activityDate" },
-                            { title: "Engineer Name", data: "engr_name" },
-                            { title: "Activity Details", data: "ar_activity" },
-                            { title: "Category", data: "report_name" },
-                            { title: "Activity Type", data: "type_name" },
-                            { title: "Reseller", data: "ar_resellers" },
-                            { title: "End User", data: "ar_endUser" },
-                            { title: "Status", data: "status_name" },
-                            { title: "Venue", data: "ar_venue" }
+                            { title: "Product Line", data: "ProductLine" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Activity Date", data: "ar_activityDate" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Engineer Name", data: "engr_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Activity Details", data: "ar_activity" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Category", data: "report_name", render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            } },
+                            { title: "Activity Type", data: "type_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Reseller", data: "ar_resellers" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "End User", data: "ar_endUser", render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            } },
+                            { title: "Status", data: "status_name", render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            } },
+                            { title: "Venue", data: "ar_venue", render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            } }
                         ];
                     }
 
                     if (projectCategory === "DigiKnow Per Engineer") {
                         columns = [
-                            { title: "Engineer Name", data: "engr_name" },
-                            { title: "Activity Date", data: "ar_activityDate" },
-                            { title: "Product Line", data: "ProductLine" },
-                            { title: "Activity Details", data: "ar_activity" },
-                            { title: "Category", data: "report_name" },
-                            { title: "Activity Type", data: "type_name" },
-                            { title: "Reseller", data: "ar_resellers" },
-                            { title: "End User", data: "ar_endUser" },
-                            { title: "Status", data: "status_name" },
-                            { title: "Venue", data: "ar_venue" }
+                            { title: "Engineer Name", data: "engr_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            } },
+                            { title: "Activity Date", data: "ar_activityDate" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Product Line", data: "ProductLine" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Activity Details", data: "ar_activity" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Category", data: "report_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Activity Type", data: "type_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Reseller", data: "ar_resellers", render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            } },
+                            { title: "End User", data: "ar_endUser" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Status", data: "status_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Venue", data: "ar_venue" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }}
                         ];
                     }
 
                     if (projectCategory === "Maintain Projects") {
                         columns = [
 
-                            { title: "Project Code", data: "proj_code" },
-                            { title: "Project Name", data: "proj_name" },
-                            { title: "Date Filed", data: "created_date" },
-                            { title: "Business Unit", data: "BusinessUnit" },
-                            { title: "Product Line", data: "product_line" },
-                            { title: "Service Category", data: "service_category" },
-                            { title: "OR", data: "original_receipt" },
-                            { title: "INV", data: "inv" },
-                            { title: "MBS", data: "mbs" },
-                            { title: "PO", data: "po_number" },
-                            { title: "SO", data: "so_number" },
-                            { title: "FT", data: "ft_number" },
-                            { title: "Start Date", data: "proj_startDate" },
-                            { title: "End Date", data: "proj_endDate" },
+                            { title: "Project Code", data: "proj_code", render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            } },
+                            { title: "Project Name", data: "proj_name", render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            } },
+                            { title: "Date Filed", data: "created_date", render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            } },
+                            { title: "Business Unit", data: "BusinessUnit" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Product Line", data: "product_line" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Service Category", data: "service_category" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "OR", data: "original_receipt" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "INV", data: "inv" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "MBS", data: "mbs" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "PO", data: "po_number" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "SO", data: "so_number" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "FT", data: "ft_number" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Start Date", data: "proj_startDate" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "End Date", data: "proj_endDate" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
                             {
                                 title: "Project Amount",
                                 data: "proj_amount",
@@ -388,11 +476,21 @@ $(document).ready(function () {
                                     return parseFloat(data).toFixed(2);
                                 }
                             },
-                            { title: "Project Status", data: "ProjListStatus" },
-                            { title: "Reseller", data: "reseller" },
-                            { title: "endUser", data: "endUser" },
-                            { title: "Project manday", data: "manday" },
-                            { title: "Financial Status", data: "Payment" },
+                            { title: "Project Status", data: "ProjListStatus" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Reseller", data: "reseller", render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "endUser", data: "endUser" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Project manday", data: "manday" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Financial Status", data: "Payment" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
                             {
                                 title: "Signoff Status",
                                 data: "SignoffStatus",
@@ -414,39 +512,83 @@ $(document).ready(function () {
                                     }
                                 }
                             },
-                            { title: "Doer & Engineers", data: "Engineers" },
-                            { title: "Special Instruction", data: "special_instruction" },
+                            { title: "Doer & Engineers", data: "Engineers" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Special Instruction", data: "special_instruction" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
                         ];
                     }
 
                     if (projectCategory === "Ongoing Projects") {
                         columns = [
-                            { title: "Project Name", data: "proj_name" },
-                            { title: "Start Date", data: "proj_startDate" },
-                            { title: "End Date", data: "proj_endDate" },
-                            { title: "Project Amount", data: "proj_amount" },
-                            { title: "Status", data: "status" },
-                            { title: "Completed", data: "approved_date" },
-                            { title: "Reseller", data: "reseller" },
-                            { title: "End User", data: "endUser" },
+                            { title: "Project Name", data: "proj_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Start Date", data: "proj_startDate" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            } },
+                            { title: "End Date", data: "proj_endDate" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            } },
+                            { title: "Project Amount", data: "proj_amount" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Status", data: "status" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Completed", data: "approved_date" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Reseller", data: "reseller" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "End User", data: "endUser" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
                         ];
                     }
 
 
                     if (projectCategory === "Project Progress Report") {
                         columns = [
-                            { title: "Project Name", data: "proj_name" },
-                            { title: "Activity Date", data: "ar_activityDate" },
-                            { title: "Status", data: "status_name" },
-                            { title: "Activity Details", data: "ar_activity" },
-                            { title: "Date From", data: "reported_key_time" },
-                            { title: "Date To", data: "exited_key_time" },
-                            { title: "Category", data: "report_name" },
-                            { title: "Activity Type", data: "type_name" },
-                            { title: "Product Line", data: "ar_productLine" },
-                            { title: "Resellers", data: "ar_resellers" },
-                            { title: "End User", data: "ar_endUser" },
-                            { title: "Venue", data: "ar_venue" },
+                            { title: "Project Name", data: "proj_name", render: function(data, type, row) {
+                                return data ? data : 'NO PROJECT ASSIGNED'; // 'N/A' is the default value if data is null
+                            } },
+                            { title: "Activity Date", data: "ar_activityDate" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Status", data: "status_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Activity Details", data: "ar_activity" ,render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Date From", data: "reported_key_time", render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Date To", data: "exited_key_time" ,render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            } },
+                            { title: "Category", data: "report_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Activity Type", data: "type_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Product Line", data: "ProductLine" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Resellers", data: "ar_resellers" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "End User", data: "ar_endUser" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Venue", data: "ar_venue" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            } },
                         ];
                     }
 
