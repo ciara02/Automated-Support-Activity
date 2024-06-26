@@ -12,57 +12,90 @@ $(document).ready(function () {
     $("#newproj_opportunity").hide();
     
     $('#project-table tbody').on('click', 'tr', function () {
+
+        var table = $('#project-table').DataTable();
+        var rowData = table.row(this).data();
+        var projectCategory = $('.projcategory').val();
+       
+        if (rowData) {
+            if (projectCategory === 'DigiKnow' || projectCategory === 'DigiKnow Per Engineer' || projectCategory === 'DigiKnow Per Product Line' || projectCategory === 'Solution Center' || projectCategory === 'Solution Center per Product Line' || projectCategory === 'sTraCert' || projectCategory === 'Compiled Reports') {
+                var arId = rowData.ar_id;
+                var referenceNo = rowData.ar_refNo;
+                console.log('Clicked row AR ID:', arId);
+                console.log('Clicked row RefNo:', referenceNo);
+    
+                $('#reference_no .reference_no').text(referenceNo);
+                $('#exampleModal').modal('show');
+            } else if (projectCategory === 'Maintain Projects' || projectCategory === 'Ongoing Projects' || projectCategory === 'Project Progress Report'){
+                
+                // Populate the modal with the captured project code and name
+                $('#project_code').val();
+                $('#project_name').val();
+                $('#date_filed').val();
+                $('#business_unit').val();
+                $('#product_line').val();
+                $('#serv_category').val();
+                $('#orig_receipt').val();
+                $('#inv').val();
+                $('#mbs').val();
+                $('#po').val();
+                $('#so').val();
+                $('#ft').val();
+                $('#start_date').val();
+                $('#end_date').val();
+                $('#proj_amount').val();
+                $('#completed').val();
+                $('#reseller').val();
+                $('#end_user').val();
+                $('#proj_manday').val();
+                $('#financial_status').val();
+                $('#sign-off_status').val();
+                $('#special_instruction').val();
+
+             $('#edit_datatable_row').modal('show');
+            } 
+        else{
         // Get the column data
-        var projectCode = $(this).find('td:eq(0)').text();
+        var actDate = $(this).find('td:eq(0)').text();
         var projectName = $(this).find('td:eq(1)').text();
-        var datefiled = $(this).find('td:eq(2)').text();
-        var b_unit = $(this).find('td:eq(3)').text();
-        var p_line = $(this).find('td:eq(4)').text();
-        var service_cat = $(this).find('td:eq(5)').text();
-        var or = $(this).find('td:eq(6)').text();
-        var inv = $(this).find('td:eq(7)').text();
-        var mbs = $(this).find('td:eq(8)').text();
-        var po = $(this).find('td:eq(9)').text();
-        var so = $(this).find('td:eq(10)').text();
-        var ft = $(this).find('td:eq(11)').text();
-        var start_date = $(this).find('td:eq(12)').text();
-        var end_date = $(this).find('td:eq(13)').text();
-        var proj_amount = $(this).find('td:eq(14)').text();
-        var completed = $(this).find('td:eq(15)').text();
-        var reseller = $(this).find('td:eq(16)').text();
-        var end_user = $(this).find('td:eq(17)').text();
-        var p_manday = $(this).find('td:eq(18)').text();
-        var f_status = $(this).find('td:eq(19)').text();
-        var signoff_status = $(this).find('td:eq(21)').text();
-        var special_ins = $(this).find('td:eq(22)').text();
-
-        // Populate the modal with the captured project code and name
-        $('#project_code').val(projectCode);
-        $('#project_name').val(projectName);
-        $('#date_filed').val(datefiled);
-        $('#business_unit').val(b_unit);
-        $('#product_line').val(p_line);
-        $('#serv_category').val(service_cat);
-        $('#orig_receipt').val(or);
-        $('#inv').val(inv);
-        $('#mbs').val(mbs);
-        $('#po').val(po);
-        $('#so').val(so);
-        $('#ft').val(ft);
-        $('#start_date').val(start_date);
-        $('#end_date').val(end_date);
-        $('#proj_amount').val(proj_amount);
-        $('#completed').val(completed);
-        $('#reseller').val(reseller);
-        $('#end_user').val(end_user);
-        $('#proj_manday').val(p_manday);
-        $('#financial_status').val(f_status);
-        $('#sign-off_status').val(signoff_status);
-        $('#special_instruction').val(special_ins);
-
-        // Activate the modal
+        var reference_no = $(this).find('td:eq(2)').text();
+        var engineer = $(this).find('td:eq(3)').text();
+        var timeExpected = $(this).find('td:eq(4)').text();
+        var timeFrom = $(this).find('td:eq(5)').text();
+        var timeTo = $(this).find('td:eq(6)').text();
+        var category = $(this).find('td:eq(7)').text();
+        var activityDetails = $(this).find('td:eq(8)').text();
+        var program = $(this).find('td:eq(9)').text();
+        var productLine = $(this).find('td:eq(10)').text();
+        var productCode = $(this).find('td:eq(11)').text();
+        var reseller = $(this).find('td:eq(12)').text();
+        var resellerContact = $(this).find('td:eq(13)').text();
+        var resellerEmail = $(this).find('td:eq(14)').text();
+        var endUser = $(this).find('td:eq(15)').text();
+        var endUserContact = $(this).find('td:eq(16)').text();
+        var endUserLoc = $(this).find('td:eq(17)').text();
+        var endUserEmail = $(this).find('td:eq(18)').text();
+        var customerRequirements = $(this).find('td:eq(19)').text();
+        var participantsPosition = $(this).find('td:eq(21)').text();
+        var activityDone = $(this).find('td:eq(22)').text();
+        var agreements = $(this).find('td:eq(23)').text();
+        var targetDate = $(this).find('td:eq(24)').text();
+        var planDetails = $(this).find('td:eq(25)').text();
+        var owner = $(this).find('td:eq(26)').text();
+        var actType = $(this).find('td:eq(27)').text();
+        var examTitle = $(this).find('td:eq(28)').text();
+        var examName = $(this).find('td:eq(29)').text();
+        var examTakeStatus = $(this).find('td:eq(30)').text();
+        var examScore = $(this).find('td:eq(31)').text();
+        var examType = $(this).find('td:eq(32)').text();
+        var incDetails = $(this).find('td:eq(33)').text();
+                    
+        $('#reference_no .reference_no').text(reference_no);
+        
         $('#exampleModal').modal('show');
-    });
+        }
+   }
+});
 
     $('#project-table td').on('click', function () {
 
@@ -243,7 +276,9 @@ $(document).ready(function () {
             document.getElementById('startDate').value = startDate;
             document.getElementById('endDate').value = endDate;
             document.getElementById('projectcategorydropdown').value = projectCategory;
-            document.getElementById('engineername').value = engineername;
+            if (projectCategory !== 'Maintain Projects' && projectCategory !== 'Ongoing Projects' && projectCategory !== 'Project Progress Report') {
+                document.getElementById('engineername').value = engineername;
+            }
         }
 
         // Parse the startDate and endDate to JavaScript Date objects
@@ -672,6 +707,11 @@ $(document).ready(function () {
                             scrollX: true,
                             data: response,
                             columns: columns
+                        });
+
+                        response.forEach(function(row) {
+                            console.log('AR ID:', row.ar_id);
+                            console.log('Reference:', row.ar_refNo);
                         });
 
 

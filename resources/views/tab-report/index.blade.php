@@ -60,7 +60,7 @@
     
         <div class="mt-3 ps-3 pe-3">
                 <!-- Click DataTable Row Modal -->
-            <div class="modal fade" id="edit_datatable_row" tabindex="-1" aria-labelledby="edit_datatable_row"
+            <div class="modal fade" id="edit_datatable_row" tabindex="-1" aria-labelledby="edit_datatable_row" data-bs-toggle="modal" data-bs-target="#edit_datatable_row"
                 aria-hidden="true">
                 <div class="modal-dialog  modal-xl">
                     <div class="modal-content">
@@ -69,7 +69,7 @@
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
-                            <div class="card" id="quick_addActivity">
+                            <div class="card" id="">
                                 <div class="card-header">
                                     Edit Project
                                 </div>

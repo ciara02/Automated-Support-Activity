@@ -161,6 +161,7 @@ class ReportController extends Controller
             ->join('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
             ->join('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
             ->select(
+                'tbl_activityReport.ar_id',
                 'engr_name',
                 'ar_activityDate',
                 'ProductLine',
@@ -195,6 +196,7 @@ class ReportController extends Controller
                 ->join('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
                 ->join('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
                 ->select(
+                   'tbl_activityReport.ar_id',
                     'engr_name',
                     'ar_activityDate',
                     'ProductLine',
@@ -230,6 +232,7 @@ class ReportController extends Controller
                 ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
                 ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
                 ->select(
+                    'tbl_activityReport.ar_id',
                     'engr_name',
                     'ar_activityDate',
                     'ProductLine',
@@ -310,6 +313,7 @@ class ReportController extends Controller
                 ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
 
                 ->select(
+                    'tbl_activityReport.ar_id',
                     'ar_activityDate',
                     'ProductLine',
                     'engr_name',
@@ -371,6 +375,7 @@ class ReportController extends Controller
                 ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
                 ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
                 ->select(
+                    'tbl_activityReport.ar_id',
                     'ar_activityDate',
                     'ProductLine',
                     'engr_name',
@@ -398,6 +403,7 @@ class ReportController extends Controller
                 ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
                 ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
                 ->select(
+                    'tbl_activityReport.ar_id',
                     'ar_activityDate',
                     'ProductLine',
                     'engr_name',
@@ -434,6 +440,7 @@ class ReportController extends Controller
                 ->leftjoin('tbl_incentives_status', 'tbl_activityReport.ar_incStatus', '=', 'tbl_incentives_status.incStatus_id')
                 ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
                 ->select(
+                    'tbl_activityReport.ar_id',
                     'ar_activityDate',
                     'proj_name',
                     'ar_refNo',
