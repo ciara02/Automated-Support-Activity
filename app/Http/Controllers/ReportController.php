@@ -160,22 +160,39 @@ class ReportController extends Controller
             ->leftJoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
             ->join('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
             ->join('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+            ->leftJoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
+            ->leftJoin('tbl_copyTo', 'tbl_activityReport.ar_id', '=', 'tbl_copyTo.copy_ar_id')
+            ->leftJoin('tbl_prodEngineers', 'tbl_activityReport.ar_id', '=', 'tbl_prodEngineers.prodEngr_ar_id')
             ->select(
                 'tbl_activityReport.ar_id',
                 'engr_name',
                 'ar_activityDate',
+                'ar_instruction',
                 'ProductLine',
                 'ar_activity',
                 'report_name',
                 'type_name',
                 'ar_resellers',
+                'ar_resellers_contact',
+                'ar_resellers_phoneEmail',
                 'ar_endUser',
+                'ar_endUser_contact',
+                'ar_endUser_phoneEmail',
+                'ar_endUser_loc',
                 'status_name',
                 'ar_venue',
                 'ar_status',
                 'ar_timeReported',
                 'ar_timeExited',
-                'ar_refNo'
+                'ar_refNo',
+                'ar_requester',
+                'ar_date_filed',
+                'ar_date_needed',
+                'program_name',
+                'prodEngr_name',
+                'copy_name',
+                'ar_recipientBPs',
+                'ar_recipientEUs'
             )
             ->where('ar_activityType', 43)
             ->orderByDesc('ar_activityDate');
@@ -195,21 +212,39 @@ class ReportController extends Controller
                 ->leftJoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
                 ->join('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
                 ->join('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+                ->leftJoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
+                ->leftJoin('tbl_copyTo', 'tbl_activityReport.ar_id', '=', 'tbl_copyTo.copy_ar_id')
+                ->leftJoin('tbl_prodEngineers', 'tbl_activityReport.ar_id', '=', 'tbl_prodEngineers.prodEngr_ar_id')
                 ->select(
-                   'tbl_activityReport.ar_id',
+                    'tbl_activityReport.ar_id',
                     'engr_name',
                     'ar_activityDate',
+                    'ar_instruction',
                     'ProductLine',
                     'ar_activity',
                     'report_name',
                     'type_name',
                     'ar_resellers',
+                    'ar_resellers_contact',
+                    'ar_resellers_phoneEmail',
                     'ar_endUser',
+                    'ar_endUser_contact',
+                    'ar_endUser_phoneEmail',
+                    'ar_endUser_loc',
                     'status_name',
                     'ar_venue',
                     'ar_status',
                     'ar_timeReported',
                     'ar_timeExited',
+                    'ar_refNo',
+                    'ar_requester',
+                    'ar_date_filed',
+                    'ar_date_needed',
+                    'program_name',
+                    'prodEngr_name',
+                    'copy_name',
+                    'ar_recipientBPs',
+                    'ar_recipientEUs'
                 )
                 ->where('ar_activityType', 43)
                 ->orderByRaw('YEAR(ar_activityDate) DESC,
@@ -231,21 +266,39 @@ class ReportController extends Controller
                 ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
                 ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
                 ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+                ->leftJoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
+                ->leftJoin('tbl_copyTo', 'tbl_activityReport.ar_id', '=', 'tbl_copyTo.copy_ar_id')
+                ->leftJoin('tbl_prodEngineers', 'tbl_activityReport.ar_id', '=', 'tbl_prodEngineers.prodEngr_ar_id')
                 ->select(
                     'tbl_activityReport.ar_id',
                     'engr_name',
                     'ar_activityDate',
+                    'ar_instruction',
                     'ProductLine',
                     'ar_activity',
                     'report_name',
                     'type_name',
                     'ar_resellers',
+                    'ar_resellers_contact',
+                    'ar_resellers_phoneEmail',
                     'ar_endUser',
+                    'ar_endUser_contact',
+                    'ar_endUser_phoneEmail',
+                    'ar_endUser_loc',
                     'status_name',
                     'ar_venue',
                     'ar_status',
                     'ar_timeReported',
                     'ar_timeExited',
+                    'ar_refNo',
+                    'ar_requester',
+                    'ar_date_filed',
+                    'ar_date_needed',
+                    'program_name',
+                    'prodEngr_name',
+                    'copy_name',
+                    'ar_recipientBPs',
+                    'ar_recipientEUs'
                 )
                 ->where('ar_activityType', 43)
                 ->orderByRaw('YEAR(ar_activityDate) DESC,
@@ -277,6 +330,7 @@ class ReportController extends Controller
             }
         } elseif ($projectCategory == 'Project Progress Report') {
             $DigiknowEngr = tbl_activityReport::leftjoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
+                ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
                 ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
                 ->leftjoin('tbl_time_list as reported_time', 'tbl_activityReport.ar_timeReported', '=', 'reported_time.key_id')
                 ->leftjoin('tbl_time_list as exited_time', 'tbl_activityReport.ar_timeExited', '=', 'exited_time.key_id')
@@ -296,8 +350,11 @@ class ReportController extends Controller
                     'ar_productLine',
                     'ar_resellers',
                     'ar_endUser',
-                    'ar_venue'
+                    'ar_venue',
+                    'ar_refNo',
+                    'ProductLine'
                 )
+                ->orderBy('ar_project', 'ASC')
                 ->orderByRaw('YEAR(ar_activityDate) DESC')
                 ->orderByRaw('MONTH(ar_activityDate) DESC')
                 ->orderByRaw('DAY(ar_activityDate) DESC');
@@ -305,25 +362,49 @@ class ReportController extends Controller
             if (!empty($startDate) && !empty($endDate)) {
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
+            if (!empty($engineers)) {
+                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', $engineers);
+            }
         } elseif ($projectCategory == 'Solution Center') {
             $DigiknowEngr = tbl_activityReport::leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
                 ->leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
                 ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
                 ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
                 ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+                ->leftJoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
+                ->leftJoin('tbl_copyTo', 'tbl_activityReport.ar_id', '=', 'tbl_copyTo.copy_ar_id')
+                ->leftJoin('tbl_prodEngineers', 'tbl_activityReport.ar_id', '=', 'tbl_prodEngineers.prodEngr_ar_id')
 
                 ->select(
-                    'tbl_activityReport.ar_id',
-                    'ar_activityDate',
-                    'ProductLine',
-                    'engr_name',
-                    'ar_activity',
-                    'report_name',
-                    'type_name',
-                    'ar_resellers',
-                    'ar_endUser',
-                    'status_name',
-                    'ar_venue'
+                'tbl_activityReport.ar_id',
+                'engr_name',
+                'ar_activityDate',
+                'ar_instruction',
+                'ProductLine',
+                'ar_activity',
+                'report_name',
+                'type_name',
+                'ar_resellers',
+                'ar_resellers_contact',
+                'ar_resellers_phoneEmail',
+                'ar_endUser',
+                'ar_endUser_contact',
+                'ar_endUser_phoneEmail',
+                'ar_endUser_loc',
+                'status_name',
+                'ar_venue',
+                'ar_status',
+                'ar_timeReported',
+                'ar_timeExited',
+                'ar_refNo',
+                'ar_requester',
+                'ar_date_filed',
+                'ar_date_needed',
+                'program_name',
+                'prodEngr_name',
+                'copy_name',
+                'ar_recipientBPs',
+                'ar_recipientEUs'
                 )
                 ->orderByRaw('ar_activityDate DESC')
                 ->where('ar_program', 2)
@@ -374,18 +455,39 @@ class ReportController extends Controller
                 ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
                 ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
                 ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+                ->leftJoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
+                ->leftJoin('tbl_copyTo', 'tbl_activityReport.ar_id', '=', 'tbl_copyTo.copy_ar_id')
+                ->leftJoin('tbl_prodEngineers', 'tbl_activityReport.ar_id', '=', 'tbl_prodEngineers.prodEngr_ar_id')
                 ->select(
                     'tbl_activityReport.ar_id',
-                    'ar_activityDate',
-                    'ProductLine',
                     'engr_name',
+                    'ar_activityDate',
+                    'ar_instruction',
+                    'ProductLine',
                     'ar_activity',
                     'report_name',
                     'type_name',
                     'ar_resellers',
+                    'ar_resellers_contact',
+                    'ar_resellers_phoneEmail',
                     'ar_endUser',
+                    'ar_endUser_contact',
+                    'ar_endUser_phoneEmail',
+                    'ar_endUser_loc',
                     'status_name',
-                    'ar_venue'
+                    'ar_venue',
+                    'ar_status',
+                    'ar_timeReported',
+                    'ar_timeExited',
+                    'ar_refNo',
+                    'ar_requester',
+                    'ar_date_filed',
+                    'ar_date_needed',
+                    'program_name',
+                    'prodEngr_name',
+                    'copy_name',
+                    'ar_recipientBPs',
+                    'ar_recipientEUs'
                 )
                 ->orderByRaw('ar_activityDate DESC')
                 ->where('ar_program', 2);
@@ -402,18 +504,39 @@ class ReportController extends Controller
                 ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
                 ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
                 ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+                ->leftJoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
+                ->leftJoin('tbl_copyTo', 'tbl_activityReport.ar_id', '=', 'tbl_copyTo.copy_ar_id')
+                ->leftJoin('tbl_prodEngineers', 'tbl_activityReport.ar_id', '=', 'tbl_prodEngineers.prodEngr_ar_id')
                 ->select(
                     'tbl_activityReport.ar_id',
-                    'ar_activityDate',
-                    'ProductLine',
                     'engr_name',
+                    'ar_activityDate',
+                    'ar_instruction',
+                    'ProductLine',
                     'ar_activity',
                     'report_name',
                     'type_name',
                     'ar_resellers',
+                    'ar_resellers_contact',
+                    'ar_resellers_phoneEmail',
                     'ar_endUser',
+                    'ar_endUser_contact',
+                    'ar_endUser_phoneEmail',
+                    'ar_endUser_loc',
                     'status_name',
-                    'ar_venue'
+                    'ar_venue',
+                    'ar_status',
+                    'ar_timeReported',
+                    'ar_timeExited',
+                    'ar_refNo',
+                    'ar_requester',
+                    'ar_date_filed',
+                    'ar_date_needed',
+                    'program_name',
+                    'prodEngr_name',
+                    'copy_name',
+                    'ar_recipientBPs',
+                    'ar_recipientEUs'
                 )
                 ->orderByRaw('ar_activityDate DESC')
                 ->where('ar_program', 1);

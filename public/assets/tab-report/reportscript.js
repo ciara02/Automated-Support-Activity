@@ -4,12 +4,13 @@ $(document).ready(function () {
         scrollX: true,
     });
 });
-
 // /////////////////////// -- Clickable Datatable -- //////////////////////
 
 $(document).ready(function () {
     $('#project-table').DataTable();
     $("#newproj_opportunity").hide();
+
+    const editDatatableRowHtml = $('#edit_datatable_row').html();
     
     $('#project-table tbody').on('click', 'tr', function () {
 
@@ -18,13 +19,158 @@ $(document).ready(function () {
         var projectCategory = $('.projcategory').val();
        
         if (rowData) {
-            if (projectCategory === 'DigiKnow' || projectCategory === 'DigiKnow Per Engineer' || projectCategory === 'DigiKnow Per Product Line' || projectCategory === 'Solution Center' || projectCategory === 'Solution Center per Product Line' || projectCategory === 'sTraCert' || projectCategory === 'Compiled Reports') {
+            if (projectCategory === 'DigiKnow' || projectCategory === 'DigiKnow Per Engineer' || projectCategory === 'DigiKnow Per Product Line' || projectCategory === 'Project Progress Report' || projectCategory === 'Solution Center' || projectCategory === 'Solution Center per Product Line' || projectCategory === 'sTraCert' || projectCategory === 'Compiled Reports') {
                 var arId = rowData.ar_id;
                 var referenceNo = rowData.ar_refNo;
-                console.log('Clicked row AR ID:', arId);
-                console.log('Clicked row RefNo:', referenceNo);
+                var reportName = rowData.report_name;
+                var statusName = rowData.status_name;
+                var activityName = rowData.ar_activity;
+                var activityDate = rowData.ar_activityDate;
+                var activityType = rowData.type_name;
+                var programName = rowData.program_name;
+                var Productlines = rowData.ProductLine;
+                var venue = rowData.ar_venue;
+                var sendCopyTo = rowData.ar_sendCopyTo;
+                var reseller = rowData.ar_resellers;
+                var resellerContact = rowData.ar_resellers_contact;
+                var resellerEmail= rowData.ar_resellers_phoneEmail;
+                var endUser= rowData.ar_endUser;
+                var endUserContact= rowData.ar_endUser_contact;
+                var endUserEmail= rowData.ar_endUser_phoneEmail;
+                var endUserLocation= rowData.ar_endUser_loc;
+                var requester = rowData.ar_requester;
+                var specialInstruction = rowData.ar_instruction;
+                var copy_name = rowData.copy_name;
+                var prodEngrName = rowData.prodEngr_name;
+                var dateNeeded = rowData.ar_date_needed;
+                var DateFiled = rowData.ar_date_filed;
+                var engrName = rowData.engr_name;
+                var receipentBP = rowData.ar_recipientBPs;
+                var recipientEU = rowData.ar_recipientEUs;
+
+               
     
+                $('#project .proj_name').text();
+                $('#project_type .proj_type').text();
+                $('#report_status .status').text(statusName);
+                $('#report_category .report').text(reportName);
                 $('#reference_no .reference_no').text(referenceNo);
+                $('#reportDropdown1').val(reportName);
+                $('#statusDropdown1').val(statusName);
+                $('#Activity_details').val(activityName);
+                $('#act_date').val(activityDate);
+                $('#act_details_requester').val(requester);
+                $('#Date_Filed').val(DateFiled);
+                $('#Date_Needed').val(dateNeeded);
+                $('#act_details_activity').val(activityName);
+                $('#Ref_No').val(referenceNo);
+                $('#special_instruction').val(specialInstruction);
+                $('#venue').val(venue);
+                $('#sendcopyto').val(sendCopyTo);
+                $('#Reseller').val(reseller);
+                $('#reseller_contact_info').val(resellerContact);
+                $('#reseller_phone_email').val(resellerEmail);
+                $('#end_user_name').val(endUser);
+                $('#end_user_contact').val(endUserContact);
+                $('#end_user_email').val(endUserEmail);
+                $('#end_user_loc').val(endUserLocation);
+
+                var activityTypeDropdown = $('#Activity_Type');
+                // Remove existing options (if any)
+                activityTypeDropdown.empty();
+                // Add the new engineer option
+                activityTypeDropdown.append(new Option(activityType, activityType, true, true));
+                // Trigger change event to update Select2 dropdown
+                activityTypeDropdown.trigger('change');
+                $('#Activity_Type').val(activityType);
+
+                var programDropdown = $('#program');
+                // Remove existing options (if any)
+                programDropdown.empty();
+                // Add the new engineer option
+                programDropdown.append(new Option(programName, programName, true, true));
+                // Trigger change event to update Select2 dropdown
+                programDropdown.trigger('change');
+                $('#program').val(programName);
+                
+                var prodLineDropdown = $('#product_line');
+                // Remove existing options (if any)
+                prodLineDropdown.empty();
+                if (Productlines) {
+                     // Split the fetched value into an array of individual values
+                var prodLineValues = Productlines.split(',').map(value => value.trim()).filter(value => value.length > 0);
+                console.log("prodLineValues:", prodLineValues);
+                // Add options for each value
+                prodLineValues.forEach(function(value) {
+                    prodLineDropdown.append(new Option(value.trim(), value.trim(), true, true));
+                });
+                $('#product_line').val(prodLineValues);
+                }
+
+                var engrNameDropdown = $('#engineers_modal_two');
+                // Remove existing options (if any)
+                engrNameDropdown.empty();
+
+                // Check if prodEngrName is not null or undefined
+                if (engrName) {
+                    // Split the fetched value into an array of individual values
+                    var engrNameValues = engrName.split(',').map(value => value.trim()).filter(value => value.length > 0);
+                    console.log("engrNameValues:", engrNameValues);
+                    
+                    // Add options for each value
+                    engrNameValues.forEach(function(value) {
+                        engrNameDropdown.append(new Option(value.trim(), value.trim(), true, true));
+                    });
+                    
+                    // Set the value of the dropdown
+                    $('#engineers_modal_two').val(engrNameValues);
+                }
+               
+
+                var prodEngrDropdown = $('#engineers_modal');
+                // Remove existing options (if any)
+                prodEngrDropdown.empty();
+
+                // Check if prodEngrName is not null or undefined
+                if (prodEngrName) {
+                    // Split the fetched value into an array of individual values
+                    var prodEngrNameValues = prodEngrName.split(',').map(value => value.trim()).filter(value => value.length > 0);
+                    console.log("prodEngrNameValues:", prodEngrNameValues);
+                    
+                    // Add options for each value
+                    prodEngrNameValues.forEach(function(value) {
+                        prodEngrDropdown.append(new Option(value.trim(), value.trim(), true, true));
+                    });
+                    
+                    // Set the value of the dropdown
+                    $('#engineers_modal').val(prodEngrNameValues);
+                }
+
+
+                var copyToDropdown = $('#Copy_to');
+                // Remove existing options (if any)
+                copyToDropdown.empty();
+                if (copy_name) {
+                     // Split the fetched value into an array of individual values
+                var copyToValues = copy_name.split(',').map(value => value.trim()).filter(value => value.length > 0);
+                console.log("copyToValues:", copyToValues);
+                // Add options for each value
+                copyToValues.forEach(function(value) {
+                    copyToDropdown.append(new Option(value.trim(), value.trim(), true, true));
+                });
+                $('#Copy_to').val(copyToValues);
+                }       
+
+                if (receipentBP === '1') {
+                    $('#modal_bpDigiCheckbox').prop('checked', true);
+                } else {
+                    $('#modal_bpDigiCheckbox').prop('checked', false);
+                }
+                if (recipientEU === '1') {
+                    $('#modal_euDigiCheckbox').prop('checked', true);
+                } else{
+                    $('#modal_euDigiCheckbox').prop('checked', false);
+                }
 
                 //attachments
                 
@@ -360,8 +506,11 @@ $(document).ready(function () {
         
             return iconPath;
         }
+
                 $('#exampleModal').modal('show');
-            } else if (projectCategory === 'Maintain Projects' || projectCategory === 'Ongoing Projects' || projectCategory === 'Project Progress Report'){
+
+            } else if (projectCategory === 'Maintain Projects' || projectCategory === 'Ongoing Projects'){
+                reinitializeModal('#edit_datatable_row', editDatatableRowHtml);
                 
                 // Populate the modal with the captured project code and name
                 $('#project_code').val();
@@ -387,6 +536,7 @@ $(document).ready(function () {
                 $('#sign-off_status').val();
                 $('#special_instruction').val();
 
+
              $('#edit_datatable_row').modal('show');
             } 
         else{
@@ -403,13 +553,13 @@ $(document).ready(function () {
         var program = $(this).find('td:eq(9)').text();
         var productLine = $(this).find('td:eq(10)').text();
         var productCode = $(this).find('td:eq(11)').text();
-        var reseller = $(this).find('td:eq(12)').text();
-        var resellerContact = $(this).find('td:eq(13)').text();
-        var resellerEmail = $(this).find('td:eq(14)').text();
-        var endUser = $(this).find('td:eq(15)').text();
-        var endUserContact = $(this).find('td:eq(16)').text();
+        var reseller1 = $(this).find('td:eq(12)').text();
+        var resellerContact1 = $(this).find('td:eq(13)').text();
+        var resellerEmail1 = $(this).find('td:eq(14)').text();
+        var endUser1 = $(this).find('td:eq(15)').text();
+        var endUserContact1 = $(this).find('td:eq(16)').text();
         var endUserLoc = $(this).find('td:eq(17)').text();
-        var endUserEmail = $(this).find('td:eq(18)').text();
+        var endUserEmail1 = $(this).find('td:eq(18)').text();
         var customerRequirements = $(this).find('td:eq(19)').text();
         var participantsPosition = $(this).find('td:eq(21)').text();
         var activityDone = $(this).find('td:eq(22)').text();
@@ -431,6 +581,12 @@ $(document).ready(function () {
         }
    }
 });
+
+function reinitializeModal(modalSelector, modalHtml) {
+    var modalElement = $(modalSelector);
+    modalElement.modal('dispose');
+    modalElement.html(modalHtml);
+}
 
     $('#project-table td').on('click', function () {
 
@@ -494,7 +650,7 @@ $(document).ready(function () {
             newproj_opportunitybtn.hide();
         }
 
-        if (projcatdropdown === "Maintain Projects" || projcatdropdown === "Ongoing Projects" || projcatdropdown === "Project Progress Report") {
+        if (projcatdropdown === "Maintain Projects" || projcatdropdown === "Ongoing Projects") {
             if ($("#engineerDropdownContainer").length > 0) {
                 tempStorage.append(engineerDropdownContainer);  // Move to temp storage
             }
@@ -611,7 +767,7 @@ $(document).ready(function () {
             document.getElementById('startDate').value = startDate;
             document.getElementById('endDate').value = endDate;
             document.getElementById('projectcategorydropdown').value = projectCategory;
-            if (projectCategory !== 'Maintain Projects' && projectCategory !== 'Ongoing Projects' && projectCategory !== 'Project Progress Report') {
+            if (projectCategory !== 'Maintain Projects' && projectCategory !== 'Ongoing Projects') {
                 document.getElementById('engineername').value = engineername;
             }
         }
@@ -1179,7 +1335,7 @@ $(document).ready(function () {
                     }
 
 
-                    $('#project-table').DataTable(
+                     $('#project-table').DataTable(
                         {
                             scrollX: true,
                             data: response,
@@ -1190,7 +1346,6 @@ $(document).ready(function () {
                             console.log('AR ID:', row.ar_id);
                             console.log('Reference:', row.ar_refNo);
                         });
-
 
                 },
                 error: function (xhr, status, error) {

@@ -185,13 +185,13 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="reseller_contact_info" class="form-label">Resellers Contact #:</label>
-                                <input type="text" class="form-control" id="reseller_contact_info" value=""
+                                <input type="number" class="form-control" id="reseller_contact_info" value=""
                                     required>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="reseller_phone_email" class="form-label">Resellers Email:</label>
-                                <input type="text" class="form-control" id="reseller_phone_email" value=""
+                                <input type="email" class="form-control" id="reseller_phone_email" value=""
                                     required>
                             </div>
 
@@ -203,13 +203,13 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                                 <label for="end_user_contact" class="form-label">End User Contact #:</label>
-                                <input type="text" class="form-control" id="end_user_contact" placeholder=""
+                                <input type="number" class="form-control" id="end_user_contact" placeholder=""
                                     value="" required>
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                                 <label for="end_user_email" class="form-label">End User Email:</label>
-                                <input type="text" class="form-control" id="end_user_email" placeholder=""
+                                <input type="email" class="form-control" id="end_user_email" placeholder=""
                                     value="" required>
                             </div>
 
