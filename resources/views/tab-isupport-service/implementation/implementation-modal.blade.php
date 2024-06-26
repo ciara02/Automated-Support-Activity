@@ -38,6 +38,7 @@
                                         required>
                                         <option disabled selected value="">--Select Project Code--</option>
                                     </select>
+                                    <input type="hidden" name="projectsignoff_id" id="projectsignoff_id">
                                 </div>
 
                                 <div class="col-md-4 d-flex flex-column gap-2 mb-2">
@@ -427,11 +428,13 @@
                             <label for="attachments">Attachments</label>
                             <div class="row">
                                 <div class="col-md-6">
-                                    <input type="file" name="attachments[]" class="form-control" id="attachments" multiple />
+                                    <input type="file" name="attachments[]" class="form-control" id="attachments"
+                                        multiple />
                                 </div>
                                 <div class="col-md-6">
-                                    <button type="button"  id="UploadFile" class="btn btn-info">Import</button> 
-                                    <span id="spinner" class="spinner-border spinner-border-sm text-dark" style="display:none;"></span>
+                                    <button type="button" id="UploadFile" class="btn btn-info">Import</button>
+                                    <span id="spinner" class="spinner-border spinner-border-sm text-dark"
+                                        style="display:none;"></span>
                                 </div>
                             </div>
                         </div>
@@ -460,9 +463,12 @@
                     <!-- Approvers -->
                 </div>
             </div>
+
             <div class="modal-footer">
-                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
-                <button type="submit" id="ProjectSave" class="btn btn-success">Save</button>
+                <div class="col text-center">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" id="ProjectSave" class="btn btn-success">Save</button>
+                </div>
             </div>
 
         </div>

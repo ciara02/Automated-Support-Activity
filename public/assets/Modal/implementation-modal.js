@@ -1,5 +1,5 @@
 function hidebutton() {
-    $("#edit_button, #proj_completedBtn").hide();
+    $("#proj_completedBtn").hide();
 }
 
 function hideSaveBackbutton() {
@@ -33,17 +33,28 @@ $(document).ready(function () {
         console.log(status);
 
         if (status == "For Approval") {
-            $("#proj_signOffBtn").hide();
+            $("#proj_signOffBtn").show();
+            $("#edit_button").show();
             $("#mandayrefCard").hide();
             hideSaveBackbutton();
+            // edit_button
         } else if (status == "Approved") {
             $("#mandayrefCard").hide();
+            $("#edit_button").show();
             $("#proj_signOffBtn").show();
             hidebutton();
             hideSaveBackbutton();
         }
         else if (status == "Disapproved") {
-            $("#proj_signOffBtn").hide();
+            $("#proj_signOffBtn").show();
+            $("#edit_button").show();
+            $("#mandayrefCard").hide();
+            hidebutton();
+            hideSaveBackbutton();
+        }
+        else if (status == "Draft") {
+            $("#proj_signOffBtn").show();
+            $("#edit_button").show();
             $("#mandayrefCard").hide();
             hidebutton();
             hideSaveBackbutton();
@@ -259,7 +270,7 @@ $(document).ready(function () {
 
         var eu_loc = $(this).data('euloc');
         $("#endUserLocation").val(eu_loc);
-        console.log(endUserLocation);
+        // console.log(endUserLocation);
 
         ////////////////////attachments/////////
         $("#implementAttachment").empty();
@@ -380,10 +391,10 @@ $(document).ready(function () {
 
     });
     $('#edit_button').click(function () {
-        console.log('Edit button clicked!');
         enableform();
         hidebutton();
         showSaveBackbutton();
+        $("#edit_button").hide();
         $("#mandayrefCard").show();
         $("#proj_signOffBtn").hide();
         $("#report_text").hide();
@@ -1118,10 +1129,10 @@ $(document).ready(function () {
             var hours = ('0' + now.getHours()).slice(-2); // Add leading zero
             var minutes = ('0' + now.getMinutes()).slice(-2); // Add leading zero
             var seconds = ('0' + now.getSeconds()).slice(-2); // Add leading zero
-    
+
             return year + '-' + month + '-' + day + ' ' + hours + ':' + minutes + ':' + seconds;
         }
-    
+
 
         $("#loading-overlay").show();
 
@@ -1329,6 +1340,29 @@ document.addEventListener('DOMContentLoaded', function () {
     statusElement.innerHTML = `<div class='${alertClass}'>${statusWord}</div>`;
 });
 
+
+// Check if the Sign off is already Approved or Disapproved
+
+// document.addEventListener('DOMContentLoaded', function () {
+//     var status = $('#projstatus .status').text().trim();
+//     console.log(status);
+//     if ((status == "APPROVED") || (status == "DISAPPROVED")) {
+//         $("#confirmBtn").hide();
+//         $("#editBtn").hide();
+//     }
+// });
+
+document.addEventListener('DOMContentLoaded', function() {
+    var statusElement = document.getElementById('projstatus');
+    var statusValue = statusElement.innerText || statusElement.textContent;
+    console.log('Status Try:', statusValue);
+
+    if ((statusValue == "APPROVED") || (statusValue == "DISAPPROVED")) {
+                $("#confirmBtn").hide();
+                $("#editBtn").hide();
+            }
+});
+
 // Approvers Status
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -1381,11 +1415,11 @@ $(document).ready(function () {
 
     $("#cancelBtn").hide();
     $("#saveEditBtn").hide();
-    $("#confirmBtn").show();
-    $("#editBtn").show();
+    // $("#confirmBtn").show();
+    // $("#editBtn").show();
 
     $("#editBtn").off("click").on("click", function () {
-        // $("input, textarea, button").removeAttr("disabled");
+
         $("#txtDeliverables").removeAttr("disabled");
         $("#divApprovers input").removeAttr("disabled");
         $("#divApprovers button").removeAttr("disabled");
@@ -1409,4 +1443,41 @@ $(document).ready(function () {
     });
 });
 
+$(document).ready(function () {
 
+    var table = $('#implementation-datatable').DataTable();
+    var selectedData = null;
+
+    // Store the data when a row is clicked
+    $('#implementation-datatable tbody').on('click', 'tr', function () {
+        selectedData = table.row(this).data();
+
+    });
+
+    $("#proj_signOffBtn").off("click").on("click", function () {
+
+        if (selectedData) {
+            var projectListId = selectedData[23];
+
+            $('#projectsignoff_id').val(projectListId);
+
+            var projectId = $('#projectsignoff_id').val();
+            console.log('Project Id: ' + projectId);
+
+            // Define the URL you want to redirect to
+            var routeUrl = '/EmailTemplate/Act-Report-Email-Forward/ProjectSign-Off-View';
+
+            // Construct the URL with query parameter
+            var redirectUrl = routeUrl + '?Projectlist_id=' + projectId;
+
+            // Open the URL in a new tab
+            window.open(redirectUrl, '_blank');
+
+        } else {
+            alert('Please select a row from the table first.');
+        }
+
+
+
+    });
+});

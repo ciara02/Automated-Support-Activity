@@ -36,6 +36,8 @@ $(document).ready(function() {
 });
 
 
+
+
 $(document).ready(function() {
     // Function to reload the page with preserved search value
     function reloadPage(searchValue) {
