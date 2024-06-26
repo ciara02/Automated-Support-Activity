@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\DB;
 class crud_model extends Model
 {
     protected $table = 'tbl_activityReport';
-   
+
+    ////////////////////////// Activity Report Datatable Show Data /////////////////////////////////
     public static function ActivityReportFirst100()
 {
     return self::query()

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class tbl_project_list extends Model
 {
@@ -98,4 +99,86 @@ class tbl_project_list extends Model
     public function proj_attachments(){
         return $this->hasMany(tbl_proj_attachment::class, 'proj_id', 'id');
     }
+
+   ////////////////////////// Isupport Implementation and Maintenance Agreement Datatable Show Data /////////////////////////////////
+
+    public function fetchImplementationProjects($projTypeId)
+    {
+        return Cache::remember("implementation_projects_{$projTypeId}", 60, function () use ($projTypeId) {
+        return $this->with('businessUnit', 'financial_status', 'project_signoff', 'doer_engineers', 'project_type', 'getTeamMember', 'cashAdvance', 'proj_attachments')
+            ->select(
+                'proj_code',
+                'proj_name',
+                'created_date',
+                'created_by',
+                'business_unit_id',
+                'product_line',
+                'service_category',
+                'original_receipt',
+                'inv',
+                'mbs',
+                'po_number',
+                'so_number',
+                'ft_number',
+                'proj_startDate',
+                'proj_endDate',
+                'proj_amount',
+                'status',
+                'reseller',
+                'endUser',
+                'manday',
+                'id',
+                'special_instruction',
+                'proj_type_id',
+                'PM',
+                'manday_cost',
+                'project_net',
+                'rs_contact',
+                'rs_email',
+                'eu_contact',
+                'eu_email',
+                'eu_location',
+            )
+            ->where('proj_type_id', $projTypeId)
+            ->orderBy('status', 'asc')
+            ->orderBy('proj_name', 'asc')
+            ->get()
+            ->map(function ($project) {
+                $status = optional($project->project_signoff)->status ?? null;
+                $project->signoff = $this->convertStatusToWord($status);
+
+                // Inserting the new query here
+                $doerEngineers = $project->doer_engineers ?? collect([]);
+                $project->stored_values = $doerEngineers->map(function ($engineer) {
+                    return [
+                        'engName' => $engineer->eng_name,
+                    ];
+                });
+
+                return $project;
+            });
+        });
+    }
+
+
+    private function convertStatusToWord($status)
+    {
+        switch ($status) {
+            case 1:
+                return 'Draft';
+            case 2:
+                return 'For Approval';
+            case 3:
+                return 'Approved';
+            case 4:
+                return 'Disapproved';
+            default:
+                return '';
+        }
+    }
+
+
+
+
+
 }
