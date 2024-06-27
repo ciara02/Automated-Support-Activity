@@ -330,14 +330,21 @@ class ReportController extends Controller
             }
         } elseif ($projectCategory == 'Project Progress Report') {
             $DigiknowEngr = tbl_activityReport::leftjoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
+                ->leftjoin('tbl_project_type_list', 'tbl_project_list.proj_type_id', '=', 'tbl_project_type_list.id')
+                ->leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
                 ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
                 ->leftjoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
                 ->leftjoin('tbl_time_list as reported_time', 'tbl_activityReport.ar_timeReported', '=', 'reported_time.key_id')
                 ->leftjoin('tbl_time_list as exited_time', 'tbl_activityReport.ar_timeExited', '=', 'exited_time.key_id')
+                ->leftjoin('tbl_time_list as expected_time', 'tbl_activityReport.ar_timeExpected', '=', 'expected_time.key_id')
                 ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
                 ->leftjoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
+                ->leftJoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
+                ->leftJoin('tbl_prodEngineers', 'tbl_activityReport.ar_id', '=', 'tbl_prodEngineers.prodEngr_ar_id')
+                ->leftJoin('tbl_copyTo', 'tbl_activityReport.ar_id', '=', 'tbl_copyTo.copy_ar_id')
                 ->select(
                     'proj_name',
+                    'name',
                     'ar_activityDate',
                     'ar_status',
                     'ar_project',
@@ -345,14 +352,59 @@ class ReportController extends Controller
                     'ar_activity',
                     'reported_time.key_time as reported_key_time',
                     'exited_time.key_time as exited_key_time',
+                    'expected_time.key_time as expected_key_time',
                     'report_name',
                     'type_name',
                     'ar_productLine',
                     'ar_resellers',
-                    'ar_endUser',
+                    'ar_resellers_contact',
+                    'ar_resellers_phoneEmail',
+                    'ar_endUser_contact',
+                    'ar_endUser_phoneEmail',
+                    'ar_endUser_loc',
                     'ar_venue',
                     'ar_refNo',
-                    'ProductLine'
+                    'ProductLine',
+                    'ar_requester',
+                    'ar_date_filed',
+                    'ar_date_needed',
+                    'program_name',
+                    'prodEngr_name',
+                    'copy_name',
+                    'ar_instruction',
+                    'engr_name',
+                    'ar_title',
+                    'ar_examName',
+                    'ar_takeStatus',
+                    'ar_score',
+                    'ar_examType',
+                    'ar_incDetails',
+                    'ar_incAmount',
+                    'ar_incStatus',
+                    'ar_topic',
+                    'ar_POCproductModel',
+                    'ar_POCassetOrCode',
+                    'ar_POCdateStart',
+                    'ar_POCdateEnd',
+                    'ar_recipientBPs',
+                    'ar_recipientEUs',
+                    'ar_projName',
+                    'ar_compPercent',
+                    'ar_perfectAtt',
+                    'ar_memoIssued',
+                    'ar_memoDetails',
+                    'ar_feedbackEngr',
+                    'ar_rating',
+                    'ar_dateStart',
+                    'ar_dateEnd',
+                    'ar_prodLearned',
+                    'ar_attendeesBPs',
+                    'ar_attendeesEUs',
+                    'ar_attendeesMSI',
+                    'ar_trainingName',
+                    'ar_location',
+                    'ar_speakers'
+
                 )
                 ->orderBy('ar_project', 'ASC')
                 ->orderByRaw('YEAR(ar_activityDate) DESC')
@@ -550,9 +602,9 @@ class ReportController extends Controller
         } elseif ($projectCategory == 'Compiled Reports') {
             $DigiknowEngr = tbl_activityReport::leftjoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
                 ->leftjoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
-                ->leftjoin('tbl_time_list as te', 'tbl_activityReport.ar_timeExpected', '=', 'te.key_id')
-                ->leftjoin('tbl_time_list as tr', 'tbl_activityReport.ar_timeReported', '=', 'tr.key_id')
-                ->leftjoin('tbl_time_list as t_exited', 'tbl_activityReport.ar_timeExited', '=', 't_exited.key_id')
+                ->leftjoin('tbl_time_list as reported_time', 'tbl_activityReport.ar_timeReported', '=', 'reported_time.key_id')
+                ->leftjoin('tbl_time_list as exited_time', 'tbl_activityReport.ar_timeExited', '=', 'exited_time.key_id')
+                ->leftjoin('tbl_time_list as expected_time', 'tbl_activityReport.ar_timeExpected', '=', 'expected_time.key_id')
                 ->leftjoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
                 ->leftjoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
                 ->leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
@@ -568,9 +620,9 @@ class ReportController extends Controller
                     'proj_name',
                     'ar_refNo',
                     'engr_name',
-                    'te.key_time as time_expected',
-                    'tr.key_time as time_reported',
-                    't_exited.key_time as time_exited',
+                    'reported_time.key_time as reported_key_time',
+                    'exited_time.key_time as exited_key_time',
+                    'expected_time.key_time as expected_key_time',
                     'report_name',
                     'ar_activity',
                     'program_name',

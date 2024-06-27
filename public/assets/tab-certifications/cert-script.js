@@ -11,22 +11,30 @@ $(document).ready(function () {
                 title: function () {
                     var currentDate = new Date();
                     var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                    return 'ASA Activity Completion Report - ' + formattedDate;
+                    return 'ASA Certification Report - ' + formattedDate;
                 },
                 customize: function (win) {
                     // Add styles to the print view
-                    $(win.document.head).append('<style>head.dt-print-view h1 { text-align: center; margin: 1em; }</style>');
-                    $(win.document.head).append('<style>table.dataTable th, table.dataTable td { word-wrap: break-word; white-space: normal; }</style>');
+                    $(win.document.head).append('<style>head.dt-print-view h1 { text-align: center; padding: 2px; }</style>');
+                    // $(win.document.head).append('<style>table.dataTable th, table.dataTable td { word-wrap: break-word; }</style>');
 
                     // Remove DataTables default heading
                     $(win.document.head).append('<style>.dt-print-view h1 { display: none; }</style>');
+
+                    for (let i = 1; i <= 13; i++) {
+                        let width = 100 / 13; // Divide the width equally
+                        $(win.document.body).append(`<style>table.dataTable th:nth-child(${i}), table.dataTable td:nth-child(${i}) { width: ${width}%; }</style>`);
+                    }
 
                     // Use an absolute path for the logo
                     var imgSrc = "/assets/img/official-logo.png"; // Ensure the path is absolute
                     console.log('Image path:', imgSrc);  // Debugging: Log the image path to console
 
-                    // Image styling for fade effect and centering vertically and horizontally
-                    var imgStyle = 'position:fixed; top:50%; left:50%; transform: translate(-50%, -50%); max-width: 50%; max-height: 50%; opacity:0.2;';
+                     // Image styling for fade effect and centering vertically and horizontally
+                     var imgStyle = 'position:fixed; top:50%; left:50%; transform: translate(-50%, -50%); max-width: 50%; max-height: 50%; opacity:0.2;';
+                                    
+                     // Prepend the image as a background to the body
+                     $(win.document.body).prepend('<img src="' + imgSrc + '" style="' + imgStyle + '" />');
                     
                     // Create an image element and set its source
                     var img = new Image();
@@ -47,11 +55,14 @@ $(document).ready(function () {
                     var rowCount = $('#certificationTable').DataTable().rows().count();
                     
                     // Append total row count to every page
-                    $(win.document.body).prepend('<div id="row-count" style="position: fixed; top: 0px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
-                    
+                    $(win.document.body).prepend('<div id="row-count" style="position: absolute; top: 10px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
+
+                    var printTitle = '<div style="font-size: 20px; text-align: center;">CERTIFICATIONS REPORT</div>';
+                    $(win.document.body).prepend(printTitle);
+
                     // Apply styles to the table
                     $(win.document.body)
-                        .css('font-size', '10pt')
+                        .css('font-size', '9pt')
                         .find('table')
                         .addClass('compact')
                         .css({'font-size': 'inherit', 'z-index': '1'}); // Adjusting z-index of the table
@@ -60,7 +71,10 @@ $(document).ready(function () {
                     $(win.document.body)
                         .find('table')
                         .find('th, td')
-                        .css('word-wrap', 'break-word');
+                        .css({
+                            'word-wrap': 'break-word',
+                            'white-space': 'normal'
+                        });
                 }
             },
             {

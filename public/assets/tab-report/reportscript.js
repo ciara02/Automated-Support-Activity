@@ -47,16 +47,52 @@ $(document).ready(function () {
                 var engrName = rowData.engr_name;
                 var receipentBP = rowData.ar_recipientBPs;
                 var recipientEU = rowData.ar_recipientEUs;
+                var timeExpected = rowData.expected_key_time;
+                var timeExited = rowData.exited_key_time;
+                var timeReported = rowData.expected_key_time;
+                var projectName = rowData.proj_name;
+                var projType = rowData.name;
+                var title = rowData.ar_title;
+                var examName = rowData.ar_examName;
+                var takeStatus = rowData.ar_takeStatus;
+                var score = rowData.ar_score;
+                var examType = rowData.ar_examType;
+                var incDetails = rowData.ar_incDetails;
+                var incAmount = rowData.ar_incAmount;
+                var incStatus = rowData.ar_incStatus;
+                var topicName = rowData.ar_topic;
+                var stra_dateStart = rowData.ar_dateStart;
+                var stra_dateEnd = rowData.ar_dateEnd;
+                var techProdLearned = rowData.ar_prodLearned;
+                var engrFeedback = rowData.ar_feedbackEngr;
+                var engrRating = rowData.ar_rating;
+                var techProdLearned = rowData.ar_prodLearned;
+                var memoIssued = rowData.ar_memoIssued;
+                var memoDetails = rowData.ar_memoDetails;
+                var prodModel = rowData.ar_POCproductModel;
+                var assetCode = rowData.ar_POCassetOrCode;
+                var poc_dateStart = rowData.ar_POCdateStart;
+                var poc_dateEnd = rowData.ar_POCdateEnd;
+                var trainingName = rowData.ar_trainingName;
+                var location = rowData.ar_location;
+                var speaker = rowData.ar_speakers;
+                var perfectAttendance = rowData.ar_perfectAtt;
+                var MSIProjName = rowData.ar_projName;
+                var compliancePercentage = rowData.ar_compPercent;
+                var attendeesBP = rowData.ar_attendeesBPs;
+                var attendeesEUs = rowData.ar_attendeesEUs;
+                var attendeesMSI = rowData.ar_attendeesMSI;
 
                
     
-                $('#project .proj_name').text();
-                $('#project_type .proj_type').text();
+                $('#project .proj_name').text(projectName);
+                $('#project_type .proj_type').text(projType);
                 $('#report_status .status').text(statusName);
                 $('#report_category .report').text(reportName);
                 $('#reference_no .reference_no').text(referenceNo);
                 $('#reportDropdown1').val(reportName);
                 $('#statusDropdown1').val(statusName);
+                $('#projtype_button1').val(projType);
                 $('#Activity_details').val(activityName);
                 $('#act_date').val(activityDate);
                 $('#act_details_requester').val(requester);
@@ -74,7 +110,46 @@ $(document).ready(function () {
                 $('#end_user_contact').val(endUserContact);
                 $('#end_user_email').val(endUserEmail);
                 $('#end_user_loc').val(endUserLocation);
+                $('#modal_title').val(title);
+                $('#modal_examCode').val(examName);
+                $('#modal_takeStatusDropdown').val(takeStatus);
+                $('#modal_scoreDropdown').val(score);
+                $('#modal_examTypeDropdown').val(examType);
+                $('#modal_incentiveStatusDropdown').val(incDetails);
+                $('#modal_incentiveDetailsDropdown').val(incAmount);
+                $('#modal_amount').val(incStatus);
+                $('#modal_techprodLearned').val(techProdLearned);
+                $('#stra_topicName').val(topicName);
+                $('#stra_dateStart').val(stra_dateStart);
+                $('#stra_dateEnd').val(stra_dateEnd);
+                $('#modal_engrFeedbackInput').val(engrFeedback);
+                $('#modal_other_rating').val(engrRating);
+                $('#modal_topicName').val(topicName);
+                $('#modal_dateStart').val(stra_dateStart);
+                $('#modal_dateEnd').val(stra_dateEnd);
+                $('#modal_memoIssued').val(memoIssued);
+                $('#modal_memoDetails').val(memoDetails);
+                $('#modal_prodModel').val(prodModel);
+                $('#modal_assetCode').val(assetCode);
+                $('#modal_poc_dateStart').val(poc_dateStart);
+                $('#modal_poc_dateEnd').val(poc_dateEnd);
+                $('#modal_trainingName').val(trainingName);
+                $('#modal_location').val(location);
+                $('#modal_speaker').val(speaker);
+                $('#modalperfectAttendance').val(perfectAttendance);
+                $('#modal_MSIProjName').val(MSIProjName);
+                $('#modal_CompliancePercentage').val(compliancePercentage);
 
+//////////////////////////////////////////////////---PROJECT TYPE DROPDOWN--///////////////////////////////////////////////////////////////////////
+                var projectNameDropdown = $('#myDropdown1');
+                // Remove existing options (if any)
+                projectNameDropdown.empty();
+                // Add the new engineer option
+                projectNameDropdown.append(new Option(projectName, projectName, true, true));
+                // Trigger change event to update Select2 dropdown
+                projectNameDropdown.trigger('change');
+                $('#myDropdown1').val(projectName);
+//////////////////////////////////////////////////---ACTIVITY TYPE DROPDOWN SELECT--//////////////////////////////////////////////////////
                 var activityTypeDropdown = $('#Activity_Type');
                 // Remove existing options (if any)
                 activityTypeDropdown.empty();
@@ -84,6 +159,7 @@ $(document).ready(function () {
                 activityTypeDropdown.trigger('change');
                 $('#Activity_Type').val(activityType);
 
+//////////////////////////////////////////////////---PROGRAM DROPDOWN SELECT--//////////////////////////////////////////////////////
                 var programDropdown = $('#program');
                 // Remove existing options (if any)
                 programDropdown.empty();
@@ -93,6 +169,7 @@ $(document).ready(function () {
                 programDropdown.trigger('change');
                 $('#program').val(programName);
                 
+//////////////////////////////////////////////////---PRODUCTLINE DROPDOWN SELECT--//////////////////////////////////////////////////////
                 var prodLineDropdown = $('#product_line');
                 // Remove existing options (if any)
                 prodLineDropdown.empty();
@@ -107,6 +184,55 @@ $(document).ready(function () {
                 $('#product_line').val(prodLineValues);
                 }
 
+//////////////////////////////////////////////////---TIME DROPDOWN SELECT--//////////////////////////////////////////////////////
+                var timeExpectedDropdown = $('#time_expected1');
+                // Remove existing options (if any)
+                timeExpectedDropdown.empty();
+                if (timeExpected == null || timeExpected === '') {
+                    // Append "N/A" option
+                    timeExpectedDropdown.append(new Option("N/A", "", true, true));
+                } else {
+                    // Append the actual timeExited value
+                    timeExpectedDropdown.append(new Option(timeExpected, timeExpected, true, true));
+                }
+                // Trigger change event to update Select2 dropdown
+                timeExpectedDropdown.trigger('change');
+                $('#time_expected1').val(timeExpected);
+
+
+                var timeReportedDropdown = $('#time_reported1');
+                // Remove existing options (if any)
+                timeReportedDropdown.empty();               
+                // Check if timeExited is null or empty
+                if (timeReported == null || timeReported === '') {
+                    // Append "N/A" option
+                    timeReportedDropdown.append(new Option("N/A", "", true, true));
+                } else {
+                    // Append the actual timeExited value
+                    timeReportedDropdown.append(new Option(timeReported, timeReported, true, true));
+                }
+                timeReportedDropdown.trigger('change');
+                $('#time_reported1').val(timeReported);
+
+
+                var timeExitedDropdown = $('#time_exited1');
+                // Remove existing options (if any)
+                timeExitedDropdown.empty();            
+                // Check if timeExited is null or empty
+                if (timeExited == null || timeExited === '') {
+                    // Append "N/A" option
+                    timeExitedDropdown.append(new Option("N/A", "", true, true));
+                } else {
+                    // Append the actual timeExited value
+                    timeExitedDropdown.append(new Option(timeExited, timeExited, true, true));
+                }
+                // Trigger change event to update Select2 dropdown
+                timeExitedDropdown.trigger('change');
+                $('#time_exited1').val(timeExited);
+                
+
+               
+//////////////////////////////////////////////////---ENGR DROPDOWN SELECT--//////////////////////////////////////////////////////
                 var engrNameDropdown = $('#engineers_modal_two');
                 // Remove existing options (if any)
                 engrNameDropdown.empty();
@@ -126,7 +252,7 @@ $(document).ready(function () {
                     $('#engineers_modal_two').val(engrNameValues);
                 }
                
-
+//////////////////////////////////////////////////---PROD ENGR DROPDOWN SELECT--//////////////////////////////////////////////////////
                 var prodEngrDropdown = $('#engineers_modal');
                 // Remove existing options (if any)
                 prodEngrDropdown.empty();
@@ -146,7 +272,7 @@ $(document).ready(function () {
                     $('#engineers_modal').val(prodEngrNameValues);
                 }
 
-
+//////////////////////////////////////////////////---COPY TO DROPDOWN SELECT--//////////////////////////////////////////////////////
                 var copyToDropdown = $('#Copy_to');
                 // Remove existing options (if any)
                 copyToDropdown.empty();
@@ -161,6 +287,7 @@ $(document).ready(function () {
                 $('#Copy_to').val(copyToValues);
                 }       
 
+//////////////////////////////////////////////////---RECEIPENT / ATTENDEES CHECKBOX--//////////////////////////////////////////////////////
                 if (receipentBP === '1') {
                     $('#modal_bpDigiCheckbox').prop('checked', true);
                 } else {
@@ -172,7 +299,23 @@ $(document).ready(function () {
                     $('#modal_euDigiCheckbox').prop('checked', false);
                 }
 
-                //attachments
+                if (attendeesBP === '1') {
+                    $('#bpCheckbox').prop('checked', true);
+                } else {
+                    $('#bpCheckbox').prop('checked', false);
+                }
+                if (attendeesEUs === '1') {
+                    $('#euCheckbox').prop('checked', true);
+                } else{
+                    $('#euCheckbox').prop('checked', false);
+                }
+                if (attendeesMSI === '1') {
+                    $('#MSICheckbox').prop('checked', true);
+                } else{
+                    $('#MSICheckbox').prop('checked', false);
+                }
+
+/////////////////////////////////////////////////////////////--ATTACHMENT FETCH--////////////////////////////////////////////////////////////////////////
                 
         $(document).ready(function () {
             let removedFilesHTML = []; // Array to store removed file HTML
@@ -506,6 +649,7 @@ $(document).ready(function () {
         
             return iconPath;
         }
+/////////////////////////////////////////////////////////////--END OF ATTACHMENT FETCH--////////////////////////////////////////////////////////////////////////
 
                 $('#exampleModal').modal('show');
 
@@ -1270,9 +1414,9 @@ $(document).ready(function () {
                             { title: "Reference #", data: "ar_refNo" },
                             { title: "Engineer Name", data: "engr_name" },
 
-                            { title: "Time Expected", data: "time_expected" },
-                            { title: "Time Reported", data: "time_reported" },
-                            { title: "Time Exited", data: "time_exited" },
+                            { title: "Time Expected", data: "expected_key_time" },
+                            { title: "Time Reported", data: "reported_key_time" },
+                            { title: "Time Exited", data: "exited_key_time" },
                             { title: "Category", data: "report_name" },
                             { title: "Activity Details", data: "ar_activity" },
                             { title: "Program", data: "program_name" },
