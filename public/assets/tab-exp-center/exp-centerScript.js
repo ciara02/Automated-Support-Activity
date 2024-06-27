@@ -1,3 +1,101 @@
+
+// $(document).ready(function () {
+//     $('#expCenterTable').DataTable({
+//         dom: 'Bfrtip',
+//         buttons: [
+//             {
+//                 extend: 'print',
+//                 text: '<i class="bi bi-printer"></i> Print',
+//                 className: 'buttons-print btn btn-success',
+//                 title: function () {
+//                     var currentDate = new Date();
+//                     var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+//                     return 'ASA Experience Center - ' + formattedDate;
+//                 },
+//                 customize: function (win) {
+//                     $(win.document.body).css('font-size', '10pt')
+//                         .css('margin', '0')
+//                         .css('padding', '0')
+//                         .css('width', '100%');
+
+//                     $(win.document.body).find('table')
+//                         .addClass('compact')
+//                         .css('font-size', 'inherit')
+//                         .css('width', '100%')
+//                         .css('table-layout', 'fixed');
+
+//                     $(win.document.body).find('table').find('th, td')
+//                         .css('word-wrap', 'break-word');
+
+//                     // Set the page size and orientation
+//                     var css = '@page { size: A4 landscape; margin: 1cm; }';
+//                     var head = win.document.head || win.document.getElementsByTagName('head')[0];
+//                     var style = win.document.createElement('style');
+//                     style.type = 'text/css';
+//                     style.media = 'print';
+//                     if (style.styleSheet) {
+//                         style.styleSheet.cssText = css;
+//                     } else {
+//                         style.appendChild(win.document.createTextNode(css));
+//                     }
+//                     head.appendChild(style);
+//                 }
+//             },
+//             {
+//                 text: '<i class="bi bi-file-earmark-excel"></i> Excel',
+//                 className: 'buttons-excel btn btn-primary',
+//                 action: function (e, dt, button, config) {
+//                     var currentDate = new Date();
+//                     var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+//                     var workbook = new ExcelJS.Workbook();
+//                     var worksheet = workbook.addWorksheet('ASA Experience Center - ' + formattedDate);
+
+//                     worksheet.columns = dt.columns().header().toArray().map((header, i) => ({
+//                         header: $(header).text(),
+//                         key: i.toString(),
+//                         width: 25, // Adjust the width as needed
+//                     }));
+
+//                     dt.rows({ search: 'applied' }).every(function (rowIdx) {
+//                         var row = dt.row(rowIdx).data();
+//                         worksheet.addRow(row);
+//                     });
+
+//                     worksheet.pageSetup.paperSize = 9; // A4
+//                     worksheet.pageSetup.orientation = 'landscape';
+//                     worksheet.pageSetup.fitToPage = true;
+//                     worksheet.pageSetup.fitToWidth = 1;
+//                     worksheet.pageSetup.fitToHeight = 0;
+
+//                     workbook.xlsx.writeBuffer().then(function (buffer) {
+//                         saveAs(new Blob([buffer], { type: 'application/octet-stream' }), 'ASA Experience Center - ' + formattedDate + '.xlsx');
+//                     });
+//                 }
+//             }
+//         ],
+//         initComplete: function() {
+//             // Move buttons to the container
+//             $('#printButtonContainer').html($('.dt-buttons'));
+
+//             // Adjust buttons style and size to match Bootstrap's success and primary buttons
+//             $('.buttons-print, .buttons-excel').each(function() {
+//                 $(this).removeClass('dt-button')
+//                        .addClass('btn')
+//                        .css({
+//                            'padding': '0.375rem 0.75rem',
+//                            'font-size': '1rem',
+//                            'border-radius': '.25rem'
+//                        });
+//             });
+//         },
+//         responsive: true,
+//         deferRender: true,
+//         scrollX: true,
+//         scrollCollapse: true,
+//         fixedColumns: true,
+//     });
+// });
+
 $(document).ready(function () {
     $('#expCenterTable').DataTable({
         dom: 'Bfrtip',
@@ -9,9 +107,47 @@ $(document).ready(function () {
                 title: function () {
                     var currentDate = new Date();
                     var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                    return 'ASA Experience Center - ' + formattedDate;
+                    return 'Experience Center Report  - ' + formattedDate;
                 },
-                // customize function for print options
+                customize: function (win) {
+                    // Set A4 paper size
+                    $(win.document.head).append('<style>@page { size: A4 landscape; margin: 20mm; }</style>');
+                    // Add styles to the print view
+                    $(win.document.head).append('<style>head.dt-print-view h1 { text-align: center; margin: 1em; }</style>');
+                    $(win.document.head).append('<style>table.dataTable th, table.dataTable td { word-wrap: break-word; white-space: normal; }</style>');
+                    
+                    // Remove DataTables default heading
+                    $(win.document.head).append('<style>.dt-print-view h1 { display: none; }</style>');
+                    
+                    // Add logo to the top of the document
+                    var imgSrc = "assets/img/official-logo.png";
+                    console.log('Image path:', imgSrc);  // Debugging: Log the image path to console
+                    
+                    // Image styling for fade effect and centering vertically and horizontally
+                    var imgStyle = 'position:fixed; top:50%; left:50%; transform: translate(-50%, -50%); max-width: 50%; max-height: 50%; opacity:0.2;';
+                    
+                    // Prepend the image as a background to the body
+                    $(win.document.body).prepend('<img src="' + imgSrc + '" style="' + imgStyle + '" />');
+                    
+                    // Get the total row count
+                    var rowCount = $('#expCenterTable').DataTable().rows().count();
+                    
+                    // Append total row count to every page
+                    $(win.document.body).prepend('<div id="row-count" style="position: fixed; top: 0px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
+                    
+                    // Apply styles to the table
+                    $(win.document.body)
+                        .css('font-size', '10pt')
+                        .find('table')
+                        .addClass('compact')
+                        .css({'font-size': 'inherit', 'z-index': '1'}); // Adjusting z-index of the table
+                    
+                    // Apply word-wrap to each column
+                    $(win.document.body)
+                        .find('table')
+                        .find('th, td')
+                        .css('word-wrap', 'break-word');
+                }
             },
             {
                 extend: 'excel',
@@ -20,14 +156,14 @@ $(document).ready(function () {
                 filename: function () {
                     var currentDate = new Date();
                     var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                    return 'ASA Experience Center - ' + formattedDate;
+                    return 'Experience Center Report - ' + formattedDate;
                 }
             }
         ],
         initComplete: function() {
             // Move buttons to the container
             $('#printButtonContainer').html($('.dt-buttons'));
-    
+
             // Adjust buttons style and size to match Bootstrap's success and primary buttons
             $('.buttons-print, .buttons-excel').each(function() {
                 $(this).removeClass('dt-button')
@@ -44,9 +180,10 @@ $(document).ready(function () {
         scrollX: true,
         scrollCollapse: true,
         fixedColumns: true,
-
     });
 });
+
+
 
 
 
