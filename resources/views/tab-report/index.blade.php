@@ -12,6 +12,8 @@
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/tab-report/report.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/Modal/modal.css') }}" rel="stylesheet">
+
     <div class=" p-5">
         <div class="row d-flex flex-row justify-content-center align-items-center mt-3">
 
@@ -236,9 +238,6 @@
             </div>
     
             <div class="row mt-4  cancel justify-content-start d-flex gap-2 mb-3">
-                <a class="btn btn-success" href="#" style="width: fit-content" role="button">CSV</a>
-                <a class="btn btn-success" href="#" style="width: fit-content" role="button">Excel</a>
-                <a class="btn btn-success" href="#" style="width: fit-content" role="button">Print</a>
                 <a class="btn btn-primary" href="#" id="newproj_opportunity" style="width: fit-content"
                     role="button">New Project/Opportunity</a>
             </div>
@@ -337,6 +336,12 @@
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <!-- DataTables Buttons Extension -->
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.print.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.colVis.min.js"></script>
 
     <!-- Include your script.js file -->
 

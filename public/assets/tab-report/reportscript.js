@@ -1685,18 +1685,151 @@ $(document).ready(function () {
                         ];
                     }
 
-
-                     $('#project-table').DataTable(
-                        {
-                            scrollX: true,
-                            data: response,
-                            columns: columns
-                        });
-
-                        response.forEach(function(row) {
-                            console.log('AR ID:', row.ar_id);
-                            console.log('Reference:', row.ar_refNo);
-                        });
+                    if (projectCategory === "Compiled Reports") {
+                        $('#project-table').DataTable(
+                            {
+                                scrollX: true,
+                                data: response,
+                                columns: columns,
+                                dom: 'Bfrtip',
+                                autoWidth: true,
+                                createdRow: function(row, data, dataIndex) {
+                                    // Add the highlight-hover class to each row
+                                    $(row).addClass('highlight-hover');
+                                },
+                                buttons: [
+                                    {
+                                        extend: 'excel',
+                                        text: '<i class="bi bi-file-earmark-excel"></i> Excel',
+                                        className: 'buttons-excel btn btn-success',
+                                        filename: function () {
+                                            var currentDate = new Date();
+                                            var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                                            return 'ASA Compiled Reports - ' + formattedDate;
+                                        }
+                                    }
+                                ],
+                                });
+                    }else{
+                        $('#project-table').DataTable(
+                            {
+                                scrollX: true,
+                                data: response,
+                                columns: columns,
+                                dom: 'Bfrtip',
+                                autoWidth: true,
+                                createdRow: function(row, data, dataIndex) {
+                                    // Add the highlight-hover class to each row
+                                    $(row).addClass('highlight-hover');
+                                },
+                                buttons: [
+                                    {
+                                        extend: 'print',
+                                        text: '<i class="bi bi-printer"></i> Print',
+                                        className: 'buttons-print btn btn-success',
+                                        title: function () {
+                                            var currentDate = new Date();
+                                            var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                                            return 'ASA Report Analysis - ' + formattedDate;
+                                        },
+                                        customize: function (win) {
+                                            // Add styles to the print view
+                                            $(win.document.head).append('<style>head.dt-print-view h1 { text-align: center; padding: 2px; }</style>');
+                                            // $(win.document.head).append('<style>table.dataTable th, table.dataTable td { word-wrap: break-word; }</style>');
+                        
+                                            // Remove DataTables default heading
+                                            $(win.document.head).append('<style>.dt-print-view h1 { display: none; }</style>');
+                        
+                                            // Use an absolute path for the logo
+                                            var imgSrc = "/assets/img/official-logo.png"; // Ensure the path is absolute
+                                            console.log('Image path:', imgSrc);  // Debugging: Log the image path to console
+                        
+                                             // Image styling for fade effect and centering vertically and horizontally
+                                             var imgStyle = 'position:fixed; top:50%; left:50%; transform: translate(-50%, -50%); max-width: 50%; max-height: 50%; opacity:0.2;';
+                                                            
+                                             // Prepend the image as a background to the body
+                                             $(win.document.body).prepend('<img src="' + imgSrc + '" style="' + imgStyle + '" />');
+                                            
+                                            // Create an image element and set its source
+                                            var img = new Image();
+                                            img.src = imgSrc;
+                                            img.style = imgStyle;
+                        
+                                            // Add load event listener to ensure the image is fully loaded
+                                            img.onload = function() {
+                                                console.log('Image loaded successfully');
+                                                $(win.document.body).prepend(img.outerHTML);
+                                            };
+                        
+                                            img.onerror = function() {
+                                                console.error('Failed to load image:', imgSrc);
+                                            };
+                                            
+                                            // Get the total row count
+                                            var rowCount = $('#project-table').DataTable().rows().count();
+                                            
+                                            // Append total row count to every page
+                                            $(win.document.body).prepend('<div id="row-count" style="position: absolute; top: 10px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
+                                            if (projectCategory === "DigiKnow") {
+                                                var printTitle = '<div style="font-size: 20px; text-align: center;">DigiKnow Report</div>';
+                                                $(win.document.body).prepend(printTitle);
+                                            }else if (projectCategory === "DigiKnow Per Engineer") {
+                                                var printTitle = '<div style="font-size: 20px; text-align: center;">DigiKnow Per Engineer Report</div>';
+                                                $(win.document.body).prepend(printTitle);
+                                            }
+                                            else if (projectCategory === "DigiKnow Per Product Line") {
+                                                 var printTitle = '<div style="font-size: 20px; text-align: center;">DigiKnow Per Product Line Report</div>';
+                                                $(win.document.body).prepend(printTitle);
+                                            }
+                                            else if (projectCategory === "Project Progress Report") {
+                                                 var printTitle = '<div style="font-size: 20px; text-align: center;">Project Progress Report</div>';
+                                                $(win.document.body).prepend(printTitle);
+                                            }
+                                            else if (projectCategory === "Solution Center") {
+                                                 var printTitle = '<div style="font-size: 20px; text-align: center;">Solution Center Report</div>';
+                                                $(win.document.body).prepend(printTitle);
+                                            }
+                                            else if (projectCategory === "Solution Center per Product Line") {
+                                                 var printTitle = '<div style="font-size: 20px; text-align: center;">Solution Center per Product Line Report</div>';
+                                                $(win.document.body).prepend(printTitle);
+                                            }
+                                            else if (projectCategory === "sTraCert") {
+                                                var printTitle = '<div style="font-size: 20px; text-align: center;">sTraCert Report</div>';
+                                                $(win.document.body).prepend(printTitle);
+                                            }
+                                           
+                        
+                                            // Apply styles to the table
+                                            $(win.document.body)
+                                                .css('font-size', '10pt')
+                                                .find('table')
+                                                .addClass('compact')
+                                                .css({'font-size': 'inherit', 'z-index': '1'}); // Adjusting z-index of the table
+                                            
+                                            // Apply word-wrap to each column
+                                            $(win.document.body)
+                                                .find('table')
+                                                .find('th, td')
+                                                .css({
+                                                    'word-wrap': 'break-word',
+                                                    'white-space': 'normal'
+                                                });
+                                        }
+                                    },
+                                    {
+                                        extend: 'excel',
+                                        text: '<i class="bi bi-file-earmark-excel"></i> Excel',
+                                        className: 'buttons-excel btn btn-success',
+                                        filename: function () {
+                                            var currentDate = new Date();
+                                            var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                                            return 'ASA Report Analysis - ' + formattedDate;
+                                        }
+                                    }
+                                ],
+                                });
+                    }
+                  
 
                 },
                 error: function (xhr, status, error) {
