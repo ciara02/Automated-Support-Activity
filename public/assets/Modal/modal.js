@@ -48,7 +48,7 @@ $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         const statusValue = $('#statusDropdown1').val();
 
-        console.log(statusValue);
+        // console.log(statusValue);
 
         if (statusValue === 'Completed') {
             $('#completion_acceptance').show();
