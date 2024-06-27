@@ -172,7 +172,10 @@ document.addEventListener('DOMContentLoaded', function () {
                                     var rowCount = $('#datatable1').DataTable().rows().count();
                                     
                                     // Append total row count to every page
-                                    $(win.document.body).prepend('<div id="row-count" style="position: fixed; top: 0px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
+                                    $(win.document.body).prepend('<div id="row-count" style="position: absolute; top: 10px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
+
+                                    var printTitle = '<div style="font-size: 20px; text-align: center;">ACTIVITY REPORTS</div>';
+                                    $(win.document.body).prepend(printTitle);
                                     
                                     // Apply styles to the table
                                     $(win.document.body)
