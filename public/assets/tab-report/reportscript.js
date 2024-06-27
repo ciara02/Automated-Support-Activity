@@ -82,6 +82,9 @@ $(document).ready(function () {
                 var attendeesBP = rowData.ar_attendeesBPs;
                 var attendeesEUs = rowData.ar_attendeesEUs;
                 var attendeesMSI = rowData.ar_attendeesMSI;
+                var custRequirements = rowData.ar_custRequirements;
+                var activityDone = rowData.ar_activityDone;
+                var agreements = rowData.ar_agreements;
 
                
     
@@ -139,6 +142,9 @@ $(document).ready(function () {
                 $('#modalperfectAttendance').val(perfectAttendance);
                 $('#modal_MSIProjName').val(MSIProjName);
                 $('#modal_CompliancePercentage').val(compliancePercentage);
+                $('#customerReqfield').val(custRequirements);
+                $('#activity_donefield').val(activityDone);
+                $('#Agreementsfield').val(agreements);
 
 //////////////////////////////////////////////////---PROJECT TYPE DROPDOWN--///////////////////////////////////////////////////////////////////////
                 var projectNameDropdown = $('#myDropdown1');
@@ -650,6 +656,201 @@ $(document).ready(function () {
             return iconPath;
         }
 /////////////////////////////////////////////////////////////--END OF ATTACHMENT FETCH--////////////////////////////////////////////////////////////////////////
+  ///////////////////////////////////  Action Plan / Recommendation Modal  //////////////////////////////////////////////////////
+  $(document).ready(function () {
+    function toggleInputsActionPlan(disabled) {
+        $('#ActionPlan_Recommendation input, #ActionPlan_Recommendation textarea, #ActionPlan_Recommendation select').prop('disabled', disabled);
+    }
+    $.ajax({
+        url: '/tab-activity/index/getContractDetails_actionplan',  // 
+        type: 'GET',
+        data: { refNo: referenceNo },
+        success: function (response) {
+            console.log('Response from server: ', response);
+            // empty the container first
+            $("#ActionPlan_Recommendation").empty();
+    
+            if (Array.isArray(response)) {
+                // If there is fetched data
+                response.forEach(function (data) {
+                    var plantargetdate = data.PlanTargetDate || ''; // Handle null or undefined values
+                    var details = data.PlanDetails || ''; // Handle null or undefined values
+                    var planowner = data.PlanOwner || ''; // Handle null or undefined values
+                    var inputHTML = '<div class="row actionplan">\
+       <div class="col-md-2">\
+           <div class="participant-container mb-3">\
+               <label for="validationServer12" class="form-label">Plan Target</label>\
+               <div class="input-group">\
+                   <input type="date" class="form-control PlanTarget" placeholder="Plan Target"\
+                       value="' + plantargetdate + '">\
+               </div>\
+           </div>\
+       </div>\
+       <div class="col-md-5">\
+           <div class="position-container mb-3">\
+               <label for="validationServer12" class="form-label">Details</label>\
+               <div class="input-group">\
+                       <textarea type="text" class="form-control Details" id="details" placeholder="Enter Details" rows="3">' + details + '</textarea>\
+               </div>\
+           </div>\
+       </div>\
+       <div class="col-md-3">\
+       <div class="position-container mb-3">\
+           <label for="validationServer12" class="form-label">Plan Owner</label>\
+           <div class="input-group">\
+               <input type="text" class="form-control PlanOwner" placeholder=" Enter Plan Owner"\
+                   value="' + planowner + '">\
+           </div>\
+       </div>\
+    </div>\
+       <div class="col-md-2 align-self-center">\
+           <div class="button-container mb-3">\
+               <button type="button" class="btn btn-primary add-actionplan">Add</button>\
+               <button type="button" class="btn btn-danger delete-actionplan">Delete</button>\
+           </div>\
+       </div>\
+    </div>';
+    
+                    // Append it to the container
+                    $("#ActionPlan_Recommendation").append(inputHTML);
+                });
+            } else {
+                // If there is no fetched data, still display empty fields
+                var inputHTML = '<div class="row actionplan">\
+    <div class="col-md-2">\
+       <div class="participant-container mb-3">\
+           <label for="validationServer12" class="form-label">Plan Target</label>\
+           <div class="input-group">\
+               <input type="date" class="form-control PlanTarget" placeholder="Plan Target"\
+                   value="">\
+           </div>\
+       </div>\
+    </div>\
+    <div class="col-md-5">\
+       <div class="position-container mb-3">\
+           <label for="validationServer12" class="form-label">Details</label>\
+           <div class="input-group">\
+           <textarea type="text" class="form-control Details" id="details" placeholder="Enter Details" rows="3"  value=""></textarea>\
+           </div>\
+       </div>\
+    </div>\
+    <div class="col-md-3">\
+    <div class="position-container mb-3">\
+       <label for="validationServer12" class="form-label">Plan Owner</label>\
+       <div class="input-group">\
+           <input type="text" class="form-control PlanOwner" placeholder=" Enter Plan Owner"\
+               value="">\
+       </div>\
+    </div>\
+    </div>\
+    <div class="col-md-2 align-self-end"> <!-- Adjust this width based on your needs -->\
+       <div class="button-container mb-3">\
+           <button type="button" class="btn btn-primary add-actionplan">Add</button>\
+           <button type="button" class="btn btn-danger delete-actionplan">Delete</button>\
+       </div>\
+    </div>\
+    </div>';
+                // Append empty fields to the container
+                $("#ActionPlan_Recommendation").append(inputHTML);
+            }
+            toggleInputsActionPlan(true);
+        },
+        error: function (xhr, status, error) {
+            console.error('AJAX error:', status, error);
+        },
+    });
+});
+
+///////////////////////////////////  Participant/Position Modal  //////////////////////////////////////////////////////
+$(document).ready(function () {
+    function toggleInputsParticipant(disabled) {
+        $('#participantAndPositionContainer input, #participantAndPositionContainer textarea, #participantAndPositionContainer select').prop('disabled', disabled);
+    }
+    $.ajax({
+        url: '/tab-activity/index/getSummaryReport',
+        type: 'GET',
+        data: { refNo: referenceNo },
+        success: function (response) {
+            console.log('Response from server: ', response);
+    
+            // empty the container first
+            $("#participantAndPositionContainer").empty();
+    
+            if (Array.isArray(response)) {
+                // If there is fetched data
+                response.forEach(function (data) {
+                    var participant = data.participant || ''; // Handle null or undefined values
+                    var position = data.position || ''; // Handle null or undefined values
+                    var inputHTML = '<div class="row participantposition">\
+            <div class="col-md-5">\
+                <div class="participant-container mb-3">\
+                    <label for="validationServer12" class="form-label">Participant:</label>\
+                    <div class="input-group">\
+                        <input type="text" class="form-control participant" placeholder="Enter Participant"\
+                            value="' + participant + '">\
+                    </div>\
+                </div>\
+            </div>\
+            <div class="col-md-5">\
+                <div class="position-container mb-3">\
+                    <label for="validationServer12" class="form-label">Position:</label>\
+                    <div class="input-group">\
+                        <input type="text" class="form-control position" placeholder="Enter Position"\
+                            value="' + position + '">\
+                    </div>\
+                </div>\
+            </div>\
+            <div class="col-md-2 align-self-end"> <!-- Adjust this width based on your needs -->\
+                <div class="button-container mb-3">\
+                    <button type="button" class="btn btn-primary add-position">Add</button>\
+                    <button type="button" class="btn btn-danger delete-position">Delete</button>\
+                </div>\
+            </div>\
+        </div>';
+    
+                    // Append it to the container
+                    $("#participantAndPositionContainer").append(inputHTML);
+                });
+            } else {
+                // If there is no fetched data, still display empty fields
+                var inputHTML = '<div class="row participantposition">\
+            <div class="col-md-5">\
+                <div class="participant-container mb-3">\
+                    <label for="validationServer12" class="form-label">Participant:</label>\
+                    <div class="input-group">\
+                        <input type="text" class="form-control participant" placeholder="Enter Participant"\
+                            value="">\
+                    </div>\
+                </div>\
+            </div>\
+            <div class="col-md-5">\
+                <div class="position-container mb-3">\
+                    <label for="validationServer12" class="form-label">Position:</label>\
+                    <div class="input-group">\
+                        <input type="text" class="form-control position" placeholder="Enter Position"\
+                            value="">\
+                    </div>\
+                </div>\
+            </div>\
+            <div class="col-md-2 align-self-end"> <!-- Adjust this width based on your needs -->\
+                <div class="button-container mb-3">\
+                    <button type="button" class="btn btn-primary add-position">Add</button>\
+                    <button type="button" class="btn btn-danger delete-position">Delete</button>\
+                </div>\
+            </div>\
+        </div>';
+    
+                // Append empty fields to the container
+                $("#participantAndPositionContainer").append(inputHTML);
+            }
+            toggleInputsParticipant(true);
+        },
+        error: function (xhr, status, error) {
+            console.error('AJAX error:', status, error);
+        },
+    });
+});
+
 
                 $('#exampleModal').modal('show');
 
@@ -1230,16 +1431,36 @@ $(document).ready(function () {
                     if (projectCategory === "Solution Center") {
                         columns = [
 
-                            { title: "Activity Date", data: "ar_activityDate" },
-                            { title: "Product Line", data: "ProductLine" },
-                            { title: "Engineer Name", data: "engr_name" },
-                            { title: "Activity Details", data: "ar_activity" },
-                            { title: "Category",  data: "report_name" },
-                            { title: "Activity Type", data: "type_name" },
-                            { title: "Reseller", data: "ar_resellers" },
-                            { title: "End User", data: "ar_endUser" },
-                            { title: "Status",data: "status_name" },
-                            { title: "Venue",  data: "ar_venue" },
+                            { title: "Activity Date", data: "ar_activityDate" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Product Line", data: "ProductLine" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Engineer Name", data: "engr_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Activity Details", data: "ar_activity" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Category",  data: "report_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Activity Type", data: "type_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Reseller", data: "ar_resellers" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "End User", data: "ar_endUser" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Status",data: "status_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Venue",  data: "ar_venue" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
                         ];
                     }
 
@@ -1247,104 +1468,260 @@ $(document).ready(function () {
                     if (projectCategory === "Solution Center per Product Line") {
                         columns = [
 
-                            { title: "Activity Date", data: "ar_activityDate" },
-                            { title: "Product Line", data: "ProductLine" },
-                            { title: "Engineer Name", data: "engr_name" },
-                            { title: "Activity Details", data: "ar_activity" },
-                            { title: "Category", data: "report_name" },
-                            { title: "Activity Type", data: "type_name" },
-                            { title: "Reseller", data: "ar_resellers" },
-                            { title: "End User", data: "ar_endUser" },
-                            { title: "Status", data: "status_name" },
-                            { title: "Venue", data: "ar_venue" },
+                            { title: "Activity Date", data: "ar_activityDate" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Engineer Name", data: "engr_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Activity Details", data: "ar_activity" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Category", data: "report_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Activity Type", data: "type_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Product Line", data: "ProductLine" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Reseller", data: "ar_resellers" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "End User", data: "ar_endUser" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Status", data: "status_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Venue", data: "ar_venue" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
                         ];
                     }
 
                     if (projectCategory === "sTraCert") {
                         columns = [
 
-                            { title: "Activity Date", data: "ar_activityDate" },
-                            { title: "Product Line", data: "ProductLine" },
-                            { title: "Engineer Name", data: "engr_name" },
-                            { title: "Activity Details", data: "ar_activity" },
-                            { title: "Category", data: "report_name" },
-                            { title: "Activity Type", data: "type_name" },
-                            { title: "Reseller", data: "ar_resellers" },
-                            { title: "End User", data: "ar_endUser" },
-                            { title: "Status", data: "status_name" },
-                            { title: "Venue", data: "ar_venue" },
+                            { title: "Activity Date", data: "ar_activityDate" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Product Line", data: "ProductLine" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Engineer Name", data: "engr_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Activity Details", data: "ar_activity" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Category", data: "report_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Activity Type", data: "type_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Reseller", data: "ar_resellers" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "End User", data: "ar_endUser" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Status", data: "status_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Venue", data: "ar_venue" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
                         ];
                     }
 
                     if (projectCategory === "Compiled Reports") {
                         columns = [
 
-                            { title: "Activity Date", data: "ar_activityDate" },
-                            { title: "Project Name", data: "proj_name" },
-                            { title: "Reference #", data: "ar_refNo" },
-                            { title: "Engineer Name", data: "engr_name" },
+                            { title: "Activity Date", data: "ar_activityDate" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Project Name", data: "proj_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Reference #", data: "ar_refNo" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Engineer Name", data: "engr_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
 
-                            { title: "Time Expected", data: "expected_key_time" },
-                            { title: "Time Reported", data: "reported_key_time" },
-                            { title: "Time Exited", data: "exited_key_time" },
-                            { title: "Category", data: "report_name" },
-                            { title: "Activity Details", data: "ar_activity" },
-                            { title: "Program", data: "program_name" },
-                            { title: "Product Line", data: "ProductLine" },
-                            { title: "Product Code", data: "ProductCode" },
-                            { title: "Resellers", data: "ar_resellers" },
-                            { title: "Resellers Contact", data: "ar_resellers_contact" },
-                            { title: "Resellers Phone/Email", data: "ar_resellers_phoneEmail" },
-                            { title: "End User", data: "ar_endUser" },
-                            { title: "End User Contact", data: "ar_endUser_contact" },
-                            { title: "End User Location", data: "ar_endUser_loc" },
-                            { title: "End User Phone/Email", data: "ar_endUser_phoneEmail" },
-                            { title: "Customer Requirements", data: "ar_custRequirements" },
-                            { title: "Participants", data: "participant" },
-                            { title: "Position", data: "position" },
+                            { title: "Time Expected", data: "expected_key_time" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Time Reported", data: "reported_key_time" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Time Exited", data: "exited_key_time" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Category", data: "report_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Activity Details", data: "ar_activity" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Program", data: "program_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Product Line", data: "ProductLine" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Product Code", data: "ProductCode" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Resellers", data: "ar_resellers" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Resellers Contact", data: "ar_resellers_contact" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Resellers Phone/Email", data: "ar_resellers_phoneEmail" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "End User", data: "ar_endUser" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "End User Contact", data: "ar_endUser_contact" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "End User Location", data: "ar_endUser_loc" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "End User Phone/Email", data: "ar_endUser_phoneEmail" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Customer Requirements", data: "ar_custRequirements" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Participants", data: "participant" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Position", data: "position" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
 
-                            { title: "Activity Done", data: "ar_activityDone" },
-                            { title: "Agreements", data: "ar_agreements" },
-                            { title: "Target Date", data: "ar_targetDate" },
+                            { title: "Activity Done", data: "ar_activityDone" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Agreements", data: "ar_agreements" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Target Date", data: "ar_targetDate" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
 
-                            { title: "Plan Details", data: "ar_details" },
-                            { title: "Owner", data: "ar_owner" },
-                            { title: "Activity Type", data: "type_name" },
-                            { title: "Exam Title", data: "ar_title" },
-                            { title: "Exam Name", data: "ar_examName" },
-                            { title: "Exam Take Status", data: "take_display" },
-                            { title: "Exam Score", data: "ar_score" },
-                            { title: "Exam Type", data: "exam_name" },
-                            { title: "Incentive Details", data: "incDetails_name" },
-                            { title: "Incentive Amount", data: "ar_incAmount" },
-                            { title: "Incentive Status", data: "incStatus_name" },
-                            { title: "Technology/Product Learned", data: "ar_prodLearned" },
-                            { title: "Training Name", data: "ar_trainingName" },
-                            { title: "Location", data: "ar_location" },
-                            { title: "Speaker", data: "ar_speakers" },
-                            { title: "Project Name", data: "ar_projName" },
-                            { title: "Compliance Percentage", data: "ar_compPercent" },
+                            { title: "Plan Details", data: "ar_details" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Owner", data: "ar_owner" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Activity Type", data: "type_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Exam Title", data: "ar_title" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Exam Name", data: "ar_examName" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Exam Take Status", data: "take_display" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Exam Score", data: "ar_score" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Exam Type", data: "exam_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Incentive Details", data: "incDetails_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Incentive Amount", data: "ar_incAmount" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Incentive Status", data: "incStatus_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Technology/Product Learned", data: "ar_prodLearned" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Training Name", data: "ar_trainingName" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Location", data: "ar_location" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Speaker", data: "ar_speakers" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Project Name", data: "ar_projName" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Compliance Percentage", data: "ar_compPercent" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
 
-                            { title: "Perfect Attendance", data: "ar_perfectAtt" },
-                            { title: "Memo Details", data: "ar_memoDetails" },
-                            { title: "Memo Issued Date", data: "ar_memoIssued" },
+                            { title: "Perfect Attendance", data: "ar_perfectAtt" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Memo Details", data: "ar_memoDetails" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Memo Issued Date", data: "ar_memoIssued" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
 
-                            { title: "Feedback On Engineer", data: "ar_feedbackEngr" },
-                            { title: "Feedback Rating", data: "ar_rating" },
+                            { title: "Feedback On Engineer", data: "ar_feedbackEngr" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Feedback Rating", data: "ar_rating", render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
 
-                            { title: "Product Model (POC)", data: "ar_POCproductModel" },
-                            { title: "Asset/Code (POC)", data: "ar_POCassetOrCode" },
-                            { title: "Start Date (POC)", data: "ar_POCdateStart" },
-                            { title: "End Date (POC)", data: "ar_POCdateEnd" },
+                            { title: "Product Model (POC)", data: "ar_POCproductModel" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Asset/Code (POC)", data: "ar_POCassetOrCode" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Start Date (POC)", data: "ar_POCdateStart" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "End Date (POC)", data: "ar_POCdateEnd" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
 
-                            { title: "Topic (sTraCert)", data: "ar_topic" },
-                            { title: "Start Date (sTraCert)", data: "ar_dateStart" },
-                            { title: "End Date (sTraCert)", data: "ar_dateEnd" },
+                            { title: "Topic (sTraCert)", data: "ar_topic" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Start Date (sTraCert)", data: "ar_dateStart" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "End Date (sTraCert)", data: "ar_dateEnd" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
 
-                            { title: "Venue", data: "ar_venue" },
-                            { title: "Creator", data: "ar_requester" },
-                            { title: "Project Code", data: "proj_code" },
-                            { title: "Status", data: "status_name" },
+                            { title: "Venue", data: "ar_venue" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Creator", data: "ar_requester" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Project Code", data: "proj_code" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
+                            { title: "Status", data: "status_name" , render: function(data, type, row) {
+                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                            }},
                         ];
                     }
 

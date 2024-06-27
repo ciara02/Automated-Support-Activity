@@ -403,7 +403,10 @@ class ReportController extends Controller
                     'ar_attendeesMSI',
                     'ar_trainingName',
                     'ar_location',
-                    'ar_speakers'
+                    'ar_speakers',
+                    'ar_custRequirements',
+                    'ar_activityDone',
+                    'ar_agreements'
 
                 )
                 ->orderBy('ar_project', 'ASC')
@@ -426,17 +429,24 @@ class ReportController extends Controller
                 ->leftJoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
                 ->leftJoin('tbl_copyTo', 'tbl_activityReport.ar_id', '=', 'tbl_copyTo.copy_ar_id')
                 ->leftJoin('tbl_prodEngineers', 'tbl_activityReport.ar_id', '=', 'tbl_prodEngineers.prodEngr_ar_id')
+                ->leftjoin('tbl_time_list as reported_time', 'tbl_activityReport.ar_timeReported', '=', 'reported_time.key_id')
+                ->leftjoin('tbl_time_list as exited_time', 'tbl_activityReport.ar_timeExited', '=', 'exited_time.key_id')
+                ->leftjoin('tbl_time_list as expected_time', 'tbl_activityReport.ar_timeExpected', '=', 'expected_time.key_id')
 
                 ->select(
                 'tbl_activityReport.ar_id',
-                'engr_name',
                 'ar_activityDate',
-                'ar_instruction',
+                'ar_status',
+                'ar_project',
+                'status_name',
                 DB::raw("(SELECT STUFF((SELECT ',' + pl.ProductLine 
                 FROM tbl_productLine pl 
                 WHERE pl.ar_id = tbl_activityReport.ar_id 
                 FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 1, '')) as ProductLine"),
                 'ar_activity',
+                'reported_time.key_time as reported_key_time',
+                'exited_time.key_time as exited_key_time',
+                'expected_time.key_time as expected_key_time',
                 'report_name',
                 'type_name',
                 'ar_resellers',
@@ -446,11 +456,7 @@ class ReportController extends Controller
                 'ar_endUser_contact',
                 'ar_endUser_phoneEmail',
                 'ar_endUser_loc',
-                'status_name',
                 'ar_venue',
-                'ar_status',
-                'ar_timeReported',
-                'ar_timeExited',
                 'ar_refNo',
                 'ar_requester',
                 'ar_date_filed',
@@ -458,12 +464,46 @@ class ReportController extends Controller
                 'program_name',
                 'prodEngr_name',
                 'copy_name',
+                'ar_instruction',
+                'engr_name',
+                'ar_title',
+                'ar_examName',
+                'ar_takeStatus',
+                'ar_score',
+                'ar_examType',
+                'ar_incDetails',
+                'ar_incAmount',
+                'ar_incStatus',
+                'ar_topic',
+                'ar_POCproductModel',
+                'ar_POCassetOrCode',
+                'ar_POCdateStart',
+                'ar_POCdateEnd',
                 'ar_recipientBPs',
-                'ar_recipientEUs'
+                'ar_recipientEUs',
+                'ar_projName',
+                'ar_compPercent',
+                'ar_perfectAtt',
+                'ar_memoIssued',
+                'ar_memoDetails',
+                'ar_feedbackEngr',
+                'ar_rating',
+                'ar_dateStart',
+                'ar_dateEnd',
+                'ar_prodLearned',
+                'ar_attendeesBPs',
+                'ar_attendeesEUs',
+                'ar_attendeesMSI',
+                'ar_trainingName',
+                'ar_location',
+                'ar_speakers',
+                'ar_custRequirements',
+                'ar_activityDone',
+                'ar_agreements'
+                
                 )
-                ->orderByRaw('ar_activityDate DESC')
+                ->orderBy('ar_activityDate', 'DESC')
                 ->where('ar_program', 2)
-                ->distinct()
                 ->get();
 
 
@@ -486,39 +526,79 @@ class ReportController extends Controller
                 ->leftJoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
                 ->leftJoin('tbl_copyTo', 'tbl_activityReport.ar_id', '=', 'tbl_copyTo.copy_ar_id')
                 ->leftJoin('tbl_prodEngineers', 'tbl_activityReport.ar_id', '=', 'tbl_prodEngineers.prodEngr_ar_id')
+                ->leftjoin('tbl_time_list as reported_time', 'tbl_activityReport.ar_timeReported', '=', 'reported_time.key_id')
+                ->leftjoin('tbl_time_list as exited_time', 'tbl_activityReport.ar_timeExited', '=', 'exited_time.key_id')
+                ->leftjoin('tbl_time_list as expected_time', 'tbl_activityReport.ar_timeExpected', '=', 'expected_time.key_id')
                 ->select(
-                    'tbl_activityReport.ar_id',
-                    'engr_name',
-                    'ar_activityDate',
-                    'ar_instruction',
-                    'ProductLine',
-                    'ar_activity',
-                    'report_name',
-                    'type_name',
-                    'ar_resellers',
-                    'ar_resellers_contact',
-                    'ar_resellers_phoneEmail',
-                    'ar_endUser',
-                    'ar_endUser_contact',
-                    'ar_endUser_phoneEmail',
-                    'ar_endUser_loc',
-                    'status_name',
-                    'ar_venue',
-                    'ar_status',
-                    'ar_timeReported',
-                    'ar_timeExited',
-                    'ar_refNo',
-                    'ar_requester',
-                    'ar_date_filed',
-                    'ar_date_needed',
-                    'program_name',
-                    'prodEngr_name',
-                    'copy_name',
-                    'ar_recipientBPs',
-                    'ar_recipientEUs'
+                'tbl_activityReport.ar_id',
+                'ProductLine',
+                'ar_activity',
+                'ar_activityDate',
+                'ar_status',
+                'ar_project',
+                'status_name',
+                'reported_time.key_time as reported_key_time',
+                'exited_time.key_time as exited_key_time',
+                'expected_time.key_time as expected_key_time',
+                'report_name',
+                'type_name',
+                'ar_resellers',
+                'ar_resellers_contact',
+                'ar_resellers_phoneEmail',
+                'ar_endUser',
+                'ar_endUser_contact',
+                'ar_endUser_phoneEmail',
+                'ar_endUser_loc',
+                'ar_venue',
+                'ar_refNo',
+                'ar_requester',
+                'ar_date_filed',
+                'ar_date_needed',
+                'program_name',
+                'prodEngr_name',
+                'copy_name',
+                'ar_instruction',
+                'engr_name',
+                'ar_title',
+                'ar_examName',
+                'ar_takeStatus',
+                'ar_score',
+                'ar_examType',
+                'ar_incDetails',
+                'ar_incAmount',
+                'ar_incStatus',
+                'ar_topic',
+                'ar_POCproductModel',
+                'ar_POCassetOrCode',
+                'ar_POCdateStart',
+                'ar_POCdateEnd',
+                'ar_recipientBPs',
+                'ar_recipientEUs',
+                'ar_projName',
+                'ar_compPercent',
+                'ar_perfectAtt',
+                'ar_memoIssued',
+                'ar_memoDetails',
+                'ar_feedbackEngr',
+                'ar_rating',
+                'ar_dateStart',
+                'ar_dateEnd',
+                'ar_prodLearned',
+                'ar_attendeesBPs',
+                'ar_attendeesEUs',
+                'ar_attendeesMSI',
+                'ar_trainingName',
+                'ar_location',
+                'ar_speakers',
+                'ar_custRequirements',
+                'ar_activityDone',
+                'ar_agreements'
                 )
-                ->orderByRaw('ar_activityDate DESC')
-                ->where('ar_program', 2);
+                ->where('ar_program', 2)
+                ->orderBy('tbl_productLine.ProductLine', 'ASC')
+                ->orderByRaw('YEAR(ar_activityDate) DESC,
+                MONTH(ar_activityDate) DESC, 
+                DAY(ar_activityDate) DESC');
 
             if (!empty($startDate) && !empty($endDate)) {
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
