@@ -1,16 +1,44 @@
 $(document).ready(function () {
     $('#expCenterTable').DataTable({
         dom: 'Bfrtip',
-        buttons: [{
-            text: '<i class="bi bi-download"></i> Excel',
-            extend: 'excel',
-            className: 'btn btn-secondary custom-excel',
-            filename: function () {
-                var currentDate = new Date();
-                var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                return 'ASA_Experience-Center_Report_' + formattedDate;
+        buttons: [
+            {
+                extend: 'print',
+                text: '<i class="bi bi-printer"></i> Print',
+                className: 'buttons-print btn btn-success',
+                title: function () {
+                    var currentDate = new Date();
+                    var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                    return 'ASA Experience Center - ' + formattedDate;
+                },
+                // customize function for print options
+            },
+            {
+                extend: 'excel',
+                text: '<i class="bi bi-file-earmark-excel"></i> Excel',
+                className: 'buttons-excel btn btn-primary',
+                filename: function () {
+                    var currentDate = new Date();
+                    var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                    return 'ASA Experience Center - ' + formattedDate;
+                }
             }
-        }],
+        ],
+        initComplete: function() {
+            // Move buttons to the container
+            $('#printButtonContainer').html($('.dt-buttons'));
+    
+            // Adjust buttons style and size to match Bootstrap's success and primary buttons
+            $('.buttons-print, .buttons-excel').each(function() {
+                $(this).removeClass('dt-button')
+                       .addClass('btn')
+                       .css({
+                           'padding': '0.375rem 0.75rem',
+                           'font-size': '1rem',
+                           'border-radius': '.25rem'
+                       });
+            });
+        },
         responsive: true,
         deferRender: true,
         scrollX: true,

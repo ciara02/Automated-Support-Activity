@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
 
 class tbl_activityReport extends Model
 {
@@ -277,7 +278,7 @@ class tbl_activityReport extends Model
     }
    
 
-
+////////////////// Completion Acceptance /////////////////////////////////////////////////
 
     public static function getCompletionAcceptance($refNo)
     {
@@ -298,10 +299,100 @@ class tbl_activityReport extends Model
             )
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->first();
-
-
     }
 
+    ///////////////////////////// Experience Center //////////////////////////////////////////////
+
+    public static function getDashboardData()
+    {
+        return Cache::remember('experience_dashboard', 60, function () {
+        $experience = self::with(
+            'engr_ExpCenter', 
+            'program_ExpCenter', 
+            'productLine_ExpCenter', 
+            'status_ExpCenter', 
+            'activity_report_ExpCenter', 
+            'timeReported_ExpCenter', 
+            'timeExited_ExpCenter', 
+            'timeExpected_ExpCenter', 
+            'participants_ExpCenter', 
+            'productLineList', 
+            'manyEngineers', 
+            'manyparticipants_ExpCenter', 
+            'actionPlan_ExpCenter',
+            'attachment_ExpCenter', 
+            'manyactionPlan_ExpCenter'
+        )->select(
+            'ar_activityDate',
+            'ar_id',
+            'ar_refNo',
+            'ar_program',
+            'ar_status',
+            'ar_resellers',
+            'ar_activity',
+            'ar_project',
+            'ar_timeReported',
+            'ar_timeExited',
+            'ar_timeExpected',
+            'ar_report',
+            'ar_requester',
+            'ar_examName',
+            'ar_title',
+            'ar_takeStatus',
+            'ar_score',
+            'ar_examType',
+            'ar_activityType',
+            'ar_incDetails',
+            'ar_incStatus',
+            'ar_incAmount',
+            'ar_resellers_contact',
+            'ar_endUser',
+            'ar_endUser_contact',
+            'ar_endUser_loc',
+            'ar_resellers_phoneEmail',
+            'ar_endUser_phoneEmail',
+            'ar_venue',
+            'ar_custRequirements',
+            'ar_activityDone',
+            'ar_agreements',
+            'ar_owner',
+            'ar_details',
+            'ar_requester',
+            'ar_date_filed',
+            'ar_date_needed',
+            'ar_instruction',
+            'ar_sendCopyTo',
+            'ar_POCproductModel',
+            'ar_POCassetOrCode',
+            'ar_POCdateStart',
+            'ar_POCdateEnd',
+            'ar_prodLearned',
+            'ar_trainingName',
+            'ar_location',
+            'ar_speakers',
+            'ar_attendeesBPs',
+            'ar_attendeesEUs',
+            'ar_attendeesMSI'
+        )
+        ->where('ar_program', 2)
+        ->orderByRaw('YEAR(ar_activityDate) DESC, MONTH(ar_activityDate) DESC, DAY(ar_activityDate) DESC')
+        ->get();
+
+        $experience = $experience->map(function ($exp) {
+            $exp->productLines = $exp->productLineList->pluck('ProductLine')->toArray();
+            $exp->productCodes = $exp->productLineList->pluck('ProductCode')->toArray();
+            $exp->engineers = $exp->manyEngineers->pluck('engr_name')->toArray();
+            $exp->position = $exp->manyparticipants_ExpCenter->pluck('position')->toArray();
+            $exp->participant = $exp->manyparticipants_ExpCenter->pluck('participant')->toArray();
+
+            return $exp;
+        });
+
+        return $experience;
+
+    });
+
+    }
 }
 
 

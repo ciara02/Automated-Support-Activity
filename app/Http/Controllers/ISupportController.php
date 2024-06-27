@@ -76,47 +76,6 @@ class ISupportController extends Controller
         return view('tab-isupport-service.project-sign-off.index');
     }
 
-    // public function projectSignOffSearch(Request $request)
-    // {
-    //     $dateFrom = $request->input('dateFrom');
-    //     $dateTo = $request->input('dateTo');
-    //     $engineers = $request->input('engineers');
-
-    //     $projects = tbl_projectSignOff::select(
-    //         'tbl_project_list.*',
-    //         'tbl_project_list.id',
-    //         'tbl_business_unit.business_unit',
-    //         'tbl_projectSignoff.date_created',
-    //         'tbl_projectSignoff.deliverables',
-    //         'tbl_project_signoff_attachment.attachment',
-    //         DB::raw("STUFF((SELECT ', ' + eng_name
-    //             FROM tbl_projectMember
-    //             WHERE project_id = tbl_project_list.id
-    //             FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 2, ' ') AS ProjectMember"),
-    //         'tbl_projectSignoff.status'
-    //     )
-    //         ->leftjoin('tbl_project_list', 'tbl_project_list.id', '=', 'tbl_projectSignoff.project_id')
-    //         ->leftjoin('tbl_business_unit', 'tbl_project_list.business_unit_id', '=', 'tbl_business_unit.id')
-    //         ->leftJoin('tbl_project_signoff_attachment', 'tbl_project_signoff_attachment.project_id', '=', 'tbl_projectSignoff.project_id')
-    //         // ->when($dateFrom && $dateTo, function ($query) use ($dateFrom, $dateTo) {
-    //         //     $query->whereBetween('tbl_projectSignoff.date_created', [$dateFrom, $dateTo]);
-    //         // })
-    //         ->when($dateFrom && $dateTo, function ($query) use ($dateFrom, $dateTo) {
-    //             $query->whereDate('tbl_projectSignoff.date_created', '>=', $dateFrom)
-    //                 ->whereDate('tbl_projectSignoff.date_created', '<=', $dateTo);
-    //         })
-    //         ->when($engineers, function ($query) use ($engineers) {
-    //             $query->whereIn('tbl_projectSignoff.project_id', function ($subquery) use ($engineers) {
-    //                 $subquery->select('project_id')
-    //                     ->from('tbl_projectMember')
-    //                     ->whereIn('eng_name', $engineers);
-    //             });
-    //         })
-    //         ->get();
-
-    //     return view('tab-isupport-service.project-sign-off.index', compact('projects'));
-    // }
-
     public function projectSignOffSearch(Request $request)
     {
         $dateFrom = $request->input('dateFrom');
@@ -132,39 +91,6 @@ class ISupportController extends Controller
         return view('tab-isupport-service.project-sign-off.index', compact('projects'));
     }
 
-
-    // public function projectSignOffPrint(Request $request)
-    // {
-    //     $dateFrom = $request->input('dateFrom');
-    //     $dateTo = $request->input('dateTo');
-    //     $engineers = $request->input('engineers');
-
-    //     $projects = tbl_projectSignOff::select(
-    //         'tbl_project_list.*',
-    //         'tbl_business_unit.business_unit',
-    //         'tbl_projectSignoff.date_created',
-    //         DB::raw("STUFF((SELECT ', ' + eng_name
-    //             FROM tbl_projectMember
-    //             WHERE project_id = tbl_project_list.id
-    //             FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 2, ' ') AS ProjectMember"),
-    //         'tbl_projectSignoff.status'
-    //     )
-    //         ->join('tbl_project_list', 'tbl_project_list.id', '=', 'tbl_projectSignoff.project_id')
-    //         ->join('tbl_business_unit', 'tbl_project_list.business_unit_id', '=', 'tbl_business_unit.id')
-    //         ->when($dateFrom && $dateTo, function ($query) use ($dateFrom, $dateTo) {
-    //             $query->whereBetween('tbl_projectSignoff.date_created', [$dateFrom, $dateTo]);
-    //         })
-    //         ->when($engineers, function ($query) use ($engineers) {
-    //             $query->whereIn('tbl_projectSignoff.project_id', function ($subquery) use ($engineers) {
-    //                 $subquery->select('project_id')
-    //                     ->from('tbl_projectMember')
-    //                     ->whereIn('eng_name', $engineers);
-    //             });
-    //         })
-    //         ->get();
-
-    //     return view('tab-isupport-service.project-sign-off.print', compact('projects'));
-    // }
 
     public function getERPprojectCode(Request $request)
     {
