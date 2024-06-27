@@ -418,7 +418,6 @@
                 role="button">New Project/Opportunity</a>
         </div>
 
-
         <div class="table-responsive">
             <table id="project-table" class="table table-striped" style="width:100%">
 

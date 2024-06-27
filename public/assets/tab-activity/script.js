@@ -845,10 +845,10 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
  }
 
  if (reportVal === '3'){
-    var prodModelInput = document.getElementById('prodModel');
-    var assetCodeInput = document.getElementById('assetCode');
-    var dateStart = document.getElementById('dateStart');
-    var dateEnd = document.getElementById('dateEnd');
+    var prodModelInput = document.getElementById('modal_prodModel');
+    var assetCodeInput = document.getElementById('modal_assetCode');
+    var dateStart = document.getElementById('modal_poc_dateStart');
+    var dateEnd = document.getElementById('modal_poc_dateEnd');
 
    if (activityTypeDropdownValue === 'POC (Proof of Concept)') {
     if (prodModelInput  && prodModelInput.offsetParent !== null && prodModelInput.value.trim() === '') {
@@ -903,14 +903,15 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
 
     // txtTitle selTakeStatus selScore selIncentiveDetails txtIncentiveAmount
     if (activityTypeDropdownValue === "Sales Certification" || activityTypeDropdownValue === "Technical Certification") {
-      var examCodeInput = document.getElementById('examCode');
-      var takeStatusDropdownInput = document.getElementById('takeStatusDropdown');
-      var scoreDropdownInput = document.getElementById('scoreDropdown');
-      var incentiveDetailsDropdown = document.getElementById('incentiveDetailsDropdown');
-      var titleInput = document.getElementById('title');
-      var amountInput = document.getElementById('amount');
-      var takeStatusValue = takeStatusDropdownInput ? takeStatusDropdownInput.value : '';
-      var scoreDropdownValue = scoreDropdownInput ? scoreDropdownInput.value : '';
+
+      var examCodeInput = document.getElementById('modal_examCode');
+      var takeStatusDropdownInput = document.getElementById('modal_takeStatusDropdown');
+      var scoreDropdownInput = document.getElementById('modal_scoreDropdown');
+      var incentiveDetailsDropdown = document.getElementById('"modal_incentiveDetailsDropdown');
+      var titleInput = document.getElementById('modal_title');
+      var amountInput = document.getElementById('modal_amount');
+      var takeStatusValue = document.getElementById('modal_takeStatusDropdown').value;
+      var scoreDropdownValue = document.getElementById('modal_scoreDropdown').value;
       var incentiveValue = incentiveDetailsDropdown ? incentiveDetailsDropdown.value : '';
       var amountValue = amountInput ? amountInput.value.trim() : '';
 
@@ -984,9 +985,9 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
         return;
       }
     }else{
-      var trainingNameInput = document.getElementById('trainingName');
-      var locationInput = document.getElementById('location');
-      var speakerInput = document.getElementById('speaker');
+      var trainingNameInput = document.getElementById('modal_trainingName');
+      var locationInput = document.getElementById('modal_location');
+      var speakerInput = document.getElementById('modal_speaker');
 
       var chkAttendess = document.querySelectorAll('input.chkAttendess:checked');
       if (chkAttendess.length === 0) {
@@ -1044,8 +1045,8 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     }
   } 
   if (activityTypeDropdownValue === "Internal Project") {
-    var MSIProjNameInput = document.getElementById('MSIProjName'); 
-    var CompliancePercentageInput = document.getElementById('CompliancePercentage');
+    var MSIProjNameInput = document.getElementById('modal_MSIProjName'); 
+    var CompliancePercentageInput = document.getElementById('modal_CompliancePercentage');
 
     if (MSIProjNameInput  && MSIProjNameInput.offsetParent !== null && MSIProjNameInput.value.trim() === '') {
       alert('Please specify Training Name.');
@@ -1063,13 +1064,13 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     }
   }
 
-  var perfectAtt = document.getElementById('perfectAttendance'); 
-  var engrFeedbackInput = document.getElementById('engrFeedbackInput');
-  var memoIssuedInput = document.getElementById('memoIssued');
-  var other_ratingInput = document.getElementById('other_rating');
-  var topicNameInput = document.getElementById('topicName');
-  var dateStartInput = document.getElementById('dateStart');
-  var dateEndInput = document.getElementById('dateEnd');
+  var perfectAtt = document.getElementById('modalperfectAttendance'); 
+  var engrFeedbackInput = document.getElementById('modal_engrFeedbackInput');
+  var memoIssuedInput = document.getElementById('modal_memoIssued');
+  var other_ratingInput = document.getElementById('modal_other_rating');
+  var topicNameInput = document.getElementById('modal_topicName');
+  var dateStartInput = document.getElementById('modal_dateStart');
+  var dateEndInput = document.getElementById('modal_dateEnd');
  
 
   if (activityTypeDropdownValue === "Perfect Attendance under Merit") {

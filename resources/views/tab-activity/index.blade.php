@@ -86,8 +86,6 @@
 
 
         <!-- Button trigger modal -->
-
-    
         <div class="table-btn-container mt-4">
             <div id="printButtonContainer"></div> <!-- Placeholder for the print button -->
             <a class="btn btn-success new-activity" href="{{ route('tab-activity.create') }}" role="button"><i class="bi bi-plus-lg"></i> New Activity</a>
@@ -97,10 +95,6 @@
              </button>
         </div>
 
-
-        {{-- <a href="{{asset ('uploads/664704ca3de83_LOGO2.png')}}"class="href">File</a> --}}
-        {{-- <link href="{{ asset('assets/Modal/modal.css') }}" rel="stylesheet"> --}}
-        {{-- <a href="{{ asset('uploads/664704ca3de83_LOGO2.png') }}" class="href">File</a> --}}
         <table id="datatable1" class="cell-border table table-striped " style="width:100%; overflow-x: auto;">
             <thead>
                 <tr>

@@ -18,10 +18,29 @@
     <link href="{{ asset('assets/tab-isupport-service/implementation-maintenance.css') }}" rel="stylesheet">
 
     <div class="allbody">
+
+        <div id="loading-overlay" style="display:none;">
+            <div class="spinner"></div>
+        </div>
+
         <p class="title">Maintenance Agreement</p>
 
-        <div class="table-btn-container">
-            <a class="btn btn-success" href="{{ route('tab-isupport-service.maintenance-agreement.print') }}" role="button" target="_blank">Print</a>
+        <div class="row d-flex flex-row justify-content-center align-items-center">
+            <p class="title">Select Status</p>
+        
+            <div class="col-2 d-flex p-2 align-items-center">
+                <select class="form-control" name="Status" id="status">
+                    <option value="All">All</option>
+                    <option value="Completed">Completed</option>
+                    <option value="On Going">On Going</option>
+                </select>
+            </div>
+        </div>
+
+
+        <div class="table-btn-container d-flex justify-content-start gap-2">
+            <div id="printButtonContainer" class="dt-buttons"></div>
+            {{-- <a class="btn btn-success" href="{{ route('tab-isupport-service.maintenance-agreement.print') }}" role="button" target="_blank">Print</a> --}}
             <a class="btn btn-primary" href="{{ route('tab-isupport-service.maintenance-agreement.create') }}" role="button">New
                 Project/Opportunity</a>
         </div>
@@ -52,6 +71,7 @@
                     <th>Doer & Engineers</th>
                     <th>Sign-off Status</th>
                     <th>Special Instruction</th>
+                    <th class="d-none">Id</th>
                 </tr>
             </thead>
             <tbody>
@@ -88,6 +108,7 @@
                             </td>
                             <td class="signoff-status">{{ $project->signoff }}</td>
                             <td class="special_ins">{!! nl2br($project->special_instruction) !!}</td>
+                            <td class="d-none">{{ $project->id }}</td>
                         </tr>
                     @endforeach
                 @endif
@@ -110,9 +131,13 @@
     
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
-    <!-- DataTables Buttons Extension -->
-    <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.colVis.min.js"></script>
+     <!-- Include DataTables Buttons Extension JavaScript -->
+     <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+     <script src="https://cdn.datatables.net/buttons/1.7.1/js/dataTables.buttons.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+     <script src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.html5.min.js"></script>
+     <script src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.print.min.js"></script>
+     <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
+
 @endsection

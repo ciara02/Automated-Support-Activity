@@ -19,6 +19,21 @@ use App\Http\Controllers\EmailSendingController;
 //Log Out
 Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout');
 
+//Approve
+Route::get('/approve/{hash}/{type}/{action}', [EmailSendingController::class, 'approve'])->name('approve');
+
+//Approve Project
+Route::get('/approve/{hash}/{type}/{action}', [EmailSendingController::class, 'projectapprove'])->name('projectapprove'); 
+//Project Disapprove-Redirect to Disapprove page link
+Route::get('/disapprove/project/{hash}', [EmailSendingController::class, 'projectdisapprovedpage'])->name('projectdisapprovedpage');
+//Project Disapprove-Save-Comment
+Route::post('/save-comment-project', [EmailSendingController::class, 'savecommentproject'])->name('save-comment-project');
+
+
+//Disapprove
+Route::get('/disapprove/{hash}', [EmailSendingController::class, 'disapprovepage'])->name('disapprove');
+Route::post('/save-comment', [EmailSendingController::class, 'saveComment'])->name('save-comment');
+
 Route::group(['middleware'=>['AuthExisted']], function(){
 Route::get('/', [AzureController::class, 'login'])->name('login.page');
 Route::get('/azure', [AzureController::class, 'handleRedirect'])->name('azure-auth');
@@ -47,6 +62,9 @@ Route::get('/tab-activity/create-activity/getTime_update', [ActivityController::
 
 Route::get('/tab-activity/index/getProjName', [ActivityController::class, 'getProjName']);
 Route::get('tab-activity/print', [ActivityController::class, 'print']);
+
+Route::get('/tab-activity/index/getCompletionAcceptance', [EditandCloneController::class, 'CompletionAcceptance']);
+Route::get('/tab-activity/index/getEngr', [EditandCloneController::class, 'GetEngr']);
 
 Route::get('/tab-activity/index/getcloneReference', [EditandCloneController::class, 'getReferenceforCloning']);
 Route::post('/tab-activity/index/saveclonedata', [EditandCloneController::class, 'saveCloneModal']);
@@ -87,8 +105,17 @@ Route::get('/tab-activity/index/get_skills_dev', [ActivityController::class, 'ge
 Route::post('/tab-activity/index/getImage', [EditandCloneController::class, 'GetImage']);
 Route::post('/tab-activity/index/editImage', [EditandCloneController::class, 'editImage']);
 
-// Send Email
+// Send Email Activity Report
 Route::post('/EmailTemplate/Act-Report-Email-Forward/send', [EmailSendingController::class, 'ForwardtoEmail'])->name('forward.email');
+
+// Send Email Activity Completion Acceptance
+Route::post('/EmailTemplate/Act-Report-Email-Forward/sendtoclient', [EmailSendingController::class, 'SendtoClient'])->name('sendtoclient.email');
+// Route::post('/EmailTemplate/Act-Report-Email-Forward/SendforPendingActivityAcceptance', [EmailSendingController::class, 'SendforPendingActivityAcceptance'])->name('SendforApproval.email');
+Route::post('/EmailTemplate/Act-Report-Email-Forward/EditforPendingActivityAcceptance', [EmailSendingController::class, 'EditforPendingActivityAcceptance'])->name('EditApproval.email');
+
+// Route::get('/approve/{hash}', [EmailSendingController::class, 'approve'])->name('approve');
+
+
 
 // ACTIVITY COMPLETION ACCEPTANCE
 Route::get('/tab-activity/act-completion-accept', [ActivityController::class, 'ActCompletionAcceptanceIndex'])->name('tab-activity-completion-acceptance.index');
@@ -122,6 +149,20 @@ Route::post('/tab-isupport-service/store', [ISupportController::class, 'storePro
 Route::get('/tab-isupport-service/create/implementation/getEngineers', [ISupportController::class, 'getEngineers']);
 Route::post('/tab-isupport-service/getapproversName', [ISupportController::class, 'getapproversName']);
 Route::get('/tab-isupport-service/implementation/print', [ISupportController::class, 'implementationPrint'])->name('tab-isupport-service.implementation.print');
+
+// Save Project Completion
+Route::post('/EmailTemplate/Act-Report-Email-Forward/projectsavepending', [EmailSendingController::class, 'projectsavepending'])->name('project.save');
+
+// Save Attachment/s
+Route::post('/EmailTemplate/Act-Report-Email-Forward/SignoffAttachment', [EmailSendingController::class, 'SignoffAttachment']);
+// Get Attachment
+Route::get('/EmailTemplate/Act-Report-Email-Forward/RetrieveAttachment', [EmailSendingController::class, 'RetrieveAttachment']);
+
+// Send Email 
+Route::post('/EmailTemplate/Act-Report-Email-Forward/ProjectSenttoClient', [EmailSendingController::class, 'ProjectSenttoClient'])->name('project.send');
+
+//Redirect to Project Sign Off
+Route::get('/EmailTemplate/Act-Report-Email-Forward/ProjectSign-Off-View', [EmailSendingController::class, 'ProjectSignOffView'])->name('completion.acceptance.approval');
 
 //ProjectQuery
 Route::get('/tab-isupport-service/getProjectCode', [ISupportController::class, 'getERPprojectCode']);

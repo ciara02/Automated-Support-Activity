@@ -7,8 +7,15 @@
     line-height: 38px !important; /* Match the height of the button */
   }
 
-  #activity_done {
-    line-height: 1; 
+
+#activity_done {
+  line-height: 20px; /* Adjust this value as needed */
+  height: 200px;
+}
+
+#Act_Done {
+  line-height: 20px; /* Adjust this value as needed */
+  height: 200px;
 }
 
 .add-field, .remove-field {
@@ -84,7 +91,7 @@
   border-top: 12px solid #346ca3;
   border-radius: 50%;
   animation: spin 1s linear infinite;
-}
+} 
 
 .spinner-text {
   position: absolute;
@@ -98,4 +105,62 @@
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
+}
+
+/* Activity Report Completion Acceptance Status Color */
+
+.reportstatus {
+  display: flex;
+  align-items: center;
+}
+.status {
+  margin-left: 10px;
+}
+.alert-warning {
+  background-color: #ffc107; /* Bootstrap warning color */
+  color: #212529; /* Bootstrap dark color */
+  padding: 3px;
+  border-radius: 2px;
+}
+.alert-info {
+  background-color: #17a2b8; /* Bootstrap info color */
+  color: #fff; /* White text */
+  padding: 3px;
+  border-radius: 2px;
+}
+.alert-success {
+  background-color: #28a745; /* Bootstrap success color */
+  color: #fff; /* White text */
+  padding: 3px;
+  border-radius: 2px;
+}
+.alert-primary {
+  background-color: #709275; /* Bootstrap danger color */
+  color: #fff; /* White text */
+  padding: 3px;
+  border-radius: 2px;
+}
+.alert-secondary {
+  background-color: #3454e3; /* Bootstrap danger color */
+  color: #fff; /* White text */
+  padding: 3px;
+  border-radius: 2px;
+}
+
+.alert-danger {
+  background-color: #cf3636; /* Bootstrap danger color */
+  color: #fff; /* White text */
+  padding: 3px;
+  border-radius: 2px;
+}
+
+/* Activity Report Completion Acceptance Approver layout */
+
+.small-label {
+  font-size: 1rem;
+}
+
+.form-control-sm {
+  padding: 0.25rem 1rem;
+  font-size: 1rem;
 }

@@ -317,12 +317,15 @@ class ActivityController extends Controller
     {
         $refNumber = $request->refNumber;
 
-        $getAr_Id = tbl_activityReport::with('ActivityAcceptance.Approver')
-            ->where('ar_refNo', '=', $refNumber)
-            ->first();
+        $GetApprovers = tbl_activityReport::leftjoin('tbl_activityAcceptance', 'tbl_activityReport.ar_id', '=', 'tbl_activityAcceptance.aa_activity_report')
+        ->leftjoin('tbl_activityAcceptanceApproval','tbl_activityAcceptance.aa_id', '=', 'tbl_activityAcceptanceApproval.aaa_activityAcceptance' )
+            ->select('ar_id','aaa_company', 'aaa_name', 'aaa_position', 'aaa_email','aaa_status','aa_status')
+            ->where('tbl_activityReport.ar_refNo',  '=', $refNumber)
+            ->get();
 
-        return response()->json($getAr_Id);
+        return response()->json($GetApprovers);
     }
+
     public function actCmpltAcptPrint(Request $request)
     {
         $reports = $this->fetchReports($request);

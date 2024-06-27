@@ -18,8 +18,15 @@ use Carbon\Carbon;
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/Modal/modal.css') }}" rel="stylesheet">
+
 
     <div class="allbody">
+
+        <div id="loading-overlay" style="display:none;">
+            <div class="spinner"></div>
+        </div>
+
         <div class="row d-flex flex-row justify-content-center align-items-center">
 
             <p class="title">ACTIVITY COMPLETION ACCEPTANCE</p>
@@ -76,7 +83,7 @@ use Carbon\Carbon;
                         <th>End User Contact</th>
                         <th>Date Created</th>
                         <th>Activity Done</th>
-                        <th>Approver Name</th>
+                      
                     </tr>
                 </thead>
                 <tbody>
@@ -94,11 +101,11 @@ use Carbon\Carbon;
                         <td>{{ $result->aa_status }}</td>
                         <td>{{ $result->aa_created_by }}</td>
                         <td>{{ $result->proj_name }}</td>
-                        <td>{{ $result->rs_contact }}</td>
-                        <td>{{ $result->eu_contact }}</td>
+                        <td>{{ $result->ar_endUser_contact }}</td>
+                        <td>{{ $result->ar_endUser_contact }}</td>
                         <td>{{ Carbon::parse($result->aa_date_created)->format('Y-m-d') }}</td>
                         <td class="truncate">{{ str_replace('<br />', '', $result->ar_activityDone) }}</td>
-                        <td>{{ $result->aaa_name }}</td>
+                  
                     </tr>
                 @endforeach
                 </tbody>
@@ -115,6 +122,9 @@ use Carbon\Carbon;
                     <h1 class="modal-title fs-5" id="edit_datatable_row"> ACTIVITY COMPLETION ACCEPTANCE </h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
+                <div class="mt-2 ps-2">
+                    <p class="reportstatus" id="completionstatus">Status: <span class="status" name="status"></span></p>
+                </div>
                 <div class="modal-body">
                     <div class="card" id="quick_addActivity">
                         <div class="card-header">
@@ -126,11 +136,13 @@ use Carbon\Carbon;
                                 <div class="col-md-4 d-flex align-items-center gap-2">
                                     <label for="refno" class="form-label">Reference No:</label>
                                     <input type="text" class="form-control" id="refno" required>
+                                    <input type="hidden" id="Ar_IdCompletion" name="Ar_IdCompletion">
                                 </div>
 
                                 <div class="col-md-4 d-flex align-items-center gap-2">
                                     <label for="date" class="form-label">Date Created:</label>
                                     <input type="date" class="form-control" id="date" required>
+                                    <input type="hidden" id="time_completion" name="time_completion">
                                 </div>
 
                                 <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
@@ -204,47 +216,24 @@ use Carbon\Carbon;
                     </div>
 
                     
+
             <div class="card mt-2" id="MultiParticipant">
                 <div class="card-header">
                     Approvers
                 </div>
-
-                <div class="card-body">
-                    <div class="row">
-
-                        <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                            <label for="company_name" class="form-label">Company Name:</label>
-                            <input type="text" class="form-control" id="company_name" placeholder=""
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                            <label for="approver_name" class="form-label">Approver Name:</label>
-                            <input type="text" class="form-control" id="approver_name" placeholder=""
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                            <label for="position" class="form-label">Position:</label>
-                            <input type="text" class="form-control" id="position" placeholder=""
-                                value="" required>
-                        </div>
-
-                        <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                            <label for="email_add" class="form-label">Email:</label>
-                            <input type="text" class="form-control" id="email_add" placeholder=""
-                                value="" required>
-                        </div>
-
-                    </div>
+                <div class="card-body" id="approvers-container">
+                    <!-- This is where the approvers will be dynamically inserted -->
                 </div>
-
+                <div class="card-footer">
+                    <button type="button" class="btn btn-primary" id="add-approver" disabled>Add</button>
+                </div>
             </div>
 
                     <div class="d-flex justify-content-center gap-2 mt-2 custom-position">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                         <button type="button" id = "EditButton" class="btn btn-primary">Edit</button>
                         <button type="button" id = "SaveChanges" class="btn btn-success">Save Changes</button>
+                        <button type="button" id = "SendtoClient" class="btn btn-success" disabled>Send to Client</button>
                         <button type="button" id = "Cancel" class="btn btn-danger">Cancel</button>
                     </div>
 

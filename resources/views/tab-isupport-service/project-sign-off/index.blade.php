@@ -50,9 +50,9 @@
 
         <div class="table-btn-container">
             {{-- <a class="btn btn-success" href="#" role="button" target="_blank">Print</a> --}}
-            <a class="btn btn-success"
+            {{-- <a class="btn btn-success"
                 href="{{ route('tab-isupport-service.project-sign-off.print', ['dateFrom' => request('dateFrom'), 'dateTo' => request('dateTo'), 'engineers' => request('engineers')]) }}"
-                role="button" target="_blank">Print</a>
+                role="button" target="_blank">Print</a> --}}
         </div>
 
         <table id="implementation-datatable" class="table table-striped">
@@ -80,7 +80,7 @@
                 @if (isset($projects))
                     @foreach ($projects as $project)
                     <tr data-toggle="modal" data-target="#porjectSignOffModal" data-project-id="{{ $project->id }}" data-created="{{ $project->created_by }}" data-deliverables="{{$project->deliverables}}" data-attachment="{{$project->attachment}}">
-                            <td>{{ $project->created_date }}</td>
+                            <td>{{ $project->date_created }}</td>
                             <td>{{ $project->proj_name }}</td>
                             <td>{{ $project->business_unit }}</td>
                             <td>{{ $project->product_line }}</td>
@@ -139,9 +139,14 @@
     <script src="{{ asset('assets/tab-isupport-service/script.js') }}"></script>
     <script src="{{ asset('assets/Modal/isupport-modal.js') }}"></script>
 
-    <!-- DataTables Buttons Extension -->
-    <script src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.html5.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.colVis.min.js"></script>
+     <!-- Include DataTables Buttons Extension JavaScript -->
+     <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+     <script src="https://cdn.datatables.net/buttons/1.7.1/js/dataTables.buttons.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+     <script src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.html5.min.js"></script>
+     <script src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.print.min.js"></script>
+     <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
+
+
 @endsection

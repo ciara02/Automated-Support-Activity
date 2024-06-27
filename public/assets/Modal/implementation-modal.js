@@ -1,54 +1,65 @@
-function hidebutton(){
-    $("#edit_button, #proj_completedBtn").hide();
+function hidebutton() {
+    $("#proj_completedBtn").hide();
 }
 
-function hideSaveBackbutton(){
+function hideSaveBackbutton() {
     $("#backBtn, #saveBtn").hide();
 }
 
-function showSaveBackbutton(){
+function showSaveBackbutton() {
     $("#backBtn, #saveBtn").show();
 }
 
-function showbutton(){
+function showbutton() {
     $("#edit_button, #proj_completedBtn").show();
 }
 
-function disableform(){
+function disableform() {
     // Disable text fields and dropdowns in modal body
     $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select').prop('disabled', true);
 }
 
-function enableform(){
+function enableform() {
     // Disable text fields and dropdowns in modal body
     $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select').not('#mondayUsed').prop('disabled', false);
 }
 
-$(document).ready(function() {
-    $('#implementation-datatable tbody').on('click', 'tr', function() {
+$(document).ready(function () {
+    $('#implementation-datatable tbody').on('click', 'tr', function () {
         // Show the modal and disable inputs (assuming disableInputs function is defined)
         $('#implementation-modal').modal('show');
         disableform();
         var status = $(this).find('.signoff-status').text().trim();
         console.log(status);
 
-        if(status == "For Approval"){
-            $("#proj_signOffBtn").hide();
+        if (status == "For Approval") {
+            $("#proj_signOffBtn").show();
+            $("#edit_button").show();
             $("#mandayrefCard").hide();
             hideSaveBackbutton();
-        }else if(status == "Approved"){
+            // edit_button
+        } else if (status == "Approved") {
             $("#mandayrefCard").hide();
+            $("#edit_button").show();
             $("#proj_signOffBtn").show();
             hidebutton();
             hideSaveBackbutton();
         }
-        else if(status == "Disapproved"){
-            $("#proj_signOffBtn").hide();
+        else if (status == "Disapproved") {
+            $("#proj_signOffBtn").show();
+            $("#edit_button").show();
             $("#mandayrefCard").hide();
             hidebutton();
             hideSaveBackbutton();
         }
-        else{
+        else if (status == "Draft") {
+            $("#proj_signOffBtn").show();
+            $("#edit_button").show();
+            $("#mandayrefCard").hide();
+            hidebutton();
+            hideSaveBackbutton();
+        }
+        else {
             showbutton();
             $("#proj_signOffBtn").hide();
             $("#mandayrefCard").hide();
@@ -80,7 +91,7 @@ $(document).ready(function() {
         $("#projectCode").val(projectCode);
 
         var projectID = $(this).data('id');
-       console.log("Project ID: "+projectID);
+        console.log("Project ID: " + projectID);
         $('#projectID').val(projectID);
 
 
@@ -96,9 +107,9 @@ $(document).ready(function() {
         // Trigger change event to update Select2 dropdown
         service_CatDropdown.trigger('change');
         $("#serviceCategory").val(service_Cat);
-        
-        var proj_types= $(this).data('type');
-        console.log("Project Type: "+ proj_types);
+
+        var proj_types = $(this).data('type');
+        console.log("Project Type: " + proj_types);
         // Check if service_Cat is null or empty and replace with "N/A"
         proj_types = proj_types ? proj_types : "N/A";
         var proj_typesDropdown = $('#projectType');
@@ -111,8 +122,8 @@ $(document).ready(function() {
         $("#projectType").val(proj_types);
         $("#project_type").text(proj_types);
 
-        var proj_Manager= $(this).data('manager');
-        console.log("Project Manager: "+ proj_Manager);
+        var proj_Manager = $(this).data('manager');
+        console.log("Project Manager: " + proj_Manager);
         // Check if service_Cat is null or empty and replace with "N/A"
         proj_Manager = proj_Manager ? proj_Manager : "N/A";
         var proj_ManagerDropdown = $('#projectManager');
@@ -123,14 +134,14 @@ $(document).ready(function() {
         // Trigger change event to update Select2 dropdown
         proj_ManagerDropdown.trigger('change');
         $("#projectManager").val(proj_Manager);
-        
+
         ////////////////array team members display dropdown
         var proj_members = $(this).data('members');
         console.log("Project Members: " + proj_members);
         // Check if proj_members is null or empty and replace with an empty array
         proj_members = proj_members ? proj_members.split(',') : [];
         // Filter out empty or whitespace-only values and remove duplicates
-        proj_members = proj_members.filter(function(member) {
+        proj_members = proj_members.filter(function (member) {
             return member.trim() !== "";
         });
         proj_members = Array.from(new Set(proj_members));
@@ -138,7 +149,7 @@ $(document).ready(function() {
         // Remove existing options (if any)
         proj_membersDropdown.empty();
         // Add each unique project member as a separate option
-        proj_members.forEach(function(member) {
+        proj_members.forEach(function (member) {
             // Trim whitespace from member name
             var trimmedMember = member.trim();
             // Add a new option for each project member
@@ -146,11 +157,11 @@ $(document).ready(function() {
         });
         // Trigger change event to update Select2 dropdown
         proj_membersDropdown.trigger('change');
-        
+
 
         ////////////Business unit////////////////
-        var business_unit= $(this).find('.business_unit').text().trim();
-        console.log("Business Unit: "+ business_unit);
+        var business_unit = $(this).find('.business_unit').text().trim();
+        console.log("Business Unit: " + business_unit);
         // Check if service_Cat is null or empty and replace with "N/A"
         business_unit = business_unit ? business_unit : "N/A";
         var business_unitDropdown = $('#businessUnit');
@@ -163,8 +174,8 @@ $(document).ready(function() {
         $("#businessUnit").val(business_unit);
 
         ////////////Product Line////////////////
-        var productLine= $(this).find('.prod_Line').text().trim();
-        console.log("Product Line: "+ productLine);
+        var productLine = $(this).find('.prod_Line').text().trim();
+        console.log("Product Line: " + productLine);
         // Check if service_Cat is null or empty and replace with "N/A"
         productLine = productLine ? productLine : "N/A";
         var productLineDropdown = $('#productLine');
@@ -177,49 +188,49 @@ $(document).ready(function() {
         $("#productLine").val(productLine);
 
         ////////////OR////////////////////////
-        var or= $(this).find('.or').text().trim();
+        var or = $(this).find('.or').text().trim();
         $("#or").val(or);
 
-         ////////////MBS////////////////////////
-         var mbs= $(this).find('.mbs').text().trim();
-         $("#mbs").val(mbs);
+        ////////////MBS////////////////////////
+        var mbs = $(this).find('.mbs').text().trim();
+        $("#mbs").val(mbs);
 
-          ////////////INV///////////////////////
-          var inv= $(this).find('.inv').text().trim();
-          $("#inv").val(inv);
+        ////////////INV///////////////////////
+        var inv = $(this).find('.inv').text().trim();
+        $("#inv").val(inv);
 
-          ///////////Manday////////////////////////
-        var manday= $(this).find('.manday').text().trim();
+        ///////////Manday////////////////////////
+        var manday = $(this).find('.manday').text().trim();
         $("#projectMandays").val(manday);
 
-         ////////////MBS////////////////////////
-         var proj_amount = $(this).find('.proj_amount').text().trim();
-         // Remove commas from proj_amount
-         proj_amount = proj_amount.replace(/,/g, '');
-         console.log(proj_amount);
-         $("#projectAmountGross").val(proj_amount);
-         
+        ////////////MBS////////////////////////
+        var proj_amount = $(this).find('.proj_amount').text().trim();
+        // Remove commas from proj_amount
+        proj_amount = proj_amount.replace(/,/g, '');
+        console.log(proj_amount);
+        $("#projectAmountGross").val(proj_amount);
+
 
         ////////////PO#///////////////////////
-          var po_number= $(this).find('.po_number').text().trim();
-          $("#poNumber").val(po_number);
+        var po_number = $(this).find('.po_number').text().trim();
+        $("#poNumber").val(po_number);
 
         ////////////SO////////////////////////
-        var or= $(this).find('.so_number').text().trim();
+        var or = $(this).find('.so_number').text().trim();
         $("#soNumber").val(or);
 
-         ////////////FT////////////////////////
-         var mbs= $(this).find('.ft_number').text().trim();
-         $("#ftNumber").val(mbs);
+        ////////////FT////////////////////////
+        var mbs = $(this).find('.ft_number').text().trim();
+        $("#ftNumber").val(mbs);
 
-          ////////////Special Instruction///////////////////////
-          var inv= $(this).find('.special_ins').text().trim();
-          $("#specialInstruction").val(inv);
+        ////////////Special Instruction///////////////////////
+        var inv = $(this).find('.special_ins').text().trim();
+        $("#specialInstruction").val(inv);
 
-          ////////////Reseller////////////////////////
-        var reseller= $(this).find('.reseller').text().trim();
+        ////////////Reseller////////////////////////
+        var reseller = $(this).find('.reseller').text().trim();
         $("#resellers").val(reseller);
-            
+
         var value = $(this).data('value').split('|');
         var cashAdvance = value[0];
         var resellerContact = value[1];
@@ -257,193 +268,193 @@ $(document).ready(function() {
             $("#perMondayCost").val(projectCost);
         }
 
-        var eu_loc= $(this).data('euloc');
+        var eu_loc = $(this).data('euloc');
         $("#endUserLocation").val(eu_loc);
-        console.log(endUserLocation);
+        // console.log(endUserLocation);
 
-////////////////////attachments/////////
-$("#implementAttachment").empty();
+        ////////////////////attachments/////////
+        $("#implementAttachment").empty();
 
-var attachmentImplement = $(this).data('attachments');
-var attachmentArray = attachmentImplement.split(',').map(function(item) {
-    return item.trim(); // Remove any leading or trailing whitespace from each item
-});
+        var attachmentImplement = $(this).data('attachments');
+        var attachmentArray = attachmentImplement.split(',').map(function (item) {
+            return item.trim(); // Remove any leading or trailing whitespace from each item
+        });
 
-// Create a container div for all attachments
-var attachmentsWrapper = $('<div class="attachments-wrapper"></div>');
-attachmentsWrapper.css({ display: 'flex', justifyContent: "center" }); // Display all attachments in a single row
+        // Create a container div for all attachments
+        var attachmentsWrapper = $('<div class="attachments-wrapper"></div>');
+        attachmentsWrapper.css({ display: 'flex', justifyContent: "center" }); // Display all attachments in a single row
 
-// Iterate over each attachment in the array
-attachmentArray.forEach(function(attachment) {
-    var attachmentParts = attachment.split('.');
-    var attachmentName = attachmentParts.slice(0, -1).join('.'); // Join all parts except the last one
-    var fileType = attachmentParts.slice(-1)[0];
+        // Iterate over each attachment in the array
+        attachmentArray.forEach(function (attachment) {
+            var attachmentParts = attachment.split('.');
+            var attachmentName = attachmentParts.slice(0, -1).join('.'); // Join all parts except the last one
+            var fileType = attachmentParts.slice(-1)[0];
 
-    // Map file extensions to MIME types
-    var mimeTypes = {
-        'pdf': 'application/pdf',
-        'png': 'image/png',
-        'jpg': 'image/jpeg',
-        'jpeg': 'image/jpeg',
-        'xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        'xls': 'application/vnd.ms-excel',
-        'doc': 'application/msword',
-        'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-        'txt': 'text/plain'
-        // Add more file types as needed
-    };
+            // Map file extensions to MIME types
+            var mimeTypes = {
+                'pdf': 'application/pdf',
+                'png': 'image/png',
+                'jpg': 'image/jpeg',
+                'jpeg': 'image/jpeg',
+                'xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                'xls': 'application/vnd.ms-excel',
+                'doc': 'application/msword',
+                'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                'txt': 'text/plain'
+                // Add more file types as needed
+            };
 
-    // Map file types to their corresponding image paths
-    var imagePaths = {
-        'pdf': '/assets/img/pdf.png',
-        'png': '/assets/img/png.png',
-        'jpg': '/assets/img/jpg.png',
-        'jpeg': '/assets/img/jpeg.png',
-        'xlsx': '/assets/img/excel.png',
-        'xls': '/assets/img/excel.png',
-        'doc': '/assets/img/doc.png',
-        'docx': '/assets/img/doc.png',
-        'txt': '/assets/img/txt.png'
-        // Add more file types and image paths as needed
-    };
+            // Map file types to their corresponding image paths
+            var imagePaths = {
+                'pdf': '/assets/img/pdf.png',
+                'png': '/assets/img/png.png',
+                'jpg': '/assets/img/jpg.png',
+                'jpeg': '/assets/img/jpeg.png',
+                'xlsx': '/assets/img/excel.png',
+                'xls': '/assets/img/excel.png',
+                'doc': '/assets/img/doc.png',
+                'docx': '/assets/img/doc.png',
+                'txt': '/assets/img/txt.png'
+                // Add more file types and image paths as needed
+            };
 
-    // Determine MIME type based on file type
-    var mimeType = mimeTypes[fileType] || 'application/octet-stream';
+            // Determine MIME type based on file type
+            var mimeType = mimeTypes[fileType] || 'application/octet-stream';
 
-    // Create a Blob object representing the data to be downloaded
-    var blob = new Blob([""], { type: mimeType });
+            // Create a Blob object representing the data to be downloaded
+            var blob = new Blob([""], { type: mimeType });
 
-    // Create a temporary URL for the Blob object
-    var url = URL.createObjectURL(blob);
+            // Create a temporary URL for the Blob object
+            var url = URL.createObjectURL(blob);
 
-    // Create a container div for the attachment
-    var attachmentContainer = $('<div class="attachment-container"></div>');
-    attachmentContainer.css({ textAlign: "center", marginBottom: "10px", fontSize: "12px" ,marginRight: "20px"}); // Apply CSS styles to the container
+            // Create a container div for the attachment
+            var attachmentContainer = $('<div class="attachment-container"></div>');
+            attachmentContainer.css({ textAlign: "center", marginBottom: "10px", fontSize: "12px", marginRight: "20px" }); // Apply CSS styles to the container
 
-    // Create a download link
-    var downloadLink = $('<a></a>');
+            // Create a download link
+            var downloadLink = $('<a></a>');
 
-    if (fileType in imagePaths) {
-        // Create an image element
-        var imageElement = $('<img>');
+            if (fileType in imagePaths) {
+                // Create an image element
+                var imageElement = $('<img>');
 
-        // Set the source (URL) of the image based on the file type
-        imageElement.attr('src', imagePaths[fileType]); // Set the image source based on file type
+                // Set the source (URL) of the image based on the file type
+                imageElement.attr('src', imagePaths[fileType]); // Set the image source based on file type
 
-        // Set the width and height of the image
-        imageElement.css({ width: '75px', height: '75px',transition: "transform 0.2s ease-in-out" }); // Adjust the width and height as needed
-        imageElement.hover(
-            function() {
-                $(this).css("transform", "scale(1.2)"); // Increase size on hover
-            },
-            function() {
-                $(this).css("transform", "scale(1)"); // Reset size when not hovered
+                // Set the width and height of the image
+                imageElement.css({ width: '75px', height: '75px', transition: "transform 0.2s ease-in-out" }); // Adjust the width and height as needed
+                imageElement.hover(
+                    function () {
+                        $(this).css("transform", "scale(1.2)"); // Increase size on hover
+                    },
+                    function () {
+                        $(this).css("transform", "scale(1)"); // Reset size when not hovered
+                    }
+                );
+                // Append the image element to the download link
+                downloadLink.append(imageElement);
             }
-        );
-        // Append the image element to the download link
-        downloadLink.append(imageElement);
-    }
 
-    // Set download link attributes
-    downloadLink.attr({ href: url, download: attachmentName });
-    downloadLink.css({ display: 'block', textAlign: 'center', marginBottom: '10px' }); // Apply CSS styles to the download link
+            // Set download link attributes
+            downloadLink.attr({ href: url, download: attachmentName });
+            downloadLink.css({ display: 'block', textAlign: 'center', marginBottom: '10px' }); // Apply CSS styles to the download link
 
-    // Append the download link to the container div
-    attachmentContainer.append(downloadLink);
+            // Append the download link to the container div
+            attachmentContainer.append(downloadLink);
 
-    // Create a span element for the attachment name
-    var attachmentSpan = $('<span></span>').text(attachmentName);
-    attachmentSpan.css('word-break', 'break-all'); 
-    attachmentSpan.css('max-width', '100px'); // Adjust the width as needed
-    attachmentSpan.css('font-weight', 'bold');
-    // Shorten attachment name if necessary
-    if (attachmentName.length > 15) {
-        attachmentSpan.text(attachmentName.substring(0, 15) + "...");
-    }
+            // Create a span element for the attachment name
+            var attachmentSpan = $('<span></span>').text(attachmentName);
+            attachmentSpan.css('word-break', 'break-all');
+            attachmentSpan.css('max-width', '100px'); // Adjust the width as needed
+            attachmentSpan.css('font-weight', 'bold');
+            // Shorten attachment name if necessary
+            if (attachmentName.length > 15) {
+                attachmentSpan.text(attachmentName.substring(0, 15) + "...");
+            }
 
-    // Set display property to inline-block to allow for width adjustments
-    attachmentSpan.css('display', 'inline-block');
-    // Append the attachment span to the container div
-    attachmentContainer.append(attachmentSpan);
+            // Set display property to inline-block to allow for width adjustments
+            attachmentSpan.css('display', 'inline-block');
+            // Append the attachment span to the container div
+            attachmentContainer.append(attachmentSpan);
 
-    // Append the container div to the attachments wrapper
-    attachmentsWrapper.append(attachmentContainer);
-});
+            // Append the container div to the attachments wrapper
+            attachmentsWrapper.append(attachmentContainer);
+        });
 
-// Append the attachments wrapper to #implementAttachment
-$('#implementAttachment').append(attachmentsWrapper);
+        // Append the attachments wrapper to #implementAttachment
+        $('#implementAttachment').append(attachmentsWrapper);
 
 
 
 
-   
+
 
     });
-    $('#edit_button').click(function() {
-        console.log('Edit button clicked!');
+    $('#edit_button').click(function () {
         enableform();
         hidebutton();
         showSaveBackbutton();
+        $("#edit_button").hide();
         $("#mandayrefCard").show();
         $("#proj_signOffBtn").hide();
         $("#report_text").hide();
         $("#project_type").hide();
     });
     // Prevent form submission if "N/A" is selected
-    $('#implement_maintain').submit(function(event) {
+    $('#implement_maintain').submit(function (event) {
         var serviceCategory = $('#serviceCategory').val();
         var projectCode = $('#projectCode').val();
-        if (serviceCategory === "N/A" || projectCode === "N/A" ) {
+        if (serviceCategory === "N/A" || projectCode === "N/A") {
             event.preventDefault();
             alert("Please select a valid category.");
             // Optionally, you can focus on the select dropdown or provide other feedback to the user.
         }
-});
-
-  
-});
-
-$(document).ready(function() {
-  $('#implementation-modal').on('shown.bs.modal', function () {
-
-    $('#projectManager').select2({
-        width: '100%',
-        multiple: false,
-         dropdownParent: $('#implementation-modal .modal-content'),
-        tags: true,
-        ajax: {
-            url: '/ldap',
-            dataType: 'json',
-            delay: 50,
-            data: function (params) {
-                return {
-                    search: params.term // Search term
-                };
-            },
-            processResults: function (data) {
-                return {
-                    results: $.map(data, function (item) {
-                        return {
-                            id: item.engineer, // Use the engineer's name as the id
-                            text: item.engineer, // And display text
-                        };
-                    }).sort(function(a, b) {
-                        // Compare the engineer names (text) to sort them alphabetically
-                        return a.text.localeCompare(b.text);
-                    })
-                };
-            }
-        },
-        templateResult: function(data) {
-            if (!data.email) {
-                return data.text;
-            }
-            return $('<span>' + data.text + ' (' + data.email + ')</span>');
-        },
-        escapeMarkup: function(markup) {
-            return markup;
-        }
     });
+
+
+});
+
+$(document).ready(function () {
+    $('#implementation-modal').on('shown.bs.modal', function () {
+
+        $('#projectManager').select2({
+            width: '100%',
+            multiple: false,
+            dropdownParent: $('#implementation-modal .modal-content'),
+            tags: true,
+            ajax: {
+                url: '/ldap',
+                dataType: 'json',
+                delay: 50,
+                data: function (params) {
+                    return {
+                        search: params.term // Search term
+                    };
+                },
+                processResults: function (data) {
+                    return {
+                        results: $.map(data, function (item) {
+                            return {
+                                id: item.engineer, // Use the engineer's name as the id
+                                text: item.engineer, // And display text
+                            };
+                        }).sort(function (a, b) {
+                            // Compare the engineer names (text) to sort them alphabetically
+                            return a.text.localeCompare(b.text);
+                        })
+                    };
+                }
+            },
+            templateResult: function (data) {
+                if (!data.email) {
+                    return data.text;
+                }
+                return $('<span>' + data.text + ' (' + data.email + ')</span>');
+            },
+            escapeMarkup: function (markup) {
+                return markup;
+            }
+        });
 
         $('#projectCode').select2({
             width: '100%',
@@ -521,7 +532,7 @@ $(document).ready(function() {
             }
         });
 
-     $('#productLine').select2({
+        $('#productLine').select2({
             width: '100%',
             multiple: false,
             dropdownParent: $('#implementation-modal .modal-content'),
@@ -578,26 +589,26 @@ $(document).ready(function() {
                                 text: item.engineer, // And display text
                                 created_date: item.created_date // Add the engineer's creation date
                             };
-                        }).sort(function(a, b) {
+                        }).sort(function (a, b) {
                             // Compare the engineer names (text) to sort them alphabetically
                             return a.text.localeCompare(b.text);
                         })
                     };
                 }
             },
-            templateResult: function(data) {
+            templateResult: function (data) {
                 if (!data.email) {
                     return data.text;
                 }
                 return $('<span>' + data.text + ' (' + data.email + ')</span>');
             },
-            escapeMarkup: function(markup) {
+            escapeMarkup: function (markup) {
                 return markup;
             }
         });
     });
-       // Event listener for changes in the selected team members
-       $('#engineers').on('change', function (e) {
+    // Event listener for changes in the selected team members
+    $('#engineers').on('change', function (e) {
         var selectedEngineers = $(this).select2('data');
         var emails = selectedEngineers.map(function (engineer) {
             return engineer.email; // Extract the email of each selected engineer
@@ -616,35 +627,35 @@ $(document).ready(function() {
         $('#pm_email').val(selectedManager.email); // Set the value of the hidden input to the selected manager's email
     });
 
-    $('#productLine').on('change', function() {
+    $('#productLine').on('change', function () {
         updateProductLine();
-        });
-    
-        //for passing data of productline and productCode
-        function updateProductLine() {
+    });
+
+    //for passing data of productline and productCode
+    function updateProductLine() {
         var selectedProductLines = $('#productLine').select2('data');
-        var productLineDescriptions = selectedProductLines.map(function(productLine) {
+        var productLineDescriptions = selectedProductLines.map(function (productLine) {
             return productLine.text; // Retrieve the description instead of the value
         }).join(', ');
         $('#iSupport_product').val(productLineDescriptions);
     }
 
-    $(function(){
+    $(function () {
         // Bind the calculate function to the input event of projectMandays and projectAmountGross
         $('#projectMandays, #projectAmountGross').on('input', calculate);
         // Bind the calculate function to the input event of cashAdvance
         $('#cashAdvance').on('input', calculate);
-    
+
         function calculate() {
             var pMandays = parseInt($('#projectMandays').val()) || 0;
             var pGross = parseInt($('#projectAmountGross').val()) || 0;
             var pCash = parseInt($('#cashAdvance').val()) || 0;
-    
+
             var pNet = pGross - pCash;
-    
+
             // Check if pMandays is not zero before performing the division
             var pMcost = (pMandays !== 0) ? pNet / pMandays : 0;
-    
+
             // Update the corresponding input fields with the calculated values
             $('#projectAmountNet').val(pNet);
             $('#perMondayCost').val(pMcost);
@@ -652,21 +663,21 @@ $(document).ready(function() {
     });
 });
 
-$(document).ready(function() {
-$('#implementation-datatable tbody').on('click', 'tr', function() {
-    $('#implementation-modal').on('shown.bs.modal', function () {
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
-        
-        var projectId = $('#projectID').val().trim(); // Get projectId from your HTML element
-        var projectIdArray = projectId.split(',').filter(function(id) {
-            return id.trim() !== "";
-        });
-    
-        var engineers = $('#engineers').val(); // Get engineers array from your HTML element
+$(document).ready(function () {
+    $('#implementation-datatable tbody').on('click', 'tr', function () {
+        $('#implementation-modal').on('shown.bs.modal', function () {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+
+            var projectId = $('#projectID').val().trim(); // Get projectId from your HTML element
+            var projectIdArray = projectId.split(',').filter(function (id) {
+                return id.trim() !== "";
+            });
+
+            var engineers = $('#engineers').val(); // Get engineers array from your HTML element
             console.log("Engineers before split:", engineers); // Log engineers before splitting
             console.log(projectIdArray);
 
@@ -677,13 +688,13 @@ $('#implementation-datatable tbody').on('click', 'tr', function() {
                     projectId: projectIdArray,
                     engineers: engineers
                 },
-                success: function(response) {
+                success: function (response) {
                     // Handle success response
                     console.log(response);
                     // You can do something with the response here, for example, update UI
                     $('#mondayUsed').val(response.totalMandaysAll);
                 },
-                error: function(xhr, status, error) {
+                error: function (xhr, status, error) {
                     // Handle error
                     console.error(xhr.responseText);
                 }
@@ -691,24 +702,24 @@ $('#implementation-datatable tbody').on('click', 'tr', function() {
         });
     });
 });
-$(document).ready(function() {
-    $('#implementation-datatable tbody').on('click', 'tr', function() {
+$(document).ready(function () {
+    $('#implementation-datatable tbody').on('click', 'tr', function () {
         $('#implementation-modal').on('shown.bs.modal', function () {
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
-            
+
             var projectId = $('#projectID').val().trim(); // Get projectId from your HTML element
-            var projectIdArray = projectId.split(',').filter(function(id) {
+            var projectIdArray = projectId.split(',').filter(function (id) {
                 return id.trim() !== "";
             });
-            
+
             // Get the HTML content of the column containing engineers
             var engineers = $('#engineers').val();
             console.log("Engineers Before Split:", engineers); // Log engineers
-       
+
 
             // Make an AJAX request to fetch the engineer manday values
             $.ajax({
@@ -718,7 +729,7 @@ $(document).ready(function() {
                     projectId: projectIdArray,
                     engineers: engineers
                 },
-                success: function(response) {
+                success: function (response) {
                     console.log('Success', response);
                     // Log the engineer manday values
                     console.log('Engineer Mandays:', response.engineerMandays);
@@ -726,7 +737,7 @@ $(document).ready(function() {
                     $("#doerContainer").empty();
 
                     // Iterate over each engineer and its corresponding mandays
-                    engineers.forEach(function(engineer) {
+                    engineers.forEach(function (engineer) {
                         var mandays = response.engineerMandays[engineer] || 0; // Use 0 if engineer has no mandays
                         var roundedMandays = mandays % 1 === 0 ? mandays : parseFloat(mandays).toFixed(2);
                         // Create input fields for engineer name and mandays
@@ -740,7 +751,7 @@ $(document).ready(function() {
                         $("#doerContainer").append(inputHTML);
                     });
                 },
-                error: function(xhr, status, error) {
+                error: function (xhr, status, error) {
                     console.error(xhr.responseText);
                 }
             });
@@ -749,20 +760,20 @@ $(document).ready(function() {
 });
 
 
-$(document).ready(function() {
-    $('#implementation-datatable tbody').on('click', 'tr', function() {
+$(document).ready(function () {
+    $('#implementation-datatable tbody').on('click', 'tr', function () {
         $('#implementation-modal').on('shown.bs.modal', function () {
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
-            
+
             var projectId = $('#projectID').val().trim(); // Get projectId from your HTML element
-            var projectIdArray = projectId.split(',').filter(function(id) {
+            var projectIdArray = projectId.split(',').filter(function (id) {
                 return id.trim() !== "";
             });
-            
+
             // Get the HTML content of the column containing engineers
             var engineers = $('#engineers').val();
             console.log("Engineers Before Split:", engineers); // Log engineers
@@ -774,14 +785,14 @@ $(document).ready(function() {
                     projectId: projectIdArray,
                     engineers: engineers
                 },
-                success: function(response) {
+                success: function (response) {
                     console.log('Success', response);
-                
+
                     // Empty the container first
                     $("#mandayRefContainer").empty();
-                
+
                     // Iterate over each ar_refNo in the response array
-                    response.forEach(function(arRefNo) {
+                    response.forEach(function (arRefNo) {
                         // Create input fields for reference numbers
                         var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2" style="text-align: center;">\
                         <p class="ar_refNo" style="width: 100%;"><strong>ASA#: </strong><a href="/your-link/' + arRefNo + '" target="_blank">' + arRefNo + '</a></p>\
@@ -790,9 +801,9 @@ $(document).ready(function() {
                         $("#mandayRefContainer").append(inputHTML);
                     });
                 },
-                
-                
-                error: function(xhr, status, error) {
+
+
+                error: function (xhr, status, error) {
                     console.error(xhr.responseText);
                 }
             });
@@ -800,20 +811,20 @@ $(document).ready(function() {
     });
 });
 
-$(document).ready(function() {
-    $('#implementation-datatable tbody').on('click', 'tr', function() {
+$(document).ready(function () {
+    $('#implementation-datatable tbody').on('click', 'tr', function () {
         $('#implementation-modal').on('shown.bs.modal', function () {
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
-            
+
             var projectId = $('#projectID').val().trim(); // Get projectId from your HTML element
-            var projectIdArray = projectId.split(',').filter(function(id) {
+            var projectIdArray = projectId.split(',').filter(function (id) {
                 return id.trim() !== "";
             });
-            
+
             // Make an AJAX request to fetch the payment status, updated by, and date values
             $.ajax({
                 url: '/tab-isupport/PaymentStatus',
@@ -821,34 +832,652 @@ $(document).ready(function() {
                 data: {
                     projectId: projectIdArray
                 },
-                success: function(response) {
+                success: function (response) {
                     console.log('Success', response);
-                    
+
                     // Empty the container first
                     $("#paymentStatusContainer").empty();
-                    
+
                     // Iterate over each payment status object in the response array
-                    response.forEach(function(payment) {
+                    response.forEach(function (payment) {
                         // Extract payment status, updated by, and date values
                         var status = payment.payment_status;
                         var updatedBy = payment.updated_by;
                         var date = payment.date;
-                        
+
                         // Create paragraph elements to display payment status, updated by, and date
                         var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mb-2">\
                         <input class="form-control payment_status" value="' + status + '"  style="width: 50%;" disabled>\
                         <input class="form-control date" value="' + date + '" style="width: 20%;" disabled>\
                         <input class="form-control updated_by" value="' + updatedBy + '" style="width: 30%;" disabled>\
                         </div>';
-                        
+
                         // Append paragraph elements to the container
                         $("#paymentStatusContainer").append(inputHTML);
                     });
                 },
-                error: function(xhr, status, error) {
+                error: function (xhr, status, error) {
                     console.error(xhr.responseText);
                 }
             });
         });
+    });
+});
+
+/////////////////////////////// Filtering Function /////////////////////////
+
+$(document).ready(function () {
+    var table = $('#implementation-datatable').DataTable(); // Initialize DataTable
+
+    $('#status').change(function () {
+        var selectedStatus = $(this).val(); // Get the selected status from the dropdown
+
+        // Apply filter based on selectedStatus
+        if (selectedStatus === 'All') {
+            // Clear any existing search and redraw the table to show all rows
+            table.search('').columns().search('').draw();
+        } else {
+            // Apply filter to the "Completed" column based on selectedStatus
+            table.column(15).search(selectedStatus).draw();
+        }
+    });
+});
+
+/////////////////////////////// Cloning /////////////////////////
+
+$(document).ready(function () {
+    // Add new participant and position field
+    $("#divApprovers").on("click", ".add-field", function () {
+        var newFields = $(".cloned-fields:first").clone();
+
+        // Show both "Add" and "Remove" buttons in the new clone
+        newFields.find('.add-field, .remove-field').show();
+
+        // Clear the values in the cloned fields
+        newFields.find('input').val('');
+
+        // Append the clones to their respective containers
+        $(this).closest('.cloned-fields').after(newFields);
+    });
+
+    // Remove participant and position field
+    $("#divApprovers").on("click", ".remove-field", function () {
+        $(this).closest('.cloned-fields').remove();
+    });
+
+    // Initially hide the "Remove" button in the template
+    $(".cloned-fields:first .remove-field").hide();
+
+});
+
+
+
+
+//////////////////////////// Fetch Isupport Project , Reseller, End User, id, date created ////////////////////////
+$(document).ready(function () {
+    var table = $('#implementation-datatable').DataTable();
+    var selectedData = null;
+
+    // Store the data when a row is clicked
+    $('#implementation-datatable tbody').on('click', 'tr', function () {
+        selectedData = table.row(this).data();
+
+    });
+
+    // Show the modal and populate the fields when the button is clicked
+    $('#create_button').on('click', function () {
+        if (selectedData) {
+            // Assuming data[1] is Project, data[16] is Reseller, and data[17] is End User
+            var project = selectedData[1];
+            var created_date = selectedData[2];
+            var reseller = selectedData[16];
+            var endUser = selectedData[17];
+            var projectListId = selectedData[23];
+
+            // Set the values to the input fields
+            $('#completion_proj').val(project);
+            $('#completion_reseller').val(reseller);
+            $('#completion_enduser').val(endUser);
+
+            $('#Projectlist_id').val(projectListId);
+            $('#CreatedDate').val(created_date);
+
+            // Display the project list id in the console
+            // console.log('Project List ID:', projectListId);
+
+            // Show the modal
+            $('#signoffForm').modal('show');
+        } else {
+            alert('Please select a row from the table first.');
+        }
+    });
+
+    $('#signoffForm').on('hidden.bs.modal', function () {
+        $('body').addClass('modal-open');
+    });
+});
+
+
+/////////////////////////////// Send to Database the Project Signoff Document //////////////////
+
+$(document).ready(function () {
+
+    // Function to get the current date and time
+    function getCurrentDateTime() {
+        var now = new Date();
+        var year = now.getFullYear();
+        var month = ('0' + (now.getMonth() + 1)).slice(-2); // Add leading zero
+        var day = ('0' + now.getDate()).slice(-2); // Add leading zero
+        var hours = ('0' + now.getHours()).slice(-2); // Add leading zero
+        var minutes = ('0' + now.getMinutes()).slice(-2); // Add leading zero
+        var seconds = ('0' + now.getSeconds()).slice(-2); // Add leading zero
+
+        return year + '-' + month + '-' + day + ' ' + hours + ':' + minutes + ':' + seconds;
+    }
+
+
+    $("#ProjectSave").off("click").on("click", function () {
+
+        if ($('#attachments')[0].files.length > 0) {
+            alert("Please Click Import if you want to attach file");
+            return false;
+        }
+
+        $("#loading-overlay").show();
+
+        var currentDateTime = getCurrentDateTime();
+        $('#time').val(currentDateTime);
+
+        var project_id = ($('#Projectlist_id').val());
+        var Created_By = ($('#createdBy').val());
+        var Deliverables = ($('#txtDeliverables').val());
+        // var CreatedDate = ($('#CreatedDate').val());
+        var CreatedDateTime = ($('#time').val());
+        // var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
+
+        var Project = ($('#completion_proj').val());
+        var Reseller = ($('#completion_reseller').val());
+        var EndUser = ($('#completion_enduser').val());
+
+        // Initialize an array to store the approvers' details
+        var approversArray = [];
+
+        // Get and log details of all Approvers fields
+        $('#divApprovers .cloned-fields').each(function (index, element) {
+            var company = $(element).find('input[name="txtCompany[]"]').val();
+            var approver = $(element).find('input[name="txtApprover[]"]').val();
+            var position = $(element).find('input[name="txtPositions[]"]').val();
+            var email = $(element).find('input[name="txtEmail[]"]').val();
+
+            // Create an object for the current approver
+            var approverDetails = {
+                company: company,
+                approver: approver,
+                position: position,
+                email: email
+            };
+
+            // Add the object to the array
+            approversArray.push(approverDetails);
+
+        });
+
+        var ProjectCompletion = {
+            project_id, Deliverables, Created_By, CreatedDateTime, Project, Reseller, EndUser, approversArray
+        };
+
+        $.ajax({
+            type: 'POST',
+            url: '/EmailTemplate/Act-Report-Email-Forward/projectsavepending',
+            data: {
+                CompletionData: JSON.stringify(ProjectCompletion),
+                _token: $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function (response) {
+                `.`
+                if (response.success) {
+                    alert('Saved successfully.');
+                    $("#loading-overlay").hide();
+
+                    var routeUrl = $('#completionApprovalRoute').val();
+                    var projectId = $('#Projectlist_id').val();
+
+                    // Construct the URL with query parameter
+                    var redirectUrl = routeUrl + '?Projectlist_id=' + projectId;
+
+                    window.open(redirectUrl, '_blank');
+
+                } else {
+                    console.log('Server response error:', response);
+                    alert('Failed to Save');
+                    $("#loading-overlay").hide();
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                alert('An error occurred.');
+                console.error('AJAX error:', textStatus, errorThrown);
+                console.log('Response text:', jqXHR.responseText);
+                $("#loading-overlay").hide();
+            }
+        });
+
+
+    });
+});
+
+////////////////////////// File Saving ///////////////////////////
+
+$(document).ready(function () {
+    $("#UploadFile").off("click").on("click", function () {
+        // Get selected files
+        var fileInput = $('#attachments')[0].files;
+        var project_id = $('#Projectlist_id').val();
+
+        // Show the spinner
+        $("#spinner").show();
+
+        if (fileInput.length > 0) {
+            var form_data = new FormData();
+            for (var i = 0; i < fileInput.length; i++) {
+                form_data.append('files[]', fileInput[i]);
+            }
+            form_data.append('project_id', project_id);
+
+            // Log FormData entries
+            form_data.forEach(function (value, key) {
+                console.log(key, value);
+            });
+
+            $.ajax({
+                url: '/EmailTemplate/Act-Report-Email-Forward/SignoffAttachment',
+                dataType: 'json',
+                cache: false,
+                contentType: false,
+                processData: false,
+                data: form_data,
+                type: 'post',
+                success: function (output) {
+                    console.log('Response from server:', output);
+                    alert("Files saved successfully!");
+                    $("#spinner").hide();
+                    $("#attachments").val('');
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error:', error);
+                    alert("Error saving files.");
+                    $("#spinner").hide();
+                }
+            });
+        } else {
+            alert("Please select at least one file to upload.");
+            $("#spinner").hide();
+        }
+    });
+});
+
+/////////////////////////// Save Edit Button ////////////////////////////////////
+
+$(document).ready(function () {
+
+    $("#saveEditBtn").off("click").on("click", function () {
+
+        function getCurrentDateTime() {
+            var now = new Date();
+            var year = now.getFullYear();
+            var month = ('0' + (now.getMonth() + 1)).slice(-2); // Add leading zero
+            var day = ('0' + now.getDate()).slice(-2); // Add leading zero
+            var hours = ('0' + now.getHours()).slice(-2); // Add leading zero
+            var minutes = ('0' + now.getMinutes()).slice(-2); // Add leading zero
+            var seconds = ('0' + now.getSeconds()).slice(-2); // Add leading zero
+
+            return year + '-' + month + '-' + day + ' ' + hours + ':' + minutes + ':' + seconds;
+        }
+
+
+        $("#loading-overlay").show();
+
+        var currentDateTime = getCurrentDateTime();
+        $('#time').val(currentDateTime);
+
+        var project_id = ($('#projectlist_id').val());
+        var Created_By = ($('#createdby_approval').val());
+
+        var Deliverables = ($('#txtDeliverables').val());
+        // var CreatedDate = ($('#CreatedDate').val());
+        var CreatedDateTime = ($('#time').val());
+        // var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
+
+        var Project = ($('#projtitle_approval').val());
+        var Reseller = ($('#reseller_approval').val());
+        var EndUser = ($('#enduser_approval').val());
+
+        // Initialize an array to store the approvers' details
+        var approversArray = [];
+
+        // Get and log details of all Approvers fields
+        $('#divApprovers .cloned-fields').each(function (index, element) {
+            var company = $(element).find('input[name="txtCompany[]"]').val();
+            var approver = $(element).find('input[name="txtApprover[]"]').val();
+            var position = $(element).find('input[name="txtPositions[]"]').val();
+            var email = $(element).find('input[name="txtEmail[]"]').val();
+
+            // Create an object for the current approver
+            var approverDetails = {
+                company: company,
+                approver: approver,
+                position: position,
+                email: email
+            };
+
+            // Add the object to the array
+            approversArray.push(approverDetails);
+
+        });
+
+        var ProjectCompletion = {
+            project_id, Deliverables, Created_By, CreatedDateTime, Project, Reseller, EndUser, approversArray
+        };
+
+        $.ajax({
+            type: 'POST',
+            url: '/EmailTemplate/Act-Report-Email-Forward/projectsavepending',
+            data: {
+                CompletionData: JSON.stringify(ProjectCompletion),
+                _token: $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function (response) {
+                `.`
+                if (response.success) {
+                    alert('Saved successfully.');
+                    $("#loading-overlay").hide();
+                    location.reload();
+                } else {
+                    console.log('Server response error:', response);
+                    alert('Failed to Save');
+                    $("#loading-overlay").hide();
+                    location.reload();
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                alert('An error occurred.');
+                console.error('AJAX error:', textStatus, errorThrown);
+                console.log('Response text:', jqXHR.responseText);
+                $("#loading-overlay").hide();
+            }
+        });
+
+
+    });
+});
+
+///////////////////// End Save Edit Button ////////////////////////////////////
+
+
+///////////////////////// Send to Client /////////////////////////////////////
+$(document).ready(function () {
+
+    $("#confirmBtn").off("click").on("click", function () {
+
+
+        $("#loading-overlay").show();
+
+        var id = ($('#projectlist_id').val());
+        var CreatedBy = ($('#createdby_approval').val());
+        var CreatedDate = ($('#createddate_approval').val());
+        var ProjectTitle = ($('#projtitle_approval').val());
+        var Reseller = ($('#reseller_approval').val());
+        var EndUser = ($('#enduser_approval').val());
+
+        var Deliverables = ($('#txtDeliverables').val());
+
+        var approversArray = [];
+
+        // Get and log details of all Approvers fields
+        $('#divApprovers .cloned-fields').each(function (index, element) {
+            var company = $(element).find('input[name="txtCompany[]"]').val();
+            var approver = $(element).find('input[name="txtApprover[]"]').val();
+            var position = $(element).find('input[name="txtPositions[]"]').val();
+            var email = $(element).find('input[name="txtEmail[]"]').val();
+
+            // Create an object for the current approver
+            var approverDetails = {
+                company: company,
+                approver: approver,
+                position: position,
+                email: email
+            };
+
+            // Add the object to the array
+            approversArray.push(approverDetails);
+
+        });
+
+        var attachmentsArray = gatherAttachmentsData();
+
+        var ForApprovalData = {
+            id, CreatedBy, CreatedDate, ProjectTitle, Reseller, EndUser, Deliverables, approversArray, attachmentsArray
+        };
+
+        console.log(" Data Sent: ", ForApprovalData);
+
+        $.ajax({
+            type: 'POST',
+            url: '/EmailTemplate/Act-Report-Email-Forward/ProjectSenttoClient',
+            data: {
+                CompletionData: JSON.stringify(ForApprovalData),
+                _token: $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function (response) {
+
+                if (response.success) {
+                    alert('Email sent successfully.');
+                    $("#loading-overlay").hide();
+                    location.reload();
+                } else {
+                    console.log('Server response error:', response);
+                    alert('Failed to send email.');
+                    $("#loading-overlay").hide();
+                }
+            },
+
+            error: function (jqXHR, textStatus, errorThrown) {
+                alert('An error occurred.');
+                console.error('AJAX error:', textStatus, errorThrown);
+                console.log('Response text:', jqXHR.responseText);
+                $("#loading-overlay").hide();
+            }
+        });
+    });
+
+    // Function to gather attachments data from the container
+    function gatherAttachmentsData() {
+        var attachmentsArray = [];
+        $('#attachments-container .attachment-item').each(function (index, element) {
+            var attachmentLink = $(element).find('a');
+            var filename = attachmentLink.text();
+            var path = attachmentLink.attr('href');
+            attachmentsArray.push({
+                filename: filename,
+                path: path
+            });
+        });
+        return attachmentsArray;
+    }
+
+});
+
+///////////////////////// End Send to Client /////////////////////////////////////
+
+document.addEventListener('DOMContentLoaded', function () {
+    // Get the numerical status from the span element
+    const statusElement = document.querySelector('#projstatus');
+    const numericalStatus = statusElement.textContent.trim();
+
+    // Convert numerical status to words and corresponding CSS class
+    let statusWord;
+    let alertClass;
+
+    switch (numericalStatus) {
+        case '1':
+            statusWord = 'DRAFT';
+            alertClass = 'alert-warning';
+            break;
+        case '2':
+            statusWord = 'SENT';
+            alertClass = 'alert-info';
+            break;
+        case '3':
+            statusWord = 'APPROVED';
+            alertClass = 'alert-success';
+            break;
+        default:
+            statusWord = 'DISAPPROVED';
+            alertClass = 'alert-danger';
+            break;
+    }
+
+    // Update the HTML content
+    statusElement.innerHTML = `<div class='${alertClass}'>${statusWord}</div>`;
+});
+
+
+// Check if the Sign off is already Approved or Disapproved
+
+// document.addEventListener('DOMContentLoaded', function () {
+//     var status = $('#projstatus .status').text().trim();
+//     console.log(status);
+//     if ((status == "APPROVED") || (status == "DISAPPROVED")) {
+//         $("#confirmBtn").hide();
+//         $("#editBtn").hide();
+//     }
+// });
+
+document.addEventListener('DOMContentLoaded', function() {
+    var statusElement = document.getElementById('projstatus');
+    var statusValue = statusElement.innerText || statusElement.textContent;
+    console.log('Status Try:', statusValue);
+
+    if ((statusValue == "APPROVED") || (statusValue == "DISAPPROVED")) {
+                $("#confirmBtn").hide();
+                $("#editBtn").hide();
+            }
+});
+
+// Approvers Status
+
+document.addEventListener('DOMContentLoaded', function () {
+    // Get all elements with the class 'approverstatus'
+    const approverStatusElements = document.querySelectorAll('.approverstatus');
+
+    // Loop through each element
+    approverStatusElements.forEach(function (ApprStatus) {
+        const statusText = ApprStatus.textContent.trim();  // Get the status text
+
+        // Initialize variables for background color and text color
+        let bgColor;
+        let textColor;
+
+        // Determine the colors based on the status
+        switch (statusText) {
+            case "PENDING":
+                bgColor = '#ffc107';
+                textColor = '#212529';
+                break;
+            case "FOR APPROVAL":
+                bgColor = '#17a2b8';
+                textColor = '#fff';
+                break;
+            case "APPROVED":
+                bgColor = '#28a745';
+                textColor = '#fff';
+                break;
+            case "DISAPPROVED":
+                bgColor = '#dc3545';
+                textColor = '#fff';
+                break;
+            default:
+                bgColor = '#dc3545';
+                textColor = '#fff';
+                break;
+        }
+
+        // Update the HTML content with inline styles for color
+        ApprStatus.style.backgroundColor = bgColor;
+        ApprStatus.style.color = textColor;
+        ApprStatus.style.padding = '0.2rem 0.5rem';
+        ApprStatus.style.borderRadius = '0.25rem';
+        ApprStatus.style.display = 'inline-block';
+    });
+});
+
+
+$(document).ready(function () {
+
+    $("#cancelBtn").hide();
+    $("#saveEditBtn").hide();
+    // $("#confirmBtn").show();
+    // $("#editBtn").show();
+
+    $("#editBtn").off("click").on("click", function () {
+
+        $("#txtDeliverables").removeAttr("disabled");
+        $("#divApprovers input").removeAttr("disabled");
+        $("#divApprovers button").removeAttr("disabled");
+
+        $("#cancelBtn").show();
+        $("#saveEditBtn").show();
+        $("#confirmBtn").hide();
+        $("#editBtn").hide();
+
+    });
+
+    $("#cancelBtn").off("click").on("click", function () {
+        $("#txtDeliverables").attr("disabled", "disabled");
+        $("#divApprovers input").attr("disabled", "disabled");
+        $("#divApprovers button").attr("disabled", "disabled");
+
+        $("#cancelBtn").hide();
+        $("#saveEditBtn").hide();
+        $("#confirmBtn").show();
+        $("#editBtn").show();
+    });
+});
+
+$(document).ready(function () {
+
+    var table = $('#implementation-datatable').DataTable();
+    var selectedData = null;
+
+    // Store the data when a row is clicked
+    $('#implementation-datatable tbody').on('click', 'tr', function () {
+        selectedData = table.row(this).data();
+
+    });
+
+    $("#proj_signOffBtn").off("click").on("click", function () {
+
+        if (selectedData) {
+            var projectListId = selectedData[23];
+
+            $('#projectsignoff_id').val(projectListId);
+
+            var projectId = $('#projectsignoff_id').val();
+            console.log('Project Id: ' + projectId);
+
+            // Define the URL you want to redirect to
+            var routeUrl = '/EmailTemplate/Act-Report-Email-Forward/ProjectSign-Off-View';
+
+            // Construct the URL with query parameter
+            var redirectUrl = routeUrl + '?Projectlist_id=' + projectId;
+
+            // Open the URL in a new tab
+            window.open(redirectUrl, '_blank');
+
+        } else {
+            alert('Please select a row from the table first.');
+        }
+
+
+
     });
 });
