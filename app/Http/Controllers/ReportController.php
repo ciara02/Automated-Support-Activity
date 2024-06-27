@@ -432,7 +432,10 @@ class ReportController extends Controller
                 'engr_name',
                 'ar_activityDate',
                 'ar_instruction',
-                'ProductLine',
+                DB::raw("(SELECT STUFF((SELECT ',' + pl.ProductLine 
+                FROM tbl_productLine pl 
+                WHERE pl.ar_id = tbl_activityReport.ar_id 
+                FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 1, '')) as ProductLine"),
                 'ar_activity',
                 'report_name',
                 'type_name',
@@ -470,33 +473,6 @@ class ReportController extends Controller
             if (!empty($engineers)) {
                 $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', $engineers);
             }
-
-            // Group the results by activity date and concatenate 
-            $DigiknowEngr = $DigiknowEngr->groupBy('ar_activityDate')->map(function ($group) {
-                $productLines = $group->pluck('ProductLine')->implode(', ');
-                $engineerNames = $group->pluck('engr_name')->implode(',');
-                $Activity = $group->pluck('ar_activity')->implode(',');
-                $Category = $group->pluck('report_name')->implode(',');
-                $ActivityType = $group->pluck('type_name')->implode(',');
-                $Reseller = $group->pluck('ar_resellers')->implode(',');
-                $EndUser = $group->pluck('ar_endUser')->implode(',');
-                $Status = $group->pluck('status_name')->implode(',');
-                $Venue = $group->pluck('ar_venue')->implode(',');
-
-                return [
-                    'ar_activityDate' => $group[0]->ar_activityDate,
-                    'ProductLine' => $productLines,
-                    'engr_name' => $engineerNames,
-                    'ar_activity' => $Activity,
-                    'report_name' => $Category,
-                    'type_name' => $ActivityType,
-                    'ar_resellers' => $Reseller,
-                    'ar_endUser' => $EndUser,
-                    'status_name' => $Status,
-                    'ar_venue' => $Venue,
-                ];
-            });
-
 
             $DigiknowEngr = $DigiknowEngr->values()->toArray();
 
