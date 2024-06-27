@@ -884,46 +884,6 @@ $(document).ready(function () {
 
              $('#edit_datatable_row').modal('show');
             } 
-        else{
-        // Get the column data
-        var actDate = $(this).find('td:eq(0)').text();
-        var projectName = $(this).find('td:eq(1)').text();
-        var reference_no = $(this).find('td:eq(2)').text();
-        var engineer = $(this).find('td:eq(3)').text();
-        var timeExpected = $(this).find('td:eq(4)').text();
-        var timeFrom = $(this).find('td:eq(5)').text();
-        var timeTo = $(this).find('td:eq(6)').text();
-        var category = $(this).find('td:eq(7)').text();
-        var activityDetails = $(this).find('td:eq(8)').text();
-        var program = $(this).find('td:eq(9)').text();
-        var productLine = $(this).find('td:eq(10)').text();
-        var productCode = $(this).find('td:eq(11)').text();
-        var reseller1 = $(this).find('td:eq(12)').text();
-        var resellerContact1 = $(this).find('td:eq(13)').text();
-        var resellerEmail1 = $(this).find('td:eq(14)').text();
-        var endUser1 = $(this).find('td:eq(15)').text();
-        var endUserContact1 = $(this).find('td:eq(16)').text();
-        var endUserLoc = $(this).find('td:eq(17)').text();
-        var endUserEmail1 = $(this).find('td:eq(18)').text();
-        var customerRequirements = $(this).find('td:eq(19)').text();
-        var participantsPosition = $(this).find('td:eq(21)').text();
-        var activityDone = $(this).find('td:eq(22)').text();
-        var agreements = $(this).find('td:eq(23)').text();
-        var targetDate = $(this).find('td:eq(24)').text();
-        var planDetails = $(this).find('td:eq(25)').text();
-        var owner = $(this).find('td:eq(26)').text();
-        var actType = $(this).find('td:eq(27)').text();
-        var examTitle = $(this).find('td:eq(28)').text();
-        var examName = $(this).find('td:eq(29)').text();
-        var examTakeStatus = $(this).find('td:eq(30)').text();
-        var examScore = $(this).find('td:eq(31)').text();
-        var examType = $(this).find('td:eq(32)').text();
-        var incDetails = $(this).find('td:eq(33)').text();
-                    
-        $('#reference_no .reference_no').text(reference_no);
-        
-        $('#exampleModal').modal('show');
-        }
    }
 });
 

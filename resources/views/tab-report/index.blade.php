@@ -15,6 +15,8 @@
     <div class=" p-5">
         <div class="row d-flex flex-row justify-content-center align-items-center mt-3">
 
+            <p class="title">REPORTS ANALYSIS</p>
+
             <div class="col-2 d-flex p-2 align-items-center">
                 <label class="pe-2"><b>From</b></label>
                 <input type="date" class="form-control" name="StartDate" id="startDate" required />
@@ -316,85 +318,6 @@
                     </thead>
     
                     <tbody>
-                        @if (isset($projects))
-                            @foreach ($projects as $project)
-                                <tr>
-                                    <td>{{ $project->ar_activityDate }}</td>
-                                    <td>{{ optional($project->report_projectname)->proj_name }}</td>
-                                    <td>{{ $project->ar_refNo  }}</td>
-                                    <td>{{ optional($project->report_Engr)->engr_name}}</td>
-                                    <td>{{ optional($project->report_timeExpected)->key_time  }}</td>
-                                    <td>{{ optional($project->report_timeFrom)->key_time }}</td>
-                                    <td>{{ optional($project->report_timeTo)->key_time }}</td>
-
-                                    <td>{{ optional($project->report_category)->report_name }}</td>
-                                    <td>{{ $project->ar_activity }}</td>
-                                    <td>{{ optional($project->report_program)->program_name  }}</td>
-                                    <td>{{ optional($project->report_productLines)->ProductLine  }}</td>
-                                    <td>{{ optional($project->report_productLines)->ProductCode  }}</td>
-                                    <td>{{ $project->ar_resellers }}</td>
-                                    <td>{{ $project->ar_resellers_contact }}</td>
-                                    
-                                    <td>{{ $project->ar_resellers_phoneEmail}}</td>
-                                    <td>{{ $project->ar_endUser}}</td>
-                                    <td>{{ $project->ar_endUser_contact}}</td>
-                                    <td>{{ $project->ar_endUser_loc}}</td>
-                                    <td>{{ $project->ar_endUser_phoneEmail}}</td>
-                                    <td>{{ $project->ar_custRequirements}}</td>
-                                    <td>
-                                        @if ($project->participant_position && $project->participant_position->isNotEmpty())
-                                            {!! $project->participant_position->map(function ($item) {
-                                                return $item['participant'] . ' - ' . $item['position'];
-                                            })->implode('<br><br>') !!}
-                                        @else
-                                            
-                                        @endif
-                                    </td>
-                                    
-                                    <td>{{ $project->ar_activityDone}}</td>
-                                    <td>{{ $project->ar_agreements}}</td>
-                                    <td>{{ $project->ar_targetDate}}</td>
-                                    <td>{{ $project->ar_details}}</td>
-                                    <td>{{ $project->ar_owner}}</td>
-                                    <td>{{ optional($project->report_activitytype)->type_name }}</td>
-                                    <td>{{ $project->ar_title}}</td>
-                                    
-                                    <td>{{ $project->ar_examName}}</td>
-                                    <td>{{ $project->ar_takeStatus}}</td>
-                                    <td>{{ $project->ar_score}}</td>
-                                    <td>{{ optional($project->report_examType)->exam_name}}</td>
-                                    <td>{{ optional($project->report_incDetails)->incDetails_name}}</td>
-                                    <td>{{ $project->ar_incAmount}}</td>
-                                    <td>{{ optional($project->report_incStatus)->incStatus_name}}</td>
-                                    
-                                    <td>{{ $project->ar_prodLearned}}</td>
-                                    <td>{{ $project->ar_trainingName}}</td>
-                                    <td>{{ $project->ar_location}}</td>
-                                    <td>{{ $project->ar_speakers}}</td>
-                                    <td>{{ $project->ar_projname}}</td>
-                                    <td>{{ $project->ar_compPercent}}</td>
-                                    <td>{{ $project->ar_perfectAtt}}</td>
-                                    
-                                    <td>{{ $project->ar_memoDetails}}</td>
-                                    <td>{{ $project->ar_memoIssued}}</td>
-                                    <td>{{ $project->ar_feedbackEngr}}</td>
-                                    <td>{{ $project->ar_rating}}</td>
-                                    <td>{{ $project->ar_POCproductModel}}</td>
-                                    <td>{{ $project->ar_POCassetOrCode}}</td>
-                                    <td>{{ $project->ar_POCdateStart}}</td>
-                                    
-                                    <td>{{ $project->ar_POCdateEnd }}</td>
-                                    <td>{{ $project->ar_topic }}</td>
-                                    <td>{{ $project->ar_dateStart }}</td>
-                                    <td>{{ $project->ar_dateEnd }}</td>
-                                    <td>{{ $project->ar_venue }}</td>
-                                    <td>{{ $project->ar_requester }}</td>
-                                    <td>{{ optional($project->report_projectname)->proj_code }}</td>
-                                    
-                                    <td>{{ $project->ar_status }}</td>
-                                </tr>
-                            @endforeach
-                        @endif
                     </tbody>
                 </table>
             </div>
