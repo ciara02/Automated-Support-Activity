@@ -40,8 +40,8 @@
                     <option value="DigiKnow">DigiKnow</option>\
                     <option value="DigiKnow Per Engineer">DigiKnow Per Engineer</option>
                     <option value="DigiKnow Per Product Line">DigiKnow Per Product Line</option>
-                    <option value="Maintain Projects">Maintain Projects</option>
-                    <option value="Ongoing Projects">Ongoing Projects</option>
+                    {{-- <option value="Maintain Projects">Maintain Projects</option> --}}
+                    {{-- <option value="Ongoing Projects">Ongoing Projects</option> --}}
                     <option value="Project Progress Report">Project Progress Report</option>
                     <option value="Solution Center">Solution Center</option>
                     <option value="Solution Center per Product Line">Solution Center per Product Line</option>

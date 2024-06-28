@@ -99,3 +99,18 @@
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
+
+.custom-header-bg{
+  background-color:#2D718C;
+  color: white;
+  font-size: medium;
+}
+
+
+.vst-logo{
+  margin-top: 10%;
+  width:400%;
+  max-width:300px;
+
+}
+
