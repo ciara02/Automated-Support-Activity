@@ -724,6 +724,32 @@ var scoreDropdownInput = document.getElementById('scoreDropdown');
 var initialScoreDropdownValue = scoreDropdownInput ? scoreDropdownInput.value : '';
 console.log('Initial Selected Score:', initialScoreDropdownValue);
 
+
+        // Initialize tooltips
+        $(function () {
+          $('[data-toggle="tooltip"]').tooltip();
+      });
+
+      // Validation function
+      function validateInput(inputElement) {
+          inputElement.addEventListener('input', function (e) {
+              if (e.target.value !== '' && isNaN(e.target.value)) {
+                  e.target.value = e.target.value.replace(/[^0-9]/g, '');
+                  $(inputElement).tooltip('show');
+              } else {
+                  $(inputElement).tooltip('hide');
+              }
+          });
+      }
+
+      // Get the input elements
+      var resellersContactInput = document.getElementById('resellersContact');
+      var endUserContactInput = document.getElementById('endUserContact');
+
+      // Apply validation to both input elements
+      validateInput(resellersContactInput);
+      validateInput(endUserContactInput);
+
 document.getElementById('updateForm').addEventListener('submit', function(event) {
   // Prevent the form from submitting
   event.preventDefault();
@@ -1165,7 +1191,6 @@ function scrollToElement(element) {
     behavior: 'smooth'
   });
 }
-
 
 
 // Function to add the indicator to the input element

@@ -164,3 +164,18 @@
   padding: 0.25rem 1rem;
   font-size: 1rem;
 }
+
+
+.custom-header-bg{
+  background-color:#2D718C;
+  color: white;
+  font-size: medium;
+}
+
+
+.vst-logo{
+  margin-top: 10%;
+  width:400%;
+  max-width:300px;
+
+}

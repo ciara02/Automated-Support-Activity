@@ -525,6 +525,63 @@ $(document).ready(function () {
                 }
             });
 
+            // Stracert
+            var straCert_TopicName   = $('#stra_topicName').val();
+            var straCert_DateStart   = $('#stra_dateStart').val();
+            var straCert_DateEnd   = $('#stra_dateEnd').val();
+            console.log('Original Date Start:', straCert_DateStart);
+            console.log('Original Date End:', straCert_DateEnd);
+
+            // POC
+            var productModel = $('#modal_prodModel').val();
+            var assetCode = $('#modal_assetCode').val();
+            var poc_dateStart = $('#modal_poc_dateStart').val();
+            var poc_dateEnd = $('#modal_poc_dateEnd').val();
+
+            // Technical Cert
+            var tech_Title = $('#modal_title').val();
+            var tech_examCode = $('#modal_examCode').val();
+            var tech_status = $('#modal_takeStatusDropdown').val();
+            var tech_ScoreDropdown = $('#modal_scoreDropdown').val();
+            var tech_examType = $('#modal_examTypeDropdown').val();
+            var tech_incStatus = $('#modal_incentiveStatusDropdown').val();
+            var tect_incDetails = $('#modal_incentiveDetailsDropdown').val();
+            var tech_examAmount = $('#modal_amount').val();
+
+            // Technology
+            var Tech_ProdLearned = $('#modal_techprodLearned').val();
+
+            // Skills Dev
+            var skills_trainingName = $('#modal_trainingName').val();
+            var skills_speaker = $('#modal_speaker').val();
+            var skills_location = $('#modal_location').val();
+            var skill_bpcheckBox = $('#bpCheckbox').is(':checked') ? 1 : 0;
+            var skills_eucheckbox = $('#euCheckbox').is(':checked') ? 1 : 0;
+            var skill_msicheckbox = $('#MSICheckbox').is(':checked') ? 1 : 0;
+
+            // DigiKnow
+            var Digi_flyers = $('#modal_digiknowFlyersattachment').val();
+            var bp_digiCheckbox = $('#modal_bpDigiCheckbox').is(':checked') ? 1 : 0;
+            var eu_digiCheckbox = $('#modal_euDigiCheckbox').is(':checked') ? 1 : 0;
+
+            // Internal Proj
+            var internal_Msi = $('#modal_MSIProjName').val();
+            var internal_Percent = $('#modal_CompliancePercentage').val();
+            var internal_Attendance = $('#modalperfectAttendance').val();
+
+            // Memo
+            var memo_Issued = $('#modal_memoIssued').val();
+            var memo_Details = $('#modal_memoDetails').val();
+
+            // Feedback
+            var engr_feedback = $('#modal_engrFeedbackInput').val();
+            var engr_rating = $('#modal_other_rating').val();
+
+            // T2R
+            var T2R_topic = $('#modal_topicName').val();
+            var T2R_datestart = $('#modal_dateStart').val();
+            var T2R_dateEnd = $('#modal_dateEnd').val();
+
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -579,80 +636,143 @@ $(document).ready(function () {
 
                     ActionPlanRecommendation: ActionPlanRecommendation,
 
+                    ////////////////Stracert/////////////////////////
+                    Stra_TopicName: straCert_TopicName,
+                    Stra_DateStart: straCert_DateStart,
+                    Stra_DateEnd: straCert_DateEnd,
+
+                    /////////////POC///////////////////////////////
+                    POC_ProdModel: productModel,
+                    POC_AssetCode: assetCode,
+                    POC_DateStart: poc_dateStart,
+                    POC_DateEnd: poc_dateEnd,
+
+                    /////////////Technology Certificate///////////////////////////////
+                    Tech_Title: tech_Title,
+                    Tech_examCode: tech_examCode,
+                    Tech_status: tech_status,
+                    Tech_ScoreDropdown: tech_ScoreDropdown,
+                    Tech_examType: tech_examType,
+                    Tech_incStatus: tech_incStatus,
+                    Tect_incDetails: tect_incDetails,
+                    Tech_examAmount: tech_examAmount,
+
+                    /////////////////Tech Learned/////////////////////////////
+                    Tech_ProdLearned: Tech_ProdLearned,
+
+                    ////////////////////Skills Development///////////////////////
+                    Skills_trainingName: skills_trainingName,
+                    Skills_speaker: skills_speaker,
+                    Skills_location: skills_location,
+                    Skill_bpcheckBox: skill_bpcheckBox,
+                    Skills_eucheckbox: skills_eucheckbox,
+                    Skill_msicheckbox: skill_msicheckbox,
+
+                    // Digiknow
+                    Digi_flyers: Digi_flyers,
+                    Bp_digiCheckbox: bp_digiCheckbox,
+                    Eu_digiCheckbox: eu_digiCheckbox,
+
+                    ////Internal
+                    Internal_Msi: internal_Msi,
+                    Internal_Percent: internal_Percent,
+                    Internal_Attendance: internal_Attendance,
+
+                    // Memo
+                    Memo_Issued: memo_Issued,
+                    Memo_Details: memo_Details,
+
+                    // Feedback
+                    Engr_feedback: engr_feedback,
+                    Engr_rating: engr_rating,
+
+                    // T2R
+                    T2R_topic: T2R_topic,
+                    T2R_datestart: T2R_datestart,
+                    T2R_dateEnd: T2R_dateEnd,
                 },
                 success: function (response) {
                     console.log('Response from server:', response);
                     if (response.ar_id) {
                         console.log('Generated ar_id:', response.ar_id);
-
-                        // Check if a file has been uploaded
-                        var file_data = $('#upload_file').prop('files')[0];
-                        if (file_data) {
-                            var form_data = new FormData();
-                            form_data.append('file', file_data);
-                            form_data.append('ar_id', response.ar_id); // Append ar_id to FormData
-
-                            // Log FormData entries
-                            form_data.forEach(function (value, key) {
-                                console.log(key, value);
-                            });
-
-                            // Log the file_data directly
-                            console.log("File Data:", form_data.get('file'));
-
-                            // Make the second AJAX request
-                            $.ajax({
-                                url: '/tab-activity/index/editImage',
-                                dataType: 'text',
-                                cache: false,
-                                contentType: false,
-                                processData: false,
-                                data: form_data,
-                                type: 'post',
-                                success: function (output) {
-                                    console.log('Response from server:', output);
-                                    // Hide loading overlay and enable screen
-                                    $("#loading-overlay").hide();
-                                    alert("Data saved successfully!");
-                                    // Close the modal
-                                    $('#exampleModal').modal('hide');
-                                    // Refresh the page
-                                    location.reload();
-
-
-                                },
-                                error: function (xhr, status, error) {
-                                    console.error('Error:', error);
-                                    // Hide loading overlay and enable screen
-                                    $("#loading-overlay").hide();
-                                    alert("Error1 saving file.");
-
-
+                
+                        // Define a function to handle file uploads
+                        function handleFileUpload(fileInputId, url, callback) {
+                            var file_data = $(fileInputId).prop('files');
+                            console.log('File data:', file_data);
+                
+                            if (file_data && file_data.length > 0) {
+                                var form_data = new FormData();
+                                form_data.append('ar_id', response.ar_id);
+                
+                                for (var i = 0; i < file_data.length; i++) {
+                                    form_data.append('file_data[]', file_data[i]);
                                 }
-                            });
-                        } else {
-                            console.log('No file uploaded.');
-                            // Hide loading overlay and enable screen
+                
+                                // Log FormData entries
+                                form_data.forEach(function (value, key) {
+                                    console.log(key, value);
+                                });
+                
+                                // Make the AJAX request
+                                $.ajax({
+                                    url: url,
+                                    dataType: 'text',
+                                    cache: false,
+                                    contentType: false,
+                                    processData: false,
+                                    data: form_data,
+                                    type: 'post',
+                                    success: function (output) {
+                                        console.log('Response from server:', output);
+                                        if (callback) callback();
+                                    },
+                                    error: function (xhr, status, error) {
+                                        console.error('Error:', error);
+                                        $("#loading-overlay").hide();
+                                        alert("Error saving file.");
+                                    }
+                                });
+                            } else {
+                                console.log('No files uploaded.');
+                                if (callback) callback();
+                            }
+                        }
+                
+                        // Define a function to handle the final success message
+                        function finalSuccessMessage() {
                             $("#loading-overlay").hide();
                             alert("Data saved successfully!");
                             $('#exampleModal').modal('hide');
                             location.reload();
-
-
                         }
+                
+                        // Counter to keep track of completed uploads
+                        var uploadCounter = 0;
+                        var totalUploads = 2; // Number of file upload inputs
+                
+                        // Callback function to check if all uploads are done
+                        function uploadCallback() {
+                            uploadCounter++;
+                            if (uploadCounter === totalUploads) {
+                                finalSuccessMessage();
+                            }
+                        }
+                
+                        // Handle the first file upload scenario
+                        handleFileUpload('#upload_file', '/tab-activity/index/editImage', uploadCallback);
+                
+                        // Handle the second file upload scenario
+                        handleFileUpload('#modal_digiknowFlyersattachment', '/tab-activity/index/editDigiknowImage', uploadCallback);                
                     } else {
-                        // Hide loading overlay and enable screen
                         $("#loading-overlay").hide();
                         alert("Data saved successfully!");
-
                     }
                 },
                 error: function (xhr, status, error) {
                     console.error('Error:', error);
-                    // Hide loading overlay and enable screen
                     $("#loading-overlay").hide();
-                    alert("Error3 saving data.");
-
+                    alert("Error saving data.");
                 }
             });
         }
@@ -768,6 +888,64 @@ $(document).ready(function () {
             }
         });
 
+         // Stracert
+         var straCert_TopicName   = $('#stra_topicName').val();
+         var straCert_DateStart   = $('#stra_dateStart').val();
+         var straCert_DateEnd   = $('#stra_dateEnd').val();
+         console.log('Original Date Start:', straCert_DateStart);
+         console.log('Original Date End:', straCert_DateEnd);
+
+         // POC
+         var productModel = $('#modal_prodModel').val();
+         var assetCode = $('#modal_assetCode').val();
+         var poc_dateStart = $('#modal_poc_dateStart').val();
+         var poc_dateEnd = $('#modal_poc_dateEnd').val();
+
+         // Technical Cert
+         var tech_Title = $('#modal_title').val();
+         var tech_examCode = $('#modal_examCode').val();
+         var tech_status = $('#modal_takeStatusDropdown').val();
+         var tech_ScoreDropdown = $('#modal_scoreDropdown').val();
+         var tech_examType = $('#modal_examTypeDropdown').val();
+         var tech_incStatus = $('#modal_incentiveStatusDropdown').val();
+         var tect_incDetails = $('#modal_incentiveDetailsDropdown').val();
+         var tech_examAmount = $('#modal_amount').val();
+
+         // Technology
+         var Tech_ProdLearned = $('#modal_techprodLearned').val();
+
+         // Skills Dev
+         var skills_trainingName = $('#modal_trainingName').val();
+         var skills_speaker = $('#modal_speaker').val();
+         var skills_location = $('#modal_location').val();
+         var skill_bpcheckBox = $('#bpCheckbox').is(':checked') ? 1 : 0;
+         var skills_eucheckbox = $('#euCheckbox').is(':checked') ? 1 : 0;
+         var skill_msicheckbox = $('#MSICheckbox').is(':checked') ? 1 : 0;
+
+         // DigiKnow
+         var Digi_flyers = $('#modal_digiknowFlyersattachment').val();
+         var bp_digiCheckbox = $('#modal_bpDigiCheckbox').is(':checked') ? 1 : 0;
+         var eu_digiCheckbox = $('#modal_euDigiCheckbox').is(':checked') ? 1 : 0;
+
+         // Internal Proj
+         var internal_Msi = $('#modal_MSIProjName').val();
+         var internal_Percent = $('#modal_CompliancePercentage').val();
+         var internal_Attendance = $('#modalperfectAttendance').val();
+
+         // Memo
+         var memo_Issued = $('#modal_memoIssued').val();
+         var memo_Details = $('#modal_memoDetails').val();
+
+         // Feedback
+         var engr_feedback = $('#modal_engrFeedbackInput').val();
+         var engr_rating = $('#modal_other_rating').val();
+
+         // T2R
+         var T2R_topic = $('#modal_topicName').val();
+         var T2R_datestart = $('#modal_dateStart').val();
+         var T2R_dateEnd = $('#modal_dateEnd').val();
+
+
 
         $.ajaxSetup({
             headers: {
@@ -821,74 +999,138 @@ $(document).ready(function () {
                 Agreements: Agreements,
 
                 ActionPlanRecommendation: ActionPlanRecommendation,
+
+                ////////////////Stracert/////////////////////////
+                Stra_TopicName: straCert_TopicName,
+                Stra_DateStart: straCert_DateStart,
+                Stra_DateEnd: straCert_DateEnd,
+
+                /////////////POC///////////////////////////////
+                POC_ProdModel: productModel,
+                POC_AssetCode: assetCode,
+                POC_DateStart: poc_dateStart,
+                POC_DateEnd: poc_dateEnd,
+
+                /////////////Technology Certificate///////////////////////////////
+                Tech_Title: tech_Title,
+                Tech_examCode: tech_examCode,
+                Tech_status: tech_status,
+                Tech_ScoreDropdown: tech_ScoreDropdown,
+                Tech_examType: tech_examType,
+                Tech_incStatus: tech_incStatus,
+                Tect_incDetails: tect_incDetails,
+                Tech_examAmount: tech_examAmount,
+
+                /////////////////Tech Learned/////////////////////////////
+                Tech_ProdLearned: Tech_ProdLearned,
+
+                ////////////////////Skills Development///////////////////////
+                Skills_trainingName: skills_trainingName,
+                Skills_speaker: skills_speaker,
+                Skills_location: skills_location,
+                Skill_bpcheckBox: skill_bpcheckBox,
+                Skills_eucheckbox: skills_eucheckbox,
+                Skill_msicheckbox: skill_msicheckbox,
+
+                // Digiknow
+                Digi_flyers: Digi_flyers,
+                Bp_digiCheckbox: bp_digiCheckbox,
+                Eu_digiCheckbox: eu_digiCheckbox,
+
+                ////Internal
+                Internal_Msi: internal_Msi,
+                Internal_Percent: internal_Percent,
+                Internal_Attendance: internal_Attendance,
+
+                // Memo
+                Memo_Issued: memo_Issued,
+                Memo_Details: memo_Details,
+
+                // Feedback
+                Engr_feedback: engr_feedback,
+                Engr_rating: engr_rating,
+
+                // T2R
+                T2R_topic: T2R_topic,
+                T2R_datestart: T2R_datestart,
+                T2R_dateEnd: T2R_dateEnd,               
             },
             success: function (response) {
                 console.log('Response from server:', response);
                 if (response.ar_id) {
                     console.log('Generated ar_id:', response.ar_id);
-
-                    // Check if a file has been uploaded
-                    var file_data = $('#upload_file').prop('files')[0];
-                    if (file_data) {
-                        var form_data = new FormData();
-                        form_data.append('file', file_data);
-                        form_data.append('ar_id', response.ar_id); // Append ar_id to FormData
-
-                        // Log FormData entries
-                        form_data.forEach(function (value, key) {
-                            console.log(key, value);
-                        });
-
-                        // Log the file_data directly
-                        console.log("File Data:", form_data.get('file'));
-
-                        // Make the second AJAX request
-                        $.ajax({
-                            url: '/tab-activity/index/getImage',
-                            dataType: 'text', // what to expect back from the PHP script, if anything
-                            cache: false,
-                            contentType: false,
-                            processData: false,
-                            data: form_data,
-                            type: 'post',
-                            success: function (output) {
-                                console.log('Response from server:', output);
-                                // Hide loading overlay and enable screen
-                                $("#loading-overlay").hide();
-                                alert("Data saved successfully!");
-                                // Close the modal
-                                $('#exampleModal').modal('hide');
-                                // Refresh the page
-                                location.reload();
-
-
-                            },
-                            error: function (xhr, status, error) {
-                                console.error('Error:', error);
-                                // Hide loading overlay and enable screen
-                                $("#loading-overlay").hide();
-                                alert("Error saving file.");
-
-
+            
+                    // Define a function to handle file uploads
+                    function handleFileUpload(fileInputId, url, callback) {
+                        var file_data = $(fileInputId).prop('files');
+                        console.log('File data:', file_data);
+            
+                        if (file_data && file_data.length > 0) {
+                            var form_data = new FormData();
+                            form_data.append('ar_id', response.ar_id);
+            
+                            for (var i = 0; i < file_data.length; i++) {
+                                form_data.append('file_data[]', file_data[i]);
                             }
-                        });
-                    } else {
-                        console.log('No file uploaded.');
-                        // Hide loading overlay and enable screen
+            
+                            // Log FormData entries
+                            form_data.forEach(function (value, key) {
+                                console.log(key, value);
+                            });
+            
+                            // Make the AJAX request
+                            $.ajax({
+                                url: url,
+                                dataType: 'text',
+                                cache: false,
+                                contentType: false,
+                                processData: false,
+                                data: form_data,
+                                type: 'post',
+                                success: function (output) {
+                                    console.log('Response from server:', output);
+                                    if (callback) callback();
+                                },
+                                error: function (xhr, status, error) {
+                                    console.error('Error:', error);
+                                    $("#loading-overlay").hide();
+                                    alert("Error saving file.");
+                                }
+                            });
+                        } else {
+                            console.log('No files uploaded.');
+                            if (callback) callback();
+                        }
+                    }
+            
+                    // Define a function to handle the final success message
+                    function finalSuccessMessage() {
                         $("#loading-overlay").hide();
                         alert("Data saved successfully!");
                         $('#exampleModal').modal('hide');
                         location.reload();
-
-
                     }
+            
+                    // Counter to keep track of completed uploads
+                    var uploadCounter = 0;
+                    var totalUploads = 2; // Number of file upload inputs
+            
+                    // Callback function to check if all uploads are done
+                    function uploadCallback() {
+                        uploadCounter++;
+                        if (uploadCounter === totalUploads) {
+                            finalSuccessMessage();
+                        }
+                    }
+            
+                    // Handle the first file upload scenario
+                    handleFileUpload('#upload_file', '/tab-activity/index/editImage', uploadCallback);
+            
+                    // Handle the second file upload scenario
+                    handleFileUpload('#modal_digiknowFlyersattachment', '/tab-activity/index/editDigiknowImage', uploadCallback);                
                 } else {
-                    // Hide loading overlay and enable screen
                     $("#loading-overlay").hide();
-                    alert("Error saving data.");
-
-
-
+                    alert("Data saved successfully!");
                 }
             },
             error: function (xhr, status, error) {

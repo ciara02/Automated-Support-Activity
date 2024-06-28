@@ -1,16 +1,93 @@
 $(document).ready(function () {
     var table = $('#certificationTable').DataTable({
+        responsive: true, // Enable responsive design
+        autoWidth: false,
         dom: 'Bfrtip',
-        buttons: [{
-            text: '<span>Excel</span>',
-            extend: 'excel',
-            className: 'link-excel btn btn-success',
-            filename: function () {
-                var currentDate = new Date();
-                var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                return 'ASA_Certification_Report_' + formattedDate;
+        buttons: [
+            {
+                extend: 'print',
+                text: '<i class="bi bi-printer"></i> Print',
+                className: 'buttons-print btn btn-success',
+                title: function () {
+                    var currentDate = new Date();
+                    var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                    return 'ASA Certification Report - ' + formattedDate;
+                },
+                customize: function (win) {
+                    // Add styles to the print view
+                    $(win.document.head).append('<style>head.dt-print-view h1 { text-align: center; padding: 2px; }</style>');
+                    // $(win.document.head).append('<style>table.dataTable th, table.dataTable td { word-wrap: break-word; }</style>');
+
+                    // Remove DataTables default heading
+                    $(win.document.head).append('<style>.dt-print-view h1 { display: none; }</style>');
+
+                    for (let i = 1; i <= 13; i++) {
+                        let width = 100 / 13; // Divide the width equally
+                        $(win.document.body).append(`<style>table.dataTable th:nth-child(${i}), table.dataTable td:nth-child(${i}) { width: ${width}%; }</style>`);
+                    }
+
+                    // Use an absolute path for the logo
+                    var imgSrc = "/assets/img/official-logo.png"; // Ensure the path is absolute
+                    console.log('Image path:', imgSrc);  // Debugging: Log the image path to console
+
+                     // Image styling for fade effect and centering vertically and horizontally
+                     var imgStyle = 'position:fixed; top:50%; left:50%; transform: translate(-50%, -50%); max-width: 50%; max-height: 50%; opacity:0.2;';
+                                    
+                     // Prepend the image as a background to the body
+                     $(win.document.body).prepend('<img src="' + imgSrc + '" style="' + imgStyle + '" />');
+                    
+                    // Create an image element and set its source
+                    var img = new Image();
+                    img.src = imgSrc;
+                    img.style = imgStyle;
+
+                    // Add load event listener to ensure the image is fully loaded
+                    img.onload = function() {
+                        console.log('Image loaded successfully');
+                        $(win.document.body).prepend(img.outerHTML);
+                    };
+
+                    img.onerror = function() {
+                        console.error('Failed to load image:', imgSrc);
+                    };
+                    
+                    // Get the total row count
+                    var rowCount = $('#certificationTable').DataTable().rows().count();
+                    
+                    // Append total row count to every page
+                    $(win.document.body).prepend('<div id="row-count" style="position: absolute; top: 10px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
+
+                    var printTitle = '<div style="font-size: 20px; text-align: center;">CERTIFICATIONS REPORT</div>';
+                    $(win.document.body).prepend(printTitle);
+
+                    // Apply styles to the table
+                    $(win.document.body)
+                        .css('font-size', '9pt')
+                        .find('table')
+                        .addClass('compact')
+                        .css({'font-size': 'inherit', 'z-index': '1'}); // Adjusting z-index of the table
+                    
+                    // Apply word-wrap to each column
+                    $(win.document.body)
+                        .find('table')
+                        .find('th, td')
+                        .css({
+                            'word-wrap': 'break-word',
+                            'white-space': 'normal'
+                        });
+                }
+            },
+            {
+                extend: 'excel',
+                text: '<i class="bi bi-file-earmark-excel"></i> Excel',
+                className: 'buttons-excel btn btn-success',
+                filename: function () {
+                    var currentDate = new Date();
+                    var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                    return 'ASA Activity Completion Report - ' + formattedDate;
+                }
             }
-        }],
+        ],
         responsive: true,
         deferRender: true,
         scrollX: true,
@@ -68,6 +145,7 @@ $(document).ready(function () {
     //clickable row
     // Handle click event on table row
     $(document).on('click', '.clickable-row', function () {
+    
         var row = $(this).closest('tr');
         var releaseStatusClass = ".release-status";
         var incentiveStatusClass = ".incentive-status";
@@ -87,112 +165,217 @@ $(document).ready(function () {
 
         var refNo = data[0];
         var productCodes = data[1].split(', '); // Split multiple product codes by comma and space
+        
         var programName = data[2].trim();
+        var programDropdown = $('#program');
+        // Remove existing options (if any)
+        programDropdown.empty();
+        // Add the new engineer option
+        programDropdown.append(new Option(programName, programName, true, true));
+        // Trigger change event to update Select2 dropdown
+        programDropdown.trigger('change');
+
         var reportName = data[3].trim();
         var status_report = data[4].trim();
+        var ar_activityName = data[5].trim();
+        var ar_activityDate = data[6].trim();
+        var ar_venue = data[7].trim();
+        var ar_sendcopyTo = data[8].trim();
 
+        $(document).ready(function () {
+            let removedFilesHTML = []; // Array to store removed file HTML
+            let removeButtonClicked = false; // Variable to track if remove button was clicked
+            let originalFilesHTML = []; // Array to store original file HTML before edit
+        
+            // AJAX request to get the files
+            $.ajax({
+                url: '/tab-activity/index/getFile',
+                type: 'GET',
+                data: { refNo: refNo },
+                success: function (response) {
+                    console.log('Response from server: ', response);
 
-///////////////////////////////////////////FETCH FILE /////////////////////////////////////////////////////////////////////
+                    if (response.retrieve_files && response.retrieve_files.length > 0) {
+                        // Clear the container before appending new files
+                        $('#fileDisplay').empty();
+                      
+                        response.retrieve_files.forEach(function (file) {
+                            if (file) {
+                                let filePath = 'uploads/' + file; // Adjust the path as needed
+                                let fileName = file.split('/').pop(); // Extract filename from filePath
+            
+                                // Determine MIME type based on filename extension
+                                let mimeType = getMimeType(fileName);
+            
+                                // Define icon path based on MIME type
+                                let iconPath = getIconPath(mimeType);
+            
+                                // Function to set the display for each file
+                                function setFileDisplay(fileName, filePath, iconPath) {
+                                    // Shorten the filename for display if needed
+                                    let displayName = fileName.length > 20 ?
+                                        fileName.substring(0, 17) + '...' :
+                                        fileName;
+            
+                                    // Append each file display to the container
+                                    $('#fileDisplay').append(`
+                                        <div class="file-container" style="margin-left: 2%;"> 
+                                            <div style="position: relative; display: inline-block;" >
+                                                <img src="${iconPath}" alt="File Icon" style="width:50px;height:50px;">
+                                                <button class="btn btn-danger btn-sm remove-button" style="position: absolute; top: -9px; right: 0; width: 20px; height: 20px; border-radius: 50%; padding: 0;"><i class="bi bi-x"></i></button>
+                                            </div>
+                                            <a href="${filePath}" target="_blank">${displayName}</a>
+                                        </div>
+                                    `);
+                                }
+                                originalFilesHTML = $('#fileDisplay').html();
+                                setFileDisplay(fileName, filePath, iconPath); // Set the file display for each file
+                                $('.remove-button').hide(); // Initially hide remove button
+            
+                                // Handle edit button click to show respective remove button
+                                $('#editbutton').click(function () {
+                                      originalFilesHTML = $('#fileDisplay').html();
+                                    $('.remove-button').show(); // Show remove button on edit
+                                });
+            
+                                $('#cloneButton').click(function () {
+                                   $('#fileDisplay').empty();
+                                });
+            
+                                // Handle remove file button click (using event delegation)
+                                $(document).on('click', '.remove-button', function () {
+                                    console.log('Remove button clicked');
+                                    // Store the removed file container HTML
+                                    removedFilesHTML.push($(this).closest('.file-container').prop('outerHTML'));
+                                    // Remove the file display container from DOM
+                                    $(this).closest('.file-container').remove();
+                                    removeButtonClicked = true; // Set removeButtonClicked to true
+                                });
+            
+                                // Handle save button click
+                                $('#saveButton').click(function () {
+                                    // Assuming ar_id is retrieved from a hidden input or relevant field
+                                    var ar_id = $("#ar_id").val();
+                                    // Assuming this retrieves the file data
+                                    var digiknow_file_data = $('#modal_digiknowFlyersattachment').prop('files')[0];
+            
+                                    console.log('ar_id:', ar_id);
+                                    console.log('digiknow_file:', digiknow_file_data ? digiknow_file_data.name : null);
+            
+                                    // Conditionally delete the file if remove button was clicked
+                                    if (removeButtonClicked) {
+                                        // AJAX call to delete the file
+                                        if (ar_id) {
+                                            $.ajax({
+                                                url: '/tab-activity/index/deleteImage',
+                                                type: 'POST',
+                                                data: {
+                                                    ar_id: ar_id,
+                                                    digiknow_file: digiknow_file_data ? digiknow_file_data.name : null,
+                                                    _token: $('meta[name="csrf-token"]').attr('content') // Include CSRF token
+                                                },
+                                                success: function (response) {
+                                                    console.log('File deleted successfully:', response);
+                                                    // Assuming there is an image element to remove
+                                                    $('#imageElement').fadeOut('slow', function () {
+                                                        $(this).remove();
+                                                    });
+                                                    // Hide and show appropriate elements after deletion
+                                                    $('#fileDisplay').hide();
+                                                    $('#modal_digiknowFlyersattachment').show();
+                                                    // Hide the delete button after successful deletion
+                                                    $('.remove-button').hide(); // Hide remove buttons after deletion
+                                                },
+                                                error: function (xhr, status, error) {
+                                                    console.error('Error deleting file:', error);
+                                                }
+                                            });
+                                        } else {
+                                            console.error("Error: ar_id is not available.");
+                                        }
+                                    }
+            
+                                    // Reset flag after handling deletion
+                                    removeButtonClicked = false;
+                                });
+                            }
+                        });
+        
+                    } else {
+                        // No files found case
+                        $('#fileDisplay').html('<p>No files found.</p>');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('AJAX error:', status, error);
+                    $('#fileDisplay').html('<p>Error fetching files.</p>');
+                },
+            });
+        
+            // Handle cancel button click to restore removed files
+            $('#cancelButton').click(function () {            
+                $('#fileDisplay').empty();
 
-// Clear the contents of #fetchFile
-$('#fetchFile').empty();
+                // Append the original files HTML
+               $('#fileDisplay').append(originalFilesHTML);
 
-// Your existing code for extracting attachment name and file type
-var attachments = data[5].trim();
-var attachmentParts = attachments.split('.');
-var attachmentName = attachmentParts.slice(0, -1).join('.'); // Join all parts except the last one
-var fileType = attachmentParts.slice(-1)[0];
+               // Hide remove buttons after cancel
+               $('.remove-button').hide();
+            });
+        });
+        function getMimeType(fileName) {
+            // Implement logic to determine MIME type based on file extension or other criteria
+            // Example implementation:
+            if (fileName.endsWith('.pdf')) {
+                return 'application/pdf';
+            } else if (fileName.endsWith('.png')) {
+                return 'image/png';
+            } else if (fileName.endsWith('.jpg') || fileName.endsWith('.jpeg')) {
+                return 'image/jpeg';
+            } else if (fileName.endsWith('.xlsx') || fileName.endsWith('.xls')) {
+                return 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+            } else if (fileName.endsWith('.svg')) {
+                return 'image/svg+xml';
+            } else if (fileName.endsWith('.doc') || fileName.endsWith('.docx')) {
+                return 'application/msword';
+            } else if (fileName.endsWith('.txt')) {
+                return 'text/plain';
+            } else if (fileName.endsWith('.csv')) {
+                return 'text/csv';
+            } else {
+                return 'application/json'; // Default MIME type if none match
+            }
+        }
+        
+        function getIconPath(mimeType) {
+            // Define icon paths based on MIME type
+            const mimeToIcon = {
+                'application/pdf': '/assets/img/pdf.png',
+                'image/png': '/assets/img/png.png',
+                'image/jpeg': '/assets/img/jpg.png',
+                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': '/assets/img/excel.png',
+                'image/svg+xml': '/assets/img/svg.png',
+                'application/msword': '/assets/img/doc.png',
+                'text/plain': '/assets/img/txt.png',
+                'text/csv': '/assets/img/csv.png'
+                // Add more mappings as needed
+            };
+        
+            // Default icon path
+            let iconPath = '/assets/img/download.png';
+            if (mimeToIcon[mimeType]) {
+                iconPath = mimeToIcon[mimeType];
+            }
+        
+            return iconPath;
+        }
 
-// Map file extensions to MIME types
-var mimeTypes = {
-    'pdf': 'application/pdf',
-    'png': 'image/png',
-    'jpg': 'image/jpeg',
-    'xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    'svg': 'image/svg+xml',
-    'doc': 'application/msword',
-    'txt': 'text/plain'
-    // Add more file types as needed
-};
-
-// Map file types to their corresponding image paths
-var imagePaths = {
-    'png': '/assets/img/jpg.png',
-    'pdf': '/assets/img/pdf.png',
-    'jpg': '/assets/img/jpg.png',
-    'xlsx': '/assets/img/excel.png',
-    'svg':'/assets/img/jpg.png',
-    'doc':'/assets/img/doc.png',
-    'txt':'/assets/img/txt.png'
-    // Add more file types and image paths as needed
-};
-var attachmentText = document.createElement("strong")
-var emptyAttachmentText = document.createElement("strong");
-attachmentText.textContent = "Attachment: ";
-
-
-// Determine MIME type based on file type
-var mimeType = mimeTypes[fileType] || 'application/octet-stream';
-
-// Create a Blob object representing the data to be downloaded
-var blob = new Blob([""], { type: mimeType });
-
-// Create a temporary URL for the Blob object
-var url = URL.createObjectURL(blob);
-
-// Create a download link
-var downloadLink = document.createElement("a");
-
-if (fileType in imagePaths) {
-    // Create an image element
-    var imageElement = document.createElement("img");
-
-    // Set the source (URL) of the image based on the file type
-    imageElement.src = imagePaths[fileType]; // Set the image source based on file type
-
-    // Set the width and height of the image
-    imageElement.style.width = "50px"; // Adjust the width as needed
-    imageElement.style.height = "50px"; // Adjust the height as needed
-
-    // Append the image element to the download link
-    downloadLink.appendChild(imageElement);
-
-
-// Set download link attributes
-downloadLink.href = url;
-downloadLink.download =  attachmentName  // Set the file name
-// Apply CSS styles to the download link
-downloadLink.style.display = "block"; // Make it a block-level element
-downloadLink.style.textAlign = "center"; // Center-align the contents
-downloadLink.style.marginBottom = "10px"; // Add some margin below the link
-
-// Append the text node to #fetchFile
-$('#fetchFile').append(attachmentText);
-// Append the download link to #fetchFile
-$('#fetchFile').append(downloadLink);
-
-// Create a span element for the attachment name
-var attachmentSpan = document.createElement("span");
-attachmentSpan.textContent = attachmentName + "." + fileType;
-
-// Apply CSS styles to the attachment span
-attachmentSpan.style.display = "inline-block"; // Make it behave like a block element
-attachmentSpan.style.maxWidth = "300px" // Allow the name to wrap onto the next line
-attachmentSpan.style.verticalAlign = "middle"; // Align vertically to the middle
-attachmentSpan.style.fontSize = "inherit"; // Inherit font size from parent (same size as image)
-
-
-// Append the attachment name to #fetchFile
-$('#fetchFile').append(attachmentSpan);
-} else {
-    // Set link text for other file types
-    emptyAttachmentText.textContent = "Attachment: ";
-    $('#fetchFile').append(emptyAttachmentText);
-}
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         // Update modal content with reference number
-        $('#refNo').text('Reference No: ' + refNo);
+        $('#reference_no .reference_no').text(refNo);
+        console.log(refNo);
+        $(document).trigger('referenceNoSet');
 
         // Update product code textarea if product codes are available
         if (productCodes.length > 0) {
@@ -203,87 +386,12 @@ $('#fetchFile').append(attachmentSpan);
             $('#productCodes').val('N/A');
         }
 
-        var dropdownValue = programName.trim(); // Remove leading and trailing whitespace
-        var optionProgram;
 
-        switch (dropdownValue) {
-            case "VSTECS Experience Center":
-                optionProgram = "experience";
-                break;
-            case "None":
-                optionProgram = "none";
-                break;
-            default:
-                console.log('Unknown program name:', dropdownValue); // Debugging statement
-                // Set a default option value in case of unknown program name
-                optionProgram = ""; // You can set it to any default value as needed
-                break;
-        }
+        $('#reportDropdown1').val(reportName);
 
-        console.log('Dropdown value:', optionProgram); // Debugging statement
-        $('#programDropdown').val(optionProgram);
-
-
-        var reportdropdownOption;
-        switch (reportName) {
-            case "Support Request":
-                reportdropdownOption = "suppReq";
-                break;
-            case "iSupport Services":
-                reportdropdownOption = "suppSer";
-                break;
-            case "Client Calls":
-                reportdropdownOption = "client";
-                break;
-            case "Internal Enablement":
-                reportdropdownOption = "internal";
-                break;
-            case "Partner Enablement/Recruitment":
-                reportdropdownOption = "partner";
-                break;
-            case "Supporting Activity":
-                reportdropdownOption = "suppAct";
-                break;
-            case "Skills Development":
-                reportdropdownOption = "skillDev";
-                break;
-            case "Others":
-                reportdropdownOption = "others";
-                break;
-            default:
-                console.log('Unknown report name:', reportName); // Debugging statement
-                // Set a default option value in case of unknown report name
-                reportdropdownOption = ""; // You can set it to any default value as needed
-                break;
-        }
-
-        console.log('Dropdown value:', reportdropdownOption); // Corrected the variable name
-        $('#reportDropdown').val(reportdropdownOption);
-
-        var statusdropdownOption;
-        switch (status_report) {
-            case "Pending":
-                statusdropdownOption = "pending";
-                break;
-            case "Cancelled":
-                statusdropdownOption = "cancelled";
-                break;
-            case "Activity Report being created":
-                statusdropdownOption = "activity_created";
-                break;
-            case "Completed":
-                statusdropdownOption = "completed";
-                break;
-            default:
-                console.log('Unknown status:', status_report); // Debugging statement
-                // Set a default option value in case of unknown status
-                statusdropdownOption = ""; // You can set it to any default value as needed
-                break;
-        }
-
-        console.log('Dropdown value:', statusdropdownOption); // Debugging statement
-        $('#statusDropdown').val(statusdropdownOption);
-
+        $('#statusDropdown1').val(status_report);
+        console.log('Display report name:', reportName);
+        console.log('Display status:', status_report);
 
         // Get data from the clicked row
         var releaseStatus = row.find(releaseStatusClass).text().trim();
@@ -292,13 +400,13 @@ $('#fetchFile').append(attachmentSpan);
         var optionValue;
         switch (incentiveStatus) {
             case "For HR Request":
-                optionValue = "request";
+                optionValue = "1";
                 break;
             case "Collected":
-                optionValue = "collected";
+                optionValue = "2";
                 break;
             case "No Incentive":
-                optionValue = "noIncentive";
+                optionValue = "3";
                 break;
             default:
                 optionValue = ""; // Handle unknown values
@@ -308,7 +416,7 @@ $('#fetchFile').append(attachmentSpan);
 
         var engineer = row.find(engineerClass).text().trim();
         console.log("Engineer name:", engineer);
-        var engineersDropdown = $('#engineers');
+        var engineersDropdown = $('#engineers_modal_two');
         // Remove existing options (if any)
         engineersDropdown.empty();
         // Add the new engineer option
@@ -317,58 +425,33 @@ $('#fetchFile').append(attachmentSpan);
         engineersDropdown.trigger('change');
 
         var activityType = row.find(typeClass).text().trim();
-        // Define a variable to hold the mapped option value
-        var activityTypeDropdownOption;
-
-        // Switch case to map the selected activity type value to its corresponding option
-        switch (activityType) {
-            case "Technical Certification":
-                activityTypeDropdownOption = "techCert";
-                break;
-            case "Sales Certification":
-                activityTypeDropdownOption = "sales";
-                break;
-            case "Technology or Product Skills Devt":
-                activityTypeDropdownOption = "technology";
-                break;
-            case "Vendor Training":
-                activityTypeDropdownOption = "vendor";
-                break;
-            case "Bootcamp Attended":
-                activityTypeDropdownOption = "bootcamp";
-                break;
-            case "TCT (Technology Cross Training) - Attended":
-                activityTypeDropdownOption = "tct";
-                break;
-            case "TPS Led Softskills Training":
-                activityTypeDropdownOption = "tps";
-                break;
-            case "HR-Led Training":
-                activityTypeDropdownOption = "hr";
-                break;
-            default:
-                activityTypeDropdownOption = ""; // Handle unknown values
-                break;
-        }
+        var activityTypeDropdown = $('#Activity_Type');
+        // Remove existing options (if any)
+        activityTypeDropdown.empty();
+        // Add the new engineer option
+        activityTypeDropdown.append(new Option(activityType, activityType, true, true));
+        // Trigger change event to update Select2 dropdown
+        activityTypeDropdown.trigger('change');
+       
 
         // Use the mapped option value as needed
-        console.log("Mapped activity type:", activityTypeDropdownOption);
+        console.log("Mapped activity type:", activityType);
 
         var examType = row.find(examTypeClass).text().trim();
         var examTypeOption;
 
         switch (examType) {
             case "Prometric Technical Exam":
-                examTypeOption = "promTech";
+                examTypeOption = "1";
                 break;
             case "Prometric Sales Exam":
-                examTypeOption = "promSales";
+                examTypeOption = "2";
                 break;
             case "Online Technical Exam":
-                examTypeOption = "olTech";
+                examTypeOption = "3";
                 break;
             case "Online Sales Exam":
-                examTypeOption = "olSales";
+                examTypeOption = "4";
                 break;
             default:
                 examTypeOption = "";
@@ -377,28 +460,28 @@ $('#fetchFile').append(attachmentSpan);
         var optionDetails;
         switch (incentiveDetails) {
             case "Preferred - Complex (1 exam track) => P5000":
-                optionDetails = "complex1";
+                optionDetails = "1";
                 break;
             case "Preferred - Complex (2 or more exams track) => P10000":
-                optionDetails = "complex2";
+                optionDetails = "2";
                 break;
             case "Preferred - Simple (1 exam track) => P3000":
-                optionDetails = "simple1";
+                optionDetails = "3";
                 break;
             case "Preferred - Simple (2 or more exams track) => P5000":
-                optionDetails = "simple2";
+                optionDetails = "4";
                 break;
             case "Supplemental - Complex (1 exam track) => P2000":
-                optionDetails = "suppComp1";
+                optionDetails = "5";
                 break;
             case "Supplemental - Complex (2 or more exams track) => P3000":
-                optionDetails = "suppComp2";
+                optionDetails = "6";
                 break;
             case "Supplemental - Simple (1 exam track) => P500":
-                optionDetails = "suppSimp1";
+                optionDetails = "7";
                 break;
             case "Supplemental - Simple (2 or more exams track) => P1000":
-                optionDetails = "suppSimp2";
+                optionDetails = "8";
                 break;
             default:
                 optionDetails = "";
@@ -407,17 +490,34 @@ $('#fetchFile').append(attachmentSpan);
         if (amount === "0") {
             amount = "NA";
         }
-        var productLine = row.find(productLineClass).text().trim();
+
+        var productLine = $(this).find('td').eq(8).text();
+        var prodLineDropdown = $('#product_line');
+        // Remove existing options (if any)
+        prodLineDropdown.empty();
+        // Split the fetched value into an array of individual values
+        var prodLineValues = productLine.split(',').map(value => value.trim()).filter(value => value.length > 0);
+        console.log("prodLineValues:", prodLineValues);
+        // Add options for each value
+        prodLineValues.forEach(function(value) {
+            prodLineDropdown.append(new Option(value.trim(), value.trim(), true, true));
+        });
+        // Set the value of the dropdown to the array of values
+        $("#product_line").val(prodLineValues);
+        // Trigger change event to update Select2 dropdown
+        prodLineDropdown.trigger('change');
+        
+
         var title = row.find(titleClass).text().trim();
         var examCode = row.find(examCodeClass).text().trim();
         var score = row.find(scoreClass).text().trim();
         var scoreOption;
         switch (score) {
             case "Passed":
-                scoreOption = "passed";
+                scoreOption = "Passed";
                 break;
             case "Failed":
-                scoreOption = "failed";
+                scoreOption = "Failed";
                 break;
             default:
                 scoreOption = "";
@@ -429,11 +529,11 @@ $('#fetchFile').append(attachmentSpan);
         // Determine the takesOption based on ar_takeStatus
         var takesOption;
         if (ar_takeStatus === 1) {
-            takesOption = "take1";
+            takesOption = "1";
         } else if (ar_takeStatus === "nth") {
-            takesOption = "ntTake";
+            takesOption = "nth";
         } else if (parseInt(ar_takeStatus) > 1) {
-            takesOption = "take2";
+            takesOption = "2";
         } else {
             takesOption = "";
         }
@@ -441,89 +541,37 @@ $('#fetchFile').append(attachmentSpan);
 
 
 
-
         // Populate modal with the data
         $("#releaseStatus").val(releaseStatus);
-        $("#incentiveStatusDropdown").val(optionValue);
+        $("#modal_incentiveStatusDropdown").val(optionValue);
         $("#date").val(date);
-        $("#engineer").val(engineer);
-        $("#activityTypeDropdown").val(activityTypeDropdownOption);
-        $("#examTypeDropdown").val(examTypeOption);
-        $("#incentiveDetailsDropdown").val(optionDetails);
-        $("#amount").val(amount);
-        $("#productLine").val(productLine);
-        $("#title").val(title);
-        $("#examCode").val(examCode);
-        $("#scoreDropdown").val(scoreOption);
-        $("#takeStatusDropdown").val(takesOption);
-        console.log("Dropdown value:", $("#takeStatusDropdown").val());
-        $("#activityTitle").val(title);
+        $("#engineers_modal_two").val(engineer);
+        $("#Activity_Type").val(activityType);
+        $("#modal_examTypeDropdown").val(examTypeOption);
+        $("#modal_incentiveDetailsDropdown").val(optionDetails);
+        $("#modal_amount").val(amount);
+        $("#modal_title").val(title);
+        $("#modal_examCode").val(examCode);
+        $("#modal_scoreDropdown").val(scoreOption);
+        $("#modal_takeStatusDropdown").val(takesOption);
+        $("#Activity_details").val(ar_activityName);
+        $("#act_date").val(ar_activityDate);
+        $("#venue").val(ar_venue);
+        $("#sendcopyto").val(ar_sendcopyTo);
+        $('#exampleModal').modal('show');
+
+        console.log("Ar activity: " , ar_activityName)
     });
-});
-
-document.addEventListener("DOMContentLoaded", function () {
-    // Disable form elements
-    var formElements = document.querySelectorAll('#editform input, #editform select, #editform textarea');
-    formElements.forEach(function (element) {
-        element.setAttribute('disabled', true);
-    });
-
-    // Enable the form on "Edit" button click
-    var editCertModal = document.getElementById('editCert');
-    if (editCertModal) {
-        editCertModal.addEventListener('click', function () {
-            var isEditMode = editCertModal.textContent.trim().toLowerCase() === 'edit';
-
-            if (isEditMode) {
-                // Enable form elements for editing
-                formElements.forEach(function (element) {
-                    element.removeAttribute('disabled');
-                });
-                editCertModal.textContent = 'Save'; // Change button text to "Save"
-            } else {
-                // Save functionality here
-                // You can put your save logic here
-                // After saving, you can disable form elements and change button text back to "Edit"
-                formElements.forEach(function (element) {
-                    element.setAttribute('disabled', true);
-                });
-                editCertModal.textContent = 'Edit'; // Change button text back to "Edit"
-            }
-        });
-    }
-    var modalElement = document.getElementById('editform'); // Replace 'editform' with the actual ID of your modal
-    var closeButn = document.getElementById('closeButtn');
-    if (modalElement && closeButn) {
-        // Detect clicks outside the modal
-        document.body.addEventListener('click', function (event) {
-            // Exclude clicks on elements with the class select2-selection__choice__remove
-            if (!modalElement.contains(event.target) && event.target !== closeButn && !event.target.closest('.select2-selection__choice__remove')) {
-                formElements.forEach(function (element) {
-                    element.setAttribute('disabled', true);
-                });
-                editCertModal.removeAttribute('disabled');
-                editCertModal.textContent = 'Edit';
-            }
-        });
-
-        closeButn.addEventListener('click', function () {
-            formElements.forEach(function (element) {
-                element.setAttribute('disabled', true);
-            });
-            editCertModal.removeAttribute('disabled');
-            editCertModal.textContent = 'Edit';
-        });
-    }
 });
 
 
 
 ///////////////////Select Engineers//////////////////////////////////
 $(document).ready(function () {
-    $('#certificationModal').on('shown.bs.modal', function () {
+    $('#exampleModal').on('shown.bs.modal', function () {
         $('#engineers').select2({
             width: '80%',
-            dropdownParent: $('#certificationModal .modal-content'),
+            dropdownParent: $('#exampleModal .modal-content'),
             dropdownCssClass: 'custom-select2-dropdown',
             multiple: true,
             ajax: {

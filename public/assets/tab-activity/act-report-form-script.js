@@ -227,6 +227,7 @@ $(document).ready(function () {
                 $('#customerReqfield').val(response.cust_requirements);
                 $('#activity_donefield').val(response.activity_done.replace(/<br\s*\/?>/g, '\n'));
                 $('#Agreementsfield').val(response.agreements);
+                $('#ar_id').val(response.ar_id);
 
 
             },
@@ -567,27 +568,345 @@ $(document).ready(function () {
         }));
 
 
-        ajaxRequests.push($.ajax({
-            url: '/tab-activity/index/getFile',
-            type: 'GET',
-            data: { refNo: referenceNumber },
-            success: function (response) {
-                console.log('Response from server: ', response);
-                if (response.retrieve_file) {
-                    let filePath = 'uploads/' + response.retrieve_file; // Adjust the path as needed
-                    console.log(filePath);
-                    $('#fileDisplay').html(`
-                                <a href="${filePath}" target="_blank">${response.retrieve_file}</a>
-                            `);
-                } else {
-                    $('#fileDisplay').html('<p>No file found.</p>');
-                }
-            },
-            error: function (xhr, status, error) {
-                console.error('AJAX error:', status, error);
-            },
-            complete: trackProgress
-        }));
+        $(document).ready(function () {
+            let removedFilesHTML = []; // Array to store removed file HTML
+            let removeButtonClicked = false; // Variable to track if remove button was clicked
+            let originalFilesHTML = []; // Array to store original file HTML before edit
+        
+            // AJAX request to get the files
+            $.ajax({
+                url: '/tab-activity/index/getFile',
+                type: 'GET',
+                data: { refNo: referenceNumber },
+                success: function (response) {
+                    console.log('Response from server: ', response);
+
+                    if (response.retrieve_files && response.retrieve_files.length > 0) {
+                        // Clear the container before appending new files
+                        $('#fileDisplay').empty();
+                      
+                        response.retrieve_files.forEach(function (file) {
+                            if (file) {
+                                let filePath = 'uploads/' + file; // Adjust the path as needed
+                                let fileName = file.split('/').pop(); // Extract filename from filePath
+            
+                                // Determine MIME type based on filename extension
+                                let mimeType = getMimeType(fileName);
+            
+                                // Define icon path based on MIME type
+                                let iconPath = getIconPath(mimeType);
+            
+                                // Function to set the display for each file
+                                function setFileDisplay(fileName, filePath, iconPath) {
+                                    // Shorten the filename for display if needed
+                                    let displayName = fileName.length > 20 ?
+                                        fileName.substring(0, 17) + '...' :
+                                        fileName;
+            
+                                    // Append each file display to the container
+                                    $('#fileDisplay').append(`
+                                        <div class="file-container" style="margin-left: 2%;"> 
+                                            <div style="position: relative; display: inline-block;" >
+                                                <img src="${iconPath}" alt="File Icon" style="width:50px;height:50px;">
+                                                <button class="btn btn-danger btn-sm remove-button" style="position: absolute; top: -9px; right: 0; width: 20px; height: 20px; border-radius: 50%; padding: 0;"><i class="bi bi-x"></i></button>
+                                            </div>
+                                            <a href="${filePath}" target="_blank">${displayName}</a>
+                                        </div>
+                                    `);
+                                }
+                                originalFilesHTML = $('#fileDisplay').html();
+                                setFileDisplay(fileName, filePath, iconPath); // Set the file display for each file
+                                $('.remove-button').hide(); // Initially hide remove button
+            
+                                // Handle edit button click to show respective remove button
+                                $('#editbutton').click(function () {
+                                      originalFilesHTML = $('#fileDisplay').html();
+                                    $('.remove-button').show(); // Show remove button on edit
+                                });
+            
+                                $('#cloneButton').click(function () {
+                                   $('#fileDisplay').empty();
+                                });
+            
+                                // Handle remove file button click (using event delegation)
+                                $(document).on('click', '.remove-button', function () {
+                                    console.log('Remove button clicked');
+                                    // Store the removed file container HTML
+                                    removedFilesHTML.push($(this).closest('.file-container').prop('outerHTML'));
+                                    // Remove the file display container from DOM
+                                    $(this).closest('.file-container').remove();
+                                    removeButtonClicked = true; // Set removeButtonClicked to true
+                                });
+            
+                                // Handle save button click
+                                $('#saveButton').click(function () {
+                                    // Assuming ar_id is retrieved from a hidden input or relevant field
+                                    var ar_id = $("#ar_id").val();
+                                    // Assuming this retrieves the file data
+                                    var digiknow_file_data = $('#modal_digiknowFlyersattachment').prop('files')[0];
+            
+                                    console.log('ar_id:', ar_id);
+                                    console.log('digiknow_file:', digiknow_file_data ? digiknow_file_data.name : null);
+            
+                                    // Conditionally delete the file if remove button was clicked
+                                    if (removeButtonClicked) {
+                                        // AJAX call to delete the file
+                                        if (ar_id) {
+                                            $.ajax({
+                                                url: '/tab-activity/index/deleteImage',
+                                                type: 'POST',
+                                                data: {
+                                                    ar_id: ar_id,
+                                                    digiknow_file: digiknow_file_data ? digiknow_file_data.name : null,
+                                                    _token: $('meta[name="csrf-token"]').attr('content') // Include CSRF token
+                                                },
+                                                success: function (response) {
+                                                    console.log('File deleted successfully:', response);
+                                                    // Assuming there is an image element to remove
+                                                    $('#imageElement').fadeOut('slow', function () {
+                                                        $(this).remove();
+                                                    });
+                                                    // Hide and show appropriate elements after deletion
+                                                    $('#fileDisplay').hide();
+                                                    $('#modal_digiknowFlyersattachment').show();
+                                                    // Hide the delete button after successful deletion
+                                                    $('.remove-button').hide(); // Hide remove buttons after deletion
+                                                },
+                                                error: function (xhr, status, error) {
+                                                    console.error('Error deleting file:', error);
+                                                }
+                                            });
+                                        } else {
+                                            console.error("Error: ar_id is not available.");
+                                        }
+                                    }
+            
+                                    // Reset flag after handling deletion
+                                    removeButtonClicked = false;
+                                });
+                            }
+                        });
+        
+                    } else {
+                        // No files found case
+                        $('#fileDisplay').html('<p>No files found.</p>');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('AJAX error:', status, error);
+                    $('#fileDisplay').html('<p>Error fetching files.</p>');
+                },
+                complete: trackProgress // Optional function for handling completion
+            });
+        
+            // Handle cancel button click to restore removed files
+            $('#cancelButton').click(function () {            
+                $('#fileDisplay').empty();
+
+                // Append the original files HTML
+               $('#fileDisplay').append(originalFilesHTML);
+
+               // Hide remove buttons after cancel
+               $('.remove-button').hide();
+            });
+        });
+        
+
+        $(document).ready(function () {
+            let removeButtonClicked = false; // Variable to track if remove button was clicked
+            let removedFilesHTML = []; // Array to store removed file HTML
+            let originalFilesHTML = []; // Array to store original file HTML before edit
+        
+            $.ajax({
+                url: '/tab-activity/index/getDigiknowFile',
+                type: 'GET',
+                data: { refNo: referenceNumber },
+                success: function (response, status, xhr) {
+                    console.log('Response from server: ', response);
+
+                    if (response.retrieve_digiknowfiles && response.retrieve_digiknowfiles.length > 0) {
+                        // Clear the container before appending new files
+                        $('#digiknowfileDisplay').empty();
+
+                        response.retrieve_digiknowfiles.forEach(function (file) {
+                            if (file) {
+                                let filePath = 'uploads/' + file; // Assuming file is the file name or path
+                                let fileName = file.split('/').pop(); // Extract filename from filePath
+            
+                                // Determine MIME type based on filename extension (you may need to adjust how you retrieve this)
+                                let mimeType = getMimeType(fileName);
+            
+                                // Define icon path based on MIME type
+                                let iconPath = getIconPath(mimeType);
+            
+                                // Function to set the display for each file
+                                function setFileDisplay(fileName, filePath, iconPath) {
+                                    // Shorten the filename for display if needed
+                                    let displayName = fileName.length > 20 ?
+                                        fileName.substring(0, 17) + '...' :
+                                        fileName;
+            
+                                    // Append each file display to the container
+                                    $('#digiknowfileDisplay').append(`
+                                        <div class="file-container" style="margin-left: 2%;"> 
+                                            <div style="position: relative; display: inline-block;" >
+                                                <img src="${iconPath}" alt="File Icon" style="width:50px;height:50px;">
+                                                <button class="btn btn-danger btn-sm remove-button" style="position: absolute; top: -9px; right: 0; width: 20px; height: 20px; border-radius: 50%; padding: 0;"><i class="bi bi-x"></i></button>
+                                            </div>
+                                            <a href="${filePath}" target="_blank">${displayName}</a>
+                                        </div>
+                                    `);
+                                }
+                                originalFilesHTML = $('#digiknowfileDisplay').html();
+                                setFileDisplay(fileName, filePath, iconPath); // Set the file display for each file
+            
+                                // Hide remove buttons initially
+                                $('.remove-button').hide();
+    
+                                // Handle edit button click to show remove buttons
+                                $('#editbutton').click(function () {
+                                    originalFilesHTML = $('#digiknowfileDisplay').html();
+                                    $('.remove-button').show();
+                                });
+                                 // Handle edit button click to show remove buttons
+                                 $('#cloneButton').click(function () {
+                                    $('#digiknowfileDisplay').empty();
+                                });
+    
+                                // Handle remove file button click (using event delegation)
+                                $(document).on('click', '.remove-button', function () {
+                                    console.log('Remove button clicked');
+                                    // Store the removed file container HTML
+                                    removedFilesHTML.push($(this).closest('.file-container').prop('outerHTML'));
+                                    // Remove the file display container from DOM
+                                    $(this).closest('.file-container').remove();
+                                    removeButtonClicked = true; // Set removeButtonClicked to true
+                                });
+            
+                                // Handle save button click
+                                $('#saveButton').click(function () {
+                                    // Assuming ar_id is retrieved from a hidden input or relevant field
+                                    var ar_id = $("#ar_id").val();
+                                    // Assuming this retrieves the file data
+                                    var digiknow_file_data = $('#modal_digiknowFlyersattachment').prop('files')[0];
+            
+                                    console.log('ar_id:', ar_id);
+                                    console.log('digiknow_file:', digiknow_file_data ? digiknow_file_data.name : null);
+            
+                                    // Conditionally delete the file if remove button was clicked
+                                    if (removeButtonClicked) {
+                                        // AJAX call to delete the file
+                                        if (ar_id) {
+                                            $.ajax({
+                                                url: '/tab-activity/index/deleteImage',
+                                                type: 'POST',
+                                                data: {
+                                                    ar_id: ar_id,
+                                                    digiknow_file: digiknow_file_data ? digiknow_file_data.name : null,
+                                                    _token: $('meta[name="csrf-token"]').attr('content') // Include CSRF token
+                                                },
+                                                success: function (response) {
+                                                    console.log('File deleted successfully:', response);
+                                                    // Assuming there is an image element to remove
+                                                    $('#imageElement').fadeOut('slow', function () {
+                                                        $(this).remove();
+                                                    });
+                                                    // Hide and show appropriate elements after deletion
+                                                    $('#digiknowfileDisplay').hide();
+                                                    $('#modal_digiknowFlyersattachment').show();
+                                                    // Hide the delete button after successful deletion
+                                                    $('.remove-button').hide(); // Hide remove buttons after deletion
+                                                },
+                                                error: function (xhr, status, error) {
+                                                    console.error('Error deleting file:', error);
+                                                }
+                                            });
+                                        } else {
+                                            console.error("Error: ar_id is not available.");
+                                        }
+                                    }
+            
+                                    // Reset flag after handling deletion
+                                    removeButtonClicked = false;
+                                });
+                            }
+                        });
+        
+                    } else {
+                        // No files found case
+                        $('#digiknowfileDisplay').html('<p>No files found.</p>');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('AJAX error:', status, error);
+                    $('#digiknowfileDisplay').html('<p>Error fetching files.</p>');
+                },
+                complete: trackProgress // Optional function for handling completion
+            });
+        
+             // Handle cancel button click to restore removed files
+            $('#cancelButton').click(function () {
+                $('#digiknowfileDisplay').empty();
+
+                 // Append the original files HTML
+                $('#digiknowfileDisplay').append(originalFilesHTML);
+
+                // Hide remove buttons after cancel
+                $('.remove-button').hide();
+            });
+                
+        });
+        
+        
+        
+        function getMimeType(fileName) {
+            // Implement logic to determine MIME type based on file extension or other criteria
+            // Example implementation:
+            if (fileName.endsWith('.pdf')) {
+                return 'application/pdf';
+            } else if (fileName.endsWith('.png')) {
+                return 'image/png';
+            } else if (fileName.endsWith('.jpg') || fileName.endsWith('.jpeg')) {
+                return 'image/jpeg';
+            } else if (fileName.endsWith('.xlsx') || fileName.endsWith('.xls')) {
+                return 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+            } else if (fileName.endsWith('.svg')) {
+                return 'image/svg+xml';
+            } else if (fileName.endsWith('.doc') || fileName.endsWith('.docx')) {
+                return 'application/msword';
+            } else if (fileName.endsWith('.txt')) {
+                return 'text/plain';
+            } else if (fileName.endsWith('.csv')) {
+                return 'text/csv';
+            } else {
+                return 'application/json'; // Default MIME type if none match
+            }
+        }
+        
+        function getIconPath(mimeType) {
+            // Define icon paths based on MIME type
+            const mimeToIcon = {
+                'application/pdf': '/assets/img/pdf.png',
+                'image/png': '/assets/img/png.png',
+                'image/jpeg': '/assets/img/jpg.png',
+                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': '/assets/img/excel.png',
+                'image/svg+xml': '/assets/img/svg.png',
+                'application/msword': '/assets/img/doc.png',
+                'text/plain': '/assets/img/txt.png',
+                'text/csv': '/assets/img/csv.png'
+                // Add more mappings as needed
+            };
+        
+            // Default icon path
+            let iconPath = '/assets/img/download.png';
+            if (mimeToIcon[mimeType]) {
+                iconPath = mimeToIcon[mimeType];
+            }
+        
+            return iconPath;
+        }
+        
+           
 
         // // $('#exampleModal').modal('show');
         //    $.when.apply($, ajaxRequests).done(function() {
@@ -849,11 +1168,21 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('quick_addActivity1').style.display = '';
             document.getElementById('Act_summary_report').style.display = '';
             attachmentSection.style.display = '';
-
-            $('#time_expected1').prop('disabled', true);
-            $('#time_reported1').prop('disabled', true);
-            $('#time_exited1').prop('disabled', true);
-           
+            
+            $('#editbutton').click(function () {
+                //Enable the report name and report status dropdown
+                      $('#time_expected1').prop('disabled', true);
+                      $('#time_reported1').prop('disabled', true);
+                      $('#time_exited1').prop('disabled', true);
+               });
+        }
+        else{
+            $('#editbutton').click(function () {
+                //Enable the report name and report status dropdown
+                      $('#time_expected1').prop('disabled', false);
+                      $('#time_reported1').prop('disabled', false);
+                      $('#time_exited1').prop('disabled', false);
+               });
         }
     }
     // Function to handle change event on dropdowns

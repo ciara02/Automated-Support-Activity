@@ -313,3 +313,17 @@ table.table-for-print {
 .error {
     border: 2px solid red !important;
   }
+
+/* Add this CSS to your styles */
+.highlight-hover {
+    transition: background-color 0.3s ease, text-decoration 0.3s ease;
+}
+
+.highlight-hover:hover td{
+    background-color: var(--accent-color);
+}
+
+.highlight-hover:hover td:hover{
+    text-decoration: underline;
+    cursor: pointer;
+}

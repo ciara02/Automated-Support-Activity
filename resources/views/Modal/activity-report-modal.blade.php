@@ -2,10 +2,85 @@
 <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModal" aria-hidden="true">
     <div class="modal-dialog  modal-xl">
         <div class="modal-content">
-            <div class="modal-header">
-                <h1 class="modal-title fs-5" id="exampleModal">Activity Report</h1>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-header align-items-start justify-content-between">
+                <div><img src="{{ asset('assets/img/official-logo.png') }}" class="vst-logo ">
+                </div>
+              
+             <input type="hidden" id="ar_id" name="ar_id_hidden">
 
+             <div class="container ">
+                <div class="row justify-content-center">
+                    <div class="col-6 col-md-4 mb-3 mt-3">
+                        <div class="dropdown">
+                            <label for="reportDropdown1">Report:</label>
+                            <select class="form-control act_dropdrown" id="reportDropdown1"
+                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                name="report_Dropdown_Input" disabled required>
+                                <option class="" value="" selected>--Select Report--</option>
+                                <option value="Support Request" class="SupportRequest">Support Request</option>
+                                <option value="iSupport Services" class="iSupportServices">iSupport Services
+                                </option>
+                                <option value="Client Calls" class="Client Calls">Client Calls</option>
+                                <option value="Internal Enablement" class="InternalEnablement">Internal Enablement
+                                </option>
+                                <option value="Partner Enablement/Recruitment"
+                                    class="PartnerEnablement/Recruitment">Partner Enablement/Recruitment</option>
+                                <option value="Supporting Activity" class="SupportingActivity">Supporting Activity
+                                </option>
+                                <option value="Skills Development" class="SkillsDevelopment">Skills Development
+                                </option>
+                                <option value="Others" class="Others">Others</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="projecttype" class="col-6 col-md-4 mb-3 mt-3 " style="display: none">
+                        <div class="dropdown proj_type_dropdown">
+                            <label for="projectTypeDropdown">Project Type:</label>
+                            <select class="form-control" id="projtype_button1" data-bs-toggle="dropdown"
+                                aria-haspopup="true" aria-expanded="false" name="projectType_Dropdown_Input">
+                                <option value="" selected>--Select Project Type--</option>
+                                <option value="Implementation" class="Implementation">Implementation</option>
+                                <option value="Maintenance Agreement" class="Maintenance Agreement">Maintenance
+                                    Agreement</option>
+                            </select>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-6 col-md-4 mb-3">
+                        <div class="dropdown">
+                            <label for="statusDropdown">Status:</label>
+                            <select class="form-control act_dropdrown" id="statusDropdown1"
+                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                name="status_Dropdown_Input" disabled required>
+                                <option value="" selected>--Select Status--</option>
+                                <option value="Pending" class="pending">Pending</option>
+                                <option value="Cancelled" class="cancelled">Cancelled</option>
+                                <option value="Activity Report being created" class="creating">Activity Report being
+                                    created</option>
+                                <option value="Completed" class="completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="projectname" class="col-6 col-md-4 mb-3" style="display: none">
+                        <div class="dropdown">
+                            <label for="projectNameDropdown">Project Name:</label>
+
+                            <select class="form-control custom-drop-down" id="myDropdown1" 
+                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <option value="" selected>--Select Project Name--</option>
+                            </select>
+                        </div>
+                    </div>
+
+
+                </div>
+             </div>
+             <button type="button" class="btn-close " data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
             <div class="Reports">
@@ -20,80 +95,6 @@
 
             </div>
 
-            <div class="modal-header">
-                <div class="container">
-                    <div class="row justify-content-center">
-                        <div class="col-6 col-md-4 mb-3 mt-3">
-                            <div class="dropdown">
-                                <label for="reportDropdown1">Report:</label>
-                                <select class="form-control act_dropdrown" id="reportDropdown1"
-                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                    name="report_Dropdown_Input" disabled required>
-                                    <option class="" value="" selected>--Select Report--</option>
-                                    <option value="Support Request" class="SupportRequest">Support Request</option>
-                                    <option value="iSupport Services" class="iSupportServices">iSupport Services
-                                    </option>
-                                    <option value="Client Calls" class="Client Calls">Client Calls</option>
-                                    <option value="Internal Enablement" class="InternalEnablement">Internal Enablement
-                                    </option>
-                                    <option value="Partner Enablement/Recruitment"
-                                        class="PartnerEnablement/Recruitment">Partner Enablement/Recruitment</option>
-                                    <option value="Supporting Activity" class="SupportingActivity">Supporting Activity
-                                    </option>
-                                    <option value="Skills Development" class="SkillsDevelopment">Skills Development
-                                    </option>
-                                    <option value="Others" class="Others">Others</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div id="projecttype" class="col-6 col-md-4 mb-3 mt-3 " style="display: none">
-                            <div class="dropdown proj_type_dropdown">
-                                <label for="projectTypeDropdown">Project Type:</label>
-                                <select class="form-control" id="projtype_button1" data-bs-toggle="dropdown"
-                                    aria-haspopup="true" aria-expanded="false" name="projectType_Dropdown_Input">
-                                    <option value="" selected>--Select Project Type--</option>
-                                    <option value="Implementation" class="Implementation">Implementation</option>
-                                    <option value="Maintenance Agreement" class="Maintenance Agreement">Maintenance
-                                        Agreement</option>
-                                </select>
-                            </div>
-                        </div>
-
-
-                    </div>
-                    <div class="row justify-content-center">
-                        <div class="col-6 col-md-4 mb-3">
-                            <div class="dropdown">
-                                <label for="statusDropdown">Status:</label>
-                                <select class="form-control act_dropdrown" id="statusDropdown1"
-                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                    name="status_Dropdown_Input" disabled required>
-                                    <option value="" selected>--Select Status--</option>
-                                    <option value="Pending" class="pending">Pending</option>
-                                    <option value="Cancelled" class="cancelled">Cancelled</option>
-                                    <option value="Activity Report being created" class="creating">Activity Report being
-                                        created</option>
-                                    <option value="Completed" class="completed">Completed</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div id="projectname" class="col-6 col-md-4 mb-3" style="display: none">
-                            <div class="dropdown">
-                                <label for="projectNameDropdown">Project Name:</label>
-                                <select class="form-control custom-drop-down" id="myDropdown1"
-                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <option value="" selected>--Select Project Name--</option>
-                                </select>
-                            </div>
-                        </div>
-
-
-                    </div>
-                </div>
-            </div>
-
             <div class="Reports">
                 <p class="reference_no" id="reference_no">Reference No: <span class="reference_no"
                         name = "reference_number"></span></p>
@@ -101,7 +102,7 @@
 
             <div class="modal-body">
                 <div class="card " id="quick_addActivity1">
-                    <div class="card-header">
+                    <div class="card-header custom-header-bg" >
                         Activity
                     </div>
                     <div class="card-body">
@@ -116,7 +117,7 @@
                 </div>
 
                 <div class="card mt-3" id="activity_details" style="">
-                    <div class="card-header">
+                    <div class="card-header custom-header-bg">
                         Activity Details
                     </div>
                     <div class="card-body">
@@ -173,7 +174,7 @@
 
 
                 <div class="card mt-3" id="Contract_Details">
-                    <div class="card-header">
+                    <div class="card-header custom-header-bg">
                         Contract Details
                     </div>
                     <div class="card-body">
@@ -191,7 +192,7 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="reseller_phone_email" class="form-label">Resellers Email:</label>
-                                <input type="text" class="form-control" id="reseller_phone_email" value=""
+                                <input type="email" class="form-control" id="reseller_phone_email" value=""
                                     required>
                             </div>
 
@@ -209,7 +210,7 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
                                 <label for="end_user_email" class="form-label">End User Email:</label>
-                                <input type="text" class="form-control" id="end_user_email" placeholder=""
+                                <input type="email" class="form-control" id="end_user_email" placeholder=""
                                     value="" required>
                             </div>
 
@@ -224,7 +225,7 @@
                 </div>
 
                 <div class="card mt-3" id="Act_summary_report">
-                    <div class="card-header">
+                    <div class="card-header custom-header-bg">
                         Activity Summary Report
                     </div>
                     <div class="card-body">
@@ -309,7 +310,7 @@
                 {{-- ------------------------------------------------------------------------------------------ --}}
 
                 <div class="card mt-3" id="Participant_Position">
-                    <div class="card-header">
+                    <div class="card-header custom-header-bg">
                         Participants and Positions
                     </div>
 
@@ -321,7 +322,7 @@
                 </div>
 
                 <div class="card mt-3" id="customer_requirements">
-                    <div class="card-header">
+                    <div class="card-header custom-header-bg">
                         I. Customer Requirements
                     </div>
 
@@ -336,7 +337,7 @@
                 </div>
 
                 <div class="card mt-3" id="Activity_Done">
-                    <div class="card-header">
+                    <div class="card-header custom-header-bg">
                         II. Activity Done
                     </div>
 
@@ -351,7 +352,7 @@
                 </div>
 
                 <div class="card mt-3" id="Agreements">
-                    <div class="card-header">
+                    <div class="card-header custom-header-bg">
                         III. Agreements
                     </div>
 
@@ -366,7 +367,7 @@
                 </div>
 
                 <div class="card mt-3" id="action_plan_recommendation">
-                    <div class="card-header">IV. Action Plan / Recommendation</div>
+                    <div class="card-header custom-header-bg">IV. Action Plan / Recommendation</div>
                     <div class="card-body">
                         {{-- <div class="row cloned-action-plan-recommendation-modal" id="ActionPlan_Recommendation"> --}}
                         <div id="ActionPlan_Recommendation">
@@ -378,7 +379,7 @@
                 <!--------------------------------------------------------- Start Partner Enablement/Recruitment Form Fields sTracert -------------------------------------------- -->
 
                 <div class="card mt-3" id="sTracert" style="display: none">
-                    <div class="card-header">
+                    <div class="card-header custom-header-bg">
                         STRACERT
                     </div>
                     <div class="card-body">
@@ -418,7 +419,7 @@
 
                 <!--------------------------------------------------------- Start of Client Calls Form Fields -------------------------------------------- -->
                 <div class="card mt-3" id="POC" style="display: none">
-                    <div class="card-header">
+                        <div class="card-header custom-header-bg">
                         POC (Proof of Concept)
                     </div>
                     <div class="card-body">
@@ -481,7 +482,7 @@
                 <!--------------------------------------------------------- Start of Skills Development Form Fields -------------------------------------------- -->
 
                 <div class="card mt-3" id="skillsTech" style="display: none">
-                    <div class="card-header">
+                        <div class="card-header custom-header-bg">
                         Technical Certification
                     </div>
                     <div class="card-body row">
@@ -610,7 +611,7 @@
 
 
                 <div class="card mt-3" id="TechAndSkillsDevt" style="display: none">
-                    <div class="card-header">
+                        <div class="card-header custom-header-bg">
                         Technology or Product Skills Development
                     </div>
                     <div class="card-body">
@@ -630,7 +631,7 @@
 
 
                 <div class="card mt-3" id="SkillsDevOthers" style="display: none">
-                    <div class="card-header">
+                        <div class="card-header custom-header-bg">
                         Skills Development
                     </div>
                     <div class="card-body" row>
@@ -702,7 +703,7 @@
 
                 <!--------------------------------------------------------- Others Form Fields -------------------------------------------- -->
                 <div class="card mt-3" id="othersDigiKnow" style="display: none">
-                    <div class="card-header">
+                        <div class="card-header custom-header-bg">
                         DigiKnow
                     </div>
                     <div class="card-body">
@@ -711,9 +712,9 @@
                                 <label for="digiknowFlyersattachment" class="mt-2 me-2">Attach DIGIKnow
                                     Flyer:</label>
 
-                                    <input type="file" class="form-control" id="modal_digiknowFlyersattachment"
-                                        name="modal_digiknowFlyersattachment" aria-describedby="digiknowFlyersattachment">
-
+                                        <input type="file" class="form-control" id="modal_digiknowFlyersattachment" multiple name="modal_digiknowFlyersattachment[]" aria-describedby="digiknowFlyersattachment">
+                                        <p class="text" style="color: rgb(0, 0, 0);">Attachments:</p>
+                                      <div id="digiknowfileDisplay" class="mt-3" name="digiknowfileDisplay"> </div>
 
                                 <div class="align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                     <div class="mt-3 d-flex justify-content-left align-items-center">
@@ -744,7 +745,7 @@
                 </div>
 
                 <div class="card mt-3" id="otherInternalProject" style="display: none">
-                    <div class="card-header">
+                        <div class="card-header custom-header-bg">
                         Internal Project
                     </div>
                     <div class="card-body">
@@ -774,7 +775,7 @@
                 </div>
 
                 <div class="card mt-3" id="otherAttendance" style="display: none">
-                    <div class="card-header">
+                        <div class="card-header custom-header-bg">
                         Perfect Attendance
                     </div>
 
@@ -799,7 +800,7 @@
                 </div>
 
                 <div class="card mt-3" id="otherMemo" style="display: none">
-                    <div class="card-header">
+                        <div class="card-header custom-header-bg">
                         Memo
                     </div>
 
@@ -833,7 +834,7 @@
 
 
                 <div class="card mt-3" id="otherFeedback" style="display: none">
-                    <div class="card-header">
+                        <div class="card-header custom-header-bg">
                         Feedback On Engineer
                     </div>
 
@@ -875,7 +876,7 @@
                 </div>
 
                 <div class="card mt-3" id="otherTrainToRetain" style="">
-                    <div class="card-header">
+                        <div class="card-header custom-header-bg">
                         Train to Retain (T2R)
                     </div>
 

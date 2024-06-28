@@ -2,9 +2,12 @@ $(document).ready(function () {
     $('#datatable1').DataTable({
         scrollX: true,
         order: [[0, 'ASC']],
+        createdRow: function(row, data, dataIndex) {
+            // Add the highlight-hover class to each row
+            $(row).addClass('highlight-hover');
+        },
     });
 });
-
 
 $(document).ready(function () {
     // Function to disable dateFrom if StartDate is empty
@@ -133,6 +136,10 @@ document.addEventListener('DOMContentLoaded', function () {
                         order: [[0, 'ASC']],
                         dom: 'Bfrtip',
                         autoWidth: true,
+                        createdRow: function(row, data, dataIndex) {
+                            // Add the highlight-hover class to each row
+                            $(row).addClass('highlight-hover');
+                        },
                         buttons: [
                             {
                                 extend: 'print',
@@ -165,7 +172,10 @@ document.addEventListener('DOMContentLoaded', function () {
                                     var rowCount = $('#datatable1').DataTable().rows().count();
                                     
                                     // Append total row count to every page
-                                    $(win.document.body).prepend('<div id="row-count" style="position: fixed; top: 0px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
+                                    $(win.document.body).prepend('<div id="row-count" style="position: absolute; top: 10px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
+
+                                    var printTitle = '<div style="font-size: 20px; text-align: center;">ACTIVITY REPORTS</div>';
+                                    $(win.document.body).prepend(printTitle);
                                     
                                     // Apply styles to the table
                                     $(win.document.body)

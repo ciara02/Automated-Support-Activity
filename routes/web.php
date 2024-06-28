@@ -97,6 +97,7 @@ Route::get('/tab-activity/index/GetProgramActReport', [ActivityController::class
 
 // Get File 
 Route::get('/tab-activity/index/getFile', [ActivityController::class, 'getFile']);
+Route::get('/tab-activity/index/getDigiknowFile', [ActivityController::class, 'getDigiknowFile']);
 
 Route::get('/tab-activity/index/getOthers', [ActivityController::class, 'getOthers']);
 Route::get('/tab-activity/index/get_skills_dev', [ActivityController::class, 'get_skills_dev']);
@@ -104,6 +105,9 @@ Route::get('/tab-activity/index/get_skills_dev', [ActivityController::class, 'ge
 // Activity Report Save Image
 Route::post('/tab-activity/index/getImage', [EditandCloneController::class, 'GetImage']);
 Route::post('/tab-activity/index/editImage', [EditandCloneController::class, 'editImage']);
+Route::post('/tab-activity/index/GetDigiknowImage', [EditandCloneController::class, 'GetDigiknowImage']);
+Route::post('/tab-activity/index/editDigiknowImage', [EditandCloneController::class, 'editDigiknowImage']);
+Route::post('/tab-activity/index/deleteImage', [EditandCloneController::class, 'deleteImage']);
 
 // Send Email Activity Report
 Route::post('/EmailTemplate/Act-Report-Email-Forward/send', [EmailSendingController::class, 'ForwardtoEmail'])->name('forward.email');

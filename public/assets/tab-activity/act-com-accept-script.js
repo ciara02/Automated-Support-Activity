@@ -6,6 +6,10 @@ $(document).ready(function () {
         order: [[0, 'ASC']],
         scrollCollapse: true,
         fixedColumns: true,
+        createdRow: function(row, data, dataIndex) {
+            // Add the highlight-hover class to each row
+            $(row).addClass('highlight-hover');
+        },
         dom: 'Bfrtip',
         buttons: [
             {
@@ -24,7 +28,7 @@ $(document).ready(function () {
                     
                     // Remove DataTables default heading
                     $(win.document.head).append('<style>.dt-print-view h1 { display: none; }</style>');
-                    
+
                      // Use an absolute path for the logo
                      var imgSrc = "/assets/img/official-logo.png"; // Ensure the path is absolute
                      console.log('Image path:', imgSrc);  // Debugging: Log the image path to console
@@ -51,11 +55,14 @@ $(document).ready(function () {
                     var rowCount = $('#activity-accept-table').DataTable().rows().count();
                     
                     // Append total row count to every page
-                    $(win.document.body).prepend('<div id="row-count" style="position: fixed; top: 0px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
+                    $(win.document.body).prepend('<div id="row-count" style="position: absolute; top: 10px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
+
+                    var printTitle = '<div style="font-size: 20px; text-align: center;">ACTIVITY COMPLETION ACCEPTANCE REPORT</div>';
+                    $(win.document.body).prepend(printTitle);
                     
                     // Apply styles to the table
                     $(win.document.body)
-                        .css('font-size', '10pt')
+                        .css('font-size', '8pt')
                         .find('table')
                         .addClass('compact')
                         .css({'font-size': 'inherit', 'z-index': '1'}); // Adjusting z-index of the table
@@ -210,6 +217,10 @@ document.addEventListener('DOMContentLoaded', function() {
                             scrollX: true,
                             data: response,
                             columns: columns,
+                            createdRow: function(row, data, dataIndex) {
+                                // Add the highlight-hover class to each row
+                                $(row).addClass('highlight-hover');
+                            },
                             dom: 'Bfrtip',
                             buttons: [
                                 {

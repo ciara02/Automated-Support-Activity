@@ -25,6 +25,7 @@ use Exception;
 use Illuminate\Support\Facades\Auth;
 use App\Models\crud_model;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class ActivityController extends Controller
 {
@@ -441,13 +442,15 @@ class ActivityController extends Controller
             'ar_date_filed',
             'ar_custRequirements',
             'ar_activityDone',
-            'ar_agreements'
+            'ar_agreements',
+            'ar_id',
         )
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->first();
 
         return response()->json([
             'requester' => $getContractDetails->ar_requester ?? '', 'reseller_contact' => $getContractDetails->ar_resellers_contact ?? '', 'reseller_phoneEmail' => $getContractDetails->ar_resellers_phoneEmail ?? '', 'endUser_name' => $getContractDetails->ar_endUser ?? '', 'endUser_contact' => $getContractDetails->ar_endUser_contact ?? '', 'endUser_loc' => $getContractDetails->ar_endUser_loc ?? '', 'endUser_phoneEmail' => $getContractDetails->ar_endUser_phoneEmail ?? '', 'target_date' => $getContractDetails->ar_targetDate ?? '', 'details' => $getContractDetails->ar_details ?? '', 'owner' => $getContractDetails->ar_owner ?? '', 'date_needed' => $getContractDetails->ar_date_needed ?? '', 'send_copy' => $getContractDetails->ar_sendCopyTo ?? '', 'special_instruction' => $getContractDetails->ar_instruction ?? '', 'date_filed' => $getContractDetails->ar_date_filed ?? '', 'cust_requirements' => $getContractDetails->ar_custRequirements ?? '', 'activity_done' => $getContractDetails->ar_activityDone ?? '', 'agreements' => $getContractDetails->ar_agreements ?? ''
+            ,'ar_id' => $getContractDetails->ar_id ?? ''
         ]);
     }
 
@@ -504,12 +507,39 @@ class ActivityController extends Controller
     public function getFile(Request $request)
     {
         $refNo = $request->refNo;
-        $getfile = tbl_activityReport::leftjoin('tbl_attachments', 'tbl_activityReport.ar_id', '=', 'tbl_attachments.att_ar_id')
-            ->select('att_name')
+    
+        // Fetch all attachments associated with the given $refNo
+        $getfiles = tbl_activityReport::leftJoin('tbl_attachments', 'tbl_activityReport.ar_id', '=', 'tbl_attachments.att_ar_id')
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
-            ->first();
-            return response()->json(['retrieve_file' => $getfile->att_name ?? '']);
+            ->select('att_name')
+            ->get();
+    
+        $files = [];
+        foreach ($getfiles as $file) {
+            $files[] = $file->att_name; // Assuming 'att_name' is the column containing the file name or path
+        }
+    
+        return response()->json(['retrieve_files' => $files]);
     }
+
+    public function getDigiknowFile(Request $request)
+    {
+        $refNo = $request->refNo;
+    
+        // Fetch all attachments associated with the given $refNo
+        $getdigiknowfiles = tbl_activityReport::leftJoin('tbl_digiKnow_flyer', 'tbl_activityReport.ar_id', '=', 'tbl_digiKnow_flyer.ar_id')
+            ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+            ->select('attachment')
+            ->get();
+    
+        $digiknowfiles = [];
+        foreach ($getdigiknowfiles as $file) {
+            $digiknowfiles[] = $file->attachment; // Assuming 'attachment' is the column containing the file name or path
+        }
+    
+        return response()->json(['retrieve_digiknowfiles' => $digiknowfiles]);
+    }
+    
 
     public function getOthers(Request $request)
     {
