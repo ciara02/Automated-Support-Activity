@@ -14,6 +14,10 @@
     <link href="{{ asset('assets/tab-report/report.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/Modal/modal.css') }}" rel="stylesheet">
 
+    <div id="loading-overlay" style="display:none;">
+        <div class="spinner"></div>
+    </div>
+    
     <div class=" p-5">
         <div class="row d-flex flex-row justify-content-center align-items-center mt-3">
 

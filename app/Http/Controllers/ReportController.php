@@ -71,6 +71,9 @@ class ReportController extends Controller
             ->leftJoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
             ->leftJoin('tbl_copyTo', 'tbl_activityReport.ar_id', '=', 'tbl_copyTo.copy_ar_id')
             ->leftJoin('tbl_prodEngineers', 'tbl_activityReport.ar_id', '=', 'tbl_prodEngineers.prodEngr_ar_id')
+            ->leftjoin('tbl_time_list as reported_time', 'tbl_activityReport.ar_timeReported', '=', 'reported_time.key_id')
+            ->leftjoin('tbl_time_list as exited_time', 'tbl_activityReport.ar_timeExited', '=', 'exited_time.key_id')
+            ->leftjoin('tbl_time_list as expected_time', 'tbl_activityReport.ar_timeExpected', '=', 'expected_time.key_id')
             ->select(
                 'tbl_activityReport.ar_id',
                 'engr_name',
@@ -80,9 +83,26 @@ class ReportController extends Controller
                 'ar_activity',
                 'report_name',
                 'type_name',
+                'ar_owner',
                 'ar_resellers',
                 'ar_resellers_contact',
                 'ar_resellers_phoneEmail',
+                'ar_title',
+                'ar_examName',
+                'ar_takeStatus',
+                'ar_score',
+                'ar_examType',
+                'ar_incDetails',
+                'ar_incAmount',
+                'ar_incStatus',
+                'ar_topic',
+                'ar_trainingName',
+                'ar_POCproductModel',
+                'ar_POCassetOrCode',
+                'ar_POCdateStart',
+                'ar_POCdateEnd',
+                'ar_location',
+                'ar_speakers',
                 'ar_endUser',
                 'ar_endUser_contact',
                 'ar_endUser_phoneEmail',
@@ -90,17 +110,31 @@ class ReportController extends Controller
                 'status_name',
                 'ar_venue',
                 'ar_status',
-                'ar_timeReported',
-                'ar_timeExited',
+                'reported_time.key_time as reported_key_time',
+                'exited_time.key_time as exited_key_time',
+                'expected_time.key_time as expected_key_time',
                 'ar_refNo',
                 'ar_requester',
                 'ar_date_filed',
+                'ar_projName',
                 'ar_date_needed',
                 'program_name',
                 'prodEngr_name',
                 'copy_name',
+                'ar_dateStart',
+                'ar_dateEnd',
                 'ar_recipientBPs',
-                'ar_recipientEUs'
+                'ar_recipientEUs',
+                'ar_attendeesBPs',
+                'ar_attendeesEUs',
+                'ar_attendeesMSI',
+                'ar_sendCopyTo',
+                'ar_custRequirements',
+                'ar_details',
+                'ar_activityDone',
+                'ar_agreements',
+                'ar_prodLearned',
+                'ar_targetDate'
             )
             ->where('ar_activityType', 43)
             ->orderByDesc('ar_activityDate');
@@ -123,10 +157,14 @@ class ReportController extends Controller
                 ->leftJoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
                 ->leftJoin('tbl_copyTo', 'tbl_activityReport.ar_id', '=', 'tbl_copyTo.copy_ar_id')
                 ->leftJoin('tbl_prodEngineers', 'tbl_activityReport.ar_id', '=', 'tbl_prodEngineers.prodEngr_ar_id')
+                ->leftjoin('tbl_time_list as reported_time', 'tbl_activityReport.ar_timeReported', '=', 'reported_time.key_id')
+                ->leftjoin('tbl_time_list as exited_time', 'tbl_activityReport.ar_timeExited', '=', 'exited_time.key_id')
+                ->leftjoin('tbl_time_list as expected_time', 'tbl_activityReport.ar_timeExpected', '=', 'expected_time.key_id')
                 ->select(
                     'tbl_activityReport.ar_id',
                     'engr_name',
                     'ar_activityDate',
+                    'ar_owner',
                     'ar_instruction',
                     'ProductLine',
                     'ar_activity',
@@ -141,18 +179,48 @@ class ReportController extends Controller
                     'ar_endUser_loc',
                     'status_name',
                     'ar_venue',
+                    'ar_title',
+                    'ar_trainingName',
+                    'ar_examName',
+                    'ar_takeStatus',
+                    'ar_score',
+                    'ar_examType',
+                    'ar_incDetails',
+                    'ar_incAmount',
+                    'ar_incStatus',
+                    'ar_speakers',
+                    'ar_topic',
+                    'ar_POCproductModel',
+                    'ar_POCassetOrCode',
+                    'ar_POCdateStart',
+                    'ar_POCdateEnd',
                     'ar_status',
-                    'ar_timeReported',
-                    'ar_timeExited',
+                    'reported_time.key_time as reported_key_time',
+                    'exited_time.key_time as exited_key_time',
+                    'expected_time.key_time as expected_key_time',
                     'ar_refNo',
                     'ar_requester',
+                    'ar_projName',
                     'ar_date_filed',
                     'ar_date_needed',
                     'program_name',
                     'prodEngr_name',
+                    'ar_location',
                     'copy_name',
+                    'ar_dateStart',
+                    'ar_dateEnd',
                     'ar_recipientBPs',
-                    'ar_recipientEUs'
+                    'ar_recipientEUs',
+                    'ar_attendeesBPs',
+                    'ar_attendeesEUs',
+                    'ar_attendeesMSI',
+                    'ar_sendCopyTo',
+                    'ar_custRequirements',
+                    'ar_activityDone',
+                    'ar_agreements',
+                    'ar_details',
+                    'ar_prodLearned',
+                    'ar_targetDate'
                 )
                 ->where('ar_activityType', 43)
                 ->orderByRaw('YEAR(ar_activityDate) DESC,
@@ -177,6 +245,9 @@ class ReportController extends Controller
                 ->leftJoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
                 ->leftJoin('tbl_copyTo', 'tbl_activityReport.ar_id', '=', 'tbl_copyTo.copy_ar_id')
                 ->leftJoin('tbl_prodEngineers', 'tbl_activityReport.ar_id', '=', 'tbl_prodEngineers.prodEngr_ar_id')
+                ->leftjoin('tbl_time_list as reported_time', 'tbl_activityReport.ar_timeReported', '=', 'reported_time.key_id')
+                ->leftjoin('tbl_time_list as exited_time', 'tbl_activityReport.ar_timeExited', '=', 'exited_time.key_id')
+                ->leftjoin('tbl_time_list as expected_time', 'tbl_activityReport.ar_timeExpected', '=', 'expected_time.key_id')
                 ->select(
                     'tbl_activityReport.ar_id',
                     'engr_name',
@@ -186,6 +257,20 @@ class ReportController extends Controller
                     'ar_activity',
                     'report_name',
                     'type_name',
+                    'ar_owner',
+                    'ar_title',
+                    'ar_examName',
+                    'ar_takeStatus',
+                    'ar_score',
+                    'ar_examType',
+                    'ar_incDetails',
+                    'ar_incAmount',
+                    'ar_incStatus',
+                    'ar_topic',
+                    'ar_POCproductModel',
+                    'ar_POCassetOrCode',
+                    'ar_POCdateStart',
+                    'ar_POCdateEnd',
                     'ar_resellers',
                     'ar_resellers_contact',
                     'ar_resellers_phoneEmail',
@@ -194,19 +279,36 @@ class ReportController extends Controller
                     'ar_endUser_phoneEmail',
                     'ar_endUser_loc',
                     'status_name',
+                    'ar_trainingName',
+                    'ar_projName',
                     'ar_venue',
                     'ar_status',
-                    'ar_timeReported',
-                    'ar_timeExited',
+                    'reported_time.key_time as reported_key_time',
+                    'exited_time.key_time as exited_key_time',
+                    'expected_time.key_time as expected_key_time',
                     'ar_refNo',
                     'ar_requester',
+                    'ar_speakers',
                     'ar_date_filed',
                     'ar_date_needed',
                     'program_name',
                     'prodEngr_name',
                     'copy_name',
                     'ar_recipientBPs',
-                    'ar_recipientEUs'
+                    'ar_recipientEUs',
+                    'ar_attendeesBPs',
+                    'ar_attendeesEUs',
+                    'ar_attendeesMSI',
+                    'ar_sendCopyTo',
+                    'ar_custRequirements',
+                    'ar_location',
+                    'ar_activityDone',
+                    'ar_agreements', 
+                    'ar_dateStart',
+                    'ar_dateEnd',
+                    'ar_details',
+                    'ar_prodLearned',
+                    'ar_targetDate'
                 )
                 ->where('ar_activityType', 43)
                 ->orderByRaw('YEAR(ar_activityDate) DESC,
@@ -257,6 +359,7 @@ class ReportController extends Controller
                     'ar_status',
                     'ar_project',
                     'status_name',
+                    'ar_owner',
                     'ar_activity',
                     'reported_time.key_time as reported_key_time',
                     'exited_time.key_time as exited_key_time',
@@ -267,6 +370,7 @@ class ReportController extends Controller
                     'ar_resellers',
                     'ar_resellers_contact',
                     'ar_resellers_phoneEmail',
+                    'ar_endUser',
                     'ar_endUser_contact',
                     'ar_endUser_phoneEmail',
                     'ar_endUser_loc',
@@ -314,7 +418,10 @@ class ReportController extends Controller
                     'ar_speakers',
                     'ar_custRequirements',
                     'ar_activityDone',
-                    'ar_agreements'
+                    'ar_agreements',
+                    'ar_sendCopyTo',
+                    'ar_details',
+                    'ar_targetDate'
 
                 )
                 ->orderBy('ar_project', 'ASC')
@@ -357,6 +464,7 @@ class ReportController extends Controller
                 'expected_time.key_time as expected_key_time',
                 'report_name',
                 'type_name',
+                'ar_owner',
                 'ar_resellers',
                 'ar_resellers_contact',
                 'ar_resellers_phoneEmail',
@@ -407,7 +515,10 @@ class ReportController extends Controller
                 'ar_speakers',
                 'ar_custRequirements',
                 'ar_activityDone',
-                'ar_agreements'
+                'ar_agreements',
+                'ar_sendCopyTo',
+                'ar_details',
+                'ar_targetDate'
                 
                 )
                 ->orderBy('ar_activityDate', 'DESC')
@@ -450,6 +561,7 @@ class ReportController extends Controller
                 'expected_time.key_time as expected_key_time',
                 'report_name',
                 'type_name',
+                'ar_owner',
                 'ar_resellers',
                 'ar_resellers_contact',
                 'ar_resellers_phoneEmail',
@@ -500,7 +612,10 @@ class ReportController extends Controller
                 'ar_speakers',
                 'ar_custRequirements',
                 'ar_activityDone',
-                'ar_agreements'
+                'ar_agreements',
+                'ar_sendCopyTo',
+                'ar_details',
+                'ar_targetDate'
                 )
                 ->where('ar_program', 2)
                 ->orderBy('tbl_productLine.ProductLine', 'ASC')
@@ -547,6 +662,18 @@ class ReportController extends Controller
                 'ar_endUser_phoneEmail',
                 'ar_endUser_loc',
                 'ar_venue',
+                'ar_title',
+                'ar_examName',
+                'ar_takeStatus',
+                'ar_score',
+                'ar_examType',
+                'ar_incDetails',
+                'ar_incAmount',
+                'ar_incStatus',
+                'ar_POCproductModel',
+                'ar_POCassetOrCode',
+                'ar_POCdateStart',
+                'ar_POCdateEnd',
                 'ar_refNo',
                 'ar_requester',
                 'ar_date_filed',
@@ -559,16 +686,22 @@ class ReportController extends Controller
                 'ar_topic',
                 'ar_dateStart',
                 'ar_dateEnd',
+                'ar_recipientBPs',
+                'ar_recipientEUs',
                 'ar_prodLearned',
                 'ar_attendeesBPs',
                 'ar_attendeesEUs',
                 'ar_attendeesMSI',
                 'ar_trainingName',
+                'ar_projName',
                 'ar_location',
                 'ar_speakers',
                 'ar_custRequirements',
                 'ar_activityDone',
-                'ar_agreements'
+                'ar_agreements',
+                'ar_sendCopyTo',
+                'ar_details',
+                'ar_targetDate'
                 )
                 ->orderByRaw('ar_activityDate DESC')
                 ->where('ar_program', 1);
@@ -629,6 +762,9 @@ class ReportController extends Controller
                     'ar_takeStatus',
                     'ar_score',
                     'exam_name',
+                    'ar_examType',
+                    'ar_incDetails',
+                    'ar_incStatus',
                     'incDetails_name',
                     'ar_incAmount',
                     'incStatus_name',
@@ -643,6 +779,11 @@ class ReportController extends Controller
                     'ar_memoIssued',
                     'ar_feedbackEngr',
                     'ar_rating',
+                    'ar_recipientBPs',
+                    'ar_recipientEUs',
+                    'ar_attendeesBPs',
+                    'ar_attendeesEUs',
+                    'ar_attendeesMSI',
                     'ar_POCproductModel',
                     'ar_POCassetOrCode',
                     'ar_POCdateStart',
@@ -654,6 +795,10 @@ class ReportController extends Controller
                     'ar_requester',
                     'proj_code',
                     'status_name',
+                    'ar_sendCopyTo',
+                    'ar_date_filed',
+                    'ar_date_needed',
+                    'ar_instruction'
                 )
                 ->orderByRaw('ar_activityDate DESC');
 
@@ -716,12 +861,14 @@ class ReportController extends Controller
     public function getTakeStatusDisplay($ar_takeStatus)
     {
         switch ($ar_takeStatus) {
-            case 1:
+            case '1':
                 return "Take 1";
-            case 2:
+            case '2':
                 return "Take 2";
+            case 'nth':
+                return "Nth Take";
             default:
-                return "Take " . $ar_takeStatus;
+                return "N/A";
         }
     }
 }
