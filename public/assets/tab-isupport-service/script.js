@@ -8,45 +8,37 @@ $(document).ready(function () {
         order: [[0, 'ASC']],
         scrollCollapse: true,
         fixedColumns: true,
-        
-     buttons: [
-        {
-            extend: 'print',
-            text: '<i class="bi bi-printer"></i> Print',
-            className: 'buttons-print btn btn-success',
-            title: function () {
-                var currentDate = new Date();
-                var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                return 'ASA Activity Report - ' + formattedDate;
-            },
-            // customize function for print options
-        },
-        {
-            extend: 'excel',
-            text: '<i class="bi bi-file-earmark-excel"></i> Excel',
-            className: 'buttons-excel btn btn-primary',
-            filename: function () {
-                var currentDate = new Date();
-                var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                return 'ASA Activity Report- ' + formattedDate;
-            }
-        }
-    ],
-    initComplete: function() {
-        // Move buttons to the container
-        $('#printButtonContainer').html($('.dt-buttons'));
 
-        // Adjust buttons style and size to match Bootstrap's success and primary buttons
-        $('.buttons-print, .buttons-excel').each(function() {
-            $(this).removeClass('dt-button')
-                   .addClass('btn')
-                   .css({
-                       'padding': '0.375rem 0.75rem',
-                       'font-size': '1rem',
-                       'border-radius': '.25rem'
-                   });
-        });
-    }
+        buttons: [
+            {
+                extend: 'excel',
+                text: '<i class="bi bi-file-earmark-excel"></i> Excel',
+                className: 'buttons-excel btn btn-success',
+                filename: function () {
+                    var currentDate = new Date();
+                    var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                    return 'Isupport Services Report  - ' + formattedDate;
+                }
+            }
+            
+        ],
+        initComplete: function() {
+            // Move buttons to the container
+            $('#printButtonContainer').html($('.dt-buttons'));
+        
+            // Adjust buttons style and size to match Bootstrap's success and primary buttons
+            $('.buttons-print, .buttons-excel').each(function() {
+                $(this).removeClass('dt-button')
+                       .addClass('btn')
+                       .css({
+                           'padding': '0.375rem 0.75rem',
+                           'font-size': '1rem',
+                           'border-radius': '.25rem'
+                       });
+            });
+        }
+        
+        
     });
 
 
