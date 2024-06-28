@@ -147,86 +147,86 @@ class ReportController extends Controller
             }
         } 
         elseif ($projectCategory == 'DigiKnow Per Engineer') {
-
             
             $DigiknowEngr = tbl_activityReport::join('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
-                ->join('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
-                ->leftJoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
-                ->join('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
-                ->join('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
-                ->leftJoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
-                ->leftJoin('tbl_copyTo', 'tbl_activityReport.ar_id', '=', 'tbl_copyTo.copy_ar_id')
-                ->leftJoin('tbl_prodEngineers', 'tbl_activityReport.ar_id', '=', 'tbl_prodEngineers.prodEngr_ar_id')
-                ->leftjoin('tbl_time_list as reported_time', 'tbl_activityReport.ar_timeReported', '=', 'reported_time.key_id')
-                ->leftjoin('tbl_time_list as exited_time', 'tbl_activityReport.ar_timeExited', '=', 'exited_time.key_id')
-                ->leftjoin('tbl_time_list as expected_time', 'tbl_activityReport.ar_timeExpected', '=', 'expected_time.key_id')
-                ->select(
-                    'tbl_activityReport.ar_id',
-                    'engr_name',
-                    'ar_activityDate',
-                    'ar_owner',
-                    'ar_instruction',
-                    'ProductLine',
-                    'ar_activity',
-                    'report_name',
-                    'type_name',
-                    'ar_resellers',
-                    'ar_resellers_contact',
-                    'ar_resellers_phoneEmail',
-                    'ar_endUser',
-                    'ar_endUser_contact',
-                    'ar_endUser_phoneEmail',
-                    'ar_endUser_loc',
-                    'status_name',
-                    'ar_venue',
-                    'ar_title',
-                    'ar_trainingName',
-                    'ar_examName',
-                    'ar_takeStatus',
-                    'ar_score',
-                    'ar_examType',
-                    'ar_incDetails',
-                    'ar_incAmount',
-                    'ar_incStatus',
-                    'ar_speakers',
-                    'ar_topic',
-                    'ar_POCproductModel',
-                    'ar_POCassetOrCode',
-                    'ar_POCdateStart',
-                    'ar_POCdateEnd',
-                    'ar_status',
-                    'reported_time.key_time as reported_key_time',
-                    'exited_time.key_time as exited_key_time',
-                    'expected_time.key_time as expected_key_time',
-                    'ar_refNo',
-                    'ar_requester',
-                    'ar_projName',
-                    'ar_date_filed',
-                    'ar_date_needed',
-                    'program_name',
-                    'prodEngr_name',
-                    'ar_location',
-                    'copy_name',
-                    'ar_dateStart',
-                    'ar_dateEnd',
-                    'ar_recipientBPs',
-                    'ar_recipientEUs',
-                    'ar_attendeesBPs',
-                    'ar_attendeesEUs',
-                    'ar_attendeesMSI',
-                    'ar_sendCopyTo',
-                    'ar_custRequirements',
-                    'ar_activityDone',
-                    'ar_agreements',
-                    'ar_details',
-                    'ar_prodLearned',
-                    'ar_targetDate'
-                )
-                ->where('ar_activityType', 43)
-                ->orderByRaw('YEAR(ar_activityDate) DESC,
-                MONTH(ar_activityDate) DESC, 
-                DAY(ar_activityDate) DESC');
-
+            ->leftJoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
+            ->leftJoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
+            ->join('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
+            ->join('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+            ->leftJoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
+            ->leftJoin('tbl_copyTo', 'tbl_activityReport.ar_id', '=', 'tbl_copyTo.copy_ar_id')
+            ->leftJoin('tbl_prodEngineers', 'tbl_activityReport.ar_id', '=', 'tbl_prodEngineers.prodEngr_ar_id')
+            ->leftJoin('tbl_time_list as reported_time', 'tbl_activityReport.ar_timeReported', '=', 'reported_time.key_id')
+            ->leftJoin('tbl_time_list as exited_time', 'tbl_activityReport.ar_timeExited', '=', 'exited_time.key_id')
+            ->leftJoin('tbl_time_list as expected_time', 'tbl_activityReport.ar_timeExpected', '=', 'expected_time.key_id')
+            ->select(
+                'tbl_activityReport.ar_id',
+                'engr_name',
+                'ar_activityDate',
+                'ar_owner',
+                'ar_instruction',
+                'ProductLine',
+                'ar_activity',
+                'report_name',
+                'type_name',
+                'ar_resellers',
+                'ar_resellers_contact',
+                'ar_resellers_phoneEmail',
+                'ar_endUser',
+                'ar_endUser_contact',
+                'ar_endUser_phoneEmail',
+                'ar_endUser_loc',
+                'status_name',
+                'ar_venue',
+                'ar_title',
+                'ar_trainingName',
+                'ar_examName',
+                'ar_takeStatus',
+                'ar_score',
+                'ar_examType',
+                'ar_incDetails',
+                'ar_incAmount',
+                'ar_incStatus',
+                'ar_speakers',
+                'ar_topic',
+                'ar_POCproductModel',
+                'ar_POCassetOrCode',
+                'ar_POCdateStart',
+                'ar_POCdateEnd',
+                'ar_status',
+                'reported_time.key_time as reported_key_time',
+                'exited_time.key_time as exited_key_time',
+                'expected_time.key_time as expected_key_time',
+                'ar_refNo',
+                'ar_requester',
+                'ar_projName',
+                'ar_date_filed',
+                'ar_date_needed',
+                'program_name',
+                'prodEngr_name',
+                'ar_location',
+                'copy_name',
+                'ar_dateStart',
+                'ar_dateEnd',
+                'ar_recipientBPs',
+                'ar_recipientEUs',
+                'ar_attendeesBPs',
+                'ar_attendeesEUs',
+                'ar_attendeesMSI',
+                'ar_sendCopyTo',
+                'ar_custRequirements',
+                'ar_activityDone',
+                'ar_agreements',
+                'ar_details',
+                'ar_prodLearned',
+                'ar_targetDate'
+            )
+            ->where('ar_activityType', 43)
+            ->orderBy('engr_name', 'ASC')
+            ->orderByDesc('ar_activityDate');
+            
+        
+        
             // Apply date range condition if both start date and end date are provided
             if (!empty($startDate) && !empty($endDate)) {
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
@@ -311,6 +311,7 @@ class ReportController extends Controller
                     'ar_targetDate'
                 )
                 ->where('ar_activityType', 43)
+                ->orderBy('ProductLine', 'ASC')
                 ->orderByRaw('YEAR(ar_activityDate) DESC,
                 MONTH(ar_activityDate) DESC, 
                 DAY(ar_activityDate) DESC');
@@ -424,6 +425,7 @@ class ReportController extends Controller
                     'ar_targetDate'
 
                 )
+                ->limit(100)
                 ->orderBy('ar_project', 'ASC')
                 ->orderByRaw('YEAR(ar_activityDate) DESC')
                 ->orderByRaw('MONTH(ar_activityDate) DESC')
@@ -845,7 +847,6 @@ class ReportController extends Controller
                 $DigiknowEngr = $DigiknowEngr->whereBetween('proj_startDate', [$startDate, $endDate]);
             }
         }
-
         $DigiknowEngr = $DigiknowEngr->get();
 
         // Iterate through each result and apply the display format

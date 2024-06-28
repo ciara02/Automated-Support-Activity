@@ -5,7 +5,6 @@ $(document).ready(function () {
     });
 });
 // /////////////////////// -- Clickable Datatable -- //////////////////////
-
 $(document).ready(function () {
     $('#project-table').DataTable();
     $("#newproj_opportunity").hide();
@@ -16,7 +15,7 @@ $(document).ready(function () {
 
         var table = $('#project-table').DataTable();
         var rowData = table.row(this).data();
-        var projectCategory = $('.projcategory').val();
+        var projectCategory = $('.projcategory').val();       
        
         if (rowData) {
             if (projectCategory === 'DigiKnow' || projectCategory === 'DigiKnow Per Engineer' || projectCategory === 'DigiKnow Per Product Line' || projectCategory === 'Project Progress Report' || projectCategory === 'Solution Center' || projectCategory === 'Solution Center per Product Line' || projectCategory === 'sTraCert' || projectCategory === 'Compiled Reports') {
@@ -86,8 +85,6 @@ $(document).ready(function () {
                 var activityDone = rowData.ar_activityDone;
                 var agreements = rowData.ar_agreements;
 
-               
-    
                 $('#project .proj_name').text(projectName);
                 $('#project_type .proj_type').text(projType);
                 $('#report_status .status').text(statusName);
@@ -1100,7 +1097,7 @@ $(document).ready(function () {
                     startDate: startDate,
                     endDate: endDate,
                     projectCategory: projectCategory,
-                    engineers: engineername
+                    engineers: engineername,
                 },
                 success: function (response) {
                     console.log('Success', response);
