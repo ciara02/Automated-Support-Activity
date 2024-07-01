@@ -1100,7 +1100,7 @@ public function deleteImage(Request $request)
         return response()->json(['message' => 'ar_id is required'], 400);
     }
 
-
+  } 
     public function CompletionAcceptance(Request $request)
     {
         $refNo = $request->reportnumber;
@@ -1127,7 +1127,4 @@ public function deleteImage(Request $request)
         return response()->json($engineerString);
     }
 
-}
-
-    
 }
