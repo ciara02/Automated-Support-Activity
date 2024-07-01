@@ -1157,8 +1157,10 @@ function validateFormData() {
 
 
     // Reset all fields to remove previous error class
-    $('input, select, textarea').removeClass('error');
-    $('.select2-selection').removeClass('error');
+    setTimeout(function() {
+        $('input, select, textarea').removeClass('error');
+        $('.select2-selection').removeClass('error');
+    }, 2000); // Delay execution by 1000 milliseconds (1 second)
 
     // Add conditional validation based on report and status values
     if (report === "Support Request" && status === "Pending") {
@@ -1405,6 +1407,9 @@ function validateFormData() {
         { element: $('#statusDropdown1'), name: 'Status' }
     );
 
+    var scrollToError = false;
+    var firstErrorField = null;
+
     for (var i = 0; i < requiredFields.length; i++) {
         var field = requiredFields[i];
         var value = field.element.val();
@@ -1418,7 +1423,11 @@ function validateFormData() {
                 field.element.addClass('error'); // Add error class to regular elements
             }
 
-            return false;
+            if (!scrollToError) {
+                scrollToError = true;
+                firstErrorField = field.element; // Store the first error field
+            }
+
         }
 
         if ((field.name === 'Reseller Contact' || field.name === 'End User Contact')) {
@@ -1433,17 +1442,39 @@ function validateFormData() {
                 field.element.addClass('error');
                 return false;
             }
+
+            if (!scrollToError) {
+                scrollToError = true;
+                firstErrorField = field.element; // Store the first error field
+            }
+
         }
 
 
         // Check if the field should only contain valid email addresses
-        if ((field.name === 'Reseller Email' || field.name === 'End User Email' || field.name === 'Send Copy To') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        if ((field.name === 'Reseller Email' || field.name === 'End User Email' || field.name === 'Send Copy To') && (value !== "" && value !== null && !/@/.test(value))) {
             alert(field.name + " should contain a valid email address.");
             field.element.addClass('error');
-            return false;
+        
+            if (!scrollToError) {
+                scrollToError = true;
+                firstErrorField = field.element; // Store the first error field
+            }
+
         }
 
-    }
+       
+        if (scrollToError) {
+            // Scroll to the first field with an error within the modal
+            var modalBody = $('#exampleModal');
+            var scrollTopValue = firstErrorField.offset().top - modalBody.offset().top + modalBody.scrollTop();
+
+            modalBody.animate({
+                scrollTop: scrollTopValue - 20 // Adjust scroll position as needed
+            }, 500);
+            return false;
+        }
+}
 
     return true;
 }
