@@ -241,9 +241,9 @@ $(document).ready(function () {
         var projectNet = value[6];
         var projectCost = value[7];
 
-        if (cashAdvance === 0) {
-            $("#cashAdvance").val(0);
-        }
+        // console.log("Cash Advance: ", cashAdvance);
+
+        $("#cashAdvance").val(cashAdvance);
         $("#resellers_Contact").val(resellerContact);
         $("#resellerPhoneEmail").val(resellerEmail);
         $("#endUser").val(endUser);
@@ -272,121 +272,97 @@ $(document).ready(function () {
         $("#endUserLocation").val(eu_loc);
         // console.log(endUserLocation);
 
-        ////////////////////attachments/////////
-        $("#implementAttachment").empty();
+// ////////////////////attachments/////////////////////
+      
 
-        var attachmentImplement = $(this).data('attachments');
-        var attachmentArray = attachmentImplement.split(',').map(function (item) {
-            return item.trim(); // Remove any leading or trailing whitespace from each item
-        });
+$("#implementAttachment").empty();
 
-        // Create a container div for all attachments
-        var attachmentsWrapper = $('<div class="attachments-wrapper"></div>');
-        attachmentsWrapper.css({ display: 'flex', justifyContent: "center" }); // Display all attachments in a single row
+var attachmentImplement = $(this).data('attachments');
+var attachmentArray = attachmentImplement.split(',').map(function (item) {
+    return item.trim(); // Remove any leading or trailing whitespace from each item
+});
 
-        // Iterate over each attachment in the array
-        attachmentArray.forEach(function (attachment) {
-            var attachmentParts = attachment.split('.');
-            var attachmentName = attachmentParts.slice(0, -1).join('.'); // Join all parts except the last one
-            var fileType = attachmentParts.slice(-1)[0];
+// Create a container div for all attachments
+var attachmentsWrapper = $('<div class="attachments-wrapper"></div>');
+attachmentsWrapper.css({ display: 'flex', justifyContent: "center" }); // Display all attachments in a single row
 
-            // Map file extensions to MIME types
-            var mimeTypes = {
-                'pdf': 'application/pdf',
-                'png': 'image/png',
-                'jpg': 'image/jpeg',
-                'jpeg': 'image/jpeg',
-                'xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                'xls': 'application/vnd.ms-excel',
-                'doc': 'application/msword',
-                'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                'txt': 'text/plain'
-                // Add more file types as needed
-            };
+// Iterate over each attachment in the array
+attachmentArray.forEach(function (attachment) {
+    var attachmentParts = attachment.split('.');
+    var attachmentName = attachmentParts.slice(0, -1).join('.'); // Join all parts except the last one
+    var fileType = attachmentParts.slice(-1)[0];
 
-            // Map file types to their corresponding image paths
-            var imagePaths = {
-                'pdf': '/assets/img/pdf.png',
-                'png': '/assets/img/png.png',
-                'jpg': '/assets/img/jpg.png',
-                'jpeg': '/assets/img/jpeg.png',
-                'xlsx': '/assets/img/excel.png',
-                'xls': '/assets/img/excel.png',
-                'doc': '/assets/img/doc.png',
-                'docx': '/assets/img/doc.png',
-                'txt': '/assets/img/txt.png'
-                // Add more file types and image paths as needed
-            };
+    // Map file types to their corresponding image paths
+    var imagePaths = {
+        'pdf': '/assets/img/pdf.png',
+        'png': '/assets/img/png.png',
+        'jpg': '/assets/img/jpg.png',
+        'jpeg': '/assets/img/jpeg.png',
+        'xlsx': '/assets/img/excel.png',
+        'xls': '/assets/img/excel.png',
+        'doc': '/assets/img/doc.png',
+        'docx': '/assets/img/doc.png',
+        'txt': '/assets/img/txt.png'
+        // Add more file types and image paths as needed
+    };
 
-            // Determine MIME type based on file type
-            var mimeType = mimeTypes[fileType] || 'application/octet-stream';
+    // Create a container div for the attachment
+    var attachmentContainer = $('<div class="attachment-container"></div>');
+    attachmentContainer.css({ textAlign: "center", marginBottom: "10px", fontSize: "12px", marginRight: "20px" }); // Apply CSS styles to the container
 
-            // Create a Blob object representing the data to be downloaded
-            var blob = new Blob([""], { type: mimeType });
+    // Create a download link
+    var downloadLink = $('<a></a>');
 
-            // Create a temporary URL for the Blob object
-            var url = URL.createObjectURL(blob);
+    if (fileType in imagePaths) {
+        // Create an image element
+        var imageElement = $('<img>');
 
-            // Create a container div for the attachment
-            var attachmentContainer = $('<div class="attachment-container"></div>');
-            attachmentContainer.css({ textAlign: "center", marginBottom: "10px", fontSize: "12px", marginRight: "20px" }); // Apply CSS styles to the container
+        // Set the source (URL) of the image based on the file type
+        imageElement.attr('src', imagePaths[fileType]); // Set the image source based on file type
 
-            // Create a download link
-            var downloadLink = $('<a></a>');
-
-            if (fileType in imagePaths) {
-                // Create an image element
-                var imageElement = $('<img>');
-
-                // Set the source (URL) of the image based on the file type
-                imageElement.attr('src', imagePaths[fileType]); // Set the image source based on file type
-
-                // Set the width and height of the image
-                imageElement.css({ width: '75px', height: '75px', transition: "transform 0.2s ease-in-out" }); // Adjust the width and height as needed
-                imageElement.hover(
-                    function () {
-                        $(this).css("transform", "scale(1.2)"); // Increase size on hover
-                    },
-                    function () {
-                        $(this).css("transform", "scale(1)"); // Reset size when not hovered
-                    }
-                );
-                // Append the image element to the download link
-                downloadLink.append(imageElement);
+        // Set the width and height of the image
+        imageElement.css({ width: '75px', height: '75px', transition: "transform 0.2s ease-in-out" }); // Adjust the width and height as needed
+        imageElement.hover(
+            function () {
+                $(this).css("transform", "scale(1.2)"); // Increase size on hover
+            },
+            function () {
+                $(this).css("transform", "scale(1)"); // Reset size when not hovered
             }
+        );
+        // Append the image element to the download link
+        downloadLink.append(imageElement);
+    }
 
-            // Set download link attributes
-            downloadLink.attr({ href: url, download: attachmentName });
-            downloadLink.css({ display: 'block', textAlign: 'center', marginBottom: '10px' }); // Apply CSS styles to the download link
+    // Set download link attributes
+    var filePath = '/uploads/Isupport-Attachments/' + attachment; // Update this to match your file path
+    downloadLink.attr({ href: filePath, download: attachmentName });
+    downloadLink.css({ display: 'block', textAlign: 'center', marginBottom: '10px' }); // Apply CSS styles to the download link
 
-            // Append the download link to the container div
-            attachmentContainer.append(downloadLink);
+    // Append the download link to the container div
+    attachmentContainer.append(downloadLink);
 
-            // Create a span element for the attachment name
-            var attachmentSpan = $('<span></span>').text(attachmentName);
-            attachmentSpan.css('word-break', 'break-all');
-            attachmentSpan.css('max-width', '100px'); // Adjust the width as needed
-            attachmentSpan.css('font-weight', 'bold');
-            // Shorten attachment name if necessary
-            if (attachmentName.length > 15) {
-                attachmentSpan.text(attachmentName.substring(0, 15) + "...");
-            }
+    // Create a span element for the attachment name
+    var attachmentSpan = $('<span></span>').text(attachmentName);
+    attachmentSpan.css('word-break', 'break-all');
+    attachmentSpan.css('max-width', '100px'); // Adjust the width as needed
+    attachmentSpan.css('font-weight', 'bold');
+    // Shorten attachment name if necessary
+    if (attachmentName.length > 15) {
+        attachmentSpan.text(attachmentName.substring(0, 15) + "...");
+    }
 
-            // Set display property to inline-block to allow for width adjustments
-            attachmentSpan.css('display', 'inline-block');
-            // Append the attachment span to the container div
-            attachmentContainer.append(attachmentSpan);
+    // Set display property to inline-block to allow for width adjustments
+    attachmentSpan.css('display', 'inline-block');
+    // Append the attachment span to the container div
+    attachmentContainer.append(attachmentSpan);
 
-            // Append the container div to the attachments wrapper
-            attachmentsWrapper.append(attachmentContainer);
-        });
+    // Append the container div to the attachments wrapper
+    attachmentsWrapper.append(attachmentContainer);
+});
 
-        // Append the attachments wrapper to #implementAttachment
-        $('#implementAttachment').append(attachmentsWrapper);
-
-
-
-
+// Append the attachments wrapper to #implementAttachment
+$('#implementAttachment').append(attachmentsWrapper);
 
 
     });
@@ -682,7 +658,7 @@ $(document).ready(function () {
             console.log(projectIdArray);
 
             $.ajax({
-                url: '/tab-isupport/totalMandayUsed', // Replace this with your actual controller route
+                url: '/tab-isupport/totalMandayUsed', 
                 type: 'POST',
                 data: {
                     projectId: projectIdArray,
@@ -1114,6 +1090,8 @@ $(document).ready(function () {
         }
     });
 });
+
+
 
 /////////////////////////// Save Edit Button ////////////////////////////////////
 

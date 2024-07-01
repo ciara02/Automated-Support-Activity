@@ -153,8 +153,15 @@ Route::get('/tab-isupport-service/implementation/print', [ISupportController::cl
 // Save Project Completion
 Route::post('/EmailTemplate/Act-Report-Email-Forward/projectsavepending', [EmailSendingController::class, 'projectsavepending'])->name('project.save');
 
+//Save Project Date
+Route::post('/tab-isupport-service/implementation/saveEditProject', [ISupportController::class, 'saveEditProject'])->name('saveEditProject.save');
+
 // Save Attachment/s
 Route::post('/EmailTemplate/Act-Report-Email-Forward/SignoffAttachment', [EmailSendingController::class, 'SignoffAttachment']);
+
+// Save Attachment/s for Isupport Files
+Route::post('/EmailTemplate/Act-Report-Email-Forward/IsupportAttachment', [ISupportController::class, 'IsupportAttachment']);
+
 // Get Attachment
 Route::get('/EmailTemplate/Act-Report-Email-Forward/RetrieveAttachment', [EmailSendingController::class, 'RetrieveAttachment']);
 
