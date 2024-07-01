@@ -165,9 +165,8 @@
   font-size: 1rem;
 }
 
-
 .custom-header-bg{
-  background-color:#2D718C;
+  background-color:#387d98;
   color: white;
   font-size: medium;
 }
@@ -175,7 +174,7 @@
 
 .vst-logo{
   margin-top: 10%;
-  width:400%;
+  width:500%;
   max-width:300px;
 
 }
