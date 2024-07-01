@@ -257,7 +257,7 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2" id="time_Expected_modal">
                                 <label for="time_expected1" class="form-label">Time Expected From Client:</label>
-                                <select class="form-control get_time" id="time_expected1" name="time_expected1"
+                                <select class="form-control get_time" id="time_expected1" name="time_expected1" disabled
                                     required>
 
                                 </select>
@@ -268,7 +268,7 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2"  id="time_Reported_modal" >
                                 <label for="time_reported1" class="form-label">Time Reported to Client:</label>
-                                <select class="form-select get_time" id="time_reported1"
+                                <select class="form-select get_time" id="time_reported1" disabled
                                     aria-describedby="time_reported1" required>
                                 </select>
                             </div>
@@ -278,7 +278,7 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2  mt-2"  id="time_Exited_modal">
                                 <label for="time_exited" class="form-label">Time Exited From Client:</label>
-                                <select class="form-select get_time" id="time_exited1"
+                                <select class="form-select get_time" id="time_exited1" disabled
                                     aria-describedby="time_exited1" required>
 
                                 </select>
