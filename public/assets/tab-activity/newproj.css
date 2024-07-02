@@ -154,3 +154,8 @@ input[type=number] {
     color: white;
     font-size: medium;
   }
+
+  #datatable1 tbody td,
+  #activity-accept-table tbody td {
+      height: 50px; /* Adjust the height value as needed */
+  }

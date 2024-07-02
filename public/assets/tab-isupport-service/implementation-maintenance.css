@@ -23,19 +23,6 @@
   }
 
 
-  #implementation-datatable {
-    display: block;
-    height: 500px;
-    overflow-y: auto;
-}
-
-#implementation-datatable thead th {
-    position: sticky;
-    top: 0;
-    background-color: white;
-    z-index: 1;
-}
-
 #loading-overlay {
     display: none;
     position: fixed;

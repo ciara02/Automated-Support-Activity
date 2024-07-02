@@ -45,7 +45,7 @@
                 Project/Opportunity</a>
         </div>
 
-        <table id="implementation-datatable" class="table table-striped">
+        <table id="implementation-datatable" class="cell-border table table-striped" >
             <thead>
                 <tr>
                     <th>Project Code</th>
