@@ -490,7 +490,7 @@ $(document).ready(function () {
           // Clear existing options
           $('#myDropdown').empty();
           // Append the default option
-          $('#myDropdown').append('<option value="" disabled selected>--Select Project Name--</option>');
+          // $('#myDropdown').append('<option value="" disabled selected>--Select Project Name--</option>');
           // Append new options
           $.each(response, function (index, value) {
             $('#myDropdown').append('<option value="' + value.proj_name + '">' + value.proj_name + '</option>');
@@ -505,7 +505,7 @@ $(document).ready(function () {
     } else {
       // If no project type selected, disable and empty the second dropdown
       $('#myDropdown').prop('disabled', true).empty();
-      $('#myDropdown').append('<option value="" disabled selected>--Select Project Name--</option>');
+      // $('#myDropdown').append('<option value="" disabled selected>--Select Project Name--</option>');
     }
   });
 

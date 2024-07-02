@@ -234,8 +234,8 @@
                                             </select>
                                             <input type="date" name="ref_date" id="ref_date"
                                                 class="form-control" placeholder="">
-                                            <button type="button" class="btn btn-success"><i
-                                                    class="bi bi-floppy"></i></button>
+                                            {{-- <button type="button" id="payment" class="btn btn-success"><i
+                                                    class="bi bi-floppy"></i></button> --}}
                                         </div>
                                         <p class="mt-2" style="margin-left:24%; font-size:18px;">Payment Status
                                             History</p>
@@ -306,14 +306,18 @@
                             <div id="implementAttachment"></div>
                         </div>
                     </div>
+            
                     <div class="row mt-3 justify-content-center mb-4">
-                        <div class="col-md-4 text-center">
-                            <label for="implementationSupportingDocument" class="form-label"><strong>Attach Supporting
-                                    Documents Here:</strong></label>
-                            <input class="form-control" type="file" name="implementationSupportingDocument"
-                                id="implementationSupportingDocument" multiple>
+                        <div class="col-md-6 text-center">
+                            <label for="implementationSupportingDocument" class="form-label"><strong>Attach Supporting Documents Here:</strong></label>
+                            <div class="d-flex align-items-center justify-content-center">
+                                <input class="form-control me-2" type="file" name="implementationSupportingDocument" id="implementationSupportingDocument" multiple>
+                                <button type="button" id="UploadFileIsupport" class="btn btn-info">Import</button>
+                                <span id="spinner" class="spinner-border spinner-border-sm text-dark ms-2" style="display:none;"></span>
+                            </div>
                         </div>
                     </div>
+                    
 
                 </div>
                 <div class="d-flex justify-content-center gap-2 mb-4">

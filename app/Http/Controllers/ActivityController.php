@@ -33,7 +33,6 @@ class ActivityController extends Controller
     {
         $results = crud_model::ActivityReportFirst100();
         return view('tab-activity.index', compact('results'));
-     
     }
 
     public function generateASAnumber()
@@ -79,7 +78,7 @@ class ActivityController extends Controller
         $dateDifference = Carbon::parse($dateFrom)->diffInDays(Carbon::parse($dateTo));
 
         // Check date range
-        if ($dateDifference > 365) {
+        if ($dateDifference > 32) {
             if ($request->ajax()) {
                 return response()->json(['status' => 'info', 'message' => 'Date range must be limited to exactly one year', 'dateFrom' => $dateFrom, 'dateTo' => $dateTo, 'engineers' => $engineers]);
             }
@@ -319,8 +318,8 @@ class ActivityController extends Controller
         $refNumber = $request->refNumber;
 
         $GetApprovers = tbl_activityReport::leftjoin('tbl_activityAcceptance', 'tbl_activityReport.ar_id', '=', 'tbl_activityAcceptance.aa_activity_report')
-        ->leftjoin('tbl_activityAcceptanceApproval','tbl_activityAcceptance.aa_id', '=', 'tbl_activityAcceptanceApproval.aaa_activityAcceptance' )
-            ->select('ar_id','aaa_company', 'aaa_name', 'aaa_position', 'aaa_email','aaa_status','aa_status')
+            ->leftjoin('tbl_activityAcceptanceApproval', 'tbl_activityAcceptance.aa_id', '=', 'tbl_activityAcceptanceApproval.aaa_activityAcceptance')
+            ->select('ar_id', 'aaa_company', 'aaa_name', 'aaa_position', 'aaa_email', 'aaa_status', 'aa_status')
             ->where('tbl_activityReport.ar_refNo',  '=', $refNumber)
             ->get();
 
@@ -377,9 +376,9 @@ class ActivityController extends Controller
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->get();
 
-            $getProgram = $getProgram->pluck('program_name')->toArray();
-            
-            $getProgram = implode(',', $getProgram);
+        $getProgram = $getProgram->pluck('program_name')->toArray();
+
+        $getProgram = implode(',', $getProgram);
 
         return response()->json($getProgram);
     }
@@ -491,19 +490,6 @@ class ActivityController extends Controller
         return response()->json(['time_expected' => $getSummaryReport->key_time ?? '']);
     }
 
-
-    //////////// Activity Report Get Get Time Expected ////////////////////////////////
-    // public function getFile(Request $request)
-    // {
-    //     $refNo = $request->refNo;
-    //     $getfile = tbl_activityReport::leftjoin('tbl_attachments', 'tbl_activityReport.ar_id', '=', 'tbl_attachments.att_ar_id')
-    //         ->select('att_name')
-    //         ->where('tbl_activityReport.ar_refNo', '=', $refNo)
-    //         ->first();
-
-    //     return response()->json(['retrieve_file' => $getfile->att_name ?? '']);
-    // }
-
     public function getFile(Request $request)
     {
         $refNo = $request->refNo;
@@ -545,31 +531,31 @@ class ActivityController extends Controller
     {
         $refNo = $request->refNo;
         $getOtherInputFields = tbl_activityReport::leftjoin('tbl_digiKnow_flyer', 'tbl_activityReport.ar_id', '=', 'tbl_digiKnow_flyer.ar_id')
-        ->select(
-            'ar_projName',
-            'ar_compPercent',
-            'ar_perfectAtt',
-            'ar_memoIssued',
-            'ar_memoDetails',
-            'ar_feedbackEngr',
-            'ar_rating',
-            'ar_topic',
-            'ar_dateStart',
-            'ar_dateEnd',
-            'ar_POCproductModel',
-            'ar_POCassetOrCode',
-            'ar_POCdateStart',
-            'ar_POCdateEnd',
-            'attachment',
-            'ar_recipientBPs',
-            'ar_recipientEUs',
-            
-        )
+            ->select(
+                'ar_projName',
+                'ar_compPercent',
+                'ar_perfectAtt',
+                'ar_memoIssued',
+                'ar_memoDetails',
+                'ar_feedbackEngr',
+                'ar_rating',
+                'ar_topic',
+                'ar_dateStart',
+                'ar_dateEnd',
+                'ar_POCproductModel',
+                'ar_POCassetOrCode',
+                'ar_POCdateStart',
+                'ar_POCdateEnd',
+                'attachment',
+                'ar_recipientBPs',
+                'ar_recipientEUs',
+
+            )
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->first();
 
         return response()->json([
-            'msi_proj' => $getOtherInputFields->ar_projName ?? '', 'percentage' => $getOtherInputFields->ar_compPercent ?? '', 'perfect_att' => $getOtherInputFields->ar_perfectAtt ?? '', 'memo_issued' => $getOtherInputFields->ar_memoIssued ?? '', 'memo_details' => $getOtherInputFields->ar_memoDetails ?? '', 
+            'msi_proj' => $getOtherInputFields->ar_projName ?? '', 'percentage' => $getOtherInputFields->ar_compPercent ?? '', 'perfect_att' => $getOtherInputFields->ar_perfectAtt ?? '', 'memo_issued' => $getOtherInputFields->ar_memoIssued ?? '', 'memo_details' => $getOtherInputFields->ar_memoDetails ?? '',
             'engr_feedback' => $getOtherInputFields->ar_feedbackEngr ?? '',  'engr_rating' => $getOtherInputFields->ar_rating ?? '', 'topic' => $getOtherInputFields->ar_topic ?? '', 'dateStart' => $getOtherInputFields->ar_dateStart ?? '', 'dateEnd' => $getOtherInputFields->ar_dateEnd ?? '',
             //POC
             'product_model' => $getOtherInputFields->ar_POCproductModel ?? '', 'asset_code' => $getOtherInputFields->ar_POCassetOrCode ?? '', 'poc_dateStart' => $getOtherInputFields->ar_POCdateStart ?? '', 'poc_dateEnd' => $getOtherInputFields->ar_POCdateEnd ?? '',
@@ -597,13 +583,13 @@ class ActivityController extends Controller
             'ar_incStatus',
             'ar_incDetails',
             'ar_incAmount',
-            
+
         )
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->first();
 
         return response()->json([
-            'prod_learned' => $getOtherInputFields->ar_prodLearned ?? '', 'training_name' => $getOtherInputFields->ar_trainingName ?? '', 'training_location' => $getOtherInputFields->ar_location ?? '', 'training_speaker' => $getOtherInputFields->ar_speakers ?? '', 'bp_attendees' => $getOtherInputFields->ar_attendeesBPs ?? '', 
+            'prod_learned' => $getOtherInputFields->ar_prodLearned ?? '', 'training_name' => $getOtherInputFields->ar_trainingName ?? '', 'training_location' => $getOtherInputFields->ar_location ?? '', 'training_speaker' => $getOtherInputFields->ar_speakers ?? '', 'bp_attendees' => $getOtherInputFields->ar_attendeesBPs ?? '',
             'eu_attendees' => $getOtherInputFields->ar_attendeesEUs ?? '',  'msi_attendees' => $getOtherInputFields->ar_attendeesMSI ?? '', 'exam_title' => $getOtherInputFields->ar_title ?? '', 'exam_name' => $getOtherInputFields->ar_examName ?? '', 'take_status' => $getOtherInputFields->ar_takeStatus ?? '',
             'exam_score' => $getOtherInputFields->ar_score ?? '', 'exam_type' => $getOtherInputFields->ar_examType ?? '', 'exam_incStatus' => $getOtherInputFields->ar_incStatus ?? '', 'exam_incdetails' => $getOtherInputFields->ar_incDetails ?? '',
             'exam_incAmount' => $getOtherInputFields->ar_incAmount ?? '',
@@ -712,64 +698,16 @@ class ActivityController extends Controller
     }
 
     public function searchActivityReport(Request $request)
-{
-    $startDate = $request->input('startDate');
-    $endDate = $request->input('endDate');
-    $engineerName = $request->input('engineerName');
-
-    $DigiknowEngr = tbl_activityReport::leftJoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
-        ->leftJoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
-        ->leftJoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
-        ->leftJoin('tbl_time_list as tr', 'tbl_activityReport.ar_timeReported', '=', 'tr.key_id')
-        ->leftJoin('tbl_time_list as t_exited', 'tbl_activityReport.ar_timeExited', '=', 't_exited.key_id')
-        ->leftJoin('tbl_time_list as t_expected', 'tbl_activityReport.ar_timeExpected', '=', 't_expected.key_id')
-        ->leftJoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
-        ->leftJoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
-        ->select(
-            'ar_activityDate',
-            'ar_date_filed',
-            'ar_refNo',
-            'engr_name',
-            'tr.key_time as time_reported',
-            't_exited.key_time as time_exited',
-            'report_name',
-            'type_name',
-            DB::raw("(SELECT STUFF((SELECT ',' + pl.ProductLine FROM tbl_productLine pl WHERE pl.ar_id = tbl_activityReport.ar_id FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 1, '')) as ProductLine"),
-            'ar_activity',
-            'ar_resellers',
-            'ar_venue',
-            'status_name',
-            'program_name'
-        )
-        ->orderByRaw('YEAR(ar_activityDate) DESC')
-        ->orderByRaw('MONTH(ar_activityDate) DESC')
-        ->orderByRaw('DAY(ar_activityDate) DESC')
-        ->orderBy('ar_activity', 'ASC');
-
-    if (!empty($startDate) && !empty($endDate)) {
-        $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
+    {
+        $startDate = $request->input('startDate');
+        $endDate = $request->input('endDate');
+        $engineerName = $request->input('engineerName');
+    
+        $activityReportModel = new tbl_activityReport();
+        $results = $activityReportModel->searchActivityReport($startDate, $endDate, $engineerName);
+    
+        return response()->json($results);
     }
-    if (!empty($engineerName)) {
-        // $DigiknowEngr = $DigiknowEngr->where('engr_name', 'like', '%' . $engineerName . '%');
-          $DigiknowEngr = $DigiknowEngr->where('engr_name', $engineerName);
-    }
-
-    $results = $DigiknowEngr->get();
-
-    return response()->json($results);
-}
-
-
-public function searchActCompletionAcceptanceReport(Request $request)
-{
-    $startDate = $request->input('startDate');
-    $endDate = $request->input('endDate');
-    $engineerName = $request->input('engineerName');
-
-    $results = Activity_Competion_Acceptance::searchCompletionAcceptanceReport($startDate, $endDate, $engineerName);
-
-    return response()->json($results);
-}
 
 
     public function storeModal(Request $request)
@@ -777,22 +715,22 @@ public function searchActCompletionAcceptanceReport(Request $request)
         try {
             $validatedData = $request->validate([
                 //Header
-                'report_Dropdown_Input'=>'required',
-                'projectType_Dropdown_Input'=>'nullable',
-                'status_Dropdown_Input'=>'required',
+                'report_Dropdown_Input' => 'required',
+                'projectType_Dropdown_Input' => 'nullable',
+                'status_Dropdown_Input' => 'required',
 
                 //Quick Add Activity
-                'quick_ref_input'=> 'nullable',
+                'quick_ref_input' => 'nullable',
 
                 // //activity Details
-                'quick_activityForm_input'=> 'nullable',
-                'quick_requester_Input'=> 'nullable',
-                'quick_productEng_input'=> 'nullable',
-                'quick_dateFiled_input'=> 'nullable',
-                'quick_activity_input'=> 'nullable',
-                'quick_send_copy_toInput'=> 'nullable',
-                'quick_date_needed_Input'=> 'nullable',
-                'quick_special_instruct_Input'=> 'nullable',
+                'quick_activityForm_input' => 'nullable',
+                'quick_requester_Input' => 'nullable',
+                'quick_productEng_input' => 'nullable',
+                'quick_dateFiled_input' => 'nullable',
+                'quick_activity_input' => 'nullable',
+                'quick_send_copy_toInput' => 'nullable',
+                'quick_date_needed_Input' => 'nullable',
+                'quick_special_instruct_Input' => 'nullable',
 
                 //Contract Details
                 'quick_reseller_input' => 'nullable',
@@ -839,17 +777,17 @@ public function searchActCompletionAcceptanceReport(Request $request)
 
             $tbl_quickCreate = new tbl_activityReport();
 
-            $quickproductLinesArray = $request->input('quick_productLines') ;
+            $quickproductLinesArray = $request->input('quick_productLines');
             $quick_productCodes = $request->input('quick_productCodes');
             $quickproductCodesArray = explode(',', $quick_productCodes[0]);
-            $quick_add_engr_name = $request->input('quick_engineer_Input') ;
-            $quick_add_prod_engr_name = $request->input('quick_productEng_input') ;
-            $quick_copy_to = $request->input('quick_copytoInput') ;
-            $quick_participant_Input = $request->input('quick_participant_Input') ;
+            $quick_add_engr_name = $request->input('quick_engineer_Input');
+            $quick_add_prod_engr_name = $request->input('quick_productEng_input');
+            $quick_copy_to = $request->input('quick_copytoInput');
+            $quick_participant_Input = $request->input('quick_participant_Input');
             $quick_position_Input = $request->input('quick_position_Input');
-            $quick_starting_date = $request->input('quick_starting_date') ;
-            $quick_details_input = $request->input('quick_details_input') ;
-            $quick_owner_input = $request->input('quick_owner_input') ;
+            $quick_starting_date = $request->input('quick_starting_date');
+            $quick_details_input = $request->input('quick_details_input');
+            $quick_owner_input = $request->input('quick_owner_input');
             $quick_program_dropdown = $request->input('quick_program_Input');
             $quick_activityType =  $request->input('quick_act_type_Input');
 
@@ -873,8 +811,8 @@ public function searchActCompletionAcceptanceReport(Request $request)
 
 
             //header
-            $tbl_quickCreate->ar_report= $validatedData['report_Dropdown_Input']  ?? null;
-            $tbl_quickCreate->ar_status= $validatedData['status_Dropdown_Input']  ?? null;
+            $tbl_quickCreate->ar_report = $validatedData['report_Dropdown_Input']  ?? null;
+            $tbl_quickCreate->ar_status = $validatedData['status_Dropdown_Input']  ?? null;
 
             //Quick Add Activity
 
@@ -918,35 +856,35 @@ public function searchActCompletionAcceptanceReport(Request $request)
             // dd($request->all());
             $tbl_quickCreate->save();
 
-             // Retrieve the uploaded file
-             $file = $request->file('quick_attachment');
+            // Retrieve the uploaded file
+            $file = $request->file('quick_attachment');
 
-             // Check if a file has been uploaded
-             if ($file) {
-                 // Generate a unique filename
-                 $filename = uniqid() . '_' . $file->getClientOriginalName();
- 
-                 // Specify the destination path
-                 $destinationPath = storage_path('app/public/uploads');
- 
-                 // Move the uploaded file to the destination path
-                 $file->move($destinationPath, $filename);
- 
-                 // Save the file path to the database
-                 $imageModel = new tbl_attachments();
-                 $imageModel->att_ar_id = $tbl_quickCreate->ar_id;
-                 $imageModel->att_name = $filename;
-                 $imageModel->save();
-             } else {
-                 // Handle the case where no file has been uploaded
-                 // For example, you can display a message to the user or perform other actions
-                 // Here, we're setting a default value for the filename
-                 $filename = null;
- 
-                 // You can also display a message to the user if needed
-                 // For example:
-                 // return redirect()->back()->with('error', 'No file uploaded.');
-             }
+            // Check if a file has been uploaded
+            if ($file) {
+                // Generate a unique filename
+                $filename = uniqid() . '_' . $file->getClientOriginalName();
+
+                // Specify the destination path
+                $destinationPath = storage_path('app/public/uploads');
+
+                // Move the uploaded file to the destination path
+                $file->move($destinationPath, $filename);
+
+                // Save the file path to the database
+                $imageModel = new tbl_attachments();
+                $imageModel->att_ar_id = $tbl_quickCreate->ar_id;
+                $imageModel->att_name = $filename;
+                $imageModel->save();
+            } else {
+                // Handle the case where no file has been uploaded
+                // For example, you can display a message to the user or perform other actions
+                // Here, we're setting a default value for the filename
+                $filename = null;
+
+                // You can also display a message to the user if needed
+                // For example:
+                // return redirect()->back()->with('error', 'No file uploaded.');
+            }
 
             if (is_array($quick_add_engr_name) && count($quick_add_engr_name)) {
                 // Iterate over the array of engineers' names
@@ -1013,7 +951,7 @@ public function searchActCompletionAcceptanceReport(Request $request)
         } catch (ValidationException $e) {
 
             // Redirect back with errors
-        //   return redirect()->back()->withErrors($e->validator->errors())->withInput();
+            //   return redirect()->back()->withErrors($e->validator->errors())->withInput();
 
 
             // Handle validation errors
@@ -1061,7 +999,7 @@ public function searchActCompletionAcceptanceReport(Request $request)
                 'time_exited_Input' => 'nullable',
                 'venue_Input' => 'nullable',
                 'send_copy_To' => ['nullable', 'string'],
-                
+
                 //participants/position
                 'participant_Input' => 'nullable',
                 'position_Input' => 'nullable',
@@ -1091,7 +1029,7 @@ public function searchActCompletionAcceptanceReport(Request $request)
                 'training_Name_Input' => 'nullable',
                 'training_location' => 'nullable',
                 'training_speaker' => 'nullable',
-                
+
                 // Attendees
                 'BPsInput' => 'nullable',
                 'EUsInput' => 'nullable',
@@ -1113,11 +1051,11 @@ public function searchActCompletionAcceptanceReport(Request $request)
                 'dateEnd' => 'nullable',
 
                 // POC
-                'poc_dateStart'=> 'nullable',
-                'poc_dateEnd'=> 'nullable',
+                'poc_dateStart' => 'nullable',
+                'poc_dateEnd' => 'nullable',
                 'prod_model' => 'nullable',
                 'asset_code' => 'nullable',
-                
+
 
                 //DigiKnow
                 'digiknowFlyers' => 'nullable|mimes:jpeg,png,jpg,gif,pdf,xlsx,xls,pptx,txt,html,htm,ppt,pptx,doc,docx|max:10000',
@@ -1224,23 +1162,23 @@ public function searchActCompletionAcceptanceReport(Request $request)
 
             if (!empty($sendCopyTo)) {
                 $emailArray = array_map('trim', explode(',', $sendCopyTo));
-            
+
                 // Validate each email
                 foreach ($emailArray as $email) {
                     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                         return back()->withErrors(['send_copy_To' => 'Please enter valid email addresses separated by commas.']);
                     }
                 }
-            
+
                 // Convert the array back to a comma-separated string
                 $emailString = implode(', ', $emailArray);
             } else {
                 $emailString = null;
             }
-            
+
             // Store the string in the database
             $tbl_activityCreate->ar_sendCopyTo = $emailString;
-            
+
 
             // New Createad fields
             // -----------------------------------------
@@ -1254,15 +1192,15 @@ public function searchActCompletionAcceptanceReport(Request $request)
             $tbl_activityCreate->ar_attendeesBPs = $request->has('BPsInput') ? ($request->input('BPsInput') === '1' ? true : false) : null;
             $tbl_activityCreate->ar_attendeesEUs = $request->has('EUsInput') ? ($request->input('EUsInput') === '1' ? true : false) : null;
             $tbl_activityCreate->ar_attendeesMSI = $request->has('MSIInput') ? ($request->input('MSIInput') === '1' ? true : false) : null;
-             //Exam Status
-             $tbl_activityCreate->ar_title = isset($validatedData['exam_title']) ? $validatedData['exam_title'] : null;
-             $tbl_activityCreate->ar_examName = isset($validatedData['exam_code']) ? $validatedData['exam_code'] : null;
-             $tbl_activityCreate->ar_takeStatus = isset($validatedData['takeStatusDropdown']) ? $validatedData['takeStatusDropdown'] : null;
-             $tbl_activityCreate->ar_score = isset($validatedData['score_type']) ? $validatedData['score_type'] : null;
-             $tbl_activityCreate->ar_examType = isset($validatedData['examTypeDropdown']) ? $validatedData['examTypeDropdown'] : null;
-             $tbl_activityCreate->ar_incStatus = isset($validatedData['incentiveStatusDropdown']) ? $validatedData['incentiveStatusDropdown'] : null;
-             $tbl_activityCreate->ar_incDetails = isset($validatedData['incentiveDetailsDropdown']) ? $validatedData['incentiveDetailsDropdown'] : null;
-             $tbl_activityCreate->ar_incAmount = isset($validatedData['incentive_amt']) ? $validatedData['incentive_amt'] : null;
+            //Exam Status
+            $tbl_activityCreate->ar_title = isset($validatedData['exam_title']) ? $validatedData['exam_title'] : null;
+            $tbl_activityCreate->ar_examName = isset($validatedData['exam_code']) ? $validatedData['exam_code'] : null;
+            $tbl_activityCreate->ar_takeStatus = isset($validatedData['takeStatusDropdown']) ? $validatedData['takeStatusDropdown'] : null;
+            $tbl_activityCreate->ar_score = isset($validatedData['score_type']) ? $validatedData['score_type'] : null;
+            $tbl_activityCreate->ar_examType = isset($validatedData['examTypeDropdown']) ? $validatedData['examTypeDropdown'] : null;
+            $tbl_activityCreate->ar_incStatus = isset($validatedData['incentiveStatusDropdown']) ? $validatedData['incentiveStatusDropdown'] : null;
+            $tbl_activityCreate->ar_incDetails = isset($validatedData['incentiveDetailsDropdown']) ? $validatedData['incentiveDetailsDropdown'] : null;
+            $tbl_activityCreate->ar_incAmount = isset($validatedData['incentive_amt']) ? $validatedData['incentive_amt'] : null;
 
             //  Topic
             $tbl_activityCreate->ar_topic = isset($validatedData['topicName']) ? $validatedData['topicName'] : null;
@@ -1279,16 +1217,16 @@ public function searchActCompletionAcceptanceReport(Request $request)
             $tbl_activityCreate->ar_recipientBPs = $request->has('BPsInputDigiknow') ? ($request->input('BPsInputDigiknow') === '1' ? true : false) : null;
             $tbl_activityCreate->ar_recipientEUs = $request->has('EUsInputDigiknow') ? ($request->input('EUsInputDigiknow') === '1' ? true : false) : null;
 
-             // Internal Project
-             $tbl_activityCreate->ar_projName = isset($validatedData['MSIProjName']) ? $validatedData['MSIProjName'] : null;
-             $tbl_activityCreate->ar_compPercent = isset($validatedData['CompliancePercentage']) ? $validatedData['CompliancePercentage'] : null;
-             $tbl_activityCreate->ar_perfectAtt = isset($validatedData['perfectAttendance']) ? $validatedData['perfectAttendance'] : null;
+            // Internal Project
+            $tbl_activityCreate->ar_projName = isset($validatedData['MSIProjName']) ? $validatedData['MSIProjName'] : null;
+            $tbl_activityCreate->ar_compPercent = isset($validatedData['CompliancePercentage']) ? $validatedData['CompliancePercentage'] : null;
+            $tbl_activityCreate->ar_perfectAtt = isset($validatedData['perfectAttendance']) ? $validatedData['perfectAttendance'] : null;
 
             // Memo
-             $tbl_activityCreate->ar_memoIssued = isset($validatedData['memoIssued']) ? $validatedData['memoIssued'] : null;
-             $tbl_activityCreate->ar_memoDetails = isset($validatedData['memoDetails']) ? $validatedData['memoDetails'] : null;
-             $tbl_activityCreate->ar_feedbackEngr = isset($validatedData['engrFeedbackInput']) ? $validatedData['engrFeedbackInput'] : null;
-             $tbl_activityCreate->ar_rating = isset($validatedData['rating_input']) ? $validatedData['rating_input'] : null;
+            $tbl_activityCreate->ar_memoIssued = isset($validatedData['memoIssued']) ? $validatedData['memoIssued'] : null;
+            $tbl_activityCreate->ar_memoDetails = isset($validatedData['memoDetails']) ? $validatedData['memoDetails'] : null;
+            $tbl_activityCreate->ar_feedbackEngr = isset($validatedData['engrFeedbackInput']) ? $validatedData['engrFeedbackInput'] : null;
+            $tbl_activityCreate->ar_rating = isset($validatedData['rating_input']) ? $validatedData['rating_input'] : null;
 
             //Customer Requirements
             $tbl_activityCreate->ar_custRequirements = isset($validatedData['cust_requirements_Input']) ? $validatedData['cust_requirements_Input'] : null;
@@ -1298,26 +1236,26 @@ public function searchActCompletionAcceptanceReport(Request $request)
 
             //agreements
             $tbl_activityCreate->ar_agreements = isset($validatedData['agreements_Input']) ? $validatedData['agreements_Input'] : null;
-            
+
             //Activity Type ID
             $activityType_id = tbl_activityType_list::where('type_name',  $act_report_activityType)->value('type_id');
             $tbl_activityCreate->ar_activityType = $activityType_id;
-   
+
             // dd($act_ProjectName);
             $tbl_activityCreate->save();
 
 
- 
 
 
-           /////////////////////Project List/////////////////////////////////////////
-          
-           $tbl_project_list = new tbl_project_list();
-           $tbl_project_list->proj_name = $act_ProjectName;
-           $tbl_project_list->proj_type_id = $tbl_activityCreate->ar_project;
-           $tbl_project_list->save();
-           
-         ///////////////////////////////////////////////////////////////////////////////
+
+            /////////////////////Project List/////////////////////////////////////////
+
+            $tbl_project_list = new tbl_project_list();
+            $tbl_project_list->proj_name = $act_ProjectName;
+            $tbl_project_list->proj_type_id = $tbl_activityCreate->ar_project;
+            $tbl_project_list->save();
+
+            ///////////////////////////////////////////////////////////////////////////////
 
             // Retrieve the uploaded file
             $act_digiFlyers = $request->file('digiknowFlyers');
@@ -1371,28 +1309,28 @@ public function searchActCompletionAcceptanceReport(Request $request)
                 Log::error('File upload failed: ' . $e->getMessage());
                 return redirect()->back()->with('error', 'File upload failed.');
             }
-        //////////////////////////////////////////////////////////////////////////
+            //////////////////////////////////////////////////////////////////////////
 
 
-             // Check if engineer input is provided and is an array
-                if (is_array($engr_input) && count($engr_input)) {
-                    // Iterate over the array of engineers' names
-                    foreach ($engr_input as $engr_name) {
-                        $engineer = new tbl_engineers();
-                        $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
-                        $engineer->engr_name = $engr_name; // Set the engineer's name
-                        $engineer->save();
-                    }
-                } else {
-                    // If input is not an array, use the authenticated user's name
-                    $engr_name = $engr_input ?? Auth::user()->name;
-
-                    // Create a single engineer record
+            // Check if engineer input is provided and is an array
+            if (is_array($engr_input) && count($engr_input)) {
+                // Iterate over the array of engineers' names
+                foreach ($engr_input as $engr_name) {
                     $engineer = new tbl_engineers();
                     $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
                     $engineer->engr_name = $engr_name; // Set the engineer's name
                     $engineer->save();
                 }
+            } else {
+                // If input is not an array, use the authenticated user's name
+                $engr_name = $engr_input ?? Auth::user()->name;
+
+                // Create a single engineer record
+                $engineer = new tbl_engineers();
+                $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
+                $engineer->engr_name = $engr_name; // Set the engineer's name
+                $engineer->save();
+            }
 
             if (is_array($prod_engr_name) && count($prod_engr_name)) {
                 // Iterate over the array of engineers' names
@@ -1409,8 +1347,8 @@ public function searchActCompletionAcceptanceReport(Request $request)
                 for ($i = 0; $i < count($act_reportsendCopyTo); $i++) {
                     $copyTo_Act = new tbl_copyTo();
                     $copyTo_Act->copy_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
-                    $copyTo_Act->copy_name = $act_reportsendCopyTo[$i]; 
-                    $copyTo_Act->copy_email = $act_copyToManagerEmailArray[$i]; 
+                    $copyTo_Act->copy_name = $act_reportsendCopyTo[$i];
+                    $copyTo_Act->copy_email = $act_copyToManagerEmailArray[$i];
                     $copyTo_Act->save();
                 }
             }

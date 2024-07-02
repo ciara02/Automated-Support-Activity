@@ -17,6 +17,11 @@ use App\Models\tbl_projectSignOff;
 use App\Models\tbl_projectSignoffApproval;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use App\Models\LDAPEngineer;
+use App\Services\ProductLineQuery;
+use Illuminate\Support\Facades\File;
+
 
 class ISupportController extends Controller
 {
@@ -76,47 +81,6 @@ class ISupportController extends Controller
         return view('tab-isupport-service.project-sign-off.index');
     }
 
-    // public function projectSignOffSearch(Request $request)
-    // {
-    //     $dateFrom = $request->input('dateFrom');
-    //     $dateTo = $request->input('dateTo');
-    //     $engineers = $request->input('engineers');
-
-    //     $projects = tbl_projectSignOff::select(
-    //         'tbl_project_list.*',
-    //         'tbl_project_list.id',
-    //         'tbl_business_unit.business_unit',
-    //         'tbl_projectSignoff.date_created',
-    //         'tbl_projectSignoff.deliverables',
-    //         'tbl_project_signoff_attachment.attachment',
-    //         DB::raw("STUFF((SELECT ', ' + eng_name
-    //             FROM tbl_projectMember
-    //             WHERE project_id = tbl_project_list.id
-    //             FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 2, ' ') AS ProjectMember"),
-    //         'tbl_projectSignoff.status'
-    //     )
-    //         ->leftjoin('tbl_project_list', 'tbl_project_list.id', '=', 'tbl_projectSignoff.project_id')
-    //         ->leftjoin('tbl_business_unit', 'tbl_project_list.business_unit_id', '=', 'tbl_business_unit.id')
-    //         ->leftJoin('tbl_project_signoff_attachment', 'tbl_project_signoff_attachment.project_id', '=', 'tbl_projectSignoff.project_id')
-    //         // ->when($dateFrom && $dateTo, function ($query) use ($dateFrom, $dateTo) {
-    //         //     $query->whereBetween('tbl_projectSignoff.date_created', [$dateFrom, $dateTo]);
-    //         // })
-    //         ->when($dateFrom && $dateTo, function ($query) use ($dateFrom, $dateTo) {
-    //             $query->whereDate('tbl_projectSignoff.date_created', '>=', $dateFrom)
-    //                 ->whereDate('tbl_projectSignoff.date_created', '<=', $dateTo);
-    //         })
-    //         ->when($engineers, function ($query) use ($engineers) {
-    //             $query->whereIn('tbl_projectSignoff.project_id', function ($subquery) use ($engineers) {
-    //                 $subquery->select('project_id')
-    //                     ->from('tbl_projectMember')
-    //                     ->whereIn('eng_name', $engineers);
-    //             });
-    //         })
-    //         ->get();
-
-    //     return view('tab-isupport-service.project-sign-off.index', compact('projects'));
-    // }
-
     public function projectSignOffSearch(Request $request)
     {
         $dateFrom = $request->input('dateFrom');
@@ -132,39 +96,6 @@ class ISupportController extends Controller
         return view('tab-isupport-service.project-sign-off.index', compact('projects'));
     }
 
-
-    // public function projectSignOffPrint(Request $request)
-    // {
-    //     $dateFrom = $request->input('dateFrom');
-    //     $dateTo = $request->input('dateTo');
-    //     $engineers = $request->input('engineers');
-
-    //     $projects = tbl_projectSignOff::select(
-    //         'tbl_project_list.*',
-    //         'tbl_business_unit.business_unit',
-    //         'tbl_projectSignoff.date_created',
-    //         DB::raw("STUFF((SELECT ', ' + eng_name
-    //             FROM tbl_projectMember
-    //             WHERE project_id = tbl_project_list.id
-    //             FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 2, ' ') AS ProjectMember"),
-    //         'tbl_projectSignoff.status'
-    //     )
-    //         ->join('tbl_project_list', 'tbl_project_list.id', '=', 'tbl_projectSignoff.project_id')
-    //         ->join('tbl_business_unit', 'tbl_project_list.business_unit_id', '=', 'tbl_business_unit.id')
-    //         ->when($dateFrom && $dateTo, function ($query) use ($dateFrom, $dateTo) {
-    //             $query->whereBetween('tbl_projectSignoff.date_created', [$dateFrom, $dateTo]);
-    //         })
-    //         ->when($engineers, function ($query) use ($engineers) {
-    //             $query->whereIn('tbl_projectSignoff.project_id', function ($subquery) use ($engineers) {
-    //                 $subquery->select('project_id')
-    //                     ->from('tbl_projectMember')
-    //                     ->whereIn('eng_name', $engineers);
-    //             });
-    //         })
-    //         ->get();
-
-    //     return view('tab-isupport-service.project-sign-off.print', compact('projects'));
-    // }
 
     public function getERPprojectCode(Request $request)
     {
@@ -517,6 +448,7 @@ class ISupportController extends Controller
         return response()->json($getMandayRef);
     }
 
+
     public function paymentStatus(Request $request)
     {
         $projectId = $request->input('projectId');
@@ -524,16 +456,188 @@ class ISupportController extends Controller
         // Ensure project ID is an array
         $projectIds = is_array($projectId) ? $projectId : [$projectId];
 
-        // Fetch ar_refNo based on project IDs
+        // Fetch payment status based on project IDs
         $paymentStatus = tbl_payment::whereIn('project_id', $projectIds)
-            ->select('payment_status', 'updated_by', 'date') // Select payment_status and updated_by
+            ->select('payment_status', 'updated_by', 'date') // Select payment_status, updated_by, and date
             ->get()
             ->map(function ($payment) {
-                // Format the date to 'Y-m-d' format
-                $payment->date = date('Y-m-d', strtotime($payment->date));
+                // Ensure the date is an integer before conversion
+                if (is_numeric($payment->date)) {
+                    // Convert the integer timestamp to 'Y-m-d' format
+                    $payment->date = date('Y-m-d', $payment->date);
+                } else {
+                    // Handle cases where the date is not a valid timestamp
+                    $payment->date = null;
+                }
                 return $payment;
             });
 
         return response()->json($paymentStatus);
+    }
+
+
+    /////////////////////////////////////////////////// Save Edit Project ////////////////////////////////////////////////
+
+    public function saveEditProject(Request $request)
+    {
+        try {
+            // Decode the JSON data
+            $StoreData = json_decode($request->input('projectdata'), true);
+
+            if (json_last_error() !== JSON_ERROR_NONE) {
+                throw new \Exception('Invalid JSON data');
+            }
+
+            $Project_id = $StoreData['projectId'];
+
+            if (!$Project_id) {
+                throw new \Exception('Project ID is missing');
+            }
+
+            // Find the existing project record by ID
+            $ProjectSave = tbl_project_list::find($Project_id);
+
+            if (!$ProjectSave) {
+                throw new \Exception('Project not found');
+            }
+
+            // Update the project fields
+            $ProjectSave->proj_code = $StoreData['projectCode'];
+            $ProjectSave->proj_startDate = $StoreData['projectPeriodFrom'];
+            $ProjectSave->proj_endDate = $StoreData['projectPeriodTo'];
+            $ProjectSave->proj_name = $StoreData['projectName'];
+            $ProjectSave->service_category = $StoreData['serviceCategory'];
+            $ProjectSave->created_by = $StoreData['createdBy'];
+            $ProjectSave->PM = $StoreData['projectManager'];
+            $ProjectSave->business_unit = $StoreData['businessUnit'];
+            $ProjectSave->business_unit_id = $StoreData['projectId'];
+            $ProjectSave->product_line = $StoreData['productLine'];
+            $ProjectSave->proj_type_id = $StoreData['projectType'];
+            $ProjectSave->original_receipt = $StoreData['or'];
+            $ProjectSave->inv = $StoreData['inv'];
+            $ProjectSave->mbs = $StoreData['mbs'];
+            $ProjectSave->manday = $StoreData['projectMandays'];
+            $ProjectSave->proj_amount = $StoreData['projectAmountGross'];
+            $ProjectSave->manday_cost = $StoreData['perMondayCost'];
+            $ProjectSave->project_net = $StoreData['projectAmountNet'];
+            $ProjectSave->po_number = $StoreData['poNumber'];
+            $ProjectSave->so_number = $StoreData['soNumber'];
+            $ProjectSave->ft_number = $StoreData['ftNumber'];
+            $ProjectSave->special_instruction = $StoreData['specialInstruction'];
+            $ProjectSave->reseller = $StoreData['resellers'];
+            $ProjectSave->rs_contact = $StoreData['resellers_Contact'];
+            $ProjectSave->rs_email = $StoreData['resellerPhoneEmail'];
+            $ProjectSave->endUser = $StoreData['endUser'];
+            $ProjectSave->eu_contact = $StoreData['endUserContactNumber'];
+            $ProjectSave->eu_email = $StoreData['endUserPhoneEmail'];
+            $ProjectSave->eu_location = $StoreData['endUserLocation'];
+            $ProjectSave->status = $StoreData['status'] ?? null;
+            $ProjectSave->creator_email = $StoreData['email'] ?? null;
+            $ProjectSave->pm_email = $StoreData['pm_email'] ?? null;
+            $ProjectSave->created_date = $StoreData['created_date'] ?? null;
+
+            $ProjectSave->save();
+
+            $projectDate = $ProjectSave->created_Date;
+
+            // Find the existing project record by ID
+            $cashadvance = tbl_cashAdvance::firstOrNew(['project_id' => $Project_id]);
+            $cashadvance->project_id = $Project_id;
+            $cashadvance->cash_advance = $StoreData['cashAdvance'];
+            $cashadvance->save();
+
+            // // Find the existing project record by ID
+            $businessUnit = tbl_business_unit::firstOrNew(['id' => $Project_id]);
+            $businessUnit->id = $Project_id;
+            $businessUnit->business_unit = $StoreData['businessUnit'];
+            $businessUnit->save();
+
+            // Check if ref_date is set and convert it to an integer if possible
+            $refDate = isset($StoreData['ref_date']) ? strtotime($StoreData['ref_date']) : null;
+
+            // Find the existing project record by ID
+            $paymentStatus = tbl_payment::firstOrNew(['project_id' => $Project_id]);
+            $paymentStatus->payment_status = $StoreData['payment_stat'];
+            $paymentStatus->date = $refDate;
+            $paymentStatus->project_id = $Project_id;
+            $paymentStatus->updated_by = $StoreData['createdBy'];
+            $paymentStatus->save();
+
+            $Engineers = $StoreData['engineers'];
+
+            if ($Engineers) {
+                tbl_projectMember::where('project_id', $Project_id)->delete();
+                // Fetch engineers from LDAP
+                $ldapEngineers = LDAPEngineer::fetchFromLDAP();
+
+                if (is_array($Engineers)) {
+                    foreach ($Engineers as $engineerName) {
+                        foreach ($ldapEngineers as $ldapEngineer) {
+                            if ($ldapEngineer->fullName === trim($engineerName)) {
+                                $projectMember = new tbl_projectMember();
+                                $projectMember->eng_name = $ldapEngineer->fullName;
+                                $projectMember->eng_email = $ldapEngineer->email;
+                                $projectMember->project_id = $Project_id;
+                                $projectMember->date_assigned = $projectDate;
+                                $projectMember->save();
+                            }
+                        }
+                    }
+                } else {
+                    Log::error("Error occurred while processing Engineers.");
+                }
+            } else {
+                Log::error("No engineers data found in the request.");
+            }
+
+
+            return response()->json(['success' => true]);
+        } catch (\Exception $e) {
+
+            return response()->json(['success' => false, 'error' => $e->getMessage()]);
+        }
+    }
+
+    public function IsupportAttachment(Request $request)
+    {
+        $files = $request->file('files');
+        $project_id = $request->input('project_id');
+
+        // Retrieve existing attachments from the database
+        $existingAttachments = tbl_proj_attachment::where('proj_id', $project_id)->get();
+
+        // Delete existing files from the directory and remove the database records
+        foreach ($existingAttachments as $attachment) {
+            $filePath = public_path('uploads/Isupport-Attachments/' . $attachment->attachment);
+            if (File::exists($filePath)) {
+                File::delete($filePath);  // Delete the file from the directory
+            }
+            $attachment->delete();  // Delete the record from the database
+        }
+
+        if ($files && count($files) > 0) {
+            foreach ($files as $file) {
+                // Generate a unique filename
+                $filename = uniqid() . '_' . $file->getClientOriginalName();
+
+                // Specify the destination path
+                $destinationPath = public_path('uploads/Isupport-Attachments');
+
+                // Move the uploaded file to the destination path
+                $file->move($destinationPath, $filename);
+
+                // Save the file path to the database
+                $imageModel = new tbl_proj_attachment();
+                $imageModel->proj_id = $project_id;
+                $imageModel->attachment = $filename;
+                $imageModel->save();
+            }
+
+            // Return success message
+            return response()->json(['message' => 'Files saved successfully'], 200);
+        } else {
+            Log::error("Error in Saving Files");
+            return response()->json(['error' => 'Error while uploading files'], 400);
+        }
     }
 }

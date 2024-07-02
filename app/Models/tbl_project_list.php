@@ -104,7 +104,7 @@ class tbl_project_list extends Model
 
     public function fetchImplementationProjects($projTypeId)
     {
-        return Cache::remember("implementation_projects_{$projTypeId}", 60, function () use ($projTypeId) {
+        // return Cache::remember("implementation_projects_{$projTypeId}", 60, function () use ($projTypeId) {
         return $this->with('businessUnit', 'financial_status', 'project_signoff', 'doer_engineers', 'project_type', 'getTeamMember', 'cashAdvance', 'proj_attachments')
             ->select(
                 'proj_code',
@@ -157,7 +157,7 @@ class tbl_project_list extends Model
 
                 return $project;
             });
-        });
+        // });
     }
 
 

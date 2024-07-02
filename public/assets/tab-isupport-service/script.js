@@ -8,45 +8,37 @@ $(document).ready(function () {
         order: [[0, 'ASC']],
         scrollCollapse: true,
         fixedColumns: true,
-        
-     buttons: [
-        {
-            extend: 'print',
-            text: '<i class="bi bi-printer"></i> Print',
-            className: 'buttons-print btn btn-success',
-            title: function () {
-                var currentDate = new Date();
-                var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                return 'ASA Activity Report - ' + formattedDate;
-            },
-            // customize function for print options
-        },
-        {
-            extend: 'excel',
-            text: '<i class="bi bi-file-earmark-excel"></i> Excel',
-            className: 'buttons-excel btn btn-primary',
-            filename: function () {
-                var currentDate = new Date();
-                var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                return 'ASA Activity Report- ' + formattedDate;
-            }
-        }
-    ],
-    initComplete: function() {
-        // Move buttons to the container
-        $('#printButtonContainer').html($('.dt-buttons'));
 
-        // Adjust buttons style and size to match Bootstrap's success and primary buttons
-        $('.buttons-print, .buttons-excel').each(function() {
-            $(this).removeClass('dt-button')
-                   .addClass('btn')
-                   .css({
-                       'padding': '0.375rem 0.75rem',
-                       'font-size': '1rem',
-                       'border-radius': '.25rem'
-                   });
-        });
-    }
+        buttons: [
+            {
+                extend: 'excel',
+                text: '<i class="bi bi-file-earmark-excel"></i> Excel',
+                className: 'buttons-excel btn btn-success',
+                filename: function () {
+                    var currentDate = new Date();
+                    var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                    return 'Isupport Services Report  - ' + formattedDate;
+                }
+            }
+            
+        ],
+        initComplete: function() {
+            // Move buttons to the container
+            $('#printButtonContainer').html($('.dt-buttons'));
+        
+            // Adjust buttons style and size to match Bootstrap's success and primary buttons
+            $('.buttons-print, .buttons-excel').each(function() {
+                $(this).removeClass('dt-button')
+                       .addClass('btn')
+                       .css({
+                           'padding': '0.375rem 0.75rem',
+                           'font-size': '1rem',
+                           'border-radius': '.25rem'
+                       });
+            });
+        }
+        
+        
     });
 
 
@@ -293,9 +285,13 @@ $(document).ready(function () {
                         return {
                             results: response.data.map(function (getProductline) {
                                 return {
-                                    id: getProductline.flex_value_id,
+                                    id: getProductline.description,
                                     text: getProductline.description,
                                     code: getProductline.flex_value // Store the product code in a 'code' attribute
+
+                                    // id: getProductline.description, // Assuming 'flex_value_id' is the id
+                                    // text: getProductline.description,
+
                                 };
                             })
                         };
@@ -592,4 +588,257 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 });
+
+
+
+$(document).ready(function () {
+
+    var table = $('#implementation-datatable').DataTable();
+    var selectedData = null;
+
+    // Store the data when a row is clicked
+    $('#implementation-datatable tbody').on('click', 'tr', function () {
+        selectedData = table.row(this).data();
+
+    });
+    
+
+
+    // Save Data to Database
+$("#saveBtn").off("click").on("click", function () {
+
+    
+    if ($('#implementationSupportingDocument')[0].files.length > 0) {
+        alert("Please Click Import if you want to attach file");
+        return false;
+    }
+
+    $("#loading-overlay").show();
+
+    var projectListId = selectedData[23];
+
+    $('#projectsignoff_id').val(projectListId);
+
+    var projectCode = $('#projectCode').val();
+    var projectId = $('#projectsignoff_id').val();
+    var projectPeriodFrom = $('#projectPeriodFrom').val();
+    var projectPeriodTo = $('#projectPeriodTo').val();
+    var createdBy = $('#createdBy').val();
+    var projectName = $('#projectName').val();
+    var serviceCategory = $('#serviceCategory').val();
+    var projectManager = $('#projectManager').val();
+    var engineers = $('#engineers').val();
+
+    var projectType = $('#projectType').val();
+
+    if (projectType === "Implementation") {
+        projectType = "1";
+    }
+    if (projectType === "Maintenance Agreement") {
+        projectType = "2";
+    }
+
+    var businessUnit = $('#businessUnit').val();
+    var or = $('#or').val();
+    var inv = $('#inv').val();
+    var productLine = $('#iSupport_product').val();
+    var mbs = $('#mbs').val();
+    var projectMandays = $('#projectMandays').val();
+    var projectAmountGross = $('#projectAmountGross').val();
+    var poNumber = $('#poNumber').val();
+    var perMondayCost = $('#perMondayCost').val();
+    var projectAmountNet = $('#projectAmountNet').val();
+    var soNumber = $('#soNumber').val();
+    var mondayUsed = $('#mondayUsed').val();
+    var cashAdvance = $('#cashAdvance').val();
+    var ftNumber = $('#ftNumber').val();
+    var payment_stat = $('#payment_stat').val();
+    var ref_date = $('#ref_date').val();
+    var specialInstruction = $('#specialInstruction').val();
+    var resellers = $('#resellers').val();
+    var resellers_Contact = $('#resellers_Contact').val();
+    var resellerPhoneEmail = $('#resellerPhoneEmail').val();
+    var endUser = $('#endUser').val();
+    var endUserContactNumber = $('#endUserContactNumber').val();
+    var endUserLocation = $('#endUserLocation').val();
+    var endUserPhoneEmail = $('#endUserPhoneEmail').val();
+
+    // Log values to the console
+    console.log("projectCode: " + projectCode);
+    console.log("projectId: " + projectId);
+    console.log("projectPeriodFrom: " + projectPeriodFrom);
+    console.log("projectPeriodTo: " + projectPeriodTo);
+    console.log("createdBy: " + createdBy);
+    console.log("projectName: " + projectName);
+    console.log("serviceCategory: " + serviceCategory);
+    console.log("projectManager: " + projectManager);
+    console.log("engineers: " + engineers);
+    console.log("projectType: " + projectType);
+    console.log("businessUnit: " + businessUnit);
+    console.log("or: " + or);
+    console.log("inv: " + inv);
+    console.log("productLine: " + productLine);
+    console.log("mbs: " + mbs);
+    console.log("projectMandays: " + projectMandays);
+    console.log("projectAmountGross: " + projectAmountGross);
+    console.log("poNumber: " + poNumber);
+    console.log("perMondayCost: " + perMondayCost);
+    console.log("projectAmountNet: " + projectAmountNet);
+    console.log("soNumber: " + soNumber);
+    console.log("mondayUsed: " + mondayUsed);
+    console.log("cashAdvance: " + cashAdvance);
+    console.log("ftNumber: " + ftNumber);
+    console.log("payment_stat: " + payment_stat);
+    console.log("ref_date: " + ref_date);
+    console.log("specialInstruction: " + specialInstruction);
+    console.log("resellers: " + resellers);
+    console.log("resellers_Contact: " + resellers_Contact);
+    console.log("resellerPhoneEmail: " + resellerPhoneEmail);
+    console.log("endUser: " + endUser);
+    console.log("endUserContactNumber: " + endUserContactNumber);
+    console.log("endUserLocation: " + endUserLocation);
+    console.log("endUserPhoneEmail: " + endUserPhoneEmail);
+
+
+    var Data = {
+        projectCode: projectCode,
+        projectId: projectId,
+        projectPeriodFrom: projectPeriodFrom,
+        projectPeriodTo: projectPeriodTo,
+        createdBy: createdBy,
+        projectName: projectName,
+        serviceCategory: serviceCategory,
+        projectManager: projectManager,
+        engineers: engineers,
+        projectType: projectType,
+        businessUnit: businessUnit,
+        or: or,
+        inv: inv,
+        productLine: productLine,
+        mbs: mbs,
+        projectMandays: projectMandays,
+        projectAmountGross: projectAmountGross,
+        poNumber: poNumber,
+        perMondayCost: perMondayCost,
+        projectAmountNet: projectAmountNet,
+        soNumber: soNumber,
+        mondayUsed: mondayUsed,
+        cashAdvance: cashAdvance,
+        ftNumber: ftNumber,
+        payment_stat: payment_stat,
+        ref_date: ref_date,
+        specialInstruction: specialInstruction,
+        resellers: resellers,
+        resellers_Contact: resellers_Contact,
+        resellerPhoneEmail: resellerPhoneEmail,
+        endUser: endUser,
+        endUserContactNumber: endUserContactNumber,
+        endUserLocation: endUserLocation,
+        endUserPhoneEmail: endUserPhoneEmail
+    };
+    
+
+    
+    $.ajax({
+        type: 'POST',
+        url: '/tab-isupport-service/implementation/saveEditProject',
+        data: {
+            projectdata: JSON.stringify(Data),
+            _token: $('meta[name="csrf-token"]').attr('content')
+        },
+        success: function (response) {
+            if (response.success) {
+                alert('Saved successfully.');
+                $("#loading-overlay").hide();
+                location.reload();
+
+            } else {
+                console.log('Server response error:', response);
+                alert('Failed to Save');
+                $("#loading-overlay").hide();
+                // location.reload();
+            }
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            alert('An error occurred.');
+            console.error('AJAX error:', textStatus, errorThrown);
+            console.log('Response text:', jqXHR.responseText);
+            $("#loading-overlay").hide();
+        }
+    });
+
+});
+
+});
+
+
+////////////////////////// File Saving for Isupport Services ///////////////////////////
+
+$(document).ready(function () {
+
+    var table = $('#implementation-datatable').DataTable();
+    var selectedData = null;
+
+    // Store the data when a row is clicked
+    $('#implementation-datatable tbody').on('click', 'tr', function () {
+        selectedData = table.row(this).data();
+
+    });
+    
+
+
+    $("#UploadFileIsupport").off("click").on("click", function () {
+
+        var projectListId = selectedData[23];
+        $('#projectsignoff_id').val(projectListId);
+
+        // Get selected files
+        var fileInput = $('#implementationSupportingDocument')[0].files;
+        var project_id = $('#projectsignoff_id').val();
+
+        console.log("Attachment: ",project_id);
+
+        // Show the spinner
+        $("#spinner").show();
+
+        if (fileInput.length > 0) {
+            var form_data = new FormData();
+            for (var i = 0; i < fileInput.length; i++) {
+                form_data.append('files[]', fileInput[i]);
+            }
+            form_data.append('project_id', project_id);
+
+            // Log FormData entries
+            form_data.forEach(function (value, key) {
+                console.log(key, value);
+            });
+
+            $.ajax({
+                url: '/EmailTemplate/Act-Report-Email-Forward/IsupportAttachment',
+                dataType: 'json',
+                cache: false,
+                contentType: false,
+                processData: false,
+                data: form_data,
+                type: 'post',
+                success: function (output) {
+                    console.log('Response from server:', output);
+                    alert("Files saved successfully!");
+                    $("#spinner").hide();
+                    $("#implementationSupportingDocument").val('');
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error:', error);
+                    alert("Error saving files.");
+                    $("#spinner").hide();
+                }
+            });
+        } else {
+            alert("Please select at least one file to upload.");
+            $("#spinner").hide();
+        }
+    });
+});
+
+
 

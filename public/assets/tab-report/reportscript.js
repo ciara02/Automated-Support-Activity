@@ -1083,9 +1083,9 @@ $(document).ready(function () {
         var daysDifference = timeDifference / (1000 * 3600 * 24);
 
         // Check if the difference is greater than 365 days (1 year)
-        if (daysDifference > 365) {
+        if (daysDifference > 32) {
             // Show alert if the difference is greater than 1 year
-            alert('Please select a date range within one year.');
+            alert('Please select a date range within one month.');
         } else {
             // Show loading animation
             $('#loading').show();

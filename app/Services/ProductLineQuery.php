@@ -74,4 +74,23 @@ class ProductLineQuery extends Model
          return null; // Return null if product code not found
       }
    }
+
+   public function getProductName($productCode)
+   {
+      $sql = "SELECT A.description
+            FROM fnd_flex_values_vl A
+            JOIN fnd_flex_value_sets B ON A.flex_value_set_id = B.flex_value_set_id
+            WHERE A.flex_value = :productCode
+            AND B.flex_value_set_name = 'MSI_Product_Line'
+            AND A.enabled_flag = 'Y'";
+
+      $result = DB::connection(self::connection)
+         ->select($sql, ['productCode' => $productCode]);
+
+      if (!empty($result)) {
+         return $result[0]->description;
+      } else {
+         return null; // Return null if product name not found
+      }
+   }
 }

@@ -8,5 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class tbl_payment extends Model
 {
     protected $table = 'tbl_payment';
+    public $timestamps = false;
     use HasFactory;
+
+    protected $fillable = [
+        'project_id',
+    ];
 }

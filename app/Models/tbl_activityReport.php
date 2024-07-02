@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
 
 class tbl_activityReport extends Model
 {
@@ -279,7 +280,7 @@ class tbl_activityReport extends Model
     }
    
 
-
+////////////////// Completion Acceptance /////////////////////////////////////////////////
 
     public static function getCompletionAcceptance($refNo)
     {
@@ -300,6 +301,142 @@ class tbl_activityReport extends Model
             )
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->first();
+
+    }
+
+     ///////////////////////////// Activity Report  //////////////////////////////////////////////
+
+     public function searchActivityReport($startDate, $endDate, $engineerName)
+    {
+        $query = $this->leftJoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
+            ->leftJoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
+            ->leftJoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
+            ->leftJoin('tbl_time_list as tr', 'tbl_activityReport.ar_timeReported', '=', 'tr.key_id')
+            ->leftJoin('tbl_time_list as t_exited', 'tbl_activityReport.ar_timeExited', '=', 't_exited.key_id')
+            ->leftJoin('tbl_time_list as t_expected', 'tbl_activityReport.ar_timeExpected', '=', 't_expected.key_id')
+            ->leftJoin('tbl_activityType_list', 'tbl_activityReport.ar_activityType', '=', 'tbl_activityType_list.type_id')
+            ->leftJoin('tbl_program_list', 'tbl_activityReport.ar_program', '=', 'tbl_program_list.program_id')
+            ->select(
+                'ar_activityDate',
+                'ar_date_filed',
+                'ar_refNo',
+                'engr_name',
+                'tr.key_time as time_reported',
+                't_exited.key_time as time_exited',
+                'report_name',
+                'type_name',
+                DB::raw("(SELECT STUFF((SELECT ',' + pl.ProductLine FROM tbl_productLine pl WHERE pl.ar_id = tbl_activityReport.ar_id FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 1, '')) as ProductLine"),
+                'ar_activity',
+                'ar_resellers',
+                'ar_venue',
+                'status_name',
+                'program_name'
+            )
+            ->orderByRaw('YEAR(ar_activityDate) DESC')
+            ->orderByRaw('MONTH(ar_activityDate) DESC')
+            ->orderByRaw('DAY(ar_activityDate) DESC')
+            ->orderBy('ar_activity', 'ASC');
+
+        if (!empty($startDate) && !empty($endDate)) {
+            $query->whereBetween('ar_activityDate', [$startDate, $endDate]);
+        }
+        if (!empty($engineerName)) {
+            $query->where('engr_name', $engineerName);
+        }
+
+        return $query->get();
+    }
+
+    ///////////////////////////// Experience Center //////////////////////////////////////////////
+
+    public static function getDashboardData()
+    {
+        return Cache::remember('experience_dashboard', 60, function () {
+        $experience = self::with(
+            'engr_ExpCenter', 
+            'program_ExpCenter', 
+            'productLine_ExpCenter', 
+            'status_ExpCenter', 
+            'activity_report_ExpCenter', 
+            'timeReported_ExpCenter', 
+            'timeExited_ExpCenter', 
+            'timeExpected_ExpCenter', 
+            'participants_ExpCenter', 
+            'productLineList', 
+            'manyEngineers', 
+            'manyparticipants_ExpCenter', 
+            'actionPlan_ExpCenter',
+            'attachment_ExpCenter', 
+            'manyactionPlan_ExpCenter'
+        )->select(
+            'ar_activityDate',
+            'ar_id',
+            'ar_refNo',
+            'ar_program',
+            'ar_status',
+            'ar_resellers',
+            'ar_activity',
+            'ar_project',
+            'ar_timeReported',
+            'ar_timeExited',
+            'ar_timeExpected',
+            'ar_report',
+            'ar_requester',
+            'ar_examName',
+            'ar_title',
+            'ar_takeStatus',
+            'ar_score',
+            'ar_examType',
+            'ar_activityType',
+            'ar_incDetails',
+            'ar_incStatus',
+            'ar_incAmount',
+            'ar_resellers_contact',
+            'ar_endUser',
+            'ar_endUser_contact',
+            'ar_endUser_loc',
+            'ar_resellers_phoneEmail',
+            'ar_endUser_phoneEmail',
+            'ar_venue',
+            'ar_custRequirements',
+            'ar_activityDone',
+            'ar_agreements',
+            'ar_owner',
+            'ar_details',
+            'ar_requester',
+            'ar_date_filed',
+            'ar_date_needed',
+            'ar_instruction',
+            'ar_sendCopyTo',
+            'ar_POCproductModel',
+            'ar_POCassetOrCode',
+            'ar_POCdateStart',
+            'ar_POCdateEnd',
+            'ar_prodLearned',
+            'ar_trainingName',
+            'ar_location',
+            'ar_speakers',
+            'ar_attendeesBPs',
+            'ar_attendeesEUs',
+            'ar_attendeesMSI'
+        )
+        ->where('ar_program', 2)
+        ->orderByRaw('YEAR(ar_activityDate) DESC, MONTH(ar_activityDate) DESC, DAY(ar_activityDate) DESC')
+        ->get();
+
+        $experience = $experience->map(function ($exp) {
+            $exp->productLines = $exp->productLineList->pluck('ProductLine')->toArray();
+            $exp->productCodes = $exp->productLineList->pluck('ProductCode')->toArray();
+            $exp->engineers = $exp->manyEngineers->pluck('engr_name')->toArray();
+            $exp->position = $exp->manyparticipants_ExpCenter->pluck('position')->toArray();
+            $exp->participant = $exp->manyparticipants_ExpCenter->pluck('participant')->toArray();
+
+            return $exp;
+        });
+
+        return $experience;
+
+    });
 
 
     }
@@ -374,7 +511,6 @@ class tbl_activityReport extends Model
     {
         return $this->belongsTo(tbl_exam_list::class, 'ar_examType', 'exam_id');
     }
-
 }
 
 
