@@ -8,8 +8,8 @@
               
              <input type="hidden" id="ar_id" name="ar_id_hidden">
 
-             <div class="container ">
-                <div class="row justify-content-center">
+             <div class="container card" style="width:60%; margin-left: 10%;">
+                <div class="row justify-content-center" >
                     <div class="col-6 col-md-4 mb-3 mt-3">
                         <div class="dropdown">
                             <label for="reportDropdown1">Report:</label>
@@ -96,13 +96,13 @@
 
             <div class="Reports">
                 <p class="reference_no" id="reference_no">Reference No: <span class="reference_no"
-                        name = "reference_number"></span></p>
+                        name = "reference_number" style="font-weight: bold;"></span></p>
             </div>
 
             <div class="modal-body">
                 <div class="card " id="quick_addActivity1">
                     <div class="card-header custom-header-bg" >
-                        Activity
+                        Activity <i class="bi bi-file-earmark-text"></i>
                     </div>
                     <div class="card-body">
                         <div class="row">
@@ -117,7 +117,7 @@
 
                 <div class="card mt-3" id="activity_details" style="">
                     <div class="card-header custom-header-bg">
-                        Activity Details
+                        Activity Details <i class="bi bi-info-circle"></i>
                     </div>
                     <div class="card-body">
                         <div class="row">
@@ -174,7 +174,7 @@
 
                 <div class="card mt-3" id="Contract_Details">
                     <div class="card-header custom-header-bg">
-                        Contract Details
+                        Contract Details <i class="bi bi-person-lines-fill"></i>
                     </div>
                     <div class="card-body">
                         <div class="row">
@@ -225,7 +225,7 @@
 
                 <div class="card mt-3" id="Act_summary_report">
                     <div class="card-header custom-header-bg">
-                        Activity Summary Report
+                        Activity Summary Report <i class="bi bi-clipboard-data"></i>
                     </div>
                     <div class="card-body">
                         <div class="row">
@@ -257,7 +257,7 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2" id="time_Expected_modal">
                                 <label for="time_expected1" class="form-label">Time Expected From Client:</label>
-                                <select class="form-control get_time" id="time_expected1" name="time_expected1"
+                                <select class="form-control get_time" id="time_expected1" name="time_expected1" disabled
                                     required>
 
                                 </select>
@@ -268,7 +268,7 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2 mt-2"  id="time_Reported_modal" >
                                 <label for="time_reported1" class="form-label">Time Reported to Client:</label>
-                                <select class="form-select get_time" id="time_reported1"
+                                <select class="form-select get_time" id="time_reported1" disabled
                                     aria-describedby="time_reported1" required>
                                 </select>
                             </div>
@@ -278,7 +278,7 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2  mt-2"  id="time_Exited_modal">
                                 <label for="time_exited" class="form-label">Time Exited From Client:</label>
-                                <select class="form-select get_time" id="time_exited1"
+                                <select class="form-select get_time" id="time_exited1" disabled
                                     aria-describedby="time_exited1" required>
 
                                 </select>
@@ -310,7 +310,7 @@
 
                 <div class="card mt-3" id="Participant_Position">
                     <div class="card-header custom-header-bg">
-                        Participants and Positions
+                        Participants and Positions <i class="bi bi-people"></i>
                     </div>
 
                     <div class="card-body mt-3">
@@ -322,7 +322,7 @@
 
                 <div class="card mt-3" id="customer_requirements">
                     <div class="card-header custom-header-bg">
-                        I. Customer Requirements
+                        I. Customer Requirements <i class="bi bi-exclamation-circle"></i>
                     </div>
 
                     <div class="card-body">
@@ -337,7 +337,7 @@
 
                 <div class="card mt-3" id="Activity_Done">
                     <div class="card-header custom-header-bg">
-                        II. Activity Done
+                        II. Activity Done <i class="bi bi-check-circle"></i>
                     </div>
 
                     <div class="card-body">
@@ -352,7 +352,7 @@
 
                 <div class="card mt-3" id="Agreements">
                     <div class="card-header custom-header-bg">
-                        III. Agreements
+                        III. Agreements <i class="bi bi-key"></i>
                     </div>
 
                     <div class="card-body">
@@ -366,7 +366,7 @@
                 </div>
 
                 <div class="card mt-3" id="action_plan_recommendation">
-                    <div class="card-header custom-header-bg">IV. Action Plan / Recommendation</div>
+                    <div class="card-header custom-header-bg">IV. Action Plan / Recommendation <i class="bi bi-hand-thumbs-up"></i></div>
                     <div class="card-body">
                         {{-- <div class="row cloned-action-plan-recommendation-modal" id="ActionPlan_Recommendation"> --}}
                         <div id="ActionPlan_Recommendation">
@@ -379,7 +379,7 @@
 
                 <div class="card mt-3" id="sTracert" style="display: none">
                     <div class="card-header custom-header-bg">
-                       STRACERT
+                       STRACERT <i class="bi bi-patch-exclamation"></i>
                     </div>
                     <div class="card-body">
                        
@@ -419,7 +419,7 @@
                     <!--------------------------------------------------------- Start of Client Calls Form Fields -------------------------------------------- -->
                     <div class="card mt-3" id="POC" style="display: none">
                         <div class="card-header custom-header-bg">
-                            POC (Proof of Concept)
+                            POC (Proof of Concept) <i class="bi bi-boxes"></i>
                         </div>
                         <div class="card-body">
 
@@ -467,7 +467,7 @@
 
                     <div class="card mt-3" id="skillsTech" style="display: none">
                         <div class="card-header custom-header-bg">
-                            Technical Certification
+                            Technical Certification <i class="bi bi-vector-pen"></i>
                         </div>
                         <div class="card-body row">
                             <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
@@ -583,7 +583,7 @@
 
                     <div class="card mt-3" id="TechAndSkillsDevt" style="display: none">
                         <div class="card-header custom-header-bg">
-                            Technology or Product Skills Development
+                            Technology or Product Skills Development <i class="bi bi-gear"></i>
                         </div>
                         <div class="card-body">
                             <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
@@ -601,7 +601,7 @@
 
                     <div class="card mt-3" id="SkillsDevOthers" style="display: none">
                         <div class="card-header custom-header-bg">
-                            Skills Development
+                            Skills Development <i class="bi bi-lightbulb"></i>
                         </div>
                         <div class="card-body" row>
                             <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
@@ -668,7 +668,7 @@
                     <!--------------------------------------------------------- Others Form Fields -------------------------------------------- -->
                     <div class="card mt-3" id="othersDigiKnow" style="display: none">
                         <div class="card-header custom-header-bg">
-                            DigiKnow
+                            DigiKnow <i class="bi bi-globe"></i>
                         </div>
                         <div class="card-body">
                             <div class="row">
@@ -704,7 +704,7 @@
 
                     <div class="card mt-3" id="otherInternalProject" style="display: none">
                         <div class="card-header custom-header-bg">
-                            Internal Project
+                            Internal Project <i class="bi bi-journals"></i>
                         </div>
                         <div class="card-body">
                             <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
@@ -730,7 +730,7 @@
 
                     <div class="card mt-3" id="otherAttendance" style="display: none">
                         <div class="card-header custom-header-bg">
-                            Perfect Attendance
+                            Perfect Attendance <i class="bi bi-journal-check"></i>
                         </div>
 
                         <div class="card-body">
@@ -748,7 +748,7 @@
 
                     <div class="card mt-3" id="otherMemo" style="display: none">
                         <div class="card-header custom-header-bg">
-                            Memo
+                            Memo <i class="bi bi-pencil"></i>
                         </div>
 
                         <div class="card-body">
@@ -774,7 +774,7 @@
 
                     <div class="card mt-3" id="otherFeedback" style="display: none">
                         <div class="card-header custom-header-bg">
-                            Feedback On Engineer
+                            Feedback On Engineer <i class="bi bi-chat-left-text"></i>
                         </div>
 
                         <div class="card-body">
@@ -808,7 +808,7 @@
 
                     <div class="card mt-3" id="otherTrainToRetain" style="">
                         <div class="card-header custom-header-bg">
-                            Train to Retain (T2R)
+                            Train to Retain (T2R) <i class="bi bi-ui-checks"></i>
                         </div>
 
                         <div class="card-body">
@@ -855,18 +855,17 @@
                         <div class="col-md-5">
                             <small class="text" style="color: red;">Note: The file should be less than 10MB.</small>
                         </div>
+
+                         {{-- /////////////////////// File Viewing /////////////////////////// --}}
+                        <p class="text" style="color: rgb(0, 0, 0);"><i class="bi bi-paperclip"></i>Attachments:</p>
+                        <div id="fileDisplay" class="mt-3"></div>
                     </div>
 
-                    {{-- /////////////////////// File Viewing /////////////////////////// --}}
-                    <p class="text" style="color: rgb(0, 0, 0);">Attachments:</p>
-                    <div id="fileDisplay" class="mt-3"></div>
-
-
-                    <div class="d-flex justify-content-center gap-2 custom-position">
+                    <div class="d-flex justify-content-center gap-2 custom-position mt-3">
                         <button type="button" id="editbutton" class="btn btn-primary">Edit</button>
                         <button type="button" id="forwardButton2" class="btn btn-warning" data-bs-toggle="modal"
                             data-bs-target="#forwardmodal">Forward</button>
-                        <button type="button" id="cloneButton" class="btn btn-info">Clone</button>
+                        <button type="button" id="cloneButton" class="btn btn-success">Clone</button>
                         <button type="button" id="saveCloneButton" class="btn btn-success">Save Clone</button>
 
                         <button type="button" id="saveButton" class="btn btn-success">Save</button>
@@ -878,7 +877,16 @@
 
                 </div>
 
+                <div class="modal-footer justify-content-center">
+                    <p class="text-center">
+                        © 2024 Copyright MSI-ECS Phils. All rights reserved.
+                    </p>
+                </div>
+
             </div>
+
+           
+          
         </div>
     </div>
 

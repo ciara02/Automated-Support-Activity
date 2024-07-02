@@ -95,8 +95,8 @@
 
             {{-- ------------------------------------------------------------------------------------------ --}}
             <div class="card" id="act_details" style="display: none">
-                <div class="card-header">
-                    Activity Details
+                <div class="card-header custom-header-bg">
+                    Activity Details <i class="bi bi-info-circle"></i>
                 </div>
                 <div class="card-body">
                     <div class="row">
@@ -162,8 +162,8 @@
 
             {{-- ------------------------------------------------------------------------------------------ --}}
             <div class="card" id="contract_details">
-                <div class="card-header">
-                    Contract Details
+                <div class="card-header custom-header-bg">
+                    Contract Details <i class="bi bi-person-lines-fill"></i>
                 </div>
                 <div class="card-body">
                     <div class="row">
@@ -213,8 +213,8 @@
             <div class="mb-4"></div>
             {{-- ------------------------------------------------------------------------------------------ --}}
             <div class="card" id="act_summary_report">
-                <div class="card-header">
-                    Activity Summary Report
+                <div class="card-header custom-header-bg">
+                    Activity Summary Report <i class="bi bi-clipboard-data"></i>
                 </div>
                 <div class="card-body">
                     <div class="row">
@@ -686,8 +686,8 @@
             
 
             <div class="card" id="MultiParticipant">
-                <div class="card-header">
-                    Participants and Positions
+                <div class="card-header custom-header-bg">
+                    Participants and Positions <i class="bi bi-people"></i>
                 </div>
 
                 <div class="card-body">
@@ -723,8 +723,8 @@
             <div class="mb-4"></div>
 
             <div class="card" id="customer_req">
-                <div class="card-header">
-                    I. Customer Requirements
+                <div class="card-header custom-header-bg">
+                    I. Customer Requirements <i class="bi bi-exclamation-circle"></i>
                 </div>
 
                 <div class="card-body">
@@ -739,8 +739,8 @@
             <div class="mb-4"></div>
 
             <div class="card" id="act_done">
-                <div class="card-header">
-                    II. Activity Done
+                <div class="card-header custom-header-bg">
+                    II. Activity Done <i class="bi bi-check-circle"></i>
                 </div>
 
                 <div class="card-body">
@@ -755,8 +755,8 @@
             <div class="mb-4"></div>
 
             <div class="card" id="agreements">
-                <div class="card-header">
-                    III. Agreements
+                <div class="card-header custom-header-bg">
+                    III. Agreements <i class="bi bi-key"></i>
                 </div>
 
                 <div class="card-body">
@@ -771,8 +771,8 @@
             <div class="mb-4"></div>
             
             <div class="card" id="act_plan_recommendation">
-                <div class="card-header">
-                    IV. Action Plan / Recommendation
+                <div class="card-header custom-header-bg">
+                    IV. Action Plan / Recommendation <i class="bi bi-hand-thumbs-up"></i>
                 </div>
 
                 <div class="card-body">
