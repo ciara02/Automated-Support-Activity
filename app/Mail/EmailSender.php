@@ -18,7 +18,8 @@ class EmailSender extends Mailable
     public function __construct($data, $subject, $message)
     {
         $this->data = $data;
-        $this->subject = $subject;
+        $reference_num = $this->data['reference_num'];
+        $this->subject = "  [TEST] ASA SYSTEM: Reference No: " . $reference_num . ": " . $subject;
         $this->message = $message;
     }
 
