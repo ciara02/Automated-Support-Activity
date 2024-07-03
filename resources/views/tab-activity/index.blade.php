@@ -1,22 +1,22 @@
 @extends('layouts.base')
 @section('content')
-@include('Modal.activity-report-modal')
-@include('Modal.quick-add-activity-modal')
+    @include('Modal.activity-report-modal')
+    @include('Modal.quick-add-activity-modal')
 
-   <!-- Include Bootstrap CSS -->
-<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+    <!-- Include Bootstrap CSS -->
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
 
-<!-- Include DataTables CSS -->
-<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+    <!-- Include DataTables CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
 
-<!-- Include DataTables Bootstrap 5 CSS -->
-<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+    <!-- Include DataTables Bootstrap 5 CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
 
-<!-- Include DataTables Buttons CSS -->
-<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.7.1/css/buttons.dataTables.min.css">
+    <!-- Include DataTables Buttons CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.7.1/css/buttons.dataTables.min.css">
 
-<meta name="csrf-token" content="{{ csrf_token() }}">
-
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
@@ -28,15 +28,15 @@
 
     <div class="allbody">
 
-        <div class="mx-auto mt-3" style="width:90%">   
+        <div class="mx-auto mt-3" style="width:90%">
             @if (session()->has('success'))
-            <div class="alert alert-success alert-dismissible">
-                {{ session()->get('success') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
+                <div class="alert alert-success alert-dismissible">
+                    {{ session()->get('success') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
             @endif
-            </div>
-       
+        </div>
+
 
 
         <div id="loading-overlay" style="display:none;">
@@ -49,38 +49,38 @@
                 <div class="spinner-text" id="spinner-text">0%</div>
             </div>
         </div>
-       
-            <div class="row d-flex flex-row justify-content-center align-items-center">
 
-                <p class="title">ACTIVITY REPORTS</p>
+        <div class="row d-flex flex-row justify-content-center align-items-center">
 
-                <div class="col-2 d-flex p-2 align-items-center">
-                    <label class="pe-2"><b>From</b></label>
-                    <input type="date" class="form-control" name="StartDate" id="startDate"  />
-                </div>
-        
-                <div class="col-2 d-flex p-2 align-items-center">
-                    <label class="pe-2"><b>To</b></label>
-                    <input type="date" class="form-control" name="EndDate" id="endDate"  />
-                </div>
+            <p class="title">ACTIVITY REPORTS</p>
 
-                <div class="col-2 d-flex p-2 align-items-center">
-                    <select class="form-control" id="engineername" name="engineers[]"></select>
-                </div>
+            <div class="col-2 d-flex p-2 align-items-center">
+                <label class="pe-2"><b>From</b></label>
+                <input type="date" class="form-control" name="StartDate" id="startDate" />
+            </div>
 
-                <div class="col-1 p-2" id="filterContainer">
-                    <input type="submit" value="Filter" name="search" class="btn btn-primary" />
+            <div class="col-2 d-flex p-2 align-items-center">
+                <label class="pe-2"><b>To</b></label>
+                <input type="date" class="form-control" name="EndDate" id="endDate" />
+            </div>
 
-                    <div id="loading" style="display: none;">
-                        <div class="spinner-border text-dark" role="status">
-                            <span class="visually-hidden">Loading...</span>
-                        </div>
+            <div class="col-2 d-flex p-2 align-items-center">
+                <select class="form-control" id="engineername" name="engineers[]"></select>
+            </div>
+
+            <div class="col-1 p-2" id="filterContainer">
+                <input type="submit" value="Filter" name="search" class="btn btn-primary" />
+
+                <div id="loading" style="display: none;">
+                    <div class="spinner-border text-dark" role="status">
+                        <span class="visually-hidden">Loading...</span>
                     </div>
-
-
                 </div>
+
 
             </div>
+
+        </div>
 
 
 
@@ -88,11 +88,12 @@
         <!-- Button trigger modal -->
         <div class="table-btn-container mt-4">
             <div id="printButtonContainer"></div> <!-- Placeholder for the print button -->
-            <a class="btn btn-success new-activity" href="{{ route('tab-activity.create') }}" role="button"><i class="bi bi-plus-lg"></i> New Activity</a>
-            <button type="button" class="btn btn-primary" style="margin-left:10px;" id="quick_add_activitybtn" data-bs-toggle="modal"
-            data-bs-target="#add_quick_activity">
-            Quick Add Activity
-             </button>
+            <a class="btn btn-success new-activity" href="{{ route('tab-activity.create') }}" role="button"><i
+                    class="bi bi-plus-lg"></i> New Activity</a>
+            <button type="button" class="btn btn-primary" style="margin-left:10px;" id="quick_add_activitybtn"
+                data-bs-toggle="modal" data-bs-target="#add_quick_activity">
+                Quick Add Activity
+            </button>
         </div>
 
         <table id="datatable1" class="cell-border table table-striped " style="width:100%; overflow-x: auto;">
@@ -114,21 +115,21 @@
             </thead>
             <tbody>
                 @foreach ($results as $result)
-                <tr>
-                    <td>{{ $result->ar_activityDate }}</td>
-                    <td>{{ $result->ar_refNo }}</td>
-                    <td>{{ $result->engr_name }}</td>
-                    <td>{{ $result->time_reported }}</td>
-                    <td>{{ $result->time_exited }}</td>
-                    <td>{{ $result->report_name }}</td>
-                    <td>{{ $result->type_name }}</td>
-                    <td>{{ $result->ProductLine }}</td>
-                    <td>{{ $result->ar_activity }}</td>
-                    <td>{{ $result->ar_resellers }}</td>
-                    <td>{{ $result->ar_venue }}</td>
-                    <td>{{ $result->status_name }}</td>
-                </tr>
-            @endforeach
+                    <tr>
+                        <td>{{ $result->ar_activityDate }}</td>
+                        <td>{{ $result->ar_refNo }}</td>
+                        <td>{{ $result->engr_name }}</td>
+                        <td>{{ $result->time_reported }}</td>
+                        <td>{{ $result->time_exited }}</td>
+                        <td>{{ $result->report_name }}</td>
+                        <td>{{ $result->type_name }}</td>
+                        <td>{{ $result->ProductLine }}</td>
+                        <td>{{ $result->ar_activity }}</td>
+                        <td>{{ $result->ar_resellers }}</td>
+                        <td>{{ $result->ar_venue }}</td>
+                        <td>{{ $result->status_name }}</td>
+                    </tr>
+                @endforeach
             </tbody>
         </table>
     </div>
@@ -141,6 +142,8 @@
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+ 
 
     <!-- Include your script.js file -->
 
@@ -156,17 +159,15 @@
     <script src="{{ asset('assets/Modal/modal2.js') }}"></script>
 
 
-        <!-- Send Form -->
+    <!-- Send Form -->
     <script src="{{ asset('assets/template/forward.js') }}"></script>
-    
-<!-- Include DataTables Buttons Extension JavaScript -->
-<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/1.7.1/js/dataTables.buttons.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.html5.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.print.min.js"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
 
-
+    <!-- Include DataTables Buttons Extension JavaScript -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.7.1/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.7.1/js/buttons.print.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
 @endsection

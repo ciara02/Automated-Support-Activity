@@ -36,7 +36,7 @@ $(document).ready(function () {
         var completionStatus = $('#completionstatus .status').text().trim();
 
         if (completionStatus === "APPROVED") {
-            alert("Cannot be Modified Anymore, already Approved");
+            Swal.fire({ text: "Cannot be Modified Anymore, already Approved", icon: "warning"});
             return false;
         }
 
@@ -330,7 +330,7 @@ function validateFormData() {
 
 
         if (value === undefined || value === "" || (field.element.is("select") && !field.element.find("option:selected").val())) {
-            alert(field.name + " is required.");
+            Swal.fire({ text: field.name + " is required.", icon: "warning" });
             if (field.element.hasClass('select2-hidden-accessible')) {
                 field.element.next('.select2-container').find('.select2-selection').addClass('error'); // Add error class to Select2
             } else {
@@ -342,13 +342,13 @@ function validateFormData() {
 
         if ((field.name === 'Reseller Contact' || field.name === 'End User Contact')) {
             if (!/^\+?\d+$/.test(value)) {
-                alert(field.name + " should contain only numbers");
+                Swal.fire({ text: field.name + "  should contain only numbers", icon: "warning" });
                 field.element.addClass('error');
                 return false;
             }
 
             if (!/^\+?\d{0,12}$/.test(value)) { // Check if it has more than 12 digits after optional "+"
-                alert(field.name + " contains too many numbers.");
+                Swal.fire({ text: field.name + "contains too many numbers.", icon: "warning" });
                 field.element.addClass('error');
                 return false;
             }
@@ -356,7 +356,7 @@ function validateFormData() {
 
         // Check if the field should only contain valid email addresses
         if (field.name === 'Email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-            alert(field.name + " should contain a valid email address.");
+            Swal.fire({ text: field.name + " should contain a valid email address.", icon: "warning" });
             field.element.addClass('error');
             return false;
         }
@@ -426,7 +426,7 @@ $(document).ready(function () {
         });
 
         if (hasEmptyFields) {
-            alert("All approver fields must be filled out.");
+            Swal.fire({ text: "All approver fields must be filled out", icon: "warning"});
             $("#loading-overlay").hide();
             return false; // Abort the process
         }
@@ -434,7 +434,7 @@ $(document).ready(function () {
 
         /// Check for duplicate emails
         if (hasDuplicates(Email)) {
-            alert("Duplicate Email for Approvers");
+            Swal.fire({ text: "Duplicate Email for Approvers", icon: "warning"});
             $("#loading-overlay").hide();
             return false; // Abort the process
         }
@@ -458,18 +458,18 @@ $(document).ready(function () {
             },
             success: function (response) {
                 if (response.success) {
-                    alert('Successfully Created for Completion Acceptance');
+                    Swal.fire({ text: "Successfully Created for Completion Acceptance", icon: "success"});
                     $('#SendtoClient').prop('disabled', false);
                     $("#loading-overlay").hide();
                 } else {
                     console.log('Server response error:', response);
-                    alert('Error when Created for Completion Acceptance');
+                    Swal.fire({ text: "Error when Created for Completion Acceptance", icon: "error"});
                     $('#SendtoClient').prop('disabled', true);
                     $("#loading-overlay").hide();
                 }
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                alert('An error occurred.');
+                Swal.fire({ text: "An error Occurred", icon: "error"});
                 console.error('AJAX error:', textStatus, errorThrown);
                 console.log('Response text:', jqXHR.responseText);
                 $("#loading-overlay").hide();
@@ -553,14 +553,14 @@ $(document).ready(function () {
     });
 
     if (hasEmptyFields) {
-        alert("All approver fields must be filled out.");
+        Swal.fire({ text: "All approver fields must be filled out", icon: "warning"});
         $("#loading-overlay").hide();
         return false; // Abort the process
     }
 
        /// Check for duplicate emails
        if (hasDuplicates(ApproverEmail)) {
-        alert("Duplicate Email for Approvers");
+        Swal.fire({ text: "Duplicate Email for Approvers", icon: "warning"});
         $("#loading-overlay").hide();
         return false; // Abort the process
     }
@@ -581,17 +581,17 @@ $(document).ready(function () {
             },
             success: function (response) {
                 if (response.success) {
-                    alert('Email sent successfully.');
+                    Swal.fire({ text: "Email sent successfully.", icon: "success"});
                     $("#loading-overlay").hide();
                     location.reload();
                 } else {
                     console.log('Server response error:', response);
-                    alert('Failed to send email.');
+                    Swal.fire({ text: "Failed to send email.", icon: "error"});
                     $("#loading-overlay").hide();
                 }
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                alert('An error occurred.');
+                Swal.fire({ text: "An error Occurred", icon: "error"});
                 console.error('AJAX error:', textStatus, errorThrown);
                 console.log('Response text:', jqXHR.responseText);
                 $("#loading-overlay").hide();

@@ -115,9 +115,7 @@ $(document).ready(function() {
 
         // Check if dateFrom is greater than dateTo
         if (dateFrom > dateTo) {
-           
-            alert("End date cannot be earlier than start date.");
-  
+            Swal.fire('End date error!', 'End date cannot be earlier than start date.', 'error');
             $("#dateTo").val("");
         }
     });
@@ -132,13 +130,13 @@ document.addEventListener('DOMContentLoaded', function() {
         var engineerName = document.getElementById('engineername').value;
 
         if (startDate === '' && endDate === '' && engineerName === '') {
-            alert('Please provide Start Date, End Date, or Engineer Name');
+            Swal.fire({ text: "Please provide Start Date, End Date, or Engineer Name", icon: "warning"});
             return; // Stop further execution
         } else if (startDate !== '' && endDate === '') {
-            alert('Please provide End Date');
+            Swal.fire({ text: "Please provide End Date", icon: "warning"});
             return; // Stop further execution
         } else if (startDate === '' && endDate !== '') {
-            alert('Please provide Start Date');
+            Swal.fire({ text: "Please provide Start Date", icon: "warning"});
             return; // Stop further execution
         }
            // Function to restore input values

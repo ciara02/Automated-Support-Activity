@@ -1044,7 +1044,8 @@ $(document).ready(function() {
         // Check if dateFrom is greater than dateTo
         if (dateFrom > dateTo) {
            
-            alert("End date cannot be less than start date.");
+            Swal.fire({ text: "End date cannot be less than start date", icon: "warning"});
+           
             $("#endDate").val("");
         } 
     });
@@ -1060,7 +1061,7 @@ $(document).ready(function () {
         var engineername = $('#engineername').val();
 
         if (startDate === '' || endDate === '' || projectCategory === '') {
-            alert('Please provide Start Date, End Date, and Project Category');
+            Swal.fire({ text: "Please provide Start Date, End Date, and Project Category", icon: "warning"});
             return; // Stop further execution
         } 
 
@@ -1085,7 +1086,7 @@ $(document).ready(function () {
         // Check if the difference is greater than 365 days (1 year)
         if (daysDifference > 32) {
             // Show alert if the difference is greater than 1 year
-            alert('Please select a date range within one month.');
+             Swal.fire('Date Range error!', 'Please select a date range within one month.', 'error');
         } else {
             // Show loading animation
             $('#loading').show();

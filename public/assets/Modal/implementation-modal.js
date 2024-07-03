@@ -382,7 +382,7 @@ $('#implementAttachment').append(attachmentsWrapper);
         var projectCode = $('#projectCode').val();
         if (serviceCategory === "N/A" || projectCode === "N/A") {
             event.preventDefault();
-            alert("Please select a valid category.");
+            Swal.fire('Category Error!', 'Please select a valid category.', 'error');
             // Optionally, you can focus on the select dropdown or provide other feedback to the user.
         }
     });
@@ -924,7 +924,7 @@ $(document).ready(function () {
             // Show the modal
             $('#signoffForm').modal('show');
         } else {
-            alert('Please select a row from the table first.');
+            Swal.fire('Table error!', 'Please select a row from the table first.', 'warning');
         }
     });
 
@@ -955,7 +955,7 @@ $(document).ready(function () {
     $("#ProjectSave").off("click").on("click", function () {
 
         if ($('#attachments')[0].files.length > 0) {
-            alert("Please Click Import if you want to attach file");
+            Swal.fire('Import error!', 'Please Click Import if you want to attach file.', 'warning');
             return false;
         }
 
@@ -1012,7 +1012,7 @@ $(document).ready(function () {
             success: function (response) {
                 `.`
                 if (response.success) {
-                    alert('Saved successfully.');
+                    Swal.fire({ text: "Saved successfully!", icon: "success"});
                     $("#loading-overlay").hide();
 
                     var routeUrl = $('#completionApprovalRoute').val();
@@ -1025,12 +1025,12 @@ $(document).ready(function () {
 
                 } else {
                     console.log('Server response error:', response);
-                    alert('Failed to Save');
+                    Swal.fire('Saving Error!', 'Failed to Save', 'error');
                     $("#loading-overlay").hide();
                 }
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                alert('An error occurred.');
+                Swal.fire({ text: "An error Occurred", icon: "error"});
                 console.error('AJAX error:', textStatus, errorThrown);
                 console.log('Response text:', jqXHR.responseText);
                 $("#loading-overlay").hide();
@@ -1074,18 +1074,18 @@ $(document).ready(function () {
                 type: 'post',
                 success: function (output) {
                     console.log('Response from server:', output);
-                    alert("Files saved successfully!");
+                    Swal.fire({ text: "File Saved successfully!", icon: "success"});
                     $("#spinner").hide();
                     $("#attachments").val('');
                 },
                 error: function (xhr, status, error) {
                     console.error('Error:', error);
-                    alert("Error saving files.");
+                    Swal.fire({ text: "Error saving files.", icon: "error"});
                     $("#spinner").hide();
                 }
             });
         } else {
-            alert("Please select at least one file to upload.");
+            Swal.fire({ text: "Please select at least one file to upload.", icon: "error"});
             $("#spinner").hide();
         }
     });
@@ -1166,18 +1166,19 @@ $(document).ready(function () {
             success: function (response) {
                 `.`
                 if (response.success) {
-                    alert('Saved successfully.');
+                    Swal.fire({ text: "Saved successfully!", icon: "success"});
                     $("#loading-overlay").hide();
                     location.reload();
                 } else {
                     console.log('Server response error:', response);
-                    alert('Failed to Save');
+                    Swal.fire({ text: "Failed to Save!", icon: "error"});
                     $("#loading-overlay").hide();
                     location.reload();
+                    Swal.fire({ text: "", icon: "error"});
                 }
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                alert('An error occurred.');
+                Swal.fire({ text: "An error Occurred", icon: "error"});
                 console.error('AJAX error:', textStatus, errorThrown);
                 console.log('Response text:', jqXHR.responseText);
                 $("#loading-overlay").hide();
@@ -1248,18 +1249,18 @@ $(document).ready(function () {
             success: function (response) {
 
                 if (response.success) {
-                    alert('Email sent successfully.');
+                    Swal.fire({ text: "Email sent successfully.", icon: "success"});
                     $("#loading-overlay").hide();
                     location.reload();
                 } else {
                     console.log('Server response error:', response);
-                    alert('Failed to send email.');
+                    Swal.fire({ text: "Failed to send email", icon: "error"});
                     $("#loading-overlay").hide();
                 }
             },
 
             error: function (jqXHR, textStatus, errorThrown) {
-                alert('An error occurred.');
+                Swal.fire({ text: "An error Occurred", icon: "error"});
                 console.error('AJAX error:', textStatus, errorThrown);
                 console.log('Response text:', jqXHR.responseText);
                 $("#loading-overlay").hide();
@@ -1452,7 +1453,7 @@ $(document).ready(function () {
             window.open(redirectUrl, '_blank');
 
         } else {
-            alert('Please select a row from the table first.');
+            Swal.fire({ text: "Please select a row from the table first", icon: "warning"});
         }
 
 
