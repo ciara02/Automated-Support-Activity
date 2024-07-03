@@ -19,7 +19,8 @@ class EmailSender extends Mailable
     {
         $this->data = $data;
         $reference_num = $this->data['reference_num'];
-        $this->subject = "  [TEST] ASA SYSTEM: Reference No: " . $reference_num . ": " . $subject;
+        $this->subject = "  [TEST] ASA SYSTEM: Reference No: " . $reference_num . ": " . $subject; // UAT and Testing Only
+        // $this->subject = "  ASA SYSTEM: Reference No: " . $reference_num . ": " . $subject; // Production
         $this->message = $message;
     }
 
