@@ -1,7 +1,9 @@
 $(document).ready(function () {
     $('#datatable1').DataTable({
         scrollX: true,
-        order: [[0, 'ASC']],
+        order: [
+            [0, 'ASC']
+        ],
         createdRow: function(row, data, dataIndex) {
             // Add the highlight-hover class to each row
             $(row).addClass('highlight-hover');
