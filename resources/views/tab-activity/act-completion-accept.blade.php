@@ -47,19 +47,20 @@ use Carbon\Carbon;
 
 
             <div class="col-1 p-2 d-flex" style="gap:10px">
-                <input type="submit" value="Filter" name="search" id="filter_button" class="btn btn-primary" />
+                <input type="submit" value="Filter" name="search" id="filter_button" class="btn btn-outline-primary" />
 
                 
-            <div id="loading2" style="display: none;">
-                <div class="spinner-border text-dark" role="status">
-                    <span class="visually-hidden">Loading...</span>
+                <div id="loading2" style="display: none;">
+                    <div class="spinner-border text-dark" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
                 </div>
-            </div>
 
             </div>
-
-
         </div>
+
+
+   
 
     <div class="row d-flex flex-row justify-content-center align-items-center mt-2 ps-3 pe-3">
         <div class="table-responsive">
@@ -112,7 +113,7 @@ use Carbon\Carbon;
             </table>
         </div>
     </div>
-<div class="allbody">
+</div>
 
     <!-- Click DataTable Row Modal -->
     <div class="modal fade" id="edit_datatable_row" tabindex="-1" aria-labelledby="edit_datatable_row" aria-hidden="true">

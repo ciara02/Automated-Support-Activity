@@ -91,7 +91,7 @@
         
 
 
-    
+    </div>
 
     <!-- Include jQuery before other scripts -->
 

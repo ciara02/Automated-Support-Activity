@@ -69,7 +69,7 @@
             </div>
 
             <div class="col-1 p-2" id="filterContainer">
-                <input type="submit" value="Filter" name="search" class="btn btn-primary" />
+                <input type="submit" value="Filter" name="search" class="btn btn-outline-primary" />
 
                 <div id="loading" style="display: none;">
                     <div class="spinner-border text-dark" role="status">
