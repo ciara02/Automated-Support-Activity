@@ -5,3 +5,6 @@
 }
 
 
+#project-table tbody td {
+    height: 50px; /* Adjust the height value as needed */
+}

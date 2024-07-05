@@ -18,12 +18,16 @@
     /* Add margin between filter button and loading animation */
 }
 
-
+.custom-border{
+    border: solid 1px #d3e4dc;
+    border-radius: 10px;
+}
 
 /* BODY */
 body {
     font-family: Verdana, sans-serif;
     overflow-x: hidden;
+    font-size: 14px;
 }
 
 .allbody {
@@ -200,11 +204,13 @@ div.dataTables_wrapper div.dataTables_length select {
 
 .footer {
     position: relative;
-    min-height: 75px;
+    min-height: 50px;
+    width: 100%;
+    margin-top: 2%;
 }
 
 .fixed-bottom {
-    position: fixed;
+    position: absolute;
     bottom: 0;
     inset-inline: 0;
 }
