@@ -12,6 +12,8 @@
 
     <link href="{{ asset('assets/tab-isupport-service/implementation-maintenance.css') }}" rel="stylesheet">
 
+    <!-- Sweet Alert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
 <body>
@@ -173,7 +175,7 @@
                             </div>
                         </div>
                     </div>
-                </div> 
+                </div>
 
                 <!-- End Approvers Card -->
 

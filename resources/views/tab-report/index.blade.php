@@ -55,7 +55,7 @@
             </div>            
     
             <div class="col-1 p-2" id="filterContainer">
-                <button id="filterButton" class="btn btn-primary">Filter</button>
+                <button id="filterButton" class="btn btn-outline-primary">Filter</button>
     
                 <div id="loading" style="display: none;">
                     <div class="spinner-border text-dark" role="status">
