@@ -12,8 +12,12 @@
     <!-- Include DataTables Bootstrap 5 CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
 
+      <!-- Include DataTables Buttons CSS -->
+      <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.7.1/css/buttons.dataTables.min.css">
+
     {{-- Select2 CDN --}}
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    
 
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
@@ -43,94 +47,85 @@
                 </div> 
         
                 <div class="col-1 p-2">
-                    <input type="submit" value="Filter" name="search" id="filter_button" class="btn btn-primary" />
+                    <input type="submit" value="Filter" name="search" id="filter_button" class="btn btn-outline-primary" />
                 </div>
             </div>
         </form>
 
-        <div class="table-btn-container">
-            {{-- <a class="btn btn-success" href="#" role="button" target="_blank">Print</a> --}}
-            {{-- <a class="btn btn-success"
-                href="{{ route('tab-isupport-service.project-sign-off.print', ['dateFrom' => request('dateFrom'), 'dateTo' => request('dateTo'), 'engineers' => request('engineers')]) }}"
-                role="button" target="_blank">Print</a> --}}
+        <div class="table-responsive">
+            <table id="implementation-datatable" class="cell-border table table-striped" >
+                <thead>
+                    <tr>
+                        <th>Date Created</th>
+                        <th>Project Name</th>
+                        <th>Business Unit</th>
+                        <th>Product Line</th>
+                        <th>Service Category</th>
+                        <th>OR</th>
+                        <th>INV</th>
+                        <th>MBS</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Reseller</th>
+                        <th>End User</th>
+                        <th>Project Manager</th>
+                        <th>Project Member</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{-- table rows loops here --}}
+                    @if (isset($projects))
+                        @foreach ($projects as $project)
+                        <tr data-toggle="modal" data-target="#porjectSignOffModal" data-project-id="{{ $project->id }}" data-created="{{ $project->created_by }}" data-deliverables="{{$project->deliverables}}" data-attachment="{{$project->attachment}}">
+                                <td>{{ $project->date_created }}</td>
+                                <td>{{ $project->proj_name }}</td>
+                                <td>{{ $project->business_unit }}</td>
+                                <td>{{ $project->product_line }}</td>
+                                <td>{{ $project->service_category }}</td>
+                                <td>{{ $project->original_receipt }}</td>
+                                <td>{{ $project->inv }}</td>
+                                <td>{{ $project->mbs }}</td>
+                                <td>{{ $project->proj_startDate }}</td>
+                                <td>{{ $project->proj_endDate }}</td>
+                                <td>{{ $project->reseller }}</td>
+                                <td>{{ $project->endUser }}</td>
+                                <td>{{ $project->PM }}</td>
+                                <td>{{ $project->ProjectMember }}</td>
+                                <td>
+                                    @switch($project->status)
+                                        @case(1)
+                                            Draft
+                                        @break
+    
+                                        @case(2)
+                                            For Approval
+                                        @break
+    
+                                        @case(3)
+                                            Approved
+                                        @break
+    
+                                        @case(4)
+                                            Disapproved
+                                        @break
+    
+                                        @default
+                                            Unknown Status
+                                    @endswitch
+                                </td>
+                            </tr>
+                        @endforeach
+                    @endif
+                </tbody>
+            </table>
         </div>
 
-        <table id="implementation-datatable" class="cell-border table table-striped" >
-            <thead>
-                <tr>
-                    <th>Date Created</th>
-                    <th>Project Name</th>
-                    <th>Business Unit</th>
-                    <th>Product Line</th>
-                    <th>Service Category</th>
-                    <th>OR</th>
-                    <th>INV</th>
-                    <th>MBS</th>
-                    <th>Start Date</th>
-                    <th>End Date</th>
-                    <th>Reseller</th>
-                    <th>End User</th>
-                    <th>Project Manager</th>
-                    <th>Project Member</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                {{-- table rows loops here --}}
-                @if (isset($projects))
-                    @foreach ($projects as $project)
-                    <tr data-toggle="modal" data-target="#porjectSignOffModal" data-project-id="{{ $project->id }}" data-created="{{ $project->created_by }}" data-deliverables="{{$project->deliverables}}" data-attachment="{{$project->attachment}}">
-                            <td>{{ $project->date_created }}</td>
-                            <td>{{ $project->proj_name }}</td>
-                            <td>{{ $project->business_unit }}</td>
-                            <td>{{ $project->product_line }}</td>
-                            <td>{{ $project->service_category }}</td>
-                            <td>{{ $project->original_receipt }}</td>
-                            <td>{{ $project->inv }}</td>
-                            <td>{{ $project->mbs }}</td>
-                            <td>{{ $project->proj_startDate }}</td>
-                            <td>{{ $project->proj_endDate }}</td>
-                            <td>{{ $project->reseller }}</td>
-                            <td>{{ $project->endUser }}</td>
-                            <td>{{ $project->PM }}</td>
-                            <td>{{ $project->ProjectMember }}</td>
-                            <td>
-                                @switch($project->status)
-                                    @case(1)
-                                        Draft
-                                    @break
-
-                                    @case(2)
-                                        For Approval
-                                    @break
-
-                                    @case(3)
-                                        Approved
-                                    @break
-
-                                    @case(4)
-                                        Disapproved
-                                    @break
-
-                                    @default
-                                        Unknown Status
-                                @endswitch
-                            </td>
-                        </tr>
-                    @endforeach
-                @endif
-            </tbody>
-        </table>
-    </div>
+    </div> 
    
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-    <!-- Include DataTables JavaScript -->
-    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
-
-    <!-- Include DataTables Bootstrap 5 Integration -->
-    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
 
     {{-- Include Select2 script cdn --}}
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>

@@ -202,6 +202,7 @@ div.dataTables_wrapper div.dataTables_length select {
     overflow-y: auto;
 }
 
+/* Footer styles */
 .footer {
     position: relative;
     min-height: 50px;
@@ -210,9 +211,12 @@ div.dataTables_wrapper div.dataTables_length select {
 }
 
 .fixed-bottom {
-    position: absolute;
+    position: fixed;
     bottom: 0;
-    inset-inline: 0;
+    left: 0;
+    width: 100%;
+    background-color: #f8f9fa; /* Example background color */
+    padding: 10px; /* Example padding */
 }
 
 /* TABLE */
