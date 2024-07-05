@@ -122,10 +122,10 @@ Route::post('/EmailTemplate/Act-Report-Email-Forward/EditforPendingActivityAccep
 
 
 // ACTIVITY COMPLETION ACCEPTANCE
-Route::get('/tab-activity/act-completion-accept', [ActivityController::class, 'ActCompletionAcceptanceIndex'])->name('tab-activity-completion-acceptance.index');
+Route::get('/tab-activity/ActivityCompletionAcceptance', [ActivityController::class, 'ActCompletionAcceptanceIndex'])->name('tab-activity-completion-acceptance.index');
 Route::get('/tab-activity/getSearch', [ActivityController::class, 'getSearch'])->name('act-completion-accept.search');
 Route::post('/tab-activity/getRefNumber', [ActivityController::class, 'getRefNumber']);
-Route::get('/tab-activity/act-completion-accept-print', [ActivityController::class, 'actCmpltAcptPrint']);
+Route::get('/tab-activity/ActivityCompletionAcceptancePrint', [ActivityController::class, 'actCmpltAcptPrint']);
 //Show Data in Datatable using AJAX
 Route::get('/tab-activity/searchActCompletionAcceptanceReport', [ActivityController::class, 'searchActCompletionAcceptanceReport']);
 
