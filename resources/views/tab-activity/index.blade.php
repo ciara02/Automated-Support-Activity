@@ -27,7 +27,6 @@
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
     <div class="allbody">
-
         <div class="mx-auto mt-3" style="width:90%">   
             @if (session()->has('success'))
             <div class="alert alert-success alert-dismissible">
@@ -50,7 +49,7 @@
             </div>
         </div>
        
-            <div class="row d-flex flex-row justify-content-center align-items-center">
+            <div class="row d-flex flex-row justify-content-center align-items-center " >
 
                 <p class="title">ACTIVITY REPORTS</p>
 
@@ -85,14 +84,18 @@
 
 
 
-        <!-- Button trigger modal -->
-        <div class="table-btn-container mt-4">
+           <!-- Button trigger modal -->
+           <div class="table-btn-container mt-4">
             <div id="printButtonContainer"></div> <!-- Placeholder for the print button -->
             <a class="btn btn-success new-activity" href="{{ route('tab-activity.create') }}" role="button"><i class="bi bi-plus-lg"></i> New Activity</a>
             <button type="button" class="btn btn-primary" style="margin-left:10px;" id="quick_add_activitybtn" data-bs-toggle="modal"
             data-bs-target="#add_quick_activity">
             Quick Add Activity
              </button>
+             <button type="button" class="btn btn-primary" style="margin-left:10px;" id="quick_add_activitybtn" data-bs-toggle="modal"
+             data-bs-target="#add_quick_activity">
+             Quick Add Activity
+              </button>
         </div>
 
         <table id="datatable1" class="cell-border table table-striped " style="width:100%; overflow-x: auto;">
@@ -130,7 +133,8 @@
                 </tr>
             @endforeach
             </tbody>
-        </table>
+        </table> 
+
     </div>
     @if ($errors->any())
         <script>
