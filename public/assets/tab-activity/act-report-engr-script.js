@@ -211,43 +211,43 @@ document.addEventListener('DOMContentLoaded', function() {
         var engineerSelect = document.getElementById('quick_engineer');
         var selectedOptions = Array.from(engineerSelect.selectedOptions);
         if (selectedOptions.length === 0) {
-            alert('Please choose at least one option for engineer.');
+            Swal.fire({ text: "Please choose at least one option for engineer.", icon: "warning"});
             return;
         }
 
         var fromTimeSelect = document.getElementById('from_time');
         if (!fromTimeSelect.value) {
-            alert('Please select a Time Reported.');
+            Swal.fire({ text: "Please select a Time Reported.", icon: "warning"});
             return;
         }
 
         var toTimeSelect = document.getElementById('to_time');
         if (!toTimeSelect.value) {
-            alert('Please select a Time Exited.');
+            Swal.fire({ text: "Please select a Time Exited.", icon: "warning"});
             return;
         }
 
         var reportDropdown = document.getElementById('reportDropdown');
         if (!reportDropdown.value) {
-            alert('Please select a Category.');
+            Swal.fire({ text: "Please select a Category.", icon: "warning"});
             return;
         }
 
         var activityTypeSelect = document.getElementById('Act_Report_Activity_Type');
         if (!activityTypeSelect.value || activityTypeSelect.value === "--Select Activity Type--") {
-            alert('Please select an Activity Type.');
+            Swal.fire({ text: "Please select an Activity Type.", icon: "warning"});
             return;
         }
 
         var productLineSelect = document.getElementById('quick_product_line_select');
         if (!productLineSelect.value) {
-            alert('Please select a Product Line.');
+            Swal.fire({ text: "Please select a Product Line.", icon: "warning"});
             return;
         }
 
         var resellerInput = document.getElementById('quick_reseller_input');
         if (!resellerInput.value) {
-            alert('Please fill out the Reseller field.');
+            Swal.fire({ text: "Please fill out the Reseller field.", icon: "warning"});
             return;
         }
 

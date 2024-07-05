@@ -55,7 +55,7 @@ $(document).ready(function () {
 
             // You can add an additional check here if the reference number is still null or empty
             if (!reference_num) {
-                alert("Reference number is not set yet.");
+                Swal.fire({ text: "Reference number is not set yet", icon: "warning"});
                 $("#loading-overlay").hide();
                 return;
             }
@@ -169,18 +169,17 @@ $(document).ready(function () {
             },
             success: function (response) {
                 if (response.success) {
-                    alert('Email sent successfully.');
+                    Swal.fire({ text: "Email Send Successfully", icon: "success"});
                     $("#loading-overlay").hide();
                     $('#forwardmodal').modal('hide');
                 } else {
                     console.log('Server response error:', response);
-                    alert('Failed to send email.');
+                    Swal.fire({ text: "Failed to Send Email", icon: "error"});
                     $("#loading-overlay").hide();
                 }
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                alert('An error occurred.');
-            
+                Swal.fire({ text: "Error Occurred", icon: "error"});
                 console.error('AJAX error:', textStatus, errorThrown);
                 console.log('Response text:', jqXHR.responseText);
 

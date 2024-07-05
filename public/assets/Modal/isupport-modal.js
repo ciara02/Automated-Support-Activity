@@ -61,7 +61,7 @@ $(document).ready(function() {
         // Check if there are changes in form data
         if (initialFormData === currentFormData) {
             // If there are no changes, show a message and return without submitting the form
-            alert('There are no changes to save.');
+            Swal.fire({ text: "There are no changes", icon: "warning"});
             return; // Exit function
         }
     

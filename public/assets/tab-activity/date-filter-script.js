@@ -36,9 +36,7 @@ $(document).ready(function () {
 
         // Check if dateFrom is greater than dateTo
         if (dateFrom > dateTo) {
-
-            alert("End date cannot be earlier than start date.");
-
+            Swal.fire('End date error!', 'End date cannot be earlier than start date.', 'error');
             $("#endDate").val("");
         }
     });
@@ -56,13 +54,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
         if (startDate === '' && endDate === '' && engineerName === '') {
-            alert('Please provide Start Date, End Date, or Engineer Name');
+            Swal.fire({ text: "Please provide Start Date, End Date, or Engineer Name", icon: "warning"});
             return; // Stop further execution
         } else if (startDate !== '' && endDate === '') {
-            alert('Please provide End Date');
+            Swal.fire({ text: "Please provide End Date", icon: "warning"});
             return; // Stop further execution
         } else if (startDate === '' && endDate !== '') {
-            alert('Please provide Start Date');
+            Swal.fire({ text: "Please provide Start Date", icon: "warning"});
             return; // Stop further execution
         }
 
@@ -84,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // Check if the difference is greater than 365 days (1 year)
         if (daysDifference >32) {
             // Show alert if the difference is greater than 1 year
-            alert('Please select a date range within one month.');
+            Swal.fire('Date Range Error!', 'Please select a date range within one month.', 'error');
         } else {
             // Proceed with AJAX request if the difference is within 1 year
             // Show loading animation

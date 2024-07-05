@@ -427,10 +427,8 @@ $(document).ready(function () {
             const file = Math.round((fsize / 1024));
             // The size of the file.
             if (file >= 10000) {
-                alert(
-  "File too Big, please select a file less than 10mb");
-            } 
-             else {
+            Swal.fire({ text: "File too Big, please select a file less than 10mb", icon: "warning"});
+            }else {
                 document.getElementById('size').innerHTML = 
                   '<b>'+'Size: ' + file + '</b> KB';
             }

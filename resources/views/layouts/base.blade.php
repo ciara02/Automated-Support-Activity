@@ -21,6 +21,9 @@
 
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
 
+    <!-- Sweet Alert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 </head>
 
 <body>

@@ -764,7 +764,8 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   var activityInput = document.getElementById('activityinput');
   if (activityInput && activityInput.offsetParent !== null && activityInput.value.trim() === '') {
       // If the field is visible and empty, show an error message
-      alert('Please specify the activity details.');
+      Swal.fire({ text: "Please specify the activity details.", icon: "warning"});
+      
       // Add indicator
       addIndicator(activityInput);
       // Scroll to the location of the indicator error
@@ -776,7 +777,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     var activitybodyInput = document.getElementById('activitybodyInput');
     if (activitybodyInput && activitybodyInput.offsetParent !== null && activitybodyInput.value.trim() === '') {
         // If the field is visible and empty, show an error message
-        alert('Please specify the activity details.');
+        Swal.fire({ text: "Please specify the activity details.", icon: "warning"});
         // Add indicator
         addIndicator(activitybodyInput);
         // Scroll to the location of the indicator error
@@ -787,7 +788,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   // Check if Product Engineers Only field is filled out
   var prodEngineersSelect = document.getElementById('prod_engineers');
   if (prodEngineersSelect  && prodEngineersSelect.offsetParent !== null && prodEngineersSelect.value.length === 0) {
-    alert('Please select at least one product engineer.');
+    Swal.fire({ text: "Please select at least one product engineer.", icon: "warning"});
     addIndicator(prodEngineersSelect);
     // Scroll to the location of the indicator error
     scrollToElement(prodEngineersSelect);
@@ -797,7 +798,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
    // Check if Engineers Only field is filled out
    var EngineersSelect = document.getElementById('engineer');
    if (EngineersSelect  && EngineersSelect.offsetParent !== null && EngineersSelect.value.length === 0) {
-     alert('Please Specify Engineer Involve.');
+     Swal.fire({ text: "Please Specify Engineer Involve.", icon: "warning"});
      addIndicator(EngineersSelect);
      // Scroll to the location of the indicator error
      scrollToElement(EngineersSelect);
@@ -807,7 +808,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   // Check if Copy to field is filled out
   var sendCopyToSelect = document.getElementById('send_copy_to');
   if (sendCopyToSelect && sendCopyToSelect.offsetParent !== null && sendCopyToSelect.value.length === 0) {
-      alert('Please notify the Manager, Supervisor, and / or Secondary Engineer for the PL. Kindly fill up Copy To field.');
+      Swal.fire({ text: "Please notify the Manager, Supervisor, and / or Secondary Engineer for the PL. Kindly fill up Copy To field.", icon: "warning"});
       // Add indicator
       addIndicator(sendCopyToSelect);
       // Scroll to the location of the indicator error
@@ -818,7 +819,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   // Check if Resellers field is filled out
   var resellersInput = document.getElementById('resellers');
   if (resellersInput && resellersInput.offsetParent !== null && resellersInput.value.trim() === '') {
-      alert('Please Specify the reseller.');
+      Swal.fire({ text: "Please Specify the reseller.", icon: "warning"});
       // Add indicator
       addIndicator(resellersInput);
       // Scroll to the location of the indicator error
@@ -829,7 +830,13 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   // Check if Resellers Contact # field is filled out
   var resellersContactInput = document.getElementById('resellersContact');
   if (resellersContactInput && resellersContactInput.offsetParent !== null && resellersContactInput.value.trim() === '') {
-      alert('Please Specify the person to talk in ' + $('#resellers').val());
+      // alert('Please Specify the person to talk in ' + $('#resellers').val());
+
+      Swal.fire({
+        text: 'Please Specify the person to talk in ' + $('#resellers').val(),
+        icon: 'warning'
+      });
+
       // Add indicator
       addIndicator(resellersContactInput);
       // Scroll to the location of the indicator error
@@ -840,7 +847,13 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   // Check if Resellers Email field is filled out
   var resellersEmailInput = document.getElementById('resellersEmail');
   if (resellersEmailInput && resellersEmailInput.offsetParent !== null && resellersEmailInput.value.trim() === '') {
-      alert('Please Specify contact details of ' + $('#resellersContact').val());
+      
+    Swal.fire({
+      text: 'Please Specify contact details of ' + $('#resellersContact').val(),
+      icon: 'warning'
+    });
+    
+
       // Add indicator
       addIndicator(resellersEmailInput);
       // Scroll to the location of the indicator error
@@ -851,7 +864,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   if (reportVal !== '1'){
   var programdropdown = document.getElementById('Program_Create');
   if (programdropdown  && programdropdown.offsetParent !== null && programdropdown.value.length === 0) {
-    alert('Please specify a program the activity is related to. Click NONE if it is not related to anything.');
+    Swal.fire({ text: "Please specify a program the activity is related to. Click NONE if it is not related to anything.", icon: "warning"});
     addIndicator(programdropdown);
     // Scroll to the location of the indicator error
     scrollToElement(programdropdown);
@@ -862,7 +875,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
  if (reportVal === '6'){
   var activityTypeDropdown = document.getElementById('Activity_Type_Create');
   if (activityTypeDropdown  && activityTypeDropdown.offsetParent !== null && activityTypeDropdown.value.length === 0) {
-    alert('Please specify the activity type.');
+    Swal.fire({ text: "Please specify the activity type.", icon: "warning"});
     addIndicator(activityTypeDropdown);
     // Scroll to the location of the indicator error
     scrollToElement(activityTypeDropdown);
@@ -878,28 +891,28 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
 
    if (activityTypeDropdownValue === 'POC (Proof of Concept)') {
     if (prodModelInput  && prodModelInput.offsetParent !== null && prodModelInput.value.trim() === '') {
-      alert('Please specify the product model.');
+      Swal.fire({ text: "Please specify the product model.", icon: "warning"});
       addIndicator(prodModelInput);
       // Scroll to the location of the indicator error
       scrollToElement(prodModelInput);
       return;
     }
     if (assetCodeInput  && assetCodeInput.offsetParent !== null && assetCodeInput.value.trim() === '') {
-      alert('Please specify the asset code.');
+      Swal.fire({ text: "Please specify the asset code.", icon: "warning"});
       addIndicator(assetCodeInput);
       // Scroll to the location of the indicator error
       scrollToElement(assetCodeInput);
       return;
     }
     if (dateStart  && dateStart.offsetParent !== null && dateStart.value.trim() === '') {
-      alert('Please specify the start date.');
+      Swal.fire({ text: "Please specify the start date.", icon: "warning"});
       addIndicator(dateStart);
       // Scroll to the location of the indicator error
       scrollToElement(dateStart);
       return;
     }
     if (dateEnd  && dateEnd.offsetParent !== null && dateEnd.value.trim() === '') {
-      alert('Please specify the end date.');
+      Swal.fire({ text: "Please specify the end date.", icon: "warning"});
       addIndicator(dateEnd);
       // Scroll to the location of the indicator error
       scrollToElement(dateEnd);
@@ -913,14 +926,14 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     var skillActType = document.getElementById('Activity_Type_Create');
 
     if (skillActType  && skillActType.offsetParent !== null && skillActType.value.length === 0) {
-      alert('Please Activity type cannot be blank.');
+      Swal.fire({ text: "Please Activity type cannot be blank.", icon: "warning"});
       addIndicator(skillActType);
       // Scroll to the location of the indicator error
       scrollToElement(skillActType);
       return;
     }
     if (prodLineValue  && prodLineValue.offsetParent !== null && prodLineValue.value.length === 0) {
-      alert('Please specify the product line involve.');
+      Swal.fire({ text: "Please specify the product line involve.", icon: "warning"});
       addIndicator(prodLineValue);
       // Scroll to the location of the indicator error
       scrollToElement(prodLineValue);
@@ -943,19 +956,19 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
 
            // Check for required fields
            if (examCodeInput && examCodeInput.offsetParent !== null && examCodeInput.value.trim() === '') {
-            alert('Please Specify the Exam Code and Name.');
+            Swal.fire({ text: "Please Specify the Exam Code and Name.", icon: "warning"});
             addIndicator(examCodeInput);
             scrollToElement(examCodeInput);
             return;
         }
         if (takeStatusDropdownInput && takeStatusDropdownInput.offsetParent !== null && takeStatusDropdownInput.value.length === 0) {
-            alert('How many times did you take the exam? Be honest.');
+            Swal.fire({ text: "How many times did you take the exam? Be honest.", icon: "warning"});
             addIndicator(takeStatusDropdownInput);
             scrollToElement(takeStatusDropdownInput);
             return;
         }
         if (scoreDropdownInput && scoreDropdownInput.offsetParent !== null && scoreDropdownInput.value.length === 0) {
-            alert('Is it Failed or Passed. Please specify.');
+            Swal.fire({ text: "Is it Failed or Passed. Please specify.", icon: "warning"});
             addIndicator(scoreDropdownInput);
             scrollToElement(scoreDropdownInput);
             return;
@@ -968,7 +981,9 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
                 (takeStatusValue && takeStatusValue.offsetParent !== null && takeStatusValue !== '1') ||
                 (scoreDropdownValue && scoreDropdownValue.offsetParent !== null && scoreDropdownValue === "Failed")
             ) {
-                alert('No Incentive for a Failed Exam or Exam with NO title or Exam that is taken more than once');
+   
+                Swal.fire({ text: "No Incentive for a Failed Exam or Exam with NO title or Exam that is taken more than once", icon: "warning"});
+                
                 addIndicator(incentiveDetailsDropdown);
                 scrollToElement(incentiveDetailsDropdown);
 
@@ -1004,7 +1019,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     else if (activityTypeDropdownValue === 'Technology or Product Skills Devt') {//for Technology or Product Skills Devt
       var techprodLearnedInput = document.getElementById('techprodLearned');
       if (techprodLearnedInput  && techprodLearnedInput.offsetParent !== null && techprodLearnedInput.value.trim() === '') {
-        alert('Please specify the Technology or Product learned.');
+        Swal.fire({ text: "Please specify the Technology or Product learned.", icon: "warning"});
         addIndicator(techprodLearnedInput);
         // Scroll to the location of the indicator error
         scrollToElement(techprodLearnedInput);
@@ -1018,28 +1033,28 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
       var chkAttendess = document.querySelectorAll('input.chkAttendess:checked');
       if (chkAttendess.length === 0) {
         var firstCheckbox = document.querySelector('input.chkAttendess');
-        alert('Please select at least one attendee.');
+        Swal.fire({ text: "Please select at least one attendee.", icon: "warning"});
         addIndicator(firstCheckbox);
         scrollToElement(firstCheckbox);
         return; // Prevent form submission
       }
 
       if (trainingNameInput  && trainingNameInput.offsetParent !== null && trainingNameInput.value.trim() === '') {
-        alert('Please specify Training Name.');
+        Swal.fire({ text: "Please specify Training Name.", icon: "warning"});
         addIndicator(trainingNameInput);
         // Scroll to the location of the indicator error
         scrollToElement(trainingNameInput);
         return;
       }
       else if (locationInput  && locationInput.offsetParent !== null && locationInput.value.trim() === '') {
-        alert('Please Specify the Training Venue.');
+        Swal.fire({ text: "Please Specify the Training Venue.", icon: "warning"});
         addIndicator(locationInput);
         // Scroll to the location of the indicator error
         scrollToElement(locationInput);
         return;
       }
       else if (speakerInput  && speakerInput.offsetParent !== null && speakerInput.value.trim() === '') {
-        alert('Please specify the speakers.');
+        Swal.fire({ text: "Please specify the speakers.", icon: "warning"});
         addIndicator(speakerInput);
         // Scroll to the location of the indicator error
         scrollToElement(speakerInput);
@@ -1056,14 +1071,14 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
       var  recChekcbox = document.querySelectorAll('input.recipientsChk:checked');
       if (recChekcbox.length === 0) {
         var firstrecCheckbox = document.querySelector('input.recipientsChk');
-        alert('Please indicate the recipients.');
+        Swal.fire({ text: "Please indicate the recipients.", icon: "warning"});
         addIndicator(firstrecCheckbox);
         scrollToElement(firstrecCheckbox);
         return; // Prevent form submission
       }
     } 
     if (digiknowFlyersattValid && digiknowFlyersattValid.offsetParent !== null && digiknowFlyersattValid.value.trim() === '') {
-      alert('Please attach the DIGIKnow Flyer.');
+      Swal.fire({ text: "Please attach the DIGIKnow Flyer.", icon: "warning"});
       addIndicator(digiknowFlyersattValid);
       // Scroll to the location of the indicator error
       scrollToElement(digiknowFlyersattValid);
@@ -1075,14 +1090,14 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     var CompliancePercentageInput = document.getElementById('modal_CompliancePercentage');
 
     if (MSIProjNameInput  && MSIProjNameInput.offsetParent !== null && MSIProjNameInput.value.trim() === '') {
-      alert('Please specify Training Name.');
+      Swal.fire({ text: "Please specify Training Name.", icon: "warning"});
       addIndicator(MSIProjNameInput);
       // Scroll to the location of the indicator error
       scrollToElement(MSIProjNameInput);
       return;
     }
     if (CompliancePercentageInput  && CompliancePercentageInput.offsetParent !== null && CompliancePercentageInput.value.trim() === '') {
-      alert('Please specify Training Name.');
+      Swal.fire({ text: "Please specify Training Name.", icon: "warning"});
       addIndicator(CompliancePercentageInput);
       // Scroll to the location of the indicator error
       scrollToElement(CompliancePercentageInput);
@@ -1101,7 +1116,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
 
   if (activityTypeDropdownValue === "Perfect Attendance under Merit") {
     if (perfectAtt  && perfectAtt.offsetParent !== null && perfectAtt.value.trim() === '') {
-      alert('Please specify the PA month and year.');
+      Swal.fire({ text: "Please specify the PA month and year.", icon: "warning"});
       addIndicator(perfectAtt);
       // Scroll to the location of the indicator error
       scrollToElement(perfectAtt);
@@ -1109,7 +1124,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     }  
   }else if (activityTypeDropdownValue === "Memo from HR under Demerit") {
     if (memoIssuedInput  && memoIssuedInput.offsetParent !== null && memoIssuedInput.value.trim() === '') {
-      alert('Please specify the MEMO effectivity month and year.');
+      Swal.fire({ text: "Please specify the MEMO effectivity month and year.", icon: "warning"});
       addIndicator(memoIssuedInput);
       // Scroll to the location of the indicator error
       scrollToElement(memoIssuedInput);
@@ -1118,14 +1133,14 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
 
   }else if (activityTypeDropdownValue === "Feedback On Engineer") {
     if (engrFeedbackInput  && engrFeedbackInput.offsetParent !== null && engrFeedbackInput.value.trim() === '') {
-      alert('Please specify the feedback on Engineer.');
+      Swal.fire({ text: "Please specify the feedback on Engineer.", icon: "warning"});
       addIndicator(engrFeedbackInput);
       // Scroll to the location of the indicator error
       scrollToElement(engrFeedbackInput);
       return;
     } 
     else if (other_ratingInput  && other_ratingInput.offsetParent !== null && other_ratingInput.value.trim() === '') {
-      alert('Please specify Training Name.');
+      Swal.fire({ text: "Please specify Training Name.", icon: "warning"});
       addIndicator(other_ratingInput);
       // Scroll to the location of the indicator error
       scrollToElement(other_ratingInput);
@@ -1133,19 +1148,19 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     }
   }else if (activityTypeDropdownValue === "Train To Retain (T2R)") {
     if (topicNameInput  && topicNameInput.offsetParent !== null && topicNameInput.value.trim() === '') {
-      alert('Please specify the topic..');
+      Swal.fire({ text: "Please specify the topic.", icon: "warning"});
       addIndicator(topicNameInput);
       // Scroll to the location of the indicator error
       scrollToElement(topicNameInput);
       return;
     }else if (dateStartInput  && dateStartInput.offsetParent !== null && dateStartInput.value.trim() === '') {
-      alert('Please specify the start date.');
+      Swal.fire({ text: "Please specify the start date.", icon: "warning"});
       addIndicator(dateStartInput);
       // Scroll to the location of the indicator error
       scrollToElement(dateStartInput);
       return;
     }else if (dateEndInput  && dateEndInput.offsetParent !== null && dateEndInput.value.trim() === '') {
-      alert('Please specify the end date.');
+      Swal.fire({ text: "Please specify the end date.", icon: "warning"});
       addIndicator(dateEndInput);
       // Scroll to the location of the indicator error
       scrollToElement(dateEndInput);
@@ -1154,7 +1169,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   } 
   var othersActType = document.getElementById('Activity_Type_Create');
   if (othersActType  && othersActType.offsetParent !== null && othersActType.value.length === 0) {   
-    alert('Please Activity type cannot be blank.');
+    Swal.fire({ text: "Please Activity type cannot be blank.", icon: "warning"});
     addIndicator(othersActType);
     // Scroll to the location of the indicator error
     scrollToElement(othersActType);
@@ -1163,7 +1178,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   else  if (statusDropdownValue === '1' || reportVal === '7' && statusDropdownValue === '4') {
     var programdropdown2 = document.getElementById('Program_Create');
     if (programdropdown2  && programdropdown2.offsetParent !== null && programdropdown2.value.length === 0) {
-      alert('Please specify a program the activity is related to. Click NONE if it is not related to anything.');
+      Swal.fire({ text: "Please specify a program the activity is related to. Click NONE if it is not related to anything.", icon: "warning"});
       addIndicator(programdropdown2);
       // Scroll to the location of the indicator error
       scrollToElement(programdropdown2);
@@ -1292,11 +1307,11 @@ const Filevalidation = () => {
           const file = Math.round(fsize / 1024);
           // The size of the file.
           if (file >= 10000) {
-              alert("File too big, please select a file less than 10MB");
+            Swal.fire({ text: "DIGIKnow Flyer file too big, please select a file less than 10MB", icon: "warning"});
               fi.value = ""; // Clear the file input
               document.getElementById('size').innerHTML = ""; // Clear the size display
           } else if (file === 0) {
-              alert("The File you selected is empty or doesn't exist. Please select another file.");
+              Swal.fire({ text: "The File you selected is empty or doesn't exist. Please select another file.", icon: "warning"});
               fi.value = ""; // Clear the file input
               document.getElementById('size').innerHTML = ""; // Clear the size display
           } else {
@@ -1304,7 +1319,7 @@ const Filevalidation = () => {
           }
       }
   } else {
-      alert("No file selected. Please select a file.");
+      Swal.fire({ text: "No file selected. Please select a file.", icon: "warning"});
   }
 }
 
@@ -1317,15 +1332,16 @@ const DigiknowFlyerValidation = () => {
           const file = Math.round(fsize / 1024);
           // The size of the file.
           if (file >= 10000) {
-              alert("DIGIKnow Flyer file too big, please select a file less than 10MB");
+              Swal.fire({ text: "DIGIKnow Flyer file too big, please select a file less than 10MB", icon: "warning"});
               fi.value = ""; // Clear the file input
           } else if (file === 0) {
-              alert("The DIGIKnow Flyer file you selected is empty. Please select another file.");
+              Swal.fire({ text: "The DIGIKnow Flyer file you selected is empty. Please select another file.", icon: "warning"});
               fi.value = ""; // Clear the file input
           }
       }
   } else {
-      alert("No DIGIKnow Flyer file selected. Please select a file.");
+      Swal.fire({ text: "No DIGIKnow Flyer file selected. Please select a file.", icon: "warning"});
+      
   }
 }
 

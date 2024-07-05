@@ -709,7 +709,17 @@ class ActivityController extends Controller
         return response()->json($results);
     }
 
-
+    public function searchActCompletionAcceptanceReport(Request $request)
+    {
+        $startDate = $request->input('startDate');
+        $endDate = $request->input('endDate');
+        $engineerName = $request->input('engineerName');
+    
+        $results = Activity_Competion_Acceptance::searchCompletionAcceptanceReport($startDate, $endDate, $engineerName);
+    
+        return response()->json($results);
+    }
+    
     public function storeModal(Request $request)
     {
         try {

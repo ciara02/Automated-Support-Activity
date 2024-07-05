@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         },
         error: function (jqXHR, textStatus, errorThrown) {
-            alert('An error occurred.');
+            Swal.fire({ text: "An error Occurred", icon: "error"});
             console.error('AJAX error:', textStatus, errorThrown);
             console.log('Response text:', jqXHR.responseText);
             $("#loading-overlay").hide();

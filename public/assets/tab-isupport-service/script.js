@@ -382,8 +382,7 @@ $(document).ready(function () {
 
         // Check if dateFrom is greater than dateTo
         if (dateFrom > dateTo) {
-
-            alert("End date cannot be less than start date.");
+            Swal.fire({ text: "End date cannot be less than start date", icon: "warning"});
             $("#dateTo").val("");
         }
     });
@@ -398,13 +397,13 @@ document.addEventListener('DOMContentLoaded', function () {
         var engineerName = document.getElementById('engineers').value;
 
         if (startDate === '' && endDate === '' && engineerName === '') {
-            alert('Please provide Start Date, End Date, or Engineer Name');
+            Swal.fire({ text: "Please provide Start Date, End Date", icon: "warning"});
             event.preventDefault();
         } else if (startDate !== '' && endDate === '') {
-            alert('Please provide End Date');
+            Swal.fire({ text: "Please provide End Date", icon: "warning"});
             event.preventDefault();
         } else if (startDate === '' && endDate !== '') {
-            alert('Please provide Start Date');
+            Swal.fire({ text: "Please provide Start Date", icon: "warning"});
             event.preventDefault();
         }
     });
@@ -420,7 +419,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var projCodeSelect = document.getElementById('projectCode');
         if (!projCodeSelect.value) {
-            alert('Please select a Project Code.');
+            Swal.fire({ text: "Please select a Project Code.", icon: "warning"});
             scrollToElement(projCodeSelect);
             addIndicator(projCodeSelect);
             return;
@@ -428,7 +427,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var projectNameSelect = document.getElementById('projectName');
         if (!projectNameSelect.value) {
-            alert('Please fill out the Project Name field.');
+            Swal.fire({ text: "Please fill out the Project Name field.", icon: "warning"});
             scrollToElement(projectNameSelect);
             addIndicator(projectNameSelect);
             return;
@@ -436,7 +435,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var serviceCategory = document.getElementById('serviceCategory');
         if (!serviceCategory.value) {
-            alert('Please select a Service Category.');
+            Swal.fire({ text: "Please select a Service Category.", icon: "warning"});
             scrollToElement(serviceCategory);
             addIndicator(serviceCategory);
             return;
@@ -444,7 +443,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var projectManager = document.getElementById('projectManager');
         if (!projectManager.value) {
-            alert('Please select a Project Manager.');
+            Swal.fire({ text: "Please select a Project Manager.", icon: "warning"});
             scrollToElement(projectManager);
             addIndicator(projectManager);
             return;
@@ -452,7 +451,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var projectMandays = document.getElementById('projectMandays');
         if (!projectMandays.value) {
-            alert('Please fill out the Project Manday/s field.');
+            Swal.fire({ text: "Please fill out the Project Manday/s field.", icon: "warning"});
             scrollToElement(projectMandays);
             addIndicator(projectMandays);
             return;
@@ -460,7 +459,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var projectAmountGross = document.getElementById('projectAmountGross');
         if (!projectAmountGross.value) {
-            alert('Please select a Project Manager.');
+            Swal.fire({ text: "Please select a Project Manager.", icon: "warning"});
             scrollToElement(projectAmountGross);
             addIndicator(projectAmountGross);
             return;
@@ -468,7 +467,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var poNumber = document.getElementById('poNumber');
         if (!poNumber.value) {
-            alert('Please fill out the PO # field.');
+            Swal.fire({ text: "Please fill out the PO # field.", icon: "warning"});
             scrollToElement(poNumber);
             addIndicator(poNumber);
             return;
@@ -476,7 +475,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var soNumber = document.getElementById('soNumber');
         if (!soNumber.value) {
-            alert('Please fill out the SO # field.');
+            Swal.fire({ text: "Please fill out the SO # field.", icon: "warning"});
             scrollToElement(soNumber);
             addIndicator(soNumber);
             return;
@@ -609,7 +608,7 @@ $("#saveBtn").off("click").on("click", function () {
 
     
     if ($('#implementationSupportingDocument')[0].files.length > 0) {
-        alert("Please Click Import if you want to attach file");
+        Swal.fire({ text: "Please Click Import if you want to attach file.", icon: "warning"});
         return false;
     }
 
@@ -748,19 +747,19 @@ $("#saveBtn").off("click").on("click", function () {
         },
         success: function (response) {
             if (response.success) {
-                alert('Saved successfully.');
+                Swal.fire({ text: "Saved successfully!", icon: "success"});
                 $("#loading-overlay").hide();
                 location.reload();
 
             } else {
                 console.log('Server response error:', response);
-                alert('Failed to Save');
+                Swal.fire({ text: "Failed to Save", icon: "error"});
                 $("#loading-overlay").hide();
                 // location.reload();
             }
         },
         error: function (jqXHR, textStatus, errorThrown) {
-            alert('An error occurred.');
+            Swal.fire({ text: "An error Occurred", icon: "error"});
             console.error('AJAX error:', textStatus, errorThrown);
             console.log('Response text:', jqXHR.responseText);
             $("#loading-overlay").hide();
@@ -823,18 +822,18 @@ $(document).ready(function () {
                 type: 'post',
                 success: function (output) {
                     console.log('Response from server:', output);
-                    alert("Files saved successfully!");
+                    Swal.fire({ text: "File Saved successfully!", icon: "success"});
                     $("#spinner").hide();
                     $("#implementationSupportingDocument").val('');
                 },
                 error: function (xhr, status, error) {
                     console.error('Error:', error);
-                    alert("Error saving files.");
+                    Swal.fire({ text: "Error saving files.", icon: "error"});
                     $("#spinner").hide();
                 }
             });
         } else {
-            alert("Please select at least one file to upload.");
+            Swal.fire({ text: "Please select at least one file to upload", icon: "warning"});
             $("#spinner").hide();
         }
     });
