@@ -36,11 +36,16 @@ $(document).ready(function () {
         var sendSubject = $('#txtSubject').val();
         var sendMessage = $('#txtMessage').val();
 
-        console.log("Send To:", sendTo)
-        console.log("Send CC:", sendCC)
-        console.log("Send BCC:", sendBCC)
-        console.log("Send Subject:", sendSubject)
-        console.log("Send Message:", sendMessage)
+        if (sendTo.length === 0 || sendSubject.trim() === '' || sendMessage.trim() === '') {
+            var missingField = sendTo.length === 0 ? 'Send to Email Address' : sendSubject.trim() === '' ? 'Subject' : 'Message';
+            Swal.fire({
+                text: "Please provide " + missingField,
+                icon: "warning"
+            });
+            $("#loading-overlay").hide();
+            return; // Abort the process
+        }
+
 
         var report = $('#reportDropdown1').val();
         var status = $('#statusDropdown1').val();
