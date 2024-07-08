@@ -1062,27 +1062,27 @@
                 <div class="mb-3">
                     <label for="txtTo" class="form-label"><b>To:</b></label>
                     <input type="email" class="form-control" id="txtTo" name="txtTo"
-                        placeholder="Required." title="Indicate Email address separated by comma(,)." required
+                        placeholder="Enter Recepient email address" title="Indicate Email address separated by comma(,)." required
                         multiple />
                 </div>
                 <div class="mb-3">
                     <label for="txtCC" class="form-label"><b>CC:</b></label>
                     <input type="email" class="form-control" id="txtCC" name="txtCC"
-                        placeholder="Optional." title="Indicate Email address separated by comma(,)." multiple />
+                        placeholder="Optional Field" title="Indicate Email address separated by comma(,)." multiple />
                 </div>
                 <div class="mb-3">
                     <label for="txtBCC" class="form-label"><b>BCC:</b></label>
                     <input type="email" class="form-control" id="txtBCC" name="txtBCC"
-                        placeholder="Optional." />
+                        placeholder="Optional Field" />
                 </div>
                 <div class="mb-3">
                     <label for="txtSubject" class="form-label"><b>Subject:</b></label>
                     <input type="text" class="form-control" id="txtSubject" name="txtSubject"
-                        placeholder="Subject of the email." required />
+                        placeholder="Enter Subject" required />
                 </div>
                 <div class="mb-3">
                     <label for="txtMessage" class="form-label"><b>Message:</b></label>
-                    <textarea id="txtMessage" name="txtMessage" class="form-control" style="height: 200px; resize: vertical;"></textarea>
+                    <textarea id="txtMessage" name="txtMessage" class="form-control"   placeholder="Enter Message Here" style="height: 200px; resize: vertical;"></textarea>
                 </div>
             </div>
             <div class="modal-footer d-flex justify-content-center gap-2 custom-position">
