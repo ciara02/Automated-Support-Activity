@@ -1062,7 +1062,7 @@
                 <div class="mb-3">
                     <label for="txtTo" class="form-label"><b>To:</b></label>
                     <input type="email" class="form-control" id="txtTo" name="txtTo"
-                        placeholder="Enter Recepient email address" title="Indicate Email address separated by comma(,)." required
+                        placeholder="Enter Recipient email address" title="Indicate Email address separated by comma(,)." required
                         multiple />
                 </div>
                 <div class="mb-3">
