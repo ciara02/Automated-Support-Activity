@@ -18,7 +18,7 @@
         <div class="spinner"></div>
     </div>
     
-    <div class=" p-5">
+    <div class=" p-5 mb-4">
         <div class="row d-flex flex-row justify-content-center align-items-center mt-3">
 
             <p class="title">REPORTS ANALYSIS</p>

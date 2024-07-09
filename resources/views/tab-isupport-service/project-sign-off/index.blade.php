@@ -23,7 +23,7 @@
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/tab-isupport-service/projec-signoff-modal.css') }}" rel="stylesheet">
 
-    <div class="allbody">
+    <div class="p-5" style="margin-bottom: 7%;">
         <p class="title">Project Sign-off</p>
 
         <form id="searchMethod" method="get" enctype="multipart/form-data"

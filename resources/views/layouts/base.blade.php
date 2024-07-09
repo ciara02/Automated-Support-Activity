@@ -42,7 +42,7 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <ul class="navbar-nav centered-nav mb-2 mb-lg-0">
                     <div class="indicator"></div>
                     <li class="nav-item dropdown " >
                         <a class="nav-link dropdown-toggle {{'tab-activity' == request()->path() || 'tab-activity/act-completion-accept' == request()->path() ? 'active' : ''}}" href="#" role="button" data-bs-toggle="collapse" id="activity" 
@@ -108,7 +108,7 @@
                     <li class="nav-item account-btn dropdown">
                         <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false">
-                            <i class="bi bi-person-fill"></i>
+                            <i class="bi bi-person-circle"></i>
                         </a>
 
                         <ul class="dropdown-menu my-account-dropdown current-user">

@@ -1,6 +1,10 @@
 :root {
-    --base-color: #FEFEFF;
+    --base-color: #FFFFFF;
     --accent-color: #d3e4dc;
+    --active-color: #ffffff;
+    --navbar-color: #d3e4dc;
+    --navbar-top-color: #ffffff;
+    --body-color: #ffffff;
 }
 
 .error {
@@ -28,6 +32,7 @@ body {
     font-family: Verdana, sans-serif;
     overflow-x: hidden;
     font-size: 14px;
+    background-color: var(--body-color);
 }
 
 .allbody {
@@ -81,17 +86,23 @@ body {
 
 .navbar-brand {
     margin-left: 2%;
-    margin-right: 3%;
   font-size: 25px;
 }
 
 .navbar-nav {
     gap: 2rem;
+    justify-content: center;
 }
 
 .nav-link {
     position: relative;
     border-radius: 5px;
+}
+
+.centered-nav {
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
 }
 
 .indicator {
@@ -141,16 +152,17 @@ body {
 }
 
 
-.nav-link.active {
-    background-color: var(--base-color); /* Change to desired active background color */
+.nav-item .nav-link.active {
+    background-color: var(--active-color); /* Change to desired active background color */
+    /* color: rgb(255, 255, 255); */
 }
 
 .navbar-expand-sm .navbar-nav .account-btn .nav-link {
-    background-color: #A4B5BF;
-    font-size: 1rem;
+    background-color: transparent;
+    font-size: 1.8rem;
     border: none;
     padding: 0.45rem .75rem;
-    border-radius: 50%;
+    margin: 0; /* Removes any margin */
 }
 
 .nav-item .nav-link span {
@@ -158,15 +170,7 @@ body {
     vertical-align: middle;
 }
 
-/* Navigation position*/
-.navbar-expand-sm .navbar-nav .dropdown-menu {
-    position: absolute;
-    left: 0;
-    /* Adjust as needed */
-    z-index: 999;
-    /* Ensure dropdown is above other elements */
 
-}
 
 /* Current User dropdown layout*/
 .current-user {
@@ -204,14 +208,15 @@ div.dataTables_wrapper div.dataTables_length select {
 
 /* Footer styles */
 .footer {
-    position: relative;
+    position: absolute;
     min-height: 50px;
     width: 100%;
     margin-top: 2%;
 }
 
 .fixed-bottom {
-    position: fixed;
+    position:absolute;
+    height:50px;
     bottom: 0;
     left: 0;
     width: 100%;
@@ -251,6 +256,11 @@ table.table-for-print {
 
 .dataTables_wrapper tbody .highlight td {
     background-color: var(--accent-color);
+}
+
+table.dataTable,
+table.dataTable th{
+    border: 1px solid #ddd;
 }
 
 

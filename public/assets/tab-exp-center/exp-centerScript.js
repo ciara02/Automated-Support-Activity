@@ -180,6 +180,10 @@ $(document).ready(function () {
         scrollX: true,
         scrollCollapse: true,
         fixedColumns: true,
+        createdRow: function(row, data, dataIndex) {
+            // Add the highlight-hover class to each row
+            $(row).addClass('highlight-hover');
+        },
     });
 });
 
