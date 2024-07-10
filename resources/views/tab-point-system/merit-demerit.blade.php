@@ -13,7 +13,7 @@
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/tab-point-system/point_system.css') }}" rel="stylesheet">
-    <div class="pscontainer p-5">
+    <div class="pscontainer ">
 
        <div id="alerts-container">
         @if (session()->has('status'))
@@ -22,7 +22,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         @endif
-    </div>
+       </div>
 
         <p class="title">Merit / Demerit View - All</p>
         <div class="row d-flex flex-row justify-content-center align-items-center">
@@ -52,50 +52,52 @@
 
             </div>
         </div>
-
-        <div class="merit-demerit-table-btn">
-            <a id="printButton" class="btn btn-success custom-button" href="#" role="button" target="_blank"><i class="bi bi-printer"></i>Print</a>
-            <a class="btn btn-success custom-button" href="{{ route('tab-point-system.create-merit-demerit') }}"
-                role="button"><i class="bi bi-plus"></i>New
-                Merit/Demerit Form</a>
-
+        <div class="p-5">
+            <div class="merit-demerit-table-btn">
+                <a id="printButton" class="btn btn-success custom-button" href="#" role="button" target="_blank"><i class="bi bi-printer"></i>Print</a>
+                <a class="btn btn-success custom-button" href="{{ route('tab-point-system.create-merit-demerit') }}"
+                    role="button"><i class="bi bi-plus"></i>New
+                    Merit/Demerit Form</a>
+    
+            </div>
+    
+            <div class="table-responsive">
+                <table id="meritdemeritTable" class="cell-border table table-striped " style="width:100%; overflow-x: auto;">
+                    <thead>
+                        <tr>
+                            <th style="width:10%">Engineer</th>
+                            <th style="width:10%">Date</th>
+                            <th style="width:10%">Status</th>
+                            <th>Type</th>
+                            <th>Points</th>
+                            <th>Details</th>
+                            <th style="width:10%">Author</th>
+                            <th>Counter Explanation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (isset($records))
+                            @foreach ($records as $record)
+                                <tr class="clickable-row"
+                                    data-href="{{ route('tab-point-system.edit', ['id' => $record->id]) }}">
+                                    <td>{{ $record->engineer }}</td>
+                                    <td>{{ $record->created_date }}</td>
+                                    <td>{{ $record->status }}</td>
+                                    <td>
+                                        {{ $record->type == 1 ? 'Merit' : ($record->type == 0 ? 'Demerit' : 'Unknown Type') }}
+                                    </td>
+                                    <td>{{ $record->points }}</td>
+                                    <td>{{ $record->details }}</td>
+                                    <td>{{ $record->author }}</td>
+                                    <td>{{ $record->defense }}</td>
+                                </tr>
+                            @endforeach
+                        @endif
+                    </tbody>
+                </table>
+            </div>
         </div>
 
-        <div class="table-responsive">
-            <table id="meritdemeritTable" class="cell-border table table-striped " style="width:100%; overflow-x: auto;">
-                <thead>
-                    <tr>
-                        <th style="width:10%">Engineer</th>
-                        <th style="width:10%">Date</th>
-                        <th style="width:10%">Status</th>
-                        <th>Type</th>
-                        <th>Points</th>
-                        <th>Details</th>
-                        <th style="width:10%">Author</th>
-                        <th>Counter Explanation</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @if (isset($records))
-                        @foreach ($records as $record)
-                            <tr class="clickable-row"
-                                data-href="{{ route('tab-point-system.edit', ['id' => $record->id]) }}">
-                                <td>{{ $record->engineer }}</td>
-                                <td>{{ $record->created_date }}</td>
-                                <td>{{ $record->status }}</td>
-                                <td>
-                                    {{ $record->type == 1 ? 'Merit' : ($record->type == 0 ? 'Demerit' : 'Unknown Type') }}
-                                </td>
-                                <td>{{ $record->points }}</td>
-                                <td>{{ $record->details }}</td>
-                                <td>{{ $record->author }}</td>
-                                <td>{{ $record->defense }}</td>
-                            </tr>
-                        @endforeach
-                    @endif
-                </tbody>
-            </table>
-        </div>
     </div>
 
     <!-- Include jQuery before other scripts -->

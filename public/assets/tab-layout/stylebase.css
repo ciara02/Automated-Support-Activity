@@ -3,8 +3,6 @@
     --accent-color: #d3e4dc;
     --active-color: #ffffff;
     --navbar-color: #d3e4dc;
-    --navbar-top-color: #ffffff;
-    --body-color: #ffffff;
 }
 
 .error {
@@ -31,8 +29,8 @@
 body {
     font-family: Verdana, sans-serif;
     overflow-x: hidden;
+    min-height: 100vh;
     font-size: 14px;
-    background-color: var(--body-color);
 }
 
 .allbody {
@@ -52,9 +50,10 @@ body {
 }
 
 .title {
-    margin-top: 1.5rem;
+    margin-top: 2rem;
     text-align: center;
     font-weight: bold;
+    font-size: 14px;
 }
 
 /* BTN */
@@ -78,7 +77,8 @@ body {
 /* NAV */
 /* Navigation Bar width*/
 .navbar {
-    background-color: var(--accent-color);
+    background-color: var(--navbar-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     width: 100%;
     position: relative;
     /* Ensure indicator positioning relative to navbar */
@@ -86,24 +86,22 @@ body {
 
 .navbar-brand {
     margin-left: 2%;
-  font-size: 25px;
+    margin-right: 3%;
+    font-size: 27px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
-.navbar-nav {
-    gap: 2rem;
-    justify-content: center;
-}
 
 .nav-link {
     position: relative;
     border-radius: 5px;
 }
 
-.centered-nav {
+/* .centered-nav {
     margin: 0 auto;
     display: flex;
     justify-content: center;
-}
+} */
 
 .indicator {
     position: absolute;
@@ -140,26 +138,27 @@ body {
     width: 0;
     background-color: transparent;
     position: absolute;
-    bottom: -5px;
+    bottom: 1px;
     left: 50%;
     transform: translateX(-50%);
     transition: width 0.3s ease;
 }
 
 .nav-item .dropdown-toggle:hover::after {
-    width: calc(100% - 20px);
+    width: calc(0% - 0px);
     /* Adjust as needed */
 }
 
 
 .nav-item .nav-link.active {
     background-color: var(--active-color); /* Change to desired active background color */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     /* color: rgb(255, 255, 255); */
 }
 
 .navbar-expand-sm .navbar-nav .account-btn .nav-link {
     background-color: transparent;
-    font-size: 1.8rem;
+    font-size: 1rem;
     border: none;
     padding: 0.45rem .75rem;
     margin: 0; /* Removes any margin */
@@ -202,21 +201,19 @@ div.dataTables_wrapper div.dataTables_length select {
 
 
 .dataTables_scrollBody {
-    max-height: calc(100vh - 200px); /* Adjust this value based on your header/footer height */
+    max-height: calc(200vh - 200px); /* Adjust this value based on your header/footer height */
     overflow-y: auto;
 }
 
 /* Footer styles */
 .footer {
-    position: absolute;
-    min-height: 50px;
+    position: relative;
+    min-height: 5vh;
     width: 100%;
-    margin-top: 2%;
 }
 
 .fixed-bottom {
     position:absolute;
-    height:50px;
     bottom: 0;
     left: 0;
     width: 100%;
@@ -346,4 +343,28 @@ table.dataTable th{
 .highlight-hover:hover td:hover{
     text-decoration: underline;
     cursor: pointer;
+}
+
+.input-with-icon {
+    position: relative;
+    display: inline-block;
+}
+
+.input-with-icon input {
+    padding-right: 2rem; /* Adjust padding to make space for the icon */
+}
+
+.input-with-icon .bi-filter {
+    position: absolute;
+    right: 10px;
+    top: 45%;
+    color: #387d98;
+    transform: translateY(-50%);
+    font-size: 14px;
+    pointer-events: none; /* Ensure the icon doesn't interfere with clicking */
+}
+
+.input-with-icon input:hover + .bi-filter
+        {
+        color: #ffffff; /* Change icon color on hover */
 }

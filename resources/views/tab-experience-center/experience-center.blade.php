@@ -26,7 +26,7 @@
     <link href="{{ asset('assets/Modal/modal.css') }}" rel="stylesheet">
 
 
-    <div class="exp-container p-5">
+   
 
         
         <div id="loading-overlay" style="display:none;">
@@ -42,7 +42,7 @@
 
         
         <p class="title ">EXPERIENCE CENTER </p>
-
+    <div class="exp-container p-5">
         <div class="exp-center-table-btn">
             <div class="table-responsive">
                 <table id="expCenterTable" class="cell-border table table-striped "style="max-width: 100px;">

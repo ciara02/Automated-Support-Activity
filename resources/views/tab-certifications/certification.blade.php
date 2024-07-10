@@ -31,9 +31,9 @@
     <div id="loading-overlay" style="display:none;">
         <div class="spinner"></div>
     </div>
+    <p class="title ">CERTIFICATIONS</p>
+   
 
-    <div class="allbody">
-        <p class="title ">CERTIFICATIONS</p>
         <div class="row d-flex flex-row justify-content-center align-items-center">
             <div class="row d-flex flex-row justify-content-center align-items-center">
                 <div class="col-2 d-flex align-items-center ">
@@ -52,7 +52,7 @@
             {{-- <a class="btn btn-success btn-print"  href="{{ route('tab-certifications.print') }}" role="button" target="_blank">Print</a> --}}
             {{-- <a class="btn btn-success btn-print" href="#" role="button" target="_blank">Print</a> --}}
         </div>
-
+        <div class="p-5">
         <table id="certificationTable" class="cell-border table table-striped custom-table">
             <thead>
                 <tr>

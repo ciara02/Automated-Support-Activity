@@ -23,8 +23,9 @@
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/tab-isupport-service/projec-signoff-modal.css') }}" rel="stylesheet">
 
-    <div class="p-5" style="margin-bottom: 7%;">
-        <p class="title">Project Sign-off</p>
+    <p class="title">PROJECT SIGN-OFF</p>
+    <div class="p-5" style="margin-bottom: 19%;">
+       
 
         <form id="searchMethod" method="get" enctype="multipart/form-data"
             action="{{ route('tab-isupport-service.project-sign-off.search') }}">
@@ -47,7 +48,10 @@
                 </div> 
         
                 <div class="col-1 p-2">
-                    <input type="submit" value="Filter" name="search" id="filter_button" class="btn btn-outline-primary" />
+                    <div class="input-with-icon">
+                        <input type="submit" value="Filter" name="search" id="filter_button"  class="btn btn-outline-primary" />
+                         <i class="bi bi-filter"></i>
+                    </div>
                 </div>
             </div>
         </form>

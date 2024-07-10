@@ -26,7 +26,8 @@
 
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
-    <div class="allbody">
+    <p class="title">ACTIVITY REPORTS</p> 
+   
         <div class="mx-auto mt-3" style="width:90%">
             @if (session()->has('success'))
                 <div class="alert alert-success alert-dismissible">
@@ -52,7 +53,7 @@
 
         <div class="row d-flex flex-row justify-content-center align-items-center">
 
-            <p class="title">ACTIVITY REPORTS</p>
+           
 
             <div class="col-2 d-flex p-2 align-items-center">
                 <label class="pe-2"><b>From</b></label>
@@ -69,7 +70,10 @@
             </div>
 
             <div class="col-1 p-2" id="filterContainer">
-                <input type="submit" value="Filter" name="search" class="btn btn-outline-primary" />
+                <div class="input-with-icon">
+                    <input type="submit" value="Filter" name="search" class="btn btn-outline-primary" />
+                     <i class="bi bi-filter"></i>
+                </div>
 
                 <div id="loading" style="display: none;">
                     <div class="spinner-border text-dark" role="status">
@@ -84,14 +88,14 @@
 
 
 
-
+    <div class="p-5">
            <!-- Button trigger modal -->
-           <div class="table-btn-container mt-4">
+           <div class="table-btn-container">
             <div id="printButtonContainer"></div> <!-- Placeholder for the print button -->
             <a class="btn btn-success new-activity" href="{{ route('tab-activity.create') }}" role="button"><i
                     class="bi bi-plus-lg"></i> New Activity</a>
           
-        </div>
+              </div>
 
         <table id="datatable1" class="cell-border table table-striped " style="width:100%; overflow-x: auto;">
             <thead>

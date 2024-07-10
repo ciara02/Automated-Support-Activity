@@ -1,6 +1,7 @@
 $(document).ready(function () {
     $('#datatable1').DataTable({
         scrollX: true,
+        dom: 'frtip',
         order: [
             [0, 'ASC']
         ],
