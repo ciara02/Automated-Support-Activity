@@ -195,3 +195,17 @@ $(document).ready(function () {
     });
 });
 
+// Clear Forward fields
+function clearModalFields() {
+    $('#txtTo').val('');
+    $('#txtCC').val('');
+    $('#txtBCC').val('');
+    $('#txtSubject').val('');
+    $('#txtMessage').val('');
+}
+
+// Clear the modal fields when the modal is hidden
+$('#forwardmodal').on('hidden.bs.modal', function () {
+    clearModalFields();
+});
+
