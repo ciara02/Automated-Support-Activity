@@ -85,9 +85,9 @@
                         <a class="nav-link {{'tab-report/index' == request()->path() ? 'active' : ''}}" id="report" href="{{ route('tab-report.index') }}"><i class="bi bi-bar-chart-line h4"></i><b> Reports</b></a>
                     </li>
 
-                    {{-- <li class="nav-item ">
+                    <li class="nav-item ">
                         <a class="nav-link {{'tab-manday/index' == request()->path() ? 'active' : ''}}" id="manday" href="{{ route('tab-manday.index') }}"><i class="bi bi-clock-history h4"></i><b> Manday</b></a>
-                    </li> --}}
+                    </li>
 
                     <li class="nav-item ">
                         <a class="nav-link {{'tab-certifications/certifications' == request()->path() ? 'active' : ''}}" id="certification"

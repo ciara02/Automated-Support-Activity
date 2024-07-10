@@ -16,17 +16,10 @@
     <form id="searchMethod" method="get" enctype="multipart/form-data" action="{{ route('search.get') }}" style="margin-top: 20px; ">
 
         <div class="row d-flex flex-row justify-content-center align-items-center">
-            <div class="col-2 d-flex p-2 align-items-center">
-                <label class="pe-2" style="width: 180px;"><b>Project Id</b></label>
-                <input type="text" class="form-control" id="proj_id" name="proj_id[]" value="{{ isset($projectId) ? $projectId : '' }}">
-            </div>
-    
+   
             <div class="col-3 d-flex p-2 align-items-center">     
                 <label class="pe-2"><b>Engineer</b></label>
                 <select class="form-control flex-grow-1" id="engineername" name="engineers[]" style="min-width: 0;">
-                    @isset($engName)
-                    <option value="{{ $engName }}">{{ $engName }}</option>
-                    @endisset
                 </select>
             </div>
     
@@ -43,49 +36,30 @@
 
                 <thead>
                     <tr>
-                        <th>Project Id</th>
-                        <th>Project Name</th>
-                        <th>Time Reported</th>
-                        <th>Time Exited</th>
+                        <th>Project Name</th> 
                         <th>Engineer Name</th>
+                        <th>Time Exited</th>
+                        <th>Time Reported</th>
                         <th>Manday</th>
                     </tr>
                 </thead>
+                
                 <tbody>
 
-                    @if (isset($getTotalManday))
-                        @foreach ($getTotalManday as $totalManday)
+                    @if (isset($GetEngineerManday))
+                        @foreach ($GetEngineerManday as $totalManday)
                             <tr>
-                                <td>{{ $totalManday->ar_project }}</td>
-                                <td>{{ optional($totalManday->projectname)->proj_name }}</td>
-                                <td>{{ optional($totalManday->MandaytimeFrom)->key_time }}</td>
-                                <td>{{ optional($totalManday->MandaytimeTo)->key_time }}</td>
-                                <td>{{ optional($totalManday->MandayEngr)->engr_name }}</td>
-                                <td>{{ htmlspecialchars($totalManday->durationInDays) }}</td>
+                                <td>{{ $totalManday->proj_name  ?? 'No Project Name' }}</td>
+                                <td>{{$totalManday->engr_names }}</td>
+                                <td>{{ $totalManday->exited_key_time }}</td>
+                                <td>{{ $totalManday->reported_key_time }}</td>
+                                <td>{{number_format($totalManday->manday , 3)}}</td>
                             </tr>
                         @endforeach
                     @endif
                 </tbody>
             </table>
         </div>
-
-        @if (isset($getTotalManday))
-            @foreach ($getTotalManday->engineerMandays as $engineerName => $mandays)
-                <tr>
-                    <td colspan="5">{{ $engineerName }} Total Mandays:</td>
-                    <td>{{ $mandays }}</td>
-                </tr>
-                <tr>
-                    <td colspan="6"><br></td>
-                </tr>
-            @endforeach
-
-            <tr>
-                <td colspan="5">Total Mandays (All Engineers):</td>
-                <td>{{ $getTotalManday->totalMandaysAll }}</td>
-            </tr>
-        @endif
-
     </div>
 
     <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="

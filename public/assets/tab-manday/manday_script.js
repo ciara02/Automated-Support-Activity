@@ -15,6 +15,7 @@ $(document).ready(function () {
         $(this).parent('tr').addClass("highlight");
     });
 
+// Engineer Name
 $(document).ready(function () {
     $('#engineername').select2({
         width: '100%',
@@ -48,7 +49,7 @@ $(document).ready(function () {
 
 //Get Project Name
 $(document).ready(function () {
-    $('#projname').select2({
+    $('#projectname').select2({
         width: '100%',
         multiple: true,
         tags: true,
@@ -74,6 +75,4 @@ $(document).ready(function () {
         }
     });
 });
-
-
 
