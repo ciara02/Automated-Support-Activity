@@ -20,8 +20,8 @@ use Carbon\Carbon;
     <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/Modal/modal.css') }}" rel="stylesheet">
 
-
-    <div class="allbody">
+    <p class="title">ACTIVITY COMPLETION ACCEPTANCE</p>
+    <div class="p-5">
 
         <div id="loading-overlay" style="display:none;">
             <div class="spinner"></div>
@@ -29,7 +29,7 @@ use Carbon\Carbon;
 
         <div class="row d-flex flex-row justify-content-center align-items-center">
 
-            <p class="title">ACTIVITY COMPLETION ACCEPTANCE</p>
+          
 
             <div class="col-2 d-flex p-2 align-items-center">
                 <label class="pe-2"><b>From</b></label>
@@ -47,7 +47,11 @@ use Carbon\Carbon;
 
 
             <div class="col-1 p-2 d-flex" style="gap:10px">
-                <input type="submit" value="Filter" name="search" id="filter_button" class="btn btn-outline-primary" />
+                <div class="input-with-icon">
+                    <input type="submit" value="Filter" name="search" id="filter_button" class="btn btn-outline-primary" />
+                     <i class="bi bi-filter"></i>
+                </div>
+              
 
                 
                 <div id="loading2" style="display: none;">
@@ -62,7 +66,7 @@ use Carbon\Carbon;
 
    
 
-    <div class="row d-flex flex-row justify-content-center align-items-center mt-2 ps-3 pe-3">
+     <div class="row d-flex flex-row justify-content-center align-items-center mt-5 ps-3 pe-3">
         <div class="table-responsive">
             <table id="activity-accept-table" class="cell-border table table-striped" style="width:100%">
 

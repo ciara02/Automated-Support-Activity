@@ -17,11 +17,11 @@
     <div id="loading-overlay" style="display:none;">
         <div class="spinner"></div>
     </div>
-    
-    <div class=" p-5">
+    <p class="title">REPORTS ANALYSIS</p>
+    <div class=" p-5" style="margin-bottom: 16%;">
         <div class="row d-flex flex-row justify-content-center align-items-center mt-3">
 
-            <p class="title">REPORTS ANALYSIS</p>
+
 
             <div class="col-2 d-flex p-2 align-items-center">
                 <label class="pe-2"><b>From</b></label>
@@ -55,7 +55,11 @@
             </div>            
     
             <div class="col-1 p-2" id="filterContainer">
-                <button id="filterButton" class="btn btn-outline-primary">Filter</button>
+                <div class="input-with-icon">
+                    <input type="submit" value="Filter" name="search" id="filterButton"  class="btn btn-outline-primary" />
+                     <i class="bi bi-filter"></i>
+                </div>
+                {{-- <button id="filterButton" class="btn btn-outline-primary">Filter <i class="bi bi-filter"></i></button> --}}
     
                 <div id="loading" style="display: none;">
                     <div class="spinner-border text-dark" role="status">

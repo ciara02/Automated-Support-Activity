@@ -1169,7 +1169,7 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('Act_summary_report').style.display = '';
             attachmentSection.style.display = '';
 
-            $('#editbutton').click(function () {
+            $('#editbutton, #cloneButton').click(function () {
                 //Enable the report name and report status dropdown
                       $('#time_expected1').prop('disabled', true);
                       $('#time_reported1').prop('disabled', true);
@@ -1180,7 +1180,7 @@ document.addEventListener('DOMContentLoaded', function () {
                $('#time_exited1').prop('disabled', true);
         }
         else{
-            $('#editbutton').click(function () {
+            $('#editbutton, #cloneButton').click(function () {
                 //Enable the report name and report status dropdown
                       $('#time_expected1').prop('disabled', false);
                       $('#time_reported1').prop('disabled', false);
@@ -1211,7 +1211,7 @@ $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         const category = $('#report_category .report').text().replace(/\//g, '_');
         $('#Activity_Type').select2({
-            width: '60%',
+            width: '100%',
             dropdownParent: $('#exampleModal .modal-content'),
             ajax: {
                 url: `/getActivityTypes/${encodeURIComponent(category)}`,
@@ -1397,7 +1397,7 @@ $(document).ready(function () {
 
             // Initialize select2 for #Activity_Type
             $('#Activity_Type').select2({
-                width: '60%',
+                width: '100%',
                 dropdownParent: $('#exampleModal .modal-content'),
                 ajax: {
                     url: `/getActivityTypes/${encodeURIComponent(category)}`,
@@ -1417,7 +1417,7 @@ $(document).ready(function () {
 
             // Initialize select2 for #program
             $('#program').select2({
-                width: '60%',
+                width: '100%',
                 dropdownParent: $('#exampleModal .modal-content'),
                 ajax: {
                     url: `/getProgram/${encodeURIComponent(category)}`,
@@ -1507,7 +1507,7 @@ $(document).ready(function () {
         // console.log(category);
         // Ensure category is not empty
         $('#program').select2({
-            width: '60%',
+            width: '100%',
             dropdownParent: $('#exampleModal .modal-content'),
             ajax: {
                 url: `/getProgram/${encodeURIComponent(category)}`,

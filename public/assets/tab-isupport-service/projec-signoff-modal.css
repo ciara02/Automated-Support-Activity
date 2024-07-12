@@ -36,3 +36,7 @@
     padding: 5px;
     text-transform: uppercase;
 }
+
+#implementation-datatable tbody td {
+    height: 50px; /* Adjust the height value as needed */
+  }

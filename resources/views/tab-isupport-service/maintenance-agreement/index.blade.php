@@ -23,7 +23,7 @@
             <div class="spinner"></div>
         </div>
 
-        <p class="title">Maintenance Agreement</p>
+        <p class="title">MAINTENANCE AGREEMENT</p>
 
         <div class="row d-flex flex-row justify-content-center align-items-center">
             <p class="title">Select Status</p>
@@ -41,7 +41,7 @@
         <div class="table-btn-container d-flex justify-content-start gap-2">
             <div id="printButtonContainer" class="dt-buttons"></div>
             {{-- <a class="btn btn-success" href="{{ route('tab-isupport-service.maintenance-agreement.print') }}" role="button" target="_blank">Print</a> --}}
-            <a class="btn btn-primary" href="{{ route('tab-isupport-service.maintenance-agreement.create') }}" role="button">New
+            <a class="btn btn-primary" href="{{ route('tab-isupport-service.maintenance-agreement.create') }}" role="button"><i class="bi bi-plus-lg"></i> New
                 Project/Opportunity</a>
         </div>
 

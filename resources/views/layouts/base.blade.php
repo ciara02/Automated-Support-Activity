@@ -42,7 +42,7 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <ul class="navbar-nav gap-4 me-auto mb-2 mb-lg-0">
                     <div class="indicator"></div>
                     <li class="nav-item dropdown " >
                         <a class="nav-link dropdown-toggle {{'tab-activity' == request()->path() || 'tab-activity/act-completion-accept' == request()->path() ? 'active' : ''}}" href="#" role="button" data-bs-toggle="collapse" id="activity" 
@@ -105,22 +105,24 @@
                 </ul>
                 
                 <ul class="navbar-nav ml-auto">
+                  
                     <li class="nav-item account-btn dropdown">
+                      
                         <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false">
-                            <i class="bi bi-person-fill"></i>
+                            <i class="bi bi-person-circle" style="font-size: 20px; margin-right: 5px;"></i> Hi, {{ Auth::user()->name }}
                         </a>
 
                         <ul class="dropdown-menu my-account-dropdown current-user">
-                            <li><a class="dropdown-item" href="#">{{ Auth::user()->name }}</a></li>
                             <li><a class="dropdown-item" href="#">{{ Auth::user()->email }}</a></li>
 
                             <li>
                                 <hr class="dropdown-divider">
                             </li>
-                            <li><a class="dropdown-item" href="/getlogout">LOG-OUT</a></li>
+                            <li><a class="dropdown-item" href="/getlogout">LOG-OUT <i class="bi bi-box-arrow-right" style="font-size: 20px"></i></a></li>
                         </ul>
                     </li>
+                   
                 </ul>
 
             </div>

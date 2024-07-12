@@ -36,7 +36,7 @@
             <div class="spinner"></div>
         </div>
 
-        <p class="title">Implementation</p>
+        <p class="title">IMPLEMENTATION</p>
 
         <div class="row d-flex flex-row justify-content-center align-items-center">
             <p class="title">Select Status</p>
@@ -57,7 +57,7 @@
                
             <div id="printButtonContainer" class="dt-buttons"></div>
 
-            <a class="btn btn-primary" href="{{ route('tab-isupport-service.implementation.create') }}" role="button">New
+            <a class="btn btn-primary" href="{{ route('tab-isupport-service.implementation.create') }}" role="button"><i class="bi bi-plus-lg"></i> New
                 Project/Opportunity</a>
        
         </div>
