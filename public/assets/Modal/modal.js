@@ -784,7 +784,7 @@ $(document).ready(function () {
 $(document).ready(function () {
 
     $("#saveCloneButton").off("click").on("click", function () {
-
+    if (validateFormData()) {
         $("#loading-overlay").show();
 
         /// Report Details 
@@ -1141,6 +1141,7 @@ $(document).ready(function () {
 
             }
         });
+     }
     });
 });
 
@@ -1239,7 +1240,7 @@ function validateFormData() {
             // { element: $('#time_reported1'), name: 'Time Reported From Client' },
             // { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            // { element: $('#venue'), name: 'Venue' },
+            { element: $('#venue'), name: 'Venue' },
             // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
     }
@@ -1262,11 +1263,11 @@ function validateFormData() {
             { element: $('#Activity_Type'), name: 'Activity Type' },
             { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            // { element: $('#time_expected1'), name: 'Time Expected From Client' },
-            // { element: $('#time_reported1'), name: 'Time Reported From Client' },
-            // { element: $('#time_exited1'), name: 'Time Exited From Client' },
-            { element: $('#engineers_modal_two'), name: 'Engineers' }
-            // { element: $('#venue'), name: 'Venue' },
+            { element: $('#time_expected1'), name: 'Time Expected From Client' },
+            { element: $('#time_reported1'), name: 'Time Reported From Client' },
+            { element: $('#time_exited1'), name: 'Time Exited From Client' },
+            { element: $('#engineers_modal_two'), name: 'Engineers' },
+            { element: $('#venue'), name: 'Venue' },
             // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
         if (activityType === "POC (Proof of Concept)") {
@@ -1302,11 +1303,11 @@ function validateFormData() {
             { element: $('#Activity_Type'), name: 'Activity Type' },
             { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            // { element: $('#time_expected1'), name: 'Time Expected From Client' },
-            // { element: $('#time_reported1'), name: 'Time Reported From Client' },
-            // { element: $('#time_exited1'), name: 'Time Exited From Client' },
+            { element: $('#time_expected1'), name: 'Time Expected From Client' },
+            { element: $('#time_reported1'), name: 'Time Reported From Client' },
+            { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            // { element: $('#venue'), name: 'Venue' },
+            { element: $('#venue'), name: 'Venue' },
             // { element: $('#sendcopyto'), name: 'Send Copy To' },
             ////////////////// Customer, Activity Done, Agreements //////////////////////
             // { element: $('#customerReqfield'), name: 'Customer Request' },
@@ -1333,11 +1334,11 @@ function validateFormData() {
             { element: $('#Activity_Type'), name: 'Activity Type' },
             { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            // { element: $('#time_expected1'), name: 'Time Expected From Client' },
-            // { element: $('#time_reported1'), name: 'Time Reported From Client' },
-            // { element: $('#time_exited1'), name: 'Time Exited From Client' },
+            { element: $('#time_expected1'), name: 'Time Expected From Client' },
+            { element: $('#time_reported1'), name: 'Time Reported From Client' },
+            { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            // { element: $('#venue'), name: 'Venue' },
+            { element: $('#venue'), name: 'Venue' },
             // { element: $('#sendcopyto'), name: 'Send Copy To' },
             ////////////////// Customer, Activity Done, Agreements //////////////////////
             // { element: $('#customerReqfield'), name: 'Customer Request' },

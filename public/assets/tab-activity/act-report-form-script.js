@@ -1169,7 +1169,7 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('Act_summary_report').style.display = '';
             attachmentSection.style.display = '';
 
-            $('#editbutton').click(function () {
+            $('#editbutton, #cloneButton').click(function () {
                 //Enable the report name and report status dropdown
                       $('#time_expected1').prop('disabled', true);
                       $('#time_reported1').prop('disabled', true);
@@ -1180,7 +1180,7 @@ document.addEventListener('DOMContentLoaded', function () {
                $('#time_exited1').prop('disabled', true);
         }
         else{
-            $('#editbutton').click(function () {
+            $('#editbutton, #cloneButton').click(function () {
                 //Enable the report name and report status dropdown
                       $('#time_expected1').prop('disabled', false);
                       $('#time_reported1').prop('disabled', false);
