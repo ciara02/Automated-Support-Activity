@@ -91,6 +91,7 @@
                     <label for="validationServer10" class="form-label ">Activity:</label>
                     <input type="text" class="form-control" id="activityinput" value="" name="activityForm_Input" >
                 </div>
+                <div id="activityError1" class="text-danger" style="margin-left: 6%"></div>
             </div>
 
             {{-- ------------------------------------------------------------------------------------------ --}}
@@ -100,51 +101,60 @@
                 </div>
                 <div class="card-body">
                     <div class="row">
-                        <div class="col-md-4 d-flex align-items-center gap-2">
+                        <div class="col-md-4 align-items-center gap-2">
                             <label for="validationServer10" class="form-label">Requester:</label>
                             <input type="text" class="form-control" id="validationServer10" name="requester_Input"
                                 value="{{ Auth::user()->name }}"  readonly>
                         </div>
 
 
-                        <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="engineers" class="form-label">Product Engineers Only:</label>
-                            <select class="form-control" id="prod_engineers" multiple="multiple" name="prod_engineers_Input[]"
-                                ></select>
+                        <div class="col-md-4 align-items-center gap-2">
+                            <div class="col align-items-center gap-2">
+                                <label for="engineers" class="form-label">Product Engineers Only:</label>
+                                <select class="form-control" id="prod_engineers" multiple="multiple" name="prod_engineers_Input[]"
+                                    ></select>
+                            </div>
+                            <div id="prodengrError" class="text-danger"></div>
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-center gap-2">
+                        <div class="col-md-4 align-items-center gap-2">
                             <label for="validationServer12" class="form-label">Date Filed:</label>
                             <input type="text" class="form-control" id="validationServer12" name="date_filed_Input"
                                 value="{{ now()->format('Y-m-d') }}"  readonly>
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                            <label for="validationServer12" class="form-label">Activity:</label>
-                            <input type="text" class="form-control" id="activitybodyInput" name="activity_Input"
-                                placeholder="Enter MSI if Internal Enablement" value="" > 
+                        <div class="col-md-4 align-items-center gap-2 mt-2">
+                            <div class="col align-items-center gap-2 mt-2">
+                                <label for="validationServer12" class="form-label">Activity:</label>
+                                <input type="text" class="form-control" id="activitybodyInput" name="activity_Input"
+                                    placeholder="" value="" > 
+                            </div>
+                            <div id="activityError" class="text-danger"></div>
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-center gap-2">
+                        <div class="col-md-4 align-items-center gap-2 mt-2">
+                            <div class="col align-items-center gap-2 mt-2">
                             <label for="send_copy_to" class="form-label">Copy to:</label> 
                             <select class="form-control send_copy_to" id="send_copy_to" name="send_copy_toInput[]" multiple="multiple" 
                                 ></select>
-                                <input type="hidden" name="copyToManagerEmail[]" id="copyToManagerEmail">
+                            <input type="hidden" name="copyToManagerEmail[]" id="copyToManagerEmail">
+                            </div>
+                            <div id="copyToError" class="text-danger"></div>
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
+                        <div class="col-md-4 align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">Date Needed:</label> 
                             <input type="date" class="form-control datepicker" id="validationServer12" placeholder="" name="date_needed_Input"
                                value="{{ now()->format('Y-m-d') }}" >
                         </div>
 
-                        <div class="col-md-8 d-flex align-items-center gap-2 mt-2">
+                        <div class="col-md-8 align-items-center gap-2 mt-2">
                             <label for="specialInstruction" class="form-label">Special Instruction:</label>
                             <input type="text" class="form-control" id="specialInstruction" placeholder="Add special instructions" name="special_instruct_Input"
                                 value="" >
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
+                        <div class="col-md-4 align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">Reference Number:</label>
 
                             <input type="text" class="form-control" id="validationServer12" placeholder="" name="ref_Input"
@@ -167,40 +177,49 @@
                 </div>
                 <div class="card-body">
                     <div class="row">
-                        <div class="col-md-4 d-flex align-items-center gap-2">
+                        <div class="col-md-4 align-items-center gap-2">
+                        <div class="col align-items-center gap-2">
                             <label for="Resellers" class="form-label">Resellers:</label>
                             <input type="text" class="form-control" id="resellers" value="" name="resellers_Input">
                         </div>
-
-                        <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="validationServer11" class="form-label">Resellers Contact #:</label>
-                            <input type="number" class="form-control" id="resellersContact" value="" name="resellers_contact_Input" data-toggle="tooltip" data-placement="right" title="should contain only numbers">
+                            <div id="resellersError" class="text-danger"></div>
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="validationServer12" class="form-label">Resellers Email:</label>
-                            <input type="email" class="form-control" id="resellersEmail" value="" name="resellers_email_Input" >
+                        <div class="col-md-4 align-items-center gap-2">
+                            <div class="col align-items-center gap-2">
+                                <label for="validationServer11" class="form-label">Resellers Contact #:</label>
+                                <input type="number" class="form-control" id="resellersContact" value="" name="resellers_contact_Input" data-toggle="tooltip" data-placement="right" title="should contain only numbers">
+                            </div>
+                            <div id="resellersContactError" class="text-danger"></div>
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
+                        <div class="col-md-4 align-items-center gap-2">
+                            <div class="col align-items-center gap-2">
+                                <label for="validationServer12" class="form-label">Resellers Email:</label>
+                                <input type="email" class="form-control" id="resellersEmail" value="" name="resellers_email_Input" >
+                            </div>
+                            <div id="resellersEmailError" class="text-danger"></div>
+                        </div>
+
+                        <div class="col-md-4 align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">End User:</label>
                             <input type="text" class="form-control" id="validationServer12"
                                 placeholder="Enter MSI if Internal Enablement" value="" name="enduser_Input" >
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
+                        <div class="col-md-4 align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">End User Contact #:</label>
                             <input type="number" class="form-control" id="endUserContact" placeholder="" name="enduser_contact_Input"  data-toggle="tooltip" data-placement="right" title="should contain only numbers"
                                 value="" >
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
+                        <div class="col-md-4 align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">End User Email:</label>
                             <input type="email" class="form-control" id="validationServer12" placeholder="" name="enduser_email_Input"
                                 value="" >
                         </div>
 
-                        <div class="col-md-12 d-flex align-items-center gap-2 mt-2">
+                        <div class="col-md-12 align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">End User Location:</label>
                             <input type="text" class="form-control" id="validationServer12" placeholder="" name="enduser_loc_Input"
                                 value="" >
@@ -216,101 +235,120 @@
                 <div class="card-header custom-header-bg">
                     Activity Summary Report <i class="bi bi-clipboard-data"></i>
                 </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-4 d-flex align-items-center gap-2">
+             <div class="card-body">
+                <div class="row">
+                        <div class="col-md-4 align-items-center gap-2">
                             <label for="validationServer10" class="form-label">Activity Date:</label>
                             <input type="text" class="form-control" id="validationServer10" name="act_date_Input"
                             value="{{ now()->format('Y-m-d') }}" readonly >
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="Activity_Type_Create" class="form-label">Activity Type:</label>
-                            <select class="form-control" id="Activity_Type_Create" value="" name="act_type_Input">
-                                <option value="" disabled selected>--Select Activity Type--</option>
-                                 <!-- Options will be dynamically populated -->
-                             </select>                              
+                        <div class="col-md-4 align-items-center gap-2">
+                            <div class="col align-items-center gap-2">
+                                <label for="Activity_Type_Create" class="form-label">Activity Type:</label>
+                                <select class="form-control" id="Activity_Type_Create" value="" name="act_type_Input">
+                                    <option value="" disabled selected>--Select Activity Type--</option>
+                                    <!-- Options will be dynamically populated -->
+                                </select>   
+                            </div>     
+                            <div id="actTypeError" class="text-danger"></div>
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-center gap-2">
-                            <label for="Program_Create" class="form-label">Program</label>
-                            <select class="form-control" id="Program_Create" name="program_Input">
-                                <!-- Options will be dynamically populated -->
-                            </select>
+                        <div class="col-md-4 align-items-center gap-2">
+                            <div class="col align-items-center gap-2">
+                                <label for="Program_Create" class="form-label">Program</label>
+                                <select class="form-control" id="Program_Create" name="program_Input">
+                                    <!-- Options will be dynamically populated -->
+                                </select>
+                            </div>
+                            <div id="programError" class="text-danger"></div>
                         </div>
                         
-                        <div class="row mt-2" id="time_form" >
-                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                <label for="time_expected" class="form-label">Time Expected From Client:</label>
-                                <select class="form-select get_time" id="time_expected" aria-describedby="time_expected" name="time_expected_Input">
-                                    <option value=""  selected>--Select Time--</option>
-                                </select>
-                            </div>
-    
-    
-                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                <label for="time_reported" class="form-label">Time Reported to Client:</label>
-                                <select class="form-select get_time" id="time_reported" aria-describedby="time_reported" name="time_reported_Input" >
+                    </div>
+                    <div class="row mt-2" id="time_form" >
+                        <div class="col-md-4 align-items-center gap-2  mt-2">
+                            <label for="time_expected" class="form-label">Time Expected From Client:</label>
+                            <select class="form-select get_time" id="time_expected" aria-describedby="time_expected" name="time_expected_Input">
                                 <option value=""  selected>--Select Time--</option>
-                                </select>
-                            </div>
-    
-    
-                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                <label for="time_exited" class="form-label">Time Exited From Client:</label>
-                                <select class="form-select get_time" id="time_exited" aria-describedby="time_exited" name="time_exited_Input">
-                                    <option value=""  selected>--Select Time--</option>
-                                </select>
-                            </div>
-    
-    
+                            </select>
                         </div>
 
-                     <div class="row  mt-3 ">     
-                        <div class="col-md-4 align-items-center gap-2 mt-2">
-                            <div class="mb-3">
-                              <label for="product_line_select" class="form-label">Product Line: 
+
+                        <div class="col-md-4 align-items-center gap-2  mt-2">
+                            <label for="time_reported" class="form-label">Time Reported to Client:</label>
+                            <select class="form-select get_time" id="time_reported" aria-describedby="time_reported" name="time_reported_Input" >
+                            <option value=""  selected>--Select Time--</option>
+                            </select>
+                        </div>
+
+
+                        <div class="col-md-4 align-items-center gap-2  mt-2">
+                            <label for="time_exited" class="form-label">Time Exited From Client:</label>
+                            <select class="form-select get_time" id="time_exited" aria-describedby="time_exited" name="time_exited_Input">
+                                <option value=""  selected>--Select Time--</option>
+                            </select>
+                        </div>
+
+
+                    </div>
+
+                 <div class="row mt-3 ">     
+                    <div class="col-md-4 align-items-center gap-2 mt-2">
+                        <div class="mb-3">
+                            <div>
+                                <label for="product_line_select" class="form-label">Product Line: 
                                 <small style="color:rgb(156, 156, 156);"><i>(Select Product Lines)</i></small>
                               </label>
                               <select class="form-select" id="product_line_select" placeholder="" value=""></select>
-                            </div>
-                            
-                            <div class="mb-3">
-                              <label for="prod_code" class="form-label">Product Code:</label>
-                              <input type="text" class="form-control" id="prod_code" placeholder="" value="" disabled>
-                            </div>
-                          </div>
-                          
-                            <input type="hidden" id="product_line_input" name="productLines[]" >
-                            <input type="hidden" id="prod_code_input"  name="productCodes[]">
+                           </div>
+                           <div id="productLineError" class="text-danger"></div>
+                        </div>
                         
-                           <div class="col align-items-center gap-2 ">
-                                <div class=" align-items-center mt-2">
+                        <div class="mb-3">
+                            <div>
+                                <label for="prod_code" class="form-label">Product Code:</label>
+                                <input type="text" class="form-control" id="prod_code" placeholder="" value="" disabled>
+                             
+                            </div>
+                        </div>
+                    </div>
+                      
+                        <input type="hidden" id="product_line_input" name="productLines[]" >
+                        <input type="hidden" id="prod_code_input"  name="productCodes[]">
+                    
+                       <div class="col align-items-center gap-2 ">
+                            <div class=" align-items-center mt-2">
+                                <div>
                                     <label for="engineer" class="form-label me-2">Engineer:</label>
                                     <select class="form-select gap-2" id="engineer" name="engineer_Input[]" value="{{ Auth::user()->name }}" aria-describedby="engineer" style="height: 75px;">
                                     </select>
                                 </div>
-                                <div class="align-items-center mt-3">
-                                    <label for="send_copy_To" class="form-label">Send Copy To:</label>
-                                    <textarea class="form-control" id="send_copy_To" name="send_copy_To"
-                                              placeholder="Enter email addresses separated by comma, for internal and external contacts"
-                                              style="height: 50px;"></textarea>
-                                </div>
+                                <div id="engrError" class="text-danger"></div>
                             </div>
-                           
-                     </div>
-                     <div class="col-md-4 " id="venue_form">
+                            <div class="align-items-center mt-3">
+                                <label for="send_copy_To" class="form-label">Send Copy To:</label>
+                                <textarea class="form-control" id="send_copy_To" name="send_copy_To"
+                                          placeholder="Enter email addresses separated by comma, for internal and external contacts"
+                                          style="height: 100px;"></textarea>
+                            </div>
+                        </div>
+                    <div class="col-md-4 mt-2" id="venue_form">
                         <div class=" align-items-center">
                             <label for="venue" class="form-label me-2">Venue:</label>
                             <input type="text" class="form-control gap-2" id="venue" placeholder="" value="" name="venue_Input"> 
                         </div>
+                        <div id="venueError" class="text-danger"></div>
                     </div>
-                    </div>
+                       
+                 </div>
                 </div>
             </div>
             <div class="mb-4"></div>
             {{-- Tech or Prod Skills--}}
             <div class="card" id="techProdCardbody">
+                <div class="card-header custom-header-bg">
+                    Technology or Product Skills Development <i class="bi bi-gear"></i>
+                </div>
                 <div class="card-body">
                     <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                         <div class="input-group mb-2">
@@ -319,6 +357,7 @@
                             </div>
                             <input type="text" class="form-control" id="techprodLearned" name="techProdLearnedInput">
                         </div>
+                        <div id="technologyError" class="text-danger"></div>
                     </div>
                 </div>
 
@@ -326,6 +365,9 @@
             <div class="mb-4"></div>
             {{-- Training Name --}}
             <div class="card" id="trainingCardBody">
+                <div class="card-header custom-header-bg">
+                    Skills Development <i class="bi bi-lightbulb"></i>
+                </div>
                 <div class="card-body" row>
                     <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                         <div class="input-group mb-2">
@@ -334,6 +376,7 @@
                             </div>
                             <input type="text" class="form-control" id="trainingName" name="training_Name_Input">
                         </div>
+                        <div id="trainingNameError" class="text-danger"></div>
                     </div>
                     <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                         <div class="input-group mb-2">
@@ -342,6 +385,7 @@
                             </div>
                             <input type="text" class="form-control" id="location" name="training_location">
                         </div>
+                        <div id="locationError" class="text-danger"></div>
                     </div>
                     <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                         <div class="input-group mb-2">
@@ -350,6 +394,7 @@
                             </div>
                             <input type="text" class="form-control" id="speaker" name="training_speaker">
                         </div>
+                        <div id="speakerNameError" class="text-danger"></div>
                     </div>
                     <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                         <div class="input-group mb-2">
@@ -377,6 +422,9 @@
             <div class="mb-4"></div>
             {{-- Exam Status --}}
             <div class="card" id="examStatus">
+                <div class="card-header custom-header-bg">
+                    Technical Certification <i class="bi bi-vector-pen"></i>
+                </div>
                 <div class="card-body row">
                     <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                         <div class="input-group mb-2">
@@ -394,32 +442,38 @@
                             </div>
                             <input type="text" class="form-control" id="examCode" name="exam_code">
                         </div>
+                        <div id="examCodeError" class="text-danger"></div>
                     </div>
 
                     <div class="w-100"></div>
-                    <div class="col-md-4 d-flex align-items-center gap-4 mb-4">
-                        <label for="takeStatusDropdown" class="col-md-4">Take Status:</label>
-                        <select class="form-select" id="takeStatusDropdown"
-                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                            style="width: 300px;" name="takeStatusDropdown"
-                            data-ar-take-status="">
-                            <option value="" selected>Select Option </option>
-                            <option value="1">Take 1 </option>
-                            <option value="2">Take 2 </option>
-                            <option value="nth">Nth Take</option>
-                        </select>
+                    <div class="col-md-4 align-items-center gap-4 mb-4">
+                        <div class="col d-flex align-items-center gap-4 mb-4">
+                            <label for="takeStatusDropdown" class="col-md-4">Take Status:</label>
+                            <select class="form-select" id="takeStatusDropdown"
+                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                style="width: 300px;" name="takeStatusDropdown"
+                                data-ar-take-status="">
+                                <option value="" selected>Select Option </option>
+                                <option value="1">Take 1 </option>
+                                <option value="2">Take 2 </option>
+                                <option value="nth">Nth Take</option>
+                            </select>
+                        </div>
+                        <div id="TakeStatusError" class="text-danger"></div>
                     </div>
 
-                    <div class="col-md-3 d-flex align-items-center gap-2 mb-4">
-                        <label for="scoreDropdown" class="me-2">Score:</label>
-                        <select class="form-select " id="scoreDropdown" data-bs-toggle="dropdown"
-                         aria-haspopup="true" aria-expanded="false"
-                            style="width: 300px;" name="score_type">
-                            <option value="" selected >Select Option </option>
-                            <option value="Passed">Passed</option>
-                            <option value="Failed">Failed</option>
-                        </select>
-
+                    <div class="col-md-3 align-items-center gap-2 mb-4">
+                        <div class="col d-flex align-items-center gap-2 mb-4">
+                            <label for="scoreDropdown" class="me-2">Score:</label>
+                            <select class="form-select " id="scoreDropdown" data-bs-toggle="dropdown"
+                            aria-haspopup="true" aria-expanded="false"
+                                style="width: 300px;" name="score_type">
+                                <option value="" selected >Select Option </option>
+                                <option value="Passed">Passed</option>
+                                <option value="Failed">Failed</option>
+                            </select>
+                        </div>
+                        <div id="scoreError" class="text-danger"></div>
                     </div>
                     <div class="col-md-5 d-flex align-items-center gap-3 mb-4">
                         <label for="examTypeDropdown" class="col-md-3">Exam Type:</label>
@@ -509,8 +563,9 @@
                                 <div class="input-group-prepend">
                                     <div class="input-group-text">Topic:</div>
                                 </div>
-                                <input type="text" class="form-control" id="topicName" name="topicName">
+                                <input type="text" class="form-control" id="modal_topicName" name="topicName">
                             </div>
+                        <div id="topicError" class="text-danger"></div>
                         </div>
 
                         <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
@@ -518,8 +573,9 @@
                                 <div class="input-group-prepend">
                                     <div class="input-group-text">Date Start:</div>
                                 </div>
-                                <input type="date" class="form-control" id="dateStart" name="dateStart">
+                                <input type="date" class="form-control" id="modal_dateStart" name="dateStart">
                             </div>
+                        <div id="dateStartError" class="text-danger"></div>
                         </div>
         
                         <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
@@ -527,8 +583,9 @@
                                 <div class="input-group-prepend">
                                     <div class="input-group-text">Date End:</div>
                                 </div>
-                                <input type="date" class="form-control" id="dateEnd" name="dateEnd">
+                                <input type="date" class="form-control" id="modal_dateEnd" name="dateEnd">
                             </div>
+                        <div id="dateEndError" class="text-danger"></div>
                         </div>
                     </div>
 
@@ -539,16 +596,18 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Product Model:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="prodModel" name="prod_model">
+                                    <input type="text" class="form-control" id="modal_prodModel" name="prod_model">
                                 </div>
+                             <div id="prodModError" class="text-danger"></div>
                             </div>
                             <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                 <div class="input-group mb-2">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Asset or Code:</div>
                                     </div>
-                                    <input type="text" class="form-control" id="assetCode" name="asset_code">
+                                    <input type="text" class="form-control" id="modal_assetCode" name="asset_code">
                                 </div>
+                                <div id="assetError" class="text-danger"></div>
                             </div>   
 
                             <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
@@ -556,8 +615,9 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Date Start:</div>
                                     </div>
-                                    <input type="date" class="form-control" id="dateStart" name="poc_dateStart">
+                                    <input type="date" class="form-control" id="modal_poc_dateStart" name="poc_dateStart">
                                 </div>
+                                 <div id="pocDateStartError" class="text-danger"></div>
                             </div>
             
                             <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
@@ -565,8 +625,9 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Date End:</div>
                                     </div>
-                                    <input type="date" class="form-control" id="dateEnd" name="poc_dateEnd">
+                                    <input type="date" class="form-control" id="modal_poc_dateEnd" name="poc_dateEnd">
                                 </div>
+                                <div id="pocDateEndError" class="text-danger"></div>
                             </div>
                         </div>           
 
@@ -578,6 +639,7 @@
                                     <input type="file" class="form-control" id="digiknowFlyersattValid" name="digiknowFlyers"
                                         aria-describedby="digiknowFlyersattValid" onchange="DigiknowFlyerValidation()">                 
                                 </div>
+                                <div id="digiKnowFileError" class="text-danger"></div>
                             </div>
                         </div>
 
@@ -606,8 +668,9 @@
                                 <div class="input-group-prepend">
                                     <div class="input-group-text">MSI Project Name:</div>
                                 </div>
-                                <input type="text" class="form-control" id="MSIProjName" name="MSIProjName" >
+                                <input type="text" class="form-control" id="modal_MSIProjName" name="MSIProjName" >
                             </div>
+                            <div id="msiProjError" class="text-danger"></div>
                         </div>
 
                         <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
@@ -615,8 +678,9 @@
                                 <div class="input-group-prepend">
                                     <div class="input-group-text">Compliance Percentage:</div>
                                 </div>
-                                <input type="text" class="form-control" id="CompliancePercentage"  name="CompliancePercentage">
+                                <input type="text" class="form-control" id="modal_CompliancePercentage"  name="CompliancePercentage">
                             </div>
+                            <div id="comPercentError" class="text-danger"></div>
                         </div>
                     </div>
 
@@ -626,8 +690,9 @@
                                 <div class="input-group-prepend">
                                     <div class="input-group-text">Perfect Attendance:</div>
                                 </div>
-                                <input type="month" class="form-control" id="perfectAttendance"  name="perfectAttendance" value="">
+                                <input type="month" class="form-control" id="modalperfectAttendance"  name="perfectAttendance" value="">
                             </div>
+                            <div id="perfectAttError" class="text-danger"></div>
                         </div>
                     </div>
 
@@ -637,8 +702,9 @@
                                 <div class="input-group-prepend">
                                     <div class="input-group-text">Memo Issued:</div>
                                 </div>
-                                <input type="date" class="form-control" id="memoIssued"  name="memoIssued">
+                                <input type="date" class="form-control" id="modal_memoIssued"  name="memoIssued">
                             </div>
+                            <div id="memoIssuedError" class="text-danger"></div>
                         </div>
                         <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                             <div class="input-group mb-2">
@@ -647,6 +713,7 @@
                                 </div>
                                 <input type="text" class="form-control" id="memoDetails"  name="memoDetails">
                             </div>
+                            <div id="memoDetailsError" class="text-danger"></div>
                         </div>
                     </div>
 
@@ -656,15 +723,16 @@
                                 <div class="input-group-prepend">
                                     <div class="input-group-text">Feedback On Engineer:</div>
                                 </div>
-                                <input type="text" class="form-control" id="engrFeedbackInput"  name="engrFeedbackInput">
+                                <input type="text" class="form-control" id="modal_engrFeedbackInput"  name="engrFeedbackInput">
                             </div>
+                            <div id="engrFeedbackError" class="text-danger"></div>
                         </div>
                         <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                             <div class="input-group mb-2">
                                 <div class="input-group-prepend">
                                     <div class="input-group-text">Rating:</div>
                                 </div>
-                                <select class="form-control" id="other_rating" style="width: 200px;" name="rating_input">
+                                <select class="form-control" id="modal_other_rating" style="width: 200px;" name="rating_input">
                                     <option value="" hidden > <--- Select Rating ---> </option>
                                     <option value="1">1 Very Satifactory</option>
                                     <option value="2">2 Satisfactory</option>
@@ -673,6 +741,7 @@
                                     <option value="5">5 Very Unsatifactory</option>
                                 </select>
                             </div>
+                            <div id="engrRatingError" class="text-danger"></div>
                         </div>
                     </div>
                     
