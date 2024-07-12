@@ -103,270 +103,291 @@
             </div>
 
             <div class="modal-body">
-                <div class="card " id="quick_addActivity1">
-                    <div class="card-header custom-header-bg" >
-                        Activity <i class="bi bi-file-earmark-text"></i>
-                    </div>
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-12 align-items-center mb-2" class="activityForm" style="">
-                                <label for="Activity_details" class="form-label ">Activity:</label>
-                                <input type="text" class="form-control" class="Activity_details"
-                                    id="Activity_details" value="" name="activity" required>
+                    <div class="card " id="quick_addActivity1">
+                        <div class="card-header custom-header-bg" >
+                            Activity <i class="bi bi-file-earmark-text"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-12 align-items-center mb-2" class="activityForm" style="">
+                                    <label for="Activity_details" class="form-label ">Activity:</label>
+                                    <input type="text" class="form-control" class="Activity_details"
+                                        id="Activity_details" value="" name="activity" required>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="card mt-3" id="activity_details" style="">
-                    <div class="card-header custom-header-bg">
-                        Activity Details <i class="bi bi-info-circle"></i>
-                    </div>
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-4 d-flex align-items-center gap-2">
-                                <label for="act_details_requester" class="form-label">Requester:</label>
-                                <input type="text" class="form-control" id="act_details_requester" value=""
-                                    name = "requester">
+                    <div class="card mt-3" id="activity_details" style="">
+                        <div class="card-header custom-header-bg">
+                            Activity Details <i class="bi bi-info-circle"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4  align-items-center gap-2">
+                                    <label for="act_details_requester" class="form-label">Requester:</label>
+                                    <input type="text" class="form-control" id="act_details_requester" value=""
+                                        name = "requester">
+                                </div>
+
+                                <div class="col-md-4  align-items-center gap-2">
+                                    <label for="engineers_modal" class="form-label">Product Engineers Only:</label>
+                                    <select class="form-control" id="engineers_modal" name="engineers_modal[]"
+                                        multiple="multiple" required></select>
+                                </div>
+
+                                <div class="col-md-4 align-items-center gap-2">
+                                    <label for="Date_Filed" class="form-label">Date Filed:</label>
+                                    <input type="date" class="form-control" id="Date_Filed" value="" required>
+                                </div>
+
+                                <div class="col-md-4 align-items-center gap-2 mt-2">
+                                    <label for="act_details_activity" class="form-label">Activity:</label>
+                                    <input type="text" class="form-control" id="act_details_activity" placeholder=""
+                                        value="" required>
+                                </div>
+
+                                <div class="col-md-4 align-items-center gap-2  mt-2">
+                                    <label for="Copy_to" class="form-label">Copy To:</label>
+                                    <select class="form-control" id="Copy_to" name="Copy_to" multiple="multiple"
+                                        required></select>
+                                </div>
+
+                                <div class="col-md-4 align-items-center gap-2 mt-2">
+                                    <label for="Date_Needed" class="form-label">Date Needed:</label>
+                                    <input type="date" class="form-control" id="Date_Needed" placeholder=""
+                                        value="" required>
+                                </div>
+
+                                <div class="col-md-8 align-items-center gap-2 mt-2">
+                                    <label for="special_instruction" class="form-label">Special Instruction:</label>
+                                    <textarea class="form-control" id="special_instruction" rows="3"></textarea>
+                                </div>
+
+                                <div class="col-md-4 align-items-center gap-2 mt-2">
+                                    <label for="Ref_No" class="form-label">Reference Number:</label>
+                                    <input type="text" class="form-control" id="Ref_No" placeholder=""
+                                        value="" required readonly>
+                                </div>
+
                             </div>
-
-                            <div class="col-md-4 d-flex align-items-center gap-2">
-                                <label for="engineers_modal" class="form-label">Product Engineers Only:</label>
-                                <select class="form-control" id="engineers_modal" name="engineers_modal[]"
-                                    multiple="multiple" required></select>
-                            </div>
-
-                            <div class="col-md-4 d-flex align-items-center gap-2">
-                                <label for="Date_Filed" class="form-label">Date Filed:</label>
-                                <input type="date" class="form-control" id="Date_Filed" value="" required>
-                            </div>
-
-                            <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                                <label for="act_details_activity" class="form-label">Activity:</label>
-                                <input type="text" class="form-control" id="act_details_activity" placeholder=""
-                                    value="" required>
-                            </div>
-
-                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                <label for="Copy_to" class="form-label">Copy To:</label>
-                                <select class="form-control" id="Copy_to" name="Copy_to" multiple="multiple"
-                                    required></select>
-                            </div>
-
-                            <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                                <label for="Date_Needed" class="form-label">Date Needed:</label>
-                                <input type="date" class="form-control" id="Date_Needed" placeholder=""
-                                    value="" required>
-                            </div>
-
-                            <div class="col-md-8 d-flex align-items-center gap-2 mt-2">
-                                <label for="special_instruction" class="form-label">Special Instruction:</label>
-                                <textarea class="form-control" id="special_instruction" rows="3"></textarea>
-                            </div>
-
-                            <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                                <label for="Ref_No" class="form-label">Reference Number:</label>
-                                <input type="text" class="form-control" id="Ref_No" placeholder=""
-                                    value="" required readonly>
-                            </div>
-
                         </div>
                     </div>
-                </div>
 
 
-                <div class="card mt-3" id="Contract_Details">
-                    <div class="card-header custom-header-bg">
-                        Contract Details <i class="bi bi-person-lines-fill"></i>
-                    </div>
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-4 d-flex align-items-center gap-2">
-                                <label for="Reseller" class="form-label">Resellers:</label>
-                                <input type="text" class="form-control" id="Reseller" value="" required>
+                    <div class="card mt-3" id="Contract_Details">
+                        <div class="card-header custom-header-bg">
+                            Contract Details <i class="bi bi-person-lines-fill"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4 align-items-center gap-2">
+                                    <div class="col align-items-center gap-2  mt-2">
+                                        <label for="Reseller" class="form-label">Resellers:</label>
+                                        <input type="text" class="form-control" id="Reseller" value="" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 align-items-center gap-2">
+                                <div class="col align-items-center gap-2  mt-2">
+                                    <label for="reseller_contact_info" class="form-label">Resellers Contact #:</label>
+                                    <input type="text" class="form-control" id="reseller_contact_info" value=""
+                                        required>
+                                </div>
+                                </div>
+
+                                <div class="col-md-4 align-items-center gap-2">
+                                    <div class="col align-items-center gap-2  mt-2">
+                                        <label for="reseller_phone_email" class="form-label">Resellers Email:</label>
+                                        <input type="email" class="form-control" id="reseller_phone_email" value=""
+                                            required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 align-items-center gap-2 mt-2">
+                                    <div class="col align-items-center gap-2  mt-2">
+                                        <label for="end_user_name" class="form-label">End User:</label>
+                                        <input type="text" class="form-control" id="end_user_name" placeholder=""
+                                            value="" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 align-items-center gap-2 mt-2">
+                                    <div class="col align-items-center gap-2  mt-2">
+                                        <label for="end_user_contact" class="form-label">End User Contact #:</label>
+                                        <input type="text" class="form-control" id="end_user_contact" placeholder=""
+                                            value="" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 align-items-center gap-2 mt-2">
+                                    <div class="col align-items-center gap-2  mt-2">
+                                        <label for="end_user_email" class="form-label">End User Email:</label>
+                                        <input type="email" class="form-control" id="end_user_email" placeholder=""
+                                            value="" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12 align-items-center gap-2 mt-2">
+                                <div class="col align-items-center gap-2  mt-2">
+                                    <label for="end_user_loc" class="form-label">End User Location:</label>
+                                    <input type="text" class="form-control" id="end_user_loc" placeholder=""
+                                        value="" required>
+                                </div>
+                                </div>
+
                             </div>
-
-                            <div class="col-md-4 d-flex align-items-center gap-2">
-                                <label for="reseller_contact_info" class="form-label">Resellers Contact #:</label>
-                                <input type="text" class="form-control" id="reseller_contact_info" value=""
-                                    required>
-                            </div>
-
-                            <div class="col-md-4 d-flex align-items-center gap-2">
-                                <label for="reseller_phone_email" class="form-label">Resellers Email:</label>
-                                <input type="email" class="form-control" id="reseller_phone_email" value=""
-                                    required>
-                            </div>
-
-                            <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                                <label for="end_user_name" class="form-label">End User:</label>
-                                <input type="text" class="form-control" id="end_user_name" placeholder=""
-                                    value="" required>
-                            </div>
-
-                            <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                                <label for="end_user_contact" class="form-label">End User Contact #:</label>
-                                <input type="text" class="form-control" id="end_user_contact" placeholder=""
-                                    value="" required>
-                            </div>
-
-                            <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                                <label for="end_user_email" class="form-label">End User Email:</label>
-                                <input type="email" class="form-control" id="end_user_email" placeholder=""
-                                    value="" required>
-                            </div>
-
-                            <div class="col-md-12 d-flex align-items-center gap-2 mt-2">
-                                <label for="end_user_loc" class="form-label">End User Location:</label>
-                                <input type="text" class="form-control" id="end_user_loc" placeholder=""
-                                    value="" required>
-                            </div>
-
                         </div>
                     </div>
-                </div>
 
-                <div class="card mt-3" id="Act_summary_report">
-                    <div class="card-header custom-header-bg">
-                        Activity Summary Report <i class="bi bi-clipboard-data"></i>
-                    </div>
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-4 d-flex align-items-center gap-2">
-                                <label for="act_date" class="form-label">Activity Date:</label>
-                                <input type="date" class="form-control" id="act_date" value=""
-                                    name="activity_date" required>
-                            </div>
+                    <div class="card mt-3" id="Act_summary_report">
+                        <div class="card-header custom-header-bg">
+                            Activity Summary Report <i class="bi bi-clipboard-data"></i>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4 align-items-center gap-2 mt-2">
+                                    <label for="act_date" class="form-label">Activity Date:</label>
+                                    <input type="date" class="form-control" id="act_date" value=""
+                                        name="activity_date" required>
+                                </div>
 
-                            <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                                <label for="Activity_Type" class="form-label">Activity Type:</label>
-                                <select class="form-control" id="Activity_Type" value="" required> </select>
-                                <!-- Options will be dynamically populated -->
-                            </div>
-
-                            <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                                <label for="program" class="form-label">Program:</label>
-                                <select class="form-control" id="program" required>
+                                <div class="col-md-4 align-items-center gap-2 mt-2">
+                                    <label for="Activity_Type" class="form-label">Activity Type:</label>
+                                    <select class="form-control" id="Activity_Type" value="" required> </select>
                                     <!-- Options will be dynamically populated -->
-                                </select>
+                                </div>
+
+                                <div class="col-md-4 align-items-center gap-2 mt-2">
+                                    <label for="program" class="form-label">Program:</label>
+                                    <select class="form-control" id="program" required>
+                                        <!-- Options will be dynamically populated -->
+                                    </select>
+                                </div>
+
+                                <div class="col-md-4 align-items-center gap-2 mt-3">
+                                    <label for="product_line" class="form-label">Product Line:</label>
+                                    <select class="form-control" id="product_line" required> </select>
+                                    <!-- Options will be dynamically populated -->
+                                </div>
+                                <input type="hidden" id="product_line_input" name="productLines">
+
+                                <div class="col-md-4 align-items-center gap-2 mt-3" id="time_Expected_modal">
+                                    <label for="time_expected1" class="form-label">Time Expected From Client:</label>
+                                    <select class="form-control get_time" id="time_expected1" name="time_expected1" disabled
+                                        required>
+
+                                    </select>
+
+                                    <!-- Options will be dynamically populated -->
+                                </div>
+                                <input type="hidden" name="time_expected_id1" id="time_expected_id1">
+
+                                <div class="col-md-4 align-items-center gap-2 mt-3"  id="time_Reported_modal" >
+                                    <label for="time_reported1" class="form-label">Time Reported to Client:</label>
+                                    <select class="form-select get_time" id="time_reported1" disabled
+                                        aria-describedby="time_reported1" required>
+                                    </select>
+                                </div>
+                                <input type="hidden" name="time_reported_id1" id="time_reported_id1">
+
+
+
+                                <div class="col-md-4 align-items-center gap-2  mt-3"  id="time_Exited_modal">
+                                    <label for="time_exited" class="form-label">Time Exited From Client:</label>
+                                    <select class="form-select get_time" id="time_exited1" disabled
+                                        aria-describedby="time_exited1" required>
+
+                                    </select>
+                                </div>
+                                <input type="hidden" name="time_exited_id1" id="time_exited_id1">
+
+                                <div class="col-md-4 align-items-center gap-2  mt-2">
+                                    <div class="col align-items-center gap-2  mt-2">
+                                        <label for="engineers_modal_two" class="form-label">Engineer:</label>
+                                    <select class="form-control" id="engineers_modal_two" name="engineers_modal_two"
+                                        multiple="multiple" required></select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 align-items-center gap-2  mt-2">
+                                <div class="col align-items-center gap-2  mt-2">
+                                    <label for="venue" class="form-label">Venue:</label>
+                                    <textarea class="form-control" id="venue" rows="3"></textarea>
+                                </div>     
+                                </div>
+
+                                <div class="col-md-12 align-items-center gap-2 mt-2">
+                                    <div class="col align-items-center gap-2  mt-2">
+                                        <label for="sendcopyto" class="form-label"> Send Copy To:</label>
+                                        <textarea class="form-control" id="sendcopyto"
+                                        placeholder="Enter email addresses separated by comma, for internal and external contacts" rows="3"></textarea>
+                               
+                                    </div>   
+                                     </div>
+
                             </div>
-
-                            <div class="col-md-4 d-flex align-items-center gap-2 mt-2">
-                                <label for="product_line" class="form-label">Product Line:</label>
-                                <select class="form-control" id="product_line" required> </select>
-                                <!-- Options will be dynamically populated -->
-                            </div>
-                            <input type="hidden" id="product_line_input" name="productLines">
-
-                            <div class="col-md-4 d-flex align-items-center gap-2 mt-2" id="time_Expected_modal">
-                                <label for="time_expected1" class="form-label">Time Expected From Client:</label>
-                                <select class="form-control get_time" id="time_expected1" name="time_expected1" disabled
-                                    required>
-
-                                </select>
-
-                                <!-- Options will be dynamically populated -->
-                            </div>
-                            <input type="hidden" name="time_expected_id1" id="time_expected_id1">
-
-                            <div class="col-md-4 d-flex align-items-center gap-2 mt-2"  id="time_Reported_modal" >
-                                <label for="time_reported1" class="form-label">Time Reported to Client:</label>
-                                <select class="form-select get_time" id="time_reported1" disabled
-                                    aria-describedby="time_reported1" required>
-                                </select>
-                            </div>
-                            <input type="hidden" name="time_reported_id1" id="time_reported_id1">
-
-
-
-                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2"  id="time_Exited_modal">
-                                <label for="time_exited" class="form-label">Time Exited From Client:</label>
-                                <select class="form-select get_time" id="time_exited1" disabled
-                                    aria-describedby="time_exited1" required>
-
-                                </select>
-                            </div>
-                            <input type="hidden" name="time_exited_id1" id="time_exited_id1">
-
-                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                <label for="engineers_modal_two" class="form-label">Engineer:</label>
-                                <select class="form-control" id="engineers_modal_two" name="engineers_modal_two"
-                                    multiple="multiple" required></select>
-                            </div>
-
-                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
-                                <label for="venue" class="form-label">Venue:</label>
-                                <textarea class="form-control" id="venue" rows="3"></textarea>
-                            </div>
-
-                            <div class="col-md-12 d-flex align-items-center gap-2 mt-2">
-                                <label for="sendcopyto"> Send Copy To:</label>
-                                <textarea class="form-control" id="sendcopyto"
-                                    placeholder="Enter email addresses separated by comma, for internal and external contacts" rows="3"></textarea>
-                            </div>
-
                         </div>
                     </div>
-                </div>
 
                 {{-- ------------------------------------------------------------------------------------------ --}}
 
-                <div class="card mt-3" id="Participant_Position">
-                    <div class="card-header custom-header-bg">
-                        Participants and Positions <i class="bi bi-people"></i>
-                    </div>
-
-                    <div class="card-body mt-3">
-                        <div id="participantAndPositionContainer">
-                            <!-- Dynamic participant and position fields will be appended here -->
+                    <div class="card mt-3" id="Participant_Position">
+                        <div class="card-header custom-header-bg">
+                            Participants and Positions <i class="bi bi-people"></i>
                         </div>
-                    </div>
-                </div>
 
-                <div class="card mt-3" id="customer_requirements">
-                    <div class="card-header custom-header-bg">
-                        I. Customer Requirements <i class="bi bi-exclamation-circle"></i>
-                    </div>
-
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="form-group">
-                                <label for="customerReq"> Enter Customer Requirements:</label>
-                                <textarea class="form-control" id="customerReqfield" rows="3"></textarea>
+                        <div class="card-body mt-3">
+                            <div id="participantAndPositionContainer">
+                                <!-- Dynamic participant and position fields will be appended here -->
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="card mt-3" id="Activity_Done">
-                    <div class="card-header custom-header-bg">
-                        II. Activity Done <i class="bi bi-check-circle"></i>
-                    </div>
+                    <div class="card mt-3" id="customer_requirements">
+                        <div class="card-header custom-header-bg">
+                            I. Customer Requirements <i class="bi bi-exclamation-circle"></i>
+                        </div>
 
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="form-group">
-                                <label for="activity_done"> Enter Activity:</label>
-                                <textarea class="form-control" id="activity_donefield" rows="6"></textarea>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="form-group">
+                                    <label for="customerReq"> Enter Customer Requirements:</label>
+                                    <textarea class="form-control" id="customerReqfield" rows="3"></textarea>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="card mt-3" id="Agreements">
-                    <div class="card-header custom-header-bg">
-                        III. Agreements <i class="bi bi-key"></i>
-                    </div>
+                    <div class="card mt-3" id="Activity_Done">
+                        <div class="card-header custom-header-bg">
+                            II. Activity Done <i class="bi bi-check-circle"></i>
+                        </div>
 
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="form-group">
-                                <label for="Agreements"> Enter Agreements:</label>
-                                <textarea class="form-control" id="Agreementsfield" rows="3"></textarea>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="form-group">
+                                    <label for="activity_done"> Enter Activity:</label>
+                                    <textarea class="form-control" id="activity_donefield" rows="6"></textarea>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
+
+                    <div class="card mt-3" id="Agreements">
+                        <div class="card-header custom-header-bg">
+                            III. Agreements <i class="bi bi-key"></i>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="form-group">
+                                    <label for="Agreements"> Enter Agreements:</label>
+                                    <textarea class="form-control" id="Agreementsfield" rows="3"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
                     <div class="card mt-3" id="action_plan_recommendation">
                         <div class="card-header custom-header-bg">IV. Action Plan / Recommendation <i class="bi bi-hand-thumbs-up"></i></div>
@@ -380,41 +401,41 @@
 
                 <!--------------------------------------------------------- Start Partner Enablement/Recruitment Form Fields sTracert -------------------------------------------- -->
 
-                <div class="card mt-3" id="sTracert" style="display: none">
-                    <div class="card-header custom-header-bg">
-                       STRACERT <i class="bi bi-patch-exclamation"></i>
+                    <div class="card mt-3" id="sTracert" style="display: none">
+                        <div class="card-header custom-header-bg">
+                        STRACERT <i class="bi bi-patch-exclamation"></i>
+                        </div>
+                        <div class="card-body">
+
+                            <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                                <div class="input-group mb-2">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">Topic:</div>
+                                    </div>
+                                    <input type="text" class="form-control" id="stra_topicName" name="topicName">
+                                </div>
+                            </div>
+
+
+                            <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                                <div class="input-group mb-2">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">Date Start:</div>
+                                    </div>
+                                    <input type="date" class="form-control" id="stra_dateStart" name="dateStart">
+                                </div>
+                            </div>
+
+                            <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                                <div class="input-group mb-2">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">Date End:</div>
+                                    </div>
+                                    <input type="date" class="form-control" id="stra_dateEnd" name="dateEnd">
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="card-body">
-
-                        <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
-                            <div class="input-group mb-2">
-                                <div class="input-group-prepend">
-                                    <div class="input-group-text">Topic:</div>
-                                </div>
-                                <input type="text" class="form-control" id="stra_topicName" name="topicName">
-                            </div>
-                        </div>
-
-
-                        <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
-                            <div class="input-group mb-2">
-                                <div class="input-group-prepend">
-                                    <div class="input-group-text">Date Start:</div>
-                                </div>
-                                <input type="date" class="form-control" id="stra_dateStart" name="dateStart">
-                            </div>
-                        </div>
-
-                        <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
-                            <div class="input-group mb-2">
-                                <div class="input-group-prepend">
-                                    <div class="input-group-text">Date End:</div>
-                                </div>
-                                <input type="date" class="form-control" id="stra_dateEnd" name="dateEnd">
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
 
                     <!--------------------------------------------------------- End Partner Enablement/Recruitment Form Fields sTracert  -------------------------------------------- -->
@@ -426,7 +447,7 @@
                         </div>
                         <div class="card-body">
 
-                            <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                 <div class="input-group mb-2">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Product Model:</div>
@@ -434,7 +455,7 @@
                                 <input type="text" class="form-control" id="modal_prodModel" name="prod_model">
                                 </div>
                             </div>
-                            <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                 <div class="input-group mb-2">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Asset or Code:</div>
@@ -443,7 +464,7 @@
                                 </div>
                             </div>
 
-                                <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                                <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                     <div class="input-group mb-2">
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">Date Start:</div>
@@ -453,7 +474,7 @@
                                     </div>
                                 </div>
 
-                                <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                                <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                     <div class="input-group mb-2">
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">Date End:</div>
@@ -477,8 +498,8 @@
                             Technical Certification <i class="bi bi-vector-pen"></i>
                         </div>
                         <div class="card-body row">
-                            <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
-                                <div class="input-group mb-2">
+                            <div class="col  align-items-center gap-2">
+                                <div class="input-group">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Title:</div>
                                     </div>
@@ -486,20 +507,17 @@
                                 </div>
                             </div>
                             <div class="w-100"></div>
-                            <div class="col align-items-center gap-2 mb-4" style="margin-top: 15px;">
-                                <div class="input-group mb-2">
-                                    <div class="input-group-prepend">
-                                        <div class="input-group-text">Exam Code/Name:</div>
-                                    </div>
+                            <div class="col-md-4 align-items-center gap-2 mt-4" >
+                              <label for="examCode" class="form-label">Exam Code/Name:</label>
                                 <input type="text" class="form-control" id="modal_examCode" name="exam_code">
-                                </div>
+                               
                             </div>
 
-                            <div class="w-100"></div>
-                            <div class="col-md-4 d-flex align-items-center gap-4 mb-4">
-                                <label for="takeStatusDropdown" class="col-md-4">Take Status:</label>
+
+                            <div class="col-md-4 align-items-center gap-4 mt-4">
+                                <label for="takeStatusDropdown" class="form-label">Take Status:</label>
                             <select class="form-select" id="modal_takeStatusDropdown" data-bs-toggle="dropdown"
-                                    aria-haspopup="true" aria-expanded="false" style="width: 300px;" required
+                                    aria-haspopup="true" aria-expanded="false" 
                                     name="takeStatusDropdown" data-ar-take-status="">
                                     <option value="1">Take 1 </option>
                                     <option value="2">Take 2 </option>
@@ -507,20 +525,21 @@
                                 </select>
                             </div>
 
-                            <div class="col-md-3 d-flex align-items-center gap-2 mb-4">
-                                <label for="scoreDropdown" class="me-2">Score:</label>
+                            <div class="col-md-4 align-items-center gap-2 mt-4">
+                                <label for="scoreDropdown" class="form-label" >Score:</label>
                             <select class="form-select " id="modal_scoreDropdown" data-bs-toggle="dropdown"
-                                    aria-haspopup="true" aria-expanded="false" style="width: 300px;" required
+                                    aria-haspopup="true" aria-expanded="false" 
                                     name="score_type">
                                     <option value="Passed">Passed</option>
                                     <option value="Failed">Failed</option>
                                 </select>
 
                             </div>
-                            <div class="col-md-5 d-flex align-items-center gap-3 mb-4">
-                                <label for="examTypeDropdown" class="col-md-3">Exam Type:</label>
+
+                            <div class="col-md-4 align-items-center gap-3 mt-4">
+                                <label for="examTypeDropdown" class="form-label">Exam Type:</label>
                             <select class="form-select " id="modal_examTypeDropdown" data-bs-toggle="dropdown"
-                                    aria-haspopup="true" aria-expanded="false" style="width: 300px;" required
+                                    aria-haspopup="true" aria-expanded="false" 
                                     name="examTypeDropdown">
                                     <option value="1">Prometric Technical Exam</option>
                                     <option value="2">Prometric Sales Exam</option>
@@ -529,11 +548,12 @@
                                 </select>
 
                             </div>
-                            <div class="col-md-5 d-flex align-items-center mb-4" style="margin-top: 15px;">
-                                <label for="incentiveStatusDropdown" class="col-md-5">Incentive
+
+                            <div class="col-md-4 align-items-center mt-4">
+                                <label for="incentiveStatusDropdown" class="form-label" >Incentive
                                     Status:</label>
-                            <select class="form-select " id="modal_incentiveStatusDropdown" data-bs-toggle="dropdown"
-                                    aria-haspopup="true" aria-expanded="false" style="width: 300px;" required
+                                 <select class="form-select " id="modal_incentiveStatusDropdown" data-bs-toggle="dropdown"
+                                    aria-haspopup="true" aria-expanded="false" 
                                     name="incentiveStatusDropdown">
                                     <option value="1">For HR Request</option>
                                     <option value="2">Collected</option>
@@ -542,9 +562,14 @@
 
                             </div>
 
-                            <div class="col-md-7 d-flex align-items-center mb-4" style="margin-top: 15px;">
-                                <label for="incentiveDetailsDropdown" class="col-md-3  ">Incentive
-                                    Details:</label>
+                            <div class="col-md-4  align-items-center gap-2 mt-4">
+                                <label for="incentiveStatusDropdown" class="form-label">Incentive
+                                    Amount:</label>
+                                <input type="text" class="form-control" id="modal_amount" name="incentive_amt">
+                            </div>
+
+                            <div class="col-md-8 align-items-center mt-4">
+                                <label for="incentiveDetailsDropdown" class="form-label">Incentive Details:</label>
                             <select class="form-select" id="modal_incentiveDetailsDropdown" data-bs-toggle="dropdown"
                                 aria-haspopup="true" aria-expanded="false" required name="incentiveDetailsDropdown">
                                     <option value="1">Preferred - Complex (1 exam track) => P5000
@@ -574,15 +599,6 @@
                                 </select>
 
                             </div>
-
-                            <div class="col-md-5  align-items-center gap-2 mb-2" style="margin-top: 15px;">
-                                <div class="input-group mb-2">
-                                    <div class="input-group-prepend">
-                                        <div class="input-group-text">Incentive Amount:</div>
-                                    </div>
-                                <input type="text" class="form-control" id="modal_amount" name="incentive_amt">
-                                </div>
-                            </div>
                         </div>
                     </div>
 
@@ -592,7 +608,7 @@
                             Technology or Product Skills Development <i class="bi bi-gear"></i>
                         </div>
                         <div class="card-body">
-                            <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="form-group col align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                 <div class="input-group mb-2">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Technology/ Product Learned:</div>
@@ -610,7 +626,7 @@
                             Skills Development <i class="bi bi-lightbulb"></i>
                         </div>
                         <div class="card-body" row>
-                            <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="form-group col align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                 <div class="input-group mb-2">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Training Name:</div>
@@ -619,7 +635,7 @@
                                         name="training_Name_Input">
                                 </div>
                             </div>
-                            <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="form-group col align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                 <div class="input-group mb-2">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Location:</div>
@@ -628,7 +644,7 @@
                                     name="training_location">
                                 </div>
                             </div>
-                            <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="form-group col align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                 <div class="input-group mb-2">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Speaker/s:</div>
@@ -637,7 +653,7 @@
                                     name="training_speaker">
                                 </div>
                             </div>
-                            <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                 <div class="input-group mb-2">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Attendees:</div>
@@ -683,10 +699,11 @@
                                         Flyer:</label>
 
                                         <input type="file" class="form-control" id="modal_digiknowFlyersattachment" multiple name="modal_digiknowFlyersattachment[]" aria-describedby="digiknowFlyersattachment">
-                                        <p class="text" style="color: rgb(0, 0, 0);">Attachments:</p>
+                                </div>
+                                     <p class="text" style="color: rgb(0, 0, 0);">Attachments:</p>
                                       <div id="digiknowfileDisplay" class="mt-3" name="digiknowfileDisplay"> </div>
-
-
+                           
+                                <div class="form-group">
                                     <div class="align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                         <div class="mt-3 d-flex justify-content-left align-items-center">
                                             <div class="input-group" style="width:fit-content;margin-right:10px;">
@@ -716,7 +733,7 @@
                             Internal Project <i class="bi bi-journals"></i>
                         </div>
                         <div class="card-body">
-                            <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                 <div class="input-group mb-2">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">MSI Project Name:</div>
@@ -728,7 +745,7 @@
                                 </div>
                             </div>
 
-                            <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                 <div class="input-group mb-2">
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Compliance Percentage:</div>
@@ -746,8 +763,7 @@
                         </div>
 
                         <div class="card-body">
-                            <div id="attendancePerfect">
-                                <div class="col align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                                <div class="form-group col align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                     <div class="input-group mb-2">
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">Perfect Attendance:</div>
@@ -756,7 +772,6 @@
                                             name="modalperfectAttendance" value="">
                                     </div>
                                 </div>
-                            </div>
                         </div>
                     </div>
 
@@ -775,7 +790,7 @@
                             <div id="othersMemo">
 
 
-                                <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                                <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
 
 
                                     <div class="input-group mb-2">
@@ -800,7 +815,7 @@
                             </div>
 
 
-                            <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                            <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
 
 
                                 <div class="input-group mb-2">
@@ -844,10 +859,7 @@
                             <div class="card-body">
 
 
-                                <div id="engrFeedback">
-
-
-                                  <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                                  <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
                                         <div class="input-group mb-2">
 
 
@@ -864,58 +876,50 @@
 
                                         </div>
                                   </div>
-                                </div>
+                                  <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
 
 
-                            </div>
-
-
-                            <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
-
-
-                                <div class="input-group mb-2">
-
-
-                                    <div class="input-group-prepend">
-
-
-                                        <div class="input-group-text">Rating:</div>
-
-
-                                    </div>
-
-                                     <select class="form-control" id="modal_other_rating" id="other_rating"
-                                                style="width: 200px;" name="modal_other_rating">
-
-                                        <option value="" hidden> <--- Select Rating ---> </option>
-
-
-                                        <option value="1">1 Very Satifactory</option>
-
-
-                                        <option value="2">2 Satisfactory</option>
-
-
-                                        <option value="3">3 Just Right</option>
-
-
-                                        <option value="4">4 Unsatisfactory</option>
-
-
-                                        <option value="5">5 Very Unsatifactory</option>
-
-
-                                    </select>
-
-
-                                </div>
-
+                                        <div class="input-group mb-2">
+        
+        
+                                            <div class="input-group-prepend">
+        
+        
+                                                <div class="input-group-text">Rating:</div>
+        
+        
+                                            </div>
+        
+                                            <select class="form-control" id="modal_other_rating" 
+                                                        style="width: 200px;" name="modal_other_rating">
+        
+                                                <option value="" hidden> <--- Select Rating ---> </option>
+        
+        
+                                                <option value="1">1 Very Satifactory</option>
+        
+        
+                                                <option value="2">2 Satisfactory</option>
+        
+        
+                                                <option value="3">3 Just Right</option>
+        
+        
+                                                <option value="4">4 Unsatisfactory</option>
+        
+        
+                                                <option value="5">5 Very Unsatifactory</option>
+        
+        
+                                            </select>
+        
+        
+                                        </div>
+    
+    
+                                  </div>       
 
                             </div>
-
-
-                        
-
 
                     </div>
 
@@ -934,11 +938,7 @@
                           <div class="card-body">
 
 
-
-                            <div id="topic_input">
-
-
-                                    <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                                    <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
 
 
                                         <div class="input-group mb-2">
@@ -960,32 +960,34 @@
                                         </div>
 
                                     </div>
-                            </div>
 
+                                    <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                                        <div class="input-group mb-2">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">Date Start:</div>
+                                            </div>
+            
+            
+                                            <input type="date" class="form-control" id="modal_dateStart" name="modal_dateStart">
+            
+                                        </div>
+                                    </div>
+            
+                                    <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
+                                        <div class="input-group mb-2">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">Date End:</div>
+                                            </div>
+                                            <input type="date" class="form-control" id="modal_dateEnd" name="modal_dateEnd">
+                                        </div>
+                                    </div>
+
+                           
                           </div>
 
                         
 
-                        <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
-                            <div class="input-group mb-2">
-                                <div class="input-group-prepend">
-                                    <div class="input-group-text">Date Start:</div>
-                                </div>
-
-
-                                <input type="date" class="form-control" id="modal_dateStart" name="modal_dateStart">
-
-                            </div>
-                        </div>
-
-                        <div class="col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
-                            <div class="input-group mb-2">
-                                <div class="input-group-prepend">
-                                    <div class="input-group-text">Date End:</div>
-                                </div>
-                                <input type="date" class="form-control" id="modal_dateEnd" name="modal_dateEnd">
-                            </div>
-                        </div>
+                       
 
 
                     </div>
