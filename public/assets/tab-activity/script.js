@@ -191,7 +191,6 @@ $(document).ready(function () {
 
   // Initialize Select2 for Program_Create
   $('#Program_Create').select2({
-    width: '60%',
     placeholder: 'Select a program'
   });
 
@@ -207,7 +206,7 @@ $(document).ready(function () {
       success: function (data) {
         // Initialize Select2 with the fetched data and no default selection
         $('#Activity_Type_Create').empty().select2({
-          width: '60%',
+          width: '100%',
           data: $.map(data, function (activityType) {
             return {
               id: activityType,
@@ -234,7 +233,7 @@ $(document).ready(function () {
       success: function (data) {
         // Clear existing options and add new options with placeholder
         $('#Program_Create').empty().select2({
-          width: '60%',
+          width: '100%',
           data: $.map(data, function (program) {
             return {
               id: program,
@@ -681,7 +680,7 @@ function updateProductLine() {
 $(document).ready(function() {
   // Initialize Select2 with placeholder and allowClear
   $('#Program_Create').select2({
-    width: '60%',
+    width: '100%',
     placeholder: 'Select a program'
   });
 
@@ -697,7 +696,7 @@ $(document).ready(function() {
       success: function(data) {
         // Clear existing options and add new options with placeholder
         $('#Program_Create').empty().select2({
-          width: '60%',
+          width: '100%',
           data: $.map(data, function(activityType) {
             return {
               id: activityType,
@@ -713,6 +712,16 @@ $(document).ready(function() {
     });
   });
 });
+ // Function to trigger the date/month picker when the input gains focus
+ document.querySelectorAll('input[type="month"], input[type="date"]').forEach(function(input) {
+  input.addEventListener('click', function(event) {
+      // If the input already has focus, call showPicker again
+      if (document.activeElement === this && this.showPicker) {
+          this.showPicker();
+      }
+  });
+});
+
  // Add event listener to scoreDropdown
  document.getElementById('scoreDropdown').addEventListener('change', function() {
   var scoreDropdownValue = this.value; // Fetch the selected value
@@ -759,15 +768,53 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   var reportVal = document.getElementById('reportDropdown').value;
   var activityTypeDropdownValue = document.getElementById('Activity_Type_Create').value;
   var statusDropdownValue = document.getElementById('statusDropdown').value;
+  var venueInput = document.getElementById('venue');
+
+  var activityError = document.getElementById('activityError');
+  var activityError1 = document.getElementById('activityError1');
+  var copyToError = document.getElementById('copyToError');
+  var prodengrError = document.getElementById('prodengrError');
+  var resellersError = document.getElementById('resellersError');
+  var resellersContactError = document.getElementById('resellersContactError');
+  var resellersEmailError = document.getElementById('resellersEmailError');
+  var actTypeError = document.getElementById('actTypeError');
+  var programError = document.getElementById('programError');
+  var productLineError = document.getElementById('productLineError');
+  var engrError = document.getElementById('engrError');
+  var venueError = document.getElementById('venueError');
+  var trainingNameError = document.getElementById('trainingNameError');
+  var locationError = document.getElementById('locationError');
+  var speakerNameError = document.getElementById('speakerNameError');
+  var technologyError = document.getElementById('technologyError');
+  var examCodeError = document.getElementById('examCodeError');
+  var TakeStatusError = document.getElementById('TakeStatusError');
+  var scoreError = document.getElementById('scoreError');
+  var topicError = document.getElementById('topicError');
+  var dateStartError = document.getElementById('dateStartError');
+  var dateEndError = document.getElementById('dateEndError');
+  var prodModError = document.getElementById('prodModError');
+  var assetError = document.getElementById('assetError');
+  var pocDateStartError = document.getElementById('pocDateStartError');
+  var pocDateEndError = document.getElementById('pocDateEndError');
+  var digiKnowFileError = document.getElementById('digiKnowFileError');
+  var msiProjError = document.getElementById('msiProjError');
+  var comPercentError = document.getElementById('comPercentError');
+  var perfectAttError = document.getElementById('perfectAttError');
+  var memoIssuedError = document.getElementById('memoIssuedError');
+  var memoDetailsError = document.getElementById('memoIssuedError');
+  var engrFeedbackError = document.getElementById('memoIssuedError');
+  var engrRatingError = document.getElementById('memoIssuedError');
+
 
   // Check if the activity input field is visible and required
   var activityInput = document.getElementById('activityinput');
   if (activityInput && activityInput.offsetParent !== null && activityInput.value.trim() === '') {
       // If the field is visible and empty, show an error message
-      Swal.fire({ text: "Please specify the activity details.", icon: "warning"});
+      Swal.fire({ text: "Please specify the activity details", icon: "warning"});
       
       // Add indicator
       addIndicator(activityInput);
+      activityError1.innerText = "Please specify the activity details";
       // Scroll to the location of the indicator error
       scrollToElement(activityInput);
       return; // Prevent form submission
@@ -780,26 +827,36 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
         Swal.fire({ text: "Please specify the activity details.", icon: "warning"});
         // Add indicator
         addIndicator(activitybodyInput);
+       // Show an error message
+        activityError.innerText = "Please specify the activity details";
         // Scroll to the location of the indicator error
         scrollToElement(activitybodyInput);
         return; // Prevent form submission
+    } else {
+      // Clear error message if input is valid
+      activityError.innerText = '';
     }
   
   // Check if Product Engineers Only field is filled out
   var prodEngineersSelect = document.getElementById('prod_engineers');
   if (prodEngineersSelect  && prodEngineersSelect.offsetParent !== null && prodEngineersSelect.value.length === 0) {
-    Swal.fire({ text: "Please select at least one product engineer.", icon: "warning"});
+    Swal.fire({ text: "Please select at least one product engineer", icon: "warning"});
     addIndicator(prodEngineersSelect);
     // Scroll to the location of the indicator error
+    prodengrError.innerText = "Please select at least one Product Engineers";
     scrollToElement(prodEngineersSelect);
     return;
+  }else {
+    // Clear error message if input is valid
+    prodengrError.innerText = '';
   }
 
    // Check if Engineers Only field is filled out
    var EngineersSelect = document.getElementById('engineer');
    if (EngineersSelect  && EngineersSelect.offsetParent !== null && EngineersSelect.value.length === 0) {
-     Swal.fire({ text: "Please Specify Engineer Involve.", icon: "warning"});
+     Swal.fire({ text: "Please Specify Engineer Involved", icon: "warning"});
      addIndicator(EngineersSelect);
+     engrError.innerText = "Please specify the Engineer who accomplished the activity";
      // Scroll to the location of the indicator error
      scrollToElement(EngineersSelect);
      return;
@@ -811,6 +868,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
       Swal.fire({ text: "Please notify the Manager, Supervisor, and / or Secondary Engineer for the PL. Kindly fill up Copy To field.", icon: "warning"});
       // Add indicator
       addIndicator(sendCopyToSelect);
+      copyToError.innerText = "Please specify the Manager to be notified";
       // Scroll to the location of the indicator error
       scrollToElement(sendCopyToSelect);
       return;
@@ -822,6 +880,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
       Swal.fire({ text: "Please Specify the reseller.", icon: "warning"});
       // Add indicator
       addIndicator(resellersInput);
+          resellersError.innerText = "Please specify the Reseller";
       // Scroll to the location of the indicator error
       scrollToElement(resellersInput);
       return;
@@ -839,6 +898,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
 
       // Add indicator
       addIndicator(resellersContactInput);
+      resellersContactError.innerText = "Please specify the Reseller Contact";
       // Scroll to the location of the indicator error
       scrollToElement(resellersContactInput);
       return;
@@ -849,13 +909,14 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   if (resellersEmailInput && resellersEmailInput.offsetParent !== null && resellersEmailInput.value.trim() === '') {
       
     Swal.fire({
-      text: 'Please Specify contact details of ' + $('#resellersContact').val(),
+      text: 'Please Specify Email of ' + $('#resellersContact').val() + ' provided',
       icon: 'warning'
     });
     
 
       // Add indicator
       addIndicator(resellersEmailInput);
+      resellersEmailError.innerText = "Please specify the Reseller Email";
       // Scroll to the location of the indicator error
       scrollToElement(resellersEmailInput);
       return;
@@ -866,6 +927,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   if (programdropdown  && programdropdown.offsetParent !== null && programdropdown.value.length === 0) {
     Swal.fire({ text: "Please specify a program the activity is related to. Click NONE if it is not related to anything.", icon: "warning"});
     addIndicator(programdropdown);
+     programError.innerText = "Please specify a program the activity is related to";
     // Scroll to the location of the indicator error
     scrollToElement(programdropdown);
     return;
@@ -877,6 +939,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   if (activityTypeDropdown  && activityTypeDropdown.offsetParent !== null && activityTypeDropdown.value.length === 0) {
     Swal.fire({ text: "Please specify the activity type.", icon: "warning"});
     addIndicator(activityTypeDropdown);
+    actTypeError.innerText = "Please specify the activity Type";
     // Scroll to the location of the indicator error
     scrollToElement(activityTypeDropdown);
     return;
@@ -892,7 +955,8 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
    if (activityTypeDropdownValue === 'POC (Proof of Concept)') {
     if (prodModelInput  && prodModelInput.offsetParent !== null && prodModelInput.value.trim() === '') {
       Swal.fire({ text: "Please specify the product model.", icon: "warning"});
-      addIndicator(prodModelInput);
+      addIndicator(prodModelInput);    
+      prodModError.innerText = "Please specify the Product Model.";
       // Scroll to the location of the indicator error
       scrollToElement(prodModelInput);
       return;
@@ -900,6 +964,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     if (assetCodeInput  && assetCodeInput.offsetParent !== null && assetCodeInput.value.trim() === '') {
       Swal.fire({ text: "Please specify the asset code.", icon: "warning"});
       addIndicator(assetCodeInput);
+      assetError.innerText = "Please specify the Asset Code.";
       // Scroll to the location of the indicator error
       scrollToElement(assetCodeInput);
       return;
@@ -907,6 +972,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     if (dateStart  && dateStart.offsetParent !== null && dateStart.value.trim() === '') {
       Swal.fire({ text: "Please specify the start date.", icon: "warning"});
       addIndicator(dateStart);
+       pocDateStartError.innerText = "Please specify the start date.";
       // Scroll to the location of the indicator error
       scrollToElement(dateStart);
       return;
@@ -914,6 +980,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     if (dateEnd  && dateEnd.offsetParent !== null && dateEnd.value.trim() === '') {
       Swal.fire({ text: "Please specify the end date.", icon: "warning"});
       addIndicator(dateEnd);
+      pocDateEndError.innerText = "Please specify the end date.";
       // Scroll to the location of the indicator error
       scrollToElement(dateEnd);
       return;
@@ -928,6 +995,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     if (skillActType  && skillActType.offsetParent !== null && skillActType.value.length === 0) {
       Swal.fire({ text: "Please Activity type cannot be blank.", icon: "warning"});
       addIndicator(skillActType);
+      actTypeError.innerText = "Please specify the activity Type.";
       // Scroll to the location of the indicator error
       scrollToElement(skillActType);
       return;
@@ -935,6 +1003,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     if (prodLineValue  && prodLineValue.offsetParent !== null && prodLineValue.value.length === 0) {
       Swal.fire({ text: "Please specify the product line involve.", icon: "warning"});
       addIndicator(prodLineValue);
+      productLineError.innerText = "Please specify the product line involved.";
       // Scroll to the location of the indicator error
       scrollToElement(prodLineValue);
       return;
@@ -956,23 +1025,29 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
 
            // Check for required fields
            if (examCodeInput && examCodeInput.offsetParent !== null && examCodeInput.value.trim() === '') {
-            Swal.fire({ text: "Please Specify the Exam Code and Name.", icon: "warning"});
+            Swal.fire({ text: "Please Specify the Exam Code and Name", icon: "warning"});
             addIndicator(examCodeInput);
+            examCodeError.innerText = "Please specify the Exam Code and Name.";
             scrollToElement(examCodeInput);
             return;
         }
+
         if (takeStatusDropdownInput && takeStatusDropdownInput.offsetParent !== null && takeStatusDropdownInput.value.length === 0) {
-            Swal.fire({ text: "How many times did you take the exam? Be honest.", icon: "warning"});
+            Swal.fire({ text: "How many times did you take the exam? Be honest", icon: "warning"});
             addIndicator(takeStatusDropdownInput);
+           TakeStatusError.innerText = "Please specify how many times you take the exam.";
             scrollToElement(takeStatusDropdownInput);
             return;
         }
+
         if (scoreDropdownInput && scoreDropdownInput.offsetParent !== null && scoreDropdownInput.value.length === 0) {
             Swal.fire({ text: "Is it Failed or Passed. Please specify.", icon: "warning"});
             addIndicator(scoreDropdownInput);
+            scoreError.innerText = "Please specify the score.";
             scrollToElement(scoreDropdownInput);
             return;
         }
+
 
         // Check incentive conditions
         if ((incentiveValue.length !== 0) || (amountValue !== '')) {
@@ -1019,8 +1094,9 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     else if (activityTypeDropdownValue === 'Technology or Product Skills Devt') {//for Technology or Product Skills Devt
       var techprodLearnedInput = document.getElementById('techprodLearned');
       if (techprodLearnedInput  && techprodLearnedInput.offsetParent !== null && techprodLearnedInput.value.trim() === '') {
-        Swal.fire({ text: "Please specify the Technology or Product learned.", icon: "warning"});
+        Swal.fire({ text: "Please specify the Technology or Product learned", icon: "warning"});
         addIndicator(techprodLearnedInput);
+        technologyError.innerText = "Please specify the Technology or Product learned";
         // Scroll to the location of the indicator error
         scrollToElement(techprodLearnedInput);
         return;
@@ -1033,29 +1109,32 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
       var chkAttendess = document.querySelectorAll('input.chkAttendess:checked');
       if (chkAttendess.length === 0) {
         var firstCheckbox = document.querySelector('input.chkAttendess');
-        Swal.fire({ text: "Please select at least one attendee.", icon: "warning"});
+        Swal.fire({ text: "Please select at least one attendee", icon: "warning"});
         addIndicator(firstCheckbox);
         scrollToElement(firstCheckbox);
         return; // Prevent form submission
       }
 
       if (trainingNameInput  && trainingNameInput.offsetParent !== null && trainingNameInput.value.trim() === '') {
-        Swal.fire({ text: "Please specify Training Name.", icon: "warning"});
+        Swal.fire({ text: "Please specify Training Name", icon: "warning"});
         addIndicator(trainingNameInput);
+        trainingNameError.innerText = "Please specify Training Name";
         // Scroll to the location of the indicator error
         scrollToElement(trainingNameInput);
         return;
       }
       else if (locationInput  && locationInput.offsetParent !== null && locationInput.value.trim() === '') {
-        Swal.fire({ text: "Please Specify the Training Venue.", icon: "warning"});
+        Swal.fire({ text: "Please Specify the Training Venue", icon: "warning"});
         addIndicator(locationInput);
+        locationError.innerText = "Please specify the Training Venue";
         // Scroll to the location of the indicator error
         scrollToElement(locationInput);
         return;
       }
       else if (speakerInput  && speakerInput.offsetParent !== null && speakerInput.value.trim() === '') {
-        Swal.fire({ text: "Please specify the speakers.", icon: "warning"});
+        Swal.fire({ text: "Please specify the speakers", icon: "warning"});
         addIndicator(speakerInput);
+        speakerNameError.innerText = "Please specify the speakers";
         // Scroll to the location of the indicator error
         scrollToElement(speakerInput);
         return;
@@ -1064,6 +1143,14 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
  }
 // Others
  if (reportVal ==='8') { 
+  if (venueInput  && venueInput.offsetParent !== null && venueInput.value.trim() === '') {
+    Swal.fire({ text: "Please specify the venue of this activity", icon: "warning"});
+    addIndicator(venueInput);
+    venueError.innerText = "Please specify venue of this activity";
+    // Scroll to the location of the indicator error
+    scrollToElement(venueInput);
+    return;
+  }
   if (activityTypeDropdownValue != '') {
     // digiknow
     var digiknowFlyersattValid = document.getElementById('digiknowFlyersattValid');
@@ -1078,8 +1165,9 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
       }
     } 
     if (digiknowFlyersattValid && digiknowFlyersattValid.offsetParent !== null && digiknowFlyersattValid.value.trim() === '') {
-      Swal.fire({ text: "Please attach the DIGIKnow Flyer.", icon: "warning"});
+      Swal.fire({ text: "Please attach the DIGIKnow Flyer", icon: "warning"});
       addIndicator(digiknowFlyersattValid);
+      digiKnowFileError.innerText = "Please attach the DIGIKnow Flyer";
       // Scroll to the location of the indicator error
       scrollToElement(digiknowFlyersattValid);
       return;
@@ -1090,15 +1178,17 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     var CompliancePercentageInput = document.getElementById('modal_CompliancePercentage');
 
     if (MSIProjNameInput  && MSIProjNameInput.offsetParent !== null && MSIProjNameInput.value.trim() === '') {
-      Swal.fire({ text: "Please specify Training Name.", icon: "warning"});
+      Swal.fire({ text: "Please specify MSI Project Name", icon: "warning"});
       addIndicator(MSIProjNameInput);
+      msiProjError.innerText = "Please specify MSI Project Name";
       // Scroll to the location of the indicator error
       scrollToElement(MSIProjNameInput);
       return;
     }
     if (CompliancePercentageInput  && CompliancePercentageInput.offsetParent !== null && CompliancePercentageInput.value.trim() === '') {
-      Swal.fire({ text: "Please specify Training Name.", icon: "warning"});
+      Swal.fire({ text: "Please specify Compliance Percentage.", icon: "warning"});
       addIndicator(CompliancePercentageInput);
+      comPercentError.innerText = "Please specify Compliance Percentage";
       // Scroll to the location of the indicator error
       scrollToElement(CompliancePercentageInput);
       return;
@@ -1118,6 +1208,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     if (perfectAtt  && perfectAtt.offsetParent !== null && perfectAtt.value.trim() === '') {
       Swal.fire({ text: "Please specify the PA month and year.", icon: "warning"});
       addIndicator(perfectAtt);
+      perfectAttError.innerText = "Please specify the PA month and year";
       // Scroll to the location of the indicator error
       scrollToElement(perfectAtt);
       return;
@@ -1126,6 +1217,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     if (memoIssuedInput  && memoIssuedInput.offsetParent !== null && memoIssuedInput.value.trim() === '') {
       Swal.fire({ text: "Please specify the MEMO effectivity month and year.", icon: "warning"});
       addIndicator(memoIssuedInput);
+      memoIssuedError.innerText = "Please specify the MEMO effectivity month and year";
       // Scroll to the location of the indicator error
       scrollToElement(memoIssuedInput);
       return;
@@ -1135,13 +1227,15 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     if (engrFeedbackInput  && engrFeedbackInput.offsetParent !== null && engrFeedbackInput.value.trim() === '') {
       Swal.fire({ text: "Please specify the feedback on Engineer.", icon: "warning"});
       addIndicator(engrFeedbackInput);
+      engrFeedbackError.innerText = "Please specify the feedback on Engineer";
       // Scroll to the location of the indicator error
       scrollToElement(engrFeedbackInput);
       return;
     } 
     else if (other_ratingInput  && other_ratingInput.offsetParent !== null && other_ratingInput.value.trim() === '') {
-      Swal.fire({ text: "Please specify Training Name.", icon: "warning"});
+      Swal.fire({ text: "Please specify the rating on engineer.", icon: "warning"});
       addIndicator(other_ratingInput);
+      engrRatingError.innerText = "Please specify the rating on engineer";
       // Scroll to the location of the indicator error
       scrollToElement(other_ratingInput);
       return;
@@ -1150,18 +1244,21 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     if (topicNameInput  && topicNameInput.offsetParent !== null && topicNameInput.value.trim() === '') {
       Swal.fire({ text: "Please specify the topic.", icon: "warning"});
       addIndicator(topicNameInput);
+      topicError.innerText = "Please specify the topic";
       // Scroll to the location of the indicator error
       scrollToElement(topicNameInput);
       return;
     }else if (dateStartInput  && dateStartInput.offsetParent !== null && dateStartInput.value.trim() === '') {
       Swal.fire({ text: "Please specify the start date.", icon: "warning"});
       addIndicator(dateStartInput);
+      dateStartError.innerText = "Please specify the start date";
       // Scroll to the location of the indicator error
       scrollToElement(dateStartInput);
       return;
     }else if (dateEndInput  && dateEndInput.offsetParent !== null && dateEndInput.value.trim() === '') {
       Swal.fire({ text: "Please specify the end date.", icon: "warning"});
       addIndicator(dateEndInput);
+      dateEndError.innerText = "Please specify the end date";
       // Scroll to the location of the indicator error
       scrollToElement(dateEndInput);
       return;
@@ -1171,6 +1268,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   if (othersActType  && othersActType.offsetParent !== null && othersActType.value.length === 0) {   
     Swal.fire({ text: "Please Activity type cannot be blank.", icon: "warning"});
     addIndicator(othersActType);
+    actTypeError.innerText = "Please specify the Activity type";
     // Scroll to the location of the indicator error
     scrollToElement(othersActType);
     return;
@@ -1180,6 +1278,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     if (programdropdown2  && programdropdown2.offsetParent !== null && programdropdown2.value.length === 0) {
       Swal.fire({ text: "Please specify a program the activity is related to. Click NONE if it is not related to anything.", icon: "warning"});
       addIndicator(programdropdown2);
+      programError.innerText = "Please specify a program the activity is related to";
       // Scroll to the location of the indicator error
       scrollToElement(programdropdown2);
       return;
@@ -1233,7 +1332,7 @@ function addIndicator(inputElement) {
   // Remove the indicator after 3 seconds
   setTimeout(function() {
   removeIndicator(inputElement);
-  }, 1000);
+  }, 3000);
 
 }
 
@@ -1272,6 +1371,206 @@ $('#prod_engineers, #send_copy_to, #Activity_Type_Create, #product_line_select, 
   }
 });
 
+document.getElementById('activitybodyInput').addEventListener('input', function() {
+  var activityError = document.getElementById('activityError');
+  if (this.value.trim() !== '') {
+    activityError.innerText = '';
+  }
+});
+
+document.getElementById('activityinput').addEventListener('input', function() {
+  var activityError1 = document.getElementById('activityError1');
+  if (this.value.trim() !== '') {
+    activityError1.innerText = '';
+  }
+});
+$('#prod_engineers').on('select2:select select2:unselect', function (e) {
+  var prodengrError = document.getElementById('prodengrError');
+  if (e.params.data && e.params.data.text.trim() !== '') {
+    prodengrError.innerText = '';
+  }
+});
+$('#engineer').on('select2:select select2:unselect', function (e) {
+  var engrError = document.getElementById('engrError');
+  if (e.params.data && e.params.data.text.trim() !== '') {
+    engrError.innerText = '';
+  }
+});
+$('#send_copy_to').on('select2:select select2:unselect', function (e) {
+  var copyToError = document.getElementById('copyToError');
+  if (e.params.data && e.params.data.text.trim() !== '') {
+    copyToError.innerText = '';
+  }
+});
+document.getElementById('resellers').addEventListener('input', function() {
+  var resellersError = document.getElementById('resellersError');
+  if (this.value.trim() !== '') {
+    resellersError.innerText = '';
+  }
+});
+document.getElementById('resellersContact').addEventListener('input', function() {
+  var resellersContactError = document.getElementById('resellersContactError');
+  if (this.value.trim() !== '') {
+    resellersContactError.innerText = '';
+  }
+});
+
+document.getElementById('resellersEmail').addEventListener('input', function() {
+  var resellersEmailError = document.getElementById('resellersEmailError');
+  if (this.value.trim() !== '') {
+    resellersEmailError.innerText = '';
+  }
+});
+$('#Activity_Type_Create').on('select2:select select2:unselect', function (e) {
+  var actTypeError = document.getElementById('actTypeError');
+  if (e.params.data && e.params.data.text.trim() !== '') {
+    actTypeError.innerText = '';
+  }
+});
+$('#Program_Create').on('select2:select select2:unselect', function (e) {
+  var programError = document.getElementById('programError');
+  if (e.params.data && e.params.data.text.trim() !== '') {
+    programError.innerText = '';
+  }
+});
+document.getElementById('modal_prodModel').addEventListener('input', function() {
+  var prodModError = document.getElementById('prodModError');
+  if (this.value.trim() !== '') {
+    prodModError.innerText = '';
+  }
+});
+document.getElementById('modal_assetCode').addEventListener('input', function() {
+  var assetError = document.getElementById('assetError');
+  if (this.value.trim() !== '') {
+    assetError.innerText = '';
+  }
+});
+document.getElementById('modal_poc_dateStart').addEventListener('input', function() {
+  var pocDateStartError = document.getElementById('pocDateStartError');
+  if (this.value.trim() !== '') {
+    pocDateStartError.innerText = '';
+  }
+});
+document.getElementById('modal_poc_dateEnd').addEventListener('input', function() {
+  var pocDateEndError = document.getElementById('pocDateEndError');
+  if (this.value.trim() !== '') {
+    pocDateEndError.innerText = '';
+  }
+});
+$('#product_line_select').on('select2:select select2:unselect', function (e) {
+  var productLineError = document.getElementById('productLineError');
+  if (e.params.data && e.params.data.text.trim() !== '') {
+    productLineError.innerText = '';
+  }
+});
+document.getElementById('modal_examCode').addEventListener('input', function() {
+  var examCodeError = document.getElementById('examCodeError');
+  if (this.value.trim() !== '') {
+    examCodeError.innerText = '';
+  }
+});
+document.getElementById('modal_takeStatusDropdown').addEventListener('input', function() {
+  var TakeStatusError = document.getElementById('TakeStatusError');
+  if (this.value.trim() !== '') {
+    TakeStatusError.innerText = '';
+  }
+});
+document.getElementById('modal_scoreDropdown').addEventListener('input', function() {
+  var scoreError = document.getElementById('scoreError');
+  if (this.value.trim() !== '') {
+    scoreError.innerText = '';
+  }
+});
+document.getElementById('techprodLearned').addEventListener('input', function() {
+  var technologyError = document.getElementById('technologyError');
+  if (this.value.trim() !== '') {
+    technologyError.innerText = '';
+  }
+});
+document.getElementById('modal_trainingName').addEventListener('input', function() {
+  var trainingNameError = document.getElementById('technologyError');
+  if (this.value.trim() !== '') {
+    trainingNameError.innerText = '';
+  }
+});
+document.getElementById('modal_location').addEventListener('input', function() {
+  var locationError = document.getElementById('technologyError');
+  if (this.value.trim() !== '') {
+    locationError.innerText = '';
+  }
+});
+document.getElementById('modal_speaker').addEventListener('input', function() {
+  var speakerNameError = document.getElementById('technologyError');
+  if (this.value.trim() !== '') {
+    speakerNameError.innerText = '';
+  }
+});
+document.getElementById('venueInput').addEventListener('input', function() {
+  var venueError = document.getElementById('venueError');
+  if (this.value.trim() !== '') {
+    venueError.innerText = '';
+  }
+});
+document.getElementById('digiknowFlyersattValid').addEventListener('input', function() {
+  var digiKnowFileError = document.getElementById('digiKnowFileError');
+  if (this.value.trim() !== '') {
+    digiKnowFileError.innerText = '';
+  }
+});
+document.getElementById('modal_MSIProjName').addEventListener('input', function() {
+  var msiProjError = document.getElementById('msiProjError');
+  if (this.value.trim() !== '') {
+    msiProjError.innerText = '';
+  }
+});
+document.getElementById('modal_CompliancePercentage').addEventListener('input', function() {
+  var comPercentError = document.getElementById('comPercentError');
+  if (this.value.trim() !== '') {
+    comPercentError.innerText = '';
+  }
+});
+document.getElementById('modalperfectAttendance').addEventListener('input', function() {
+  var perfectAttError = document.getElementById('perfectAttError');
+  if (this.value.trim() !== '') {
+    perfectAttError.innerText = '';
+  }
+});
+document.getElementById('modal_engrFeedbackInput').addEventListener('input', function() {
+  var engrFeedbackError = document.getElementById('engrFeedbackError');
+  if (this.value.trim() !== '') {
+    engrFeedbackError.innerText = '';
+  }
+});
+document.getElementById('modal_memoIssued').addEventListener('input', function() {
+  var memoIssuedError = document.getElementById('memoIssuedError');
+  if (this.value.trim() !== '') {
+    memoIssuedError.innerText = '';
+  }
+});
+document.getElementById('modal_other_rating').addEventListener('input', function() {
+  var engrRatingError = document.getElementById('engrRatingError');
+  if (this.value.trim() !== '') {
+    engrRatingError.innerText = '';
+  }
+});
+document.getElementById('modal_topicName').addEventListener('input', function() {
+  var perfectAttError = document.getElementById('perfectAttError');
+  if (this.value.trim() !== '') {
+    perfectAttError.innerText = '';
+  }
+});
+document.getElementById('modal_dateStart').addEventListener('input', function() {
+  var dateStartError = document.getElementById('dateStartError');
+  if (this.value.trim() !== '') {
+    dateStartError.innerText = '';
+  }
+});
+document.getElementById('modal_dateEnd').addEventListener('input', function() {
+  var dateEndError = document.getElementById('dateEndError');
+  if (this.value.trim() !== '') {
+    dateEndError.innerText = '';
+  }
+});
 
 // Get all form inputs (including Select2 elements)
 var formInputs = document.querySelectorAll('input, select');
@@ -1345,12 +1644,3 @@ const DigiknowFlyerValidation = () => {
   }
 }
 
- // Function to trigger the date/month picker when the input gains focus
- document.querySelectorAll('input[type="month"], input[type="date"]').forEach(function(input) {
-  input.addEventListener('click', function(event) {
-      // If the input already has focus, call showPicker again
-      if (document.activeElement === this && this.showPicker) {
-          this.showPicker();
-      }
-  });
-});
