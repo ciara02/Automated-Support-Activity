@@ -88,7 +88,7 @@ class PointSystemController extends Controller
 
                 $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $tbl_pointSystem->id);
 
-                Mail::to(['ciara_dymosco@msi-ecs.com.ph', 'mak-mak_canta@msi-ecs.com.ph'])->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl));
+                Mail::to(['ciara_dymosco@msi-ecs.com.ph', 'mak-mak_canta@msi-ecs.com.ph', 'keem_eslera@msi-ecs.com.ph'])->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl));
             }
             // dd($request->all());
 
@@ -111,7 +111,7 @@ class PointSystemController extends Controller
     {
         try {
             $user = Auth::user();
-            $allowedEmails = ['ciara_dymosco@msi-ecs.com.ph', 'GDelCastillo@msi-ecs.com.ph', 'scalimutan@msi-ecs.com.ph', 'JDionisio@msi-ecs.com.ph']; //assistant manager
+            $allowedEmails = ['ciara_dymosco@msi-ecs.com.ph', 'GDelCastillo@msi-ecs.com.ph', 'scalimutan@msi-ecs.com.ph', 'JDionisio@msi-ecs.com.ph', 'keem_eslera@msi-ecs.com.ph']; //assistant manager
             $isAllowedToEdit = in_array($user->email, $allowedEmails);
 
             $record = tbl_pointSystem::findOrFail($id);
@@ -127,7 +127,7 @@ class PointSystemController extends Controller
     {
         try {
             $user = Auth::user();
-            $allowedEmails = ['ciara_dymosco@msi-ecs.com.ph', 'another@example.com'];
+            $allowedEmails = ['ciara_dymosco@msi-ecs.com.ph', 'keem_eslera@msi-ecs.com.ph'];
             $isAllowedToEdit = in_array($user->email, $allowedEmails);
 
             $record = tbl_pointSystem::findOrFail($id);
