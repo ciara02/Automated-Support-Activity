@@ -133,7 +133,7 @@ $(document).ready(function () {
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         $('#engineers_modal, #engineers_modal_two, #Copy_to').select2({
-            width: '60%',
+            width: '100%',
             dropdownParent: $('#exampleModal .modal-content'),
             multiple: true,
             ajax: {
@@ -170,7 +170,7 @@ $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         // Initialize Select2 for the time_reported dropdown
         $('#time_reported1').select2({
-            width: '60%',
+            width: '100%',
             dropdownParent: $('#exampleModal .modal-content'),
             ajax: {
                 url: '/tab-activity/create-activity/getTime_update',
@@ -208,7 +208,7 @@ $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         // Initialize Select2 for the time_reported dropdown
         $('#time_expected1').select2({
-            width: '60%',
+            width: '100%',
             dropdownParent: $('#exampleModal .modal-content'),
             ajax: {
                 url: '/tab-activity/create-activity/getTime_update',
@@ -244,7 +244,7 @@ $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         // Initialize Select2 for the time_reported dropdown
         $('#time_exited1').select2({
-            width: '60%',
+            width: '100%',
             dropdownParent: $('#exampleModal .modal-content'),
             ajax: {
                 url: '/tab-activity/create-activity/getTime_update',
@@ -1147,6 +1147,7 @@ $(document).ready(function () {
 function validateFormData() {
     var report = $('#reportDropdown1').val();
     var status = $('#statusDropdown1').val();
+    var activityType = $('#Activity_Type').val();
 
     var Product_line = $('#product_line').val();
     for (var i = 0; i < Product_line.length; i++) {
@@ -1160,7 +1161,7 @@ function validateFormData() {
     setTimeout(function() {
         $('input, select, textarea').removeClass('error');
         $('.select2-selection').removeClass('error');
-    }, 2000); // Delay execution by 1000 milliseconds (1 second)
+    }, 3000); // Delay execution by 1000 milliseconds (1 second)
 
     // Add conditional validation based on report and status values
     if (report === "Support Request" && status === "Pending") {
@@ -1194,7 +1195,6 @@ function validateFormData() {
             { element: $('#act_details_activity'), name: 'Activity Details' },
             { element: $('#Copy_to'), name: 'Copy To' },
             { element: $('#Date_Needed'), name: 'Date Needed' },
-            { element: $('#special_instruction'), name: 'Special Instruction' },
             { element: $('#Ref_No'), name: 'Reference Number' },
             ////////////////////// Contract Details ///////////////////////////////
             { element: $('#Reseller'), name: 'Reseller' },
@@ -1206,18 +1206,9 @@ function validateFormData() {
             { element: $('#end_user_loc'), name: 'End User Location' },
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
-            // { element: $('#program'), name: 'Program' },
+            { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            { element: $('#time_expected1'), name: 'Time Expected From Client' },
-            { element: $('#time_reported1'), name: 'Time Reported From Client' },
-            { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' },
-            ////////////////// Customer, Activity Done, Agreements //////////////////////
-            { element: $('#customerReqfield'), name: 'Customer Request' },
-            { element: $('#activity_donefield'), name: 'Activity Done' },
-            { element: $('#Agreementsfield'), name: 'Agreements' }
         );
     }
 
@@ -1242,14 +1233,14 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            // { element: $('#program'), name: 'Program' },
+            { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            { element: $('#time_expected1'), name: 'Time Expected From Client' },
-            { element: $('#time_reported1'), name: 'Time Reported From Client' },
-            { element: $('#time_exited1'), name: 'Time Exited From Client' },
+            // { element: $('#time_expected1'), name: 'Time Expected From Client' },
+            // { element: $('#time_reported1'), name: 'Time Reported From Client' },
+            // { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' }
+            // { element: $('#venue'), name: 'Venue' },
+            // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
     }
 
@@ -1269,15 +1260,24 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            // { element: $('#program'), name: 'Program' },
+            { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             // { element: $('#time_expected1'), name: 'Time Expected From Client' },
             // { element: $('#time_reported1'), name: 'Time Reported From Client' },
             // { element: $('#time_exited1'), name: 'Time Exited From Client' },
-            { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' }
+            { element: $('#engineers_modal_two'), name: 'Engineers' }
+            // { element: $('#venue'), name: 'Venue' },
+            // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
+        if (activityType === "POC (Proof of Concept)") {
+            requiredFields.push(  
+            { element: $('#modal_prodModel'), name: 'Product Model' },
+            { element: $('#modal_assetCode'), name: 'Asset Code' },
+            { element: $('#modal_poc_dateStart'), name: 'POC Date Start' },
+            { element: $('#modal_poc_dateEnd'), name: 'POC Date End' }
+            );
+          
+        }
     }
 
     if (report === 'iSupport Services' && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
@@ -1300,18 +1300,18 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            // { element: $('#program'), name: 'Program' },
+            { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            { element: $('#time_expected1'), name: 'Time Expected From Client' },
-            { element: $('#time_reported1'), name: 'Time Reported From Client' },
-            { element: $('#time_exited1'), name: 'Time Exited From Client' },
+            // { element: $('#time_expected1'), name: 'Time Expected From Client' },
+            // { element: $('#time_reported1'), name: 'Time Reported From Client' },
+            // { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' },
+            // { element: $('#venue'), name: 'Venue' },
+            // { element: $('#sendcopyto'), name: 'Send Copy To' },
             ////////////////// Customer, Activity Done, Agreements //////////////////////
-            { element: $('#customerReqfield'), name: 'Customer Request' },
-            { element: $('#activity_donefield'), name: 'Activity Done' },
-            { element: $('#Agreementsfield'), name: 'Agreements' }
+            // { element: $('#customerReqfield'), name: 'Customer Request' },
+            // { element: $('#activity_donefield'), name: 'Activity Done' },
+            // { element: $('#Agreementsfield'), name: 'Agreements' }
         );
     }
 
@@ -1331,19 +1331,28 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            // { element: $('#program'), name: 'Program' },
+            { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            { element: $('#time_expected1'), name: 'Time Expected From Client' },
-            { element: $('#time_reported1'), name: 'Time Reported From Client' },
-            { element: $('#time_exited1'), name: 'Time Exited From Client' },
+            // { element: $('#time_expected1'), name: 'Time Expected From Client' },
+            // { element: $('#time_reported1'), name: 'Time Reported From Client' },
+            // { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' },
+            // { element: $('#venue'), name: 'Venue' },
+            // { element: $('#sendcopyto'), name: 'Send Copy To' },
             ////////////////// Customer, Activity Done, Agreements //////////////////////
-            { element: $('#customerReqfield'), name: 'Customer Request' },
-            { element: $('#activity_donefield'), name: 'Activity Done' },
-            { element: $('#Agreementsfield'), name: 'Agreements' }
+            // { element: $('#customerReqfield'), name: 'Customer Request' },
+            // { element: $('#activity_donefield'), name: 'Activity Done' },
+            // { element: $('#Agreementsfield'), name: 'Agreements' }
         );
+        if (activityType === "POC (Proof of Concept)") {
+            requiredFields.push(  
+            { element: $('#modal_prodModel'), name: 'Product Model' },
+            { element: $('#modal_assetCode'), name: 'Asset Code' },
+            { element: $('#modal_poc_dateStart'), name: 'POC Date Start' },
+            { element: $('#modal_poc_dateEnd'), name: 'POC Date End' }
+            );
+          
+        }
     }
 
     if (report === 'Internal Enablement' && status === 'Pending') {
@@ -1353,15 +1362,23 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            // { element: $('#program'), name: 'Program' },
+            { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#time_expected1'), name: 'Time Expected From Client' },
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
             { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' }
+            // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
+        if (activityType === "POC (Proof of Concept)") {
+            requiredFields.push(  
+            { element: $('#stra_topicName'), name: 'Topic Name' },
+            { element: $('#stra_dateStart'), name: 'Date Start' },
+            { element: $('#stra_dateEnd'), name: 'Date End' },
+            );
+          
+        }
     }
 
     if (report === 'Internal Enablement' && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
@@ -1371,21 +1388,29 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            // { element: $('#program'), name: 'Program' },
+            { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#time_expected1'), name: 'Time Expected From Client' },
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
             { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' },
+            // { element: $('#sendcopyto'), name: 'Send Copy To' },
             ////////////////// Customer, Activity Done, Agreements //////////////////////
-            { element: $('#customerReqfield'), name: 'Customer Request' },
-            { element: $('#activity_donefield'), name: 'Activity Done' },
-            { element: $('#Agreementsfield'), name: 'Agreements' }
+            // { element: $('#customerReqfield'), name: 'Customer Request' },
+            // { element: $('#activity_donefield'), name: 'Activity Done' },
+            // { element: $('#Agreementsfield'), name: 'Agreements' }
         );
+        if (activityType === "POC (Proof of Concept)") {
+            requiredFields.push(  
+            { element: $('#stra_topicName'), name: 'Topic Name' },
+            { element: $('#stra_dateStart'), name: 'Date Start' },
+            { element: $('#stra_dateEnd'), name: 'Date End' },
+            );
+          
+        }
     }
-    if ((report === 'Skills Development' || report === 'Others') && (status === 'Pending' || status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
+    if (report === 'Skills Development' && (status === 'Pending' || status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
         requiredFields.push(
             ////////////////////// Activity Details ///////////////////////////////
             { element: $('#Activity_details'), name: 'Activity Details' },
@@ -1393,12 +1418,90 @@ function validateFormData() {
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
-            // { element: $('#program'), name: 'Program' },
+            { element: $('#program'), name: 'Program' },
+            { element: $('#product_line'), name: 'Product Line' },
+            { element: $('#engineers_modal_two'), name: 'Engineers' },
+            // { element: $('#venue'), name: 'Venue' },
+            // { element: $('#sendcopyto'), name: 'Send Copy To' }
+        );
+        if (activityType === "Technical Certification " || activityType === "Sales Certification") {
+            requiredFields.push(  
+            { element: $('#modal_examCode'), name: 'Exam Code' },
+            { element: $('#modal_takeStatusDropdown'), name: 'Take Status' },
+            { element: $('#modal_scoreDropdown'), name: 'Score' },
+            );
+          
+        }
+        if (activityType === "Technology or Product Skills Development" ) {
+            requiredFields.push(  
+            { element: $('#modal_techprodLearned'), name: 'Technology/ Product Learned' },
+            );
+          
+        }
+        if (activityType === "Vendor Training" || activityType === "Bootcamp Attended" || activityType === "TCT (Technology Cross Training)" || activityType === "TPS Led Softskills Training" || activityType === "HR-Led Training") {
+            requiredFields.push(  
+            { element: $('#modal_trainingName'), name: 'Training Name' },
+            { element: $('#modal_location'), name: 'Location' },
+            { element: $('#modal_speaker'), name: 'Speaker' },
+            );
+        }
+    }
+    if (report === 'Others' && (status === 'Pending' || status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
+        requiredFields.push(
+            ////////////////////// Activity Details ///////////////////////////////
+            { element: $('#Activity_details'), name: 'Activity Details' },
+
+            ////////////////////// Activity Summary Report ///////////////////////////////
+            { element: $('#act_date'), name: 'Activity Date' },
+            { element: $('#Activity_Type'), name: 'Activity Type' },
+            { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' }
+            // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
+        if (activityType === "DIGIKnow") {
+            requiredFields.push(  
+            { element: $('#modal_digiknowFlyersattachment'), name: 'DIGIKnow Attachment' },
+
+            );
+          
+        }
+        if (activityType === "Internal Project" ) {
+            requiredFields.push(  
+            { element: $('#modal_MSIProjName'), name: 'MSI Project Name' },
+            { element: $('#modal_CompliancePercentage'), name: 'Compliance Percentage' },
+            );
+          
+        }
+        if (activityType === "Perfect Attendance under Merit" ) {
+            requiredFields.push(  
+            { element: $('#modalperfectAttendance'), name: 'Perfect Attendance' },
+            );
+          
+        }
+        if (activityType === "Memo from HR under Demerit" ) {
+            requiredFields.push(  
+            { element: $('#modal_memoIssued'), name: 'Memo Issued' },
+            { element: $('#modal_memoDetails'), name: 'Memo Details' },
+            );
+          
+        }
+        if (activityType === "Feedback On Engineer" ) {
+            requiredFields.push(  
+            { element: $('#modal_engrFeedbackInput'), name: 'Engineer Feedback' },
+            { element: $('#modal_other_rating'), name: 'Engineer Rating' },
+            );
+          
+        }
+        if (activityType === "Train To Retain (T2R)" ) {
+            requiredFields.push(  
+            { element: $('#modal_topicName'), name: 'Topic' },
+            { element: $('#modal_dateStart'), name: 'Date Start' },
+            { element: $('#modal_dateEnd'), name: 'Date End' },
+            );
+          
+        }
     }
 
     // Add other fields that are always required
@@ -1407,16 +1510,18 @@ function validateFormData() {
         { element: $('#statusDropdown1'), name: 'Status' }
     );
 
-    var scrollToError = false;
-    var firstErrorField = null;
+    // Variable to track if the form is valid
+    var isFormValid = true;
 
     for (var i = 0; i < requiredFields.length; i++) {
         var field = requiredFields[i];
         var value = field.element.val();
 
+        // Clear previous error messages
+        field.element.removeClass('error');
+        field.element.closest('.col-md-4, .col-md-12, .form-group').find('.error-message').remove();
 
         if (value === undefined || value === "" || (field.element.is("select") && !field.element.find("option:selected").val())) {
-
             Swal.fire({ text: field.name + " is required.", icon: "warning" });
 
             if (field.element.hasClass('select2-hidden-accessible')) {
@@ -1425,11 +1530,13 @@ function validateFormData() {
                 field.element.addClass('error'); // Add error class to regular elements
             }
 
-            if (!scrollToError) {
-                scrollToError = true;
-                firstErrorField = field.element; // Store the first error field
-            }
+            field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' is required.</div>');
 
+            // Set the form validity flag to false
+            isFormValid = false;
+
+            // Skip the remaining checks for this field
+            continue;
         }
 
         if ((field.name === 'Reseller Contact' || field.name === 'End User Contact')) {
@@ -1437,49 +1544,54 @@ function validateFormData() {
                 Swal.fire({ text: field.name + " should contain only numbers or start with a '+' sign.", icon: "warning" });
 
                 field.element.addClass('error');
-                return false;
+                field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' is required.</div>');
+                // Set the form validity flag to false
+                isFormValid = false;
+
+                // Skip the remaining checks for this field
+                continue;
             }
 
             if (!/^\+?\d{0,12}$/.test(value)) { // Check if it has more than 12 digits after optional "+"
-                Swal.fire({ text: field.name + "  contains too many numbers.", icon: "warning" });
+                Swal.fire({ text: field.name + " contains too many numbers.", icon: "warning" });
                 field.element.addClass('error');
-                return false;
-            }
+                field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' is required.</div>');
+                // Set the form validity flag to false
+                isFormValid = false;
 
-            if (!scrollToError) {
-                scrollToError = true;
-                firstErrorField = field.element; // Store the first error field
+                // Skip the remaining checks for this field
+                continue;
             }
-
         }
-
 
         // Check if the field should only contain valid email addresses
         if ((field.name === 'Reseller Email' || field.name === 'End User Email' || field.name === 'Send Copy To') && (value !== "" && value !== null && !/@/.test(value))) {
-            Swal.fire({ text: field.name + "  should contain a valid email address.", icon: "warning" });
+            Swal.fire({ text: field.name + " should contain a valid email address.", icon: "warning" });
             field.element.addClass('error');
-        
-            if (!scrollToError) {
-                scrollToError = true;
-                firstErrorField = field.element; // Store the first error field
-            }
+            field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' is required.</div>');
+            // Set the form validity flag to false
+            isFormValid = false;
 
+            // Skip the remaining checks for this field
+            continue;
+        }
+    }
+
+        // Attach event listeners to remove error message on input
+        for (var i = 0; i < requiredFields.length; i++) {
+            var field = requiredFields[i];
+            field.element.on('input change', function() {
+                $(this).removeClass('error');
+                $(this).closest('.col-md-4, .col-md-12, .form-group').find('.error-message').remove();
+            });
         }
 
-       
-        if (scrollToError) {
-            // Scroll to the first field with an error within the modal
-            var modalBody = $('#exampleModal');
-            var scrollTopValue = firstErrorField.offset().top - modalBody.offset().top + modalBody.scrollTop();
-
-            modalBody.animate({
-                scrollTop: scrollTopValue - 20 // Adjust scroll position as needed
-            }, 500);
-            return false;
+        // Prevent form submission if the form is not valid
+        if (!isFormValid) {
+            event.preventDefault();
+        }else{
+            return true;
         }
-}
-
-    return true;
 }
 
 

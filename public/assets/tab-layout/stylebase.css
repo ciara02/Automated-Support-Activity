@@ -208,12 +208,13 @@ div.dataTables_wrapper div.dataTables_length select {
 /* Footer styles */
 .footer {
     position: relative;
-    min-height: 5vh;
+    min-height: 50px;
     width: 100%;
+    margin-top: 2%;
 }
 
 .fixed-bottom {
-    position:absolute;
+    position: fixed;
     bottom: 0;
     left: 0;
     width: 100%;

@@ -1211,7 +1211,7 @@ $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         const category = $('#report_category .report').text().replace(/\//g, '_');
         $('#Activity_Type').select2({
-            width: '60%',
+            width: '100%',
             dropdownParent: $('#exampleModal .modal-content'),
             ajax: {
                 url: `/getActivityTypes/${encodeURIComponent(category)}`,
@@ -1397,7 +1397,7 @@ $(document).ready(function () {
 
             // Initialize select2 for #Activity_Type
             $('#Activity_Type').select2({
-                width: '60%',
+                width: '100%',
                 dropdownParent: $('#exampleModal .modal-content'),
                 ajax: {
                     url: `/getActivityTypes/${encodeURIComponent(category)}`,
@@ -1417,7 +1417,7 @@ $(document).ready(function () {
 
             // Initialize select2 for #program
             $('#program').select2({
-                width: '60%',
+                width: '100%',
                 dropdownParent: $('#exampleModal .modal-content'),
                 ajax: {
                     url: `/getProgram/${encodeURIComponent(category)}`,
@@ -1507,7 +1507,7 @@ $(document).ready(function () {
         // console.log(category);
         // Ensure category is not empty
         $('#program').select2({
-            width: '60%',
+            width: '100%',
             dropdownParent: $('#exampleModal .modal-content'),
             ajax: {
                 url: `/getProgram/${encodeURIComponent(category)}`,
