@@ -88,7 +88,7 @@
 <center>
     <div class="container">
         <div class="header d-flex justify-content-center align-items-center">
-            <img src="cid:official-logo.png" class="img-responsive" style="height: 75px;">
+            <img src="{{ asset('assets/img/official-logo.png') }}" class="img-responsive" style="height: 75px;">
         </div>
 
         <div class="main">
