@@ -138,7 +138,7 @@
 
                                 <div class="col-md-4 align-items-center gap-2">
                                     <label for="Date_Filed" class="form-label">Date Filed:</label>
-                                    <input type="date" class="form-control" id="Date_Filed" value="" required>
+                                    <input type="text" class="form-control" id="Date_Filed" value="" required>
                                 </div>
 
                                 <div class="col-md-4 align-items-center gap-2 mt-2">
@@ -155,7 +155,7 @@
 
                                 <div class="col-md-4 align-items-center gap-2 mt-2">
                                     <label for="Date_Needed" class="form-label">Date Needed:</label>
-                                    <input type="date" class="form-control" id="Date_Needed" placeholder=""
+                                    <input type="text" class="form-control" id="Date_Needed" placeholder="mm/dd/yyyy"
                                         value="" required>
                                 </div>
 
@@ -248,7 +248,7 @@
                             <div class="row">
                                 <div class="col-md-4 align-items-center gap-2 mt-2">
                                     <label for="act_date" class="form-label">Activity Date:</label>
-                                    <input type="date" class="form-control" id="act_date" value=""
+                                    <input type="text" class="form-control" id="act_date" value=""
                                         name="activity_date" required>
                                 </div>
 
@@ -422,7 +422,7 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Date Start:</div>
                                     </div>
-                                    <input type="date" class="form-control" id="stra_dateStart" name="dateStart">
+                                    <input type="text" class="form-control" id="stra_dateStart" name="dateStart" placeholder="mm/dd/yyyy">
                                 </div>
                             </div>
 
@@ -431,7 +431,7 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Date End:</div>
                                     </div>
-                                    <input type="date" class="form-control" id="stra_dateEnd" name="dateEnd">
+                                    <input type="text" class="form-control" id="stra_dateEnd" name="dateEnd" placeholder="mm/dd/yyyy">
                                 </div>
                             </div>
                         </div>
@@ -470,7 +470,7 @@
                                             <div class="input-group-text">Date Start:</div>
                                         </div>
 
-                                        <input type="date" class="form-control" id="modal_poc_dateStart" name="poc_dateStart">
+                                        <input type="text" class="form-control" id="modal_poc_dateStart" name="poc_dateStart" placeholder="mm/dd/yyyy">
                                     </div>
                                 </div>
 
@@ -481,7 +481,7 @@
                                         </div>
 
 
-                                        <input type="date" class="form-control" id="modal_poc_dateEnd" name="poc_dateEnd">
+                                        <input type="text" class="form-control" id="modal_poc_dateEnd" name="poc_dateEnd" placeholder="mm/dd/yyyy">
 
                                     </div>
                                 </div>
@@ -806,7 +806,7 @@
 
 
 
-                                        <input type="date" class="form-control" id="modal_memoIssued" name="modal_memoIssued">
+                                        <input type="text" class="form-control" id="modal_memoIssued" name="modal_memoIssued" placeholder="mm/dd/yyyy">
 
                                     </div>
 
@@ -968,7 +968,7 @@
                                             </div>
             
             
-                                            <input type="date" class="form-control" id="modal_dateStart" name="modal_dateStart">
+                                            <input type="text" class="form-control" id="modal_dateStart" name="modal_dateStart" placeholder="mm/dd/yyyy">
             
                                         </div>
                                     </div>
@@ -978,7 +978,7 @@
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text">Date End:</div>
                                             </div>
-                                            <input type="date" class="form-control" id="modal_dateEnd" name="modal_dateEnd">
+                                            <input type="text" class="form-control" id="modal_dateEnd" name="modal_dateEnd" placeholder="mm/dd/yyyy">
                                         </div>
                                     </div>
 
@@ -1149,7 +1149,7 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="date" class="form-label">Date Created:</label>
-                                <input type="date" class="form-control" id="date" required>
+                                <input type="text" class="form-control" id="date" required placeholder="mm/dd/yyyy">
                                 <input type="hidden" id="time" name="time">
                             </div>
 
@@ -1179,7 +1179,7 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                                 <label for="activity_date" class="form-label">Activity Date:</label>
-                                <input type="date" class="form-control" id="activity_date" placeholder=""
+                                <input type="text" class="form-control" id="activity_date" placeholder="mm/dd/yyyy"
                                     value="" required>
                             </div>
 
