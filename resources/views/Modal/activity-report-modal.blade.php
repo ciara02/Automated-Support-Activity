@@ -1052,6 +1052,7 @@
     </div>
 </div>
 
+
 <!-- Second Modal -->
 <div class="modal fade" id="forwardmodal" tabindex="-1" aria-labelledby="forwardmodalLabel"aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered  modal-m">
@@ -1064,27 +1065,43 @@
                 <div class="mb-3">
                     <label for="txtTo" class="form-label"><b>To:</b></label>
                     <input type="email" class="form-control" id="txtTo" name="txtTo"
-                        placeholder="Enter Recipient email address" title="Indicate Email address separated by comma(,)." required
-                        multiple />
+                        placeholder="Enter Email Address" title="Indicate Email address separated by comma(,)."
+                        required multiple />
+                    <!-- Error -->
+                    <div class="error-message" id="error-txtTo"></div>
+                    <!-- Error -->
                 </div>
                 <div class="mb-3">
                     <label for="txtCC" class="form-label"><b>CC:</b></label>
                     <input type="email" class="form-control" id="txtCC" name="txtCC"
                         placeholder="Optional Field" title="Indicate Email address separated by comma(,)." multiple />
+                    <!-- Error -->
+                    <div class="error-message" id="error-txtCC"></div>
+                    <!-- Error -->
                 </div>
                 <div class="mb-3">
                     <label for="txtBCC" class="form-label"><b>BCC:</b></label>
                     <input type="email" class="form-control" id="txtBCC" name="txtBCC"
                         placeholder="Optional Field" />
+                    <!-- Error -->
+                    <div class="error-message" id="error-txtBCC"></div>
+                    <!-- Error -->
                 </div>
                 <div class="mb-3">
                     <label for="txtSubject" class="form-label"><b>Subject:</b></label>
                     <input type="text" class="form-control" id="txtSubject" name="txtSubject"
                         placeholder="Enter Subject" required />
+                    <!-- Error -->
+                    <div class="error-message" id="error-txtSubject"></div>
+                    <!-- Error -->
                 </div>
                 <div class="mb-3">
                     <label for="txtMessage" class="form-label"><b>Message:</b></label>
-                    <textarea id="txtMessage" name="txtMessage" class="form-control"   placeholder="Enter Message Here" style="height: 200px; resize: vertical;"></textarea>
+                    <textarea id="txtMessage" name="txtMessage" class="form-control" placeholder="Enter Message Here"
+                        style="height: 200px; resize: vertical;"></textarea>
+                    <!-- Error -->
+                    <div class="error-message" id="error-txtMessage"></div>
+                    <!-- Error -->
                 </div>
             </div>
             <div class="modal-footer d-flex justify-content-center gap-2 custom-position">
@@ -1096,6 +1113,7 @@
         </div>
     </div>
 </div>
+
 </div>
 
 </div>
