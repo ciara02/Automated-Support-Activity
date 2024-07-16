@@ -57,12 +57,12 @@
 
             <div class="col-2 d-flex p-2 align-items-center">
                 <label class="pe-2"><b>From</b></label>
-                <input type="date" class="form-control" name="StartDate" id="startDate" />
+                <input type="text" class="form-control startDate" name="StartDate" id="startDate" placeholder="mm/dd/yyyy"/>
             </div>
-
+            
             <div class="col-2 d-flex p-2 align-items-center">
                 <label class="pe-2"><b>To</b></label>
-                <input type="date" class="form-control" name="EndDate" id="endDate" />
+                <input type="text" class="form-control endDate" name="EndDate" id="endDate" placeholder="mm/dd/yyyy"/>
             </div>
 
             <div class="col-2 d-flex p-2 align-items-center">
