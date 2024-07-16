@@ -199,14 +199,30 @@ $(document).ready(function () {
     $("#sendactivity").off("click").on("click", function () {
         $("#loading-overlay").show();
 
+        // function validateEmail(email) {
+        //     var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        //     return re.test(email);
+        // }
         function validateEmail(email) {
-            var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return re.test(email);
+            var re = /^[^\s@]+@[^\s@]+$/; // Basic email pattern
+            var domain = "@msi-ecs.com.ph";
+            return re.test(email) && email.endsWith(domain);
         }
 
         function getEmails(input) {
             return input.split(',').map(email => email.trim()).filter(email => email !== '');
         }
+
+        function showError(inputId, message) {
+            $("#" + inputId).next(".error-message").text(message).show();
+        }
+
+        function clearErrors() {
+            $(".error-message").text("").hide();
+        }
+
+        clearErrors();
+
 
         var sendTo = getEmails($('#txtTo').val());
         var sendCC = getEmails($('#txtCC').val());
@@ -217,23 +233,55 @@ $(document).ready(function () {
         var invalidEmails = sendTo.filter(email => !validateEmail(email));
 
         if (invalidEmails.length > 0) {
+            showError("txtTo", "*Invalid email/s: " + invalidEmails.join(', '));
             Swal.fire({
-                text: "Please provide valid email addresses. Invalid emails: " + invalidEmails.join(', '),
+                text: "Please provide valid email addresses ending with @msi-ecs.com.ph. Invalid email/s: " + invalidEmails.join(', '),
                 icon: "warning"
             });
             $("#loading-overlay").hide();
             return; // Abort the process
         }
 
-        if (sendTo.length === 0 || sendSubject.trim() === '' || sendMessage.trim() === '') {
-            var missingField = sendTo.length === 0 ? 'Recipient Email Address' : sendSubject.trim() === '' ? 'Subject' : 'Message';
+        if (sendTo.length === 0) {
+            showError("txtTo", "*Please provide an Email Address.");
             Swal.fire({
-                text: "Please provide " + missingField,
+                text: "Please provide an Email Address.",
                 icon: "warning"
             });
             $("#loading-overlay").hide();
             return; // Abort the process
         }
+
+        if (sendSubject.trim() === '') {
+            showError("txtSubject", "*Please provide a Subject.");
+            Swal.fire({
+                text: "Please provide a Subject.",
+                icon: "warning"
+            });
+            $("#loading-overlay").hide();
+            return; // Abort the process
+        }
+
+        if (sendMessage.trim() === '') {
+            showError("txtMessage", "*Please provide a Message.");
+            Swal.fire({
+                text: "Please provide a Message.",
+                icon: "warning"
+            });
+            $("#loading-overlay").hide();
+            return; // Abort the process
+        }
+
+
+        // if (sendTo.length === 0 || sendSubject.trim() === '' || sendMessage.trim() === '') {
+        //     var missingField = sendTo.length === 0 ? 'Email Address' : sendSubject.trim() === '' ? 'Subject' : 'Message';
+        //     Swal.fire({
+        //         text: "Please provide " + missingField,
+        //         icon: "warning"
+        //     });
+        //     $("#loading-overlay").hide();
+        //     return; // Abort the process
+        // }
 
         var report = $('#reportDropdown1').val();
         var status = $('#statusDropdown1').val();

@@ -19,20 +19,17 @@ use App\Http\Controllers\EmailSendingController;
 //Log Out
 Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout');
 
-//Approve
-Route::get('/approve/{hash}/{type}/{action}', [EmailSendingController::class, 'approve'])->name('approve');
+///////////////////////////////// Approve and Disapprove of Email Based Approvals 
 
-//Approve Project
-Route::get('/approve/{hash}/{type}/{action}', [EmailSendingController::class, 'projectapprove'])->name('projectapprove'); 
+
 //Project Disapprove-Redirect to Disapprove page link
 Route::get('/disapprove/project/{hash}', [EmailSendingController::class, 'projectdisapprovedpage'])->name('projectdisapprovedpage');
 //Project Disapprove-Save-Comment
 Route::post('/save-comment-project', [EmailSendingController::class, 'savecommentproject'])->name('save-comment-project');
-
-
 //Disapprove
 Route::get('/disapprove/{hash}', [EmailSendingController::class, 'disapprovepage'])->name('disapprove');
 Route::post('/save-comment', [EmailSendingController::class, 'saveComment'])->name('save-comment');
+
 
 Route::group(['middleware'=>['AuthExisted']], function(){
 Route::get('/', [AzureController::class, 'login'])->name('login.page');
@@ -116,10 +113,8 @@ Route::post('/EmailTemplate/Act-Report-Email-Forward/send', [EmailSendingControl
 Route::post('/EmailTemplate/Act-Report-Email-Forward/sendtoclient', [EmailSendingController::class, 'SendtoClient'])->name('sendtoclient.email');
 // Route::post('/EmailTemplate/Act-Report-Email-Forward/SendforPendingActivityAcceptance', [EmailSendingController::class, 'SendforPendingActivityAcceptance'])->name('SendforApproval.email');
 Route::post('/EmailTemplate/Act-Report-Email-Forward/EditforPendingActivityAcceptance', [EmailSendingController::class, 'EditforPendingActivityAcceptance'])->name('EditApproval.email');
-
-// Route::get('/approve/{hash}', [EmailSendingController::class, 'approve'])->name('approve');
-
-
+//Approve
+Route::get('/approve/{hash}/{type}/{action}', [EmailSendingController::class, 'approve'])->name('approve');
 
 // ACTIVITY COMPLETION ACCEPTANCE
 Route::get('/tab-activity/ActivityCompletionAcceptance', [ActivityController::class, 'ActCompletionAcceptanceIndex'])->name('tab-activity-completion-acceptance.index');
@@ -172,6 +167,9 @@ Route::get('/EmailTemplate/Act-Report-Email-Forward/RetrieveAttachment', [EmailS
 // Send Email 
 Route::post('/EmailTemplate/Act-Report-Email-Forward/ProjectSenttoClient', [EmailSendingController::class, 'ProjectSenttoClient'])->name('project.send');
 
+// Approve Project
+Route::get('/project-approve/{hash}/{type}/{action}', [EmailSendingController::class, 'projectapprove'])->name('projectapprove'); 
+
 //Redirect to Project Sign Off
 Route::get('/EmailTemplate/Act-Report-Email-Forward/ProjectSign-Off-View', [EmailSendingController::class, 'ProjectSignOffView'])->name('completion.acceptance.approval');
 
@@ -194,8 +192,10 @@ Route::get('/tab-isupport-service/project-sign-off/print', [ISupportController::
 Route::get('/tab-isupport-service/project-sign-off/project-signoff-modal', [ISupportController::class, 'projectSignOffModal'])->name('tab-isupport-service.project-sign-off.project-signoff-modal');
 Route::put('/tab-isupport-service/update', [ISupportController::class, 'editProjectSignoffModal'])->name('tab-isupport-service.update');
 
+
 // REPORT (TAB)
 Route::get('/tab-report/index', [ReportController::class, 'index'])->name('tab-report.index');
+
 Route::post('/tab-activity/getProjName', [ReportController::class, 'ProjName']);
 Route::get('/tab-report/DigiKnowEngr', [ReportController::class, 'DigiKnowPerEngr'])->name('DigiKnow.Engineer');
 
