@@ -41,6 +41,7 @@ class CertificationController extends Controller
             'att_id',
             'ar_activity',
             'ar_venue',
+            'tbl_activityReport.ar_id',
             'ar_sendCopyTo'
         )
             ->leftJoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')

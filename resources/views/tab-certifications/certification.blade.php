@@ -69,6 +69,7 @@
                     <th>Exam Code</th>
                     <th>Score</th>
                     <th>Takes</th>
+                    <th style="display:none"></th>
 
                 </tr>
             </thead>
@@ -78,9 +79,8 @@
                     @foreach ($incentives as $incentive)
                         <tr class="clickable-row" data-toggle="modal"
                             data-refNo="{{ $incentive->ar_refNo . '|' . $incentive->ProductCode . '|' . $incentive->program_name . '|' . $incentive->report_name . '|' . $incentive->status_name . '|' . $incentive->ar_activity . '|' . $incentive->ar_activityDate . '|' . $incentive->ar_venue . '|' . $incentive->ar_sendCopyTo}}  "
-                             data-attachments="{{ $incentive->att_name }}"
-                            data-ar-take-status="{{ $incentive->ar_takeStatus }}">                
-                            <td class="release-status">Un-realeased</td>
+                             data-attachments="{{ $incentive->att_name }}" data-ar-take-status="{{ $incentive->ar_takeStatus }}">                
+                            <td class="release-status">Un-released</td>
                             <td class="incentive-status">{{ $incentive->incStatus_name ?? 'Undefined' }}</td>
                             <td class="date">{{ $incentive->ar_activityDate }}</td>
                             <td class="engr">{{ $incentive->engr_name }}</td>
@@ -102,6 +102,9 @@
                                 {{ $incentive->ar_takeStatus }}
                                 {{ $incentive->ar_takeStatus == 1 ? 'take' : 'takes' }}
 
+                            </td>
+                            <td class="ar_id" style="display:none">
+                                {{ $incentive->ar_id }}
                             </td>
                         </tr>
                     @endforeach
