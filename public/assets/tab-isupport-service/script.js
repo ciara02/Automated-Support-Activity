@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var projCodeSelect = document.getElementById('projectCode');
         if (!projCodeSelect.value) {
             Swal.fire({ text: "Please select a Project Code.", icon: "warning"});
-            scrollToElement(projCodeSelect);
+            // scrollToElement(projCodeSelect);
             addIndicator(projCodeSelect);
             return;
         }
@@ -432,7 +432,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var projectNameSelect = document.getElementById('projectName');
         if (!projectNameSelect.value) {
             Swal.fire({ text: "Please fill out the Project Name field.", icon: "warning"});
-            scrollToElement(projectNameSelect);
+            // scrollToElement(projectNameSelect);
             addIndicator(projectNameSelect);
             return;
         }
@@ -440,7 +440,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var serviceCategory = document.getElementById('serviceCategory');
         if (!serviceCategory.value) {
             Swal.fire({ text: "Please select a Service Category.", icon: "warning"});
-            scrollToElement(serviceCategory);
+            // scrollToElement(serviceCategory);
             addIndicator(serviceCategory);
             return;
         }
@@ -448,7 +448,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var projectManager = document.getElementById('projectManager');
         if (!projectManager.value) {
             Swal.fire({ text: "Please select a Project Manager.", icon: "warning"});
-            scrollToElement(projectManager);
+            // scrollToElement(projectManager);
             addIndicator(projectManager);
             return;
         }
@@ -456,7 +456,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var projectMandays = document.getElementById('projectMandays');
         if (!projectMandays.value) {
             Swal.fire({ text: "Please fill out the Project Manday/s field.", icon: "warning"});
-            scrollToElement(projectMandays);
+            // scrollToElement(projectMandays);
             addIndicator(projectMandays);
             return;
         }
@@ -464,7 +464,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var projectAmountGross = document.getElementById('projectAmountGross');
         if (!projectAmountGross.value) {
             Swal.fire({ text: "Please select a Project Manager.", icon: "warning"});
-            scrollToElement(projectAmountGross);
+            // scrollToElement(projectAmountGross);
             addIndicator(projectAmountGross);
             return;
         }
@@ -472,7 +472,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var poNumber = document.getElementById('poNumber');
         if (!poNumber.value) {
             Swal.fire({ text: "Please fill out the PO # field.", icon: "warning"});
-            scrollToElement(poNumber);
+            // scrollToElement(poNumber);
             addIndicator(poNumber);
             return;
         }
@@ -480,7 +480,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var soNumber = document.getElementById('soNumber');
         if (!soNumber.value) {
             Swal.fire({ text: "Please fill out the SO # field.", icon: "warning"});
-            scrollToElement(soNumber);
+            // scrollToElement(soNumber);
             addIndicator(soNumber);
             return;
         }

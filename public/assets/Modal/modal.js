@@ -31,7 +31,7 @@ $(document).ready(function () {
 
 
         if ((reportValue === 'iSupport Services' || reportValue === '2')) {
-            
+
             $('#projecttype').show();
             $('#projectname').show();
             $('#completion_acceptance').show();
@@ -404,7 +404,7 @@ $(document).ready(function () {
         } else {
             $('#completion_acceptance').hide();
         }
-    
+
         //Enable the report name and report status dropdown
         $('#reportDropdown1').prop('disabled', true);
         $('#statusDropdown1').prop('disabled', true);
@@ -526,9 +526,9 @@ $(document).ready(function () {
             });
 
             // Stracert
-            var straCert_TopicName   = $('#stra_topicName').val();
-            var straCert_DateStart   = $('#stra_dateStart').val();
-            var straCert_DateEnd   = $('#stra_dateEnd').val();
+            var straCert_TopicName = $('#stra_topicName').val();
+            var straCert_DateStart = $('#stra_dateStart').val();
+            var straCert_DateEnd = $('#stra_dateEnd').val();
             console.log('Original Date Start:', straCert_DateStart);
             console.log('Original Date End:', straCert_DateEnd);
 
@@ -695,25 +695,25 @@ $(document).ready(function () {
                     console.log('Response from server:', response);
                     if (response.ar_id) {
                         console.log('Generated ar_id:', response.ar_id);
-                
+
                         // Define a function to handle file uploads
                         function handleFileUpload(fileInputId, url, callback) {
                             var file_data = $(fileInputId).prop('files');
                             console.log('File data:', file_data);
-                
+
                             if (file_data && file_data.length > 0) {
                                 var form_data = new FormData();
                                 form_data.append('ar_id', response.ar_id);
-                
+
                                 for (var i = 0; i < file_data.length; i++) {
                                     form_data.append('file_data[]', file_data[i]);
                                 }
-                
+
                                 // Log FormData entries
                                 form_data.forEach(function (value, key) {
                                     console.log(key, value);
                                 });
-                
+
                                 // Make the AJAX request
                                 $.ajax({
                                     url: url,
@@ -730,7 +730,7 @@ $(document).ready(function () {
                                     error: function (xhr, status, error) {
                                         console.error('Error:', error);
                                         $("#loading-overlay").hide();
-                                        Swal.fire({ text: "Error saving files.", icon: "error"});
+                                        Swal.fire({ text: "Error saving files.", icon: "error" });
                                     }
                                 });
                             } else {
@@ -738,19 +738,19 @@ $(document).ready(function () {
                                 if (callback) callback();
                             }
                         }
-                
+
                         // Define a function to handle the final success message
                         function finalSuccessMessage() {
                             $("#loading-overlay").hide();
-                            Swal.fire({ text: "Saved successfully!", icon: "success"});
+                            Swal.fire({ text: "Saved successfully!", icon: "success" });
                             $('#exampleModal').modal('hide');
                             location.reload();
                         }
-                
+
                         // Counter to keep track of completed uploads
                         var uploadCounter = 0;
                         var totalUploads = 2; // Number of file upload inputs
-                
+
                         // Callback function to check if all uploads are done
                         function uploadCallback() {
                             uploadCounter++;
@@ -758,21 +758,21 @@ $(document).ready(function () {
                                 finalSuccessMessage();
                             }
                         }
-                
+
                         // Handle the first file upload scenario
                         handleFileUpload('#upload_file', '/tab-activity/index/editImage', uploadCallback);
-                
+
                         // Handle the second file upload scenario
-                        handleFileUpload('#modal_digiknowFlyersattachment', '/tab-activity/index/editDigiknowImage', uploadCallback);                
+                        handleFileUpload('#modal_digiknowFlyersattachment', '/tab-activity/index/editDigiknowImage', uploadCallback);
                     } else {
                         $("#loading-overlay").hide();
-                        Swal.fire({ text: "Saved successfully!", icon: "success"});
+                        Swal.fire({ text: "Saved successfully!", icon: "success" });
                     }
                 },
                 error: function (xhr, status, error) {
                     console.error('Error:', error);
                     $("#loading-overlay").hide();
-                    Swal.fire({ text: "Error Saving data", icon: "error"});
+                    Swal.fire({ text: "Error Saving data", icon: "error" });
                 }
             });
         }
@@ -784,364 +784,364 @@ $(document).ready(function () {
 $(document).ready(function () {
 
     $("#saveCloneButton").off("click").on("click", function () {
-    if (validateFormData()) {
-        $("#loading-overlay").show();
+        if (validateFormData()) {
+            $("#loading-overlay").show();
 
-        /// Report Details 
-        ///////////////////// 1st phase  Header //////////////////////////
-        var report = $('#reportDropdown1').val();
-        var status = $('#statusDropdown1').val();
-        var projtype = $('#projtype_button1').val();
-        var projname = $('#myDropdown1  option:selected').text().trim();
-        var reference_num = $('#reference_no .reference_no').text();
+            /// Report Details 
+            ///////////////////// 1st phase  Header //////////////////////////
+            var report = $('#reportDropdown1').val();
+            var status = $('#statusDropdown1').val();
+            var projtype = $('#projtype_button1').val();
+            var projname = $('#myDropdown1  option:selected').text().trim();
+            var reference_num = $('#reference_no .reference_no').text();
 
-        ///////////////////// 2nd phase Activity Details //////////////////////////
-        var act_details = $('#Activity_details').val();
-        console.log("aCTIVITY: ", act_details);
-        var act_details_req = $('#act_details_requester').val();
-        var product_engr = $('#engineers_modal option:selected')
-            .map(function () {
-                return $(this).text().trim();
-            })
-            .get()
-            .join(', ');
-        console.log("Product Engineer:", product_engr)
-        var date_filed = $('#Date_Filed').val();
-        var act_details_activity = $('#act_details_activity').val();
-        // var copy_to = $('#Copy_to').val();
+            ///////////////////// 2nd phase Activity Details //////////////////////////
+            var act_details = $('#Activity_details').val();
+            console.log("aCTIVITY: ", act_details);
+            var act_details_req = $('#act_details_requester').val();
+            var product_engr = $('#engineers_modal option:selected')
+                .map(function () {
+                    return $(this).text().trim();
+                })
+                .get()
+                .join(', ');
+            console.log("Product Engineer:", product_engr)
+            var date_filed = $('#Date_Filed').val();
+            var act_details_activity = $('#act_details_activity').val();
+            // var copy_to = $('#Copy_to').val();
 
-        var copy_to = $('#Copy_to option:selected')
-            .map(function () {
-                return $(this).text().trim();
-            })
-            .get()
-            .join(', ');
-        console.log("Copy To:", copy_to)
+            var copy_to = $('#Copy_to option:selected')
+                .map(function () {
+                    return $(this).text().trim();
+                })
+                .get()
+                .join(', ');
+            console.log("Copy To:", copy_to)
 
-        var date_needed = $('#Date_Needed').val();
-        var special_instr = $('#special_instruction').val();
+            var date_needed = $('#Date_Needed').val();
+            var special_instr = $('#special_instruction').val();
 
-        ///////////////////// 3rd phase Contract Details//////////////////////////
+            ///////////////////// 3rd phase Contract Details//////////////////////////
 
-        var reseller = $('#Reseller').val();
-        var reseller_contact = $('#reseller_contact_info').val();
-        var reseller_phone_email = $('#reseller_phone_email').val();
-        var enduser_name = $('#end_user_name').val();
-        var enduser_contact = $('#end_user_contact').val();
-        var enduser_email = $('#end_user_email').val();
-        var enduser_location = $('#end_user_loc').val();
+            var reseller = $('#Reseller').val();
+            var reseller_contact = $('#reseller_contact_info').val();
+            var reseller_phone_email = $('#reseller_phone_email').val();
+            var enduser_name = $('#end_user_name').val();
+            var enduser_contact = $('#end_user_contact').val();
+            var enduser_email = $('#end_user_email').val();
+            var enduser_location = $('#end_user_loc').val();
 
-        ///////////////////// 4th phase Activity Summary Report //////////////////////////
+            ///////////////////// 4th phase Activity Summary Report //////////////////////////
 
-        var Act_date = $('#act_date').val();
-        var Activity_type = $('#Activity_Type').val();
-        var Program = $('#program').val();
+            var Act_date = $('#act_date').val();
+            var Activity_type = $('#Activity_Type').val();
+            var Program = $('#program').val();
 
-        // Assuming Product_line is an array
-        var Product_line = $('#product_line').val();
+            // Assuming Product_line is an array
+            var Product_line = $('#product_line').val();
 
-        // Trim each element in the array
-        for (var i = 0; i < Product_line.length; i++) {
-            Product_line[i] = Product_line[i].trim();
-        }
-
-        var Time_expected1 = $('#time_expected1').val();
-        var Time_reported1 = $('#time_reported1').val();
-        var Time_exited1 = $('#time_exited1').val();
-
-        var engineer_name = $('#engineers_modal_two').val();
-
-        var Venue = $('#venue').val();
-        var Send_copy_to = $('#sendcopyto').val();
-
-        var formData = [];
-        $(".participantposition").each(function () {
-            var participant = $(this).find(".participant").val();
-            var position = $(this).find(".position").val();
-            if (participant !== undefined && position !== undefined && participant !== "" && position !== "") {
-                formData.push({ participant: participant, position: position });
+            // Trim each element in the array
+            for (var i = 0; i < Product_line.length; i++) {
+                Product_line[i] = Product_line[i].trim();
             }
-        });
 
-        console.log("Data:", formData);
+            var Time_expected1 = $('#time_expected1').val();
+            var Time_reported1 = $('#time_reported1').val();
+            var Time_exited1 = $('#time_exited1').val();
 
-        ///////////////////// 5th phase Activity Summary Report //////////////////////////
+            var engineer_name = $('#engineers_modal_two').val();
 
-        var customer_req = $('#customerReqfield').val();
-        var Activity_Done = $('#activity_donefield').val();
-        var Agreements = $('#Agreementsfield').val();
+            var Venue = $('#venue').val();
+            var Send_copy_to = $('#sendcopyto').val();
 
-        console.log("Customer:", customer_req);
-        console.log("Activity Done:", Activity_Done);
-        console.log("Agreements:", Agreements);
-
-        ///////////////////// 6th phase Activity Summary Report //////////////////////////
-
-        var ActionPlanRecommendation = [];
-        $(".actionplan").each(function () {
-            var plantarget = $(this).find(".PlanTarget").val();
-            var details = $(this).find(".Details").val();
-            var planowner = $(this).find(".PlanOwner").val();
-            if (plantarget !== undefined && details !== undefined && planowner !== undefined
-                && plantarget !== "" && details !== "" && planowner !== "") {
-                ActionPlanRecommendation.push({ plantarget: plantarget, details: details, planowner: planowner });
-            }
-        });
-
-         // Stracert
-         var straCert_TopicName   = $('#stra_topicName').val();
-         var straCert_DateStart   = $('#stra_dateStart').val();
-         var straCert_DateEnd   = $('#stra_dateEnd').val();
-         console.log('Original Date Start:', straCert_DateStart);
-         console.log('Original Date End:', straCert_DateEnd);
-
-         // POC
-         var productModel = $('#modal_prodModel').val();
-         var assetCode = $('#modal_assetCode').val();
-         var poc_dateStart = $('#modal_poc_dateStart').val();
-         var poc_dateEnd = $('#modal_poc_dateEnd').val();
-
-         // Technical Cert
-         var tech_Title = $('#modal_title').val();
-         var tech_examCode = $('#modal_examCode').val();
-         var tech_status = $('#modal_takeStatusDropdown').val();
-         var tech_ScoreDropdown = $('#modal_scoreDropdown').val();
-         var tech_examType = $('#modal_examTypeDropdown').val();
-         var tech_incStatus = $('#modal_incentiveStatusDropdown').val();
-         var tect_incDetails = $('#modal_incentiveDetailsDropdown').val();
-         var tech_examAmount = $('#modal_amount').val();
-
-         // Technology
-         var Tech_ProdLearned = $('#modal_techprodLearned').val();
-
-         // Skills Dev
-         var skills_trainingName = $('#modal_trainingName').val();
-         var skills_speaker = $('#modal_speaker').val();
-         var skills_location = $('#modal_location').val();
-         var skill_bpcheckBox = $('#bpCheckbox').is(':checked') ? 1 : 0;
-         var skills_eucheckbox = $('#euCheckbox').is(':checked') ? 1 : 0;
-         var skill_msicheckbox = $('#MSICheckbox').is(':checked') ? 1 : 0;
-
-         // DigiKnow
-         var Digi_flyers = $('#modal_digiknowFlyersattachment').val();
-         var bp_digiCheckbox = $('#modal_bpDigiCheckbox').is(':checked') ? 1 : 0;
-         var eu_digiCheckbox = $('#modal_euDigiCheckbox').is(':checked') ? 1 : 0;
-
-         // Internal Proj
-         var internal_Msi = $('#modal_MSIProjName').val();
-         var internal_Percent = $('#modal_CompliancePercentage').val();
-         var internal_Attendance = $('#modalperfectAttendance').val();
-
-         // Memo
-         var memo_Issued = $('#modal_memoIssued').val();
-         var memo_Details = $('#modal_memoDetails').val();
-
-         // Feedback
-         var engr_feedback = $('#modal_engrFeedbackInput').val();
-         var engr_rating = $('#modal_other_rating').val();
-
-         // T2R
-         var T2R_topic = $('#modal_topicName').val();
-         var T2R_datestart = $('#modal_dateStart').val();
-         var T2R_dateEnd = $('#modal_dateEnd').val();
-
-
-
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
-
-        // Make the first AJAX request
-        $.ajax({
-            type: 'POST',
-            url: '/tab-activity/index/saveclonedata',
-            data: {
-                report: report,
-                status: status,
-                projname: projname,
-                projtype: projtype,
-                reference_num: reference_num,
-
-                act_details: act_details,
-                act_details_req: act_details_req,
-                product_engr: product_engr,
-                copy_to: copy_to,
-                date_filed: date_filed,
-                act_details_activity: act_details_activity,
-                date_needed: date_needed,
-                special_instr: special_instr,
-
-                reseller: reseller,
-                reseller_contact: reseller_contact,
-                reseller_phone_email: reseller_phone_email,
-                enduser_name: enduser_name,
-                enduser_contact: enduser_contact,
-                enduser_email: enduser_email,
-                enduser_location: enduser_location,
-
-                Act_date: Act_date,
-                Activity_type: Activity_type,
-                Program: Program,
-                Product_line: Product_line,
-                Time_expected1: Time_expected1,
-                Time_reported1: Time_reported1,
-                Time_exited1: Time_exited1,
-                engineer_name: engineer_name,
-                Venue: Venue,
-                Send_copy_to: Send_copy_to,
-
-                formData: formData,
-
-                customer_req: customer_req,
-                Activity_Done: Activity_Done,
-                Agreements: Agreements,
-
-                ActionPlanRecommendation: ActionPlanRecommendation,
-
-                ////////////////Stracert/////////////////////////
-                Stra_TopicName: straCert_TopicName,
-                Stra_DateStart: straCert_DateStart,
-                Stra_DateEnd: straCert_DateEnd,
-
-                /////////////POC///////////////////////////////
-                POC_ProdModel: productModel,
-                POC_AssetCode: assetCode,
-                POC_DateStart: poc_dateStart,
-                POC_DateEnd: poc_dateEnd,
-
-                /////////////Technology Certificate///////////////////////////////
-                Tech_Title: tech_Title,
-                Tech_examCode: tech_examCode,
-                Tech_status: tech_status,
-                Tech_ScoreDropdown: tech_ScoreDropdown,
-                Tech_examType: tech_examType,
-                Tech_incStatus: tech_incStatus,
-                Tect_incDetails: tect_incDetails,
-                Tech_examAmount: tech_examAmount,
-
-                /////////////////Tech Learned/////////////////////////////
-                Tech_ProdLearned: Tech_ProdLearned,
-
-                ////////////////////Skills Development///////////////////////
-                Skills_trainingName: skills_trainingName,
-                Skills_speaker: skills_speaker,
-                Skills_location: skills_location,
-                Skill_bpcheckBox: skill_bpcheckBox,
-                Skills_eucheckbox: skills_eucheckbox,
-                Skill_msicheckbox: skill_msicheckbox,
-
-                // Digiknow
-                Digi_flyers: Digi_flyers,
-                Bp_digiCheckbox: bp_digiCheckbox,
-                Eu_digiCheckbox: eu_digiCheckbox,
-
-                ////Internal
-                Internal_Msi: internal_Msi,
-                Internal_Percent: internal_Percent,
-                Internal_Attendance: internal_Attendance,
-
-                // Memo
-                Memo_Issued: memo_Issued,
-                Memo_Details: memo_Details,
-
-                // Feedback
-                Engr_feedback: engr_feedback,
-                Engr_rating: engr_rating,
-
-                // T2R
-                T2R_topic: T2R_topic,
-                T2R_datestart: T2R_datestart,
-                T2R_dateEnd: T2R_dateEnd,               
-            },
-            success: function (response) {
-                console.log('Response from server:', response);
-                if (response.ar_id) {
-                    console.log('Generated ar_id:', response.ar_id);
-            
-                    // Define a function to handle file uploads
-                    function handleFileUpload(fileInputId, url, callback) {
-                        var file_data = $(fileInputId).prop('files');
-                        console.log('File data:', file_data);
-            
-                        if (file_data && file_data.length > 0) {
-                            var form_data = new FormData();
-                            form_data.append('ar_id', response.ar_id);
-            
-                            for (var i = 0; i < file_data.length; i++) {
-                                form_data.append('file_data[]', file_data[i]);
-                            }
-            
-                            // Log FormData entries
-                            form_data.forEach(function (value, key) {
-                                console.log(key, value);
-                            });
-            
-                            // Make the AJAX request
-                            $.ajax({
-                                url: url,
-                                dataType: 'text',
-                                cache: false,
-                                contentType: false,
-                                processData: false,
-                                data: form_data,
-                                type: 'post',
-                                success: function (output) {
-                                    console.log('Response from server:', output);
-                                    if (callback) callback();
-                                },
-                                error: function (xhr, status, error) {
-                                    console.error('Error:', error);
-                                    $("#loading-overlay").hide();
-                                    Swal.fire({ text: "Error saving files.", icon: "error"});
-                                }
-                            });
-                        } else {
-                            console.log('No files uploaded.');
-                            if (callback) callback();
-                        }
-                    }
-            
-                    // Define a function to handle the final success message
-                    function finalSuccessMessage() {
-                        $("#loading-overlay").hide();
-                        Swal.fire({ text: "Saved successfully!", icon: "success"});
-                        $('#exampleModal').modal('hide');
-                        location.reload();
-                    }
-            
-                    // Counter to keep track of completed uploads
-                    var uploadCounter = 0;
-                    var totalUploads = 2; // Number of file upload inputs
-            
-                    // Callback function to check if all uploads are done
-                    function uploadCallback() {
-                        uploadCounter++;
-                        if (uploadCounter === totalUploads) {
-                            finalSuccessMessage();
-                        }
-                    }
-            
-                    // Handle the first file upload scenario
-                    handleFileUpload('#upload_file', '/tab-activity/index/editImage', uploadCallback);
-            
-                    // Handle the second file upload scenario
-                    handleFileUpload('#modal_digiknowFlyersattachment', '/tab-activity/index/editDigiknowImage', uploadCallback);                
-                } else {
-                    $("#loading-overlay").hide();
-                               Swal.fire({ text: "Saved successfully!", icon: "success"});
+            var formData = [];
+            $(".participantposition").each(function () {
+                var participant = $(this).find(".participant").val();
+                var position = $(this).find(".position").val();
+                if (participant !== undefined && position !== undefined && participant !== "" && position !== "") {
+                    formData.push({ participant: participant, position: position });
                 }
-            },
-            error: function (xhr, status, error) {
-                console.error('Error:', error);
-                // Hide loading overlay and enable screen
-                $("#loading-overlay").hide();
-                Swal.fire({ text: "Error Saving data", icon: "error"});
+            });
 
-            }
-        });
-     }
+            console.log("Data:", formData);
+
+            ///////////////////// 5th phase Activity Summary Report //////////////////////////
+
+            var customer_req = $('#customerReqfield').val();
+            var Activity_Done = $('#activity_donefield').val();
+            var Agreements = $('#Agreementsfield').val();
+
+            console.log("Customer:", customer_req);
+            console.log("Activity Done:", Activity_Done);
+            console.log("Agreements:", Agreements);
+
+            ///////////////////// 6th phase Activity Summary Report //////////////////////////
+
+            var ActionPlanRecommendation = [];
+            $(".actionplan").each(function () {
+                var plantarget = $(this).find(".PlanTarget").val();
+                var details = $(this).find(".Details").val();
+                var planowner = $(this).find(".PlanOwner").val();
+                if (plantarget !== undefined && details !== undefined && planowner !== undefined
+                    && plantarget !== "" && details !== "" && planowner !== "") {
+                    ActionPlanRecommendation.push({ plantarget: plantarget, details: details, planowner: planowner });
+                }
+            });
+
+            // Stracert
+            var straCert_TopicName = $('#stra_topicName').val();
+            var straCert_DateStart = $('#stra_dateStart').val();
+            var straCert_DateEnd = $('#stra_dateEnd').val();
+            console.log('Original Date Start:', straCert_DateStart);
+            console.log('Original Date End:', straCert_DateEnd);
+
+            // POC
+            var productModel = $('#modal_prodModel').val();
+            var assetCode = $('#modal_assetCode').val();
+            var poc_dateStart = $('#modal_poc_dateStart').val();
+            var poc_dateEnd = $('#modal_poc_dateEnd').val();
+
+            // Technical Cert
+            var tech_Title = $('#modal_title').val();
+            var tech_examCode = $('#modal_examCode').val();
+            var tech_status = $('#modal_takeStatusDropdown').val();
+            var tech_ScoreDropdown = $('#modal_scoreDropdown').val();
+            var tech_examType = $('#modal_examTypeDropdown').val();
+            var tech_incStatus = $('#modal_incentiveStatusDropdown').val();
+            var tect_incDetails = $('#modal_incentiveDetailsDropdown').val();
+            var tech_examAmount = $('#modal_amount').val();
+
+            // Technology
+            var Tech_ProdLearned = $('#modal_techprodLearned').val();
+
+            // Skills Dev
+            var skills_trainingName = $('#modal_trainingName').val();
+            var skills_speaker = $('#modal_speaker').val();
+            var skills_location = $('#modal_location').val();
+            var skill_bpcheckBox = $('#bpCheckbox').is(':checked') ? 1 : 0;
+            var skills_eucheckbox = $('#euCheckbox').is(':checked') ? 1 : 0;
+            var skill_msicheckbox = $('#MSICheckbox').is(':checked') ? 1 : 0;
+
+            // DigiKnow
+            var Digi_flyers = $('#modal_digiknowFlyersattachment').val();
+            var bp_digiCheckbox = $('#modal_bpDigiCheckbox').is(':checked') ? 1 : 0;
+            var eu_digiCheckbox = $('#modal_euDigiCheckbox').is(':checked') ? 1 : 0;
+
+            // Internal Proj
+            var internal_Msi = $('#modal_MSIProjName').val();
+            var internal_Percent = $('#modal_CompliancePercentage').val();
+            var internal_Attendance = $('#modalperfectAttendance').val();
+
+            // Memo
+            var memo_Issued = $('#modal_memoIssued').val();
+            var memo_Details = $('#modal_memoDetails').val();
+
+            // Feedback
+            var engr_feedback = $('#modal_engrFeedbackInput').val();
+            var engr_rating = $('#modal_other_rating').val();
+
+            // T2R
+            var T2R_topic = $('#modal_topicName').val();
+            var T2R_datestart = $('#modal_dateStart').val();
+            var T2R_dateEnd = $('#modal_dateEnd').val();
+
+
+
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+
+            // Make the first AJAX request
+            $.ajax({
+                type: 'POST',
+                url: '/tab-activity/index/saveclonedata',
+                data: {
+                    report: report,
+                    status: status,
+                    projname: projname,
+                    projtype: projtype,
+                    reference_num: reference_num,
+
+                    act_details: act_details,
+                    act_details_req: act_details_req,
+                    product_engr: product_engr,
+                    copy_to: copy_to,
+                    date_filed: date_filed,
+                    act_details_activity: act_details_activity,
+                    date_needed: date_needed,
+                    special_instr: special_instr,
+
+                    reseller: reseller,
+                    reseller_contact: reseller_contact,
+                    reseller_phone_email: reseller_phone_email,
+                    enduser_name: enduser_name,
+                    enduser_contact: enduser_contact,
+                    enduser_email: enduser_email,
+                    enduser_location: enduser_location,
+
+                    Act_date: Act_date,
+                    Activity_type: Activity_type,
+                    Program: Program,
+                    Product_line: Product_line,
+                    Time_expected1: Time_expected1,
+                    Time_reported1: Time_reported1,
+                    Time_exited1: Time_exited1,
+                    engineer_name: engineer_name,
+                    Venue: Venue,
+                    Send_copy_to: Send_copy_to,
+
+                    formData: formData,
+
+                    customer_req: customer_req,
+                    Activity_Done: Activity_Done,
+                    Agreements: Agreements,
+
+                    ActionPlanRecommendation: ActionPlanRecommendation,
+
+                    ////////////////Stracert/////////////////////////
+                    Stra_TopicName: straCert_TopicName,
+                    Stra_DateStart: straCert_DateStart,
+                    Stra_DateEnd: straCert_DateEnd,
+
+                    /////////////POC///////////////////////////////
+                    POC_ProdModel: productModel,
+                    POC_AssetCode: assetCode,
+                    POC_DateStart: poc_dateStart,
+                    POC_DateEnd: poc_dateEnd,
+
+                    /////////////Technology Certificate///////////////////////////////
+                    Tech_Title: tech_Title,
+                    Tech_examCode: tech_examCode,
+                    Tech_status: tech_status,
+                    Tech_ScoreDropdown: tech_ScoreDropdown,
+                    Tech_examType: tech_examType,
+                    Tech_incStatus: tech_incStatus,
+                    Tect_incDetails: tect_incDetails,
+                    Tech_examAmount: tech_examAmount,
+
+                    /////////////////Tech Learned/////////////////////////////
+                    Tech_ProdLearned: Tech_ProdLearned,
+
+                    ////////////////////Skills Development///////////////////////
+                    Skills_trainingName: skills_trainingName,
+                    Skills_speaker: skills_speaker,
+                    Skills_location: skills_location,
+                    Skill_bpcheckBox: skill_bpcheckBox,
+                    Skills_eucheckbox: skills_eucheckbox,
+                    Skill_msicheckbox: skill_msicheckbox,
+
+                    // Digiknow
+                    Digi_flyers: Digi_flyers,
+                    Bp_digiCheckbox: bp_digiCheckbox,
+                    Eu_digiCheckbox: eu_digiCheckbox,
+
+                    ////Internal
+                    Internal_Msi: internal_Msi,
+                    Internal_Percent: internal_Percent,
+                    Internal_Attendance: internal_Attendance,
+
+                    // Memo
+                    Memo_Issued: memo_Issued,
+                    Memo_Details: memo_Details,
+
+                    // Feedback
+                    Engr_feedback: engr_feedback,
+                    Engr_rating: engr_rating,
+
+                    // T2R
+                    T2R_topic: T2R_topic,
+                    T2R_datestart: T2R_datestart,
+                    T2R_dateEnd: T2R_dateEnd,
+                },
+                success: function (response) {
+                    console.log('Response from server:', response);
+                    if (response.ar_id) {
+                        console.log('Generated ar_id:', response.ar_id);
+
+                        // Define a function to handle file uploads
+                        function handleFileUpload(fileInputId, url, callback) {
+                            var file_data = $(fileInputId).prop('files');
+                            console.log('File data:', file_data);
+
+                            if (file_data && file_data.length > 0) {
+                                var form_data = new FormData();
+                                form_data.append('ar_id', response.ar_id);
+
+                                for (var i = 0; i < file_data.length; i++) {
+                                    form_data.append('file_data[]', file_data[i]);
+                                }
+
+                                // Log FormData entries
+                                form_data.forEach(function (value, key) {
+                                    console.log(key, value);
+                                });
+
+                                // Make the AJAX request
+                                $.ajax({
+                                    url: url,
+                                    dataType: 'text',
+                                    cache: false,
+                                    contentType: false,
+                                    processData: false,
+                                    data: form_data,
+                                    type: 'post',
+                                    success: function (output) {
+                                        console.log('Response from server:', output);
+                                        if (callback) callback();
+                                    },
+                                    error: function (xhr, status, error) {
+                                        console.error('Error:', error);
+                                        $("#loading-overlay").hide();
+                                        Swal.fire({ text: "Error saving files.", icon: "error" });
+                                    }
+                                });
+                            } else {
+                                console.log('No files uploaded.');
+                                if (callback) callback();
+                            }
+                        }
+
+                        // Define a function to handle the final success message
+                        function finalSuccessMessage() {
+                            $("#loading-overlay").hide();
+                            Swal.fire({ text: "Saved successfully!", icon: "success" });
+                            $('#exampleModal').modal('hide');
+                            location.reload();
+                        }
+
+                        // Counter to keep track of completed uploads
+                        var uploadCounter = 0;
+                        var totalUploads = 2; // Number of file upload inputs
+
+                        // Callback function to check if all uploads are done
+                        function uploadCallback() {
+                            uploadCounter++;
+                            if (uploadCounter === totalUploads) {
+                                finalSuccessMessage();
+                            }
+                        }
+
+                        // Handle the first file upload scenario
+                        handleFileUpload('#upload_file', '/tab-activity/index/editImage', uploadCallback);
+
+                        // Handle the second file upload scenario
+                        handleFileUpload('#modal_digiknowFlyersattachment', '/tab-activity/index/editDigiknowImage', uploadCallback);
+                    } else {
+                        $("#loading-overlay").hide();
+                        Swal.fire({ text: "Saved successfully!", icon: "success" });
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error:', error);
+                    // Hide loading overlay and enable screen
+                    $("#loading-overlay").hide();
+                    Swal.fire({ text: "Error Saving data", icon: "error" });
+
+                }
+            });
+        }
     });
 });
 
@@ -1159,7 +1159,7 @@ function validateFormData() {
 
 
     // Reset all fields to remove previous error class
-    setTimeout(function() {
+    setTimeout(function () {
         $('input, select, textarea').removeClass('error');
         $('.select2-selection').removeClass('error');
     }, 3000); // Delay execution by 1000 milliseconds (1 second)
@@ -1271,13 +1271,13 @@ function validateFormData() {
             // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
         if (activityType === "POC (Proof of Concept)") {
-            requiredFields.push(  
-            { element: $('#modal_prodModel'), name: 'Product Model' },
-            { element: $('#modal_assetCode'), name: 'Asset Code' },
-            { element: $('#modal_poc_dateStart'), name: 'POC Date Start' },
-            { element: $('#modal_poc_dateEnd'), name: 'POC Date End' }
+            requiredFields.push(
+                { element: $('#modal_prodModel'), name: 'Product Model' },
+                { element: $('#modal_assetCode'), name: 'Asset Code' },
+                { element: $('#modal_poc_dateStart'), name: 'POC Date Start' },
+                { element: $('#modal_poc_dateEnd'), name: 'POC Date End' }
             );
-          
+
         }
     }
 
@@ -1346,13 +1346,13 @@ function validateFormData() {
             // { element: $('#Agreementsfield'), name: 'Agreements' }
         );
         if (activityType === "POC (Proof of Concept)") {
-            requiredFields.push(  
-            { element: $('#modal_prodModel'), name: 'Product Model' },
-            { element: $('#modal_assetCode'), name: 'Asset Code' },
-            { element: $('#modal_poc_dateStart'), name: 'POC Date Start' },
-            { element: $('#modal_poc_dateEnd'), name: 'POC Date End' }
+            requiredFields.push(
+                { element: $('#modal_prodModel'), name: 'Product Model' },
+                { element: $('#modal_assetCode'), name: 'Asset Code' },
+                { element: $('#modal_poc_dateStart'), name: 'POC Date Start' },
+                { element: $('#modal_poc_dateEnd'), name: 'POC Date End' }
             );
-          
+
         }
     }
 
@@ -1373,12 +1373,12 @@ function validateFormData() {
             // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
         if (activityType === "POC (Proof of Concept)") {
-            requiredFields.push(  
-            { element: $('#stra_topicName'), name: 'Topic Name' },
-            { element: $('#stra_dateStart'), name: 'Date Start' },
-            { element: $('#stra_dateEnd'), name: 'Date End' },
+            requiredFields.push(
+                { element: $('#stra_topicName'), name: 'Topic Name' },
+                { element: $('#stra_dateStart'), name: 'Date Start' },
+                { element: $('#stra_dateEnd'), name: 'Date End' },
             );
-          
+
         }
     }
 
@@ -1403,12 +1403,12 @@ function validateFormData() {
             // { element: $('#Agreementsfield'), name: 'Agreements' }
         );
         if (activityType === "POC (Proof of Concept)") {
-            requiredFields.push(  
-            { element: $('#stra_topicName'), name: 'Topic Name' },
-            { element: $('#stra_dateStart'), name: 'Date Start' },
-            { element: $('#stra_dateEnd'), name: 'Date End' },
+            requiredFields.push(
+                { element: $('#stra_topicName'), name: 'Topic Name' },
+                { element: $('#stra_dateStart'), name: 'Date Start' },
+                { element: $('#stra_dateEnd'), name: 'Date End' },
             );
-          
+
         }
     }
     if (report === 'Skills Development' && (status === 'Pending' || status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
@@ -1426,24 +1426,24 @@ function validateFormData() {
             // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
         if (activityType === "Technical Certification " || activityType === "Sales Certification") {
-            requiredFields.push(  
-            { element: $('#modal_examCode'), name: 'Exam Code' },
-            { element: $('#modal_takeStatusDropdown'), name: 'Take Status' },
-            { element: $('#modal_scoreDropdown'), name: 'Score' },
+            requiredFields.push(
+                { element: $('#modal_examCode'), name: 'Exam Code' },
+                { element: $('#modal_takeStatusDropdown'), name: 'Take Status' },
+                { element: $('#modal_scoreDropdown'), name: 'Score' },
             );
-          
+
         }
-        if (activityType === "Technology or Product Skills Development" ) {
-            requiredFields.push(  
-            { element: $('#modal_techprodLearned'), name: 'Technology/ Product Learned' },
+        if (activityType === "Technology or Product Skills Development") {
+            requiredFields.push(
+                { element: $('#modal_techprodLearned'), name: 'Technology/ Product Learned' },
             );
-          
+
         }
         if (activityType === "Vendor Training" || activityType === "Bootcamp Attended" || activityType === "TCT (Technology Cross Training)" || activityType === "TPS Led Softskills Training" || activityType === "HR-Led Training") {
-            requiredFields.push(  
-            { element: $('#modal_trainingName'), name: 'Training Name' },
-            { element: $('#modal_location'), name: 'Location' },
-            { element: $('#modal_speaker'), name: 'Speaker' },
+            requiredFields.push(
+                { element: $('#modal_trainingName'), name: 'Training Name' },
+                { element: $('#modal_location'), name: 'Location' },
+                { element: $('#modal_speaker'), name: 'Speaker' },
             );
         }
     }
@@ -1462,46 +1462,46 @@ function validateFormData() {
             // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
         if (activityType === "DIGIKnow") {
-            requiredFields.push(  
-            { element: $('#modal_digiknowFlyersattachment'), name: 'DIGIKnow Attachment' },
+            requiredFields.push(
+                { element: $('#modal_digiknowFlyersattachment'), name: 'DIGIKnow Attachment' },
 
             );
-          
+
         }
-        if (activityType === "Internal Project" ) {
-            requiredFields.push(  
-            { element: $('#modal_MSIProjName'), name: 'MSI Project Name' },
-            { element: $('#modal_CompliancePercentage'), name: 'Compliance Percentage' },
+        if (activityType === "Internal Project") {
+            requiredFields.push(
+                { element: $('#modal_MSIProjName'), name: 'MSI Project Name' },
+                { element: $('#modal_CompliancePercentage'), name: 'Compliance Percentage' },
             );
-          
+
         }
-        if (activityType === "Perfect Attendance under Merit" ) {
-            requiredFields.push(  
-            { element: $('#modalperfectAttendance'), name: 'Perfect Attendance' },
+        if (activityType === "Perfect Attendance under Merit") {
+            requiredFields.push(
+                { element: $('#modalperfectAttendance'), name: 'Perfect Attendance' },
             );
-          
+
         }
-        if (activityType === "Memo from HR under Demerit" ) {
-            requiredFields.push(  
-            { element: $('#modal_memoIssued'), name: 'Memo Issued' },
-            { element: $('#modal_memoDetails'), name: 'Memo Details' },
+        if (activityType === "Memo from HR under Demerit") {
+            requiredFields.push(
+                { element: $('#modal_memoIssued'), name: 'Memo Issued' },
+                { element: $('#modal_memoDetails'), name: 'Memo Details' },
             );
-          
+
         }
-        if (activityType === "Feedback On Engineer" ) {
-            requiredFields.push(  
-            { element: $('#modal_engrFeedbackInput'), name: 'Engineer Feedback' },
-            { element: $('#modal_other_rating'), name: 'Engineer Rating' },
+        if (activityType === "Feedback On Engineer") {
+            requiredFields.push(
+                { element: $('#modal_engrFeedbackInput'), name: 'Engineer Feedback' },
+                { element: $('#modal_other_rating'), name: 'Engineer Rating' },
             );
-          
+
         }
-        if (activityType === "Train To Retain (T2R)" ) {
-            requiredFields.push(  
-            { element: $('#modal_topicName'), name: 'Topic' },
-            { element: $('#modal_dateStart'), name: 'Date Start' },
-            { element: $('#modal_dateEnd'), name: 'Date End' },
+        if (activityType === "Train To Retain (T2R)") {
+            requiredFields.push(
+                { element: $('#modal_topicName'), name: 'Topic' },
+                { element: $('#modal_dateStart'), name: 'Date Start' },
+                { element: $('#modal_dateEnd'), name: 'Date End' },
             );
-          
+
         }
     }
 
@@ -1541,7 +1541,7 @@ function validateFormData() {
         }
 
         if ((field.name === 'Reseller Contact' || field.name === 'End User Contact')) {
-            if (!/^\+?\d+$/.test(value)) {        
+            if (!/^\+?\d+$/.test(value)) {
                 Swal.fire({ text: field.name + " should contain only numbers or start with a '+' sign.", icon: "warning" });
 
                 field.element.addClass('error');
@@ -1578,21 +1578,21 @@ function validateFormData() {
         }
     }
 
-        // Attach event listeners to remove error message on input
-        for (var i = 0; i < requiredFields.length; i++) {
-            var field = requiredFields[i];
-            field.element.on('input change', function() {
-                $(this).removeClass('error');
-                $(this).closest('.col-md-4, .col-md-12, .form-group').find('.error-message').remove();
-            });
-        }
+    // Attach event listeners to remove error message on input
+    for (var i = 0; i < requiredFields.length; i++) {
+        var field = requiredFields[i];
+        field.element.on('input change', function () {
+            $(this).removeClass('error');
+            $(this).closest('.col-md-4, .col-md-12, .form-group').find('.error-message').remove();
+        });
+    }
 
-        // Prevent form submission if the form is not valid
-        if (!isFormValid) {
-            event.preventDefault();
-        }else{
-            return true;
-        }
+    // Prevent form submission if the form is not valid
+    if (!isFormValid) {
+        event.preventDefault();
+    } else {
+        return true;
+    }
 }
 
 
@@ -1662,7 +1662,7 @@ $(document).ready(function () {
 
         // var report = $('#reference_no').val();
         var reportnumber = $('#reference_no .reference_no').text();
-      
+
         $.ajax({
             url: '/tab-activity/index/getCompletionAcceptance',
             type: 'GET',
@@ -1834,9 +1834,9 @@ $(document).ready(function () {
         var completionStatus = $('#completionstatus .status').text().trim();
 
         if (completionStatus === "APPROVED") {
-            Swal.fire({ text: "Cannot be Modified Anymore, already Approved", icon: "warning"});
+            Swal.fire({ text: "Cannot be Modified Anymore, already Approved", icon: "warning" });
             $("#loading-overlay").hide();
-            return false; 
+            return false;
         }
 
         function validateEmail(email) {
@@ -1873,7 +1873,42 @@ $(document).ready(function () {
         var ApproverCompanyName = [];
         var ApproverPosition = [];
 
+        function showError(elementId, message) {
+            // Remove any existing error message
+            $('#' + elementId).next('.error-message').remove();
+
+            // Append the error message after the element
+            $('<div class="error-message" style="color: red; font-size: 0.875em;">' + message + '</div>').insertAfter('#' + elementId);
+        }
+
         var hasEmptyFields = false;
+
+
+        // $('.approver-row').each(function () {
+        //     var company = $(this).find('input[id^="act_company_name"]').val();
+        //     var name = $(this).find('input[id^="act_approver_name"]').val();
+        //     var position = $(this).find('input[id^="act_position"]').val();
+        //     var email = $(this).find('input[id^="act_email_add"]').val();
+        //     var validEmails = getValidEmails(email);
+
+        //     if (!company || !name || !position || validEmails.length === 0) {
+        //         hasEmptyFields = true;
+        //         return false; // Exit the each loop
+        //     }
+
+        //     ApproverCompanyName.push(company);
+        //     Name.push(name);
+        //     ApproverPosition.push(position);
+        //     Email.push(email);
+        // });
+
+
+        // if (hasEmptyFields) {
+        //     Swal.fire({ text: "All approver fields must be filled out", icon: "warning"});
+        //     $("#loading-overlay").hide();
+        //     return false; // Abort the process
+        // }
+
 
 
         $('.approver-row').each(function () {
@@ -1883,20 +1918,36 @@ $(document).ready(function () {
             var email = $(this).find('input[id^="act_email_add"]').val();
             var validEmails = getValidEmails(email);
 
-            if (!company || !name || !position || validEmails.length === 0) {
+            // Remove existing error messages
+            $(this).find('.error-message').remove();
+
+            if (!company) {
+                showError($(this).find('input[id^="act_company_name"]').attr('id'), "*Please provide a company name.");
                 hasEmptyFields = true;
-                return false; // Exit the each loop
+            }
+            if (!name) {
+                showError($(this).find('input[id^="act_approver_name"]').attr('id'), "*Please provide Approver name.");
+                hasEmptyFields = true;
+            }
+            if (!position) {
+                showError($(this).find('input[id^="act_position"]').attr('id'), "*Please provide a position.");
+                hasEmptyFields = true;
+            }
+            if (validEmails.length === 0) {
+                showError($(this).find('input[id^="act_email_add"]').attr('id'), "*Please provide a valid email address.");
+                hasEmptyFields = true;
             }
 
-            ApproverCompanyName.push(company);
-            Name.push(name);
-            ApproverPosition.push(position);
-            Email.push(email);
+            if (!hasEmptyFields) {
+                ApproverCompanyName.push(company);
+                Name.push(name);
+                ApproverPosition.push(position);
+                Email.push(email);
+            }
         });
 
-
         if (hasEmptyFields) {
-            Swal.fire({ text: "All approver fields must be filled out", icon: "warning"});
+            Swal.fire({ text: "All approver fields must be filled out", icon: "warning" });
             $("#loading-overlay").hide();
             return false; // Abort the process
         }
@@ -1904,7 +1955,7 @@ $(document).ready(function () {
 
         /// Check for duplicate emails
         if (hasDuplicates(Email)) {
-            Swal.fire({ text: "Duplicate Email for Approvers", icon: "warning"});
+            Swal.fire({ text: "Duplicate Email for Approvers", icon: "warning" });
             $("#loading-overlay").hide();
             return false; // Abort the process
         }
@@ -1928,18 +1979,18 @@ $(document).ready(function () {
             },
             success: function (response) {
                 if (response.success) {
-                    Swal.fire({ text: "Successfully Created for Completion Acceptance", icon: "success"});
+                    Swal.fire({ text: "Successfully Created for Completion Acceptance", icon: "success" });
                     $('#SentToClient').prop('disabled', false);
                     $("#loading-overlay").hide();
                 } else {
                     console.log('Server response error:', response);
-                    Swal.fire({ text: "Error when Created for Completion Acceptance", icon: "error"});
+                    Swal.fire({ text: "Error when Created for Completion Acceptance", icon: "error" });
                     // $('#SentToClient').hide();
                     $("#loading-overlay").hide();
                 }
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                Swal.fire({ text: "An error Occurred", icon: "error"});
+                Swal.fire({ text: "An error Occurred", icon: "error" });
                 console.error('AJAX error:', textStatus, errorThrown);
                 console.log('Response text:', jqXHR.responseText);
                 $("#loading-overlay").hide();
@@ -2024,14 +2075,14 @@ $(document).ready(function () {
         });
 
         if (hasEmptyFields) {
-            Swal.fire({ text: "All approver fields must be filled out", icon: "warning"});
+            Swal.fire({ text: "All approver fields must be filled out", icon: "warning" });
             $("#loading-overlay").hide();
             return false; // Abort the process
         }
 
         /// Check for duplicate emails
         if (hasDuplicates(ApproverEmail)) {
-            Swal.fire({ text: "Duplicate Email for Approvers", icon: "warning"});
+            Swal.fire({ text: "Duplicate Email for Approvers", icon: "warning" });
             $("#loading-overlay").hide();
             return false; // Abort the process
         }
@@ -2051,17 +2102,17 @@ $(document).ready(function () {
             },
             success: function (response) {
                 if (response.success) {
-                    Swal.fire({ text: "Email sent successfully.", icon: "success"});
+                    Swal.fire({ text: "Email sent successfully.", icon: "success" });
                     $("#loading-overlay").hide();
                     location.reload();
                 } else {
                     console.log('Server response error:', response);
-                    Swal.fire({ text: "Failed to send email.", icon: "error"});
+                    Swal.fire({ text: "Failed to send email.", icon: "error" });
                     $("#loading-overlay").hide();
                 }
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                Swal.fire({ text: "An error Occurred", icon: "error"});
+                Swal.fire({ text: "An error Occurred", icon: "error" });
                 console.error('AJAX error:', textStatus, errorThrown);
                 console.log('Response text:', jqXHR.responseText);
                 $("#loading-overlay").hide();
