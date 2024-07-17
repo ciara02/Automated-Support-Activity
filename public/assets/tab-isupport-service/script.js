@@ -421,12 +421,29 @@ document.addEventListener('DOMContentLoaded', function () {
         // Reset all indicators before validation
         resetIndicators();
 
+        function addErrorMessage(elementId, message) {
+            var errorElement = document.getElementById(elementId + 'Error');
+            if (errorElement) {
+                errorElement.textContent = message;
+            }
+        }
+        
+        function clearErrorMessage(elementId) {
+            var errorElement = document.getElementById(elementId + 'Error');
+            if (errorElement) {
+                errorElement.textContent = '';
+            }
+        }
+
         var projCodeSelect = document.getElementById('projectCode');
         if (!projCodeSelect.value) {
             Swal.fire({ text: "Please select a Project Code.", icon: "warning"});
             // scrollToElement(projCodeSelect);
             addIndicator(projCodeSelect);
+            addErrorMessage('projectCode', "Project Code is required.");
             return;
+        }else {
+            clearErrorMessage('projectCode');
         }
 
         var projectNameSelect = document.getElementById('projectName');
@@ -434,7 +451,10 @@ document.addEventListener('DOMContentLoaded', function () {
             Swal.fire({ text: "Please fill out the Project Name field.", icon: "warning"});
             // scrollToElement(projectNameSelect);
             addIndicator(projectNameSelect);
+            addErrorMessage('projectName', "Project Name is required.");
             return;
+        }else {
+            clearErrorMessage('projectName');
         }
 
         var serviceCategory = document.getElementById('serviceCategory');
@@ -442,7 +462,10 @@ document.addEventListener('DOMContentLoaded', function () {
             Swal.fire({ text: "Please select a Service Category.", icon: "warning"});
             // scrollToElement(serviceCategory);
             addIndicator(serviceCategory);
+            addErrorMessage('serviceCategory', "Service Category is required.");
             return;
+        } else {
+            clearErrorMessage('serviceCategory');
         }
 
         var projectManager = document.getElementById('projectManager');
@@ -450,7 +473,10 @@ document.addEventListener('DOMContentLoaded', function () {
             Swal.fire({ text: "Please select a Project Manager.", icon: "warning"});
             // scrollToElement(projectManager);
             addIndicator(projectManager);
+            addErrorMessage('projectManager', "Project Manager is required.");
             return;
+        } else {
+            clearErrorMessage('projectManager');
         }
 
         var projectMandays = document.getElementById('projectMandays');
@@ -458,15 +484,21 @@ document.addEventListener('DOMContentLoaded', function () {
             Swal.fire({ text: "Please fill out the Project Manday/s field.", icon: "warning"});
             // scrollToElement(projectMandays);
             addIndicator(projectMandays);
+            addErrorMessage('projectMandays', "Project Mandays is required.");
             return;
+        }else {
+            clearErrorMessage('projectMandays');
         }
 
         var projectAmountGross = document.getElementById('projectAmountGross');
         if (!projectAmountGross.value) {
-            Swal.fire({ text: "Please select a Project Manager.", icon: "warning"});
+            Swal.fire({ text: "Please provide Project Amount.", icon: "warning"});
             // scrollToElement(projectAmountGross);
             addIndicator(projectAmountGross);
+            addErrorMessage('projectAmountGross', "Project Amount Gross is required.");
             return;
+        }else {
+            clearErrorMessage('projectAmountGross');
         }
 
         var poNumber = document.getElementById('poNumber');
@@ -474,7 +506,10 @@ document.addEventListener('DOMContentLoaded', function () {
             Swal.fire({ text: "Please fill out the PO # field.", icon: "warning"});
             // scrollToElement(poNumber);
             addIndicator(poNumber);
+            addErrorMessage('poNumber', "PO Number is required.");
             return;
+        }else {
+            clearErrorMessage('poNumber');
         }
 
         var soNumber = document.getElementById('soNumber');
@@ -482,7 +517,10 @@ document.addEventListener('DOMContentLoaded', function () {
             Swal.fire({ text: "Please fill out the SO # field.", icon: "warning"});
             // scrollToElement(soNumber);
             addIndicator(soNumber);
+            addErrorMessage('soNumber', "SO Number is required.");
             return;
+        }else {
+            clearErrorMessage('soNumber');
         }
         // If all fields are valid, allow form submission
         document.getElementById('projectCreate').submit();
