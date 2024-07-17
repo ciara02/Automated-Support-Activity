@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\tbl_pointSystem;
 use Illuminate\Http\Request;
 use App\Models\tbl_engineers;
@@ -16,7 +17,7 @@ class PointSystemController extends Controller
     public function index()
     {
         $records = tbl_pointSystem::with('pointSystemEngr')
-        ->orderBy('created_at', 'desc')->get();
+            ->orderBy('created_at', 'desc')->get();
         session()->forget(['selectedType', 'selectedApproval']);
 
         return view('tab-point-system.merit-demerit', compact('records'));
@@ -88,7 +89,16 @@ class PointSystemController extends Controller
 
                 $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $tbl_pointSystem->id);
 
-                Mail::to(['ciara_dymosco@msi-ecs.com.ph', 'mak-mak_canta@msi-ecs.com.ph', 'keem_eslera@msi-ecs.com.ph'])->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl));
+                Mail::to(['ciara_dymosco@msi-ecs.com.ph', 'mak-mak_canta@msi-ecs.com.ph', 'keem_eslera@msi-ecs.com.ph'])->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl)); //testing
+                // Mail::to([ 
+                // 'gdelcastillo@msi-ecs.com.ph', 
+                // 'scalimutan@msi-ecs.com.ph', 
+                // 'jdionisio@msi-ecs.com.ph', 
+                // 'jrivera@msi-ecs.com.ph',
+                // 'lladio@msi-ecs.com.ph',
+                // 'mestipular@msi-ecs.com.ph',
+                // 'mmanzanares@msi-ecs.com.ph'
+                // ])->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl)); //Prod- Managers & Assistant Managers
             }
             // dd($request->all());
 
@@ -111,7 +121,19 @@ class PointSystemController extends Controller
     {
         try {
             $user = Auth::user();
-            $allowedEmails = ['ciara_dymosco@msi-ecs.com.ph', 'GDelCastillo@msi-ecs.com.ph', 'scalimutan@msi-ecs.com.ph', 'JDionisio@msi-ecs.com.ph', 'keem_eslera@msi-ecs.com.ph']; //assistant manager
+            $allowedEmails = [
+                'ciara_dymosco@msi-ecs.com.ph', 
+                'keem_eslera@msi-ecs.com.ph',
+                'mak-mak_canta@msi-ecs.com.ph',
+                'gdelcastillo@msi-ecs.com.ph', 
+                'scalimutan@msi-ecs.com.ph', 
+                'jdionisio@msi-ecs.com.ph', 
+                'jrivera@msi-ecs.com.ph',
+                'lladio@msi-ecs.com.ph',
+                'mestipular@msi-ecs.com.ph',
+                'mmanzanares@msi-ecs.com.ph'
+                
+            ]; //assistant manager
             $isAllowedToEdit = in_array($user->email, $allowedEmails);
 
             $record = tbl_pointSystem::findOrFail($id);
@@ -127,7 +149,18 @@ class PointSystemController extends Controller
     {
         try {
             $user = Auth::user();
-            $allowedEmails = ['ciara_dymosco@msi-ecs.com.ph', 'keem_eslera@msi-ecs.com.ph'];
+            $allowedEmails = [
+                'ciara_dymosco@msi-ecs.com.ph', 
+                'keem_eslera@msi-ecs.com.ph',
+                'mak-mak_canta@msi-ecs.com.ph',
+                'gdelcastillo@msi-ecs.com.ph', 
+                'scalimutan@msi-ecs.com.ph', 
+                'jdionisio@msi-ecs.com.ph', 
+                'jrivera@msi-ecs.com.ph',
+                'lladio@msi-ecs.com.ph',
+                'mestipular@msi-ecs.com.ph',
+                'mmanzanares@msi-ecs.com.ph'
+            ];
             $isAllowedToEdit = in_array($user->email, $allowedEmails);
 
             $record = tbl_pointSystem::findOrFail($id);
@@ -150,44 +183,44 @@ class PointSystemController extends Controller
     }
 
     public function approve(Request $request, int $id)
-{
-    try {
-        $record = tbl_pointSystem::findOrFail($id);
+    {
+        try {
+            $record = tbl_pointSystem::findOrFail($id);
 
-        // Update status to 'Approved'
-        $record->update(['status' => 'Approved']);
+            // Update status to 'Approved'
+            $record->update(['status' => 'Approved']);
 
-        // Perform other necessary actions...
+            // Perform other necessary actions...
 
-        return redirect()->route('tab-point-system.edit-approval', ['id' => $id])->with('status', 'The record has been approved.');
-    } catch (\Exception $e) {
-        // Log the error
-        Log::error('Error approving record: ' . $e->getMessage());
+            return redirect()->route('tab-point-system.edit-approval', ['id' => $id])->with('status', 'The record has been approved.');
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error approving record: ' . $e->getMessage());
 
-        // Handle exceptions
-        return redirect()->back()->with('error', 'An error occurred while approving the record. Please try again.');
+            // Handle exceptions
+            return redirect()->back()->with('error', 'An error occurred while approving the record. Please try again.');
+        }
     }
-}
 
-public function disapprove(Request $request, int $id)
-{
-    try {
-        $record = tbl_pointSystem::findOrFail($id);
+    public function disapprove(Request $request, int $id)
+    {
+        try {
+            $record = tbl_pointSystem::findOrFail($id);
 
-        // Update status to 'Disapproved'
-        $record->update(['status' => 'Disapproved']);
+            // Update status to 'Disapproved'
+            $record->update(['status' => 'Disapproved']);
 
-        // Perform other necessary actions...
+            // Perform other necessary actions...
 
-        return redirect()->route('tab-point-system.edit-approval', ['id' => $id])->with('status', 'The record has been disapproved.');
-    } catch (\Exception $e) {
-        // Log the error
-        Log::error('Error disapproving record: ' . $e->getMessage());
+            return redirect()->route('tab-point-system.edit-approval', ['id' => $id])->with('status', 'The record has been disapproved.');
+        } catch (\Exception $e) {
+            // Log the error
+            Log::error('Error disapproving record: ' . $e->getMessage());
 
-        // Handle exceptions
-        return redirect()->back()->with('error', 'An error occurred while disapproving the record. Please try again.');
+            // Handle exceptions
+            return redirect()->back()->with('error', 'An error occurred while disapproving the record. Please try again.');
+        }
     }
-}
     private function processUpdate(Request $request, int $id, bool $isApproval)
     {
         try {
@@ -246,27 +279,25 @@ public function disapprove(Request $request, int $id)
             ->pluck('engr_name');
 
         return response()->json(['data' => $engineers]);
-    }   
+    }
 
     public function severityUpdate(Request $request, $id)
     {
         try {
             $record = tbl_pointSystem::findOrFail($id);
-    
+
             $request->validate([
                 'points' => 'required',
             ]);
-    
+
             // Update only the points field
             $record->update([
                 'points' => $request->input('points'),
             ]);
-    
+
             return redirect()->route('tab-point-system.edit-approval', ['id' => $id])->with('status', 'Points updated successfully.');
         } catch (\Exception $e) {
             return redirect()->route('tab-point-system.edit-approval', ['id' => $id])->with('error', 'Error updating points: ' . $e->getMessage());
         }
     }
-    
-
 }
