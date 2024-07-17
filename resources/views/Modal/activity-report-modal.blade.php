@@ -1000,7 +1000,7 @@
 
                         <div class="col-md-5">
                             <div class="input-group">
-                                <input type="file" class="form-control" id="upload_file">
+                                <input type="file" class="form-control" id="upload_file" multiple name="upload_file[]">
                             </div>
                         </div>
 
