@@ -138,7 +138,7 @@
 
                                 <div class="col-md-4 align-items-center gap-2">
                                     <label for="Date_Filed" class="form-label">Date Filed:</label>
-                                    <input type="date" class="form-control" id="Date_Filed" value="" required>
+                                    <input type="text" class="form-control" id="Date_Filed" value="" required>
                                 </div>
 
                                 <div class="col-md-4 align-items-center gap-2 mt-2">
@@ -155,7 +155,7 @@
 
                                 <div class="col-md-4 align-items-center gap-2 mt-2">
                                     <label for="Date_Needed" class="form-label">Date Needed:</label>
-                                    <input type="date" class="form-control" id="Date_Needed" placeholder=""
+                                    <input type="text" class="form-control" id="Date_Needed" placeholder="mm/dd/yyyy"
                                         value="" required>
                                 </div>
 
@@ -248,7 +248,7 @@
                             <div class="row">
                                 <div class="col-md-4 align-items-center gap-2 mt-2">
                                     <label for="act_date" class="form-label">Activity Date:</label>
-                                    <input type="date" class="form-control" id="act_date" value=""
+                                    <input type="text" class="form-control" id="act_date" value=""
                                         name="activity_date" required>
                                 </div>
 
@@ -422,7 +422,7 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Date Start:</div>
                                     </div>
-                                    <input type="date" class="form-control" id="stra_dateStart" name="dateStart">
+                                    <input type="text" class="form-control" id="stra_dateStart" name="dateStart" placeholder="mm/dd/yyyy">
                                 </div>
                             </div>
 
@@ -431,7 +431,7 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Date End:</div>
                                     </div>
-                                    <input type="date" class="form-control" id="stra_dateEnd" name="dateEnd">
+                                    <input type="text" class="form-control" id="stra_dateEnd" name="dateEnd" placeholder="mm/dd/yyyy">
                                 </div>
                             </div>
                         </div>
@@ -470,7 +470,7 @@
                                             <div class="input-group-text">Date Start:</div>
                                         </div>
 
-                                        <input type="date" class="form-control" id="modal_poc_dateStart" name="poc_dateStart">
+                                        <input type="text" class="form-control" id="modal_poc_dateStart" name="poc_dateStart" placeholder="mm/dd/yyyy">
                                     </div>
                                 </div>
 
@@ -481,7 +481,7 @@
                                         </div>
 
 
-                                        <input type="date" class="form-control" id="modal_poc_dateEnd" name="poc_dateEnd">
+                                        <input type="text" class="form-control" id="modal_poc_dateEnd" name="poc_dateEnd" placeholder="mm/dd/yyyy">
 
                                     </div>
                                 </div>
@@ -806,7 +806,7 @@
 
 
 
-                                        <input type="date" class="form-control" id="modal_memoIssued" name="modal_memoIssued">
+                                        <input type="text" class="form-control" id="modal_memoIssued" name="modal_memoIssued" placeholder="mm/dd/yyyy">
 
                                     </div>
 
@@ -968,7 +968,7 @@
                                             </div>
             
             
-                                            <input type="date" class="form-control" id="modal_dateStart" name="modal_dateStart">
+                                            <input type="text" class="form-control" id="modal_dateStart" name="modal_dateStart" placeholder="mm/dd/yyyy">
             
                                         </div>
                                     </div>
@@ -978,7 +978,7 @@
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text">Date End:</div>
                                             </div>
-                                            <input type="date" class="form-control" id="modal_dateEnd" name="modal_dateEnd">
+                                            <input type="text" class="form-control" id="modal_dateEnd" name="modal_dateEnd" placeholder="mm/dd/yyyy">
                                         </div>
                                     </div>
 
@@ -1000,7 +1000,7 @@
 
                         <div class="col-md-5">
                             <div class="input-group">
-                                <input type="file" class="form-control" id="upload_file">
+                                <input type="file" class="form-control" id="upload_file" multiple name="upload_file[]">
                             </div>
                         </div>
 
@@ -1052,6 +1052,7 @@
     </div>
 </div>
 
+
 <!-- Second Modal -->
 <div class="modal fade" id="forwardmodal" tabindex="-1" aria-labelledby="forwardmodalLabel"aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered  modal-m">
@@ -1064,27 +1065,43 @@
                 <div class="mb-3">
                     <label for="txtTo" class="form-label"><b>To:</b></label>
                     <input type="email" class="form-control" id="txtTo" name="txtTo"
-                        placeholder="Enter Recipient email address" title="Indicate Email address separated by comma(,)." required
-                        multiple />
+                        placeholder="Enter Email Address" title="Indicate Email address separated by comma(,)."
+                        required multiple />
+                    <!-- Error -->
+                    <div class="error-message" id="error-txtTo"></div>
+                    <!-- Error -->
                 </div>
                 <div class="mb-3">
                     <label for="txtCC" class="form-label"><b>CC:</b></label>
                     <input type="email" class="form-control" id="txtCC" name="txtCC"
                         placeholder="Optional Field" title="Indicate Email address separated by comma(,)." multiple />
+                    <!-- Error -->
+                    <div class="error-message" id="error-txtCC"></div>
+                    <!-- Error -->
                 </div>
                 <div class="mb-3">
                     <label for="txtBCC" class="form-label"><b>BCC:</b></label>
                     <input type="email" class="form-control" id="txtBCC" name="txtBCC"
                         placeholder="Optional Field" />
+                    <!-- Error -->
+                    <div class="error-message" id="error-txtBCC"></div>
+                    <!-- Error -->
                 </div>
                 <div class="mb-3">
                     <label for="txtSubject" class="form-label"><b>Subject:</b></label>
                     <input type="text" class="form-control" id="txtSubject" name="txtSubject"
                         placeholder="Enter Subject" required />
+                    <!-- Error -->
+                    <div class="error-message" id="error-txtSubject"></div>
+                    <!-- Error -->
                 </div>
                 <div class="mb-3">
                     <label for="txtMessage" class="form-label"><b>Message:</b></label>
-                    <textarea id="txtMessage" name="txtMessage" class="form-control"   placeholder="Enter Message Here" style="height: 200px; resize: vertical;"></textarea>
+                    <textarea id="txtMessage" name="txtMessage" class="form-control" placeholder="Enter Message Here"
+                        style="height: 200px; resize: vertical;"></textarea>
+                    <!-- Error -->
+                    <div class="error-message" id="error-txtMessage"></div>
+                    <!-- Error -->
                 </div>
             </div>
             <div class="modal-footer d-flex justify-content-center gap-2 custom-position">
@@ -1096,6 +1113,7 @@
         </div>
     </div>
 </div>
+
 </div>
 
 </div>
@@ -1131,7 +1149,7 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="date" class="form-label">Date Created:</label>
-                                <input type="date" class="form-control" id="date" required>
+                                <input type="text" class="form-control" id="date" required placeholder="mm/dd/yyyy">
                                 <input type="hidden" id="time" name="time">
                             </div>
 
@@ -1161,7 +1179,7 @@
 
                             <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
                                 <label for="activity_date" class="form-label">Activity Date:</label>
-                                <input type="date" class="form-control" id="activity_date" placeholder=""
+                                <input type="text" class="form-control" id="activity_date" placeholder="mm/dd/yyyy"
                                     value="" required>
                             </div>
 
@@ -1215,8 +1233,8 @@
 
             <div class="modal-footer d-flex justify-content-center gap-2 custom-position">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="button" id="Back" class="btn btn-warning" data-bs-toggle="modal"
-                    data-bs-target="#exampleModal">Cancel</button>
+                {{-- <button type="button" id="Back" class="btn btn-warning" data-bs-toggle="modal"
+                    data-bs-target="#exampleModal">Cancel</button> --}}
                 <button type="button" id ="SaveChanges" class="btn btn-success">Save</button>
                 <button type="button" id="SentToClient" class="btn btn-success" disabled>Sent To Client</button>
             </div>

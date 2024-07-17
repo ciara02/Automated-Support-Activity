@@ -80,27 +80,6 @@
 }
 
 
-/* Apply italic style to the placeholder text of all input fields */
-::-webkit-input-placeholder {
-    font-style: italic; /* For Chrome, Safari, and newer versions of Edge */
-}
-
-:-moz-placeholder {
-    font-style: italic; /* For Firefox 18- */
-}
-
-::-moz-placeholder {
-    font-style: italic; /* For Firefox 19+ */
-}
-
-:-ms-input-placeholder {
-    font-style: italic; /* For IE 10+ */
-}
-
-::placeholder {
-    font-style: italic; /* Standard */
-}
-
 .highlight {
     border: 1px solid rgb(244, 77, 77);
     box-shadow: 0 0 2px rgb(180, 0, 0);

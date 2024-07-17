@@ -1,4 +1,18 @@
 $(document).ready(function () {
+    var today = new Date();
+    $("#dateFrom, #dateTo, .projectPeriodFrom, .projectPeriodTo").datepicker({
+      format: 'mm/dd/yyyy',
+      autoclose: true,
+      todayHighlight: true,
+      startView: 1,     // Start with year view
+      // minViewMode: 2,   // Allow navigating to day view
+      startDate: new Date('12/31/2020'),   // Allow navigating to day view
+      endDate: today   // Allow navigating to day view
+    }).on('changeDate', function (e) {
+        // You can add additional validation or formatting here if needed
+    });
+  });
+$(document).ready(function () {
     // IMPLEMENTATION's DATATABLE
     var table = $('#implementation-datatable').DataTable({
         dom: 'Bfrtip',
@@ -421,68 +435,106 @@ document.addEventListener('DOMContentLoaded', function () {
         // Reset all indicators before validation
         resetIndicators();
 
+        function addErrorMessage(elementId, message) {
+            var errorElement = document.getElementById(elementId + 'Error');
+            if (errorElement) {
+                errorElement.textContent = message;
+            }
+        }
+        
+        function clearErrorMessage(elementId) {
+            var errorElement = document.getElementById(elementId + 'Error');
+            if (errorElement) {
+                errorElement.textContent = '';
+            }
+        }
+
         var projCodeSelect = document.getElementById('projectCode');
         if (!projCodeSelect.value) {
             Swal.fire({ text: "Please select a Project Code.", icon: "warning"});
-            scrollToElement(projCodeSelect);
+            // scrollToElement(projCodeSelect);
             addIndicator(projCodeSelect);
+            addErrorMessage('projectCode', "Project Code is required.");
             return;
+        }else {
+            clearErrorMessage('projectCode');
         }
 
         var projectNameSelect = document.getElementById('projectName');
         if (!projectNameSelect.value) {
             Swal.fire({ text: "Please fill out the Project Name field.", icon: "warning"});
-            scrollToElement(projectNameSelect);
+            // scrollToElement(projectNameSelect);
             addIndicator(projectNameSelect);
+            addErrorMessage('projectName', "Project Name is required.");
             return;
+        }else {
+            clearErrorMessage('projectName');
         }
 
         var serviceCategory = document.getElementById('serviceCategory');
         if (!serviceCategory.value) {
             Swal.fire({ text: "Please select a Service Category.", icon: "warning"});
-            scrollToElement(serviceCategory);
+            // scrollToElement(serviceCategory);
             addIndicator(serviceCategory);
+            addErrorMessage('serviceCategory', "Service Category is required.");
             return;
+        } else {
+            clearErrorMessage('serviceCategory');
         }
 
         var projectManager = document.getElementById('projectManager');
         if (!projectManager.value) {
             Swal.fire({ text: "Please select a Project Manager.", icon: "warning"});
-            scrollToElement(projectManager);
+            // scrollToElement(projectManager);
             addIndicator(projectManager);
+            addErrorMessage('projectManager', "Project Manager is required.");
             return;
+        } else {
+            clearErrorMessage('projectManager');
         }
 
         var projectMandays = document.getElementById('projectMandays');
         if (!projectMandays.value) {
             Swal.fire({ text: "Please fill out the Project Manday/s field.", icon: "warning"});
-            scrollToElement(projectMandays);
+            // scrollToElement(projectMandays);
             addIndicator(projectMandays);
+            addErrorMessage('projectMandays', "Project Mandays is required.");
             return;
+        }else {
+            clearErrorMessage('projectMandays');
         }
 
         var projectAmountGross = document.getElementById('projectAmountGross');
         if (!projectAmountGross.value) {
-            Swal.fire({ text: "Please select a Project Manager.", icon: "warning"});
-            scrollToElement(projectAmountGross);
+            Swal.fire({ text: "Please provide Project Amount.", icon: "warning"});
+            // scrollToElement(projectAmountGross);
             addIndicator(projectAmountGross);
+            addErrorMessage('projectAmountGross', "Project Amount Gross is required.");
             return;
+        }else {
+            clearErrorMessage('projectAmountGross');
         }
 
         var poNumber = document.getElementById('poNumber');
         if (!poNumber.value) {
             Swal.fire({ text: "Please fill out the PO # field.", icon: "warning"});
-            scrollToElement(poNumber);
+            // scrollToElement(poNumber);
             addIndicator(poNumber);
+            addErrorMessage('poNumber', "PO Number is required.");
             return;
+        }else {
+            clearErrorMessage('poNumber');
         }
 
         var soNumber = document.getElementById('soNumber');
         if (!soNumber.value) {
             Swal.fire({ text: "Please fill out the SO # field.", icon: "warning"});
-            scrollToElement(soNumber);
+            // scrollToElement(soNumber);
             addIndicator(soNumber);
+            addErrorMessage('soNumber', "SO Number is required.");
             return;
+        }else {
+            clearErrorMessage('soNumber');
         }
         // If all fields are valid, allow form submission
         document.getElementById('projectCreate').submit();

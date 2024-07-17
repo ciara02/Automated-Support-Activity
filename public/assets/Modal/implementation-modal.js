@@ -66,14 +66,24 @@ $(document).ready(function () {
             hideSaveBackbutton();
         }
 
-        var projectName = $(this).find('.proj_name').text().trim();
-        $("#projectName").val(projectName);
-
         var projectPeriodFrom = $(this).find('.proj_startDate').text().trim();
-        $("#projectPeriodFrom").val(projectPeriodFrom);
-
         var projectPeriodTo = $(this).find('.proj_EndDate').text().trim();
-        $("#projectPeriodTo").val(projectPeriodTo);
+        
+        // Function to convert the date to mm/dd/yyyy format
+        function formatDate(dateString) {
+            var date = new Date(dateString);
+            var month = ("0" + (date.getMonth() + 1)).slice(-2);
+            var day = ("0" + date.getDate()).slice(-2);
+            var year = date.getFullYear();
+            return month + "/" + day + "/" + year;
+        }
+        
+        var formattedDateFrom = formatDate(projectPeriodFrom);
+        var formattedDateTo = formatDate(projectPeriodTo);
+        
+        $("#projectPeriodFrom").val(formattedDateFrom);
+        $("#projectPeriodTo").val(formattedDateTo);
+        
 
         var data = $(this).data('createdby');
         var created_by = data;

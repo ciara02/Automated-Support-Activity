@@ -1,4 +1,40 @@
+//datepicker 1st option for date
+// document.addEventListener("DOMContentLoaded", function() {
+//   flatpickr(".startDate, .endDate, #Date_Filed, #act_date, #stra_dateStart, #stra_dateEnd, #Date_Needed, #modal_poc_dateStart, #modal_poc_dateEnd, #modal_memoIssued, #modal_dateStart, #modal_dateEnd, #date, #activity_date", {
+//       dateFormat: "m/d/Y",
+//       altInput: true,
+//       altFormat: "m/d/Y",
+//       allowInput: true,
+//       minDate: "05/02/2018",
+//       maxDate: "today",
+//       yearSelectorType: 'dropdown',
+//       onOpen: function(selectedDates, dateStr, instance) {
+//         // Custom logic when the calendar opens if needed
+//         var inputs = document.querySelectorAll('input[type="number"]');
+//         inputs.forEach(function(input) {
+//           // Example to hide spinners
+//           input.setAttribute('type', 'text'); // Temporarily change type to text
+//           // Add your custom spinner or control logic here
+//         });
+//       }
+//   });
+// });
 
+//datepicker second option for date
+$(document).ready(function () {
+  var today = new Date();
+  $('.startDate, .endDate, #Date_Filed, #act_date, #stra_dateStart, #stra_dateEnd, #Date_Needed, #modal_poc_dateStart, #modal_poc_dateEnd, #modal_memoIssued, #modal_dateStart, #modal_dateEnd, #date, #activity_date').datepicker({
+    format: 'mm/dd/yyyy',
+    autoclose: true,
+    todayHighlight: true,
+    startView: 1,     // Start with year view
+    // minViewMode: 2,   // Allow navigating to day view
+    startDate: new Date('12/31/2020'),   // Allow navigating to day view
+    endDate: today   // Allow navigating to day view
+  }).on('changeDate', function (e) {
+      // You can add additional validation or formatting here if needed
+  });
+});
   // Trigger the modal when the button is clicked
 $('#quick_add_activitybtn').on('click', openModal);
    

@@ -8,6 +8,8 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-datepicker/dist/css/bootstrap-datepicker.min.css" rel="stylesheet">
 
     {{-- <title>@yield('title')</title> --}}
     <title>Automated Support Activity</title>
@@ -85,9 +87,9 @@
                         <a class="nav-link {{'tab-report/index' == request()->path() ? 'active' : ''}}" id="report" href="{{ route('tab-report.index') }}"><i class="bi bi-bar-chart-line h4"></i><b> Reports</b></a>
                     </li>
 
-                    <li class="nav-item ">
-                        {{-- <a class="nav-link {{'tab-manday/index' == request()->path() ? 'active' : ''}}" id="manday" href="{{ route('tab-manday.index') }}"><i class="bi bi-clock-history h4"></i><b> Manday</b></a> --}}
-                    </li>
+                    {{-- <li class="nav-item ">
+                        <a class="nav-link {{'tab-manday/index' == request()->path() ? 'active' : ''}}" id="manday" href="{{ route('tab-manday.index') }}"><i class="bi bi-clock-history h4"></i><b> Manday</b></a>
+                    </li> --}}
 
                     <li class="nav-item ">
                         <a class="nav-link {{'tab-certifications/certifications' == request()->path() ? 'active' : ''}}" id="certification"
@@ -142,4 +144,5 @@
 </html>
  <!-- Include your script.js file -->
  <script src="{{ asset('assets/tab-layout/stylebase_script.js') }}"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js"></script>
