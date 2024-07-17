@@ -4,79 +4,79 @@ $(document).ready(function () {
         autoWidth: false,
         dom: 'Bfrtip',
         buttons: [
-            {
-                extend: 'print',
-                text: '<i class="bi bi-printer"></i> Print',
-                className: 'buttons-print btn btn-success',
-                title: function () {
-                    var currentDate = new Date();
-                    var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                    return 'ASA Certification Report - ' + formattedDate;
-                },
-                customize: function (win) {
-                    // Add styles to the print view
-                    $(win.document.head).append('<style>head.dt-print-view h1 { text-align: center; padding: 2px; }</style>');
-                    // $(win.document.head).append('<style>table.dataTable th, table.dataTable td { word-wrap: break-word; }</style>');
+            // {
+            //     extend: 'print',
+            //     text: '<i class="bi bi-printer"></i> Print',
+            //     className: 'buttons-print btn btn-success',
+            //     title: function () {
+            //         var currentDate = new Date();
+            //         var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+            //         return 'ASA Certification Report - ' + formattedDate;
+            //     },
+            //     customize: function (win) {
+            //         // Add styles to the print view
+            //         $(win.document.head).append('<style>head.dt-print-view h1 { text-align: center; padding: 2px; }</style>');
+            //         // $(win.document.head).append('<style>table.dataTable th, table.dataTable td { word-wrap: break-word; }</style>');
 
-                    // Remove DataTables default heading
-                    $(win.document.head).append('<style>.dt-print-view h1 { display: none; }</style>');
+            //         // Remove DataTables default heading
+            //         $(win.document.head).append('<style>.dt-print-view h1 { display: none; }</style>');
 
-                    for (let i = 1; i <= 13; i++) {
-                        let width = 100 / 13; // Divide the width equally
-                        $(win.document.body).append(`<style>table.dataTable th:nth-child(${i}), table.dataTable td:nth-child(${i}) { width: ${width}%; }</style>`);
-                    }
+            //         for (let i = 1; i <= 13; i++) {
+            //             let width = 100 / 13; // Divide the width equally
+            //             $(win.document.body).append(`<style>table.dataTable th:nth-child(${i}), table.dataTable td:nth-child(${i}) { width: ${width}%; }</style>`);
+            //         }
 
-                    // Use an absolute path for the logo
-                    var imgSrc = "/assets/img/official-logo.png"; // Ensure the path is absolute
-                    console.log('Image path:', imgSrc);  // Debugging: Log the image path to console
+            //         // Use an absolute path for the logo
+            //         var imgSrc = "/assets/img/official-logo.png"; // Ensure the path is absolute
+            //         console.log('Image path:', imgSrc);  // Debugging: Log the image path to console
 
-                     // Image styling for fade effect and centering vertically and horizontally
-                     var imgStyle = 'position:fixed; top:50%; left:50%; transform: translate(-50%, -50%); max-width: 50%; max-height: 50%; opacity:0.2;';
-                                    
-                     // Prepend the image as a background to the body
-                     $(win.document.body).prepend('<img src="' + imgSrc + '" style="' + imgStyle + '" />');
-                    
-                    // Create an image element and set its source
-                    var img = new Image();
-                    img.src = imgSrc;
-                    img.style = imgStyle;
+            //          // Image styling for fade effect and centering vertically and horizontally
+            //          var imgStyle = 'position:fixed; top:50%; left:50%; transform: translate(-50%, -50%); max-width: 50%; max-height: 50%; opacity:0.2;';
 
-                    // Add load event listener to ensure the image is fully loaded
-                    img.onload = function() {
-                        console.log('Image loaded successfully');
-                        $(win.document.body).prepend(img.outerHTML);
-                    };
+            //          // Prepend the image as a background to the body
+            //          $(win.document.body).prepend('<img src="' + imgSrc + '" style="' + imgStyle + '" />');
 
-                    img.onerror = function() {
-                        console.error('Failed to load image:', imgSrc);
-                    };
-                    
-                    // Get the total row count
-                    var rowCount = $('#certificationTable').DataTable().rows().count();
-                    
-                    // Append total row count to every page
-                    $(win.document.body).prepend('<div id="row-count" style="position: absolute; top: 10px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
+            //         // Create an image element and set its source
+            //         var img = new Image();
+            //         img.src = imgSrc;
+            //         img.style = imgStyle;
 
-                    var printTitle = '<div style="font-size: 20px; text-align: center;">CERTIFICATIONS REPORT</div>';
-                    $(win.document.body).prepend(printTitle);
+            //         // Add load event listener to ensure the image is fully loaded
+            //         img.onload = function() {
+            //             console.log('Image loaded successfully');
+            //             $(win.document.body).prepend(img.outerHTML);
+            //         };
 
-                    // Apply styles to the table
-                    $(win.document.body)
-                        .css('font-size', '9pt')
-                        .find('table')
-                        .addClass('compact')
-                        .css({'font-size': 'inherit', 'z-index': '1'}); // Adjusting z-index of the table
-                    
-                    // Apply word-wrap to each column
-                    $(win.document.body)
-                        .find('table')
-                        .find('th, td')
-                        .css({
-                            'word-wrap': 'break-word',
-                            'white-space': 'normal'
-                        });
-                }
-            },
+            //         img.onerror = function() {
+            //             console.error('Failed to load image:', imgSrc);
+            //         };
+
+            //         // Get the total row count
+            //         var rowCount = $('#certificationTable').DataTable().rows().count();
+
+            //         // Append total row count to every page
+            //         $(win.document.body).prepend('<div id="row-count" style="position: absolute; top: 10px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
+
+            //         var printTitle = '<div style="font-size: 20px; text-align: center;">CERTIFICATIONS REPORT</div>';
+            //         $(win.document.body).prepend(printTitle);
+
+            //         // Apply styles to the table
+            //         $(win.document.body)
+            //             .css('font-size', '9pt')
+            //             .find('table')
+            //             .addClass('compact')
+            //             .css({'font-size': 'inherit', 'z-index': '1'}); // Adjusting z-index of the table
+
+            //         // Apply word-wrap to each column
+            //         $(win.document.body)
+            //             .find('table')
+            //             .find('th, td')
+            //             .css({
+            //                 'word-wrap': 'break-word',
+            //                 'white-space': 'normal'
+            //             });
+            //     }
+            // },
             {
                 extend: 'excel',
                 text: '<i class="bi bi-file-earmark-excel"></i> Excel',
@@ -145,7 +145,7 @@ $(document).ready(function () {
     //clickable row
     // Handle click event on table row
     $(document).on('click', '.clickable-row', function () {
-    
+
         var row = $(this).closest('tr');
         var releaseStatusClass = ".release-status";
         var incentiveStatusClass = ".incentive-status";
@@ -165,7 +165,7 @@ $(document).ready(function () {
 
         var refNo = data[0];
         var productCodes = data[1].split(', '); // Split multiple product codes by comma and space
-        
+
         var programName = data[2].trim();
         var programDropdown = $('#program');
         // Remove existing options (if any)
@@ -186,7 +186,7 @@ $(document).ready(function () {
             let removedFilesHTML = []; // Array to store removed file HTML
             let removeButtonClicked = false; // Variable to track if remove button was clicked
             let originalFilesHTML = []; // Array to store original file HTML before edit
-        
+
             // AJAX request to get the files
             $.ajax({
                 url: '/tab-activity/index/getFile',
@@ -198,28 +198,28 @@ $(document).ready(function () {
                     if (response.retrieve_files && response.retrieve_files.length > 0) {
                         // Clear the container before appending new files
                         $('#fileDisplay').empty();
-                      
+
                         response.retrieve_files.forEach(function (file) {
                             if (file) {
                                 let filePath = 'uploads/' + file; // Adjust the path as needed
                                 let fileName = file.split('/').pop(); // Extract filename from filePath
-            
+
                                 // Determine MIME type based on filename extension
                                 let mimeType = getMimeType(fileName);
-            
+
                                 // Define icon path based on MIME type
                                 let iconPath = getIconPath(mimeType);
-            
+
                                 // Function to set the display for each file
                                 function setFileDisplay(fileName, filePath, iconPath) {
                                     // Shorten the filename for display if needed
                                     let displayName = fileName.length > 20 ?
                                         fileName.substring(0, 17) + '...' :
                                         fileName;
-            
+
                                     // Append each file display to the container
                                     $('#fileDisplay').append(`
-                                        <div class="file-container" style="margin-left: 2%;"> 
+                                        <div class="file-container" style="margin-left: 2%;">
                                             <div style="position: relative; display: inline-block;" >
                                                 <img src="${iconPath}" alt="File Icon" style="width:50px;height:50px;">
                                                 <button class="btn btn-danger btn-sm remove-button" style="position: absolute; top: -9px; right: 0; width: 20px; height: 20px; border-radius: 50%; padding: 0;"><i class="bi bi-x"></i></button>
@@ -231,17 +231,17 @@ $(document).ready(function () {
                                 originalFilesHTML = $('#fileDisplay').html();
                                 setFileDisplay(fileName, filePath, iconPath); // Set the file display for each file
                                 $('.remove-button').hide(); // Initially hide remove button
-            
+
                                 // Handle edit button click to show respective remove button
                                 $('#editbutton').click(function () {
                                       originalFilesHTML = $('#fileDisplay').html();
                                     $('.remove-button').show(); // Show remove button on edit
                                 });
-            
+
                                 $('#cloneButton').click(function () {
                                    $('#fileDisplay').empty();
                                 });
-            
+
                                 // Handle remove file button click (using event delegation)
                                 $(document).on('click', '.remove-button', function () {
                                     console.log('Remove button clicked');
@@ -251,17 +251,17 @@ $(document).ready(function () {
                                     $(this).closest('.file-container').remove();
                                     removeButtonClicked = true; // Set removeButtonClicked to true
                                 });
-            
+
                                 // Handle save button click
                                 $('#saveButton').click(function () {
                                     // Assuming ar_id is retrieved from a hidden input or relevant field
                                     var ar_id = $("#ar_id").val();
                                     // Assuming this retrieves the file data
                                     var digiknow_file_data = $('#modal_digiknowFlyersattachment').prop('files')[0];
-            
+
                                     console.log('ar_id:', ar_id);
                                     console.log('digiknow_file:', digiknow_file_data ? digiknow_file_data.name : null);
-            
+
                                     // Conditionally delete the file if remove button was clicked
                                     if (removeButtonClicked) {
                                         // AJAX call to delete the file
@@ -294,13 +294,13 @@ $(document).ready(function () {
                                             console.error("Error: ar_id is not available.");
                                         }
                                     }
-            
+
                                     // Reset flag after handling deletion
                                     removeButtonClicked = false;
                                 });
                             }
                         });
-        
+
                     } else {
                         // No files found case
                         $('#fileDisplay').html('<p>No files found.</p>');
@@ -311,9 +311,9 @@ $(document).ready(function () {
                     $('#fileDisplay').html('<p>Error fetching files.</p>');
                 },
             });
-        
+
             // Handle cancel button click to restore removed files
-            $('#cancelButton').click(function () {            
+            $('#cancelButton').click(function () {
                 $('#fileDisplay').empty();
 
                 // Append the original files HTML
@@ -346,7 +346,7 @@ $(document).ready(function () {
                 return 'application/json'; // Default MIME type if none match
             }
         }
-        
+
         function getIconPath(mimeType) {
             // Define icon paths based on MIME type
             const mimeToIcon = {
@@ -360,13 +360,13 @@ $(document).ready(function () {
                 'text/csv': '/assets/img/csv.png'
                 // Add more mappings as needed
             };
-        
+
             // Default icon path
             let iconPath = '/assets/img/download.png';
             if (mimeToIcon[mimeType]) {
                 iconPath = mimeToIcon[mimeType];
             }
-        
+
             return iconPath;
         }
 
@@ -432,7 +432,7 @@ $(document).ready(function () {
         activityTypeDropdown.append(new Option(activityType, activityType, true, true));
         // Trigger change event to update Select2 dropdown
         activityTypeDropdown.trigger('change');
-       
+
 
         // Use the mapped option value as needed
         console.log("Mapped activity type:", activityType);
@@ -506,7 +506,7 @@ $(document).ready(function () {
         $("#product_line").val(prodLineValues);
         // Trigger change event to update Select2 dropdown
         prodLineDropdown.trigger('change');
-        
+
 
         var title = row.find(titleClass).text().trim();
         var examCode = row.find(examCodeClass).text().trim();
@@ -585,7 +585,7 @@ $(document).ready(function () {
                 },
                 processResults: function (data) {
                     return {
-                        results: $.map(data, function (item) { 
+                        results: $.map(data, function (item) {
                             return {
                                 id: item.engineer, // Use the engineer's name as the id
                                 text: item.engineer // And display text

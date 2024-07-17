@@ -45,7 +45,7 @@
                 <ul class="navbar-nav gap-4 me-auto mb-2 mb-lg-0">
                     <div class="indicator"></div>
                     <li class="nav-item dropdown " >
-                        <a class="nav-link dropdown-toggle {{'tab-activity' == request()->path() || 'tab-activity/act-completion-accept' == request()->path() ? 'active' : ''}}" href="#" role="button" data-bs-toggle="collapse" id="activity" 
+                        <a class="nav-link dropdown-toggle {{'tab-activity' == request()->path() || 'tab-activity/act-completion-accept' == request()->path() ? 'active' : ''}}" href="#" role="button" data-bs-toggle="collapse" id="activity"
                             aria-expanded="false"><b>
                                 <i class="bi bi-file-earmark-text h4"  ></i> Activity
                             </b> </a>
@@ -54,9 +54,9 @@
                             <li><a class="dropdown-item {{'tab-activity/act-completion-accept' == request()->path() ? 'active' : ''}}" href="{{ route('tab-activity-completion-acceptance.index') }}">Activity Completion Acceptance</a></li>
                         </ul>
                     </li>
-                
-               
-           
+
+
+
 
                     <li class="nav-item " >
                         <a class="nav-link {{'tab-point-system/merit-demerit' == request()->path() ? 'active' : ''}}" href="{{ route('tab-point-system.index') }}" id="pointSystem"><b><i class="bi bi-star h4"></i> Point System</b></a>
@@ -68,7 +68,7 @@
                                 <i class="bi bi-boxes h4"></i> iSupport Services
                             </b> </a>
                         <ul class="dropdown-menu sub-menu">
-                            <li><a class="dropdown-item {{'tab-isupport-service/implementation' == request()->path() ? 'active' : ''}}" 
+                            <li><a class="dropdown-item {{'tab-isupport-service/implementation' == request()->path() ? 'active' : ''}}"
                                     href="{{ route('tab-isupport-service.implementation.index') }}">Implementation</a>
                             </li>
                             <li><a class="dropdown-item {{'tab-isupport-service/maintenance-agreement' == request()->path() ? 'active' : ''}}"
@@ -86,7 +86,7 @@
                     </li>
 
                     <li class="nav-item ">
-                        <a class="nav-link {{'tab-manday/index' == request()->path() ? 'active' : ''}}" id="manday" href="{{ route('tab-manday.index') }}"><i class="bi bi-clock-history h4"></i><b> Manday</b></a>
+                        {{-- <a class="nav-link {{'tab-manday/index' == request()->path() ? 'active' : ''}}" id="manday" href="{{ route('tab-manday.index') }}"><i class="bi bi-clock-history h4"></i><b> Manday</b></a> --}}
                     </li>
 
                     <li class="nav-item ">
@@ -99,15 +99,15 @@
                                 Center
                             </b></a>
                     </li>
-                    
+
                     </li>
-                    
+
                 </ul>
-                
+
                 <ul class="navbar-nav ml-auto">
-                  
+
                     <li class="nav-item account-btn dropdown">
-                      
+
                         <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false">
                             <i class="bi bi-person-circle" style="font-size: 20px; margin-right: 5px;"></i> Hi, {{ Auth::user()->name }}
@@ -122,14 +122,14 @@
                             <li><a class="dropdown-item" href="/getlogout">LOG-OUT <i class="bi bi-box-arrow-right" style="font-size: 20px"></i></a></li>
                         </ul>
                     </li>
-                   
+
                 </ul>
 
             </div>
         </div>
-       
+
     </nav>
-    
+
     @yield('content')
 
     <footer class="footer">
