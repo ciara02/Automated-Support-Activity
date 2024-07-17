@@ -31,7 +31,7 @@
                                 <div id="projectCodeError" class="text-danger"></div>
                             </div>
                         </div>
-                    
+
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="projectPeriodFrom" class="form-label">Project Period From:</label>
                             <div>
@@ -42,9 +42,9 @@
                             <div class="d-flex align-items-center gap-4 ">
                                 <label for="projectPeriodTo" class="form-label col-md-1 ">To:</label>
                                 <input type="text" name="projectPeriodTo" id="projectPeriodTo" class="form-control projectPeriodTo" placeholder="mm/dd/yyyy" >
-
+                            </div>
                         </div>
-                    
+
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="projectPeriodTo" class="form-label">Project Period To:</label>
                             <div>
@@ -52,18 +52,18 @@
                                 <div id="projectPeriodToError" class="text-danger"></div>
                             </div>
                         </div>
-                    
+
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="createdBy" class="form-label">Created By:</label>
                             <input type="text" name="createdBy_Input" id="createdBy" class="form-control" value="{{ Auth::user()->name }}" readonly>
                         </div>
-                    
+
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="projectName" class="form-label">Project Name:</label>
                             <input type="text" name="projectName" id="projectName" class="form-control" aria-describedby="projectName" value="" required>
                             <div id="projectNameError" class="text-danger"></div>
                         </div>
-                    
+
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="serviceCategory" class="form-label">Service Category:</label>
                             <div>
@@ -75,7 +75,7 @@
                                 <div id="serviceCategoryError" class="text-danger"></div>
                             </div>
                         </div>
-                    
+
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="projectManager" class="form-label">Project Manager:</label>
                             <div>
@@ -95,7 +95,7 @@
                         <input type="hidden" id="created_dateTM" name="created_dateTM[]" value="{{ now()->format('Y-m-d') }}">
 
 
-                    
+
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="projectType" class="form-label">Project Types:</label>
                             <div>
@@ -107,9 +107,9 @@
                                 <div id="projectTypeError" class="text-danger"></div>
                             </div>
                         </div>
-                    
+
                     </div>
-                    
+
 
                     <div class="row mb-4 pb-4 border-bottom">
                         <div class="col-md-4 d-flex align-items-center gap-2">
@@ -213,7 +213,7 @@
                                 <div id="projectMandaysError" class="text-danger"></div>
                             </div>
                         </div>
-                    
+
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="projectAmountGross" class="form-label">Project Amount (Gross):</label>
                             <div>
@@ -221,7 +221,7 @@
                                 <div id="projectAmountGrossError" class="text-danger"></div>
                             </div>
                         </div>
-                    
+
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="poNumber" class="form-label">PO #:</label>
                             <div>
@@ -229,7 +229,7 @@
                                 <div id="poNumberError" class="text-danger"></div>
                             </div>
                         </div>
-                    
+
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="perMondayCost" class="form-label">Per Manday's Cost:</label>
                             <div>
@@ -237,7 +237,7 @@
                                 <div id="perMondayCostError" class="text-danger"></div>
                             </div>
                         </div>
-                    
+
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="projectAmountNet" class="form-label">Project Amount (Net):</label>
                             <div>
@@ -245,7 +245,7 @@
                                 <div id="projectAmountNetError" class="text-danger"></div>
                             </div>
                         </div>
-                    
+
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="soNumber" class="form-label">SO #:</label>
                             <div>
@@ -253,7 +253,7 @@
                                 <div id="soNumberError" class="text-danger"></div>
                             </div>
                         </div>
-                    
+
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="mondayUsed" class="form-label">Manday/s Used:</label>
                             <div>
@@ -261,14 +261,14 @@
                                 <div id="mondayUsedError" class="text-danger"></div>
                             </div>
                         </div>
-                    
+
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="cashAdvance" class="form-label">Cash Advance:</label>
                             <div>
                                 <input type="number" name="cashAdvance" id="cashAdvance" value="0" class="form-control">
                             </div>
                         </div>
-                    
+
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="ftNumber" class="form-label">FT #:</label>
                             <div>
