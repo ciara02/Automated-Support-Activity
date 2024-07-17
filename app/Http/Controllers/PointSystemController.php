@@ -142,6 +142,7 @@ class PointSystemController extends Controller
             return view('tab-point-system.edit-merit-demerit', compact('record', 'isAllowedToEdit', 'action'));
         } catch (\Exception $e) {
             dd($e->getMessage());
+            return redirect()->back()->with('error', 'An error occurred while approving the record. Please try again.');
         }
     }
 
@@ -169,6 +170,7 @@ class PointSystemController extends Controller
             return view('tab-point-system.edit-merit-demerit', compact('record', 'isAllowedToEdit', 'action'));
         } catch (\Exception $e) {
             dd($e->getMessage());
+            return redirect()->back()->with('error', 'An error occurred while approving the record. Please try again.');
         }
     }
 
