@@ -190,7 +190,7 @@
     
                                 <div class="col-md-4 d-flex align-items-center gap-4">
                                     <label for="validateCreateddate" class="form-label col-md-4">Created On:</label>
-                                    <input type="text" class="form-control always-readonly" id="validateCreateddate" name="createdDate" readonly
+                                    <input type="date" class="form-control always-readonly" id="validateCreateddate" name="createdDate" readonly
                                         value="{{ $record->created_date }}">
                                 </div>
     
