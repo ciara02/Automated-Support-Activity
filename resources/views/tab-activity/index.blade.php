@@ -7,6 +7,8 @@
     <link rel="stylesheet" type="text/css"
         href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
 
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
     <!-- Include DataTables CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
 
@@ -26,76 +28,77 @@
 
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
-    <p class="title">ACTIVITY REPORTS</p> 
-   
-        <div class="mx-auto mt-3" style="width:90%">
-            @if (session()->has('success'))
-                <div class="alert alert-success alert-dismissible">
-                    {{ session()->get('success') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            @endif
-        </div>
+    <p class="title">ACTIVITY REPORTS</p>
 
-
-
-        <div id="loading-overlay" style="display:none;">
-            <div class="spinner"></div>
-        </div>
-
-        <div id="loading-progress" class="progress-overlay">
-            <div class="spinner-container">
-                <div class="spinner-modal" id="spinner"></div>
-                <div class="spinner-text" id="spinner-text">0%</div>
+    <div class="mx-auto mt-3" style="width:90%">
+        @if (session()->has('success'))
+            <div style="background-color: rgb(119, 205, 119); color: rgb(0, 0, 0); padding: 15px; border-radius: 5px; position: relative;">
+                {{ session()->get('success') }}
+                <button style="background: none; border: none; color: rgb(63, 56, 56); font-size: 20px; position: absolute; top: 10px; right: 10px; cursor: pointer;" onclick="this.parentElement.style.display='none';">&times;</button>
             </div>
+        @endif
+    </div>
+
+    <div id="loading-overlay" style="display:none;">
+        <div class="spinner"></div>
+    </div>
+
+    <div id="loading-progress" class="progress-overlay">
+        <div class="spinner-container">
+            <div class="spinner-modal" id="spinner"></div>
+            <div class="spinner-text" id="spinner-text">0%</div>
         </div>
-       
+    </div>
 
-        <div class="row d-flex flex-row justify-content-center align-items-center">
 
-           
+    <div class="row d-flex flex-row justify-content-center align-items-center">
 
-            <div class="col-2 d-flex p-2 align-items-center">
-                <label class="pe-2"><b>From</b></label>
+
+
+        <div class="col-2 d-flex p-2 align-items-center">
+            <label class="pe-2"><b>From</b></label>
+
                 <input type="text" class="form-control startDate" name="StartDate" id="startDate" placeholder="mm/dd/yyyy"/>
-            </div>
+        </div>
             
-            <div class="col-2 d-flex p-2 align-items-center">
-                <label class="pe-2"><b>To</b></label>
+        <div class="col-2 d-flex p-2 align-items-center">
+            <label class="pe-2"><b>To</b></label>
+
                 <input type="text" class="form-control endDate" name="EndDate" id="endDate" placeholder="mm/dd/yyyy"/>
-            </div>
-
-            <div class="col-2 d-flex p-2 align-items-center">
-                <select class="form-control" id="engineername" name="engineers[]"></select>
-            </div>
-
-            <div class="col-1 p-2" id="filterContainer">
-                <div class="input-with-icon">
-                    <input type="submit" value="Filter" name="search" class="btn btn-outline-primary" />
-                     <i class="bi bi-filter"></i>
-                </div>
-
-                <div id="loading" style="display: none;">
-                    <div class="spinner-border text-dark" role="status">
-                        <span class="visually-hidden">Loading...</span>
-                    </div>
-                </div>
-
-
-            </div>
 
         </div>
+
+        <div class="col-2 d-flex p-2 align-items-center">
+            <select class="form-control" id="engineername" name="engineers[]"></select>
+        </div>
+
+        <div class="col-1 p-2" id="filterContainer">
+            <div class="input-with-icon">
+                <input type="submit" value="Filter" name="search" class="btn btn-outline-primary" />
+                <i class="bi bi-filter"></i>
+            </div>
+
+            <div id="loading" style="display: none;">
+                <div class="spinner-border text-dark" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+
+
+        </div>
+
+    </div>
 
 
 
     <div class="p-5">
-           <!-- Button trigger modal -->
-           <div class="table-btn-container">
+        <!-- Button trigger modal -->
+        <div class="table-btn-container">
             <div id="printButtonContainer"></div> <!-- Placeholder for the print button -->
             <a class="btn btn-success new-activity" href="{{ route('tab-activity.create') }}" role="button"><i
                     class="bi bi-plus-lg"></i> New Activity</a>
-          
-              </div>
+
+        </div>
 
         <table id="datatable1" class="cell-border table table-striped " style="width:100%; overflow-x: auto;">
             <thead>
@@ -132,8 +135,7 @@
                     </tr>
                 @endforeach
             </tbody>
-        </table> 
-
+        </table>
     </div>
     @if ($errors->any())
         <script>
@@ -145,7 +147,9 @@
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
- 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
 
     <!-- Include your script.js file -->
 

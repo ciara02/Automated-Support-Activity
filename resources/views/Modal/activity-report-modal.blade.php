@@ -1233,8 +1233,8 @@
 
             <div class="modal-footer d-flex justify-content-center gap-2 custom-position">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="button" id="Back" class="btn btn-warning" data-bs-toggle="modal"
-                    data-bs-target="#exampleModal">Cancel</button>
+                {{-- <button type="button" id="Back" class="btn btn-warning" data-bs-toggle="modal"
+                    data-bs-target="#exampleModal">Cancel</button> --}}
                 <button type="button" id ="SaveChanges" class="btn btn-success">Save</button>
                 <button type="button" id="SentToClient" class="btn btn-success" disabled>Sent To Client</button>
             </div>
