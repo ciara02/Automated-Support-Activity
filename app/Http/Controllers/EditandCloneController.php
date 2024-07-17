@@ -1060,53 +1060,94 @@ class EditandCloneController extends Controller
 }
 
     
-    
-    
-
 public function deleteImage(Request $request)
 {
     $ar_id = $request->input('ar_id');
-    $file = $request->input('file');
-    $digiknow_file = $request->input('digiknow_file');
+    $files = $request->input('files'); 
+    $digiknow_files = $request->input('digiknow_files'); // Expecting an array of files
 
-    Log::info("Delete request received", ['ar_id' => $ar_id, 'file' => $file, 'digiknow_file' => $digiknow_file]);
+    Log::info("Delete request received", ['ar_id' => $ar_id, 'files' => $files, 'digiknow_files' => $digiknow_files]);
 
     if ($ar_id) {
-        // Delete the files from the file system
-        if ($file) {
-            $filePath = public_path('uploads/' . $file);
-            if (file_exists($filePath)) {
-                unlink($filePath);
+        if (is_array($files)) {
+            foreach ($files as $file) {
+                $filePath = public_path('uploads/' . $file);
+                if (file_exists($filePath)) {
+                    unlink($filePath);
+                }
+
+                // Delete the records from the database
+                tbl_attachments::where('att_ar_id', $ar_id)
+                    ->where('att_name', $file)
+                    ->delete();
             }
         }
 
-        if ($digiknow_file) {
-            $digiknowFilePath = public_path('uploads/' . $digiknow_file);
-            if (file_exists($digiknowFilePath)) {
-                unlink($digiknowFilePath);
+        if (is_array($digiknow_files)) {
+            foreach ($digiknow_files as $file) {
+                $filePath = public_path('uploads/' . $file);
+                if (file_exists($filePath)) {
+                    unlink($filePath);
+                }
+
+                // Delete the records from the database
+                tbl_digiKnow_flyer::where('ar_id', $ar_id)
+                    ->where('attachment', $file)
+                    ->delete();
             }
-        }
-
-        // Delete the records from the database
-        // Adjust these conditions based on your actual table and column names
-        if ($file) {
-            tbl_attachments::where('att_ar_id', $ar_id)
-                ->where('att_name', $file)
-                ->delete();
-        }
-
-        if ($digiknow_file) {
-            tbl_digiKnow_flyer::where('ar_id', $ar_id)
-                ->where('attachment', $digiknow_file)
-                ->delete();
         }
 
         return response()->json(['message' => 'Files and records deleted successfully'], 200);
     } else {
         return response()->json(['message' => 'ar_id is required'], 400);
     }
+}
 
-  } 
+
+// public function deleteImage(Request $request)
+// {
+//     $ar_id = $request->input('ar_id');
+//     $file = $request->input('file');
+//     $digiknow_file = $request->input('digiknow_file');
+
+//     Log::info("Delete request received", ['ar_id' => $ar_id, 'file' => $file, 'digiknow_file' => $digiknow_file]);
+
+//     if ($ar_id) {
+//         // Delete the files from the file system
+//         if ($file) {
+//             $filePath = public_path('uploads/' . $file);
+//             if (file_exists($filePath)) {
+//                 unlink($filePath);
+//             }
+//         }
+
+//         if ($digiknow_file) {
+//             $digiknowFilePath = public_path('uploads/' . $digiknow_file);
+//             if (file_exists($digiknowFilePath)) {
+//                 unlink($digiknowFilePath);
+//             }
+//         }
+
+//         // Delete the records from the database
+//         // Adjust these conditions based on your actual table and column names
+//         if ($file) {
+//             tbl_attachments::where('att_ar_id', $ar_id)
+//                 ->where('att_name', $file)
+//                 ->delete();
+//         }
+
+//         if ($digiknow_file) {
+//             tbl_digiKnow_flyer::where('ar_id', $ar_id)
+//                 ->where('attachment', $digiknow_file)
+//                 ->delete();
+//         }
+
+//         return response()->json(['message' => 'Files and records deleted successfully'], 200);
+//     } else {
+//         return response()->json(['message' => 'ar_id is required'], 400);
+//     }
+
+//   } 
     public function CompletionAcceptance(Request $request)
     {
         $refNo = $request->reportnumber;
