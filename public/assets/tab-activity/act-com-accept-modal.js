@@ -289,9 +289,37 @@ $(document).ready(function () {
     });
 
     // Delegate event listener for delete buttons
-    $('#approvers-container').on('click', '.delete-approver', function () {
-        $(this).closest('.approver-row').remove();
-    });
+    // $('#approvers-container').on('click', '.delete-approver', function () {
+    //     $(this).closest('.approver-row').remove();
+    // });
+
+        // Delegate event listener for delete buttons
+        $('#approvers-container').on('click', '.delete-approver', function () {
+            const $approverRow = $(this).closest('.approver-row');
+    
+            // Show confirmation prompt
+            Swal.fire({
+                title: 'Are you sure?',
+                text: 'Are you sure you want to delete this approver?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, delete it!',
+                cancelButtonText: 'No, keep it'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // If user confirms, remove the approver row
+                    $approverRow.remove();
+    
+                    // Optional: show success message
+                    Swal.fire(
+                        'Deleted!',
+                        'The approver has been deleted.',
+                        'success'
+                    );
+                }
+            });
+        });
+
 
     // Enable fields and buttons when Edit button is clicked
     $('#EditButton').on('click', function () {

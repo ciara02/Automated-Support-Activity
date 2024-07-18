@@ -1141,61 +1141,61 @@
                     <div class="card-body">
                         <div class="row">
 
-                            <div class="col-md-4 d-flex align-items-center gap-2">
+                            <div class="col-md-4 mb-3">
                                 <label for="refno" class="form-label">Reference No:</label>
                                 <input type="text" class="form-control" id="refno" required>
                                 <input type="hidden" id="ArId" name="ArId">
                             </div>
 
-                            <div class="col-md-4 d-flex align-items-center gap-2">
+                            <div class="col-md-4 mb-3">
                                 <label for="date" class="form-label">Date Created:</label>
                                 <input type="date" class="form-control" id="date" required>
                                 <input type="hidden" id="time" name="time">
                             </div>
 
-                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                            <div class="col-md-4 mb-3">
                                 <label for="created_by" class="form-label">Created By:</label>
                                 <input type="text" class="form-control" id="created_by" placeholder=""
                                     value="" required>
                             </div>
 
-                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                            <div class="col-md-4 mb-3">
                                 <label for="Proj_Name" class="form-label">Project Name:</label>
                                 <input type="text" class="form-control" id="Proj_Name" placeholder=""
                                     value="" required>
                             </div>
 
-                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                            <div class="col-md-4 mb-3">
                                 <label for="reseller" class="form-label">Reseller:</label>
                                 <input type="text" class="form-control" id="reseller" placeholder=""
                                     value="" required>
                             </div>
 
-                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                            <div class="col-md-4 mb-3">
                                 <label for="reseller_contact" class="form-label">Reseller Contact:</label>
                                 <input type="text" class="form-control" id="reseller_contact" placeholder=""
                                     value="" required>
                             </div>
 
-                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                            <div class="col-md-4 mb-3">
                                 <label for="activity_date" class="form-label">Activity Date:</label>
                                 <input type="date" class="form-control" id="activity_date" placeholder=""
                                     value="" required>
                             </div>
 
-                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                            <div class="col-md-4 mb-3">
                                 <label for="end_user" class="form-label">End User:</label>
                                 <input type="text" class="form-control" id="end_user" placeholder=""
                                     value="" required>
                             </div>
 
-                            <div class="col-md-4 d-flex align-items-center gap-2  mt-2">
+                            <div class="col-md-4 mb-3">
                                 <label for="EU_Contact" class="form-label">End User Contact</label>
                                 <input type="text" class="form-control" id="EU_Contact" placeholder=""
                                     value="" required>
                             </div>
 
-                            <div class="col-md-4 d-flex align-items-center gap-2">
+                            <div class="col-md-4 mb-3">
                                 <label for="Act_Completion_Engineer" class="form-label">Engineers:</label>
                                 <select class="form-control" id="Act_Completion_Engineer"
                                     name="Act_Completion_Engineer[]" multiple="multiple" required></select>
@@ -1203,20 +1203,24 @@
 
 
 
-                            <div class="col-md-8 d-flex align-items-center gap-2  mt-2">
+                            <div class="col-md-8 mb-">
                                 <label for="activity_details"> Activity:</label>
                                 <textarea class="form-control" id="actcompletion_activity" rows="3"></textarea>
                             </div>
 
 
-                            <div class="col-md-12 d-flex align-items-center gap-2  mt-2">
+                            <div class="col-md-12 mb-3">
                                 <label for="activity_details"> Activity Done:</label>
                                 <textarea class="form-control" id="activity_done" rows="3"></textarea>
                             </div>
 
                         </div>
                     </div>
+
+
                 </div>
+
+
             </div>
 
             <div class="card mt-2" id="MultiParticipant1">
