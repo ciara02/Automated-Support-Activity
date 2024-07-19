@@ -33,12 +33,12 @@ use Carbon\Carbon;
 
             <div class="col-2 d-flex p-2 align-items-center">
                 <label class="pe-2"><b>From</b></label>
-                <input type="text" class="form-control DateDisabled" name="StartDate" id="startDate" placeholder="mm/dd/yyyy"/>                
+                <input type="date" class="form-control DateDisabled" name="StartDate" id="dateFrom"/>                
             </div>
 
             <div class="col-2 d-flex p-2 align-items-center">
                 <label class="pe-2"><b>To</b></label>
-                <input type="text" class="form-control DateDisabled" name="EndDate" id="endDate" placeholder="mm/dd/yyyy"/>                
+                <input type="date" class="form-control DateDisabled" name="EndDate" id="dateTo"/>                
             </div>
 
             <div class="col-2 d-flex p-2 align-items-center">
