@@ -375,7 +375,7 @@ $(document).ready(function () {
                <div class="participant-container mb-3">\
                    <label for="validationServer12" class="form-label">Plan Target</label>\
                    <div class="input-group">\
-                       <input type="text" class="form-control PlanTarget" id="targetPlan" placeholder="mm/dd/yyyy"\
+                       <input type="date" class="form-control PlanTarget" id="targetPlan" \
                            value="' + plantargetdate + '">\
                    </div>\
                </div>\
