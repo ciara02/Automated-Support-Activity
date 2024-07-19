@@ -1636,7 +1636,7 @@ $(document).ready(function () {
                 ${approverStatusHtml}
             </div>
         </div>
-        <div class="col-md-2 mt-2 d-flex align-items-end justify-content-start">
+        <div class="col-md-2 mt-2 d-flex align-items-start justify-content-start pt-3">
             <button type="button" class="btn btn-danger btn-sm act_delete-approver">Delete</button>
         </div>
     </div>
