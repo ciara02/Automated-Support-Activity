@@ -201,7 +201,7 @@ div.dataTables_wrapper div.dataTables_length select {
 
 
 .dataTables_scrollBody {
-    max-height: calc(200vh - 200px); /* Adjust this value based on your header/footer height */
+    max-height: calc(200vh - 200px); 
     overflow-y: auto;
 }
 
