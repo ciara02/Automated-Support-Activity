@@ -94,7 +94,25 @@ $(document).ready(function () {
         scrollCollapse: true,
         fixedColumns: true,
         colReorder: true // Enable ColReorder extension
+
+        
     });
+    function showProgressSpinner() {
+        $('#loading-progress').show();
+        $('#spinner-text').text('0%');
+    }
+
+    // Update the progress spinner
+    function updateProgressSpinner(percent) {
+        var wholePercent = Math.floor(percent); // Convert to whole number
+        $('#spinner-text').text(wholePercent + '%');
+    }
+
+    // Hide the progress spinner
+    function hideProgressSpinner() {
+        $('#loading-progress').hide();
+    }
+
     var originalColumnOrder = table.colReorder.order();
 
     $('#perCertDropdown').on('change', function () {
@@ -145,7 +163,7 @@ $(document).ready(function () {
     //clickable row
     // Handle click event on table row
     $(document).on('click', '.clickable-row', function () {
-
+        // showProgressSpinner();
         var row = $(this).closest('tr');
         var releaseStatusClass = ".release-status";
         var incentiveStatusClass = ".incentive-status";
@@ -184,6 +202,198 @@ $(document).ready(function () {
         var ar_activityDate = data[6].trim();
         var ar_venue = data[7].trim();
         var ar_sendcopyTo = data[8].trim();
+
+        var ajaxRequests = [];
+        var totalRequests = 9; // Total number of AJAX requests
+        var completedRequests = 0;
+
+        // // Function to update the progress
+        // function trackProgress() {
+        //     completedRequests++;
+        //     var percentComplete = (completedRequests / totalRequests) * 100;
+        //     updateProgressSpinner(percentComplete);
+        //     if (completedRequests === totalRequests) {
+        //         hideProgressSpinner();
+        //         $('#exampleModal').modal('show'); // Show the modal after all requests are complete
+        //     }
+        // }
+        
+        ajaxRequests.push($.ajax({
+            url: '/tab-activity/index/getContractDetails_actionplan',
+            type: 'GET',
+            data: { refNo: refNo },
+            success: function (response) {
+                console.log('Response from server:', response);
+                // Empty the container first
+                $("#ActionPlan_Recommendation").empty();
+
+                if (Array.isArray(response)) {
+                    // If there is fetched data
+                    response.forEach(function (data) {
+                        var plantargetdate = data.PlanTargetDate || ''; // Handle null or undefined values
+                        var details = data.PlanDetails || ''; // Handle null or undefined values
+                        var planowner = data.PlanOwner || ''; // Handle null or undefined values
+                        var inputHTML = '<div class="row actionplan">\
+                        <div class="col-md-2">\
+                            <div class="participant-container mb-3">\
+                                <label for="validationServer12" class="form-label">Plan Target</label>\
+                                <div class="input-group">\
+                                    <input type="date" class="form-control PlanTarget"\
+                                        value="' + plantargetdate + '">\
+                                </div>\
+                            </div>\
+                        </div>\
+                        <div class="col-md-5">\
+                            <div class="position-container mb-3">\
+                                <label for="validationServer12" class="form-label">Details</label>\
+                                <div class="input-group">\
+                                    <textarea type="text" class="form-control Details" id="details" placeholder="Enter Details" rows="3">' + details + '</textarea>\
+                                </div>\
+                            </div>\
+                        </div>\
+                        <div class="col-md-3">\
+                            <div class="position-container mb-3">\
+                                <label for="validationServer12" class="form-label">Plan Owner</label>\
+                                <div class="input-group">\
+                                    <input type="text" class="form-control PlanOwner" placeholder=" Enter Plan Owner"\
+                                        value="' + planowner + '">\
+                                </div>\
+                            </div>\
+                        </div>\
+                        <div class="col-md-2 align-self-center">\
+                            <div class="button-container mb-3">\
+                                <button type="button" class="btn btn-primary add-actionplan">Add</button>\
+                                <button type="button" class="btn btn-danger delete-actionplan">Delete</button>\
+                            </div>\
+                        </div>\
+                    </div>';
+
+                        // Append it to the container
+                        $("#ActionPlan_Recommendation").append(inputHTML);
+                    });
+                } else {
+                    // If there is no fetched data, still display empty fields
+                    var inputHTML = '<div class="row actionplan">\
+                    <div class="col-md-2">\
+                        <div class="participant-container mb-3">\
+                            <label for="validationServer12" class="form-label">Plan Target</label>\
+                            <div class="input-group">\
+                                <input type="text" class="form-control PlanTarget" placeholder="mm/dd/yyy"\
+                                    value="">\
+                            </div>\
+                        </div>\
+                    </div>\
+                    <div class="col-md-5">\
+                        <div class="position-container mb-3">\
+                            <label for="validationServer12" class="form-label">Details</label>\
+                            <div class="input-group">\
+                                <textarea type="text" class="form-control Details" id="details" placeholder="Enter Details" rows="3"></textarea>\
+                            </div>\
+                        </div>\
+                    </div>\
+                    <div class="col-md-3">\
+                        <div class="position-container mb-3">\
+                            <label for="validationServer12" class="form-label">Plan Owner</label>\
+                            <div class="input-group">\
+                                <input type="text" class="form-control PlanOwner" placeholder=" Enter Plan Owner"\
+                                    value="">\
+                            </div>\
+                        </div>\
+                    </div>\
+                    <div class="col-md-2 align-self-end">\
+                        <div class="button-container mb-3">\
+                            <button type="button" class="btn btn-primary add-actionplan">Add</button>\
+                            <button type="button" class="btn btn-danger delete-actionplan">Delete</button>\
+                        </div>\
+                    </div>\
+                </div>';
+                    // Append empty fields to the container
+                    $("#ActionPlan_Recommendation").append(inputHTML);
+                }
+            },
+            // complete: trackProgress
+        }));
+
+        /////////////////////////////// Participants and Position ////////////////////////  
+        ajaxRequests.push($.ajax({
+            url: '/tab-activity/index/getSummaryReport',
+            type: 'GET',
+            data: { refNo: refNo },
+            success: function (response) {
+                console.log('Response from server: ', response);
+
+                // empty the container first
+                $("#participantAndPositionContainer").empty();
+
+                if (Array.isArray(response)) {
+                    // If there is fetched data
+                    response.forEach(function (data) {
+                        var participant = data.participant || ''; // Handle null or undefined values
+                        var position = data.position || ''; // Handle null or undefined values
+                        var inputHTML = '<div class="row participantposition">\
+            <div class="col-md-5">\
+                <div class="participant-container mb-3">\
+                    <label for="validationServer12" class="form-label">Participant:</label>\
+                    <div class="input-group">\
+                        <input type="text" class="form-control participant" placeholder="Enter Participant"\
+                            value="' + participant + '">\
+                    </div>\
+                </div>\
+            </div>\
+            <div class="col-md-5">\
+                <div class="position-container mb-3">\
+                    <label for="validationServer12" class="form-label">Position:</label>\
+                    <div class="input-group">\
+                        <input type="text" class="form-control position" placeholder="Enter Position"\
+                            value="' + position + '">\
+                    </div>\
+                </div>\
+            </div>\
+            <div class="col-md-2 align-self-end"> <!-- Adjust this width based on your needs -->\
+                <div class="button-container mb-3">\
+                    <button type="button" class="btn btn-primary add-position">Add</button>\
+                    <button type="button" class="btn btn-danger delete-position">Delete</button>\
+                </div>\
+            </div>\
+        </div>';
+
+                        // Append it to the container
+                        $("#participantAndPositionContainer").append(inputHTML);
+                    });
+                } else {
+                    // If there is no fetched data, still display empty fields
+                    var inputHTML = '<div class="row participantposition">\
+            <div class="col-md-5">\
+                <div class="participant-container mb-3">\
+                    <label for="validationServer12" class="form-label">Participant:</label>\
+                    <div class="input-group">\
+                        <input type="text" class="form-control participant" placeholder="Enter Participant"\
+                            value="">\
+                    </div>\
+                </div>\
+            </div>\
+            <div class="col-md-5">\
+                <div class="position-container mb-3">\
+                    <label for="validationServer12" class="form-label">Position:</label>\
+                    <div class="input-group">\
+                        <input type="text" class="form-control position" placeholder="Enter Position"\
+                            value="">\
+                    </div>\
+                </div>\
+            </div>\
+            <div class="col-md-2 align-self-end"> <!-- Adjust this width based on your needs -->\
+                <div class="button-container mb-3">\
+                    <button type="button" class="btn btn-primary add-position">Add</button>\
+                    <button type="button" class="btn btn-danger delete-position">Delete</button>\
+                </div>\
+            </div>\
+        </div>';
+                    // Append empty fields to the container
+                    $("#participantAndPositionContainer").append(inputHTML);
+                }
+            },
+            // complete: trackProgress
+        }));
 
         $(document).ready(function () {
             let removedFiles = []; // Array to store removed file names
@@ -512,6 +722,8 @@ $(document).ready(function () {
 
             return iconPath;
         }
+
+        
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 

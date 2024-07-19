@@ -31,6 +31,14 @@
     <div id="loading-overlay" style="display:none;">
         <div class="spinner"></div>
     </div>
+
+    <div id="loading-progress" class="progress-overlay">
+        <div class="spinner-container">
+            <div class="spinner-modal" id="spinner"></div>
+            <div class="spinner-text" id="spinner-text">0%</div>
+        </div>
+    </div>
+    
     <p class="title ">CERTIFICATIONS</p>
    
 
