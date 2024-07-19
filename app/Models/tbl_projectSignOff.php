@@ -27,7 +27,7 @@ class tbl_projectSignOff extends Model
     public function projectSignOffSearch($dateFrom, $dateTo, $engineers)
     {
          // Adjust the model and cache key as per your requirement
-        return Cache::remember("project_signoff_search_{$dateFrom}_{$dateTo}_{$engineers}", 60, function () use ($dateFrom, $dateTo, $engineers) {
+        // return Cache::remember("project_signoff_search_{$dateFrom}_{$dateTo}_{$engineers}", 60, function () use ($dateFrom, $dateTo, $engineers) {
         return $this->select(
             'tbl_project_list.*',
             'tbl_project_list.id',
@@ -57,7 +57,7 @@ class tbl_projectSignOff extends Model
         })
         ->get();
 
-    });
+    // });
 }
 }
 

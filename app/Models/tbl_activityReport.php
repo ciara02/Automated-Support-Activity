@@ -351,7 +351,7 @@ class tbl_activityReport extends Model
 
     public static function getDashboardData()
     {
-        return Cache::remember('experience_dashboard', 60, function () {
+        // return Cache::remember('experience_dashboard', 60, function () {
         $experience = self::with(
             'engr_ExpCenter', 
             'program_ExpCenter', 
@@ -436,7 +436,7 @@ class tbl_activityReport extends Model
 
         return $experience;
 
-    });
+    // });
 
 
     }
