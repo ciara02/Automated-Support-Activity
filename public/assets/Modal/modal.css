@@ -184,3 +184,7 @@
   font-size: 0.875em; /* Adjust the size if needed */
   margin-top: 5px; /* Adjust the space between input and error message if needed */
 }
+
+.select2-container{
+  display: block !important;
+}
