@@ -33,13 +33,13 @@
             <div class="row justify-content-center align-items-center">
                 <div class="col-md-2 d-flex p-2 align-items-center">
                     <label class="pe-2"><b>From</b></label>
-                    <input type="text" class="form-control" name="dateFrom" id="dateFrom" placeholder="mm/dd/yyyy"
+                    <input type="date" class="form-control" name="dateFrom" id="dateFrom" placeholder="mm/dd/yyyy"
                         value="{{ request('dateFrom') }}" />
                 </div>
 
                 <div class="col-md-2 d-flex p-2 align-items-center">
                     <label class="pe-2"><b>To</b></label>
-                    <input type="text" class="form-control" name="dateTo" id="dateTo" placeholder="mm/dd/yyyy"
+                    <input type="date" class="form-control" name="dateTo" id="dateTo" placeholder="mm/dd/yyyy"
                         value="{{ request('dateTo') }}" />
                 </div>
 

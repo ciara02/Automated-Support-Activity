@@ -32,7 +32,7 @@
 
                         <div class="col-md-4 d-flex align-items-center">
                             <label for="validateCreateddate" class="form-label col-md-4">Created On:</label>
-                            <input type="text" class="form-control" id="validateCreateddate" name="createdDate"
+                            <input type="date" class="form-control" id="validateCreateddate" name="createdDate"
                                 value="{{ now()->format('Y-m-d') }}" required readonly>
                         </div>
 

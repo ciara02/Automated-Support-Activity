@@ -21,20 +21,20 @@
 // });
 
 //datepicker second option for date
-$(document).ready(function () {
-  var today = new Date();
-  $('.startDate, .endDate, #Date_Filed, #act_date, #stra_dateStart, #stra_dateEnd, #Date_Needed, #modal_poc_dateStart, #modal_poc_dateEnd, #modal_memoIssued, #modal_dateStart, #modal_dateEnd, #date, #activity_date').datepicker({
-    format: 'mm/dd/yyyy',
-    autoclose: true,
-    todayHighlight: true,
-    startView: 1,     // Start with year view
-    // minViewMode: 2,   // Allow navigating to day view
-    startDate: new Date('12/31/2020'),   // Allow navigating to day view
-    endDate: today   // Allow navigating to day view
-  }).on('changeDate', function (e) {
-      // You can add additional validation or formatting here if needed
-  });
-});
+// $(document).ready(function () {
+//   var today = new Date();
+//   $('.startDate, .endDate, #Date_Filed, #act_date, #stra_dateStart, #stra_dateEnd, #Date_Needed, #modal_poc_dateStart, #modal_poc_dateEnd, #modal_memoIssued, #modal_dateStart, #modal_dateEnd, #date, #activity_date').datepicker({
+//     format: 'mm/dd/yyyy',
+//     autoclose: true,
+//     todayHighlight: true,
+//     startView: 1,     // Start with year view
+//     // minViewMode: 2,   // Allow navigating to day view
+//     startDate: new Date('12/31/2020'),   // Allow navigating to day view
+//     endDate: today   // Allow navigating to day view
+//   }).on('changeDate', function (e) {
+//       // You can add additional validation or formatting here if needed
+//   });
+// });
   // Trigger the modal when the button is clicked
 $('#quick_add_activitybtn').on('click', openModal);
    

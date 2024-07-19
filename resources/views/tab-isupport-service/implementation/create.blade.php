@@ -33,23 +33,14 @@
                         </div>
 
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
-                            <label for="projectPeriodFrom" class="form-label">Project Period From:</label>
-                            <div>
-                                <input type="text" name="projectPeriodFrom" id="projectPeriodFrom" class="form-control projectPeriodFrom" placeholder="mm/dd/yyyy">
-                                <div id="projectPeriodFromError" class="text-danger"></div>
+                            <label for="projectPeriodFrom" class="form-label">Project Period:</label>
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <label for="projectPeriodFrom" class="form-label">From:</label>
+                                <input type="date" name="projectPeriodFrom" id="projectPeriodFrom" class="form-control projectPeriodFrom" placeholder="mm/dd/yyyy">
                             </div>
-
                             <div class="d-flex align-items-center gap-4 ">
                                 <label for="projectPeriodTo" class="form-label col-md-1 ">To:</label>
-                                <input type="text" name="projectPeriodTo" id="projectPeriodTo" class="form-control projectPeriodTo" placeholder="mm/dd/yyyy" >
-                            </div>
-                        </div>
-
-                        <div class="col-md-4 d-flex flex-column gap-2 mb-2">
-                            <label for="projectPeriodTo" class="form-label">Project Period To:</label>
-                            <div>
-                                <input type="date" name="projectPeriodTo" id="projectPeriodTo" class="form-control">
-                                <div id="projectPeriodToError" class="text-danger"></div>
+                                <input type="date" name="projectPeriodTo" id="projectPeriodTo" class="form-control projectPeriodTo" placeholder="mm/dd/yyyy">
                             </div>
                         </div>
 
