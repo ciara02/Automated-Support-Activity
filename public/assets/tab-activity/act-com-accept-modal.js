@@ -36,7 +36,7 @@ $(document).ready(function () {
         var completionStatus = $('#completionstatus .status').text().trim();
 
         if (completionStatus === "APPROVED") {
-            Swal.fire({ text: "This Activity Completion is already approved and cannot be modified anymore.", icon: "error"});
+            Swal.fire({ text: "This Activity Completion is already approved and cannot be modified anymore.", icon: "error" });
             return false;
         }
 
@@ -243,13 +243,13 @@ $(document).ready(function () {
                 if (response && response.length > 0) {
                     var ar_id = response[0].ar_id;
                     $('#Ar_IdCompletion').val(ar_id).prop('disabled', true);
-                   
-                     //-----------------------------------------------------------------
-                     var status = response[0].aa_status;
 
-                     var displayText = getStatusHtml(status);
-                     $('#completionstatus .status').html(displayText);
-                     //-----------------------------------------------------------------
+                    //-----------------------------------------------------------------
+                    var status = response[0].aa_status;
+
+                    var displayText = getStatusHtml(status);
+                    $('#completionstatus .status').html(displayText);
+                    //-----------------------------------------------------------------
 
 
                     response.forEach(function (data, index) {
@@ -293,32 +293,32 @@ $(document).ready(function () {
     //     $(this).closest('.approver-row').remove();
     // });
 
-        // Delegate event listener for delete buttons
-        $('#approvers-container').on('click', '.delete-approver', function () {
-            const $approverRow = $(this).closest('.approver-row');
-    
-            // Show confirmation prompt
-            Swal.fire({
-                title: 'Are you sure?',
-                text: 'Are you sure you want to delete this approver?',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Yes, delete it!',
-                cancelButtonText: 'No, keep it'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    // If user confirms, remove the approver row
-                    $approverRow.remove();
-    
-                    // Optional: show success message
-                    Swal.fire(
-                        'Deleted!',
-                        'The approver has been deleted.',
-                        'success'
-                    );
-                }
-            });
+    // Delegate event listener for delete buttons
+    $('#approvers-container').on('click', '.delete-approver', function () {
+        const $approverRow = $(this).closest('.approver-row');
+
+        // Show confirmation prompt
+        Swal.fire({
+            title: 'Are you sure?',
+            text: 'Are you sure you want to delete this approver?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'No, keep it'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // If user confirms, remove the approver row
+                $approverRow.remove();
+
+                // Optional: show success message
+                Swal.fire(
+                    'Deleted!',
+                    'The approver has been deleted.',
+                    'success'
+                );
+            }
         });
+    });
 
 
     // Enable fields and buttons when Edit button is clicked
@@ -394,8 +394,8 @@ function validateFormData() {
 }
 
 $(document).ready(function () {
-    $("#SaveChanges").off("click").on("click", function () {
 
+    $("#SaveChanges").off("click").on("click", function () {
 
         $("#loading-overlay").show();
 
@@ -404,10 +404,14 @@ $(document).ready(function () {
             return re.test(email);
         }
 
+        function isValidDomain(email) {
+            return email.endsWith("@msi-ecs.com.ph");
+        }
+
         function getValidEmails(input) {
             return input.split(',')
                 .map(email => email.trim())
-                .filter(email => email !== '' && validateEmail(email));
+                .filter(email => email !== '' && validateEmail(email) && isValidDomain(email));
         }
 
         // Function to check for duplicates in an array of Emails
@@ -434,16 +438,32 @@ $(document).ready(function () {
         var ApproverPosition = [];
 
         var hasEmptyFields = false;
+        var invalidDomain = false;
+        var invalidEmails = [];
+
+        // Clear previous error messages
+        $('.error-message').remove();
 
         $('.approver-row').each(function () {
             var company = $(this).find('input[id^="company_name"]').val();
             var name = $(this).find('input[id^="approver_name"]').val();
             var position = $(this).find('input[id^="position"]').val();
             var email = $(this).find('input[id^="email_add"]').val();
-            var validEmails = getValidEmails(email);
 
-            if (!company || !name || !position || validEmails.length === 0) {
+            // Check for empty fields and add error message if necessary
+            if (!company || !name || !position || !email) {
                 hasEmptyFields = true;
+                $(this).find('input').each(function () {
+                    if (!$(this).val()) {
+                        $(this).after('<div class="error-message" style="color: red;">*Required Field</div>');
+                    }
+                });
+                return false; // Exit the each loop
+            }
+
+            if (!validateEmail(email) || !isValidDomain(email)) {
+                invalidDomain = true;
+                invalidEmails.push(email);
                 return false; // Exit the each loop
             }
 
@@ -454,15 +474,28 @@ $(document).ready(function () {
         });
 
         if (hasEmptyFields) {
-            Swal.fire({ text: "All approver fields must be filled out", icon: "warning"});
+            Swal.fire({ text: "All approver fields must be filled out", icon: "warning" });
             $("#loading-overlay").hide();
             return false; // Abort the process
         }
 
+        if (invalidDomain) {
+            Swal.fire({
+                text: "Email addresses must end with @msi-ecs.com.ph",
+                icon: "warning"
+            }).then(() => {
+                Swal.fire({
+                    html: "Invalid Email:<br>" + invalidEmails.join('<br>'),
+                    icon: "warning"
+                });
+            });
+            $("#loading-overlay").hide();
+            return false; // Abort the process
+        }
 
-        /// Check for duplicate emails
+        // Check for duplicate emails
         if (hasDuplicates(Email)) {
-            Swal.fire({ text: "Duplicate Email for Approvers", icon: "warning"});
+            Swal.fire({ text: "Duplicate Email for Approvers", icon: "warning" });
             $("#loading-overlay").hide();
             return false; // Abort the process
         }
@@ -486,18 +519,18 @@ $(document).ready(function () {
             },
             success: function (response) {
                 if (response.success) {
-                    Swal.fire({ text: "Successfully Created for Completion Acceptance", icon: "success"});
+                    Swal.fire({ text: "Successfully Created for Completion Acceptance", icon: "success" });
                     $('#SendtoClient').prop('disabled', false);
                     $("#loading-overlay").hide();
                 } else {
                     console.log('Server response error:', response);
-                    Swal.fire({ text: "Error when Created for Completion Acceptance", icon: "error"});
+                    Swal.fire({ text: "Error when Created for Completion Acceptance", icon: "error" });
                     $('#SendtoClient').prop('disabled', true);
                     $("#loading-overlay").hide();
                 }
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                Swal.fire({ text: "An error Occurred", icon: "error"});
+                Swal.fire({ text: "An error Occurred", icon: "error" });
                 console.error('AJAX error:', textStatus, errorThrown);
                 console.log('Response text:', jqXHR.responseText);
                 $("#loading-overlay").hide();
@@ -525,8 +558,8 @@ $(document).ready(function () {
                 .filter(email => email !== '' && validateEmail(email));
         }
 
-         // Function to check for duplicates in an array of Emails
-         function hasDuplicates(array) {
+        // Function to check for duplicates in an array of Emails
+        function hasDuplicates(array) {
             return new Set(array).size !== array.length;
         }
 
@@ -568,30 +601,30 @@ $(document).ready(function () {
             var email = $(this).find('input[id^="email_add"]').val();
             var validEmails = getValidEmails(email);
 
-    
-        if (!company || !name || !position || validEmails.length === 0) {
-            hasEmptyFields = true;
-            return false; // Exit the each loop
+
+            if (!company || !name || !position || validEmails.length === 0) {
+                hasEmptyFields = true;
+                return false; // Exit the each loop
+            }
+
+            CompanyName.push(company);
+            ApproverName.push(name);
+            Position.push(position);
+            ApproverEmail.push(email);
+        });
+
+        if (hasEmptyFields) {
+            Swal.fire({ text: "All approver fields must be filled out", icon: "warning" });
+            $("#loading-overlay").hide();
+            return false; // Abort the process
         }
 
-        CompanyName.push(company);
-        ApproverName.push(name);
-        Position.push(position);
-        ApproverEmail.push(email);
-    });
-
-    if (hasEmptyFields) {
-        Swal.fire({ text: "All approver fields must be filled out", icon: "warning"});
-        $("#loading-overlay").hide();
-        return false; // Abort the process
-    }
-
-       /// Check for duplicate emails
-       if (hasDuplicates(ApproverEmail)) {
-        Swal.fire({ text: "Duplicate Email for Approvers", icon: "warning"});
-        $("#loading-overlay").hide();
-        return false; // Abort the process
-    }
+        /// Check for duplicate emails
+        if (hasDuplicates(ApproverEmail)) {
+            Swal.fire({ text: "Duplicate Email for Approvers", icon: "warning" });
+            $("#loading-overlay").hide();
+            return false; // Abort the process
+        }
 
 
         // Storing data in sessionStorage
@@ -609,17 +642,17 @@ $(document).ready(function () {
             },
             success: function (response) {
                 if (response.success) {
-                    Swal.fire({ text: "Email sent successfully.", icon: "success"});
+                    Swal.fire({ text: "Email sent successfully.", icon: "success" });
                     $("#loading-overlay").hide();
                     location.reload();
                 } else {
                     console.log('Server response error:', response);
-                    Swal.fire({ text: "Failed to send email.", icon: "error"});
+                    Swal.fire({ text: "Failed to send email.", icon: "error" });
                     $("#loading-overlay").hide();
                 }
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                Swal.fire({ text: "An error Occurred", icon: "error"});
+                Swal.fire({ text: "An error Occurred", icon: "error" });
                 console.error('AJAX error:', textStatus, errorThrown);
                 console.log('Response text:', jqXHR.responseText);
                 $("#loading-overlay").hide();
