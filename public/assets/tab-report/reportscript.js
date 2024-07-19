@@ -1,17 +1,3 @@
-$(document).ready(function () {
-    var today = new Date();
-    $('.startDate, .endDate').datepicker({
-      format: 'mm/dd/yyyy',
-      autoclose: true,
-      todayHighlight: true,
-      startView: 1,     // Start with year view
-      // minViewMode: 2,   // Allow navigating to day view
-      startDate: new Date('12/31/2020'),   // Allow navigating to day view
-      endDate: today   // Allow navigating to day view
-    }).on('changeDate', function (e) {
-        // You can add additional validation or formatting here if needed
-    });
-  });
 // /////////////////////// -- Calling DataTable -- //////////////////////
 $(document).ready(function () {
     $('#project-table').DataTable({
