@@ -1855,148 +1855,143 @@ $(document).ready(function () {
 
 $(document).ready(function () {
 
-    $("#SaveChanges").off("click").on("click", function () {
+        $("#SaveChanges").off("click").on("click", function () {
 
-        $("#loading-overlay").show();
-
-        var completionStatus = $('#completionstatus .status').text().trim();
-
-        if (completionStatus === "APPROVED") {
-            Swal.fire({ text: "This Activity Completion is already approved and cannot be modified anymore.", icon: "error" });
-            $("#loading-overlay").hide();
-            return false;
-        }
-
-        function validateEmail(email) {
-            var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return re.test(email);
-        }
-
-        function getValidEmails(input) {
-            return input.split(',')
-                .map(email => email.trim())
-                .filter(email => email !== '' && validateEmail(email));
-        }
-
-        // Function to check for duplicates in an array of Emails
-        function hasDuplicates(array) {
-            return new Set(array).size !== array.length;
-        }
-
-        // Capture the current time
-        var currentTime = new Date().toLocaleTimeString('en-GB', { hour12: false });
-        // Set the value of the hidden time input
-        $('#time').val(currentTime);
-
-        var Ar_id = ($('#ArId').val());
-
-        var CreatedBy = ($('#created_by').val());
-        var CreatedDate = ($('#date').val());
-        var CreatedTime = ($('#time').val());
-        var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
-
-        // Collecting data from dynamic approver fields
-        var Email = [];
-        var Name = [];
-        var ApproverCompanyName = [];
-        var ApproverPosition = [];
-
-        function showError(elementId, message) {
-            // Remove any existing error message
-            $('#' + elementId).next('.error-message').remove();
-
-            // Append the error message after the element
-            $('<div class="error-message" style="color: red; font-size: 0.875em;">' + message + '</div>').insertAfter('#' + elementId);
-        }
-
-        var hasEmptyFields = false;
-
-
-        // $('.approver-row').each(function () {
-        //     var company = $(this).find('input[id^="act_company_name"]').val();
-        //     var name = $(this).find('input[id^="act_approver_name"]').val();
-        //     var position = $(this).find('input[id^="act_position"]').val();
-        //     var email = $(this).find('input[id^="act_email_add"]').val();
-        //     var validEmails = getValidEmails(email);
-
-        //     if (!company || !name || !position || validEmails.length === 0) {
-        //         hasEmptyFields = true;
-        //         return false; // Exit the each loop
-        //     }
-
-        //     ApproverCompanyName.push(company);
-        //     Name.push(name);
-        //     ApproverPosition.push(position);
-        //     Email.push(email);
-        // });
-
-
-        // if (hasEmptyFields) {
-        //     Swal.fire({ text: "All approver fields must be filled out", icon: "warning"});
-        //     $("#loading-overlay").hide();
-        //     return false; // Abort the process
-        // }
-
-
-
-        $('.approver-row').each(function () {
-            var company = $(this).find('input[id^="act_company_name"]').val();
-            var name = $(this).find('input[id^="act_approver_name"]').val();
-            var position = $(this).find('input[id^="act_position"]').val();
-            var email = $(this).find('input[id^="act_email_add"]').val();
-            var validEmails = getValidEmails(email);
-
-            // Remove existing error messages
-            $(this).find('.error-message').remove();
-
-            if (!company) {
-                showError($(this).find('input[id^="act_company_name"]').attr('id'), "*Please provide a company name.");
-                hasEmptyFields = true;
+            $("#loading-overlay").show();
+    
+            var completionStatus = $('#completionstatus .status').text().trim();
+    
+            if (completionStatus === "APPROVED") {
+                Swal.fire({ text: "This Activity Completion is already approved and cannot be modified anymore.", icon: "error" });
+                $("#loading-overlay").hide();
+                return false;
             }
-            if (!name) {
-                showError($(this).find('input[id^="act_approver_name"]').attr('id'), "*Please provide Approver name.");
-                hasEmptyFields = true;
+    
+            function validateEmail(email) {
+                var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
             }
-            if (!position) {
-                showError($(this).find('input[id^="act_position"]').attr('id'), "*Please provide a position.");
-                hasEmptyFields = true;
+    
+            function isValidDomain(email) {
+                return email.endsWith("@msi-ecs.com.ph");
             }
-            if (validEmails.length === 0) {
-                showError($(this).find('input[id^="act_email_add"]').attr('id'), "*Please provide a valid email address.");
-                hasEmptyFields = true;
+    
+            function getValidEmails(input) {
+                return input.split(',')
+                    .map(email => email.trim())
+                    .filter(email => email !== '' && validateEmail(email));
             }
-
-            if (!hasEmptyFields) {
-                ApproverCompanyName.push(company);
-                Name.push(name);
-                ApproverPosition.push(position);
-                Email.push(email);
+    
+            // Function to check for duplicates in an array of Emails
+            function hasDuplicates(array) {
+                return new Set(array).size !== array.length;
             }
-        });
-
-        if (hasEmptyFields) {
-            Swal.fire({ text: "All approver fields must be filled out", icon: "warning" });
-            $("#loading-overlay").hide();
-            return false; // Abort the process
-        }
-
-
-        /// Check for duplicate emails
-        if (hasDuplicates(Email)) {
-            Swal.fire({ text: "Duplicate Email for Approvers", icon: "warning" });
-            $("#loading-overlay").hide();
-            return false; // Abort the process
-        }
-
-        var StoreData = {
-            Ar_id: Ar_id,
-            Email: Email,
-            Name: Name,
-            ApproverCompanyName: ApproverCompanyName,
-            ApproverPosition: ApproverPosition,
-            CreatedBy: CreatedBy,
-            CreatedDateTime: CreatedDateTime
-        };
+    
+            // Capture the current time
+            var currentTime = new Date().toLocaleTimeString('en-GB', { hour12: false });
+            // Set the value of the hidden time input
+            $('#time').val(currentTime);
+    
+            var Ar_id = ($('#ArId').val());
+    
+            var CreatedBy = ($('#created_by').val());
+            var CreatedDate = ($('#date').val());
+            var CreatedTime = ($('#time').val());
+            var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
+    
+            // Collecting data from dynamic approver fields
+            var Email = [];
+            var Name = [];
+            var ApproverCompanyName = [];
+            var ApproverPosition = [];
+    
+            function showError(elementId, message) {
+                // Remove any existing error message
+                $('#' + elementId).next('.error-message').remove();
+    
+                // Append the error message after the element
+                $('<div class="error-message" style="color: red; font-size: 0.875em;">' + message + '</div>').insertAfter('#' + elementId);
+            }
+    
+            var hasEmptyFields = false;
+            var invalidDomain = false;
+            var invalidEmails = [];
+    
+            $('.approver-row').each(function () {
+                var company = $(this).find('input[id^="act_company_name"]').val();
+                var name = $(this).find('input[id^="act_approver_name"]').val();
+                var position = $(this).find('input[id^="act_position"]').val();
+                var email = $(this).find('input[id^="act_email_add"]').val();
+                var validEmails = getValidEmails(email);
+    
+                // Remove existing error messages
+                $(this).find('.error-message').remove();
+    
+                if (!company) {
+                    showError($(this).find('input[id^="act_company_name"]').attr('id'), "*Please provide a company name.");
+                    hasEmptyFields = true;
+                }
+                if (!name) {
+                    showError($(this).find('input[id^="act_approver_name"]').attr('id'), "*Please provide Approver name.");
+                    hasEmptyFields = true;
+                }
+                if (!position) {
+                    showError($(this).find('input[id^="act_position"]').attr('id'), "*Please provide a position.");
+                    hasEmptyFields = true;
+                }
+                if (!email) {
+                    showError($(this).find('input[id^="act_email_add"]').attr('id'), "*Please provide an email address.");
+                    hasEmptyFields = true;
+                } else if (!validateEmail(email) || !isValidDomain(email)) {
+                    invalidDomain = true;
+                    invalidEmails.push(email);
+                }
+    
+                if (!hasEmptyFields && !invalidDomain) {
+                    ApproverCompanyName.push(company);
+                    Name.push(name);
+                    ApproverPosition.push(position);
+                    Email.push(email);
+                }
+            });
+    
+            if (hasEmptyFields) {
+                Swal.fire({ text: "All approver fields must be filled out", icon: "warning" });
+                $("#loading-overlay").hide();
+                return false; // Abort the process
+            }
+    
+            if (invalidDomain) {
+                Swal.fire({ 
+                    text: "Email addresses must end with @msi-ecs.com.ph", 
+                    icon: "warning" 
+                }).then(() => {
+                    Swal.fire({ 
+                        html: "Invalid Email:<br>" + invalidEmails.join('<br>'), 
+                        icon: "warning" 
+                    });
+                });
+                $("#loading-overlay").hide();
+                return false; // Abort the process
+            }
+    
+            // Check for duplicate emails
+            if (hasDuplicates(Email)) {
+                Swal.fire({ text: "Duplicate Email for Approvers", icon: "warning" });
+                $("#loading-overlay").hide();
+                return false; // Abort the process
+            }
+    
+            var StoreData = {
+                Ar_id: Ar_id,
+                Email: Email,
+                Name: Name,
+                ApproverCompanyName: ApproverCompanyName,
+                ApproverPosition: ApproverPosition,
+                CreatedBy: CreatedBy,
+                CreatedDateTime: CreatedDateTime
+            };
+    
 
         $.ajax({
             type: 'POST',
