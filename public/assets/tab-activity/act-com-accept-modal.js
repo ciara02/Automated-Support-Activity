@@ -36,7 +36,7 @@ $(document).ready(function () {
         var completionStatus = $('#completionstatus .status').text().trim();
 
         if (completionStatus === "APPROVED") {
-            Swal.fire({ text: "Cannot be Modified Anymore, already Approved", icon: "warning"});
+            Swal.fire({ text: "This Activity Completion is already approved and cannot be modified anymore.", icon: "error"});
             return false;
         }
 
