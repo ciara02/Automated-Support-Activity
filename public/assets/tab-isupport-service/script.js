@@ -349,28 +349,40 @@ $(document).ready(function () {
             width: '100%',
         });
     });
-
     $(function () {
-        // Bind the calculate function to the input event of projectMandays and projectAmountGross
+        // Initialize the tooltip
+        $('[data-toggle="tooltip"]').tooltip();
+    
+        // Bind the calculate function to the input event of projectMandays, projectAmountGross, and cashAdvance
         $('#projectMandays, #projectAmountGross').on('input', calculate);
-        // Bind the calculate function to the input event of cashAdvance
-        $('#cashAdvance').on('input', calculate);
-
+        $('#cashAdvance').on('input', function() {
+            var value = $(this).val();
+            if (value.match(/\D/)) {
+                // Show the tooltip if non-integer values are entered
+                $(this).tooltip('show');
+            } else {
+                // Hide the tooltip if the value is valid
+                $(this).tooltip('hide');
+            }
+            $(this).val(value.replace(/[^0-9]/g, ''));
+            calculate();
+        });
+    
         function calculate() {
             var pMandays = parseFloat($('#projectMandays').val()) || 0;
             var pGross = parseFloat($('#projectAmountGross').val()) || 0;
-            var pCash = parseFloat($('#cashAdvance').val()) || 0;
-
+            var pCash = parseInt($('#cashAdvance').val()) || 0; // Treat as an integer
+    
             var pNet = pGross - pCash;
-
+    
             // Check if pMandays is not zero before performing the division
             var pMcost = (pMandays !== 0) ? pNet / pMandays : 0;
-
+    
             // Update the corresponding input fields with the calculated values
-            $('#projectAmountNet').val(pNet.toFixed(2));
-            $('#perMondayCost').val(pMcost.toFixed(2)); 
+            $('#projectAmountNet').val(pNet.toFixed(2)); // Ensure that the value has two decimal places
+            $('#perMondayCost').val(pMcost.toFixed(2));  // Ensure that the value has two decimal places
         }
-    });
+    }); 
 });
 
 $(document).ready(function () {
@@ -480,6 +492,17 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         } else {
             clearErrorMessage('serviceCategory');
+        }
+
+        var projType = document.getElementById('projectType');
+        if (!projType.value) {
+            Swal.fire({ text: "Please select a Project Type.", icon: "warning"});
+            // scrollToElement(projType);
+            addIndicator(projType);
+            addErrorMessage('projectType', "Project Type is required.");
+            return;
+        } else {
+            clearErrorMessage('projectType');
         }
 
         var projectManager = document.getElementById('projectManager');
@@ -596,7 +619,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    $('#projectCode, #projectManager').on('select2:select select2:unselect', function () {
+    $('#projectCode, #projectManager, #projType').on('select2:select select2:unselect', function () {
         var selectedOptions = $(this).val();
         if (selectedOptions !== null && selectedOptions.length > 0) {
             // If options are selected, remove the indicator

@@ -3,6 +3,7 @@
     <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">
 
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <div class="container">
         <p class="title">Maintenance Agreement</p>
 
@@ -161,7 +162,7 @@
                         </div>
                         <div class="col-md-4 align-items-center gap-2">
                             <label for="cashAdvance" class="form-label">Cash Advance:</label>
-                            <input type="number" name="cashAdvance" id="cashAdvance" value="0" class="form-control">
+                            <input type="number" name="cashAdvance" id="cashAdvance" placeholder="0" class="form-control" ddata-toggle="tooltip" data-placement="top" title="Please enter a whole number (no decimal values allowed).">
                         </div>
                         <div class="col-md-4 align-items-center gap-2">
                             <label for="ftNumber" class="form-label">FT #:</label>
@@ -236,6 +237,9 @@
 
     <!-- Include DataTables Bootstrap 5 Integration -->
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+    
+    <!-- Include Bootstrap JS -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
