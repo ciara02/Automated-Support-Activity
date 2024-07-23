@@ -3,6 +3,7 @@
     <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">
 
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <div class="container">
         <p class="title">Implementation</p>
 
@@ -35,11 +36,11 @@
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="projectPeriodFrom" class="form-label">Project Period:</label>
                             <div class="d-flex align-items-center gap-2 mb-3">
-                                <label for="projectPeriodFrom" class="form-label">From:</label>
+                                <label for="projectPeriodFrom" class="form-label me-1">From:</label>
                                 <input type="date" name="projectPeriodFrom" id="projectPeriodFrom" class="form-control projectPeriodFrom" placeholder="mm/dd/yyyy">
                             </div>
-                            <div class="d-flex align-items-center gap-4 ">
-                                <label for="projectPeriodTo" class="form-label col-md-1 ">To:</label>
+                            <div class="d-flex align-items-center gap-4">
+                                <label for="projectPeriodTo" class="form-label me-2">To:</label>
                                 <input type="date" name="projectPeriodTo" id="projectPeriodTo" class="form-control projectPeriodTo" placeholder="mm/dd/yyyy">
                             </div>
                         </div>
@@ -78,7 +79,7 @@
                         </div>
 
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
-                            <label for="addMember" class="form-label col-md-5">Team Member/s: <small style="color:rgb(142, 142, 142);"></small></label>
+                            <label for="addMember" class="form-label ">Team Member/s: <small style="color:rgb(142, 142, 142);"></small></label>
                             <select class="form-control" id="engineers" name="engineers[]" multiple="multiple" >
                             </select>
                         </div>
@@ -256,7 +257,7 @@
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="cashAdvance" class="form-label">Cash Advance:</label>
                             <div>
-                                <input type="number" name="cashAdvance" id="cashAdvance" value="0" class="form-control">
+                                <input type="number" name="cashAdvance" id="cashAdvance" placeholder="0" class="form-control" ddata-toggle="tooltip" data-placement="top" title="Please enter a whole number (no decimal values allowed).">
                             </div>
                         </div>
 
@@ -342,6 +343,9 @@
 
     <!-- Include DataTables Bootstrap 5 Integration -->
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+
+    <!-- Include Bootstrap JS -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
