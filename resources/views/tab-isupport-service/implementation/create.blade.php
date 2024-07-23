@@ -103,27 +103,27 @@
 
 
                     <div class="row mb-4 pb-4 border-bottom">
-                        <div class="col-md-4 d-flex align-items-center gap-2">
+                        <div class="col-md-4  align-items-center gap-2">
                             <label for="businessUnit" class="form-label">Business Unit:</label>
                             <select name="businessUnit" id="businessUnit" class="form-select">
                                 <option disabled selected value="">--Select Business Unit Category--</option>
                             </select>
                             <span id="businessUnitError" class="text-danger"></span>
                         </div>
-                        <div class="col-md-4 d-flex align-items-center gap-2">
+                        <div class="col-md-4  align-items-center gap-2">
                             <label for="or" class="form-label">OR:</label>
                             <input type="text" name="or" id="or" class="form-control"
                                 placeholder="Input OR">
                             <span id="orError" class="text-danger"></span>
                         </div>
-                        <div class="col-md-4 d-flex align-items-center gap-2">
+                        <div class="col-md-4  align-items-center gap-2">
                             <label for="inv" class="form-label">INV:</label>
                             <input type="text" name="inv" id="inv" class="form-control"
                                 placeholder="Input INV">
                             <span id="invError" class="text-danger"></span>
                         </div>
 
-                        <div class="col-md-4 d-flex align-items-center gap-2">
+                        <div class="col-md-4  align-items-center gap-2">
                             <label for="productLine" class="form-label">Product Line:</label>
                             <select name="productLine" id="productLine" class="form-select">
                                 <option disabled selected>--Select Product Line Category--</option>
@@ -132,7 +132,7 @@
                         </div>
                         <input type="hidden" id="iSupport_product" name="iSupport_product_input">
 
-                        <div class="col-md-4 d-flex align-items-center gap-2">
+                        <div class="col-md-4  align-items-center gap-2">
                             <label for="mbs" class="form-label">MBS:</label>
                             <input type="text" name="mbs" id="mbs" class="form-control"
                                 placeholder="Input MBS">
@@ -276,15 +276,15 @@
                     </div>
 
                     <div class="row" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
-                        <div class="col-md-4 d-flex align-items-center gap-2">
+                        <div class="col-md-4  align-items-center gap-2">
                             <label for="resellers" class="form-label">Resellers:</label>
                             <input type="text" name="resellers" id="resellers" class="form-control">
                         </div>
-                        <div class="col-md-4 d-flex align-items-center gap-2">
+                        <div class="col-md-4  align-items-center gap-2">
                             <label for="resellers Contact" class="form-label">Resellers Contact:</label>
                             <input type="text" name="resellers_Contact" id="resellers Contact" class="form-control">
                         </div>
-                        <div class="col-md-4 d-flex align-items-center gap-2">
+                        <div class="col-md-4  align-items-center gap-2">
                             <label for="resellerPhoneEmail" class="form-label">Phone/Email:</label>
                             <input type="text" name="resellerPhoneEmail" id="resellerPhoneEmail"
                                 class="form-control">
@@ -292,23 +292,23 @@
                     </div>
 
                     <div class="row">
-                        <div class="col-md-4 d-flex align-items-center gap-2">
+                        <div class="col-md-4  align-items-center gap-2">
                             <label for="endUser" class="form-label">End User:</label>
                             <input type="text" name="endUser" id="endUser" class="form-control"
                                 placeholder="MSI if Internal Project">
                         </div>
                         <div class="col-md-4 d-flex flex-column gap-2">
-                            <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class=" align-items-center gap-2 mb-3">
                                 <label for="endUserContactNumber" class="form-label">End User Contact #:</label>
                                 <input type="text" name="endUserContactNumber" id="endUserContactNumber"
                                     class="form-control">
                             </div>
-                            <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class=" align-items-center gap-2 mb-3">
                                 <label for="endUserLocation" class="form-label">EndUser Location:</label>
                                 <input type="text" name="endUserLocation" id="endUserLocation" class="form-control">
                             </div>
                         </div>
-                        <div class="col-md-4 d-flex align-items-center gap-2">
+                        <div class="col-md-4  align-items-center gap-2">
                             <label for="endUserPhoneEmail" class="form-label">Phone/Email:</label>
                             <input type="text" name="endUserPhoneEmail" id="endUserPhoneEmail" class="form-control">
                         </div>
