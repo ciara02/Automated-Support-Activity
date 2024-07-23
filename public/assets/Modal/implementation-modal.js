@@ -633,9 +633,9 @@ $(document).ready(function () {
         $('#cashAdvance').on('input', calculate);
 
         function calculate() {
-            var pMandays = parseInt($('#projectMandays').val()) || 0;
-            var pGross = parseInt($('#projectAmountGross').val()) || 0;
-            var pCash = parseInt($('#cashAdvance').val()) || 0;
+            var pMandays = parseFloat($('#projectMandays').val()) || 0;
+            var pGross = parseFloat($('#projectAmountGross').val()) || 0;
+            var pCash = parseFloat($('#cashAdvance').val()) || 0;
 
             var pNet = pGross - pCash;
 
@@ -643,8 +643,8 @@ $(document).ready(function () {
             var pMcost = (pMandays !== 0) ? pNet / pMandays : 0;
 
             // Update the corresponding input fields with the calculated values
-            $('#projectAmountNet').val(pNet);
-            $('#perMondayCost').val(pMcost);
+            $('#projectAmountNet').val(pNet.toFixed(2));
+            $('#perMondayCost').val(pMcost.toFixed(2)); 
         }
     });
 });
