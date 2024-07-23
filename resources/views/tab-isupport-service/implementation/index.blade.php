@@ -21,16 +21,19 @@
     <link href="{{ asset('assets/tab-isupport-service/implementation-maintenance.css') }}" rel="stylesheet">
 
 
-    <div class="mx-auto mt-3" style="width:90%">
-        @if (session()->has('success'))
-            <div class="alert alert-success alert-dismissible">
-                {{ session()->get('success') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        @endif
-    </div>
+
 
     <div class="allbody">
+
+        <div class="mx-auto mt-3" style="width:100%">
+            @if (session()->has('success'))
+                <div class="custom-alert">
+                    <span class="closebtnnotif" onclick="this.parentElement.style.display='none';">&times;</span>
+                    <strong>Success!</strong> New Project created successfully
+                </div>
+            @endif
+        </div>
+        
 
         <div id="loading-overlay" style="display:none;">
             <div class="spinner"></div>
@@ -52,17 +55,18 @@
         </div>
 
         <div class="table-btn-container d-flex justify-content-start gap-2 mb-3">
-          
-           {{--  <a class="btn btn-success" href="{{ route('tab-isupport-service.implementation.print') }}" role="button" target="_blank">Print</a> --}}
-               
+
+            {{--  <a class="btn btn-success" href="{{ route('tab-isupport-service.implementation.print') }}" role="button" target="_blank">Print</a> --}}
+
             <div id="printButtonContainer" class="dt-buttons"></div>
 
-            <a class="btn btn-primary" href="{{ route('tab-isupport-service.implementation.create') }}" role="button"><i class="bi bi-plus-lg"></i> New
+            <a class="btn btn-primary" href="{{ route('tab-isupport-service.implementation.create') }}" role="button"><i
+                    class="bi bi-plus-lg"></i> New
                 Project/Opportunity</a>
-       
+
         </div>
 
-        <table id="implementation-datatable" class="cell-border table table-striped" >
+        <table id="implementation-datatable" class="cell-border table table-striped">
             <thead>
                 <tr>
                     <th>Project Code</th>

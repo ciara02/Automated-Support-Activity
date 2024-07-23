@@ -19,6 +19,16 @@
 
     <div class="allbody">
 
+        <div class="mx-auto mt-3" style="width:100%">
+            @if (session()->has('success'))
+                <div class="custom-alert">
+                    <span class="closebtnnotif" onclick="this.parentElement.style.display='none';">&times;</span>
+                    <strong>Success!</strong> New Project created successfully
+                </div>
+            @endif
+        </div>
+        
+
         <div id="loading-overlay" style="display:none;">
             <div class="spinner"></div>
         </div>
