@@ -194,17 +194,20 @@ class ISupportController extends Controller
 
 
             ]);
-            $businessUnitValue = $request->input('businessUnit');
-            $date_created = $request->input('created_date');
+     
             $cashAdvance = $request->input('cashAdvance');
             $teamMembers = $request->input('engineers');
             $teamMembersEmail = $request->input('tm_email');
+            $projectManagerEmail = $request->input('pm_email');
             $dateAssigned = $request->input('created_dateTM');
             $teamMembersEmailArray = explode(',', $teamMembersEmail[0]);
             $teamMembersDateAssigned = explode(',', $dateAssigned[0]);
 
 
-            $tbl_project = new tbl_project_list();
+            $tbl_project = new tbl_project_list();           
+
+            $tbl_project->project_net = $validatedData['projectAmountNet'];
+            $tbl_project->manday_cost = $validatedData['perMondayCost'];
             $tbl_project->proj_code =  $validatedData['projectCode'];
             $tbl_project->proj_startDate = $validatedData['projectPeriodFrom'] ?? null;
             $tbl_project->proj_endDate = $validatedData['projectPeriodTo'] ?? null;
@@ -220,8 +223,6 @@ class ISupportController extends Controller
             $tbl_project->mbs = $validatedData['mbs'] ?? null;
             $tbl_project->manday = $validatedData['projectMandays'];
             $tbl_project->proj_amount = $validatedData['projectAmountGross'];
-            $tbl_project->manday_cost = $validatedData['perMondayCost'] ?? null;
-            $tbl_project->project_net = $validatedData['projectAmountNet'] ?? null;
             $tbl_project->po_number = $validatedData['poNumber'] ?? null;
             $tbl_project->so_number = $validatedData['soNumber'] ?? null;
             $tbl_project->ft_number = $validatedData['ftNumber'] ?? null;
@@ -235,11 +236,11 @@ class ISupportController extends Controller
             $tbl_project->eu_location = $validatedData['endUserLocation'] ?? null;
             $tbl_project->status = $validatedData['status'] ?? null;
             $tbl_project->creator_email = $validatedData['email'] ?? null;
-            $tbl_project->pm_email = $validatedData['pm_email'] ?? null;
+            $tbl_project->pm_email = $projectManagerEmail ?? null;
             $tbl_project->created_date = $validatedData['created_date'] ?? null;
 
 
-            // dd($cashAdvance);
+            // dd($request->all());
             $tbl_project->save();
 
             if ($cashAdvance !== null || $cashAdvance === 0) {

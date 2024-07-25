@@ -68,7 +68,7 @@ use Carbon\Carbon;
 
      <div class="row d-flex flex-row justify-content-center align-items-center mt-5 ps-3 pe-3">
         <div class="table-responsive">
-            <table id="activity-accept-table" class="cell-border table table-striped" style="width:100%">
+            <table id="activity-accept-table" class="row-border stripe" style="width:100%">
 
                 <thead>
                     <tr>

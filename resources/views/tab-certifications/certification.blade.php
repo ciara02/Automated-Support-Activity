@@ -61,7 +61,7 @@
             {{-- <a class="btn btn-success btn-print" href="#" role="button" target="_blank">Print</a> --}}
         </div>
         <div class="p-5">
-        <table id="certificationTable" class="cell-border table table-striped custom-table">
+        <table id="certificationTable" class="row-border stripe custom-table">
             <thead>
                 <tr>
                     <th>Release Status</th>

@@ -45,7 +45,7 @@
     <div class="exp-container p-5">
         <div class="exp-center-table-btn">
             <div class="table-responsive">
-                <table id="expCenterTable" class="cell-border table table-striped ">
+                <table id="expCenterTable" class="row-border stripe ">
                     <thead>
                         <tr>
                             <th style="width:10%">Program</th>

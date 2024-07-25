@@ -63,7 +63,7 @@
             </div>
     
             <div class="table-responsive">
-                <table id="meritdemeritTable" class="cell-border table table-striped " style="width:100%; overflow-x: auto;">
+                <table id="meritdemeritTable" class="row-border stripe" style="width:100%; overflow-x: auto;">
                     <thead>
                         <tr>
                             <th style="width:10%">Engineer</th>

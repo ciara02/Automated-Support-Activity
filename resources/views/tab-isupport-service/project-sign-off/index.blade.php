@@ -57,7 +57,7 @@
         </form>
 
         <div class="table-responsive">
-            <table id="implementation-datatable" class="cell-border table table-striped" >
+            <table id="implementation-datatable" class="row-border stripe" >
                 <thead>
                     <tr>
                         <th>Date Created</th>

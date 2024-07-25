@@ -18,6 +18,9 @@
     <!-- Include DataTables Buttons CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.7.1/css/buttons.dataTables.min.css">
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- Include your custom CSS -->
@@ -100,7 +103,7 @@
 
         </div>
 
-        <table id="datatable1" class="cell-border table table-striped " style="width:100%; overflow-x: auto;">
+        <table id="datatable1" class="row-border stripe" style="width:100%; overflow-x: auto;">
             <thead>
                 <tr>
                     <th>Date</th>
