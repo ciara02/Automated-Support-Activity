@@ -4,8 +4,9 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddTimestampsToTblPointSystemTable extends Migration
+class ChangeDatatypeInTblCashAdvance extends Migration
 {
+    public $timestamps = false;
     /**
      * Run the migrations.
      *
@@ -13,8 +14,8 @@ class AddTimestampsToTblPointSystemTable extends Migration
      */
     public function up()
     {
-        Schema::table('tbl_pointSystem', function (Blueprint $table) {
-            $table->timestamps();
+        Schema::table('tbl_cashAdvance', function (Blueprint $table) {
+            $table->decimal('cash_advance', 16, 2)->nullable()->change();
         });
     }
 
@@ -25,8 +26,8 @@ class AddTimestampsToTblPointSystemTable extends Migration
      */
     public function down()
     {
-        Schema::table('tbl_pointSystem', function (Blueprint $table) {
-            //
+        Schema::table('tbl_cashAdvance', function (Blueprint $table) {
+            $table->integer('cash_advance')->nullable()->change();
         });
     }
 }
