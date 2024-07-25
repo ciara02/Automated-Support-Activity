@@ -350,29 +350,28 @@ $(document).ready(function () {
         });
     });
     $(function () {
-        // Initialize the tooltip
-        $('[data-toggle="tooltip"]').tooltip();
-    
-        // Bind the calculate function to the input event of projectMandays, projectAmountGross, and cashAdvance
+        // Bind the calculate function to the input event of projectMandays and projectAmountGross
         $('#projectMandays, #projectAmountGross').on('input', calculate);
-        $('#cashAdvance').on('input', function() {
-            var value = $(this).val();
-            if (value.match(/\D/)) {
-                // Show the tooltip if non-integer values are entered
-                $(this).tooltip('show');
-            } else {
-                // Hide the tooltip if the value is valid
-                $(this).tooltip('hide');
-            }
-            $(this).val(value.replace(/[^0-9]/g, ''));
-            calculate();
-        });
+        // Bind the calculate function to the input event of cashAdvance
+        $('#cashAdvance').on('input', calculate);
+        // $('#cashAdvance').on('input', function() {
+        //     var value = $(this).val();
+        //     if (value.match(/\D/)) {
+        //         // Show the tooltip if non-integer values are entered
+        //         $(this).tooltip('show');
+        //     } else {
+        //         // Hide the tooltip if the value is valid
+        //         $(this).tooltip('hide');
+        //     }
+        //     $(this).val(value.replace(/[^0-9]/g, ''));
+        //     calculate();
+        // });
     
         function calculate() {
             var projectCode = $('#projectCode').val(); // Assuming you have an input field with the project code
             var pMandays = parseFloat($('#projectMandays').val()) || 0;
             var pGross = parseFloat($('#projectAmountGross').val()) || 0;
-            var pCash = parseInt($('#cashAdvance').val()) || 0; // Treat as an integer
+            var pCash = parseFloat($('#cashAdvance').val()) || 0; // Treat as an integer
         
             var pNet = pGross - pCash;
         
