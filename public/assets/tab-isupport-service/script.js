@@ -369,19 +369,45 @@ $(document).ready(function () {
         });
     
         function calculate() {
+            var projectCode = $('#projectCode').val(); // Assuming you have an input field with the project code
             var pMandays = parseFloat($('#projectMandays').val()) || 0;
             var pGross = parseFloat($('#projectAmountGross').val()) || 0;
             var pCash = parseInt($('#cashAdvance').val()) || 0; // Treat as an integer
-    
+        
             var pNet = pGross - pCash;
-    
+        
             // Check if pMandays is not zero before performing the division
             var pMcost = (pMandays !== 0) ? pNet / pMandays : 0;
-    
+        
             // Update the corresponding input fields with the calculated values
             $('#projectAmountNet').val(pNet.toFixed(2)); // Ensure that the value has two decimal places
             $('#perMondayCost').val(pMcost.toFixed(2));  // Ensure that the value has two decimal places
+        
+            console.log({
+                projectCode: projectCode,
+                projectAmountNet: pNet.toFixed(2),
+                perMondayCost: pMcost.toFixed(2)
+            });
+            
+            // Send the calculated values to the controller
+            $.ajax({
+                url: '/tab-isupport-service/store',  // Replace with your actual route
+                type: 'POST',
+                data: {
+                    _token: $('meta[name="csrf-token"]').attr('content'),  // Include CSRF token
+                    projectCode: projectCode,
+                    projectAmountNet: pNet.toFixed(2),
+                    perMondayCost: pMcost.toFixed(2)
+                },
+                success: function(response) {
+                    console.log('Data sent successfully:', response);
+                },
+                error: function(xhr) {
+                    console.log('An error occurred:', xhr.responseText);
+                }
+            });
         }
+        
     }); 
 });
 

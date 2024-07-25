@@ -69,20 +69,8 @@ $(document).ready(function () {
         var projectPeriodFrom = $(this).find('.proj_startDate').text().trim();
         var projectPeriodTo = $(this).find('.proj_EndDate').text().trim();
         
-        // Function to convert the date to mm/dd/yyyy format
-        function formatDate(dateString) {
-            var date = new Date(dateString);
-            var month = ("0" + (date.getMonth() + 1)).slice(-2);
-            var day = ("0" + date.getDate()).slice(-2);
-            var year = date.getFullYear();
-            return month + "/" + day + "/" + year;
-        }
-        
-        var formattedDateFrom = formatDate(projectPeriodFrom);
-        var formattedDateTo = formatDate(projectPeriodTo);
-        
-        $("#projectPeriodFrom").val(formattedDateFrom);
-        $("#projectPeriodTo").val(formattedDateTo);
+        $("#projectPeriodFrom").val(projectPeriodFrom);
+        $("#projectPeriodTo").val(projectPeriodTo);
         
 
         var data = $(this).data('createdby');
@@ -168,6 +156,9 @@ $(document).ready(function () {
         // Trigger change event to update Select2 dropdown
         proj_membersDropdown.trigger('change');
 
+
+        var projectName = $(this).find('.proj_name').text().trim();
+        $("#projectName").val(projectName);
 
         ////////////Business unit////////////////
         var business_unit = $(this).find('.business_unit').text().trim();

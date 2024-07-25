@@ -1,8 +1,8 @@
 :root {
     --base-color: #FFFFFF;
-    --accent-color: #d3e4dc;
+    --accent-color: #bddccd;
     --active-color: #ffffff;
-    --navbar-color: #d3e4dc;
+    --navbar-color: #bddccd;
 }
 
 .error {
@@ -50,7 +50,7 @@ body {
 }
 
 .title {
-    margin-top: 2rem;
+    margin-top: 1rem;
     text-align: center;
     font-weight: bold;
     font-size: 20px;
@@ -81,20 +81,28 @@ body {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     width: 100%;
     position: relative;
+    border: #b1bfb8 1px solid;
     /* Ensure indicator positioning relative to navbar */
 }
 
 .navbar-brand {
-    margin-left: 2%;
-    margin-right: 3%;
-    font-size: 27px;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    margin-left: 0.5%;
+    margin-right: 2%;
+    font-size: 30px;
+    color: #292929;
+    /* font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; */
+    font-family: "Times New Roman", Times, serif;
 }
 
 
 .nav-link {
     position: relative;
     border-radius: 5px;
+    color: rgb(86, 85, 85);
+}
+
+.nav-link:hover{
+    color: #000000;
 }
 
 /* .centered-nav {
@@ -108,16 +116,16 @@ body {
     bottom: 0;
     left: 0;
     height: 2px;
-    background-color: #535353;
+    background-color: #444444;
     transition: transform 0.3s ease;
 }
 
 /* Animated hover effect */
 .nav-item .nav-link::after {
     content: '';
-    height: 3px;
+    height: 2px;
     width: 0;
-    background-color: #413e3e;
+    background-color: #000000;
     position: absolute;
     bottom: -5px;
     left: 50%;
@@ -137,6 +145,7 @@ body {
     height: 2px;
     width: 0;
     background-color: transparent;
+    color: #111111;
     position: absolute;
     bottom: 1px;
     left: 50%;
@@ -169,7 +178,9 @@ body {
     vertical-align: middle;
 }
 
-
+.nav-item{
+    font-size: 13px;
+}
 
 /* Current User dropdown layout*/
 .current-user {
@@ -185,8 +196,13 @@ body {
   
 /* Override hover effect for active submenu items */
 .dropdown-menu .dropdown-item.active:hover {
- background-color: #0073ff; /* Set background color for active submenu items on hover */
+ background-color: #0397D6; /* Set background color for active submenu items on hover */
  }
+
+ .dropdown-menu .dropdown-item.active {
+    background-color: #0397D6; /* Set background color for active submenu items on hover */
+    }
+     
   
 
 /* Bootstrap */
@@ -201,7 +217,7 @@ div.dataTables_wrapper div.dataTables_length select {
 
 
 .dataTables_scrollBody {
-    max-height: calc(200vh - 200px); 
+    max-height: calc(100vh - 100px); 
     overflow-y: auto;
 }
 
@@ -256,9 +272,8 @@ table.table-for-print {
     background-color: var(--accent-color);
 }
 
-table.dataTable,
-table.dataTable th{
-    border: 1px solid #ddd;
+table.dataTable{
+    border: 2px solid #ddd;
 }
 
 

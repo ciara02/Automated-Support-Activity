@@ -18,7 +18,7 @@
         <div class="spinner"></div>
     </div>
     <p class="title">REPORTS ANALYSIS</p>
-    <div class=" p-5" style="margin-bottom: 16%;">
+    <div class=" p-5" >
         <div class="row d-flex flex-row justify-content-center align-items-center mt-3">
 
 
@@ -251,7 +251,7 @@
             </div>
     
             <div class="table-responsive">
-                <table id="project-table" class="cell-border table table-striped" style="width:100%">
+                <table id="project-table" class="row-border stripe" style="width:100%">
     
                     <thead>
                         <tr>

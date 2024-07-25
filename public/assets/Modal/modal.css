@@ -166,9 +166,10 @@
 }
 
 .custom-header-bg{
-  background-color:#387d98;
-  color: white;
-  font-size: medium;
+  background-color:#bddccd;
+  color: rgb(0, 0, 0);
+  font-size: 14px;
+  border: #9fbbad 1px solid;
 }
 
 

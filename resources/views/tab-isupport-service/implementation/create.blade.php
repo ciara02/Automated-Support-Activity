@@ -4,10 +4,15 @@
 
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <div class="container">
-        <p class="title">Implementation</p>
+    <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
 
-        <form id="projectCreate" method="POST" action="{{ route('tab-isupport-service.implementation.store') }}"
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <div class="container">
+        <p class="title mt-4 mb-4">Create New Project/Opportunity</p>
+
+        <form id="projectCreate" method="POST" action="{{ route('tab-isupport-service.implementation.store') }}" 
             enctype="multipart/form-data">
             @csrf
             <div class="card">
@@ -76,6 +81,7 @@
                                 </select>
                                 <div id="projectManagerError" class="text-danger"></div>
                             </div>
+                        <input type="hidden" id="pm_email" name="pm_email" value="">
                         </div>
 
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
@@ -225,7 +231,7 @@
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="perMondayCost" class="form-label">Per Manday's Cost:</label>
                             <div>
-                                <input type="number" name="perMondayCost" id="perMondayCost" class="form-control" disabled>
+                                <input type="number" name="perMondayCost" id="perMondayCost" class="form-control" readonly>
                                 <div id="perMondayCostError" class="text-danger"></div>
                             </div>
                         </div>
@@ -233,7 +239,7 @@
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="projectAmountNet" class="form-label">Project Amount (Net):</label>
                             <div>
-                                <input type="number" name="projectAmountNet" id="projectAmountNet" class="form-control" disabled>
+                                <input type="number" name="projectAmountNet" id="projectAmountNet" class="form-control" readonly>
                                 <div id="projectAmountNetError" class="text-danger"></div>
                             </div>
                         </div>
