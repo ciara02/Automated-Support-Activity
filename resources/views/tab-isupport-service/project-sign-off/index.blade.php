@@ -17,15 +17,15 @@
 
     {{-- Select2 CDN --}}
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    
+
 
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/tab-isupport-service/projec-signoff-modal.css') }}" rel="stylesheet">
 
     <p class="title">PROJECT SIGN-OFF</p>
-    <div class="p-5" style="margin-bottom: 19%;">
-       
+    <div class="p-5">
+
 
         <form id="searchMethod" method="get" enctype="multipart/form-data"
             action="{{ route('tab-isupport-service.project-sign-off.search') }}">
@@ -45,8 +45,8 @@
 
                 <div class="col-md-2 p-2">
                     <select class="form-control" id="engineer" name="engineer[]"></select>
-                </div> 
-        
+                </div>
+
                 <div class="col-1 p-2">
                     <div class="input-with-icon">
                         <input type="submit" value="Filter" name="search" id="filter_button"  class="btn btn-outline-primary" />
@@ -101,19 +101,19 @@
                                         @case(1)
                                             Draft
                                         @break
-    
+
                                         @case(2)
                                             For Approval
                                         @break
-    
+
                                         @case(3)
                                             Approved
                                         @break
-    
+
                                         @case(4)
                                             Disapproved
                                         @break
-    
+
                                         @default
                                             Unknown Status
                                     @endswitch
@@ -125,8 +125,8 @@
             </table>
         </div>
 
-    </div> 
-   
+    </div>
+
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
