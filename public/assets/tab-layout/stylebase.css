@@ -2,7 +2,7 @@
     --base-color: #FFFFFF;
     --accent-color: #bddccd;
     --active-color: #ffffff;
-    --navbar-color: #bddccd;
+    --navbar-color: #b2e3cb;
 }
 
 .error {
@@ -50,10 +50,18 @@ body {
 }
 
 .title {
-    margin-top: 1rem;
+    margin-top: 2rem;
     text-align: center;
     font-weight: bold;
-    font-size: 20px;
+    font-size: 18px;
+    text-transform: uppercase;
+}
+
+.title-2 {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 15px;
+    text-transform: uppercase;
 }
 
 /* BTN */
@@ -86,7 +94,7 @@ body {
 }
 
 .navbar-brand {
-    margin-left: 0.5%;
+    margin-left: 2%;
     margin-right: 2%;
     font-size: 30px;
     color: #292929;
@@ -94,11 +102,17 @@ body {
     font-family: "Times New Roman", Times, serif;
 }
 
+.vl {
+    border-left: 1px solid rgb(118, 147, 126);
+    height: 50px;
+    margin-right: 10px;
+}
+
 
 .nav-link {
     position: relative;
     border-radius: 5px;
-    color: rgb(86, 85, 85);
+    color: rgb(100, 100, 100);
 }
 
 .nav-link:hover{
@@ -111,23 +125,23 @@ body {
     justify-content: center;
 } */
 
-.indicator {
+/* .indicator {
     position: absolute;
     bottom: 0;
     left: 0;
     height: 2px;
     background-color: #444444;
     transition: transform 0.3s ease;
-}
+} */
 
 /* Animated hover effect */
 .nav-item .nav-link::after {
     content: '';
-    height: 2px;
+    height: 3px;
     width: 0;
-    background-color: #000000;
+    background-color: #ffffff;
     position: absolute;
-    bottom: -5px;
+    bottom: -19px;
     left: 50%;
     transform: translateX(-50%);
     transition: width 0.3s ease;
@@ -145,9 +159,9 @@ body {
     height: 2px;
     width: 0;
     background-color: transparent;
-    color: #111111;
+    color:transparent;
     position: absolute;
-    bottom: 1px;
+    bottom: -19px;
     left: 50%;
     transform: translateX(-50%);
     transition: width 0.3s ease;
@@ -159,11 +173,21 @@ body {
 }
 
 
-.nav-item .nav-link.active {
-    background-color: var(--active-color); /* Change to desired active background color */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    /* color: rgb(255, 255, 255); */
+.nav-item .nav-link {
+    position: relative; /* Needed for the pseudo-element to be positioned relative to the nav link */
+    padding-bottom: 5px; /* Adjust padding as needed to create space for the line */
 }
+
+.nav-item .nav-link.active::after {
+    content: '';
+    position: absolute;
+    left: 10;
+    bottom: 10;
+    width: 100%;
+    height: 3px; /* Adjust the height of the line as needed */
+    background-color: var(--active-color); /* Change to desired active line color */
+}
+
 
 .navbar-expand-sm .navbar-nav .account-btn .nav-link {
     background-color: transparent;
@@ -367,20 +391,20 @@ table.dataTable{
 }
 
 .input-with-icon input {
-    padding-right: 2rem; /* Adjust padding to make space for the icon */
+    padding-left: 2rem; /* Adjust padding to make space for the icon */
 }
 
-.input-with-icon .bi-filter {
+.input-with-icon .bi-funnel-fill {
     position: absolute;
-    right: 10px;
-    top: 45%;
-    color: #387d98;
+    left: 15px;
+    top: 43%;
+    color: #0d6efd;
     transform: translateY(-50%);
     font-size: 14px;
     pointer-events: none; /* Ensure the icon doesn't interfere with clicking */
 }
 
-.input-with-icon input:hover + .bi-filter
+.input-with-icon input:hover + .bi-funnel-fill
         {
         color: #ffffff; /* Change icon color on hover */
 }

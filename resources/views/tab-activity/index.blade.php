@@ -78,7 +78,7 @@
         <div class="col-1 p-2" id="filterContainer">
             <div class="input-with-icon">
                 <input type="submit" value="Filter" name="search" class="btn btn-outline-primary" />
-                <i class="bi bi-filter"></i>
+                <i class="bi bi-funnel-fill"></i>
             </div>
 
             <div id="loading" style="display: none;">

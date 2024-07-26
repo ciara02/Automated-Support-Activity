@@ -13,20 +13,10 @@
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/tab-point-system/point_system.css') }}" rel="stylesheet">
+
     <div class="pscontainer ">
-
-    <div class="p-5">
-            <div id="alerts-container">
-                @if (session()->has('status'))
-                    <div class="alert alert-success alert-dismissible">
-                        {{ session()->get('status') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                @endif
-               </div>
-
         <p class="title">Merit / Demerit View - All</p>
-        <div class="row d-flex flex-row justify-content-center align-items-center">
+        <div class="row d-flex flex-row justify-content-center align-items-center" style="margin-left: 10%;">
             <div class="col-2 d-flex p-1 align-items-center">
                 <select class="form-select form-select mb-2 text-center" id="meritdemeritDropdown" aria-haspopup="true"
                     aria-expanded="false" style="width: 200px;" name="meritdemeritDropdown">
@@ -53,6 +43,18 @@
 
             </div>
         </div>
+    <div class="p-5">
+            <div id="alerts-container">
+                @if (session()->has('status'))
+                    <div class="alert alert-success alert-dismissible">
+                        {{ session()->get('status') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                @endif
+               </div>
+
+
+       
 
             <div class="merit-demerit-table-btn">
                 <a id="printButton" class="btn btn-success custom-button" href="#" role="button" target="_blank"><i class="bi bi-printer"></i>Print</a>

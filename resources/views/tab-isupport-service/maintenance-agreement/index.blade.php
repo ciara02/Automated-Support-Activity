@@ -36,7 +36,7 @@
         <p class="title">MAINTENANCE AGREEMENT</p>
 
         <div class="row d-flex flex-row justify-content-center align-items-center">
-            <p class="title">Select Status</p>
+            <p class="title-2">Select Status</p>
         
             <div class="col-2 d-flex p-2 align-items-center">
                 <select class="form-control" name="Status" id="status">

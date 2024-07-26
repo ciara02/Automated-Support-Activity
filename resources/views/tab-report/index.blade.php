@@ -57,7 +57,7 @@
             <div class="col-1 p-2" id="filterContainer">
                 <div class="input-with-icon">
                     <input type="submit" value="Filter" name="search" id="filterButton"  class="btn btn-outline-primary" />
-                     <i class="bi bi-filter"></i>
+                     <i class="bi bi-funnel-fill"></i>
                 </div>
                 {{-- <button id="filterButton" class="btn btn-outline-primary">Filter <i class="bi bi-filter"></i></button> --}}
     
@@ -76,7 +76,7 @@
                 <div class="modal-dialog  modal-xl">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h1 class="modal-title fs-5" id="edit_datatable_row"> Project/Opportunity Form</h1>
+                            <h1 class="modal-title fs-5" id="edit_datatable_row"><i class="bi bi-plus"></i> Project/Opportunity Form</h1>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">

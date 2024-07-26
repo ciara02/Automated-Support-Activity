@@ -100,17 +100,22 @@ class ISupportController extends Controller
     public function getERPprojectCode(Request $request)
     {
         $term = $request->input('term');
+        try {
+            // Assuming `ProjectQuery` class has a method to retrieve ERP project codes
+            $projectCodeQuery = new ProjectQuery();
+            $projectCodes = $projectCodeQuery->get_ERPprojects($term);
 
-        // Assuming `ProjectQuery` class has a method to retrieve ERP project codes
-        $projectCodeQuery = new ProjectQuery();
-        $projectCodes = $projectCodeQuery->get_ERPprojects($term); // Assuming you have a method like this
+            // Extract only the `code` property from each item in the result array
+            $projectCodes = array_map(function ($project) {
+                return $project->code;
+            }, $projectCodes);
 
-        // Extract only the `code` property from each item in the result array
-        $projectCodes = array_map(function ($project) {
-            return $project->code;
-        }, $projectCodes);
-
-        return response()->json(['data' => $projectCodes]);
+            return response()->json(['data' => $projectCodes]);
+        } catch (\Exception $e) {
+            // Log the error for debugging
+            Log::error('Error fetching ERP Project Codes: ' . $e->getMessage());
+            return response()->json(['data' => []], 500);
+        }
     }
 
     public function getERPBusinessUnit(Request $request)
