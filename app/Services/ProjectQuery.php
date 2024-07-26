@@ -2,9 +2,11 @@
 
 namespace App\Services;
 
+use App\Models\tbl_project_list;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class ProjectQuery extends Model
 {
@@ -14,14 +16,37 @@ class ProjectQuery extends Model
 
     public function get_ERPprojects($term)
     {
+        // Retrieve unique project codes from the database
+        $existingCodes = tbl_project_list::pluck('proj_code')->unique()->filter(function($value) {
+            return !empty($value) && $value !== 'N/A';
+        })->toArray();
+    
+        // Create a comma-separated list of unique existing codes
+        $existingCodesList = count($existingCodes) > 0 ? "'" . implode("','", $existingCodes) . "'" : "''";
+    
+        // Log the existing codes list for debugging
+        Log::info('Filtered Existing Codes List: ' . $existingCodesList);
+    
         $erpProjectCode = "SELECT LOOKUP_CODE AS code
-                           FROM  FND_LOOKUP_VALUES_VL
-                           WHERE LOOKUP_TYPE  = 'MSI TPS PROJECTS'
-                           AND (LOOKUP_CODE LIKE '%$term%')
+                           FROM FND_LOOKUP_VALUES_VL
+                           WHERE LOOKUP_TYPE = 'MSI TPS PROJECTS'
+                           AND LOOKUP_CODE LIKE '%$term%'
+                           AND LOOKUP_CODE NOT IN ($existingCodesList)
                            ORDER BY code ASC";
-
-        return DB::connection(self::connection)->select($erpProjectCode);
+    
+        // Log the final query for debugging
+        Log::info('ERP Project Code Query: ' . $erpProjectCode);
+    
+        try {
+            return DB::connection(self::connection)->select($erpProjectCode);
+        } catch (\Exception $e) {
+            // Log the error for debugging
+            Log::error('Error executing ERP Project Code Query: ' . $e->getMessage());
+            return [];
+        }
     }
+    
+
 
     public function get_ERP_BusinessUnit($term)
     {
