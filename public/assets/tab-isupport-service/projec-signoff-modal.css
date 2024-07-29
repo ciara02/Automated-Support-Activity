@@ -37,6 +37,13 @@
     text-transform: uppercase;
 }
 
-#implementation-datatable tbody td {
-    height: 50px; /* Adjust the height value as needed */
+ #implementation-datatable tbody td {
+    height: 50px; 
+  } 
+
+  #implementation-datatable{
+    width: 100% !important;
+  }
+  .dataTables_scrollHeadInner{
+    width: 100% !important;
   }

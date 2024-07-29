@@ -1029,7 +1029,6 @@ $(document).ready(function () {
 
 $(document).ready(function () {
     // Function to add a new set of fields
-
     $(document).on("click", ".add-position", function () {
         var clonedHTML = $(this).closest(".row").clone(); // Clone the HTML structure
         clonedHTML.find(".participant").val(""); // Clear participant input value
@@ -1037,20 +1036,41 @@ $(document).ready(function () {
         $("#participantAndPositionContainer").append(clonedHTML); // Append the cloned HTML to the container
     });
 
-    // Function to delete a set of fields
-    $(document).on("click", ".delete-position", function () {
-        var row = $(this).closest(".row");
-        // Check if the row being deleted is the first row
-        if (row.index() === 0) {
-            // Clear input values instead of deleting the row
-            row.find(".participant").val("");
-            row.find(".position").val("");
-        } else {
-            // Delete the row if it's not the first row
-            row.remove();
-        }
+    // Function to delete a set of fields with confirmation
+    $(document).on("click", ".delete-position", function (e) {
+        e.preventDefault(); // Prevent the default action
+
+        var $this = $(this); // Store the reference to the clicked element
+        var row = $this.closest(".row");
+
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Are you sure you want to delete this participant?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                if (row.index() === 0) {
+                    // Clear input values instead of deleting the row if it's the first row
+                    row.find(".participant").val("");
+                    row.find(".position").val("");
+                } else {
+                    // Delete the row if it's not the first row
+                    row.remove();
+                }
+                Swal.fire(
+                    'Deleted!',
+                    'The field has been removed.',
+                    'success'
+                );
+            }
+        });
     });
 });
+
 
 ////////////////////////// Clone Action Plan / Recommendation //////////////////////////////////
 
@@ -1064,22 +1084,42 @@ $(document).ready(function () {
         $("#ActionPlan_Recommendation").append(clonedHTML); // Append the cloned HTML to the container
     });
 
-    // Function to delete a set of fields
-    $(document).on("click", ".delete-actionplan", function () {
-        var row = $(this).closest(".row");
-        // Check if the row being deleted is the first row
-        if (row.index() === 0) {
-            // Clear input values instead of deleting the row
-            row.find(".PlanTarget").val(""); // Clear Plan Target input value
-            row.find(".Details").val(""); // Clear Details input value
-            row.find(".PlanOwner").val(""); // Clear Plan Owner input value
-        } else {
-            // Delete the row if it's not the first row
-            row.remove();
-        }
-    });
+    // Function to delete a set of fields with confirmation
+    $(document).on("click", ".delete-actionplan", function (e) {
+        e.preventDefault(); // Prevent the default action
 
+        var $this = $(this); // Store the reference to the clicked element
+        var row = $this.closest(".row");
+
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Are you sure you want to delete this field?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                if (row.index() === 0) {
+                    // Clear input values instead of deleting the row if it's the first row
+                    row.find(".PlanTarget").val(""); // Clear Plan Target input value
+                    row.find(".Details").val(""); // Clear Details input value
+                    row.find(".PlanOwner").val(""); // Clear Plan Owner input value
+                } else {
+                    // Delete the row if it's not the first row
+                    row.remove();
+                }
+                Swal.fire(
+                    'Deleted!',
+                    'The field has been removed.',
+                    'success'
+                );
+            }
+        });
+    });
 });
+
 
 
 ////////////////////////// Show/Hide Forms //////////////////////////////////

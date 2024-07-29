@@ -120,7 +120,7 @@
 
                     <div class="card mt-3" id="activity_details" style="">
                         <div class="card-header custom-header-bg">
-                            Activity Details <i class="bi bi-info-circle"></i>
+                            Activity Details<i class="bi bi-info-circle"></i>
                         </div>
                         <div class="card-body">
                             <div class="row">
