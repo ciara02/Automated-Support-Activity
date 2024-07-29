@@ -1,6 +1,6 @@
 @extends('layouts.base')
 @section('content')
-    <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">\
+    <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">
 
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 

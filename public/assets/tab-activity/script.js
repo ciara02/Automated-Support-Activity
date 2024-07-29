@@ -220,6 +220,135 @@ $(document).ready(function () {
   });
 });
 
+$(document).ready(function () {
+  // Function to convert time string to minutes for comparison
+  function convertToMinutes(time) {
+      const [timeStr, period] = time.split(' ');
+      let [hours, minutes] = timeStr.split(':').map(Number);
+      if (period === 'PM' && hours !== 12) {
+          hours += 12;
+      }
+      if (period === 'AM' && hours === 12) {
+          hours = 0;
+      }
+      return hours * 60 + minutes;
+  }
+
+  // Function to determine if a time is before or equal to a specific time
+  function isBeforeOrEqualTo(time, compareTime) {
+      return convertToMinutes(time) <= convertToMinutes(compareTime);
+  }
+
+  // Function to determine if a time is after or equal to a specific time
+  function isAfterOrEqualTo(time, compareTime) {
+      return convertToMinutes(time) >= convertToMinutes(compareTime);
+  }
+
+  // Function to determine if a time is in the range 12:00 AM to 5:30 AM
+  function isBefore630AM(time) {
+      return convertToMinutes(time) <= convertToMinutes('5:30 AM');
+  }
+
+  // Function to determine if a time is before or equal to the selected time
+  function isBeforeOrEqualToSelectedTime(time, selectedTime) {
+      return convertToMinutes(time) <= convertToMinutes(selectedTime);
+  }
+
+  // Custom sorting function
+  function sortTimes(a, b) {
+      const aMinutes = convertToMinutes(a.text);
+      const bMinutes = convertToMinutes(b.text);
+      
+      // Move times from 12:00 AM to 5:30 AM to the end of the list
+      if (isBefore630AM(a.text) && !isBefore630AM(b.text)) {
+          return 1; // `a` should come after `b`
+      } else if (!isBefore630AM(a.text) && isBefore630AM(b.text)) {
+          return -1; // `a` should come before `b`
+      }
+      return aMinutes - bMinutes; // Regular sorting
+  }
+
+  // Function to update both dropdowns
+  function updateSelectOptions() {
+      const selectedTimeText = $('#time_reported option:selected').text();
+
+      // Update time_reported dropdown
+      $('#time_reported').select2({
+          width: '100%',
+          ajax: {
+              url: '/tab-activity/create-activity/getTime',
+              dataType: 'json',
+              data: function (params) {
+                  return {
+                      term: params.term,
+                  };
+              },
+              processResults: function (response) {
+                  if (Array.isArray(response.data)) {
+                      const filteredData = response.data.filter(time => isAfterOrEqualTo(time.text, '6:00 AM') || isBeforeOrEqualTo(time.text, '5:30 AM'));
+                      filteredData.sort(sortTimes);
+
+                      return {
+                          results: filteredData.map(function (time) {
+                              return {
+                                  id: time.id,
+                                  text: time.text
+                              };
+                          })
+                      };
+                  }
+              }
+          }
+      });
+
+      // Update time_exited dropdown
+      $('#time_exited').select2({
+          width: '100%',
+          ajax: {
+              url: '/tab-activity/create-activity/getTime',
+              dataType: 'json',
+              data: function (params) {
+                  return {
+                      term: params.term,
+                  };
+              },
+              processResults: function (response) {
+                  if (Array.isArray(response.data)) {
+                      // Ensure times from 12:00 AM to 5:30 AM are included
+                      const allData = response.data.filter(time => isAfterOrEqualTo(time.text, '6:00 AM') || isBeforeOrEqualTo(time.text, '5:30 AM'));
+
+                      // Filter out times before or equal to the selected time, but include 12:00 AM to 5:30 AM
+                      const filteredDataForExited = allData.filter(time => {
+                          return isBefore630AM(time.text) || !isBeforeOrEqualToSelectedTime(time.text, selectedTimeText);
+                      });
+
+                      filteredDataForExited.sort(sortTimes);
+
+                      return {
+                          results: filteredDataForExited.map(function (time) {
+                              return {
+                                  id: time.id,
+                                  text: time.text
+                              };
+                          })
+                      };
+                  }
+              }
+          }
+      });
+  }
+
+  // Initialize Select2 for the time_reported and time_exited dropdowns
+  updateSelectOptions();
+
+  // Listen for changes on the time_reported dropdown
+  $('#time_reported').on('change', function () {
+      updateSelectOptions();
+  });
+});
+
+
+
 ///////////////////////--Show/Hides Forms--//////////////////////////////////////////////
 $(document).ready(function () {
   // Default hide
