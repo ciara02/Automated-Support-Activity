@@ -19,7 +19,7 @@ $(document).ready(function () {
         responsive: true,
         deferRender: true,
         scrollX: true,
-        order: [[0, 'ASC']],
+        order: [[2, 'ASC']],
         scrollCollapse: true,
         fixedColumns: true,
         createdRow: function(row, data, dataIndex) {
