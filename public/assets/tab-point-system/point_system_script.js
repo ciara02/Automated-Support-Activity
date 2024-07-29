@@ -332,9 +332,17 @@ $(document).ready(function () {
                         // Handle other success scenarios (if needed)
                     }
                 } else if (response.status === 'info') {
-                    alert(response.message);
+                    Swal.fire({
+                        icon: 'info',
+                        title: 'Information',
+                        text: response.message
+                    });
                 } else if (response.status === 'error') {
-                    alert('Error: ' + response.message);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Error: ' + response.message
+                    });
                 }
             },
             error: function (xhr, status, error) {
@@ -343,10 +351,16 @@ $(document).ready(function () {
 
                 // Handle the Ajax error if needed
                 console.error(xhr.responseText);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Ajax Error',
+                    text: 'An error occurred: ' + xhr.responseText
+                });
             }
         });
     });
 });
+
 
 // On the redirected page
 $(document).ready(function () {
