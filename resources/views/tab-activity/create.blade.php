@@ -877,8 +877,8 @@
                         </div>
 
                         <div class="col-md-2 d-flex justify-content-center gap-2">
-                            <button class="btn btn-success add-field" type="button">Add</button>
-                            <button class="btn btn-danger remove-field" type="button">Remove</button>
+                            <button class="btn btn-success add-field1" type="button">Add</button>
+                            <button class="btn btn-danger remove-field1" type="button">Remove</button>
                         </div>
                     </div>
                 </div>
