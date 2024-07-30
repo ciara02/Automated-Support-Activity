@@ -695,9 +695,30 @@ $(document).ready(function () {
     $(this).closest('.cloned-fields').after(newFields);
   });
 
-  // Remove participant and position field
-  $(".card-body").on("click", ".remove-field", function () {
-    $(this).closest('.cloned-fields').remove();
+  // Remove participant and position field with confirmation
+  $(".card-body").on("click", ".remove-field", function (e) {
+    e.preventDefault(); // Prevent the default action
+
+    var $this = $(this); // Store the reference to the clicked element
+
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "Are you sure you want to delete this participant?",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        $this.closest('.cloned-fields').remove();
+        Swal.fire(
+          'Deleted!',
+          'The field has been removed.',
+          'success'
+        );
+      }
+    });
   });
 
   // Initially hide the "Remove" button in the template
@@ -709,23 +730,44 @@ $(document).ready(function () {
 
 $(document).ready(function () {
   // Add new participant and position field
-  $(".card-body").on("click", ".add-field", function () {
+  $(".card-body").on("click", ".add-field1", function () {
     var clonefields = $(".cloned-action-plan-recommendation:first").clone();
 
     // Show both "Add" and "Remove" buttons in the new clone
-    clonefields .find('.add-field, .remove-field').show();
+    clonefields.find('.add-field1, .remove-field1').show();
 
     // Append the clones to their respective containers
-    $(this).closest('.cloned-action-plan-recommendation').after(clonefields );
+    $(this).closest('.cloned-action-plan-recommendation').after(clonefields);
   });
 
-  // Remove participant and position field
-  $(".card-body").on("click", ".remove-field", function () {
-    $(this).closest('.cloned-action-plan-recommendation').remove();
+  // Remove participant and position field with confirmation
+  $(".card-body").on("click", ".remove-field1", function (e) {
+    e.preventDefault(); // Prevent the default action
+
+    var $this = $(this); // Store the reference to the clicked element
+
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "Are you sure you want to delete this field?",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        $this.closest('.cloned-action-plan-recommendation').remove();
+        Swal.fire(
+          'Deleted!',
+          'The field has been removed.',
+          'success'
+        );
+      }
+    });
   });
 
   // Initially hide the "Remove" button in the template
-  $(".cloned-action-plan-recommendation:first .remove-field").hide();
+  $(".cloned-action-plan-recommendation:first .remove-field1").hide();
 });
 
 
