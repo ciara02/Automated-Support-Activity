@@ -397,9 +397,9 @@ table.dataTable{
 .input-with-icon .bi-funnel-fill {
     position: absolute;
     left: 15px;
-    top: 43%;
+    top: 30%;
     color: #0d6efd;
-    transform: translateY(-50%);
+    /* transform: translateY(-50%); */
     font-size: 14px;
     pointer-events: none; /* Ensure the icon doesn't interfere with clicking */
 }
@@ -433,3 +433,29 @@ table.dataTable{
     background-color: #ffc107; /* Change today date background color */
     color: #000;               /* Change today date text color */
 }
+
+
+.bi::before, 
+[class*=" bi-"]::before, 
+[class^=bi-]::before {
+    display: inline-block;
+    font-family: bootstrap-icons !important;
+    font-style: normal;
+    font-weight: 400 !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    vertical-align: 0.5px; 
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.btn:hover {
+    transform: scale(1.01); /* Scale up the button */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); /* Add shadow for pop-up effect */
+    color: white;
+  }
+
+  .btn{
+    border-radius: 2px;
+  }

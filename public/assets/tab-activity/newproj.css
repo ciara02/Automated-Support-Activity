@@ -91,7 +91,7 @@
     border: solid 1px #198754 !important; /* Border for btn-success */
     background-color: #198754 !important; /* Background for btn-success */
     color: white !important; /* Text color for btn-success */
-    border-radius: .25rem !important; /* Border radius for btn-success */
+    border-radius: 2px !important; /* Border radius for btn-success */
     font-size: 1rem !important; /* Font size for buttons */
     display: inline-block !important;
     height: auto !important;
@@ -129,9 +129,10 @@ input[type=number] {
 }
 
 .custom-header-bg{
-    background-color:#387d98;
-    color: white;
-    font-size: medium;
+    background-color:#D3E4E0;
+    border: solid #00bc90 2px;
+    font-weight: bold;
+    font-size: 15px;
   }
 
   #datatable1 tbody td,

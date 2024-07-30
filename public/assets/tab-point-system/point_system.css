@@ -17,11 +17,11 @@ background-color: #d3e4dc;
 .custom-excel{
     padding-bottom: 7px;
     /* margin-left: 20px; */
-    margin-top: 41px;
+    margin-top: 42px;
     border: solid 1px #198754 !important; /* Border for btn-success */
     background-color: #198754 !important; /* Background for btn-success */
     color: white !important; /* Text color for btn-success */
-    border-radius: .25rem !important; /* Border radius for btn-success */
+    border-radius: 2px !important; /* Border radius for btn-success */
     font-size: 1rem !important; /* Font size for buttons */
     display: inline-block !important;
     height: auto !important;
