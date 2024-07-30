@@ -165,7 +165,6 @@ $(document).ready(function () {
 
 
 ////////////////////////// Select2 Time Reported //////////////////////////////////
-
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         // Initialize Select2 for the time_reported dropdown
@@ -181,11 +180,14 @@ $(document).ready(function () {
                     };
                 },
                 processResults: function (response) {
-                    // Check if response is an array
                     if (Array.isArray(response.data)) {
+                        // Filter and sort times
+                        const filteredData = response.data.filter(time => isAfterOrEqualTo('6:00 AM', time) || isBeforeOrEqualTo('5:30 AM', time));
+                        filteredData.sort((a, b) => sortTimes(a, b)); // Custom sorting
+
                         // Map the array data to Select2 format
                         return {
-                            results: response.data.map(function (getTime) {
+                            results: filteredData.map(function (getTime) {
                                 return {
                                     id: getTime,
                                     text: getTime
@@ -195,19 +197,10 @@ $(document).ready(function () {
                     }
                 }
             }
-        })
-    });
-});
+        });
 
-
-
-////////////////////////// Select2 Time Expected //////////////////////////////////
-
-
-$(document).ready(function () {
-    $('#exampleModal').on('shown.bs.modal', function () {
-        // Initialize Select2 for the time_reported dropdown
-        $('#time_expected1').select2({
+        // Initialize Select2 for the time_exited dropdown
+        $('#time_exited1').select2({
             width: '100%',
             dropdownParent: $('#exampleModal .modal-content'),
             ajax: {
@@ -219,11 +212,18 @@ $(document).ready(function () {
                     };
                 },
                 processResults: function (response) {
-                    // Check if response is an array
                     if (Array.isArray(response.data)) {
-                        // Map the array data to Select2 format
+                        // Filter and sort times
+                        const filteredData = response.data.filter(time => isAfterOrEqualTo('6:00 AM', time) || isBeforeOrEqualTo('5:30 AM', time));
+                        filteredData.sort((a, b) => sortTimes(a, b)); // Custom sorting
+
+                        // Filter out times before or equal to the selected time
+                        const selectedTime = $('#time_reported1').val();
+                        const filteredDataForExited = filteredData.filter(time => !isBeforeOrEqualToSelectedTime(time, selectedTime));
+
+                        // Map the filtered array data to Select2 format
                         return {
-                            results: response.data.map(function (getTime) {
+                            results: filteredDataForExited.map(function (getTime) {
                                 return {
                                     id: getTime,
                                     text: getTime
@@ -233,17 +233,99 @@ $(document).ready(function () {
                     }
                 }
             }
-        })
+        });
+
+        // Listen for changes on the time_reported1 dropdown
+        $('#time_reported1').on('change', function () {
+            const selectedTime = $('#time_reported1').val();
+
+            $('#time_exited1').select2('destroy').empty().select2({
+                width: '100%',
+                dropdownParent: $('#exampleModal .modal-content'),
+                ajax: {
+                    url: '/tab-activity/create-activity/getTime_update',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            term: params.term, // Pass the search term to the server
+                        };
+                    },
+                    processResults: function (response) {
+                        if (Array.isArray(response.data)) {
+                            // Filter and sort times
+                            const filteredData = response.data.filter(time => isAfterOrEqualTo('6:00 AM', time) || isBeforeOrEqualTo('5:30 AM', time));
+                            filteredData.sort((a, b) => sortTimes(a, b)); // Custom sorting
+
+                            // Filter out times before or equal to the selected time
+                            const filteredDataForExited = filteredData.filter(time => !isBeforeOrEqualToSelectedTime(time, selectedTime));
+
+                            // Map the filtered array data to Select2 format
+                            return {
+                                results: filteredDataForExited.map(function (getTime) {
+                                    return {
+                                        id: getTime,
+                                        text: getTime
+                                    };
+                                })
+                            };
+                        }
+                    }
+                }
+            });
+        });
+
+        function isAfterOrEqualTo(startTime, time) {
+            return convertToMinutes(time) >= convertToMinutes(startTime);
+        }
+
+        function isBeforeOrEqualTo(endTime, time) {
+            return convertToMinutes(time) <= convertToMinutes(endTime);
+        }
+
+        function isBeforeOrEqualToSelectedTime(time, selectedTime) {
+            return convertToMinutes(time) <= convertToMinutes(selectedTime);
+        }
+
+        function sortTimes(a, b) {
+            const aMinutes = convertToMinutes(a);
+            const bMinutes = convertToMinutes(b);
+
+            // Determine if time is in AM range to be sorted at the end
+            const isAMTime = time => convertToMinutes(time) < convertToMinutes('6:00 AM');
+
+            // Place times before 6:00 AM at the end
+            if (isAMTime(a) && !isAMTime(b)) return 1;
+            if (!isAMTime(a) && isAMTime(b)) return -1;
+
+            // Standard chronological sorting
+            if (aMinutes < bMinutes) return -1;
+            if (aMinutes > bMinutes) return 1;
+
+            return 0;
+        }
+
+        function convertToMinutes(time) {
+            const [timeStr, period] = time.split(' ');
+            let [hours, minutes] = timeStr.split(':').map(Number);
+            if (period === 'PM' && hours !== 12) {
+                hours += 12;
+            }
+            if (period === 'AM' && hours === 12) {
+                hours = 0;
+            }
+            return hours * 60 + minutes;
+        }
     });
 });
 
 
-////////////////////////// Select2 Time Exited //////////////////////////////////
+////////////////////////// Select2 Time Expected //////////////////////////////////
+
 
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         // Initialize Select2 for the time_reported dropdown
-        $('#time_exited1').select2({
+        $('#time_expected1').select2({
             width: '100%',
             dropdownParent: $('#exampleModal .modal-content'),
             ajax: {

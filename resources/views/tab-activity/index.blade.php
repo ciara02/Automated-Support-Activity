@@ -31,8 +31,6 @@
 
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
-    <p class="title">ACTIVITY REPORTS</p>
-
     <div class="mx-auto mt-3" style="width:90%">
         @if (session()->has('success'))
             <div style="background-color: rgb(119, 205, 119); color: rgb(0, 0, 0); padding: 15px; border-radius: 5px; position: relative;">
@@ -41,6 +39,8 @@
             </div>
         @endif
     </div>
+    
+    <p class="title">ACTIVITY REPORTS</p>
 
     <div id="loading-overlay" style="display:none;">
         <div class="spinner"></div>

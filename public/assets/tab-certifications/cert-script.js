@@ -126,9 +126,9 @@ $(document).ready(function () {
             table.colReorder.order(originalColumnOrder);
             columnOrder = originalColumnOrder;
         } else if (filterValue === "per_Engr") {
-            columnOrder = [3, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0]; // Define the order of columns for 'per_Engr'
+            columnOrder = [3, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 13]; // Define the order of columns for 'per_Engr'
         } else if (filterValue === "per_Product") {
-            columnOrder = [8, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 0]; // Define the order of columns for 'per_Product'
+            columnOrder = [8, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 0, 13]; // Define the order of columns for 'per_Product'
         }
 
         // Reorder table columns based on the selected filter value
