@@ -171,7 +171,10 @@
   font-size: 14px;
   color: black;
 }
-
+#action_plan_recommendation,
+#action_plan_recommendation * {
+    font-style: normal !important;
+}
 
 .vst-logo{
   margin-top: 10%;
