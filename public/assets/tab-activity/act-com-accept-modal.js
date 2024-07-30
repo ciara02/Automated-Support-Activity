@@ -299,11 +299,11 @@ $(document).ready(function () {
 
         // Show confirmation prompt
         Swal.fire({
-            title: 'Are you sure?',
-            text: 'Are you sure you want to delete this approver?',
+            title: 'Delete',
+            text: 'Are you sure you want to remove this approver?',
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonText: 'Yes, delete it!',
+            confirmButtonText: 'Yes, remove it!',
             cancelButtonText: 'No, keep it'
         }).then((result) => {
             if (result.isConfirmed) {
@@ -313,7 +313,7 @@ $(document).ready(function () {
                 // Optional: show success message
                 Swal.fire(
                     'Deleted!',
-                    'The approver has been deleted.',
+                    'The approver has been removed.',
                     'success'
                 );
             }

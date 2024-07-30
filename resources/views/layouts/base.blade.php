@@ -135,7 +135,7 @@
 
     <footer class="footer">
         <div class="mt-5 p-3 bg-dark text-white text-center fixed-bottom">
-            <p class="mb-0">© 2024 Copyright MSI-ECS Phils. All rights reserved.</p>
+            <p class="mb-0">© 2024 Copyright VST-ECS Phils. All rights reserved.</p>
         </div>
     </footer>
 </body>

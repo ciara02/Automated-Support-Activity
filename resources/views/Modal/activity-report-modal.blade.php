@@ -190,7 +190,7 @@
 
                                 <div class="col-md-4 align-items-center gap-2">
                                 <div class="col align-items-center gap-2  mt-2">
-                                    <label for="reseller_contact_info" class="form-label">Resellers Contact #:</label>
+                                    <label for="reseller_contact_info" class="form-label">Reseller's Contact #:</label>
                                     <input type="text" class="form-control" id="reseller_contact_info" value=""
                                         required>
                                 </div>
@@ -198,7 +198,7 @@
 
                                 <div class="col-md-4 align-items-center gap-2">
                                     <div class="col align-items-center gap-2  mt-2">
-                                        <label for="reseller_phone_email" class="form-label">Resellers Email:</label>
+                                        <label for="reseller_phone_email" class="form-label">Reseller's Email:</label>
                                         <input type="email" class="form-control" id="reseller_phone_email" value=""
                                             required>
                                     </div>
@@ -1041,7 +1041,7 @@
 
                 <div class="modal-footer justify-content-center">
                     <p class="text-center">
-                        © 2024 Copyright MSI-ECS Phils. All rights reserved.
+                        © 2024 Copyright VST-ECS Phils. All rights reserved.
                     </p>
                 </div>
 
