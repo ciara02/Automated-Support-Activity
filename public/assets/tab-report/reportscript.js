@@ -1831,6 +1831,19 @@ $(document).ready(function () {
                                         }
                                     }
                                 ],
+                                initComplete: function() {                     
+                                    // Adjust buttons style and size to match Bootstrap's success and primary buttons
+                                    $('.buttons-excel').each(function() {
+                                        $(this).removeClass('dt-button')
+                                               .addClass('btn')
+                                               .css({
+                                                   'padding': '0.375rem 0.75rem',
+                                                   'font-size': '1rem',
+                                                   'border-radius': '2px',
+                                                   'margin-left' : '5px'
+                                               });
+                                    });
+                                },
                                 });
                     }
                   

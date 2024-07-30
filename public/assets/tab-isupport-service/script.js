@@ -51,7 +51,7 @@ $(document).ready(function () {
                        .css({
                            'padding': '0.375rem 0.75rem',
                            'font-size': '1rem',
-                           'border-radius': '.25rem'
+                           'border-radius': '2px'
                        });
             });
         }

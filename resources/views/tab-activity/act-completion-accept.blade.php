@@ -49,7 +49,7 @@ use Carbon\Carbon;
             <div class="col-1 p-2 d-flex" style="gap:10px">
                 <div class="input-with-icon">
                     <input type="submit" value="Filter" name="search" id="filter_button" class="btn btn-outline-primary" />
-                     <i class="bi bi-filter"></i>
+                     <i class="bi bi-funnel-fill"></i>
                 </div>
               
 
@@ -233,7 +233,7 @@ use Carbon\Carbon;
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                         <button type="button" id = "EditButton" class="btn btn-primary">Edit</button>
                         <button type="button" id = "SaveChanges" class="btn btn-success">Save Changes</button>
-                        <button type="button" id = "SendtoClient" class="btn btn-success" disabled>Send to Client</button>
+                        <button type="button" id = "SendtoClient" class="btn btn-warning" disabled>Send to Client</button>
                         <button type="button" id = "Cancel" class="btn btn-danger">Cancel</button>
                     </div>
 

@@ -14,6 +14,15 @@
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/tab-point-system/point_system.css') }}" rel="stylesheet">
 
+    <div id="alerts-container">
+        @if (session()->has('status'))
+            <div class="alert alert-success alert-dismissible">
+                {{ session()->get('status') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+    </div>
+
     <div class="pscontainer ">
         <p class="title">Merit / Demerit View - All</p>
         <div class="row d-flex flex-row justify-content-center align-items-center" style="margin-left: 10%;">
@@ -43,23 +52,12 @@
 
             </div>
         </div>
-    <div class="p-5">
-            <div id="alerts-container">
-                @if (session()->has('status'))
-                    <div class="alert alert-success alert-dismissible">
-                        {{ session()->get('status') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                @endif
-               </div>
-
-
-       
+    <div class="p-5">    
 
             <div class="merit-demerit-table-btn">
-                <a id="printButton" class="btn btn-success custom-button" href="#" role="button" target="_blank"><i class="bi bi-printer"></i>Print</a>
+                <a id="printButton" class="btn btn-success custom-button" href="#" role="button" target="_blank"><i class="bi bi-printer"></i> Print</a>
                 <a class="btn btn-success custom-button" href="{{ route('tab-point-system.create-merit-demerit') }}"
-                    role="button"><i class="bi bi-plus"></i>New
+                    role="button"><i class="bi bi-plus"></i> New
                     Merit/Demerit Form</a>
     
             </div>
