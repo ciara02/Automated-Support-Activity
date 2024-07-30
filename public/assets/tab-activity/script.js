@@ -605,19 +605,19 @@ function showForms(formIds) {
 
 ///////////////////////--Enable/Disabled Project Type/Name--//////////////////////////////////////////////
 
-document.getElementById('reportDropdown').addEventListener('change', function () {
-  var reportValue = this.value;
-  var projTypeDropdown = document.getElementById('projtype_button');
-  var projectNameDropdown = document.getElementById('myDropdown');
+// document.getElementById('reportDropdown').addEventListener('change', function () {
+//   var reportValue = this.value;
+//   var projTypeDropdown = document.getElementById('projtype_button');
+//   var projectNameDropdown = document.getElementById('myDropdown');
 
-  // Check if the selected report is 'iSupport Services'
-  if (reportValue === '2') {
-    // Enable the other two buttons
-    projTypeDropdown.disabled = false;
-    projectNameDropdown.disabled = false;
+//   // Check if the selected report is 'iSupport Services'
+//   if (reportValue === '2') {
+//     // Enable the other two buttons
+//     projTypeDropdown.disabled = false;
+//     projectNameDropdown.disabled = false;
 
-  }
-});
+//   }
+// });
 
 ///////////////////////--Connect Project Type Button to Project Name--//////////////////////////////////////////////
 
