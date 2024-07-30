@@ -1259,13 +1259,13 @@ function validateFormData() {
             { element: $('#special_instruction'), name: 'Special Instruction' },
             { element: $('#Ref_No'), name: 'Reference Number' },
             ////////////////////// Contract Details ///////////////////////////////
-            { element: $('#Reseller'), name: 'Reseller' },
-            { element: $('#reseller_contact_info'), name: 'Reseller Contact' },
-            { element: $('#reseller_phone_email'), name: 'Reseller Email' },
-            { element: $('#end_user_name'), name: 'End User Name' },
-            { element: $('#end_user_contact'), name: 'End User Contact' },
-            { element: $('#end_user_email'), name: 'End User Email' },
-            { element: $('#end_user_loc'), name: 'End User Location' }
+            { element: $('#Reseller'), name: 'Reseller\'s Name' },
+            { element: $('#reseller_contact_info'), name: 'Reseller\'s Contact Number' },
+            { element: $('#reseller_phone_email'), name: 'Reseller\'s Email Address' },
+            { element: $('#end_user_name'), name: 'End User\'s Name' },
+            { element: $('#end_user_contact'), name: 'End User\'s Contact Number' },
+            { element: $('#end_user_email'), name: 'End User\'s Email Address' },
+            { element: $('#end_user_loc'), name: 'End User\'s Location' }
         );
     }
 
@@ -1280,13 +1280,13 @@ function validateFormData() {
             { element: $('#Date_Needed'), name: 'Date Needed' },
             { element: $('#Ref_No'), name: 'Reference Number' },
             ////////////////////// Contract Details ///////////////////////////////
-            { element: $('#Reseller'), name: 'Reseller' },
-            { element: $('#reseller_contact_info'), name: 'Reseller Contact' },
-            { element: $('#reseller_phone_email'), name: 'Reseller Email' },
-            { element: $('#end_user_name'), name: 'End User Name' },
-            { element: $('#end_user_contact'), name: 'End User Contact' },
-            { element: $('#end_user_email'), name: 'End User Email' },
-            { element: $('#end_user_loc'), name: 'End User Location' },
+            { element: $('#Reseller'), name: 'Reseller\'s Name' },
+            { element: $('#reseller_contact_info'), name: 'Reseller\'s Contact Number' },
+            { element: $('#reseller_phone_email'), name: 'Reseller\'s Email Address' },
+            { element: $('#end_user_name'), name: 'End User\'s Name' },
+            { element: $('#end_user_contact'), name: 'End User\'s Contact Number' },
+            { element: $('#end_user_email'), name: 'End User\'s Email Address' },
+            { element: $('#end_user_loc'), name: 'End User\'s Location' },
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#program'), name: 'Program' },
@@ -1306,13 +1306,13 @@ function validateFormData() {
             ////////////////////// Activity Details ///////////////////////////////
             { element: $('#Activity_details'), name: 'Activity Details' },
             ////////////////////// Contract Details ///////////////////////////////
-            { element: $('#Reseller'), name: 'Reseller' },
-            { element: $('#reseller_contact_info'), name: 'Reseller Contact' },
-            { element: $('#reseller_phone_email'), name: 'Reseller Email' },
-            { element: $('#end_user_name'), name: 'End User Name' },
-            { element: $('#end_user_contact'), name: 'End User Contact' },
-            { element: $('#end_user_email'), name: 'End User Email' },
-            { element: $('#end_user_loc'), name: 'End User Location' },
+            { element: $('#Reseller'), name: 'Reseller\'s Name' },
+            { element: $('#reseller_contact_info'), name: 'Reseller\'s Contact Number' },
+            { element: $('#reseller_phone_email'), name: 'Reseller\'s Email Address' },
+            { element: $('#end_user_name'), name: 'End User\'s Name' },
+            { element: $('#end_user_contact'), name: 'End User\'s Contact Number' },
+            { element: $('#end_user_email'), name: 'End User\'s Email Address' },
+            { element: $('#end_user_loc'), name: 'End User\'s Location' },
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
@@ -1333,13 +1333,13 @@ function validateFormData() {
             ////////////////////// Activity Details ///////////////////////////////
             { element: $('#Activity_details'), name: 'Activity Details' },
             ////////////////////// Contract Details ///////////////////////////////
-            { element: $('#Reseller'), name: 'Reseller' },
-            { element: $('#reseller_contact_info'), name: 'Reseller Contact' },
-            { element: $('#reseller_phone_email'), name: 'Reseller Email' },
-            { element: $('#end_user_name'), name: 'End User Name' },
-            { element: $('#end_user_contact'), name: 'End User Contact' },
-            { element: $('#end_user_email'), name: 'End User Email' },
-            { element: $('#end_user_loc'), name: 'End User Location' },
+            { element: $('#Reseller'), name: 'Reseller\'s Name' },
+            { element: $('#reseller_contact_info'), name: 'Reseller\'s Contact Number' },
+            { element: $('#reseller_phone_email'), name: 'Reseller\'s Email Address' },
+            { element: $('#end_user_name'), name: 'End User\'s Name' },
+            { element: $('#end_user_contact'), name: 'End User\'s Contact Number' },
+            { element: $('#end_user_email'), name: 'End User\'s Email Address' },
+            { element: $('#end_user_loc'), name: 'End User\'s Location' },
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
@@ -1373,13 +1373,13 @@ function validateFormData() {
             ////////////////////// Activity Details ///////////////////////////////
             { element: $('#Activity_details'), name: 'Activity Details' },
             ////////////////////// Contract Details ///////////////////////////////
-            { element: $('#Reseller'), name: 'Reseller' },
-            { element: $('#reseller_contact_info'), name: 'Reseller Contact' },
-            { element: $('#reseller_phone_email'), name: 'Reseller Email' },
-            { element: $('#end_user_name'), name: 'End User Name' },
-            { element: $('#end_user_contact'), name: 'End User Contact' },
-            { element: $('#end_user_email'), name: 'End User Email' },
-            { element: $('#end_user_loc'), name: 'End User Location' },
+            { element: $('#Reseller'), name: 'Reseller\'s Name' },
+            { element: $('#reseller_contact_info'), name: 'Reseller\'s Contact Number' },
+            { element: $('#reseller_phone_email'), name: 'Reseller\'s Email Address' },
+            { element: $('#end_user_name'), name: 'End User\'s Name' },
+            { element: $('#end_user_contact'), name: 'End User\'s Contact Number' },
+            { element: $('#end_user_email'), name: 'End User\'s Email Address' },
+            { element: $('#end_user_loc'), name: 'End User\'s Location' },
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
@@ -1404,13 +1404,13 @@ function validateFormData() {
             ////////////////////// Activity Details ///////////////////////////////
             { element: $('#Activity_details'), name: 'Activity Details' },
             ////////////////////// Contract Details ///////////////////////////////
-            { element: $('#Reseller'), name: 'Reseller' },
-            { element: $('#reseller_contact_info'), name: 'Reseller Contact' },
-            { element: $('#reseller_phone_email'), name: 'Reseller Email' },
-            { element: $('#end_user_name'), name: 'End User Name' },
-            { element: $('#end_user_contact'), name: 'End User Contact' },
-            { element: $('#end_user_email'), name: 'End User Email' },
-            { element: $('#end_user_loc'), name: 'End User Location' },
+            { element: $('#Reseller'), name: 'Reseller\'s Name' },
+            { element: $('#reseller_contact_info'), name: 'Reseller Contact Number' },
+            { element: $('#reseller_phone_email'), name: 'Reseller Email Address' },
+            { element: $('#end_user_name'), name: 'End User\'s Name' },
+            { element: $('#end_user_contact'), name: 'End User\'s Contact Number' },
+            { element: $('#end_user_email'), name: 'End User\'s Email Address' },
+            { element: $('#end_user_loc'), name: 'End User\'s Location' },
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
@@ -1622,7 +1622,7 @@ function validateFormData() {
             continue;
         }
 
-        if ((field.name === 'Reseller Contact' || field.name === 'End User Contact')) {
+        if ((field.name === 'Reseller\'s Contact Number' || field.name === 'End User\'s Contact Number')) {
             if (!/^\+?\d+$/.test(value)) {
                 Swal.fire({ text: field.name + " should contain only numbers or start with a '+' sign.", icon: "warning" });
 
@@ -1648,7 +1648,7 @@ function validateFormData() {
         }
 
         // Check if the field should only contain valid email addresses
-        if ((field.name === 'Reseller Email' || field.name === 'End User Email' || field.name === 'Send Copy To') && (value !== "" && value !== null && !/@/.test(value))) {
+        if ((field.name === 'Reseller\'s Email Address' || field.name === 'End User\'s Email Address' || field.name === 'Send Copy To') && (value !== "" && value !== null && !/@/.test(value))) {
             Swal.fire({ text: field.name + " should contain a valid email address.", icon: "warning" });
             field.element.addClass('error');
             field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' is required.</div>');
@@ -1870,11 +1870,11 @@ $(document).ready(function () {
 
         // Show confirmation prompt
         Swal.fire({
-            title: 'Are you sure?',
-            text: 'Are you sure you want to delete this approver?',
+            title: 'Delete',
+            text: 'Are you sure you want to remove this approver?',
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonText: 'Yes, delete it!',
+            confirmButtonText: 'Yes, remove it!',
             cancelButtonText: 'No, keep it'
         }).then((result) => {
             if (result.isConfirmed) {
@@ -1884,7 +1884,7 @@ $(document).ready(function () {
                 // Optional: show success message
                 Swal.fire(
                     'Deleted!',
-                    'The approver has been deleted.',
+                    'The approver has been removed.',
                     'success'
                 );
             }

@@ -605,19 +605,19 @@ function showForms(formIds) {
 
 ///////////////////////--Enable/Disabled Project Type/Name--//////////////////////////////////////////////
 
-document.getElementById('reportDropdown').addEventListener('change', function () {
-  var reportValue = this.value;
-  var projTypeDropdown = document.getElementById('projtype_button');
-  var projectNameDropdown = document.getElementById('myDropdown');
+// document.getElementById('reportDropdown').addEventListener('change', function () {
+//   var reportValue = this.value;
+//   var projTypeDropdown = document.getElementById('projtype_button');
+//   var projectNameDropdown = document.getElementById('myDropdown');
 
-  // Check if the selected report is 'iSupport Services'
-  if (reportValue === '2') {
-    // Enable the other two buttons
-    projTypeDropdown.disabled = false;
-    projectNameDropdown.disabled = false;
+//   // Check if the selected report is 'iSupport Services'
+//   if (reportValue === '2') {
+//     // Enable the other two buttons
+//     projTypeDropdown.disabled = false;
+//     projectNameDropdown.disabled = false;
 
-  }
-});
+//   }
+// });
 
 ///////////////////////--Connect Project Type Button to Project Name--//////////////////////////////////////////////
 
@@ -702,13 +702,14 @@ $(document).ready(function () {
     var $this = $(this); // Store the reference to the clicked element
 
     Swal.fire({
-      title: 'Are you sure?',
-      text: "Are you sure you want to delete this participant?",
+      title: 'Delete',
+      text: "Are you sure you want to remove this participant?",
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      confirmButtonText: 'Yes, delete it!'
+      confirmButtonText: 'Yes, remove it!',
+      cancelButtonText: 'No, keep it'
     }).then((result) => {
       if (result.isConfirmed) {
         $this.closest('.cloned-fields').remove();
@@ -747,13 +748,14 @@ $(document).ready(function () {
     var $this = $(this); // Store the reference to the clicked element
 
     Swal.fire({
-      title: 'Are you sure?',
+      title: 'Delete',
       text: "Are you sure you want to delete this field?",
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      confirmButtonText: 'Yes, delete it!'
+      confirmButtonText: 'Yes, delete it!',
+      cancelButtonText: 'No, keep it'
     }).then((result) => {
       if (result.isConfirmed) {
         $this.closest('.cloned-action-plan-recommendation').remove();
@@ -1099,13 +1101,13 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
       // alert('Please Specify the person to talk in ' + $('#resellers').val());
 
       Swal.fire({
-        text: 'Please Specify the person to talk in ' + $('#resellers').val(),
+        text: 'Please specify the contact number of  ' + $('#resellers').val(),
         icon: 'warning'
       });
 
       // Add indicator
       addIndicator(resellersContactInput);
-      resellersContactError.innerText = "Please specify the Reseller Contact";
+      resellersContactError.innerText = "Please specify the Reseller's contact number";
       // Scroll to the location of the indicator error
       scrollToElement(resellersContactInput);
       return;
@@ -1116,14 +1118,14 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   if (resellersEmailInput && resellersEmailInput.offsetParent !== null && resellersEmailInput.value.trim() === '') {
       
     Swal.fire({
-      text: 'Please Specify Email of ' + $('#resellersContact').val() + ' provided',
+      text: 'Please specify the email address of ' + $('#resellers').val(),
       icon: 'warning'
     });
     
 
       // Add indicator
       addIndicator(resellersEmailInput);
-      resellersEmailError.innerText = "Please specify the Reseller Email";
+      resellersEmailError.innerText = "Please specify the Reseller's email address";
       // Scroll to the location of the indicator error
       scrollToElement(resellersEmailInput);
       return;
@@ -1134,7 +1136,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   if (programdropdown  && programdropdown.offsetParent !== null && programdropdown.value.length === 0) {
     Swal.fire({ text: "Please specify a program the activity is related to. Click NONE if it is not related to anything.", icon: "warning"});
     addIndicator(programdropdown);
-     programError.innerText = "Please specify a program the activity is related to";
+     programError.innerText = "Please specify a program";
     // Scroll to the location of the indicator error
     scrollToElement(programdropdown);
     return;

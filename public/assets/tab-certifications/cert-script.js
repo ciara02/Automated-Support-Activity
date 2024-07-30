@@ -219,27 +219,67 @@ $(document).ready(function () {
         // }
         
         ajaxRequests.push($.ajax({
-            url: '/tab-activity/index/getContractDetails_actionplan',
+            url: '/tab-activity/index/getContractDetails_actionplan',  // 
             type: 'GET',
             data: { refNo: refNo },
             success: function (response) {
-                console.log('Response from server:', response);
+                console.log('Response from server: ', response);
                 // Empty the container first
                 $("#ActionPlan_Recommendation").empty();
-
+        
                 if (Array.isArray(response)) {
                     // If there is fetched data
-                    response.forEach(function (data) {
+                    response.forEach(function (data, index) {
                         var plantargetdate = data.PlanTargetDate || ''; // Handle null or undefined values
                         var details = data.PlanDetails || ''; // Handle null or undefined values
                         var planowner = data.PlanOwner || ''; // Handle null or undefined values
-                        var inputHTML = '<div class="row actionplan">\
+                        var inputHTML = '<div class="row actionplan mb-3">\
+                            <div class="col-md-2">\
+                                <div class="participant-container mb-3">\
+                                    <label for="validationServer12" class="form-label">Plan Target</label>\
+                                    <div class="input-group">\
+                                        <input type="date" class="form-control PlanTarget" id="targetPlan" \
+                                            value="' + plantargetdate + '">\
+                                    </div>\
+                                </div>\
+                            </div>\
+                            <div class="col-md-5">\
+                                <div class="position-container mb-3">\
+                                    <label for="validationServer12" class="form-label">Details</label>\
+                                    <div class="input-group">\
+                                        <textarea class="form-control Details" id="details" placeholder="Enter Details" rows="3">' + details + '</textarea>\
+                                    </div>\
+                                </div>\
+                            </div>\
+                            <div class="col-md-3">\
+                                <div class="position-container mb-3">\
+                                    <label for="validationServer12" class="form-label">Plan Owner</label>\
+                                    <div class="input-group">\
+                                        <input type="text" class="form-control PlanOwner" placeholder=" Enter Plan Owner"\
+                                            value="' + planowner + '">\
+                                    </div>\
+                                </div>\
+                            </div>\
+                            <div class="col-md-2 align-self-center">\
+                                <div class="button-container mb-3 d-flex justify-content-center">\
+                                    <button type="button" class="btn btn-primary add-actionplan me-2">Add</button>\
+                                    <button type="button" class="btn btn-danger delete-actionplan"' + (index === 0 ? ' style="display:none;"' : '') + '>Delete</button>\
+                                </div>\
+                            </div>\
+                        </div>';
+        
+                        // Append it to the container
+                        $("#ActionPlan_Recommendation").append(inputHTML);
+                    });
+                } else {
+                    // If there is no fetched data, still display empty fields
+                    var inputHTML = '<div class="row actionplan mb-3">\
                         <div class="col-md-2">\
                             <div class="participant-container mb-3">\
                                 <label for="validationServer12" class="form-label">Plan Target</label>\
                                 <div class="input-group">\
-                                    <input type="date" class="form-control PlanTarget"\
-                                        value="' + plantargetdate + '">\
+                                    <input type="date" class="form-control PlanTarget" id="targetPlan"\
+                                        value="">\
                                 </div>\
                             </div>\
                         </div>\
@@ -247,7 +287,7 @@ $(document).ready(function () {
                             <div class="position-container mb-3">\
                                 <label for="validationServer12" class="form-label">Details</label>\
                                 <div class="input-group">\
-                                    <textarea type="text" class="form-control Details" id="details" placeholder="Enter Details" rows="3">' + details + '</textarea>\
+                                    <textarea class="form-control Details" id="details" placeholder="Enter Details" rows="3"></textarea>\
                                 </div>\
                             </div>\
                         </div>\
@@ -256,60 +296,25 @@ $(document).ready(function () {
                                 <label for="validationServer12" class="form-label">Plan Owner</label>\
                                 <div class="input-group">\
                                     <input type="text" class="form-control PlanOwner" placeholder=" Enter Plan Owner"\
-                                        value="' + planowner + '">\
+                                        value="">\
                                 </div>\
                             </div>\
                         </div>\
                         <div class="col-md-2 align-self-center">\
-                            <div class="button-container mb-3">\
-                                <button type="button" class="btn btn-primary add-actionplan">Add</button>\
-                                <button type="button" class="btn btn-danger delete-actionplan">Delete</button>\
+                            <div class="button-container mb-3 d-flex justify-content-center">\
+                                <button type="button" class="btn btn-primary add-actionplan me-2">Add</button>\
+                                <button type="button" class="btn btn-danger delete-actionplan" style="display:none;">Delete</button>\
                             </div>\
                         </div>\
                     </div>';
-
-                        // Append it to the container
-                        $("#ActionPlan_Recommendation").append(inputHTML);
-                    });
-                } else {
-                    // If there is no fetched data, still display empty fields
-                    var inputHTML = '<div class="row actionplan">\
-                    <div class="col-md-2">\
-                        <div class="participant-container mb-3">\
-                            <label for="validationServer12" class="form-label">Plan Target</label>\
-                            <div class="input-group">\
-                                <input type="text" class="form-control PlanTarget" placeholder="mm/dd/yyy"\
-                                    value="">\
-                            </div>\
-                        </div>\
-                    </div>\
-                    <div class="col-md-5">\
-                        <div class="position-container mb-3">\
-                            <label for="validationServer12" class="form-label">Details</label>\
-                            <div class="input-group">\
-                                <textarea type="text" class="form-control Details" id="details" placeholder="Enter Details" rows="3"></textarea>\
-                            </div>\
-                        </div>\
-                    </div>\
-                    <div class="col-md-3">\
-                        <div class="position-container mb-3">\
-                            <label for="validationServer12" class="form-label">Plan Owner</label>\
-                            <div class="input-group">\
-                                <input type="text" class="form-control PlanOwner" placeholder=" Enter Plan Owner"\
-                                    value="">\
-                            </div>\
-                        </div>\
-                    </div>\
-                    <div class="col-md-2 align-self-end">\
-                        <div class="button-container mb-3">\
-                            <button type="button" class="btn btn-primary add-actionplan">Add</button>\
-                            <button type="button" class="btn btn-danger delete-actionplan">Delete</button>\
-                        </div>\
-                    </div>\
-                </div>';
+        
                     // Append empty fields to the container
                     $("#ActionPlan_Recommendation").append(inputHTML);
                 }
+                // toggleInputsActionPlan(true);
+            },
+            error: function (xhr, status, error) {
+                console.error('AJAX error:', status, error);
             },
             // complete: trackProgress
         }));
@@ -321,76 +326,81 @@ $(document).ready(function () {
             data: { refNo: refNo },
             success: function (response) {
                 console.log('Response from server: ', response);
-
-                // empty the container first
+        
+                // Empty the container first
                 $("#participantAndPositionContainer").empty();
-
+        
                 if (Array.isArray(response)) {
                     // If there is fetched data
-                    response.forEach(function (data) {
+                    response.forEach(function (data, index) {
                         var participant = data.participant || ''; // Handle null or undefined values
                         var position = data.position || ''; // Handle null or undefined values
-                        var inputHTML = '<div class="row participantposition">\
-            <div class="col-md-5">\
-                <div class="participant-container mb-3">\
-                    <label for="validationServer12" class="form-label">Participant:</label>\
-                    <div class="input-group">\
-                        <input type="text" class="form-control participant" placeholder="Enter Participant"\
-                            value="' + participant + '">\
+                        var inputHTML = '<div class="row participantposition mb-3">\
+                    <div class="col-md-5">\
+                        <div class="participant-container mb-3">\
+                            <label for="validationServer12" class="form-label">Participant:</label>\
+                            <div class="input-group">\
+                                <input type="text" class="form-control participant" placeholder="Enter Participant"\
+                                    value="' + participant + '">\
+                            </div>\
+                        </div>\
                     </div>\
-                </div>\
-            </div>\
-            <div class="col-md-5">\
-                <div class="position-container mb-3">\
-                    <label for="validationServer12" class="form-label">Position:</label>\
-                    <div class="input-group">\
-                        <input type="text" class="form-control position" placeholder="Enter Position"\
-                            value="' + position + '">\
+                    <div class="col-md-5">\
+                        <div class="position-container mb-3">\
+                            <label for="validationServer12" class="form-label">Position:</label>\
+                            <div class="input-group">\
+                                <input type="text" class="form-control position" placeholder="Enter Position"\
+                                    value="' + position + '">\
+                            </div>\
+                        </div>\
                     </div>\
-                </div>\
-            </div>\
-            <div class="col-md-2 align-self-end"> <!-- Adjust this width based on your needs -->\
-                <div class="button-container mb-3">\
-                    <button type="button" class="btn btn-primary add-position">Add</button>\
-                    <button type="button" class="btn btn-danger delete-position">Delete</button>\
-                </div>\
-            </div>\
-        </div>';
-
+                    <div class="col-md-2 align-self-end text-center"> <!-- Adjust this width based on your needs -->\
+                        <div class="button-container mb-3 d-flex justify-content-center">\
+                            <button type="button" class="btn btn-primary add-position me-2">Add</button>\
+                            <button type="button" class="btn btn-danger delete-position"' + (index === 0 ? ' style="display:none;"' : '') + '>Delete</button>\
+                        </div>\
+                    </div>\
+                </div>';
+        
                         // Append it to the container
                         $("#participantAndPositionContainer").append(inputHTML);
                     });
                 } else {
                     // If there is no fetched data, still display empty fields
-                    var inputHTML = '<div class="row participantposition">\
-            <div class="col-md-5">\
-                <div class="participant-container mb-3">\
-                    <label for="validationServer12" class="form-label">Participant:</label>\
-                    <div class="input-group">\
-                        <input type="text" class="form-control participant" placeholder="Enter Participant"\
-                            value="">\
+                    var inputHTML = '<div class="row participantposition mb-3">\
+                    <div class="col-md-5">\
+                        <div class="participant-container mb-3">\
+                            <label for="validationServer12" class="form-label">Participant:</label>\
+                            <div class="input-group">\
+                                <input type="text" class="form-control participant" placeholder="Enter Participant"\
+                                    value="">\
+                            </div>\
+                        </div>\
                     </div>\
-                </div>\
-            </div>\
-            <div class="col-md-5">\
-                <div class="position-container mb-3">\
-                    <label for="validationServer12" class="form-label">Position:</label>\
-                    <div class="input-group">\
-                        <input type="text" class="form-control position" placeholder="Enter Position"\
-                            value="">\
+                    <div class="col-md-5">\
+                        <div class="position-container mb-3">\
+                            <label for="validationServer12" class="form-label">Position:</label>\
+                            <div class="input-group">\
+                                <input type="text" class="form-control position" placeholder="Enter Position"\
+                                    value="">\
+                            </div>\
+                        </div>\
                     </div>\
-                </div>\
-            </div>\
-            <div class="col-md-2 align-self-end"> <!-- Adjust this width based on your needs -->\
-                <div class="button-container mb-3">\
-                    <button type="button" class="btn btn-primary add-position">Add</button>\
-                    <button type="button" class="btn btn-danger delete-position">Delete</button>\
-                </div>\
-            </div>\
-        </div>';
+                   <div class="col-md-2 align-self-end text-center"> <!-- Adjust this width based on your needs -->\
+                        <div class="button-container mb-3 d-flex justify-content-center">\
+                            <button type="button" class="btn btn-primary add-position me-2">Add</button>\
+                            <button type="button" class="btn btn-danger delete-position" style="display:none;">Delete</button>\
+                        </div>\
+                    </div>\
+                </div>';
+        
                     // Append empty fields to the container
                     $("#participantAndPositionContainer").append(inputHTML);
                 }
+                // toggleInputsParticipant(true);
+            },
+            error: function (xhr, status, error) {
+                console.error('AJAX error:', status, error);
             },
             // complete: trackProgress
         }));
@@ -474,7 +484,7 @@ $(document).ready(function () {
                                 icon: 'warning',
                                 showCancelButton: true,
                                 confirmButtonText: 'Yes, delete it!',
-                                cancelButtonText: 'No, cancel!',
+                                cancelButtonText: 'No, keep it!',
                             }).then((result) => {
                                 if (result.isConfirmed) {
                                     console.log('Remove button clicked');
@@ -610,7 +620,7 @@ $(document).ready(function () {
                                 icon: 'warning',
                                 showCancelButton: true,
                                 confirmButtonText: 'Yes, delete it!',
-                                cancelButtonText: 'No, cancel',
+                                cancelButtonText: 'No, keep it',
                             }).then((result) => {
                                 if (result.isConfirmed) {
                                     console.log('Remove button clicked');

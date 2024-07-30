@@ -20,7 +20,7 @@
                     <label for="reportDropdown">Report:</label>
                     <select class="form-control act_dropdrown" id="reportDropdown" data-bs-toggle="dropdown"
                         aria-haspopup="true" aria-expanded="false" name="report_Dropdown_Input" >
-                        <option class="" value="" disabled selected>--Select Report--</option>
+                        <option class="" value="" selected>--Select Report--</option>
                         <option value="1" class="SupportRequest">Support Request</option>
                         <option value="2" class="iSupportServices">iSupport Services</option>
                         <option value="3" class="ClientCalls">Client Calls</option>
@@ -36,7 +36,7 @@
             <div class="col-6 col-md-4 mb-3 mt-3">
                 <div class="dropdown proj_type_dropdown" id="new_Activity_ProjTypeDropdown"> 
                     <label for="projectTypeDropdown">Project Type:</label>
-                    <select class="form-control" id="projtype_button" disabled data-bs-toggle="dropdown" 
+                    <select class="form-control" id="projtype_button" data-bs-toggle="dropdown" 
                         aria-haspopup="true" aria-expanded="false" name="projectType_Dropdown_Input">
                         <option value="" selected>--Select Project Type--</option>
                         <option value="1" class="Implementation">Implementation</option>
