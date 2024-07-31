@@ -18,7 +18,7 @@
         <div class="spinner"></div>
     </div>
     <p class="title">REPORTS ANALYSIS</p>
-    <div class=" p-5" >
+    <div class="" >
         <div class="row d-flex flex-row justify-content-center align-items-center mt-3">
 
 
@@ -244,89 +244,93 @@
                     </div>
                 </div>
             </div>
-    
-            <div class="row mt-4  cancel justify-content-start d-flex gap-2 mb-3">
-                <a class="btn btn-primary" href="#" id="newproj_opportunity" style="width: fit-content"
-                    role="button">New Project/Opportunity</a>
+            <div class="datatable_custom_style">
+                <div class="datatable_custom_borderbox">
+                    <div class="row mt-4  cancel justify-content-start d-flex gap-2 mb-3">
+                        <a class="btn btn-primary" href="#" id="newproj_opportunity" style="width: fit-content"
+                            role="button">New Project/Opportunity</a>
+                    </div>
+            
+                    <div class="table-responsive">
+                        <table id="project-table" class="row-border" style="width:100%">
+            
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Project Name</th>
+                                    <th>Reference #</th>
+                                    <th>Engineer</th>
+                                    <th>Time Expected</th>
+                                    <th>From</th>
+                                    <th>To</th>
+        
+                                    <th>Category</th>
+                                    <th>Activity Details</th>
+                                    <th>Program</th>
+                                    <th>Product Line</th>
+                                    <th>Product Code</th>
+                                    <th>Reseller</th>
+                                    <th>Reseller Contact</th>
+        
+                                    <th>Reseller Email/Phone</th>
+                                    <th>EndUser</th>
+                                    <th>EndUser Contact</th>
+                                    <th>EndUser Location</th>
+                                    <th>EndUser Email/Phone</th>
+                                    <th>Customer Requirements</th>
+                                    <th>Participants & Position</th>
+        
+                                    <th>Activity Done</th>
+                                    <th>Agreements</th>
+                                    <th>Target Date</th>
+                                    <th>Plan Details</th>
+                                    <th>Owner</th>
+                                    <th>Activity Type</th>
+                                    <th>Exam Title</th>
+        
+                                    <th>Exam Name</th>
+                                    <th>Exam Take Status</th>
+                                    <th>Exam Score</th>
+                                    <th>Exam Type</th>
+                                    <th>Incentive Details</th>
+                                    <th>Incentive Amount</th>
+                                    <th>Incentive Status</th>
+        
+                                    <th>Technology/Product Learned</th>
+                                    <th>Training Name</th> <!-- ar_trainingName -->
+                                    <th>Location</th> <!-- ar_location -->
+                                    <th>Speaker</th> <!-- ar_speakers -->
+                                    <th>MSI Project Name</th> <!-- ar_projName -->
+                                    <th>Compliance Percentage</th> <!-- ar_compPercent -->
+                                    <th>Perfect Attendance</th> <!-- ar_perfectAtt -->
+        
+                                    <th>Memo Details</th> <!-- ar_memoDetails -->
+                                    <th>Memo Issued Date</th> <!-- ar_memoIssued -->
+                                    <th>Feedback on Engineer</th> <!-- ar_feedbackEngr -->
+                                    <th>Feedback Rating</th> <!-- ar_rating -->
+                                    <th>Product Model (POC)</th> <!-- ar_POCproductModel -->
+                                    <th>Asset/Code (POC)</th> <!-- ar_POCassetOrCode -->
+                                    <th>Start Date (POC)</th> <!-- ar_POCdateStart -->
+        
+                                    <th>End Date (POC)</th> <!-- ar_POCdateEnd -->
+                                    <th>Topic (sTraCert)</th> <!-- ar_topic -->
+                                    <th>Start Date (sTraCert)</th> <!-- ar_dateStart -->
+                                    <th>End Date (sTraCert)</th> <!-- ar_dateEnd -->
+                                    <th>Venue</th> <!-- ar_venue -->
+                                    <th>Creator</th> <!--ar_requester -->
+                                    <th>Project Code</th> <!-- ar_project -->
+        
+                                    <th>Status</th> <!-- status -->
+                                </tr>
+                            </thead>
+            
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-    
-            <div class="table-responsive">
-                <table id="project-table" class="row-border stripe" style="width:100%">
-    
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Project Name</th>
-                            <th>Reference #</th>
-                            <th>Engineer</th>
-                            <th>Time Expected</th>
-                            <th>From</th>
-                            <th>To</th>
-
-                            <th>Category</th>
-                            <th>Activity Details</th>
-                            <th>Program</th>
-                            <th>Product Line</th>
-                            <th>Product Code</th>
-                            <th>Reseller</th>
-                            <th>Reseller Contact</th>
-
-                            <th>Reseller Email/Phone</th>
-                            <th>EndUser</th>
-                            <th>EndUser Contact</th>
-                            <th>EndUser Location</th>
-                            <th>EndUser Email/Phone</th>
-                            <th>Customer Requirements</th>
-                            <th>Participants & Position</th>
-
-                            <th>Activity Done</th>
-                            <th>Agreements</th>
-                            <th>Target Date</th>
-                            <th>Plan Details</th>
-                            <th>Owner</th>
-                            <th>Activity Type</th>
-                            <th>Exam Title</th>
-
-                            <th>Exam Name</th>
-                            <th>Exam Take Status</th>
-                            <th>Exam Score</th>
-                            <th>Exam Type</th>
-                            <th>Incentive Details</th>
-                            <th>Incentive Amount</th>
-                            <th>Incentive Status</th>
-
-                            <th>Technology/Product Learned</th>
-                            <th>Training Name</th> <!-- ar_trainingName -->
-                            <th>Location</th> <!-- ar_location -->
-                            <th>Speaker</th> <!-- ar_speakers -->
-                            <th>MSI Project Name</th> <!-- ar_projName -->
-                            <th>Compliance Percentage</th> <!-- ar_compPercent -->
-                            <th>Perfect Attendance</th> <!-- ar_perfectAtt -->
-
-                            <th>Memo Details</th> <!-- ar_memoDetails -->
-                            <th>Memo Issued Date</th> <!-- ar_memoIssued -->
-                            <th>Feedback on Engineer</th> <!-- ar_feedbackEngr -->
-                            <th>Feedback Rating</th> <!-- ar_rating -->
-                            <th>Product Model (POC)</th> <!-- ar_POCproductModel -->
-                            <th>Asset/Code (POC)</th> <!-- ar_POCassetOrCode -->
-                            <th>Start Date (POC)</th> <!-- ar_POCdateStart -->
-
-                            <th>End Date (POC)</th> <!-- ar_POCdateEnd -->
-                            <th>Topic (sTraCert)</th> <!-- ar_topic -->
-                            <th>Start Date (sTraCert)</th> <!-- ar_dateStart -->
-                            <th>End Date (sTraCert)</th> <!-- ar_dateEnd -->
-                            <th>Venue</th> <!-- ar_venue -->
-                            <th>Creator</th> <!--ar_requester -->
-                            <th>Project Code</th> <!-- ar_project -->
-
-                            <th>Status</th> <!-- status -->
-                        </tr>
-                    </thead>
-    
-                    <tbody>
-                    </tbody>
-                </table>
-            </div>
+           
         </div>
     </div>
    

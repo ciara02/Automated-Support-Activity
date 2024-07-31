@@ -42,10 +42,10 @@
 
         
         <p class="title ">EXPERIENCE CENTER </p>
-    <div class="exp-container p-5">
-        <div class="exp-center-table-btn">
+    <div class="datatable_custom_style">
+        <div class="datatable_custom_borderbox">
             <div class="table-responsive">
-                <table id="expCenterTable" class="row-border stripe ">
+                <table id="expCenterTable" class="row-border ">
                     <thead>
                         <tr>
                             <th style="width:10%">Program</th>

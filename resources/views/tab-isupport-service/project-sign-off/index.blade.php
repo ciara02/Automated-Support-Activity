@@ -24,7 +24,7 @@
     <link href="{{ asset('assets/tab-isupport-service/projec-signoff-modal.css') }}" rel="stylesheet">
 
     <p class="title">PROJECT SIGN-OFF</p>
-    <div class="p-5">
+    <div class="">
 
 
         <form id="searchMethod" method="get" enctype="multipart/form-data"
@@ -55,75 +55,80 @@
                 </div>
             </div>
         </form>
-
-        <div class="table-responsive">
-            <table id="implementation-datatable" class="row-border stripe" >
-                <thead>
-                    <tr>
-                        <th>Date Created</th>
-                        <th>Project Name</th>
-                        <th>Business Unit</th>
-                        <th>Product Line</th>
-                        <th>Service Category</th>
-                        <th>OR</th>
-                        <th>INV</th>
-                        <th>MBS</th>
-                        <th>Start Date</th>
-                        <th>End Date</th>
-                        <th>Reseller</th>
-                        <th>End User</th>
-                        <th>Project Manager</th>
-                        <th>Project Member</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {{-- table rows loops here --}}
-                    @if (isset($projects))
-                        @foreach ($projects as $project)
-                        <tr data-toggle="modal" data-target="#porjectSignOffModal" data-project-id="{{ $project->id }}" data-created="{{ $project->created_by }}" data-deliverables="{{$project->deliverables}}" data-attachment="{{$project->attachment}}">
-                                <td>{{ $project->date_created }}</td>
-                                <td>{{ $project->proj_name }}</td>
-                                <td>{{ $project->business_unit }}</td>
-                                <td>{{ $project->product_line }}</td>
-                                <td>{{ $project->service_category }}</td>
-                                <td>{{ $project->original_receipt }}</td>
-                                <td>{{ $project->inv }}</td>
-                                <td>{{ $project->mbs }}</td>
-                                <td>{{ $project->proj_startDate }}</td>
-                                <td>{{ $project->proj_endDate }}</td>
-                                <td>{{ $project->reseller }}</td>
-                                <td>{{ $project->endUser }}</td>
-                                <td>{{ $project->PM }}</td>
-                                <td>{{ $project->ProjectMember }}</td>
-                                <td>
-                                    @switch($project->status)
-                                        @case(1)
-                                            Draft
-                                        @break
-
-                                        @case(2)
-                                            For Approval
-                                        @break
-
-                                        @case(3)
-                                            Approved
-                                        @break
-
-                                        @case(4)
-                                            Disapproved
-                                        @break
-
-                                        @default
-                                            Unknown Status
-                                    @endswitch
-                                </td>
+        
+        <div class="datatable_custom_style">
+            <div class="datatable_custom_borderbox">
+                <div class="table-responsive">
+                    <table id="implementation-datatable" class="row-border" >
+                        <thead>
+                            <tr>
+                                <th>Date Created</th>
+                                <th>Project Name</th>
+                                <th>Business Unit</th>
+                                <th>Product Line</th>
+                                <th>Service Category</th>
+                                <th>OR</th>
+                                <th>INV</th>
+                                <th>MBS</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Reseller</th>
+                                <th>End User</th>
+                                <th>Project Manager</th>
+                                <th>Project Member</th>
+                                <th>Status</th>
                             </tr>
-                        @endforeach
-                    @endif
-                </tbody>
-            </table>
+                        </thead>
+                        <tbody>
+                            {{-- table rows loops here --}}
+                            @if (isset($projects))
+                                @foreach ($projects as $project)
+                                <tr data-toggle="modal" data-target="#porjectSignOffModal" data-project-id="{{ $project->id }}" data-created="{{ $project->created_by }}" data-deliverables="{{$project->deliverables}}" data-attachment="{{$project->attachment}}">
+                                        <td>{{ $project->date_created }}</td>
+                                        <td>{{ $project->proj_name }}</td>
+                                        <td>{{ $project->business_unit }}</td>
+                                        <td>{{ $project->product_line }}</td>
+                                        <td>{{ $project->service_category }}</td>
+                                        <td>{{ $project->original_receipt }}</td>
+                                        <td>{{ $project->inv }}</td>
+                                        <td>{{ $project->mbs }}</td>
+                                        <td>{{ $project->proj_startDate }}</td>
+                                        <td>{{ $project->proj_endDate }}</td>
+                                        <td>{{ $project->reseller }}</td>
+                                        <td>{{ $project->endUser }}</td>
+                                        <td>{{ $project->PM }}</td>
+                                        <td>{{ $project->ProjectMember }}</td>
+                                        <td>
+                                            @switch($project->status)
+                                                @case(1)
+                                                    Draft
+                                                @break
+        
+                                                @case(2)
+                                                    For Approval
+                                                @break
+        
+                                                @case(3)
+                                                    Approved
+                                                @break
+        
+                                                @case(4)
+                                                    Disapproved
+                                                @break
+        
+                                                @default
+                                                    Unknown Status
+                                            @endswitch
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            @endif
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
+
 
     </div>
 

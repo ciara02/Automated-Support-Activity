@@ -60,65 +60,67 @@
             {{-- <a class="btn btn-success btn-print"  href="{{ route('tab-certifications.print') }}" role="button" target="_blank">Print</a> --}}
             {{-- <a class="btn btn-success btn-print" href="#" role="button" target="_blank">Print</a> --}}
         </div>
-        <div class="p-5">
-        <table id="certificationTable" class="row-border stripe custom-table">
-            <thead>
-                <tr>
-                    <th>Release Status</th>
-                    <th>Incentive Status</th>
-                    <th>Date</th>
-                    <th>Engineer</th>
-                    <th>Type</th>
-                    <th>Exam Type</th>
-                    <th>Incentive Details</th>
-                    <th>Amount</th>
-                    <th>Product Line</th>
-                    <th>Title</th>
-                    <th>Exam Code</th>
-                    <th>Score</th>
-                    <th>Takes</th>
-                    <th style="display:none"></th>
-
-                </tr>
-            </thead>
-
-            <tbody>
-                @if (isset($incentives))
-                    @foreach ($incentives as $incentive)
-                        <tr class="clickable-row" data-toggle="modal"
-                            data-refNo="{{ $incentive->ar_refNo . '|' . $incentive->ProductCode . '|' . $incentive->program_name . '|' . $incentive->report_name . '|' . $incentive->status_name . '|' . $incentive->ar_activity . '|' . $incentive->ar_activityDate . '|' . $incentive->ar_venue . '|' . $incentive->ar_sendCopyTo}}  "
-                             data-attachments="{{ $incentive->att_name }}" data-ar-take-status="{{ $incentive->ar_takeStatus }}">                
-                            <td class="release-status">Unreleased</td>
-                            <td class="incentive-status">{{ $incentive->incStatus_name ?? 'Undefined' }}</td>
-                            <td class="date">{{ $incentive->ar_activityDate }}</td>
-                            <td class="engr">{{ $incentive->engr_name }}</td>
-                            <td class="type">{{ $incentive->type_name }}</td>
-                            <td class="exam_type">{{ $incentive->exam_name }}</td>
-                            <td class="incentive-details" style=" white-space: normal;">{{ $incentive->incDetails_name }}</td>
-                            <td class="amt">
-                                {{ empty($incentive->ar_incAmount) ? 0 : $incentive->ar_incAmount }}
-
-                            </td>
-                            <td class="prod_Line">
-                                {{ $incentive->ProductLine }}</td>
-                            <td class="inc_title" style="width: 30%; white-space: normal;">
-                                {{ $incentive->ar_title }}
-                            </td>
-                            <td class="exam_code" style=" white-space: normal;">{{ $incentive->ar_examName }}</td>
-                            <td class="score">{{ $incentive->ar_score }}</td>
-                            <td class="takes" id="takeStatus">
-                                {{ $incentive->ar_takeStatus }}
-                                {{ $incentive->ar_takeStatus == 1 ? 'take' : 'takes' }}
-
-                            </td>
-                            <td class="ar_id" style="display:none">
-                                {{ $incentive->ar_id }}
-                            </td>
+        <div class="datatable_custom_style">
+            <div class="datatable_custom_borderbox">
+                <table id="certificationTable" class="row-border custom-table">
+                    <thead>
+                        <tr>
+                            <th>Release Status</th>
+                            <th>Incentive Status</th>
+                            <th>Date</th>
+                            <th>Engineer</th>
+                            <th>Type</th>
+                            <th>Exam Type</th>
+                            <th>Incentive Details</th>
+                            <th>Amount</th>
+                            <th>Product Line</th>
+                            <th>Title</th>
+                            <th>Exam Code</th>
+                            <th>Score</th>
+                            <th>Takes</th>
+                            <th style="display:none"></th>
+        
                         </tr>
-                    @endforeach
-                @endif
-            </tbody>
-        </table>
+                    </thead>
+        
+                    <tbody>
+                        @if (isset($incentives))
+                            @foreach ($incentives as $incentive)
+                                <tr class="clickable-row" data-toggle="modal"
+                                    data-refNo="{{ $incentive->ar_refNo . '|' . $incentive->ProductCode . '|' . $incentive->program_name . '|' . $incentive->report_name . '|' . $incentive->status_name . '|' . $incentive->ar_activity . '|' . $incentive->ar_activityDate . '|' . $incentive->ar_venue . '|' . $incentive->ar_sendCopyTo}}  "
+                                     data-attachments="{{ $incentive->att_name }}" data-ar-take-status="{{ $incentive->ar_takeStatus }}">                
+                                    <td class="release-status">Unreleased</td>
+                                    <td class="incentive-status">{{ $incentive->incStatus_name ?? 'Undefined' }}</td>
+                                    <td class="date">{{ $incentive->ar_activityDate }}</td>
+                                    <td class="engr">{{ $incentive->engr_name }}</td>
+                                    <td class="type">{{ $incentive->type_name }}</td>
+                                    <td class="exam_type">{{ $incentive->exam_name }}</td>
+                                    <td class="incentive-details" style=" white-space: normal;">{{ $incentive->incDetails_name }}</td>
+                                    <td class="amt">
+                                        {{ empty($incentive->ar_incAmount) ? 0 : $incentive->ar_incAmount }}
+        
+                                    </td>
+                                    <td class="prod_Line">
+                                        {{ $incentive->ProductLine }}</td>
+                                    <td class="inc_title" style="width: 30%; white-space: normal;">
+                                        {{ $incentive->ar_title }}
+                                    </td>
+                                    <td class="exam_code" style=" white-space: normal;">{{ $incentive->ar_examName }}</td>
+                                    <td class="score">{{ $incentive->ar_score }}</td>
+                                    <td class="takes" id="takeStatus">
+                                        {{ $incentive->ar_takeStatus }}
+                                        {{ $incentive->ar_takeStatus == 1 ? 'take' : 'takes' }}
+        
+                                    </td>
+                                    <td class="ar_id" style="display:none">
+                                        {{ $incentive->ar_id }}
+                                    </td>
+                                </tr>
+                            @endforeach
+                        @endif
+                    </tbody>
+                </table>
+            </div>
 
     </div>
     @if ($errors->any())
