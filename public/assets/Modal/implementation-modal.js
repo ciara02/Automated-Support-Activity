@@ -878,9 +878,37 @@ $(document).ready(function () {
     });
 
     // Remove participant and position field
-    $("#divApprovers").on("click", ".remove-field", function () {
-        $(this).closest('.cloned-fields').remove();
-    });
+    // $("#divApprovers").on("click", ".remove-field", function () {
+    //     $(this).closest('.cloned-fields').remove();
+    // });
+
+        // Delegate event listener for delete buttons
+        $('#divApprovers').on('click', '.remove-field', function () {
+            const $approverRow = $(this).closest('.cloned-fields');
+    
+            // Show confirmation prompt
+            Swal.fire({
+                title: 'Delete',
+                text: 'Are you sure you want to remove this approver?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, remove it!',
+                cancelButtonText: 'No, keep it'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // If user confirms, remove the approver row
+                    $approverRow.remove();
+    
+                    // Optional: show success message
+                    Swal.fire(
+                        'Deleted!',
+                        'The approver has been removed.',
+                        'success'
+                    );
+                }
+            });
+        });
+    
 
     // Initially hide the "Remove" button in the template
     $(".cloned-fields:first .remove-field").hide();
