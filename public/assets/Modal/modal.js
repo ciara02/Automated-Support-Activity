@@ -1859,11 +1859,6 @@ $(document).ready(function () {
         container.append(generateApproverRow(index, {}));
     });
 
-    // // Delegate event listener for delete buttons
-    // $('#approvers-container1').on('click', '.act_delete-approver', function () {
-    //     $(this).closest('.approver-row').remove();
-    // });
-
     // Delegate event listener for delete buttons
     $('#approvers-container1').on('click', '.act_delete-approver', function () {
         const $approverRow = $(this).closest('.approver-row');
