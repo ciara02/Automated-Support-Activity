@@ -130,22 +130,13 @@ $(document).ready(function () {
 
     // Activity Details send copy to managers/supervisors
     $(document).ready(function() {
-      // Static data
-      // var staticData = [
-      //     "Edward Raymond Recinto",
-      //     "Gary Del Castillo",
-      //     "Justin Rivera",
-      //     "Louie Ladio",
-      //     "Maybel Estipular",
-      // //     "Sonnie Calimutan"
-      // ];
       // Initialize Select2 with static data
       $('#send_copy_to').select2({
         width: '100%',
         multiple: true,
         tags: true,
         ajax: {
-            url: '/ldap',
+            url: '/ldapsupervisor',
             dataType: 'json',
             delay: 50,
             data: function (params) {

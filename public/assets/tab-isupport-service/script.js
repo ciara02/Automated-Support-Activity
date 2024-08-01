@@ -168,7 +168,7 @@ $(document).ready(function () {
             multiple: false,
             tags: true,
             ajax: {
-                url: '/ldap',
+                url: '/ldapsupervisor',
                 dataType: 'json',
                 delay: 50,
                 data: function (params) {

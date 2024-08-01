@@ -1152,6 +1152,7 @@ $(document).ready(function () {
                             }}
                         
                         ];
+                        
                     }
 
                     if (projectCategory === "DigiKnow Per Product Line") {
