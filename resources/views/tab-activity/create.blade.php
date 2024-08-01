@@ -18,7 +18,7 @@
             <div class="col-6 col-md-4 mb-3 mt-3">
                 <div class="dropdown">
                     <label for="reportDropdown">Report:</label>
-                    <select class="form-control act_dropdrown" id="reportDropdown" data-bs-toggle="dropdown"
+                    <select class="form-control act_dropdrown" id="reportDropdown"
                         aria-haspopup="true" aria-expanded="false" name="report_Dropdown_Input" >
                         <option class="" value="" selected>--Select Report--</option>
                         <option value="1" class="SupportRequest">Support Request</option>
@@ -36,7 +36,7 @@
             <div class="col-6 col-md-4 mb-3 mt-3">
                 <div class="dropdown proj_type_dropdown" id="new_Activity_ProjTypeDropdown"> 
                     <label for="projectTypeDropdown">Project Type:</label>
-                    <select class="form-control" id="projtype_button" data-bs-toggle="dropdown" 
+                    <select class="form-control" id="projtype_button"
                         aria-haspopup="true" aria-expanded="false" name="projectType_Dropdown_Input">
                         <option value="" selected>--Select Project Type--</option>
                         <option value="1" class="Implementation">Implementation</option>
@@ -51,7 +51,7 @@
             <div class="col-6 col-md-4 mb-3">
                 <div class="dropdown">
                     <label for="statusDropdown">Status:</label>
-                    <select class="form-control act_dropdrown" id="statusDropdown" data-bs-toggle="dropdown"
+                    <select class="form-control act_dropdrown" id="statusDropdown"
                         aria-haspopup="true" aria-expanded="false" name="status_Dropdown_Input" >
                         <option value="" disabled selected>--Select Status--</option>
                         <option value="1" class="pending">Pending</option>
@@ -66,7 +66,7 @@
             <div class="col-6 col-md-4 mb-3">
                 <div class="dropdown" id="new_Activity_ProjNameDropdown">
                     <label for="projectNameDropdown">Project Name:</label>
-                    <select class="form-control custom-drop-down" id="myDropdown" disabled data-bs-toggle="dropdown" name="projNameDropdown"
+                    <select class="form-control custom-drop-down" id="myDropdown" disabled name="projNameDropdown"
                         aria-haspopup="true" aria-expanded="false">
                         <option value="" disabled selected>--Select Project Name--</option>
 
@@ -267,26 +267,33 @@
                     </div>
                     <div class="row mt-2" id="time_form" >
                         <div class="col-md-4 align-items-center gap-2  mt-2">
-                            <label for="time_expected" class="form-label">Time Expected From Client:</label>
-                            <select class="form-select get_time" id="time_expected" aria-describedby="time_expected" name="time_expected_Input">
+                            <div>
+                                <label for="time_expected" class="form-label">Time Expected From Client:</label>
+                                <select class="form-select get_time" id="time_expected" aria-describedby="time_expected" name="time_expected_Input">
+                                    <option value=""  selected>--Select Time--</option>
+                                </select>
+                            </div>
+                            <div id="time_expectedError" class="text-danger"></div>
+                        </div>
+                        
+                        <div class="col-md-4 align-items-center gap-2  mt-2">
+                            <div>
+                                <label for="time_reported" class="form-label">Time Reported to Client:</label>
+                                <select class="form-select get_time" id="time_reported" aria-describedby="time_reported" name="time_reported_Input" >
                                 <option value=""  selected>--Select Time--</option>
-                            </select>
+                                </select>
+                            </div>
+                            <div id="time_reportedError" class="text-danger"></div>
                         </div>
 
-
                         <div class="col-md-4 align-items-center gap-2  mt-2">
-                            <label for="time_reported" class="form-label">Time Reported to Client:</label>
-                            <select class="form-select get_time" id="time_reported" aria-describedby="time_reported" name="time_reported_Input" >
-                            <option value=""  selected>--Select Time--</option>
-                            </select>
-                        </div>
-
-
-                        <div class="col-md-4 align-items-center gap-2  mt-2">
-                            <label for="time_exited" class="form-label">Time Exited From Client:</label>
-                            <select class="form-select get_time" id="time_exited" aria-describedby="time_exited" name="time_exited_Input">
-                                <option value=""  selected>--Select Time--</option>
-                            </select>
+                            <div>
+                                <label for="time_exited" class="form-label">Time Exited From Client:</label>
+                                <select class="form-select get_time" id="time_exited" aria-describedby="time_exited" name="time_exited_Input">
+                                    <option value=""  selected>--Select Time--</option>
+                                </select>
+                            </div>  
+                            <div id="time_exitedError" class="text-danger"></div>    
                         </div>
 
 
@@ -413,7 +420,8 @@
                                   <div class="form-check form-check-inline">
                                     <input class="form-check-input chkAttendess" type="checkbox" name="MSIInput" id="MSICheckbox" value="1">
                                     <label class="form-check-label" for="MSICheckbox">MSI</label>
-                                  </div>
+                                </div>      
+                                <div id="attendeesError" class="text-danger"></div>                          
                             </div>  
                         </div>
                     </div>
@@ -450,7 +458,7 @@
                         <div class="col d-flex align-items-center gap-4 mb-4">
                             <label for="takeStatusDropdown" class="col-md-4">Take Status:</label>
                             <select class="form-select" id="takeStatusDropdown"
-                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                aria-haspopup="true" aria-expanded="false"
                                 style="width: 300px;" name="takeStatusDropdown"
                                 data-ar-take-status="">
                                 <option value="" selected>Select Option </option>
@@ -465,7 +473,7 @@
                     <div class="col-md-3 align-items-center gap-2 mb-4">
                         <div class="col d-flex align-items-center gap-2 mb-4">
                             <label for="scoreDropdown" class="me-2">Score:</label>
-                            <select class="form-select " id="scoreDropdown" data-bs-toggle="dropdown"
+                            <select class="form-select " id="scoreDropdown"
                             aria-haspopup="true" aria-expanded="false"
                                 style="width: 300px;" name="score_type">
                                 <option value="" selected >Select Option </option>
@@ -478,7 +486,7 @@
                     <div class="col-md-5 d-flex align-items-center gap-3 mb-4">
                         <label for="examTypeDropdown" class="col-md-3">Exam Type:</label>
                         <select class="form-select " id="examTypeDropdown"
-                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                            aria-haspopup="true" aria-expanded="false"
                             style="width: 300px;" name="examTypeDropdown">
                             <option value="" selected >Select Option </option>
                             <option value="1">Prometric Technical Exam</option>
@@ -492,7 +500,7 @@
                         <label for="incentiveStatusDropdown" class="col-md-5">Incentive
                             Status:</label>
                         <select class="form-select " id="incentiveStatusDropdown"
-                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                            aria-haspopup="true" aria-expanded="false"
                             style="width: 300px;" name="incentiveStatusDropdown">
                             <option value="" selected>Select Option </option>
                             <option value="1">For HR Request</option>
@@ -506,7 +514,7 @@
                         <label for="incentiveDetailsDropdown" class="col-md-3  ">Incentive
                             Details:</label>
                         <select class="form-select" id="incentiveDetailsDropdown"
-                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                            aria-haspopup="true" aria-expanded="false"
                              name="incentiveDetailsDropdown">
                             <option value="" > </option>
                             <option value="1">Preferred - Complex (1 exam track) => P5000
@@ -657,6 +665,7 @@
                                         <input class="form-check-input recipientsChk" type="checkbox" name="EUsInputDigiknow" id="euDigiCheckbox" value="1">
                                         <label class="form-check-label" for="euCheckbox">EUs</label>
                                       </div>
+                                <div id="recipientsError" class="text-danger"></div>
                                 </div>  
                             </div>
                         </div>

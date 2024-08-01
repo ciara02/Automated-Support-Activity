@@ -1237,27 +1237,46 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('quick_addActivity1').style.display = '';
             document.getElementById('Act_summary_report').style.display = '';
             attachmentSection.style.display = '';
-
             $('#editbutton, #cloneButton').click(function () {
                 //Enable the report name and report status dropdown
-                      $('#time_expected1').prop('disabled', true);
-                      $('#time_reported1').prop('disabled', true);
-                      $('#time_exited1').prop('disabled', true);
+                    //   $('#time_expected1').prop('disabled', true);
+                    //   $('#time_reported1').prop('disabled', true);
+                    //   $('#time_exited1').prop('disabled', true);
+                      $('#time_Expected_modal').hide();
+                      $('#time_Reported_modal').hide();
+                      $('#time_Exited_modal').hide();
                });
-               $('#time_expected1').prop('disabled', true);
-               $('#time_reported1').prop('disabled', true);
-               $('#time_exited1').prop('disabled', true);
+               $('#time_Expected_modal').hide();
+               $('#time_Reported_modal').hide();
+               $('#time_Exited_modal').hide();
         }
         else{
             $('#editbutton, #cloneButton').click(function () {
                 //Enable the report name and report status dropdown
-                      $('#time_expected1').prop('disabled', false);
-                      $('#time_reported1').prop('disabled', false);
-                      $('#time_exited1').prop('disabled', false);
+                    //   $('#time_expected1').prop('disabled', false);
+                    //   $('#time_reported1').prop('disabled', false);
+                    //   $('#time_exited1').prop('disabled', false);
+                    $('#time_Expected_modal').show();
+                    $('#time_Reported_modal').show();
+                    $('#time_Exited_modal').show();
                });
-               $('#time_expected1').prop('disabled', false);
-               $('#time_reported1').prop('disabled', false);
-               $('#time_exited1').prop('disabled', false);
+               $('#time_Expected_modal').show();
+               $('#time_Reported_modal').show();
+               $('#time_Exited_modal').show();
+        }
+        if ((category === 'Skills Development') && (status === 'Pending' || status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
+            document.getElementById('quick_addActivity1').style.display = '';
+            document.getElementById('Act_summary_report').style.display = '';
+            attachmentSection.style.display = '';
+            $('#editbutton, #cloneButton').click(function () {
+                      $('#modal_venueHidden').hide();
+               });
+               $('#modal_venueHidden').hide();
+        } else{
+            $('#editbutton, #cloneButton').click(function () {
+                    $('#modal_venueHidden').show();
+               });
+               $('#modal_venueHidden').show();
         }
     }
     // Function to handle change event on dropdowns
