@@ -88,6 +88,7 @@ $(document).ready(function () {
 
     $('#projtype_button1').change(function () {
         var projectType = $(this).val();
+        console.log("Project Type: ", projectType);
         var projecttypenumber = 0;
 
         if (projectType === "Implementation") {
