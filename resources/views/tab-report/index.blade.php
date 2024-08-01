@@ -23,21 +23,21 @@
 
 
 
-            <div class="col-2 d-flex p-2 align-items-center">
-                <label class="pe-2"><b>From</b></label>
+            <div class="col-2 p-2 align-items-center">
+                <label class="pe-2"><b>From:</b></label>
                 <input type="date" class="form-control startDate" name="StartDate" id="startDate"  required/>                
             </div>
     
-            <div class="col-2 d-flex p-2 align-items-center">
-                <label class="pe-2"><b>To</b></label>
+            <div class="col-2 p-2 align-items-center">
+                <label class="pe-2"><b>To:</b></label>
                 <input type="date" class="form-control endDate" name="EndDate" id="endDate"  required/>                
             </div>
     
-            <div class="col-2 d-flex p-2 align-items-center" id="projectcatDropdownContainer">
-                <select class="form-control projcategory" id="projectcategorydropdown" data-bs-toggle="dropdown"
-                    aria-haspopup="true" aria-expanded="false" required>
-                    <option value="">--Select Project Category--</option>
-                    <option value="DigiKnow">DigiKnow</option>\
+            <div class="col-2 p-2 align-items-center" id="projectcatDropdownContainer">
+                <label class="pe-2"><b>Project Category:</b></label>
+                <select class="form-control form-select projcategory" id="projectcategorydropdown" required>
+                    <option value="" disabled >--Select Option--</option>
+                    <option value="DigiKnow">DigiKnow</option>
                     <option value="DigiKnow Per Engineer">DigiKnow Per Engineer</option>
                     <option value="DigiKnow Per Product Line">DigiKnow Per Product Line</option>
                     {{-- <option value="Maintain Projects">Maintain Projects</option> --}}
@@ -49,12 +49,14 @@
                     <option value="Compiled Reports">Compiled Reports</option>
                 </select>
             </div>
+            
 
-            <div class="col-2 d-flex p-2 align-items-center engineerDropdown" id="engineerDropdownContainer">
+            <div class="col-2 p-2 align-items-center engineerDropdown" id="engineerDropdownContainer">
+                <label class="pe-2"><b>Engineer(s):</b></label>
                 <select class="form-control" id="engineername" name="engineers[]"></select>
             </div>            
     
-            <div class="col-1 p-2" id="filterContainer">
+            <div class="col-1 p-2 mt-3" id="filterContainer">
                 <div class="input-with-icon">
                     <input type="submit" value="Filter" name="search" id="filterButton"  class="btn btn-outline-primary" />
                      <i class="bi bi-funnel-fill"></i>

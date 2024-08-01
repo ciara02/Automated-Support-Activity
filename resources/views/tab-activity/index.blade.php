@@ -58,24 +58,25 @@
 
 
 
-        <div class="col-2 d-flex p-2 align-items-center">
-            <label class="pe-2"><b>From</b></label>
+        <div class="col-2 p-2 align-items-center">
+            <label class="pe-2"><b>From:</b></label>
 
                 <input type="date" class="form-control startDate" name="StartDate" id="startDate" placeholder="mm/dd/yyyy"/>
         </div>
             
-        <div class="col-2 d-flex p-2 align-items-center">
-            <label class="pe-2"><b>To</b></label>
+        <div class="col-2 p-2 align-items-center">
+            <label class="pe-2"><b>To:</b></label>
 
                 <input type="date" class="form-control endDate" name="EndDate" id="endDate" placeholder="mm/dd/yyyy"/>
 
         </div>
 
-        <div class="col-2 d-flex p-2 align-items-center">
+        <div class="col-2 p-2 align-items-center">
+            <label class="pe-2"><b>Engineer(s):</b></label>
             <select class="form-control" id="engineername" name="engineers[]"></select>
         </div>
 
-        <div class="col-1 p-2" id="filterContainer">
+        <div class="col-1 p-2 mt-3" id="filterContainer">
             <div class="input-with-icon">
                 <input type="submit" value="Filter" name="search" class="btn btn-outline-primary" />
                 <i class="bi bi-funnel-fill"></i>

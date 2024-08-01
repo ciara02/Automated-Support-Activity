@@ -138,7 +138,7 @@
 
                                 <div class="col-md-4 align-items-center gap-2">
                                     <label for="Date_Filed" class="form-label">Date Filed:</label>
-                                    <input type="text" class="form-control" id="Date_Filed" value="" required>
+                                    <input type="date" class="form-control" id="Date_Filed" value="" required readonly>
                                 </div>
 
                                 <div class="col-md-4 align-items-center gap-2 mt-2">
@@ -155,7 +155,7 @@
 
                                 <div class="col-md-4 align-items-center gap-2 mt-2">
                                     <label for="Date_Needed" class="form-label">Date Needed:</label>
-                                    <input type="text" class="form-control" id="Date_Needed" placeholder="mm/dd/yyyy"
+                                    <input type="date" class="form-control" id="Date_Needed" placeholder="mm/dd/yyyy"
                                         value="" required>
                                 </div>
 
