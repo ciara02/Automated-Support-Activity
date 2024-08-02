@@ -21,6 +21,7 @@ use App\Models\LDAPEngineer;
 use App\Models\tbl_copyTo;
 use App\Models\tbl_digiKnow_flyer;
 use App\Services\ProductLineQuery;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 
@@ -85,7 +86,7 @@ class EditandCloneController extends Controller
 
         $ActionPlanandRecommendation = $request->input('ActionPlanRecommendation');
 
-        
+
         $Stra_TopicName = $request->input('Stra_TopicName');
         $Stra_DateStart = $request->input('Stra_DateStart');
         $Stra_DateEnd = $request->input('Stra_DateEnd');
@@ -239,60 +240,60 @@ class EditandCloneController extends Controller
             $activityReport->ar_activityDone = $ActivityDone;
             $activityReport->ar_agreements = $Agreements_modal;
 
-             ////////////////////StraCert //////////////////////////////////
-             $activityReport->ar_topic = $Stra_TopicName;
-             $activityReport->ar_dateStart = $Stra_DateStart;
-             $activityReport->ar_dateEnd = $Stra_DateEnd;
- 
-             ///////////////////POC/////////////////////////////////////////
-             $activityReport->ar_POCproductModel = $POC_ProdModel;
-             $activityReport->ar_POCassetOrCode = $POC_AssetCode;
-             $activityReport->ar_POCdateStart = $POC_DateStart;
-             $activityReport->ar_POCdateEnd = $POC_DateEnd;
- 
-             ///////////////////Tech Certificate/////////////////////////////////////////
-             $activityReport->ar_title = $Tech_Title;
-             $activityReport->ar_examName = $Tech_examCode;
-             $activityReport->ar_takeStatus = $Tech_status;
-             $activityReport->ar_score = $Tech_ScoreDropdown;
-             $activityReport->ar_examType = $Tech_examType;
-             $activityReport->ar_incStatus = $Tech_incStatus;
-             $activityReport->ar_incDetails = $Tect_incDetails;
-             $activityReport->ar_incAmount = $Tech_examAmount;
- 
-             ////////////////////TechLearned///////////////////////////////////////
-             $activityReport->ar_prodLearned = $Tech_ProdLearned;
- 
-             /////////////////////Skills Dev/////////////////////////////////////
-             $activityReport->ar_trainingName = $Skills_trainingName;
-             $activityReport->ar_speakers = $Skills_speaker;
-             $activityReport->ar_location = $Skills_location;
-             $activityReport->ar_attendeesBPs = $Skill_bpcheckBox;
-             $activityReport->ar_attendeesEUs = $Skills_eucheckbox;
-             $activityReport->ar_attendeesMSI = $Skill_msicheckbox;
- 
-             /////////////////////DigiKnow/////////////////////////////////////
-             $activityReport->ar_recipientBPs = $Bp_digiCheckbox;
-             $activityReport->ar_recipientEUs = $Eu_digiCheckbox;
- 
-             /////////////////////Internal Proj/////////////////////////////////////
-             $activityReport->ar_projName = $Internal_Msi;
-             $activityReport->ar_compPercent = $Internal_Percent;
-             $activityReport->ar_perfectAtt = $Internal_Attendance;
- 
-              /////////////////////Memo/////////////////////////////////////
-              $activityReport->ar_memoIssued = $Memo_Issued;
-              $activityReport->ar_memoDetails = $Memo_Details;
- 
-             /////////////////////Engr Feedback/////////////////////////////////////
-              $activityReport->ar_feedbackEngr = $Engr_feedback;
-              $activityReport->ar_rating = $Engr_rating;
- 
-             /////////////////////T2R/////////////////////////////////////
-              $activityReport->ar_topic = $T2R_topic;
-              $activityReport->ar_dateStart = $T2R_datestart;
-              $activityReport->ar_dateEnd = $T2R_dateEnd;
- 
+            ////////////////////StraCert //////////////////////////////////
+            $activityReport->ar_topic = $Stra_TopicName;
+            $activityReport->ar_dateStart = $Stra_DateStart;
+            $activityReport->ar_dateEnd = $Stra_DateEnd;
+
+            ///////////////////POC/////////////////////////////////////////
+            $activityReport->ar_POCproductModel = $POC_ProdModel;
+            $activityReport->ar_POCassetOrCode = $POC_AssetCode;
+            $activityReport->ar_POCdateStart = $POC_DateStart;
+            $activityReport->ar_POCdateEnd = $POC_DateEnd;
+
+            ///////////////////Tech Certificate/////////////////////////////////////////
+            $activityReport->ar_title = $Tech_Title;
+            $activityReport->ar_examName = $Tech_examCode;
+            $activityReport->ar_takeStatus = $Tech_status;
+            $activityReport->ar_score = $Tech_ScoreDropdown;
+            $activityReport->ar_examType = $Tech_examType;
+            $activityReport->ar_incStatus = $Tech_incStatus;
+            $activityReport->ar_incDetails = $Tect_incDetails;
+            $activityReport->ar_incAmount = $Tech_examAmount;
+
+            ////////////////////TechLearned///////////////////////////////////////
+            $activityReport->ar_prodLearned = $Tech_ProdLearned;
+
+            /////////////////////Skills Dev/////////////////////////////////////
+            $activityReport->ar_trainingName = $Skills_trainingName;
+            $activityReport->ar_speakers = $Skills_speaker;
+            $activityReport->ar_location = $Skills_location;
+            $activityReport->ar_attendeesBPs = $Skill_bpcheckBox;
+            $activityReport->ar_attendeesEUs = $Skills_eucheckbox;
+            $activityReport->ar_attendeesMSI = $Skill_msicheckbox;
+
+            /////////////////////DigiKnow/////////////////////////////////////
+            $activityReport->ar_recipientBPs = $Bp_digiCheckbox;
+            $activityReport->ar_recipientEUs = $Eu_digiCheckbox;
+
+            /////////////////////Internal Proj/////////////////////////////////////
+            $activityReport->ar_projName = $Internal_Msi;
+            $activityReport->ar_compPercent = $Internal_Percent;
+            $activityReport->ar_perfectAtt = $Internal_Attendance;
+
+            /////////////////////Memo/////////////////////////////////////
+            $activityReport->ar_memoIssued = $Memo_Issued;
+            $activityReport->ar_memoDetails = $Memo_Details;
+
+            /////////////////////Engr Feedback/////////////////////////////////////
+            $activityReport->ar_feedbackEngr = $Engr_feedback;
+            $activityReport->ar_rating = $Engr_rating;
+
+            /////////////////////T2R/////////////////////////////////////
+            $activityReport->ar_topic = $T2R_topic;
+            $activityReport->ar_dateStart = $T2R_datestart;
+            $activityReport->ar_dateEnd = $T2R_dateEnd;
+
 
             /////////////////// Time Expected, Reported, Exited //////////////////
 
@@ -428,8 +429,43 @@ class EditandCloneController extends Controller
             }
 
 
+            // /////////////////// Engineer  //////////////////
+            // $ldapEngineers = LDAPEngineer::fetchFromLDAP();
+
+            // // Iterate over the array of engineer names
+            // if (is_array($engineer_nameClone)) {
+            //     foreach ($engineer_nameClone as $engineerNameModal) {
+            //         // Find the engineer in LDAP data
+            //         $ldapEngineer = null;
+            //         foreach ($ldapEngineers as $ldap) {
+            //             if ($ldap->fullName === trim($engineerNameModal)) {
+            //                 $ldapEngineer = $ldap;
+            //                 break;
+            //             }
+            //         }
+            //         if ($ldapEngineer) {
+            //             $engineer = new tbl_engineers();
+            //             $engineer->engr_name = $ldapEngineer->fullName;
+            //             $engineer->engr_email = $ldapEngineer->email;
+            //             $engineer->engr_ar_id = $activityReport->ar_id;
+            //             $engineer->save();
+            //         } else {
+            //             Log::error("Error occurred while finding Engineer Email ");
+            //         }
+            //     }
+            // } else {
+            //     // Log an error if $ldapEngineers1 is not an array
+            //     Log::error("LDAPEngineer::fetchFromLDAP() did not return an array.");
+            // }
+
             /////////////////// Engineer  //////////////////
             $ldapEngineers = LDAPEngineer::fetchFromLDAP();
+
+            // Check if engineer_nameClone is empty and set it to the current user's name if it is
+            if (empty($engineer_nameClone)) {
+                $engineer_nameClone = [Auth::user()->name];
+            }
+
             // Iterate over the array of engineer names
             if (is_array($engineer_nameClone)) {
                 foreach ($engineer_nameClone as $engineerNameModal) {
@@ -441,20 +477,28 @@ class EditandCloneController extends Controller
                             break;
                         }
                     }
-                    if ($ldapEngineer) {
-                        $engineer = new tbl_engineers();
-                        $engineer->engr_name = $ldapEngineer->fullName;
-                        $engineer->engr_email = $ldapEngineer->email;
-                        $engineer->engr_ar_id = $activityReport->ar_id;
-                        $engineer->save();
-                    } else {
-                        Log::error("Error occurred while finding Engineer Email ");
+
+                    // If the engineer is not found in LDAP, use the authenticated user
+                    if (!$ldapEngineer) {
+                        $ldapEngineer = [
+                            'fullName' => Auth::user()->name,
+                            'email' => Auth::user()->email ?? null // Use null if email is not available
+                        ];
                     }
+
+                    // Save the engineer details
+                    $engineer = new tbl_engineers();
+                    $engineer->engr_name = $ldapEngineer['fullName'];
+                    $engineer->engr_email = $ldapEngineer['email'];
+                    $engineer->engr_ar_id = $activityReport->ar_id;
+                    $engineer->save();
                 }
             } else {
-                // Log an error if $ldapEngineers1 is not an array
-                Log::error("LDAPEngineer::fetchFromLDAP() did not return an array.");
+                // Log an error if $engineer_nameClone is not an array
+                Log::error("Engineer names data is not an array.");
             }
+
+
 
 
             /////////////////// Copy To Engineers //////////////////
@@ -552,7 +596,7 @@ class EditandCloneController extends Controller
 
             // Specify the destination path
             $destinationPath = public_path('uploads');
-         
+
             $digiknow_file->move($destinationPath, $digiKnow_filename);
 
             $digiKnow_imageModel = new tbl_digiKnow_flyer();
@@ -762,7 +806,7 @@ class EditandCloneController extends Controller
             } elseif ($activity_detailsClone !== $activityReport->ar_activity) {
                 $activityReport->ar_activity = $activity_detailsClone;
             }
-            
+
             $activityReport->ar_requester = $act_details_requesterClone;
             $activityReport->ar_date_filed = $DatefiledClone;
 
@@ -829,18 +873,18 @@ class EditandCloneController extends Controller
             $activityReport->ar_compPercent = $Internal_Percent;
             $activityReport->ar_perfectAtt = $Internal_Attendance;
 
-             /////////////////////Memo/////////////////////////////////////
-             $activityReport->ar_memoIssued = $Memo_Issued;
-             $activityReport->ar_memoDetails = $Memo_Details;
+            /////////////////////Memo/////////////////////////////////////
+            $activityReport->ar_memoIssued = $Memo_Issued;
+            $activityReport->ar_memoDetails = $Memo_Details;
 
             /////////////////////Engr Feedback/////////////////////////////////////
-             $activityReport->ar_feedbackEngr = $Engr_feedback;
-             $activityReport->ar_rating = $Engr_rating;
+            $activityReport->ar_feedbackEngr = $Engr_feedback;
+            $activityReport->ar_rating = $Engr_rating;
 
             /////////////////////T2R/////////////////////////////////////
-             $activityReport->ar_topic = $T2R_topic;
-             $activityReport->ar_dateStart = $T2R_datestart;
-             $activityReport->ar_dateEnd = $T2R_dateEnd;
+            $activityReport->ar_topic = $T2R_topic;
+            $activityReport->ar_dateStart = $T2R_datestart;
+            $activityReport->ar_dateEnd = $T2R_dateEnd;
 
             /////////////////// Time Expected, Reported, Exited //////////////////
             $keyId_reported = tbl_time_list::where('key_time', $Time_reportedClone)->value('key_id');
@@ -935,11 +979,37 @@ class EditandCloneController extends Controller
                 Log::error("Error occurred while processing Product Engineers.");
             }
 
+            // // Handle Engineers
+            // tbl_engineers::where('engr_ar_id', $activityReport->ar_id)->delete();
+            // $ldapEngineers = LDAPEngineer::fetchFromLDAP();
+            // if (is_array($engineer_nameClone)) {
+            //     foreach ($engineer_nameClone as $engineerNameModal) {
+            //         foreach ($ldapEngineers as $ldapEngineer) {
+            //             if ($ldapEngineer->fullName === trim($engineerNameModal)) {
+            //                 $engineer = new tbl_engineers();
+            //                 $engineer->engr_name = $ldapEngineer->fullName;
+            //                 $engineer->engr_email = $ldapEngineer->email;
+            //                 $engineer->engr_ar_id = $activityReport->ar_id;
+            //                 $engineer->save();
+            //             }
+            //         }
+            //     }
+            // } else {
+            //     Log::error("Error occurred while processing Engineers.");
+            // }
+
             // Handle Engineers
             tbl_engineers::where('engr_ar_id', $activityReport->ar_id)->delete();
             $ldapEngineers = LDAPEngineer::fetchFromLDAP();
+
+            // Check if engineer_nameClone is empty and set it to the current user's name if it is
+            if (empty($engineer_nameClone)) {
+                $engineer_nameClone = [Auth::user()->name];
+            }
+
             if (is_array($engineer_nameClone)) {
                 foreach ($engineer_nameClone as $engineerNameModal) {
+                    $foundInLDAP = false;
                     foreach ($ldapEngineers as $ldapEngineer) {
                         if ($ldapEngineer->fullName === trim($engineerNameModal)) {
                             $engineer = new tbl_engineers();
@@ -947,12 +1017,24 @@ class EditandCloneController extends Controller
                             $engineer->engr_email = $ldapEngineer->email;
                             $engineer->engr_ar_id = $activityReport->ar_id;
                             $engineer->save();
+                            $foundInLDAP = true;
+                            break;
                         }
+                    }
+
+                    // If not found in LDAP, use the authenticated user
+                    if (!$foundInLDAP) {
+                        $engineer = new tbl_engineers();
+                        $engineer->engr_name = Auth::user()->name;
+                        $engineer->engr_email = Auth::user()->email ?? null; // Use null if email is not available
+                        $engineer->engr_ar_id = $activityReport->ar_id;
+                        $engineer->save();
                     }
                 }
             } else {
                 Log::error("Error occurred while processing Engineers.");
             }
+
 
             // Handle Copy To Engineers
             tbl_copyTo::where('copy_ar_id', $activityReport->ar_id)->delete();
@@ -985,16 +1067,16 @@ class EditandCloneController extends Controller
 
     public function editImage(Request $request)
     {
-       
+
         $ar_id = $request->input('ar_id'); // Get the ar_id from the request
 
-         // If no ar_id provided, create a new one
+        // If no ar_id provided, create a new one
         if (!$ar_id) {
             $ar_id = uniqid();  // Or however you generate your unique ar_id
         }
 
         $destinationPath = public_path('uploads');
-    
+
         // Retrieve multiple files
         $file = $request->file('file_data');
 
@@ -1003,10 +1085,10 @@ class EditandCloneController extends Controller
             foreach ($file as $file_upload) {
                 // Generate unique filename for each file
                 $fileup_filename = uniqid() . '_' . $file_upload->getClientOriginalName();
-            
+
                 // Move the uploaded file to the destination path
                 $file_upload->move($destinationPath, $fileup_filename);
-            
+
                 // Create a new record for each file
                 $fileupload_Model = new tbl_attachments();
                 $fileupload_Model->att_ar_id = $ar_id;
@@ -1014,140 +1096,140 @@ class EditandCloneController extends Controller
                 $fileupload_Model->save();
             }
         }
-    
+
         // Handle updating existing records (if needed)
         // For simplicity, I'll skip this part assuming your logic for updating existing records is correct.
-    
+
         // Return success message
         return response()->json(['message' => 'Files updated successfully'], 200);
     }
 
     public function editDigiknowImage(Request $request)
-{
-    // Retrieve ar_id from the request or generate a new one
-    $ar_id = $request->input('ar_id');
+    {
+        // Retrieve ar_id from the request or generate a new one
+        $ar_id = $request->input('ar_id');
 
-    // If no ar_id provided, create a new one
-    if (!$ar_id) {
-        $ar_id = uniqid();  // Or however you generate your unique ar_id
-    }
-    
-    // Specify the destination path
-    $destinationPath = public_path('uploads');
-    
-    // Retrieve multiple files
-    $digiknow_files = $request->file('file_data');
-    
-    if ($digiknow_files) {
-        // Iterate through each uploaded file
-        foreach ($digiknow_files as $digiknow_file) {
-            // Generate unique filename for each file
-            $digiKnow_filename = uniqid() . '_' . $digiknow_file->getClientOriginalName();
-        
-            // Move the uploaded file to the destination path
-            $digiknow_file->move($destinationPath, $digiKnow_filename);
-        
-            // Create a new record for each file
-            $digiKnow_imageModel = new tbl_digiKnow_flyer();
-            $digiKnow_imageModel->ar_id = $ar_id;
-            $digiKnow_imageModel->attachment = $digiKnow_filename;
-            $digiKnow_imageModel->save();
+        // If no ar_id provided, create a new one
+        if (!$ar_id) {
+            $ar_id = uniqid();  // Or however you generate your unique ar_id
         }
-    }
-    
-    // Return success message with ar_id
-    return response()->json(['message' => 'Files saved successfully', 'ar_id' => $ar_id], 200);
-}
 
-    
-public function deleteImage(Request $request)
-{
-    $ar_id = $request->input('ar_id');
-    $files = $request->input('files'); 
-    $digiknow_files = $request->input('digiknow_files'); // Expecting an array of files
+        // Specify the destination path
+        $destinationPath = public_path('uploads');
 
-    Log::info("Delete request received", ['ar_id' => $ar_id, 'files' => $files, 'digiknow_files' => $digiknow_files]);
+        // Retrieve multiple files
+        $digiknow_files = $request->file('file_data');
 
-    if ($ar_id) {
-        if (is_array($files)) {
-            foreach ($files as $file) {
-                $filePath = public_path('uploads/' . $file);
-                if (file_exists($filePath)) {
-                    unlink($filePath);
-                }
+        if ($digiknow_files) {
+            // Iterate through each uploaded file
+            foreach ($digiknow_files as $digiknow_file) {
+                // Generate unique filename for each file
+                $digiKnow_filename = uniqid() . '_' . $digiknow_file->getClientOriginalName();
 
-                // Delete the records from the database
-                tbl_attachments::where('att_ar_id', $ar_id)
-                    ->where('att_name', $file)
-                    ->delete();
+                // Move the uploaded file to the destination path
+                $digiknow_file->move($destinationPath, $digiKnow_filename);
+
+                // Create a new record for each file
+                $digiKnow_imageModel = new tbl_digiKnow_flyer();
+                $digiKnow_imageModel->ar_id = $ar_id;
+                $digiKnow_imageModel->attachment = $digiKnow_filename;
+                $digiKnow_imageModel->save();
             }
         }
 
-        if (is_array($digiknow_files)) {
-            foreach ($digiknow_files as $file) {
-                $filePath = public_path('uploads/' . $file);
-                if (file_exists($filePath)) {
-                    unlink($filePath);
-                }
-
-                // Delete the records from the database
-                tbl_digiKnow_flyer::where('ar_id', $ar_id)
-                    ->where('attachment', $file)
-                    ->delete();
-            }
-        }
-
-        return response()->json(['message' => 'Files and records deleted successfully'], 200);
-    } else {
-        return response()->json(['message' => 'ar_id is required'], 400);
+        // Return success message with ar_id
+        return response()->json(['message' => 'Files saved successfully', 'ar_id' => $ar_id], 200);
     }
-}
 
 
-// public function deleteImage(Request $request)
-// {
-//     $ar_id = $request->input('ar_id');
-//     $file = $request->input('file');
-//     $digiknow_file = $request->input('digiknow_file');
+    public function deleteImage(Request $request)
+    {
+        $ar_id = $request->input('ar_id');
+        $files = $request->input('files');
+        $digiknow_files = $request->input('digiknow_files'); // Expecting an array of files
 
-//     Log::info("Delete request received", ['ar_id' => $ar_id, 'file' => $file, 'digiknow_file' => $digiknow_file]);
+        Log::info("Delete request received", ['ar_id' => $ar_id, 'files' => $files, 'digiknow_files' => $digiknow_files]);
 
-//     if ($ar_id) {
-//         // Delete the files from the file system
-//         if ($file) {
-//             $filePath = public_path('uploads/' . $file);
-//             if (file_exists($filePath)) {
-//                 unlink($filePath);
-//             }
-//         }
+        if ($ar_id) {
+            if (is_array($files)) {
+                foreach ($files as $file) {
+                    $filePath = public_path('uploads/' . $file);
+                    if (file_exists($filePath)) {
+                        unlink($filePath);
+                    }
 
-//         if ($digiknow_file) {
-//             $digiknowFilePath = public_path('uploads/' . $digiknow_file);
-//             if (file_exists($digiknowFilePath)) {
-//                 unlink($digiknowFilePath);
-//             }
-//         }
+                    // Delete the records from the database
+                    tbl_attachments::where('att_ar_id', $ar_id)
+                        ->where('att_name', $file)
+                        ->delete();
+                }
+            }
 
-//         // Delete the records from the database
-//         // Adjust these conditions based on your actual table and column names
-//         if ($file) {
-//             tbl_attachments::where('att_ar_id', $ar_id)
-//                 ->where('att_name', $file)
-//                 ->delete();
-//         }
+            if (is_array($digiknow_files)) {
+                foreach ($digiknow_files as $file) {
+                    $filePath = public_path('uploads/' . $file);
+                    if (file_exists($filePath)) {
+                        unlink($filePath);
+                    }
 
-//         if ($digiknow_file) {
-//             tbl_digiKnow_flyer::where('ar_id', $ar_id)
-//                 ->where('attachment', $digiknow_file)
-//                 ->delete();
-//         }
+                    // Delete the records from the database
+                    tbl_digiKnow_flyer::where('ar_id', $ar_id)
+                        ->where('attachment', $file)
+                        ->delete();
+                }
+            }
 
-//         return response()->json(['message' => 'Files and records deleted successfully'], 200);
-//     } else {
-//         return response()->json(['message' => 'ar_id is required'], 400);
-//     }
+            return response()->json(['message' => 'Files and records deleted successfully'], 200);
+        } else {
+            return response()->json(['message' => 'ar_id is required'], 400);
+        }
+    }
 
-//   } 
+
+    // public function deleteImage(Request $request)
+    // {
+    //     $ar_id = $request->input('ar_id');
+    //     $file = $request->input('file');
+    //     $digiknow_file = $request->input('digiknow_file');
+
+    //     Log::info("Delete request received", ['ar_id' => $ar_id, 'file' => $file, 'digiknow_file' => $digiknow_file]);
+
+    //     if ($ar_id) {
+    //         // Delete the files from the file system
+    //         if ($file) {
+    //             $filePath = public_path('uploads/' . $file);
+    //             if (file_exists($filePath)) {
+    //                 unlink($filePath);
+    //             }
+    //         }
+
+    //         if ($digiknow_file) {
+    //             $digiknowFilePath = public_path('uploads/' . $digiknow_file);
+    //             if (file_exists($digiknowFilePath)) {
+    //                 unlink($digiknowFilePath);
+    //             }
+    //         }
+
+    //         // Delete the records from the database
+    //         // Adjust these conditions based on your actual table and column names
+    //         if ($file) {
+    //             tbl_attachments::where('att_ar_id', $ar_id)
+    //                 ->where('att_name', $file)
+    //                 ->delete();
+    //         }
+
+    //         if ($digiknow_file) {
+    //             tbl_digiKnow_flyer::where('ar_id', $ar_id)
+    //                 ->where('attachment', $digiknow_file)
+    //                 ->delete();
+    //         }
+
+    //         return response()->json(['message' => 'Files and records deleted successfully'], 200);
+    //     } else {
+    //         return response()->json(['message' => 'ar_id is required'], 400);
+    //     }
+
+    //   } 
     public function CompletionAcceptance(Request $request)
     {
         $refNo = $request->reportnumber;
@@ -1157,7 +1239,7 @@ public function deleteImage(Request $request)
         return response()->json($getCompletionAcceptance);
     }
 
-    public function GetEngr (Request $request)
+    public function GetEngr(Request $request)
     {
         $refNo = $request->refNo;
 
@@ -1173,5 +1255,4 @@ public function deleteImage(Request $request)
 
         return response()->json($engineerString);
     }
-
 }
