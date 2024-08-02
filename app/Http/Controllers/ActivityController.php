@@ -31,8 +31,14 @@ class ActivityController extends Controller
 {
     public function index()
     {
-        $results = crud_model::ActivityReportFirst100();
-        return view('tab-activity.index', compact('results'));
+        // Get the currently authenticated user's name
+        $engrName = Auth::user()->name;
+        
+        // Fetch the first 100 activity reports for the authenticated engineer
+        $results = crud_model::ActivityReportFirst100($engrName);
+
+        // Pass the user's name and the activity reports to the view
+        return view('tab-activity.index', compact('engrName', 'results'));
     }
 
     public function generateASAnumber()
