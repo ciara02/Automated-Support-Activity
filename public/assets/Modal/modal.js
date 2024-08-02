@@ -361,7 +361,7 @@ $(document).ready(function () {
 $(document).ready(function () {
     // Function to toggle the disabled attribute of input fields
     function toggleInputs(disabled) {
-        $('.modal-body input, .modal-body textarea, .modal-body select').prop('disabled', disabled);
+        $('.modal-body input:not(#act_details_requester), .modal-body textarea, .modal-body select').prop('disabled', disabled);
     }
 
     // Function to toggle visibility of buttons
@@ -412,6 +412,8 @@ $(document).ready(function () {
 
         $('#projtype_button1').prop('disabled', false);
         $('#myDropdown1').prop('disabled', false);
+    
+       
 
     });
 
@@ -448,6 +450,8 @@ $(document).ready(function () {
 
         $('#projtype_button1').prop('disabled', false);
         $('#myDropdown1').prop('disabled', false);
+
+
 
         $.ajaxSetup({
             headers: {

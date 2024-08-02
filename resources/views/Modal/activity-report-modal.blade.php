@@ -127,7 +127,7 @@
                                 <div class="col-md-4  align-items-center gap-2">
                                     <label for="act_details_requester" class="form-label">Requester:</label>
                                     <input type="text" class="form-control" id="act_details_requester" value=""
-                                        name = "requester">
+                                        name = "requester" disabled>
                                 </div>
 
                                 <div class="col-md-4  align-items-center gap-2">
