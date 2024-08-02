@@ -42,6 +42,9 @@ Route::group(['middleware'=>['AuthCheck']], function(){
 //LDAP
 Route::get('/ldap', [LDAPController::class, 'LDAP_Engr']);
 
+//LDAP Supervisor
+Route::get('/ldapsupervisor', [LDAPController::class, 'LDAP_Supervisor']);
+
 // ACTIVITY REPORT
 Route::get('/tab-activity', [ActivityController::class, 'index'])->name('tab-activity.index');
 Route::get('/tab-activity/index/search', [ActivityController::class, 'search'])->name('tab-activity.search');
