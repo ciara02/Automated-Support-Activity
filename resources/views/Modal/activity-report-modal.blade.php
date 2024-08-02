@@ -273,32 +273,38 @@
                                 <input type="hidden" id="product_line_input" name="productLines">
 
                                 <div class="col-md-4 align-items-center gap-2 mt-3" id="time_Expected_modal">
-                                    <label for="time_expected1" class="form-label">Time Expected From Client:</label>
-                                    <select class="form-control get_time" id="time_expected1" name="time_expected1" disabled
-                                        required>
+                                    <div>
+                                        <label for="time_expected1" class="form-label">Time Expected From Client:</label>
+                                        <select class="form-control get_time" id="time_expected1" name="time_expected1" disabled
+                                            required>
+    
+                                        </select>
+    
+                                        <!-- Options will be dynamically populated -->
+                                    </div>
 
-                                    </select>
-
-                                    <!-- Options will be dynamically populated -->
                                 </div>
                                 <input type="hidden" name="time_expected_id1" id="time_expected_id1">
 
                                 <div class="col-md-4 align-items-center gap-2 mt-3"  id="time_Reported_modal" >
-                                    <label for="time_reported1" class="form-label">Time Reported to Client:</label>
-                                    <select class="form-select get_time" id="time_reported1" disabled
-                                        aria-describedby="time_reported1" required>
-                                    </select>
+                                    <div>
+                                        <label for="time_reported1" class="form-label">Time Reported to Client:</label>
+                                        <select class="form-select get_time" id="time_reported1" disabled
+                                            aria-describedby="time_reported1" required>
+                                        </select>
+                                    </div> 
                                 </div>
                                 <input type="hidden" name="time_reported_id1" id="time_reported_id1">
 
 
 
                                 <div class="col-md-4 align-items-center gap-2  mt-3"  id="time_Exited_modal">
-                                    <label for="time_exited" class="form-label">Time Exited From Client:</label>
-                                    <select class="form-select get_time" id="time_exited1" disabled
-                                        aria-describedby="time_exited1" required>
-
-                                    </select>
+                                    <div>
+                                        <label for="time_exited" class="form-label">Time Exited From Client:</label>
+                                        <select class="form-select get_time" id="time_exited1" disabled
+                                            aria-describedby="time_exited1" required>
+                                        </select>
+                                    </div>                    
                                 </div>
                                 <input type="hidden" name="time_exited_id1" id="time_exited_id1">
 
@@ -310,11 +316,11 @@
                                     </div>
                                 </div>
 
-                                <div class="col-md-4 align-items-center gap-2  mt-2">
-                                <div class="col align-items-center gap-2  mt-2">
-                                    <label for="venue" class="form-label">Venue:</label>
-                                    <textarea class="form-control" id="venue" rows="3"></textarea>
-                                </div>     
+                                <div class="col-md-4 align-items-center gap-2  mt-2" id="modal_venueHidden">
+                                    <div>
+                                        <label for="venue" class="form-label">Venue:</label>
+                                        <textarea class="form-control" id="venue" rows="3"></textarea>
+                                    </div>     
                                 </div>
 
                                 <div class="col-md-12 align-items-center gap-2 mt-2">
