@@ -17,7 +17,7 @@
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/tab-isupport-service/implementation-maintenance.css') }}" rel="stylesheet">
 
-    <div class="allbody">
+    <div class="">
 
         <div class="mx-auto mt-3" style="width:100%">
             @if (session()->has('success'))
@@ -47,83 +47,86 @@
             </div>
         </div>
 
-
-        <div class="table-btn-container d-flex justify-content-start gap-2">
-            <div id="printButtonContainer" class="dt-buttons"></div>
-            {{-- <a class="btn btn-success" href="{{ route('tab-isupport-service.maintenance-agreement.print') }}" role="button" target="_blank">Print</a> --}}
-            <a class="btn btn-primary" href="{{ route('tab-isupport-service.maintenance-agreement.create') }}" role="button"><i class="bi bi-plus-lg"></i> New
-                Project/Opportunity</a>
-        </div>
-
-        <table id="implementation-datatable" class="row-border stripe" >
-            <thead>
-                <tr>
-                    <th>Project Code</th>
-                    <th>Project Name</th>
-                    <th>Date Filed</th>
-                    <th>Business Unit</th>
-                    <th>Product Line</th>
-                    <th>Service Category</th>
-                    <th>OR</th>
-                    <th>INV</th>
-                    <th>MBS</th>
-                    <th>PO</th>
-                    <th>SO</th>
-                    <th>FT</th>
-                    <th>Start Date</th>
-                    <th>End Date</th>
-                    <th>Project Amount</th>
-                    <th>Completed</th>
-                    <th>Reseller</th>
-                    <th>End User</th>
-                    <th>Project Manday</th>
-                    <th>Finance Status</th>
-                    <th>Doer & Engineers</th>
-                    <th>Sign-off Status</th>
-                    <th>Special Instruction</th>
-                    <th class="d-none">Id</th>
-                </tr>
-            </thead>
-            <tbody>
-                {{-- table rows loops here --}}
-                @if (isset($implementationProjects))
-                    @foreach ($implementationProjects as $project)
-                        <tr data-createdby="{{$project->created_by}}" data-proj="{{$project->proj_code}}" data-id="@foreach($project->getTeamMember as $teamMemberID){{ $teamMemberID->project_id }}, @endforeach" data-type="{{optional($project->project_type)->name}}" data-manager="{{$project->PM}}" data-members="@foreach($project->getTeamMember as $teamMember){{ $teamMember->eng_name }}, @endforeach" data-value="{{optional($project->cashAdvance)->cash_advance .'|'. $project->rs_contact . '|' . $project->rs_email . '|' . $project->endUser . '|' . $project->eu_contact . '|' . $project->eu_email . '|' . $project->project_net . '|' . $project->manday_cost}}" data-euloc="{{$project->eu_location}}" data-attachments="@foreach($project->proj_attachments as $projAttachments){{ $projAttachments->attachment }}, @endforeach">
-                            <td class="proj_code">{{ $project->proj_code }}</td>
-                            <td class="proj_name">{{ $project->proj_name }}</td>
-                            <td class="created_date">{{ $project->created_date }}</td>
-                            <td class="business_unit">{{ optional($project->businessUnit)->business_unit}}</td>
-                            <td class="prod_Line">{{ $project->product_line }}</td>
-                            <td class="service_category">{{ $project->service_category }}</td>
-                            <td class="or">{{ $project->original_receipt }}</td>
-                            <td class="inv">{{ $project->inv }}</td>
-                            <td class="mbs">{{ $project->mbs }}</td>
-                            <td class="po_number">{{ $project->po_number }}</td>
-                            <td class="so_number">{{ $project->so_number }}</td>
-                            <td class="ft_number">{{ $project->ft_number }}</td>
-                            <td class="proj_startDate">{{ $project->proj_startDate }}</td>
-                            <td class="proj_EndDate">{{ $project->proj_endDate }}</td>
-                            <td class="proj_amount">{{ number_format($project->proj_amount, 2) }}</td>
-                            <td class="status">{{ $project->status }}</td>
-                            <td class="reseller">{{ $project->reseller }}</td>
-                            <td class="end_user">{{ $project->endUser }}</td>
-                            <td class="manday">{{ $project->manday }}</td>
-                            <td class="financial_stat">{{ optional($project->financial_status)->payment_status }}</td>
-                            <td class="doer_eng">
-                                @if ($project->doer_engineers && $project->doer_engineers->isNotEmpty())
-                                {!! implode('<br><br>', $project->doer_engineers->pluck('eng_name')->toArray()) !!}
-                            @else
-                                No Doers/Engineers
-                            @endif
-                            </td>
-                            <td class="signoff-status">{{ $project->signoff }}</td>
-                            <td class="special_ins">{!! nl2br($project->special_instruction) !!}</td>
-                            <td class="d-none">{{ $project->id }}</td>
+        <div class="datatable_custom_style">
+            <div class="datatable_custom_borderbox">
+                <div class="table-btn-container d-flex justify-content-start gap-2">
+                    <div id="printButtonContainer" class="dt-buttons"></div>
+                    {{-- <a class="btn btn-success" href="{{ route('tab-isupport-service.maintenance-agreement.print') }}" role="button" target="_blank">Print</a> --}}
+                    <a class="btn btn-primary" href="{{ route('tab-isupport-service.maintenance-agreement.create') }}" role="button"><i class="bi bi-plus-lg"></i> New
+                        Project/Opportunity</a>
+                </div>
+        
+                <table id="implementation-datatable" class="row-border" >
+                    <thead>
+                        <tr>
+                            <th>Project Code</th>
+                            <th>Project Name</th>
+                            <th>Date Filed</th>
+                            <th>Business Unit</th>
+                            <th>Product Line</th>
+                            <th>Service Category</th>
+                            <th>OR</th>
+                            <th>INV</th>
+                            <th>MBS</th>
+                            <th>PO</th>
+                            <th>SO</th>
+                            <th>FT</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Project Amount</th>
+                            <th>Completed</th>
+                            <th>Reseller</th>
+                            <th>End User</th>
+                            <th>Project Manday</th>
+                            <th>Finance Status</th>
+                            <th>Doer & Engineers</th>
+                            <th>Sign-off Status</th>
+                            <th>Special Instruction</th>
+                            <th class="d-none">Id</th>
                         </tr>
-                    @endforeach
-                @endif
-            </tbody>
-        </table>
+                    </thead>
+                    <tbody>
+                        {{-- table rows loops here --}}
+                        @if (isset($implementationProjects))
+                            @foreach ($implementationProjects as $project)
+                                <tr data-createdby="{{$project->created_by}}" data-proj="{{$project->proj_code}}" data-id="@foreach($project->getTeamMember as $teamMemberID){{ $teamMemberID->project_id }}, @endforeach" data-type="{{optional($project->project_type)->name}}" data-manager="{{$project->PM}}" data-members="@foreach($project->getTeamMember as $teamMember){{ $teamMember->eng_name }}, @endforeach" data-value="{{optional($project->cashAdvance)->cash_advance .'|'. $project->rs_contact . '|' . $project->rs_email . '|' . $project->endUser . '|' . $project->eu_contact . '|' . $project->eu_email . '|' . $project->project_net . '|' . $project->manday_cost}}" data-euloc="{{$project->eu_location}}" data-attachments="@foreach($project->proj_attachments as $projAttachments){{ $projAttachments->attachment }}, @endforeach">
+                                    <td class="proj_code">{{ $project->proj_code }}</td>
+                                    <td class="proj_name">{{ $project->proj_name }}</td>
+                                    <td class="created_date">{{ $project->created_date }}</td>
+                                    <td class="business_unit">{{ optional($project->businessUnit)->business_unit}}</td>
+                                    <td class="prod_Line">{{ $project->product_line }}</td>
+                                    <td class="service_category">{{ $project->service_category }}</td>
+                                    <td class="or">{{ $project->original_receipt }}</td>
+                                    <td class="inv">{{ $project->inv }}</td>
+                                    <td class="mbs">{{ $project->mbs }}</td>
+                                    <td class="po_number">{{ $project->po_number }}</td>
+                                    <td class="so_number">{{ $project->so_number }}</td>
+                                    <td class="ft_number">{{ $project->ft_number }}</td>
+                                    <td class="proj_startDate">{{ $project->proj_startDate }}</td>
+                                    <td class="proj_EndDate">{{ $project->proj_endDate }}</td>
+                                    <td class="proj_amount">{{ number_format($project->proj_amount, 2) }}</td>
+                                    <td class="status">{{ $project->status }}</td>
+                                    <td class="reseller">{{ $project->reseller }}</td>
+                                    <td class="end_user">{{ $project->endUser }}</td>
+                                    <td class="manday">{{ $project->manday }}</td>
+                                    <td class="financial_stat">{{ optional($project->financial_status)->payment_status }}</td>
+                                    <td class="doer_eng">
+                                        @if ($project->doer_engineers && $project->doer_engineers->isNotEmpty())
+                                        {!! implode('<br><br>', $project->doer_engineers->pluck('eng_name')->toArray()) !!}
+                                    @else
+                                        No Doers/Engineers
+                                    @endif
+                                    </td>
+                                    <td class="signoff-status">{{ $project->signoff }}</td>
+                                    <td class="special_ins">{!! nl2br($project->special_instruction) !!}</td>
+                                    <td class="d-none">{{ $project->id }}</td>
+                                </tr>
+                            @endforeach
+                        @endif
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 
     <!-- Include jQuery before other scripts -->

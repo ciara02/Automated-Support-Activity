@@ -21,7 +21,6 @@ use Carbon\Carbon;
     <link href="{{ asset('assets/Modal/modal.css') }}" rel="stylesheet">
 
     <p class="title">ACTIVITY COMPLETION ACCEPTANCE</p>
-    <div class="p-5">
 
         <div id="loading-overlay" style="display:none;">
             <div class="spinner"></div>
@@ -64,60 +63,62 @@ use Carbon\Carbon;
         </div>
 
 
-   
+   <div class="datatable_custom_style">
+    <div class="datatable_custom_borderbox">
+        <div class="row d-flex flex-row justify-content-center align-items-center mt-5 ps-3 pe-3">
+            <div class="table-responsive">
+                <table id="activity-accept-table" class="row-border" style="width:100%">
 
-     <div class="row d-flex flex-row justify-content-center align-items-center mt-5 ps-3 pe-3">
-        <div class="table-responsive">
-            <table id="activity-accept-table" class="row-border stripe" style="width:100%">
-
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>Engineer</th>
-                        <th>Activity Reference #</th>
-                        <th>Activity Details</th>
-                        <th>Reseller</th>
-                        <th>End User</th>
-                        <th>Category</th>
-                        <th>Activity Type</th>
-                        <th>Product Line</th>
-                        <th>Status</th>
-                        <th>Created By</th>
-                        <th>Project Name</th>
-                        <th>Reseller Contact</th>
-                        <th>End User Contact</th>
-                        <th>Date Created</th>
-                        <th>Activity Done</th>
-                      
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($results as $result)
-                    <tr>
-                        <td>{{ $result->ar_activityDate }}</td>
-                        <td>{{ $result->engr_name }}</td>
-                        <td>{{ $result->ar_refNo }}</td>
-                        <td>{{ $result->ar_activity }}</td>
-                        <td>{{ $result->ar_resellers }}</td>
-                        <td>{{ $result->ar_endUser }}</td>
-                        <td>{{ $result->report_name }}</td>
-                        <td>{{ $result->type_name }}</td>
-                        <td>{{ $result->ProductLine }}</td>
-                        <td>{{ $result->aa_status }}</td>
-                        <td>{{ $result->aa_created_by }}</td>
-                        <td>{{ $result->proj_name }}</td>
-                        <td>{{ $result->ar_endUser_contact }}</td>
-                        <td>{{ $result->ar_endUser_contact }}</td>
-                        <td>{{ Carbon::parse($result->aa_date_created)->format('Y-m-d') }}</td>
-                        <td class="truncate">{{ str_replace('<br />', '', $result->ar_activityDone) }}</td>
-                  
-                    </tr>
-                @endforeach
-                </tbody>
-            </table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Engineer</th>
+                            <th>Activity Reference #</th>
+                            <th>Activity Details</th>
+                            <th>Reseller</th>
+                            <th>End User</th>
+                            <th>Category</th>
+                            <th>Activity Type</th>
+                            <th>Product Line</th>
+                            <th>Status</th>
+                            <th>Created By</th>
+                            <th>Project Name</th>
+                            <th>Reseller Contact</th>
+                            <th>End User Contact</th>
+                            <th>Date Created</th>
+                            <th>Activity Done</th>
+                        
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($results as $result)
+                        <tr>
+                            <td>{{ $result->ar_activityDate }}</td>
+                            <td>{{ $result->engr_name }}</td>
+                            <td>{{ $result->ar_refNo }}</td>
+                            <td>{{ $result->ar_activity }}</td>
+                            <td>{{ $result->ar_resellers }}</td>
+                            <td>{{ $result->ar_endUser }}</td>
+                            <td>{{ $result->report_name }}</td>
+                            <td>{{ $result->type_name }}</td>
+                            <td>{{ $result->ProductLine }}</td>
+                            <td>{{ $result->aa_status }}</td>
+                            <td>{{ $result->aa_created_by }}</td>
+                            <td>{{ $result->proj_name }}</td>
+                            <td>{{ $result->ar_endUser_contact }}</td>
+                            <td>{{ $result->ar_endUser_contact }}</td>
+                            <td>{{ Carbon::parse($result->aa_date_created)->format('Y-m-d') }}</td>
+                            <td class="truncate">{{ str_replace('<br />', '', $result->ar_activityDone) }}</td>
+                    
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
-</div>
+   </div>
+   
 
     <!-- Click DataTable Row Modal -->
     <div class="modal fade" id="edit_datatable_row" tabindex="-1" aria-labelledby="edit_datatable_row" aria-hidden="true">

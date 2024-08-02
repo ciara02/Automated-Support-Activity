@@ -94,51 +94,54 @@
 
 
 
-    <div class="p-5">
-        <!-- Button trigger modal -->
-        <div class="table-btn-container">
-            <div id="printButtonContainer"></div> <!-- Placeholder for the print button -->
-            <a class="btn btn-success new-activity" href="{{ route('tab-activity.create') }}" role="button"><i
-                    class="bi bi-plus-lg"></i> New Activity</a>
+    <div class="datatable_custom_style">
+        <div class="datatable_custom_borderbox">
+            <!-- Button trigger modal -->
+            <div class="table-btn-container">
+                <div id="printButtonContainer"></div> <!-- Placeholder for the print button -->
+                <a class="btn btn-primary new-activity" href="{{ route('tab-activity.create') }}" role="button"><i
+                        class="bi bi-plus-lg"></i> New Activity</a>
 
-        </div>
+            </div>
 
-        <table id="datatable1" class="row-border stripe" style="width:100%; overflow-x: auto;">
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Reference #</th>
-                    <th>Engineer</th>
-                    <th>From</th>
-                    <th>To</th>
-                    <th>Category</th>
-                    <th>Activity Type</th>
-                    <th>Product Line</th>
-                    <th>Activity Details</th>
-                    <th>Reseller</th>
-                    <th>Venue</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($results as $result)
+            <table id="datatable1" class="row-border" style="width:100%; overflow-x: auto;">
+                <thead>
                     <tr>
-                        <td>{{ $result->ar_activityDate }}</td>
-                        <td>{{ $result->ar_refNo }}</td>
-                        <td>{{ $result->engr_name }}</td>
-                        <td>{{ $result->time_reported }}</td>
-                        <td>{{ $result->time_exited }}</td>
-                        <td>{{ $result->report_name }}</td>
-                        <td>{{ $result->type_name }}</td>
-                        <td>{{ $result->ProductLine }}</td>
-                        <td>{{ $result->ar_activity }}</td>
-                        <td>{{ $result->ar_resellers }}</td>
-                        <td>{{ $result->ar_venue }}</td>
-                        <td>{{ $result->status_name }}</td>
+                        <th>Date</th>
+                        <th>Reference #</th>
+                        <th>Engineer</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Category</th>
+                        <th>Activity Type</th>
+                        <th>Product Line</th>
+                        <th>Activity Details</th>
+                        <th>Reseller</th>
+                        <th>Venue</th>
+                        <th>Status</th>
                     </tr>
-                @endforeach
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach ($results as $result)
+                        <tr>
+                            <td>{{ $result->ar_activityDate }}</td>
+                            <td>{{ $result->ar_refNo }}</td>
+                            <td>{{ $result->engr_name }}</td>
+                            <td>{{ $result->time_reported }}</td>
+                            <td>{{ $result->time_exited }}</td>
+                            <td>{{ $result->report_name }}</td>
+                            <td>{{ $result->type_name }}</td>
+                            <td>{{ $result->ProductLine }}</td>
+                            <td>{{ $result->ar_activity }}</td>
+                            <td>{{ $result->ar_resellers }}</td>
+                            <td>{{ $result->ar_venue }}</td>
+                            <td>{{ $result->status_name }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+       
     </div>
     @if ($errors->any())
         <script>

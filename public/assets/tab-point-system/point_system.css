@@ -10,14 +10,14 @@ background-color: #d3e4dc;
 
 .merit-demerit-table-btn{
     position: absolute;   
-    left: 9rem;
+    left: 11.3rem;
     z-index: 100;
-    margin-top: 42px;
+    /* margin-top: 42px; */
 }
 .custom-excel{
     padding-bottom: 7px;
     /* margin-left: 20px; */
-    margin-top: 42px;
+    /* margin-top: 42px; */
     border: solid 1px #198754 !important; /* Border for btn-success */
     background-color: #198754 !important; /* Background for btn-success */
     color: white !important; /* Text color for btn-success */
@@ -34,7 +34,7 @@ background-color: #d3e4dc;
 }
 
 #meritdemeritTable tbody td {
-    height: 30px; /* Adjust the height value as needed */
+    height: 50px; /* Adjust the height value as needed */
 }
 
  .custom-background{
@@ -60,9 +60,6 @@ background-color: #d3e4dc;
     padding-left: 10px;
 }
 
-.pscontainer {
-    width: 100%;
-  }
 
   /* Add custom CSS to display forms and buttons inline */
 #approve-form,
