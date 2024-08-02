@@ -43,6 +43,7 @@
    
 
         <div class="row d-flex flex-row justify-content-center align-items-center">
+            <p class="title-2">Filter By:</p>
             <div class="row d-flex flex-row justify-content-center align-items-center">
                 <div class="col-2 d-flex align-items-center ">
                     <select class="form-select form-select mb-2 text-center" id="perCertDropdown" aria-haspopup="true"

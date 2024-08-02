@@ -119,7 +119,7 @@
 
                         <div class="col-md-4 align-items-center gap-2">
                             <label for="validationServer12" class="form-label">Date Filed:</label>
-                            <input type="text" class="form-control" id="validationServer12" name="date_filed_Input"
+                            <input type="date" class="form-control" id="validationServer12" name="date_filed_Input"
                                 value="{{ now()->format('Y-m-d') }}"  readonly>
                         </div>
 
@@ -239,7 +239,7 @@
                 <div class="row">
                         <div class="col-md-4 align-items-center gap-2">
                             <label for="validationServer10" class="form-label">Activity Date:</label>
-                            <input type="text" class="form-control" id="validationServer10" name="act_date_Input"
+                            <input type="date" class="form-control" id="validationServer10" name="act_date_Input"
                             value="{{ now()->format('Y-m-d') }}" readonly >
                         </div>
 

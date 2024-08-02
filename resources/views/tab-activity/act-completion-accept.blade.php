@@ -30,22 +30,23 @@ use Carbon\Carbon;
 
           
 
-            <div class="col-2 d-flex p-2 align-items-center">
-                <label class="pe-2"><b>From</b></label>
+            <div class="col-2 p-2 align-items-center">
+                <label class="pe-2"><b>From:</b></label>
                 <input type="date" class="form-control DateDisabled" name="StartDate" id="dateFrom"/>                
             </div>
 
-            <div class="col-2 d-flex p-2 align-items-center">
-                <label class="pe-2"><b>To</b></label>
+            <div class="col-2 p-2 align-items-center">
+                <label class="pe-2"><b>To:</b></label>
                 <input type="date" class="form-control DateDisabled" name="EndDate" id="dateTo"/>                
             </div>
 
-            <div class="col-2 d-flex p-2 align-items-center">
+            <div class="col-2 p-2 align-items-center">
+                <label class="pe-2"><b>Engineer(s):</b></label>
                 <select class="form-control" id="engineername" name="engineers[]"></select>
             </div>
 
 
-            <div class="col-1 p-2 d-flex" style="gap:10px">
+            <div class="col-1 p-2 mt-3 d-flex" style="gap:10px">
                 <div class="input-with-icon">
                     <input type="submit" value="Filter" name="search" id="filter_button" class="btn btn-outline-primary" />
                      <i class="bi bi-funnel-fill"></i>

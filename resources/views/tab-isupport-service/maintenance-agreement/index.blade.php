@@ -39,7 +39,7 @@
             <p class="title-2">Select Status</p>
         
             <div class="col-2 d-flex p-2 align-items-center">
-                <select class="form-control" name="Status" id="status">
+                <select class="form-control form-select" name="Status" id="status">
                     <option value="All">All</option>
                     <option value="Completed">Completed</option>
                     <option value="On Going">On Going</option>

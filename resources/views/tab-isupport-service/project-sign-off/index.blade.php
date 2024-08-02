@@ -31,23 +31,24 @@
             action="{{ route('tab-isupport-service.project-sign-off.search') }}">
             @csrf
             <div class="row justify-content-center align-items-center">
-                <div class="col-md-2 d-flex p-2 align-items-center">
-                    <label class="pe-2"><b>From</b></label>
+                <div class="col-md-2 p-2 align-items-center">
+                    <label class="pe-2"><b>From:</b></label>
                     <input type="date" class="form-control" name="dateFrom" id="dateFrom" placeholder="mm/dd/yyyy"
                         value="{{ request('dateFrom') }}" />
                 </div>
 
-                <div class="col-md-2 d-flex p-2 align-items-center">
-                    <label class="pe-2"><b>To</b></label>
+                <div class="col-md-2 p-2 align-items-center">
+                    <label class="pe-2"><b>To:</b></label>
                     <input type="date" class="form-control" name="dateTo" id="dateTo" placeholder="mm/dd/yyyy"
                         value="{{ request('dateTo') }}" />
                 </div>
 
                 <div class="col-md-2 p-2">
+                    <label class="pe-2"><b>Engineer(s):</b></label>
                     <select class="form-control" id="engineer" name="engineer[]"></select>
                 </div>
 
-                <div class="col-1 p-2">
+                <div class="col-1 mt-3 p-2">
                     <div class="input-with-icon">
                         <input type="submit" value="Filter" name="search" id="filter_button"  class="btn btn-outline-primary" />
                          <i class="bi bi-funnel-fill"></i>
