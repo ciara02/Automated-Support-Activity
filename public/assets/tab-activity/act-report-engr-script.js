@@ -202,56 +202,56 @@ $(document).ready(function () {
  });
 });
 
-document.addEventListener('DOMContentLoaded', function() {
-    var submitBtn = document.getElementById('submit_button');
+// document.addEventListener('DOMContentLoaded', function() {
+//     var submitBtn = document.getElementById('submit_button');
 
-    submitBtn.addEventListener('click', function(event) {
-        event.preventDefault();
+//     submitBtn.addEventListener('click', function(event) {
+//         event.preventDefault();
 
-        var engineerSelect = document.getElementById('quick_engineer');
-        var selectedOptions = Array.from(engineerSelect.selectedOptions);
-        if (selectedOptions.length === 0) {
-            Swal.fire({ text: "Please choose at least one option for engineer.", icon: "warning"});
-            return;
-        }
+//         var engineerSelect = document.getElementById('quick_engineer');
+//         var selectedOptions = Array.from(engineerSelect.selectedOptions);
+//         if (selectedOptions.length === 0) {
+//             Swal.fire({ text: "Please choose at least one option for engineer.", icon: "warning"});
+//             return;
+//         }
 
-        var fromTimeSelect = document.getElementById('from_time');
-        if (!fromTimeSelect.value) {
-            Swal.fire({ text: "Please select a Time Reported.", icon: "warning"});
-            return;
-        }
+//         var fromTimeSelect = document.getElementById('from_time');
+//         if (!fromTimeSelect.value) {
+//             Swal.fire({ text: "Please select a Time Reported.", icon: "warning"});
+//             return;
+//         }
 
-        var toTimeSelect = document.getElementById('to_time');
-        if (!toTimeSelect.value) {
-            Swal.fire({ text: "Please select a Time Exited.", icon: "warning"});
-            return;
-        }
+//         var toTimeSelect = document.getElementById('to_time');
+//         if (!toTimeSelect.value) {
+//             Swal.fire({ text: "Please select a Time Exited.", icon: "warning"});
+//             return;
+//         }
 
-        var reportDropdown = document.getElementById('reportDropdown');
-        if (!reportDropdown.value) {
-            Swal.fire({ text: "Please select a Category.", icon: "warning"});
-            return;
-        }
+//         var reportDropdown = document.getElementById('reportDropdown');
+//         if (!reportDropdown.value) {
+//             Swal.fire({ text: "Please select a Category.", icon: "warning"});
+//             return;
+//         }
 
-        var activityTypeSelect = document.getElementById('Act_Report_Activity_Type');
-        if (!activityTypeSelect.value || activityTypeSelect.value === "--Select Activity Type--") {
-            Swal.fire({ text: "Please select an Activity Type.", icon: "warning"});
-            return;
-        }
+//         var activityTypeSelect = document.getElementById('Act_Report_Activity_Type');
+//         if (!activityTypeSelect.value || activityTypeSelect.value === "--Select Activity Type--") {
+//             Swal.fire({ text: "Please select an Activity Type.", icon: "warning"});
+//             return;
+//         }
 
-        var productLineSelect = document.getElementById('quick_product_line_select');
-        if (!productLineSelect.value) {
-            Swal.fire({ text: "Please select a Product Line.", icon: "warning"});
-            return;
-        }
+//         var productLineSelect = document.getElementById('quick_product_line_select');
+//         if (!productLineSelect.value) {
+//             Swal.fire({ text: "Please select a Product Line.", icon: "warning"});
+//             return;
+//         }
 
-        var resellerInput = document.getElementById('quick_reseller_input');
-        if (!resellerInput.value) {
-            Swal.fire({ text: "Please fill out the Reseller field.", icon: "warning"});
-            return;
-        }
+//         var resellerInput = document.getElementById('quick_reseller_input');
+//         if (!resellerInput.value) {
+//             Swal.fire({ text: "Please fill out the Reseller field.", icon: "warning"});
+//             return;
+//         }
 
-        // If all fields are valid, allow form submission
-        document.getElementById('quick_add_activity').submit();
-    });
-});
+//         // If all fields are valid, allow form submission
+//         document.getElementById('quick_add_activity').submit();
+//     });
+// });
