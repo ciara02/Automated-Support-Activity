@@ -44,6 +44,70 @@ $(document).ready(function () {
     var table = $('#meritdemeritTable').DataTable({
         dom: 'Bfrtip',
         buttons: [{
+            extend: 'print',
+            text: '<i class="bi bi-printer"></i> Print',
+            className: 'buttons-print btn btn-success',
+            title: function () {
+                var currentDate = new Date();
+                var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+                return 'Merit/ Demerit  Report  - ' + formattedDate;
+            },
+            customize: function (win) {
+                // Set A4 paper size
+                $(win.document.head).append('<style>@page { size: A4 landscape; margin: 20mm; }</style>');
+                // Add styles to the print view
+                $(win.document.head).append('<style>head.dt-print-view h1 { text-align: center; margin: 1em; }</style>');
+                $(win.document.head).append('<style>table.dataTable th, table.dataTable td { word-wrap: break-word; white-space: normal; }</style>');
+                
+                // Remove DataTables default heading
+                $(win.document.head).append('<style>.dt-print-view h1 { display: none; }</style>');
+                
+                 // Use an absolute path for the logo
+                 var imgSrc = "/assets/img/official-logo.png"; // Ensure the path is absolute
+                 console.log('Image path:', imgSrc);  // Debugging: Log the image path to console
+
+                 // Image styling for fade effect and centering vertically and horizontally
+                 var imgStyle = 'position:fixed; top:50%; left:50%; transform: translate(-50%, -50%); max-width: 50%; max-height: 50%; opacity:0.2;';
+                 
+                 // Create an image element and set its source
+                 var img = new Image();
+                 img.src = imgSrc;
+                 img.style = imgStyle;
+
+                 // Add load event listener to ensure the image is fully loaded
+                 img.onload = function() {
+                     console.log('Image loaded successfully');
+                     $(win.document.body).prepend(img.outerHTML);
+                 };
+
+                 img.onerror = function() {
+                     console.error('Failed to load image:', imgSrc);
+                 };
+                 
+                // Get the total row count
+                var rowCount = $('#meritdemeritTable').DataTable().rows().count();
+                
+                // Append total row count to every page
+                $(win.document.body).prepend('<div id="row-count" style="position: absolute; top: 10px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
+
+                var printTitle = '<div style="font-size: 20px; text-align: center;">MERIT/DEMERIT REPORT</div>';
+                $(win.document.body).prepend(printTitle);
+
+                // Apply styles to the table
+                $(win.document.body)
+                    .css('font-size', '10pt')
+                    .find('table')
+                    .addClass('compact')
+                    .css({'font-size': 'inherit', 'z-index': '1'}); // Adjusting z-index of the table
+                
+                // Apply word-wrap to each column
+                $(win.document.body)
+                    .find('table')
+                    .find('th, td')
+                    .css('word-wrap', 'break-word');
+            }
+        },
+            {
             text: '<i class="bi bi-download"></i> Excel',
             extend: 'excel',
             className: 'btn btn-secondary custom-excel',
@@ -53,11 +117,26 @@ $(document).ready(function () {
                 return 'ASA_Merit-Demerit_Report_' + formattedDate;
             }
         }],
+        initComplete: function() {
+
+            // Adjust buttons style and size to match Bootstrap's success and primary buttons
+            $(' .buttons-excel').each(function() {
+                $(this).removeClass('dt-button')
+                       .addClass('btn')
+                       .css({
+                           'padding': '0.375rem 0.75rem',
+                           'font-size': '1rem',
+                           'border-radius': '.25rem',
+                           'margin-left': '.25rem'
+                       });
+            });
+        },
         responsive: true,
         deferRender: true,
         scrollX: true,
         scrollCollapse: true,
         fixedColumns: true,
+        columnDefs: [{ width: '20%', targets: 0 }],
         "order": [[1, "desc"]],
         "processing": true,
         "serverSide": false, // We're handling pagination, searching, and sorting on client side
