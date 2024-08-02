@@ -56,6 +56,7 @@
             <div class="datatable_custom_borderbox">
                 <div class="merit-demerit-table-btn">
                     {{-- <a id="printButton" class="btn btn-success custom-button" href="#" role="button" target="_blank"><i class="bi bi-printer"></i> Print</a> --}}
+                    <div id="printButtonContainer"></div> <!-- Placeholder for the print button -->
                     <a class="btn btn-primary custom-button" href="{{ route('tab-point-system.create-merit-demerit') }}"
                         role="button"><i class="bi bi-plus"></i> New
                         Merit/Demerit Form</a>

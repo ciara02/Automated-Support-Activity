@@ -9,10 +9,12 @@ background-color: #d3e4dc;
 }
 
 .merit-demerit-table-btn{
-    position: absolute;   
-    left: 17.2rem;
-    z-index: 100;
-    /* margin-top: 42px; */
+    margin-bottom: 1rem;
+    display: flex;
+}
+
+#printButtonContainer {
+    margin-right: 8px; /* Push the print button to the far right */
 }
 .custom-excel{
     padding-bottom: 7px;
@@ -29,9 +31,9 @@ background-color: #d3e4dc;
     font-family: inherit !important; /* Use inherited font family */
     transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out !important; /* Add transitions */
 }
-.custom-button{
+/* .custom-button{
     margin-left: 5px;
-}
+} */
 
 #meritdemeritTable tbody td {
     height: 70px; /* Adjust the height value as needed */

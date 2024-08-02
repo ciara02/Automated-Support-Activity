@@ -118,7 +118,8 @@ $(document).ready(function () {
             }
         }],
         initComplete: function() {
-
+            // Move buttons to the container
+            $('#printButtonContainer').html($('.dt-buttons'));
             // Adjust buttons style and size to match Bootstrap's success and primary buttons
             $(' .buttons-excel').each(function() {
                 $(this).removeClass('dt-button')
