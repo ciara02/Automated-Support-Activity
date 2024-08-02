@@ -1263,10 +1263,10 @@ function validateFormData() {
             { element: $('#Reseller'), name: 'Reseller\'s Name' },
             { element: $('#reseller_contact_info'), name: 'Reseller\'s Contact Number' },
             { element: $('#reseller_phone_email'), name: 'Reseller\'s Email Address' },
-            { element: $('#end_user_name'), name: 'End User\'s Name' },
+            // { element: $('#end_user_name'), name: 'End User\'s Name' },
             { element: $('#end_user_contact'), name: 'End User\'s Contact Number' },
             { element: $('#end_user_email'), name: 'End User\'s Email Address' },
-            { element: $('#end_user_loc'), name: 'End User\'s Location' }
+            // { element: $('#end_user_loc'), name: 'End User\'s Location' }
         );
     }
 
@@ -1284,10 +1284,10 @@ function validateFormData() {
             { element: $('#Reseller'), name: 'Reseller\'s Name' },
             { element: $('#reseller_contact_info'), name: 'Reseller\'s Contact Number' },
             { element: $('#reseller_phone_email'), name: 'Reseller\'s Email Address' },
-            { element: $('#end_user_name'), name: 'End User\'s Name' },
+            // { element: $('#end_user_name'), name: 'End User\'s Name' },
             { element: $('#end_user_contact'), name: 'End User\'s Contact Number' },
             { element: $('#end_user_email'), name: 'End User\'s Email Address' },
-            { element: $('#end_user_loc'), name: 'End User\'s Location' },
+            // { element: $('#end_user_loc'), name: 'End User\'s Location' },
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#program'), name: 'Program' },
@@ -1310,10 +1310,10 @@ function validateFormData() {
             { element: $('#Reseller'), name: 'Reseller\'s Name' },
             { element: $('#reseller_contact_info'), name: 'Reseller\'s Contact Number' },
             { element: $('#reseller_phone_email'), name: 'Reseller\'s Email Address' },
-            { element: $('#end_user_name'), name: 'End User\'s Name' },
+            // { element: $('#end_user_name'), name: 'End User\'s Name' },
             { element: $('#end_user_contact'), name: 'End User\'s Contact Number' },
             { element: $('#end_user_email'), name: 'End User\'s Email Address' },
-            { element: $('#end_user_loc'), name: 'End User\'s Location' },
+            // { element: $('#end_user_loc'), name: 'End User\'s Location' },
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
@@ -1337,10 +1337,10 @@ function validateFormData() {
             { element: $('#Reseller'), name: 'Reseller\'s Name' },
             { element: $('#reseller_contact_info'), name: 'Reseller\'s Contact Number' },
             { element: $('#reseller_phone_email'), name: 'Reseller\'s Email Address' },
-            { element: $('#end_user_name'), name: 'End User\'s Name' },
+            // { element: $('#end_user_name'), name: 'End User\'s Name' },
             { element: $('#end_user_contact'), name: 'End User\'s Contact Number' },
             { element: $('#end_user_email'), name: 'End User\'s Email Address' },
-            { element: $('#end_user_loc'), name: 'End User\'s Location' },
+            // { element: $('#end_user_loc'), name: 'End User\'s Location' },
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
@@ -1377,10 +1377,10 @@ function validateFormData() {
             { element: $('#Reseller'), name: 'Reseller\'s Name' },
             { element: $('#reseller_contact_info'), name: 'Reseller\'s Contact Number' },
             { element: $('#reseller_phone_email'), name: 'Reseller\'s Email Address' },
-            { element: $('#end_user_name'), name: 'End User\'s Name' },
+            // { element: $('#end_user_name'), name: 'End User\'s Name' },
             { element: $('#end_user_contact'), name: 'End User\'s Contact Number' },
             { element: $('#end_user_email'), name: 'End User\'s Email Address' },
-            { element: $('#end_user_loc'), name: 'End User\'s Location' },
+            // { element: $('#end_user_loc'), name: 'End User\'s Location' },
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
             { element: $('#Activity_Type'), name: 'Activity Type' },
@@ -1408,13 +1408,12 @@ function validateFormData() {
             { element: $('#Reseller'), name: 'Reseller\'s Name' },
             { element: $('#reseller_contact_info'), name: 'Reseller Contact Number' },
             { element: $('#reseller_phone_email'), name: 'Reseller Email Address' },
-            { element: $('#end_user_name'), name: 'End User\'s Name' },
+            // { element: $('#end_user_name'), name: 'End User\'s Name' },
             { element: $('#end_user_contact'), name: 'End User\'s Contact Number' },
             { element: $('#end_user_email'), name: 'End User\'s Email Address' },
-            { element: $('#end_user_loc'), name: 'End User\'s Location' },
+            // { element: $('#end_user_loc'), name: 'End User\'s Location' },
             ////////////////////// Activity Summary Report ///////////////////////////////
             { element: $('#act_date'), name: 'Activity Date' },
-            { element: $('#Activity_Type'), name: 'Activity Type' },
             { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#time_expected1'), name: 'Time Expected From Client' },
@@ -1600,64 +1599,68 @@ function validateFormData() {
     for (var i = 0; i < requiredFields.length; i++) {
         var field = requiredFields[i];
         var value = field.element.val();
-
+    
         // Clear previous error messages
         field.element.removeClass('error');
         field.element.closest('.col-md-4, .col-md-12, .form-group').find('.error-message').remove();
-
+    
         if (value === undefined || value === "" || (field.element.is("select") && !field.element.find("option:selected").val())) {
-            Swal.fire({ text: field.name + " is required.", icon: "warning" });
-
-            if (field.element.hasClass('select2-hidden-accessible')) {
-                field.element.next('.select2-container').find('.select2-selection').addClass('error'); // Add error class to Select2
-            } else {
-                field.element.addClass('error'); // Add error class to regular elements
-            }
-
-            field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' is required.</div>');
-
-            // Set the form validity flag to false
-            isFormValid = false;
-
-            // Skip the remaining checks for this field
-            continue;
-        }
-
-        if ((field.name === 'Reseller\'s Contact Number' || field.name === 'End User\'s Contact Number')) {
-            if (!/^\+?\d+$/.test(value)) {
-                Swal.fire({ text: field.name + " should contain only numbers or start with a '+' sign.", icon: "warning" });
-
-                field.element.addClass('error');
+            if (field.name !== 'End User\'s Email Address' && field.name !== 'End User\'s Contact Number') {
+                Swal.fire({ text: field.name + " is required.", icon: "warning" });
+    
+                if (field.element.hasClass('select2-hidden-accessible')) {
+                    field.element.next('.select2-container').find('.select2-selection').addClass('error'); // Add error class to Select2
+                } else {
+                    field.element.addClass('error'); // Add error class to regular elements
+                }
+    
                 field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' is required.</div>');
+    
                 // Set the form validity flag to false
                 isFormValid = false;
-
-                // Skip the remaining checks for this field
-                continue;
-            }
-
-            if (!/^\+?\d{0,12}$/.test(value)) { // Check if it has more than 12 digits after optional "+"
-                Swal.fire({ text: field.name + " contains too many numbers.", icon: "warning" });
-                field.element.addClass('error');
-                field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' is required.</div>');
-                // Set the form validity flag to false
-                isFormValid = false;
-
+    
                 // Skip the remaining checks for this field
                 continue;
             }
         }
-
-        // Check if the field should only contain valid email addresses
-        if ((field.name === 'Reseller\'s Email Address' || field.name === 'End User\'s Email Address' || field.name === 'Send Copy To') && (value !== "" && value !== null && !/@/.test(value))) {
-            Swal.fire({ text: field.name + " should contain a valid email address.", icon: "warning" });
-            field.element.addClass('error');
-            field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' is required.</div>');
-            // Set the form validity flag to false
-            isFormValid = false;
-
-            // Skip the remaining checks for this field
-            continue;
+    
+        if (value !== "") {
+            if ((field.name === 'Reseller\'s Contact Number' || field.name === 'End User\'s Contact Number')) {
+                if (!/^\+?\d+$/.test(value)) {
+                    Swal.fire({ text: field.name + " should contain only numbers or start with a '+' sign.", icon: "warning" });
+    
+                    field.element.addClass('error');
+                    field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' should contain only numbers or start with a '+' sign.</div>');
+                    // Set the form validity flag to false
+                    isFormValid = false;
+    
+                    // Skip the remaining checks for this field
+                    continue;
+                }
+    
+                if (!/^\+?\d{0,12}$/.test(value)) { // Check if it has more than 12 digits after optional "+"
+                    Swal.fire({ text: field.name + " contains too many numbers.", icon: "warning" });
+                    field.element.addClass('error');
+                    field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' contains too many numbers.</div>');
+                    // Set the form validity flag to false
+                    isFormValid = false;
+    
+                    // Skip the remaining checks for this field
+                    continue;
+                }
+            }
+    
+            // Check if the field should only contain valid email addresses
+            if ((field.name === 'Reseller\'s Email Address' || field.name === 'End User\'s Email Address' || field.name === 'Send Copy To') && !/@/.test(value)) {
+                Swal.fire({ text: field.name + " should contain a valid email address.", icon: "warning" });
+                field.element.addClass('error');
+                field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' should contain a valid email address.</div>');
+                // Set the form validity flag to false
+                isFormValid = false;
+    
+                // Skip the remaining checks for this field
+                continue;
+            }
         }
     }
 
