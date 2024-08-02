@@ -237,26 +237,41 @@ document.addEventListener('DOMContentLoaded', function() {
                                         
                                         // Remove DataTables default heading
                                         $(win.document.head).append('<style>.dt-print-view h1 { display: none; }</style>');
-                                        
-                                        // Add logo to the top of the document
-                                        var imgSrc = "/assets/img/official-logo.png";
-                                        console.log('Image path:', imgSrc);  // Debugging: Log the image path to console
-                                        
-                                        // Image styling for fade effect and centering vertically and horizontally
-                                        var imgStyle = 'position:fixed; top:50%; left:50%; transform: translate(-50%, -50%); max-width: 50%; max-height: 50%; opacity:0.2;';
-                                        
-                                        // Prepend the image as a background to the body
-                                        $(win.document.body).prepend('<img src="' + imgSrc + '" style="' + imgStyle + '" />');
+                    
+                                         // Use an absolute path for the logo
+                                         var imgSrc = "/assets/img/official-logo.png"; // Ensure the path is absolute
+                                         console.log('Image path:', imgSrc);  // Debugging: Log the image path to console
+                     
+                                         // Image styling for fade effect and centering vertically and horizontally
+                                         var imgStyle = 'position:fixed; top:50%; left:50%; transform: translate(-50%, -50%); max-width: 50%; max-height: 50%; opacity:0.2;';
+                                         
+                                         // Create an image element and set its source
+                                         var img = new Image();
+                                         img.src = imgSrc;
+                                         img.style = imgStyle;
+                     
+                                         // Add load event listener to ensure the image is fully loaded
+                                         img.onload = function() {
+                                             console.log('Image loaded successfully');
+                                             $(win.document.body).prepend(img.outerHTML);
+                                         };
+                     
+                                         img.onerror = function() {
+                                             console.error('Failed to load image:', imgSrc);
+                                         };
                                         
                                         // Get the total row count
                                         var rowCount = $('#activity-accept-table').DataTable().rows().count();
                                         
                                         // Append total row count to every page
-                                        $(win.document.body).prepend('<div id="row-count" style="position: fixed; top: 0px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
+                                        $(win.document.body).prepend('<div id="row-count" style="position: absolute; top: 10px; right: 10px; font-size: 12px;">Total rows: ' + rowCount + '</div>');
+                    
+                                        var printTitle = '<div style="font-size: 20px; text-align: center;">ACTIVITY COMPLETION ACCEPTANCE REPORT</div>';
+                                        $(win.document.body).prepend(printTitle);
                                         
                                         // Apply styles to the table
                                         $(win.document.body)
-                                            .css('font-size', '10pt')
+                                            .css('font-size', '8pt')
                                             .find('table')
                                             .addClass('compact')
                                             .css({'font-size': 'inherit', 'z-index': '1'}); // Adjusting z-index of the table

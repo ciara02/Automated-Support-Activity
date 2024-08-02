@@ -10,7 +10,7 @@ background-color: #d3e4dc;
 
 .merit-demerit-table-btn{
     position: absolute;   
-    left: 11.3rem;
+    left: 17.2rem;
     z-index: 100;
     /* margin-top: 42px; */
 }
@@ -34,7 +34,7 @@ background-color: #d3e4dc;
 }
 
 #meritdemeritTable tbody td {
-    height: 50px; /* Adjust the height value as needed */
+    height: 70px; /* Adjust the height value as needed */
 }
 
  .custom-background{
@@ -67,4 +67,22 @@ background-color: #d3e4dc;
     display: inline;
     margin-right: 10px; /* Adjust margin as needed */
     width:auto;
+}
+
+.truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 400px; /* Adjust as needed */
+}
+
+.truncate:hover {
+    white-space: normal;
+    overflow: visible;
+}
+
+#meritdemeritTable th, #meritdemeritTable td {
+    white-space: normal; /* Allows text to wrap */
+    word-wrap: break-word; /* Breaks long words if necessary */
+    overflow-wrap: break-word; /* Ensures compatibility with all browsers */
 }
