@@ -749,14 +749,6 @@ class EditandCloneController extends Controller
             $activityReport->ar_project = $project->id; // Use the ID of tbl_project_list
 
             ///////////// Activity Details /////////
-
-            // if (!empty($ActivityDetailsActivityClone)) {
-            //     $activityReport->ar_activity = $ActivityDetailsActivityClone;
-            // } elseif (!empty($activity_detailsClone)) {
-            //     $activityReport->ar_activity = $activity_detailsClone;
-            // } else {
-            //     $activityReport->ar_activity = null;
-            // }
             if ($ActivityDetailsActivityClone !== $activityReport->ar_activity) {
                 $activityReport->ar_activity = $ActivityDetailsActivityClone;
             } elseif ($activity_detailsClone !== $activityReport->ar_activity) {

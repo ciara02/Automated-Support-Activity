@@ -1104,6 +1104,8 @@ class ActivityController extends Controller
             $act_report_activityType = $request->input('act_type_Input');
             $act_ProjectName = $request->input('selectedProjectName');
 
+            // dd($act_ProjectName);
+
             switch ($act_reportProgram) {
                 case 'sTraCert':
                     $act_reportProgram = 1;
@@ -1122,13 +1124,27 @@ class ActivityController extends Controller
                     break;
             }
 
+            
+
+            /////////////////////Project List/////////////////////////////////////////
+
+            $tbl_project_list = new tbl_project_list();
+            $tbl_project_list->proj_name = $act_ProjectName;
+            $tbl_project_list->proj_type_id = isset($validatedData['projectType_Dropdown_Input']) ? $validatedData['projectType_Dropdown_Input'] : null;
+            $tbl_project_list->save();
+            $ar_project_id = $tbl_project_list->id;
+
+            ///////////////////////////////////////////////////////////////////////////////
+
 
             $tbl_activityCreate = new tbl_activityReport();
 
             //Header
             $tbl_activityCreate->ar_report = $validatedData['report_Dropdown_Input'];
-            $tbl_activityCreate->ar_project = isset($validatedData['projectType_Dropdown_Input']) ? $validatedData['projectType_Dropdown_Input'] : null;
+       
+            $tbl_activityCreate->ar_project =  $ar_project_id;
             $tbl_activityCreate->ar_status = $validatedData['status_Dropdown_Input'];
+       
 
             // activity details    
             // Check if 'activityForm_Input' is set and not null
@@ -1255,17 +1271,6 @@ class ActivityController extends Controller
             $tbl_activityCreate->save();
 
 
-
-
-
-            /////////////////////Project List/////////////////////////////////////////
-
-            $tbl_project_list = new tbl_project_list();
-            $tbl_project_list->proj_name = $act_ProjectName;
-            $tbl_project_list->proj_type_id = $tbl_activityCreate->ar_project;
-            $tbl_project_list->save();
-
-            ///////////////////////////////////////////////////////////////////////////////
 
             // Retrieve the uploaded file
             $act_digiFlyers = $request->file('digiknowFlyers');
