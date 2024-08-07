@@ -792,10 +792,6 @@
                         <div class="card-body">
 
 
-
-                            <div id="othersMemo">
-
-
                                 <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
 
 
@@ -812,13 +808,12 @@
 
 
 
-                                        <input type="text" class="form-control" id="modal_memoIssued" name="modal_memoIssued" placeholder="mm/dd/yyyy">
+                                        <input type="date" class="form-control" id="modal_memoIssued" name="modal_memoIssued">
 
                                     </div>
 
 
                                 </div>
-                            </div>
 
 
                             <div class="form-group col  align-items-center gap-2 mb-2" style="margin-top: 15px;">
