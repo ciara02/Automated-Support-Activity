@@ -70,7 +70,6 @@ $(document).ready(function () {
       width: '100%',
       multiple: true,
       tags: true,
-      
       ajax: {
           url: '/ldap',
           dataType: 'json',
@@ -82,12 +81,12 @@ $(document).ready(function () {
           },
           processResults: function (data) {
               return {
-                  results: $.map(data, function (item) { 
+                  results: $.map(data, function (item) {
                       return {
                           id: item.engineer, // Use the engineer's name as the id
                           text: item.engineer // And display text
                       };
-                  }).sort(function(a, b) {
+                  }).sort(function (a, b) {
                       // Compare the engineer names (text) to sort them alphabetically
                       return a.text.localeCompare(b.text);
                   })
@@ -95,7 +94,15 @@ $(document).ready(function () {
           }
       }
   });
+
+  // Ensure the preselected option is recognized by Select2
+  var userName = '{{ Auth::user()->name }}';
+  if ($('#engineer').find("option[value='" + userName + "']").length) {
+      var newOption = new Option(userName, userName, true, true);
+      $('#engineer').append(newOption).trigger('change');
+  }
 });
+
 
 $(document).ready(function () {
   $('#prod_engineers').select2({
@@ -1056,6 +1063,18 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
     prodengrError.innerText = '';
   }
 
+    // Check if Copy to field is filled out
+    var sendCopyToSelect = document.getElementById('send_copy_to');
+    if (sendCopyToSelect && sendCopyToSelect.offsetParent !== null && sendCopyToSelect.value.length === 0) {
+        Swal.fire({ text: "Please notify the Manager, Supervisor, and / or Secondary Engineer for the PL. Kindly fill up Copy To field.", icon: "warning"});
+        // Add indicator
+        addIndicator(sendCopyToSelect);
+        copyToError.innerText = "Please specify the Manager to be notified";
+        // Scroll to the location of the indicator error
+        // scrollToElement(sendCopyToSelect);
+        return;
+    }
+
    // Check if Engineers Only field is filled out
    var EngineersSelect = document.getElementById('engineer');
    if (EngineersSelect  && EngineersSelect.offsetParent !== null && EngineersSelect.value.length === 0) {
@@ -1067,17 +1086,6 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
      return;
    }
   
-  // Check if Copy to field is filled out
-  var sendCopyToSelect = document.getElementById('send_copy_to');
-  if (sendCopyToSelect && sendCopyToSelect.offsetParent !== null && sendCopyToSelect.value.length === 0) {
-      Swal.fire({ text: "Please notify the Manager, Supervisor, and / or Secondary Engineer for the PL. Kindly fill up Copy To field.", icon: "warning"});
-      // Add indicator
-      addIndicator(sendCopyToSelect);
-      copyToError.innerText = "Please specify the Manager to be notified";
-      // Scroll to the location of the indicator error
-      // scrollToElement(sendCopyToSelect);
-      return;
-  }
   
   // Check if Resellers field is filled out
   var resellersInput = document.getElementById('resellers');
@@ -1109,22 +1117,59 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
       return;
   }
   
-  // Check if Resellers Email field is filled out
   var resellersEmailInput = document.getElementById('resellersEmail');
-  if (resellersEmailInput && resellersEmailInput.offsetParent !== null && resellersEmailInput.value.trim() === '') {
-      
-    Swal.fire({
-      text: 'Please specify the email address of ' + $('#resellers').val(),
-      icon: 'warning'
-    });
-    
+  var sendCopyToInput = document.getElementById('send_copy_To');
+  var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  
+  if (resellersEmailInput && resellersEmailInput.offsetParent !== null) {
+      if (resellersEmailInput.value.trim() === '') {
+          Swal.fire({
+              text: 'Please specify the email address of ' + $('#resellers').val(),
+              icon: 'warning'
+          });
+  
+          // Add indicator
+          addIndicator(resellersEmailInput);
+          resellersEmailError.innerText = "Please specify the Reseller's email address";
+          // Scroll to the location of the indicator error
+          // scrollToElement(resellersEmailInput);
+          return;
+      } else if (!emailPattern.test(resellersEmailInput.value.trim())) {
+          Swal.fire({
+              text: 'Please enter a valid email address for ' + $('#resellers').val(),
+              icon: 'warning'
+          });
+  
+          // Add indicator
+          addIndicator(resellersEmailInput);
+          resellersEmailError.innerText = "Please enter a valid Reseller's email address";
+          // Scroll to the location of the indicator error
+          // scrollToElement(resellersEmailInput);
+          return;
+      }
+  }
 
-      // Add indicator
-      addIndicator(resellersEmailInput);
-      resellersEmailError.innerText = "Please specify the Reseller's email address";
-      // Scroll to the location of the indicator error
-      // scrollToElement(resellersEmailInput);
-      return;
+  if (sendCopyToInput && sendCopyToInput.offsetParent !== null) {
+    var emails = sendCopyToInput.value.split(',');
+    var invalidEmails = emails.filter(function(email) {
+        return email.trim() !== '' && !emailPattern.test(email.trim());
+    });
+
+    if (invalidEmails.length > 0) {
+        Swal.fire({
+            text: 'Please enter valid email addresses separated by commas.',
+            icon: 'warning'
+        });
+
+        // Add indicator
+        addIndicator(sendCopyToInput);
+        document.getElementById('emailError').style.display = 'block';
+        // Scroll to the location of the indicator error
+        // scrollToElement(sendCopyToInput);
+        return;
+    } else {
+      document.getElementById('emailError').style.display = 'none';
+  }
   }
 
   if (reportVal !== '1'){
