@@ -1328,7 +1328,7 @@ function validateFormData() {
             // { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
-            // { element: $('#sendcopyto'), name: 'Send Copy To' }
+            { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
     }
 
@@ -1355,7 +1355,7 @@ function validateFormData() {
             { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
-            // { element: $('#sendcopyto'), name: 'Send Copy To' }
+            { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
         if (activityType === "POC (Proof of Concept)") {
             requiredFields.push(
@@ -1395,7 +1395,7 @@ function validateFormData() {
             { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
-            // { element: $('#sendcopyto'), name: 'Send Copy To' },
+            { element: $('#sendcopyto'), name: 'Send Copy To' },
             ////////////////// Customer, Activity Done, Agreements //////////////////////
             // { element: $('#customerReqfield'), name: 'Customer Request' },
             // { element: $('#activity_donefield'), name: 'Activity Done' },
@@ -1425,7 +1425,7 @@ function validateFormData() {
             { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
-            // { element: $('#sendcopyto'), name: 'Send Copy To' },
+            { element: $('#sendcopyto'), name: 'Send Copy To' },
             ////////////////// Customer, Activity Done, Agreements //////////////////////
             // { element: $('#customerReqfield'), name: 'Customer Request' },
             // { element: $('#activity_donefield'), name: 'Activity Done' },
@@ -1456,7 +1456,7 @@ function validateFormData() {
             { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
-            // { element: $('#sendcopyto'), name: 'Send Copy To' }
+            { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
         if (activityType === "POC (Proof of Concept)") {
             requiredFields.push(
@@ -1482,7 +1482,7 @@ function validateFormData() {
             { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
-            // { element: $('#sendcopyto'), name: 'Send Copy To' },
+            { element: $('#sendcopyto'), name: 'Send Copy To' },
             ////////////////// Customer, Activity Done, Agreements //////////////////////
             // { element: $('#customerReqfield'), name: 'Customer Request' },
             // { element: $('#activity_donefield'), name: 'Activity Done' },
@@ -1509,7 +1509,7 @@ function validateFormData() {
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             // { element: $('#venue'), name: 'Venue' },
-            // { element: $('#sendcopyto'), name: 'Send Copy To' }
+            { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
         if (activityType === "Technical Certification " || activityType === "Sales Certification") {
             requiredFields.push(
@@ -1545,7 +1545,7 @@ function validateFormData() {
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
             { element: $('#venue'), name: 'Venue' },
-            // { element: $('#sendcopyto'), name: 'Send Copy To' }
+            { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
         if (activityType === "DIGIKnow") {
             requiredFields.push(
@@ -1609,7 +1609,7 @@ function validateFormData() {
         field.element.closest('.col-md-4, .col-md-12, .form-group').find('.error-message').remove();
     
         if (value === undefined || value === "" || (field.element.is("select") && !field.element.find("option:selected").val())) {
-            if (field.name !== 'End User\'s Email Address' && field.name !== 'End User\'s Contact Number') {
+            if (field.name !== 'End User\'s Email Address' && field.name !== 'End User\'s Contact Number' && field.name !== 'Send Copy To') {
                 Swal.fire({ text: field.name + " is required.", icon: "warning" });
     
                 if (field.element.hasClass('select2-hidden-accessible')) {

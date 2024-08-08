@@ -211,10 +211,16 @@ class EditandCloneController extends Controller
             $activityReport->ar_project = $project->id; // Use the ID of tbl_project_list
 
             ///////////// Activity Details /////////
-            $activityReport->ar_activity = $activity_detailsClone;
+            // Concatenate the values if they are not the same
+            if ($ActivityDetailsActivityClone !== $activityReport->ar_activity || $activity_detailsClone !== $activityReport->ar_activity) {
+                $combinedActivity = $ActivityDetailsActivityClone . ' ' . $activity_detailsClone;
+                $activityReport->ar_activity = $combinedActivity;
+                $activityReport->save();
+            }
+
+
             $activityReport->ar_requester = $act_details_requesterClone;
             $activityReport->ar_date_filed = $DatefiledClone;
-            $activityReport->ar_activity =  $ActivityDetailsActivityClone;
             $activityReport->ar_date_needed =  $DateNeededClone;
             $activityReport->ar_instruction = $SpecialInstructionClone;
 
@@ -469,35 +475,31 @@ class EditandCloneController extends Controller
             // Iterate over the array of engineer names
             if (is_array($engineer_nameClone)) {
                 foreach ($engineer_nameClone as $engineerNameModal) {
-                    // Find the engineer in LDAP data
-                    $ldapEngineer = null;
-                    foreach ($ldapEngineers as $ldap) {
-                        if ($ldap->fullName === trim($engineerNameModal)) {
-                            $ldapEngineer = $ldap;
+                    $foundInLDAP = false;
+                    foreach ($ldapEngineers as $ldapEngineer) {
+                        if ($ldapEngineer->fullName === trim($engineerNameModal)) {
+                            $engineer = new tbl_engineers();
+                            $engineer->engr_name = $ldapEngineer->fullName;
+                            $engineer->engr_email = $ldapEngineer->email;
+                            $engineer->engr_ar_id = $activityReport->ar_id;
+                            $engineer->save();
+                            $foundInLDAP = true;
                             break;
                         }
                     }
 
-                    // If the engineer is not found in LDAP, use the authenticated user
-                    if (!$ldapEngineer) {
-                        $ldapEngineer = [
-                            'fullName' => Auth::user()->name,
-                            'email' => Auth::user()->email ?? null // Use null if email is not available
-                        ];
+                    // If not found in LDAP, use the authenticated user
+                    if (!$foundInLDAP) {
+                        $engineer = new tbl_engineers();
+                        $engineer->engr_name = Auth::user()->name;
+                        $engineer->engr_email = Auth::user()->email ?? null; // Use null if email is not available
+                        $engineer->engr_ar_id = $activityReport->ar_id;
+                        $engineer->save();
                     }
-
-                    // Save the engineer details
-                    $engineer = new tbl_engineers();
-                    $engineer->engr_name = $ldapEngineer['fullName'];
-                    $engineer->engr_email = $ldapEngineer['email'];
-                    $engineer->engr_ar_id = $activityReport->ar_id;
-                    $engineer->save();
                 }
             } else {
-                // Log an error if $engineer_nameClone is not an array
-                Log::error("Engineer names data is not an array.");
-            }
-
+                Log::error("Error occurred while processing Engineers.");
+            }       
 
 
 
