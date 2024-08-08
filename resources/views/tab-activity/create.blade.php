@@ -196,7 +196,7 @@
                         <div class="col-md-4 align-items-center gap-2">
                             <div class="col align-items-center gap-2">
                                 <label for="validationServer12" class="form-label">Resellers Email:</label>
-                                <input type="email" class="form-control" id="resellersEmail" value="" name="resellers_email_Input" >
+                                <input type="email" class="form-control" id="resellersEmail" value="" name="resellers_email_Input"  data-toggle="tooltip" data-placement="right" >
                             </div>
                             <div id="resellersEmailError" class="text-danger"></div>
                         </div>
@@ -324,19 +324,24 @@
                         <input type="hidden" id="prod_code_input"  name="productCodes[]">
                     
                        <div class="col align-items-center gap-2 ">
-                            <div class=" align-items-center mt-2">
-                                <div>
-                                    <label for="engineer" class="form-label me-2">Engineer:</label>
-                                    <select class="form-select gap-2" id="engineer" name="engineer_Input[]" value="{{ Auth::user()->name }}" aria-describedby="engineer" style="height: 75px;">
-                                    </select>
-                                </div>
-                                <div id="engrError" class="text-danger"></div>
+                        <div class="align-items-center mt-2">
+                            <div>
+                                <label for="engineer" class="form-label me-2">Engineer:</label>
+                                <select class="form-select gap-2" id="engineer" name="engineer_Input[]" value="{{ Auth::user()->name }}" aria-describedby="engineer" style="height: 75px;">
+                                    <option value="{{ Auth::user()->name }}" selected>{{ Auth::user()->name }}</option>
+                                </select>
                             </div>
+                            <div id="engrError" class="text-danger"></div>
+                        </div>
+                        
                             <div class="align-items-center mt-3">
-                                <label for="send_copy_To" class="form-label">Send Copy To:</label>
-                                <textarea class="form-control" id="send_copy_To" name="send_copy_To"
-                                          placeholder="Enter email addresses separated by comma, for internal and external contacts"
-                                          style="height: 100px;"></textarea>
+                                <div>
+                                    <label for="send_copy_To" class="form-label">Send Copy To:</label>
+                                    <textarea class="form-control" id="send_copy_To" name="send_copy_To"
+                                              placeholder="Enter email addresses separated by comma, for internal and external contacts"
+                                              style="height: 100px;"></textarea>
+                                </div>
+                                <div id="emailError" style="color: #DC3545; display: none;">Please enter valid email address</div>
                             </div>
                         </div>
                     <div class="col-md-4 mt-2" id="venue_form">
