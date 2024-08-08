@@ -560,20 +560,20 @@ $(document).ready(function () {
 
   function handleOthers(status, selectedValue) {
     if (["1", "2", "4", "5"].includes(status)) {
-      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn"]);
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn",  "venue_form"]);
     }
     if (selectedValue === "DIGIKnow") {
-      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "othersDigiKnow"]);
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "othersDigiKnow", "venue_form"]);
     } else if (selectedValue === "Internal Project") {
-      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "otherInternalProject"]);
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "otherInternalProject", "venue_form"]);
     } else if (selectedValue === "Perfect Attendance under Merit") {
-      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "attendancePerfect"]);
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "attendancePerfect", "venue_form"]);
     } else if (selectedValue === "Memo from HR under Demerit") {
-      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "othersMemo"]);
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "othersMemo", "venue_form"]);
     } else if (selectedValue === "Feedback On Engineer") {
-      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "engrFeedback"]);
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "engrFeedback", "venue_form"]);
     } else if (selectedValue === "Train To Retain (T2R)") {
-      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "dateStartEnd",]);
+      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "topic_input", "dateStartEnd", "venue_form"]);
     }
   }
 });
