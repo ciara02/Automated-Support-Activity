@@ -211,14 +211,13 @@ class EditandCloneController extends Controller
             $activityReport->ar_project = $project->id; // Use the ID of tbl_project_list
 
             ///////////// Activity Details /////////
-            // Concatenate the values if they are not the same
-            if ($ActivityDetailsActivityClone !== $activityReport->ar_activity || $activity_detailsClone !== $activityReport->ar_activity) {
-                $combinedActivity = $ActivityDetailsActivityClone . ' ' . $activity_detailsClone;
-                $activityReport->ar_activity = $combinedActivity;
-                $activityReport->save();
+            if (!empty($request->input('act_details'))) {
+                $activityReport->ar_activity = $request->input('act_details');
+            } elseif (!empty($request->input('act_details_activity'))) {
+                $activityReport->ar_activity = $request->input('act_details_activity');
+            } else {
+                $activityReport->ar_activity = null; // Handle empty case if needed
             }
-
-
             $activityReport->ar_requester = $act_details_requesterClone;
             $activityReport->ar_date_filed = $DatefiledClone;
             $activityReport->ar_date_needed =  $DateNeededClone;

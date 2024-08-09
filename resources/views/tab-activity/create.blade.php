@@ -43,6 +43,7 @@
                         <option value="2" class="MaintenanceAgreement">Maintenance Agreement</option>
                     </select>
                 </div>
+                <div id="projtype_buttonError" class="text-danger"></div>
             </div>
 
 
@@ -73,6 +74,7 @@
                     </select>
                 </div>
                 <input type="hidden" name="selectedProjectName" id="selectedProjectName">
+                <div id="myDropdownError" class="text-danger"></div>
             </div>
         </div>
     </div>

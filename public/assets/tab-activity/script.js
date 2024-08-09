@@ -977,6 +977,8 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   var statusDropdownValue = document.getElementById('statusDropdown').value;
   var venueInput = document.getElementById('venue');
 
+  var projtype_buttonError = document.getElementById('projtype_buttonError');
+  var myDropdownError = document.getElementById('myDropdownError');
   var activityError = document.getElementById('activityError');
   var activityError1 = document.getElementById('activityError1');
   var copyToError = document.getElementById('copyToError');
@@ -1017,6 +1019,31 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   var time_reportedError = document.getElementById('time_reportedError');
   var time_exitedError = document.getElementById('time_exitedError');
 
+  var projTypeSelect = document.getElementById('projtype_button');
+  if (projTypeSelect  && projTypeSelect.offsetParent !== null && projTypeSelect.value.length === 0) {
+    Swal.fire({ text: "Project Type is required", icon: "warning"});
+    addIndicator(projTypeSelect);
+    // Scroll to the location of the indicator error
+    projtype_buttonError.innerText = "Please select Project Type";
+    // scrollToElement(prodEngineersSelect);
+    return;
+  }else {
+    // Clear error message if input is valid
+    projtype_buttonError.innerText = '';
+  }
+
+  var myDropdownSelect = document.getElementById('myDropdown');
+  if (myDropdownSelect  && myDropdownSelect.offsetParent !== null && myDropdownSelect.value.length === 0) {
+    Swal.fire({ text: "Project Name is required", icon: "warning"});
+    addIndicator(myDropdownSelect);
+    // Scroll to the location of the indicator error
+    myDropdownError.innerText = "Please select Project Name";
+    // scrollToElement(prodEngineersSelect);
+    return;
+  }else {
+    // Clear error message if input is valid
+    myDropdownError.innerText = '';
+  }
 
   // Check if the activity input field is visible and required
   var activityInput = document.getElementById('activityinput');
@@ -1676,6 +1703,13 @@ $('#prod_engineers, #send_copy_to, #Activity_Type_Create, #product_line_select, 
   } else {
     // If no options are selected, add the indicator
     addIndicator(this);
+  }
+});
+
+document.getElementById('projtype_button').addEventListener('input', function() {
+  var projtype_buttonError = document.getElementById('projtype_buttonError');
+  if (this.value.trim() !== '') {
+    projtype_buttonError.innerText = '';
   }
 });
 
