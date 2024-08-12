@@ -1,8 +1,7 @@
 @extends('layouts.base')
 @section('content')
-    @include('Modal.activity-report-modal')
-    @include('Modal.quick-add-activity-modal')
-
+    {{--  --}}
+    
     <!-- Include Bootstrap CSS -->
     <link rel="stylesheet" type="text/css"
         href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
@@ -30,17 +29,21 @@
 
 
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
 
-    <div class="mx-auto mt-3" style="width:90%">
+    <div class="mx-auto" style="width:90%">
         @if (session()->has('success'))
-            <div style="background-color: rgb(119, 205, 119); color: rgb(0, 0, 0); padding: 15px; border-radius: 5px; position: relative;">
+            <div
+                style="background-color: rgb(119, 205, 119); color: rgb(0, 0, 0); padding: 15px; border-radius: 5px; position: relative;">
                 {{ session()->get('success') }}
-                <button style="background: none; border: none; color: rgb(63, 56, 56); font-size: 20px; position: absolute; top: 10px; right: 10px; cursor: pointer;" onclick="this.parentElement.style.display='none';">&times;</button>
+                <button
+                    style="background: none; border: none; color: rgb(63, 56, 56); font-size: 20px; position: absolute; top: 10px; right: 10px; cursor: pointer;"
+                    onclick="this.parentElement.style.display='none';">&times;</button>
             </div>
         @endif
     </div>
-    
-    <p class="title">ACTIVITY REPORTS</p>
+
+    <p class="title-text"><i class="bi bi-house-door-fill" style="color: #6f42c1"></i> Activity Reports</p>
 
     <div id="loading-overlay" style="display:none;">
         <div class="spinner"></div>
@@ -53,33 +56,29 @@
         </div>
     </div>
 
-
-    <div class="row d-flex flex-row justify-content-center align-items-center">
-
-
-
-        <div class="col-2 p-2 align-items-center">
+    <p>Filter by Date & Engineers:</p>
+    <div class="d-flex align-items-center" style="gap: 1rem; margin-bottom: 1rem;">
+        <div class="d-flex align-items-center">
             <label class="pe-2"><b>From:</b></label>
-
-                <input type="date" class="form-control startDate" name="StartDate" id="startDate" placeholder="mm/dd/yyyy"/>
+            <input type="date" class="form-control startDate" name="StartDate" id="startDate" placeholder="mm/dd/yyyy" />
         </div>
-            
-        <div class="col-2 p-2 align-items-center">
+
+        <div class="d-flex align-items-center">
             <label class="pe-2"><b>To:</b></label>
-
-                <input type="date" class="form-control endDate" name="EndDate" id="endDate" placeholder="mm/dd/yyyy"/>
-
+            <input type="date" class="form-control endDate" name="EndDate" id="endDate" placeholder="mm/dd/yyyy" />
         </div>
 
-        <div class="col-2 p-2 align-items-center">
+        <div class="d-flex align-items-center engineer-input-container">
             <label class="pe-2"><b>Engineer(s):</b></label>
             <select class="form-control" id="engineername" name="engineers[]"></select>
         </div>
 
-        <div class="col-1 p-2 mt-3" id="filterContainer">
-            <div class="input-with-icon">
-                <input type="submit" value="Filter" name="search" class="btn btn-outline-primary" />
-                <i class="bi bi-funnel-fill"></i>
+        <div class="d-flex align-items-center">
+            <div id="filterContainer" class="margin-top: 1rem">
+                <button type="submit" name="search" class="find-btn d-flex align-items-center" style="gap: 0.5rem">
+                    <i class="bi bi-funnel-fill"></i>
+                    <span>Filter</span>
+                </button>
             </div>
 
             <div id="loading" style="display: none;">
@@ -87,25 +86,18 @@
                     <span class="visually-hidden">Loading...</span>
                 </div>
             </div>
-
-
         </div>
-
     </div>
-
-
 
     <div class="datatable_custom_style">
         <div class="datatable_custom_borderbox">
             <!-- Button trigger modal -->
             <div class="table-btn-container">
                 <div id="printButtonContainer"></div> <!-- Placeholder for the print button -->
-                <a class="btn btn-primary new-activity" href="{{ route('tab-activity.create') }}" role="button"><i
-                        class="bi bi-plus-lg"></i> New Activity</a>
-
+                <a class="main-btn" href="{{ route('tab-activity.create') }}" role="button"><i class="bi bi-plus-lg"></i> New Activity</a>
             </div>
 
-            <table id="datatable1" class="row-border" style="width:100%; overflow-x: auto;">
+            <table id="datatable1" class="basic-border" style="width:100%; overflow-x: auto;">
                 <thead>
                     <tr>
                         <th>Date</th>
@@ -142,8 +134,12 @@
                 </tbody>
             </table>
         </div>
-       
+
     </div>
+
+    @include('Modal.activity-report-modal')
+    @include('Modal.quick-add-activity-modal')
+
     @if ($errors->any())
         <script>
             window.alert("{{ $errors->first('message') }}");

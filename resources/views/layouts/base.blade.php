@@ -27,16 +27,9 @@
 </head>
 
 <body>
-
-
-    {{-- <div class="p-4" style="background-color: rgba(43, 0, 117, 0.7); color: rgb(255, 255, 255); text-align: center;">
-        <h1><b>Automated Support Activity Web System</b></h1>
-    </div> --}}
-
-    <nav class="navbar navbar-expand-sm" >
+    {{-- <nav class="navbar navbar-expand-sm" >
         <div class="container-fluid">
             <a class="navbar-brand" href="{{ route('tab-activity.index') }}"><b>ASA</b></a>
-            {{-- <div class="vl"></div> --}}
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
                 aria-label="Toggle navigation">
@@ -86,9 +79,9 @@
                         <a class="nav-link {{'tab-report/index' == request()->path() ? 'active' : ''}}" id="report" href="{{ route('tab-report.index') }}"><i class="bi bi-bar-chart-line-fill h6"></i><b> Reports</b></a>
                     </li>
 
-                    {{-- <li class="nav-item ">
+                    <li class="nav-item ">
                         <a class="nav-link {{'tab-manday/index' == request()->path() ? 'active' : ''}}" id="manday" href="{{ route('tab-manday.index') }}"><i class="bi bi-clock-history h4"></i><b> Manday</b></a>
-                    </li> --}}
+                    </li>
 
                     <li class="nav-item ">
                         <a class="nav-link {{'tab-certifications/certifications' == request()->path() ? 'active' : ''}}" id="certification"
@@ -128,18 +121,84 @@
 
             </div>
         </div>
+    </nav> --}}
+    <div class="wrapper">
+        <nav>
+            <ul>
+                <li>
+                    <div class="nav-logo-container">
+                        <a href="{{ route('tab-activity.index') }}" class="flex">
+                            <span>ASA</span>
+                        </a>
+                    </div>
 
-    </nav>
+                </li>
+                <li>
+                    <a class="nav-item {{ 'tab-activity' == request()->path() || 'tab-activity/act-completion-accept' == request()->path() ? 'active' : '' }}"
+                        href="#">
+                        <i class="bi bi-house-door-fill" style="color: #6f42c1"></i>Activity
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-item {{ 'tab-point-system/merit-demerit' == request()->path() ? 'active' : '' }}"
+                        href="{{ route('tab-point-system.index') }}" id="pointSystem">
+                        <i class="bi bi-star-fill" style="color: #ffc107"></i>Point System
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-item dropdown-toggle {{ ('tab-isupport-service/implementation' == request()->path() || 'tab-isupport-service/maintenance-agreement' == request()->path() ? 'active' : '' || 'tab-isupport-service/project-sign-off' == request()->path()) ? 'active' : '' }}"
+                        href="#" id="iSupport">
+                        <i class="bi bi-inboxes-fill" style="color: #dc3545"></i></i>iSupport Services
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-item {{ 'tab-report/index' == request()->path() ? 'active' : '' }}"
+                        href="{{ route('tab-report.index') }}" id="report">
+                        <i class="bi bi-bar-chart-line-fill" style="color: #e83e8c"></i>Reports
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-item {{ 'tab-certifications/certifications' == request()->path() ? 'active' : '' }}"
+                        href="{{ route('tab-certifications.certification') }}" id="certification">
+                        <i class="bi bi-mortarboard-fill" style="color: #20c997"></i>Certifications
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-item {{ 'tab-experience-center/experience-center' == request()->path() ? 'active' : '' }}"
+                        href="{{ route('tab-experience-center.experience-center') }}" id="experienceCenter">
+                        <i class="bi bi-briefcase-fill" style="color: #28a745"></i>Experience Center
+                    </a>
+                </li>
 
-    @yield('content')
+                <li>
+                    <span class="nav-item-username">
+                        <i class="bi bi-person-fill" style="color: #adb5bd"></i>
+                        {{ Auth::user()->name }}
+                    </span>
+                </li>
 
-    <footer class="footer">
+                <li>
+                    <a class="nav-item" href="/getlogout">
+                        <i class="bi bi-door-closed-fill" style="color: #dc3545"></i>
+                        Logout
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <main>
+            @yield('content')
+        </main>
+    </div>
+
+    {{-- <footer class="footer">
         <div class="mt-5 p-3 bg-dark text-white text-center fixed-bottom">
             <p class="mb-0">© 2024 Copyright VST-ECS Phils. All rights reserved.</p>
         </div>
-    </footer>
+    </footer> --}}
+
+    <!-- Include your script.js file -->
+<script src="{{ asset('assets/tab-layout/stylebase_script.js') }}"></script>
 </body>
 
 </html>
- <!-- Include your script.js file -->
- <script src="{{ asset('assets/tab-layout/stylebase_script.js') }}"></script>

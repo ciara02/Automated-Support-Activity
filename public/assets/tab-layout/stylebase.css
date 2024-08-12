@@ -1,13 +1,15 @@
 :root {
-    --base-color: #FFFFFF;
-    --accent-color: #bddccd;
-    --active-color: #ffffff;
-    --navbar-color: #b2e3cb;
+    --text-color: #272727;
+    --primary-color: #212529;
+    --accent-color: #79AC78;
+
+    --front-color: #fefeff;
+    --back-color: #fbfafb;
 }
 
 .error {
     border: 2px solid red !important;
-  }
+}
 
 #filterContainer {
     display: flex;
@@ -20,28 +22,122 @@
     /* Add margin between filter button and loading animation */
 }
 
-.custom-border{
+.custom-border {
     border: solid 1px #d3e4dc;
     border-radius: 10px;
 }
 
 /* BODY */
-body {
-    font-family: Verdana, sans-serif;
-    overflow-x: hidden;
-    min-height: 100vh;
-    font-size: 14px;
+
+/* TEXTS & TITLES */
+a {
+    text-decoration: none !important;
 }
 
-.allbody {
-    padding-right:40px;
-    padding-left: 40px;
+.title-text {
+    font-size: 1.5rem;
+    font-weight: bold;
 }
 
 /* FLEX, MARGINS, & POSITIONS */
 .custom-flex {
     display: flex;
     align-items: center;
+}
+
+/* WRAPPER */
+.wrapper {
+    background-color: #f4f4f4;
+    height: 100vh;
+}
+
+/* NAV */
+nav {
+    position: fixed;
+    width: 256px;
+    height: 100%;
+    background-color: var(--primary-color);
+    /* background: rgb(0, 0, 0);
+    background: linear-gradient(45deg, rgba(0, 0, 0, 1) 0%, rgba(9, 100, 121, 1) 59%, rgba(0, 202, 255, 1) 100%); */
+
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    height: 100%;
+    padding: 1rem 0rem;
+    box-sizing: border-box;
+}
+
+.nav-logo-container {
+    /* border: 1px solid #fff; */
+    margin: 1rem;
+    padding: 0rem 1rem;
+}
+
+.nav-logo {
+    width: 3rem;
+    padding-right: 1rem;
+    border-right: 1px solid #cccccc39;
+}
+
+.nav-logo-container span {
+    color: var(--front-color);
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.nav-item,
+.nav-item-username {
+    color: var(--front-color);
+    padding: 0.5rem 0.75rem;
+    margin: 0rem 1rem;
+    border-radius: 1.5rem;
+    display: block;
+    transition: 200ms;
+}
+
+.nav-item i,
+.nav-item-username i {
+    color: var(--front-color);
+    font-size: 20px;
+    padding-right: 1rem;
+}
+
+.nav-item:hover {
+    color: var(--front-color);
+    background-color: rgba(254, 254, 255, 0.25);
+}
+
+.nav-item.active {
+    background-color: var(--front-color);
+    color: var(--primary-color);
+}
+
+.nav-item.active i {
+    color: var(--primary-color);
+}
+
+nav li:nth-child(8) {
+    margin-top: auto;
+}
+
+nav li:last-child a:hover i::before {
+    content: "\F307"
+}
+
+/* MAIN */
+main {
+    position: relative;
+    min-height: 100%;
+    height: fit-content;
+    margin-left: 256px;
+    background-color: var(--back-color);
+    padding: 1rem;
+    box-sizing: border-box;
 }
 
 /* TEXT */
@@ -64,170 +160,61 @@ body {
     text-transform: uppercase;
 }
 
+/* DIVS */
+.engineer-input-container {
+    width: 512px;
+}
+
 /* BTN */
 .table-btn-container {
     margin-bottom: 1rem;
     display: flex;
 }
 
-/* navbar-hover */
-/* Apply styles to the dropdown menu when its parent is hovered */
-.nav-item.dropdown:hover .dropdown-menu {
+.main-btn,
+.find-btn,
+.cancel-btn {
+    background-color: var(--accent-color);
+    color: var(--front-color);
     display: block;
-}
-
-/* Apply styles to the dropdown items when hovered */
-.dropdown-item:hover {
-    background-color: #f8f9fa;
-    /* Change to desired hover background color */
-}
-
-/* NAV */
-/* Navigation Bar width*/
-.navbar {
-    background-color: var(--navbar-color);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    width: 100%;
-    position: relative;
-    border: #b1bfb8 1px solid;
-    /* Ensure indicator positioning relative to navbar */
-}
-
-.navbar-brand {
-    margin-left: 2%;
-    margin-right: 2%;
-    font-size: 30px;
-    color: #292929;
-    /* font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; */
-    font-family: "Times New Roman", Times, serif;
-}
-
-.vl {
-    border-left: 1px solid rgb(118, 147, 126);
-    height: 50px;
-    margin-right: 10px;
-}
-
-
-.nav-link {
-    position: relative;
-    border-radius: 5px;
-    color: rgb(100, 100, 100);
-}
-
-.nav-link:hover{
-    color: #000000;
-}
-
-/* .centered-nav {
-    margin: 0 auto;
-    display: flex;
-    justify-content: center;
-} */
-
-/* .indicator {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 2px;
-    background-color: #444444;
-    transition: transform 0.3s ease;
-} */
-
-/* Animated hover effect */
-.nav-item .nav-link::after {
-    content: '';
-    height: 3px;
-    width: 0;
-    background-color: #ffffff;
-    position: absolute;
-    bottom: -19px;
-    left: 50%;
-    transform: translateX(-50%);
-    transition: width 0.3s ease;
-}
-
-.nav-item:hover .nav-link::after,
-.nav-item.dropdown.show .nav-link::after {
-    width: calc(100% - 20px);
-    /* Adjust as needed */
-}
-
-/* Animated hover effect for dropdown toggle */
-.nav-item .dropdown-toggle::after {
-    content: '';
-    height: 2px;
-    width: 0;
-    background-color: transparent;
-    color:transparent;
-    position: absolute;
-    bottom: -19px;
-    left: 50%;
-    transform: translateX(-50%);
-    transition: width 0.3s ease;
-}
-
-.nav-item .dropdown-toggle:hover::after {
-    width: calc(0% - 0px);
-    /* Adjust as needed */
-}
-
-
-.nav-item .nav-link {
-    position: relative; /* Needed for the pseudo-element to be positioned relative to the nav link */
-    padding-bottom: 5px; /* Adjust padding as needed to create space for the line */
-}
-
-.nav-item .nav-link.active::after {
-    content: '';
-    position: absolute;
-    left: 10;
-    bottom: 10;
-    width: 100%;
-    height: 3px; /* Adjust the height of the line as needed */
-    background-color: var(--active-color); /* Change to desired active line color */
-}
-
-
-.navbar-expand-sm .navbar-nav .account-btn .nav-link {
-    background-color: transparent;
-    font-size: 1rem;
+    width: fit-content;
+    padding: 0.5rem 1.5rem;
+    /* border-radius: .25rem; */
     border: none;
-    padding: 0.45rem .75rem;
-    margin: 0; /* Removes any margin */
+    cursor: pointer;
+    transition: 300ms;
 }
 
-.nav-item .nav-link span {
-    display: inline-block;
-    vertical-align: middle;
+.find-btn {
+    background-color: var(--accent-color);
+    border-radius: 1.5rem;
 }
 
-.nav-item{
-    font-size: 13px;
+.find-btn i {
+    color: var(--front-color);
 }
 
-/* Current User dropdown layout*/
-.current-user {
-    right: 0;
-    left: auto !important;
+.main-btn:hover {
+    color: var(--front-color);
+    background-color: #679566;
 }
 
-/* navigation left side dropdowns */
-.sub-menu {
-    right: auto;
-    left: 0;
+.find-btn:hover {
+    background-color: #679566;
 }
-  
-/* Override hover effect for active submenu items */
-.dropdown-menu .dropdown-item.active:hover {
- background-color: #0397D6; /* Set background color for active submenu items on hover */
- }
 
- .dropdown-menu .dropdown-item.active {
-    background-color: #0397D6; /* Set background color for active submenu items on hover */
-    }
-     
-  
+.cancel-btn {
+    background-color: #ccc;
+}
+
+/* DATATABLE BTNS */
+.datatable-btn {
+    /* background-color: transparent; */
+    background-color: #007bff;
+    display: block;
+    width: fit-content;
+    padding: 0.5rem 1.5rem;
+}
 
 /* Bootstrap */
 div.dataTables_wrapper div.dataTables_length select {
@@ -235,13 +222,28 @@ div.dataTables_wrapper div.dataTables_length select {
     display: inline-block;
 }
 
-/* .dataTables_wrapper {
-    margin-bottom: 100px;
-} */
+/* Basic pagination button styles */
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    background-color: transparent;
+    padding: 0.25rem !important;
+    margin: 0 !important;
+}
 
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: none;
+    border: 1px solid transparent !important;
+    color: black !important;
+    /*change the hover text color*/
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:active {
+    background: none;
+    border: 1px solid transparent !important;
+    color: transparent !important;
+}
 
 .dataTables_scrollBody {
-    max-height: calc(100vh - 100px); 
+    max-height: calc(100vh - 100px);
     overflow-y: auto;
 }
 
@@ -258,46 +260,49 @@ div.dataTables_wrapper div.dataTables_length select {
     bottom: 0;
     left: 0;
     width: 100%;
-    background-color: #f8f9fa; /* Example background color */
-    padding: 10px; /* Example padding */
+    background-color: #f8f9fa;
+    /* Example background color */
+    padding: 10px;
+    /* Example padding */
 }
 
 /* TABLE */
-table {
+table.basic-border {
     width: 100%;
     text-align: left;
     border-collapse: collapse;
     white-space: nowrap;
 }
 
-table.table-for-print {
-    text-align: left;
-    color: #464646;
-    border-collapse: collapse;
-    font-size: 0.75rem;
-}
-
-table.table-for-print tr th,
-table.table-for-print tr td {
+table.basic-border tr th,
+table.basic-border tr td {
     padding: 0.5rem;
-    border: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+    border-right: 1px solid #ccc;
 }
 
-.table-for-print tr th {
-    text-align: center;
-    border-bottom: 3px solid #ccc;
+table.basic-border tr td:first-child,
+table.basic-border tr th:first-child {
+    border-left: 1px solid #ccc;
 }
 
-table.table-for-print {
+table.basic-border tr th {
+    border-top: 1px solid #ccc;
+}
+
+table.basic-border {
     white-space: normal;
 }
 
 .dataTables_wrapper tbody .highlight td {
-    background-color: var(--accent-color);
+    background-color: #f5f5f5;
 }
 
-table.dataTable th{
-    /* background-color:  #a1f9d1; */
+.dataTables_wrapper.no-footer .dataTables_scrollBody {
+    border: 0px;
+}
+
+table.dataTable th {
     text-transform: uppercase;
 }
 
@@ -324,7 +329,7 @@ table.dataTable th{
 /* Display Form CSS in Modal */
 
 .lower-buttons {
-    margin-top: 10px; 
+    margin-top: 10px;
 }
 
 .Reports {
@@ -344,23 +349,28 @@ table.dataTable th{
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-direction: column; /* Stack progress bar and text vertically */
-  }
-  
-  #loadingScreen .progress {
-    margin-top: 10px; /* Space between text and progress bar */
-  }
-  
-  #loadingScreen p {
-    font-size: 1.2rem; /* Adjust font size as needed */
-    color: #000; /* Adjust color as needed */
-  }
+    flex-direction: column;
+    /* Stack progress bar and text vertically */
+}
+
+#loadingScreen .progress {
+    margin-top: 10px;
+    /* Space between text and progress bar */
+}
+
+#loadingScreen p {
+    font-size: 1.2rem;
+    /* Adjust font size as needed */
+    color: #000;
+    /* Adjust color as needed */
+}
 
 .truncate {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 200px; /* Adjust as needed */
+    max-width: 200px;
+    /* Adjust as needed */
 }
 
 .truncate:hover {
@@ -370,18 +380,18 @@ table.dataTable th{
 
 .error {
     border: 2px solid red !important;
-  }
+}
 
 /* Add this CSS to your styles */
 .highlight-hover {
     transition: background-color 0.3s ease, text-decoration 0.3s ease;
 }
 
-.highlight-hover:hover td{
-    background-color: var(--accent-color);
+.highlight-hover:hover td {
+    background-color: #f5f5f5;
 }
 
-.highlight-hover:hover td:hover{
+.highlight-hover:hover td:hover {
     text-decoration: underline;
     cursor: pointer;
 }
@@ -392,7 +402,8 @@ table.dataTable th{
 }
 
 .input-with-icon input {
-    padding-left: 2rem; /* Adjust padding to make space for the icon */
+    padding-left: 2rem;
+    /* Adjust padding to make space for the icon */
 }
 
 .input-with-icon .bi-funnel-fill {
@@ -402,42 +413,55 @@ table.dataTable th{
     color: #0d6efd;
     /* transform: translateY(-50%); */
     font-size: 14px;
-    pointer-events: none; /* Ensure the icon doesn't interfere with clicking */
+    pointer-events: none;
+    /* Ensure the icon doesn't interfere with clicking */
 }
 
-.input-with-icon input:hover + .bi-funnel-fill
-        {
-        color: #ffffff; /* Change icon color on hover */
+.input-with-icon input:hover+.bi-funnel-fill {
+    color: #ffffff;
+    /* Change icon color on hover */
 }
 
- /* Custom Styles for Date Picker */
- .datepicker {
-    background-color: #ffffff; /* Change background color */
-    border: 1px solid #ccc;    /* Change border color */
+/* Custom Styles for Date Picker */
+.datepicker {
+    background-color: #ffffff;
+    /* Change background color */
+    border: 1px solid #ccc;
+    /* Change border color */
 }
+
 .datepicker table {
     width: 100%;
 }
-.datepicker table tr td, .datepicker table tr th {
-    padding: 10px;            /* Add padding */
-    border-radius: 5px;       /* Add border radius */
+
+.datepicker table tr td,
+.datepicker table tr th {
+    padding: 10px;
+    /* Add padding */
+    border-radius: 5px;
+    /* Add border radius */
 }
+
 .datepicker table tr td.active,
 .datepicker table tr td.active:hover,
 .datepicker table tr td.active:focus {
-    background-color: #007bff; /* Change active date background color */
-    color: #fff;               /* Change active date text color */
+    background-color: #007bff;
+    /* Change active date background color */
+    color: #fff;
+    /* Change active date text color */
 }
+
 .datepicker table tr td.today,
 .datepicker table tr td.today:hover,
 .datepicker table tr td.today:focus {
-    background-color: #ffc107; /* Change today date background color */
-    color: #000;               /* Change today date text color */
+    background-color: #ffc107;
+    /* Change today date background color */
+    color: #000;
+    /* Change today date text color */
 }
 
-
-.bi::before, 
-[class*=" bi-"]::before, 
+.bi::before,
+[class*=" bi-"]::before,
 [class^=bi-]::before {
     display: inline-block;
     font-family: bootstrap-icons !important;
@@ -446,30 +470,25 @@ table.dataTable th{
     font-variant: normal;
     text-transform: none;
     line-height: 1;
-    vertical-align: 0.5px; 
+    vertical-align: 0.5px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
 .btn:hover {
-    transform: scale(1.01); /* Scale up the button */
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); /* Add shadow for pop-up effect */
+    transform: scale(1.01);
+    /* Scale up the button */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    /* Add shadow for pop-up effect */
     color: white;
-  }
+}
 
-  .btn{
+.btn {
     border-radius: 2px;
-  }
+}
 
-  .datatable_custom_style{
-    padding-top: 2%;
-    padding-left: 4%;
-    padding-right: 4%;
-    
-  }
-
-  .datatable_custom_borderbox{
-    padding: 2%;
-    border: #ccc 1px thin;
-    box-shadow: 0 0px 2px rgba(0, 0, 0, 0.3);
-  }
+.datatable_custom_borderbox {
+    background-color: var(--front-color);
+    padding: 1rem;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
