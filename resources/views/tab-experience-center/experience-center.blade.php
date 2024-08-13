@@ -1,6 +1,6 @@
 @extends('layouts.base')
 @section('content')
-@include('Modal.activity-report-modal')
+
     <!-- Include DataTables CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
 
@@ -9,14 +9,13 @@
 
     <!-- Select2 CSS -->
 <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
-<div id="alerts-container">
+
     @if (session()->has('status'))
         <div class="alert alert-success alert-dismissible">
             {{ session()->get('status') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     @endif
-</div>
 
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
@@ -92,7 +91,7 @@
 
 
     </div>
-
+    @include('Modal.activity-report-modal')
     <!-- Include jQuery before other scripts -->
 
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
