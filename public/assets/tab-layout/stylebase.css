@@ -107,7 +107,8 @@ nav ul {
     padding-right: 1rem;
 }
 
-.nav-item:hover {
+.nav-item:hover,
+.submenu li a:hover {
     color: var(--front-color);
     background-color: rgba(254, 254, 255, 0.25);
 }
@@ -127,6 +128,43 @@ nav li:nth-child(8) {
 
 nav li:last-child a:hover i::before {
     content: "\F307"
+}
+
+/* Submenu styling */
+.submenu {
+    display: none;
+    padding: 0.5rem 0 0 1.25rem;
+}
+
+.submenu.show {
+    display: block;
+}
+
+.submenu li a{
+    color: var(--front-color);
+    padding: 0.25rem 0.75rem;
+    margin: 0rem 1rem;
+    margin-bottom: 0.25rem;
+    border-radius: 1.5rem;
+    display: flex;
+}
+
+.submenu li a.active-submenu {
+    background-color: rgba(254, 254, 255, 0.25);
+}
+
+ul.submenu li a i {
+    color: var(--front-color);
+    float: left;
+}
+
+ul.submenu li:last-child a:hover i::before {
+    content: "\F309"
+}
+
+/* Arrow rotation for expanded submenu */
+.nav-item .arrow {
+    float: right;
 }
 
 /* MAIN */

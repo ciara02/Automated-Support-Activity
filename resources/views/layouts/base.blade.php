@@ -36,13 +36,16 @@
                             <span>ASA</span>
                         </a>
                     </div>
-
                 </li>
                 <li>
-                    <a class="nav-item {{ 'tab-activity' == request()->path() || 'tab-activity/act-completion-accept' == request()->path() ? 'active' : '' }}"
-                        href="#">
+                    <a class="nav-item {{ request()->is('tab-activity*') ? 'active' : '' }}" href="#" id="activityMenu">
                         <i class="bi bi-house-door-fill" style="color: #6f42c1"></i>Activity
+                        <i class="arrow bi bi-caret-down-fill" id="activityArrow"></i>
                     </a>
+                    <ul class="submenu {{ request()->is('tab-activity*') ? 'show' : '' }}" id="activitySubmenu">
+                        <li><a class="{{ request()->is('tab-activity') ? 'active-submenu' : '' }}" href="{{ route('tab-activity.index') }}"><i class="bi bi-dot"></i>Activity Reports</a></li>
+                        <li><a class="{{ request()->is('tab-activity/ActivityCompletionAcceptance') ? 'active-submenu' : '' }}" href="{{ route('tab-activity-completion-acceptance.index') }}"><i class="bi bi-dot"></i>Activity Completion Acceptance</a></li>
+                    </ul>
                 </li>
                 <li>
                     <a class="nav-item {{ 'tab-point-system/merit-demerit' == request()->path() ? 'active' : '' }}"
@@ -51,25 +54,30 @@
                     </a>
                 </li>
                 <li>
-                    <a class="nav-item dropdown-toggle {{ ('tab-isupport-service/implementation' == request()->path() || 'tab-isupport-service/maintenance-agreement' == request()->path() ? 'active' : '' || 'tab-isupport-service/project-sign-off' == request()->path()) ? 'active' : '' }}"
-                        href="#" id="iSupport">
-                        <i class="bi bi-inboxes-fill" style="color: #dc3545"></i></i>iSupport Services
+                    <a class="nav-item {{ request()->is('tab-isupport-service*') ? 'active' : '' }}" href="#" id="isupportMenu">
+                        <i class="bi bi-inboxes-fill" style="color: #dc3545"></i>iSupport Services
+                        <i class="arrow bi bi-caret-down-fill" id="isupportArrow"></i>
                     </a>
+                    <ul class="submenu {{ request()->is('tab-isupport-service*') ? 'show' : '' }}" id="isupportSubmenu">
+                        <li><a class="{{ request()->is('tab-isupport-service/implementation') ? 'active-submenu' : '' }}" href="{{ route('tab-isupport-service.implementation.index') }}"><i class="bi bi-dot"></i>Implementation</a></li>
+                        <li><a class="{{ request()->is('tab-isupport-service/maintenance-agreement') ? 'active-submenu' : '' }}" href="{{ route('tab-isupport-service.maintenance-agreement.index') }}"><i class="bi bi-dot"></i>Maintenance Agreement</a></li>
+                        <li><a class="{{ request()->is('tab-isupport-service/project-sign-off') ? 'active-submenu' : '' }}" href="{{ route('tab-isupport-service.project-sign-off.index') }}"><i class="bi bi-dot"></i>Project Sign-off</a></li>
+                    </ul>
                 </li>
                 <li>
-                    <a class="nav-item {{ 'tab-report/index' == request()->path() ? 'active' : '' }}"
+                    <a class="nav-item {{ request()->is('tab-report/index') ? 'active' : '' }}"
                         href="{{ route('tab-report.index') }}" id="report">
                         <i class="bi bi-bar-chart-line-fill" style="color: #e83e8c"></i>Reports
                     </a>
                 </li>
                 <li>
-                    <a class="nav-item {{ 'tab-certifications/certifications' == request()->path() ? 'active' : '' }}"
+                    <a class="nav-item {{ request()->is('tab-certifications/certifications') ? 'active' : '' }}"
                         href="{{ route('tab-certifications.certification') }}" id="certification">
                         <i class="bi bi-mortarboard-fill" style="color: #20c997"></i>Certifications
                     </a>
                 </li>
                 <li>
-                    <a class="nav-item {{ 'tab-experience-center/experience-center' == request()->path() ? 'active' : '' }}"
+                    <a class="nav-item {{ request()->is('tab-experience-center/experience-center') ? 'active' : '' }}"
                         href="{{ route('tab-experience-center.experience-center') }}" id="experienceCenter">
                         <i class="bi bi-briefcase-fill" style="color: #28a745"></i>Experience Center
                     </a>
@@ -86,23 +94,62 @@
                         {{ Auth::user()->name }}
                     </span>
                 </li>
-
                 <li>
                     <a class="nav-item" href="/getlogout">
-                        <i class="bi bi-door-closed-fill" style="color: #dc3545"></i>
-                        Logout
+                        <i class="bi bi-door-closed-fill" style="color: #dc3545"></i>Logout
                     </a>
                 </li>
             </ul>
         </nav>
-
+        
         <main>
             @yield('content')
         </main>
     </div>
 
     <!-- Include your script.js file -->
-<script src="{{ asset('assets/tab-layout/stylebase_script.js') }}"></script>
+    <script src="{{ asset('assets/tab-layout/stylebase_script.js') }}"></script>
+
+    {{-- Handling the submenus in sidebar --}}
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Toggle submenu on click for Activity
+            const activityMenu = document.getElementById("activityMenu");
+            const activitySubmenu = document.getElementById("activitySubmenu");
+            const activityArrow = document.getElementById("activityArrow");
+
+            activityMenu.addEventListener("click", function(e) {
+                e.preventDefault();
+                if (activitySubmenu.style.display === "none" || activitySubmenu.style.display === "") {
+                    activitySubmenu.style.display = "block";
+                    activityArrow.classList.remove("bi-caret-down-fill");
+                    activityArrow.classList.add("bi-caret-up-fill");
+                } else {
+                    activitySubmenu.style.display = "none";
+                    activityArrow.classList.remove("bi-caret-up-fill");
+                    activityArrow.classList.add("bi-caret-down-fill");
+                }
+            });
+
+            // Toggle submenu on click for iSupport Services
+            const isupportMenu = document.getElementById("isupportMenu");
+            const isupportSubmenu = document.getElementById("isupportSubmenu");
+            const isupportArrow = document.getElementById("isupportArrow");
+
+            isupportMenu.addEventListener("click", function(e) {
+                e.preventDefault();
+                if (isupportSubmenu.style.display === "none" || isupportSubmenu.style.display === "") {
+                    isupportSubmenu.style.display = "block";
+                    isupportArrow.classList.remove("bi-caret-down-fill");
+                    isupportArrow.classList.add("bi-caret-up-fill");
+                } else {
+                    isupportSubmenu.style.display = "none";
+                    isupportArrow.classList.remove("bi-caret-up-fill");
+                    isupportArrow.classList.add("bi-caret-down-fill");
+                }
+            });
+        });
+    </script>
 </body>
 
 </html>
