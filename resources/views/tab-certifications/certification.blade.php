@@ -57,8 +57,8 @@
         </div>
     </div>
 
-    <div class="">
-        <div class="">
+    <div class="datatable_custom_style">
+        <div class="datatable_custom_borderbox">
             <table id="certificationTable" class="row-border custom-table">
                 <thead>
                     <tr>

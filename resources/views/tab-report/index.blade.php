@@ -1,6 +1,6 @@
 @extends('layouts.base')
 @section('content')
-@include('Modal.activity-report-modal')
+
     <!-- Include DataTables CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
 
@@ -336,7 +336,7 @@
         </div>
     </div>
    
-
+    @include('Modal.activity-report-modal')
 
 
     <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
