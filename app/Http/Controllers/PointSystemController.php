@@ -17,7 +17,7 @@ class PointSystemController extends Controller
     public function index()
     {
         $records = tbl_pointSystem::with('pointSystemEngr')
-            ->orderBy('created_at', 'desc')->get();
+            ->orderBy('created_date', 'desc')->get();
         session()->forget(['selectedType', 'selectedApproval']);
 
         return view('tab-point-system.merit-demerit', compact('records'));
@@ -38,7 +38,7 @@ class PointSystemController extends Controller
             $query->where('status', $approval);
         }
 
-        $records = $query->orderBy('created_at', 'desc')->get();
+        $records = $query->orderBy('created_date', 'desc')->get();
 
         return view('tab-point-system.print-merit-demerit', compact('records'));
     }
