@@ -22,6 +22,27 @@
     /* Add margin between filter button and loading animation */
 }
 
+/* Loading screen Nav Aug 14,2024 */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* Loading screen Aug 14,2024 */
+
+.loading-text {
+    margin-top: 10px; /* Adjust spacing between spinner and text */
+    font-size: 1rem;
+    color: #000; /* Adjust text color as needed */
+}
+
 .custom-border {
     border: solid 1px #d3e4dc;
     border-radius: 10px;

@@ -27,6 +27,18 @@
 </head>
 
 <body>
+
+    {{-- /* Loading screen Aug 14,2024 */ --}}
+    <div id="loading-screen" style="display: none;">
+        <div class="d-flex flex-column justify-content-center align-items-center">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <span class="loading-text">Loading...</span>
+        </div>
+    </div>
+    {{-- -------------------------- --}}
+    
     <div class="wrapper">
         <nav>
             <ul>
@@ -149,6 +161,42 @@
                 }
             });
         });
+
+        /* Loading screen Aug 14,2024 */
+        document.addEventListener('DOMContentLoaded', function() {
+        const navLinks = document.querySelectorAll('a.nav-item, a.nav-link');
+        const submenuLinks = document.querySelectorAll('nav ul li ul.submenu a');
+        const loadingScreen = document.getElementById('loading-screen');
+
+        // Function to show the loading screen
+        function showLoadingScreen() {
+            console.log('Showing loading screen');
+            loadingScreen.style.display = 'flex';
+        }
+
+        function hideLoadingScreen() {
+            console.log('Hiding loading screen');
+            loadingScreen.style.display = 'none';
+        }
+
+        // Add event listeners for regular nav links
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                // Check if the clicked link has a submenu
+                if (!link.nextElementSibling || !link.nextElementSibling.classList.contains('submenu')) {
+                    showLoadingScreen();
+                }
+            });
+        });
+
+        // Add event listeners for submenu links
+        submenuLinks.forEach(link => {
+            link.addEventListener('click', showLoadingScreen);
+        });
+    });
+   /* Loading screen Aug 14,2024 */
+
+
     </script>
 </body>
 
