@@ -15,7 +15,7 @@ class LDAPController extends Controller
         $searchTerm = $request->input('search', '');
 
         // Define a unique cache key based on the search term
-        $cacheKey = 'ldap_search_' . md5($searchTerm);
+        $cacheKey = 'ldap_engineer_search_' . md5($searchTerm);
 
         // Check if the search results are cached
         if (Cache::has($cacheKey)) {
@@ -57,7 +57,7 @@ class LDAPController extends Controller
         $searchTerm = $request->input('search', '');
 
         // Define a unique cache key based on the search term
-        $cacheKey = 'ldap_search_' . md5($searchTerm);
+        $cacheKey = 'ldap_supervisor_search_' . md5($searchTerm);
 
         // Check if the search results are cached
         if (Cache::has($cacheKey)) {
