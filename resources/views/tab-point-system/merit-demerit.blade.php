@@ -24,47 +24,52 @@
     </div>
 
     <div class="pscontainer ">
-        <p class="title">Merit / Demerit View - All</p>
-        <div class="row d-flex flex-row justify-content-center align-items-center" style="margin-left: 10%;">
-            <div class="col-2 d-flex p-1 align-items-center">
-                <select class="form-select form-select mb-2 text-center" id="meritdemeritDropdown" aria-haspopup="true"
-                    aria-expanded="false" style="width: 200px;" name="meritdemeritDropdown">
+        <p class="title-text"><i class="bi bi-star-fill" style="color: #ffc107"></i> Merit/Demerit View - All</p>
+        
+        <p>Filter by Type & Status:</p>
+        <div class="d-flex align-items-center" style="gap: 1rem; margin-bottom: 1rem;">
+            <div class="d-flex align-items-center">
+                <label class="pe-2"><b>Type:</b></label>
+                <select class="form-control form-select" id="meritdemeritDropdown" aria-haspopup="true" aria-expanded="false" name="meritdemeritDropdown">
                     <option value="" selected disabled>TYPE</option>
                     <option value="1">MERIT</option>
                     <option value="0">DEMERIT</option>
                 </select>
             </div>
 
-            <div class="col-2 d-flex p-1 align-items-center">
-                <select class="form-select form-select mb-2 text-center" id="approvalDropdown" aria-haspopup="true"
-                    aria-expanded="false" style="width: 200px;" name="approvalDropdown">
+            <div class="d-flex align-items-center">
+                <label class="pe-2"><b>Status:</b></label>
+                <select class="form-control form-select" id="approvalDropdown" aria-haspopup="true" aria-expanded="false" name="approvalDropdown">
                     <option value="" selected disabled>STATUS</option>
-                    <option value="For Approval"> FOR APPROVAL</option>
-                    <option value="Approved">APPROVED </option>
-                    <option value="Disapproved">DISAPPROVED </option>
+                    <option value="For Approval">FOR APPROVAL</option>
+                    <option value="Approved">APPROVED</option>
+                    <option value="Disapproved">DISAPPROVED</option>
                 </select>
             </div>
 
-            <div class="col-2 p-1 mb-2">
-                <a href="{{ route('tab-point-system.index') }}" type="button" id="removeButton" value="Remove"
-                    name="searchSystem" class="btn btn-outline-secondary btn-md icon-input"><i
-                        class="bi bi-arrow-clockwise"></i> Clear</a>
-
+            <div class="d-flex align-items-center">
+                <div id="filterContainer" class="margin-top: 1rem">
+                    <a href="{{ route('tab-point-system.index') }}" type="button" id="removeButton" value="Remove" name="searchSystem" class="find-btn d-flex align-items-center" style="gap: 0.5rem">
+                        <i class="bi bi-arrow-clockwise"></i>
+                        <span>Clear</span>
+                    </a>
+                </div>
             </div>
         </div>
+
         <div class="datatable_custom_style">
             <div class="datatable_custom_borderbox">
                 <div class="merit-demerit-table-btn">
                     {{-- <a id="printButton" class="btn btn-success custom-button" href="#" role="button" target="_blank"><i class="bi bi-printer"></i> Print</a> --}}
                     <div id="printButtonContainer"></div> <!-- Placeholder for the print button -->
-                    <a class="btn btn-primary custom-button" href="{{ route('tab-point-system.create-merit-demerit') }}"
+                    <a class="main-btn" href="{{ route('tab-point-system.create-merit-demerit') }}"
                         role="button"><i class="bi bi-plus"></i> New
                         Merit/Demerit Form</a>
         
                 </div>
         
                 <div class="table-responsive">
-                    <table id="meritdemeritTable" class="row-border" style="width:100%; overflow-x: auto;">
+                    <table id="meritdemeritTable" class="basic-border" style="width:100%; overflow-x: auto;">
                         <thead>
                             <tr>
                                 <th>Engineer</th>

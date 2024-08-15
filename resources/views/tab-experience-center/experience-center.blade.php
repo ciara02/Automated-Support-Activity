@@ -24,27 +24,24 @@
     <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/Modal/modal.css') }}" rel="stylesheet">
 
+    <div id="loading-overlay" style="display:none;">
+        <div class="spinner"></div>
+    </div>
 
-   
+    <div id="loading-progress" class="progress-overlay">
+        <div class="spinner-container">
+            <div class="spinner-modal" id="spinner"></div>
+            <div class="spinner-text" id="spinner-text">0%</div>
+        </div>
+    </div>
 
         
-        <div id="loading-overlay" style="display:none;">
-            <div class="spinner"></div>
-        </div>
+    <p class="title-text"><i class="bi bi-briefcase-fill" style="color: #28a745"></i> Experience Center</p>
 
-        <div id="loading-progress" class="progress-overlay">
-            <div class="spinner-container">
-                <div class="spinner-modal" id="spinner"></div>
-                <div class="spinner-text" id="spinner-text">0%</div>
-            </div>
-        </div>
-
-        
-        <p class="title ">EXPERIENCE CENTER </p>
     <div class="datatable_custom_style">
         <div class="datatable_custom_borderbox">
             <div class="table-responsive">
-                <table id="expCenterTable" class="row-border ">
+                <table id="expCenterTable" class="basic-border">
                     <thead>
                         <tr>
                             <th style="width:10%">Program</th>
@@ -86,10 +83,6 @@
                 </table>
             </div>
         </div>
-
-        
-
-
     </div>
     @include('Modal.activity-report-modal')
     <!-- Include jQuery before other scripts -->

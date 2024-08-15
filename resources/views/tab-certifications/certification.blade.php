@@ -40,26 +40,23 @@
         </div>
     @endif
 
-    <p class="title ">CERTIFICATIONS</p>
+    <p class="title-text"><i class="bi bi-mortarboard-fill" style="color: #20c997"></i> Certifications</p>
 
-    <div class="row d-flex flex-row justify-content-center align-items-center">
-        <p class="title-2">Filter By:</p>
-        <div class="row d-flex flex-row justify-content-center align-items-center">
-            <div class="col-2 d-flex align-items-center ">
-                <select class="form-select form-select mb-2 text-center" id="perCertDropdown" aria-haspopup="true"
-                    aria-expanded="false" style="width: 250px;" name="perCertDropdown">
-                    <option value="inc_Status" selected>PER INCENTIVE STATUS</option>
-                    <option value="per_Engr">PER ENGINEER</option>
-                    <option value="per_Product">PER PRODUCT LINE</option>
-                </select>
-            </div>
-
+    <div class="d-flex align-items-center" style="gap: 1rem; margin-bottom: 1rem;">
+        <div class="d-flex align-items-center">
+            <label class="pe-2 mb-0" style="white-space: nowrap;"><b>Rearange table:</b></label>
+            <select class="form-control form-select" id="perCertDropdown" aria-haspopup="true"
+            aria-expanded="false" name="perCertDropdown">
+                <option value="inc_Status" selected>Per Incentive Status</option>
+                <option value="per_Engr">Per Engineer</option>
+                <option value="per_Product">Per Product Line</option>
+            </select>
         </div>
     </div>
 
     <div class="datatable_custom_style">
         <div class="datatable_custom_borderbox">
-            <table id="certificationTable" class="row-border custom-table">
+            <table id="certificationTable" class="basic-border custom-table">
                 <thead>
                     <tr>
                         <th>Release Status</th>

@@ -5,11 +5,10 @@
 }
 
 .clickable-row:hover td{
-background-color: #d3e4dc;
+    background-color: #f5f5f5;
 }
 
 .merit-demerit-table-btn{
-    margin-bottom: 1rem;
     display: flex;
 }
 
