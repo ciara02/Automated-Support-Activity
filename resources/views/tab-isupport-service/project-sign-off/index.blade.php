@@ -23,35 +23,42 @@
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/tab-isupport-service/projec-signoff-modal.css') }}" rel="stylesheet">
 
-    <p class="title">PROJECT SIGN-OFF</p>
+    <p class="title-text"><i class="bi bi-inboxes-fill" style="color: #dc3545"></i> Project Sign-off</p>
+
     <div class="">
-
-
-        <form id="searchMethod" method="get" enctype="multipart/form-data"
-            action="{{ route('tab-isupport-service.project-sign-off.search') }}">
+        <form id="searchMethod" method="get" enctype="multipart/form-data" action="{{ route('tab-isupport-service.project-sign-off.search') }}">
             @csrf
-            <div class="row justify-content-center align-items-center">
-                <div class="col-md-2 p-2 align-items-center">
+            <p>Filter by Date & Engineers:</p>
+            <div class="d-flex align-items-center" style="gap: 1rem; margin-bottom: 1rem;">
+                <div class="d-flex align-items-center">
                     <label class="pe-2"><b>From:</b></label>
-                    <input type="date" class="form-control" name="dateFrom" id="dateFrom" placeholder="mm/dd/yyyy"
+                    <input type="date" class="form-control startDate" name="dateFrom" id="dateFrom" placeholder="mm/dd/yyyy"
                         value="{{ request('dateFrom') }}" />
                 </div>
 
-                <div class="col-md-2 p-2 align-items-center">
+                <div class="d-flex align-items-center">
                     <label class="pe-2"><b>To:</b></label>
-                    <input type="date" class="form-control" name="dateTo" id="dateTo" placeholder="mm/dd/yyyy"
+                    <input type="date" class="form-control endDate" name="dateTo" id="dateTo" placeholder="mm/dd/yyyy"
                         value="{{ request('dateTo') }}" />
                 </div>
 
-                <div class="col-md-2 p-2">
+                <div class="d-flex align-items-center engineer-input-container">
                     <label class="pe-2"><b>Engineer(s):</b></label>
                     <select class="form-control" id="engineer" name="engineer[]"></select>
                 </div>
 
-                <div class="col-1 mt-3 p-2">
-                    <div class="input-with-icon">
-                        <input type="submit" value="Filter" name="search" id="filter_button"  class="btn btn-outline-primary" />
-                         <i class="bi bi-funnel-fill"></i>
+                <div class="d-flex align-items-center">
+                    <div id="filterContainer" class="margin-top: 1rem">
+                        <button type="submit" name="search" class="find-btn d-flex align-items-center" style="gap: 0.5rem">
+                            <i class="bi bi-funnel-fill"></i>
+                            <span>Filter</span>
+                        </button>
+                    </div>
+
+                    <div id="loading" style="display: none;">
+                        <div class="spinner-border text-dark" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -60,7 +67,7 @@
         <div class="datatable_custom_style">
             <div class="datatable_custom_borderbox">
                 <div class="table-responsive">
-                    <table id="implementation-datatable" class="row-border" >
+                    <table id="implementation-datatable" class="basic-border" >
                         <thead>
                             <tr>
                                 <th>Date Created</th>

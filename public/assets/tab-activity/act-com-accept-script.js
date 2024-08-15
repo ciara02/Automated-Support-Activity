@@ -15,7 +15,7 @@ $(document).ready(function () {
             {
                 extend: 'print',
                 text: '<i class="bi bi-printer"></i> Print',
-                className: 'buttons-print btn btn-success',
+                className: 'buttons-print btn btn-success no-line-height',
                 title: function () {
                     var currentDate = new Date();
                     var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
@@ -77,7 +77,7 @@ $(document).ready(function () {
             {
                 extend: 'excel',
                 text: '<i class="bi bi-file-earmark-excel"></i> Excel',
-                className: 'buttons-excel btn btn-primary',
+                className: 'buttons-excel btn btn-primary no-line-height',
                 filename: function () {
                     var currentDate = new Date();
                     var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
