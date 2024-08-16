@@ -5,7 +5,6 @@
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
-    <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
@@ -16,8 +15,8 @@
             enctype="multipart/form-data">
             @csrf
             <div class="card">
-                <div class="card-header">
-                    Add Project/Opportunity
+                <div class="card-header" style="background-color: #0056b3; color:white">
+                   <b> Add Project/Opportunity </b>
                 </div>
 
                 <input type="hidden" id="status" name="status" value="On Going">

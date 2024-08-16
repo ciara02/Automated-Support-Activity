@@ -3,82 +3,83 @@
     <link href="{{ asset('assets/tab-activity/newproj.css') }}" rel="stylesheet">
   <div class="mx-auto mt-3" style="width:90%">   
     </div>
-     
-    <div class="logo_ref">
-        <img src="{{ asset('assets/img/official-logo.png') }}" class="vst-logo mb-2">
-        <p style="margin-left:5%;">ASA Reference Number: <span class="refno" >{{ $asaNumber }}</span></p>
-    </div>
+    
 
 <!-- CSS -->
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <form id="updateForm" method="POST" action="{{ route('tab-activity.store') }}" enctype="multipart/form-data">
     @csrf
-    <div class="container mb-5"  style="margin-left:20%">
-        <div class="row justify-content-center">
-            <div class="col-6 col-md-4 mb-3 mt-3">
-                <div class="dropdown">
-                    <label for="reportDropdown">Report:</label>
-                    <select class="form-control act_dropdrown" id="reportDropdown"
-                        aria-haspopup="true" aria-expanded="false" name="report_Dropdown_Input" >
-                        <option class="" value="" selected>--Select Report--</option>
-                        <option value="1" class="SupportRequest">Support Request</option>
-                        <option value="2" class="iSupportServices">iSupport Services</option>
-                        <option value="3" class="ClientCalls">Client Calls</option>
-                        <option value="4" class="InternalEnablement">Internal Enablement</option>
-                        <option value="5" class="PartnerEnablement/Recruitment">Partner Enablement/Recruitment</option>
-                        <option value="6" class="SupportingActivity">Supporting Activity</option>
-                        <option value="7" class="SkillsDevelopment">Skills Development</option>
-                        <option value="8" class="Others">Others</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="col-6 col-md-4 mb-3 mt-3">
-                <div class="dropdown proj_type_dropdown" id="new_Activity_ProjTypeDropdown"> 
-                    <label for="projectTypeDropdown">Project Type:</label>
-                    <select class="form-control" id="projtype_button"
-                        aria-haspopup="true" aria-expanded="false" name="projectType_Dropdown_Input">
-                        <option value="" selected>--Select Project Type--</option>
-                        <option value="1" class="Implementation">Implementation</option>
-                        <option value="2" class="MaintenanceAgreement">Maintenance Agreement</option>
-                    </select>
-                </div>
-                <div id="projtype_buttonError" class="text-danger"></div>
-            </div>
-
-
+    <div class="logo-mb5 d-flex">
+        <div class="logo_ref">
+            <img src="{{ asset('assets/img/official-logo.png') }}" class="vst-logo mb-2">
+            <p style="margin-left:5%;" class="w-100">ASA Reference Number: <span class="refno" >{{ $asaNumber }}</span></p>
         </div>
-        <div class="row justify-content-center">
-            <div class="col-6 col-md-4 mb-3">
-                <div class="dropdown">
-                    <label for="statusDropdown">Status:</label>
-                    <select class="form-control act_dropdrown" id="statusDropdown"
-                        aria-haspopup="true" aria-expanded="false" name="status_Dropdown_Input" >
-                        <option value="" disabled selected>--Select Status--</option>
-                        <option value="1" class="pending">Pending</option>
-                        <option value="2" class="cancelled">Cancelled</option>
-                        <option value="4" class="creating">Activity Report Being Created</option>
-                        <option value="5" class="completed">Completed</option>
-                    </select>
+        <div class=" mb-5 w-100" style="position:relative;" >
+            <div class="row justify-content-center">
+                <div class="col-5 col-md-5 mb-3 mt-3">
+                    <div class="dropdown">
+                        <label for="reportDropdown">Report:</label>
+                        <select class="form-control act_dropdrown" id="reportDropdown"
+                            aria-haspopup="true" aria-expanded="false" name="report_Dropdown_Input" >
+                            <option class="" value="" selected>--Select Report--</option>
+                            <option value="1" class="SupportRequest">Support Request</option>
+                            <option value="2" class="iSupportServices">iSupport Services</option>
+                            <option value="3" class="ClientCalls">Client Calls</option>
+                            <option value="4" class="InternalEnablement">Internal Enablement</option>
+                            <option value="5" class="PartnerEnablement/Recruitment">Partner Enablement/Recruitment</option>
+                            <option value="6" class="SupportingActivity">Supporting Activity</option>
+                            <option value="7" class="SkillsDevelopment">Skills Development</option>
+                            <option value="8" class="Others">Others</option>
+                        </select>
+                    </div>
                 </div>
+
+                <div class="col-5 col-md-5 mb-3 mt-3">
+                    <div class="dropdown proj_type_dropdown" id="new_Activity_ProjTypeDropdown"> 
+                        <label for="projectTypeDropdown">Project Type:</label>
+                        <select class="form-control" id="projtype_button"
+                            aria-haspopup="true" aria-expanded="false" name="projectType_Dropdown_Input">
+                            <option value="" selected>--Select Project Type--</option>
+                            <option value="1" class="Implementation">Implementation</option>
+                            <option value="2" class="MaintenanceAgreement">Maintenance Agreement</option>
+                        </select>
+                    </div>
+                    <div id="projtype_buttonError" class="text-danger"></div>
+                </div>
+
+
             </div>
-
-
-            <div class="col-6 col-md-4 mb-3">
-                <div class="dropdown" id="new_Activity_ProjNameDropdown">
-                    <label for="projectNameDropdown">Project Name:</label>
-                    <select class="form-control custom-drop-down" id="myDropdown" disabled name="projNameDropdown"
-                        aria-haspopup="true" aria-expanded="false">
-                        <option value="" disabled selected>--Select Project Name--</option>
-
-                    </select>
+            <div class="row justify-content-center">
+                <div class="col-5 col-md-5 mb-3">
+                    <div class="dropdown">
+                        <label for="statusDropdown">Status:</label>
+                        <select class="form-control act_dropdrown" id="statusDropdown"
+                            aria-haspopup="true" aria-expanded="false" name="status_Dropdown_Input" >
+                            <option value="" disabled selected>--Select Status--</option>
+                            <option value="1" class="pending">Pending</option>
+                            <option value="2" class="cancelled">Cancelled</option>
+                            <option value="4" class="creating">Activity Report Being Created</option>
+                            <option value="5" class="completed">Completed</option>
+                        </select>
+                    </div>
                 </div>
-                <input type="hidden" name="selectedProjectName" id="selectedProjectName">
-                <div id="myDropdownError" class="text-danger"></div>
+
+
+                <div class="col-5 col-md-5 mb-3">
+                    <div class="dropdown" id="new_Activity_ProjNameDropdown">
+                        <label for="projectNameDropdown">Project Name:</label>
+                        <select class="form-control custom-drop-down" id="myDropdown" disabled name="projNameDropdown"
+                            aria-haspopup="true" aria-expanded="false">
+                            <option value="" disabled selected>--Select Project Name--</option>
+
+                        </select>
+                    </div>
+                    <input type="hidden" name="selectedProjectName" id="selectedProjectName">
+                    <div id="myDropdownError" class="text-danger"></div>
+                </div>
             </div>
         </div>
     </div>
-
 
 
     {{-- ------------------------------------------------------------------------------------------ --}}
@@ -463,7 +464,7 @@
                     <div class="w-100"></div>
                     <div class="col-md-4 align-items-center gap-4 mb-4">
                         <div class="col d-flex align-items-center gap-4 mb-4">
-                            <label for="takeStatusDropdown" class="col-md-4">Take Status:</label>
+                            <label for="takeStatusDropdown" class="col-md-3">Take Status:</label>
                             <select class="form-select" id="takeStatusDropdown"
                                 aria-haspopup="true" aria-expanded="false"
                                 style="width: 300px;" name="takeStatusDropdown"
@@ -490,8 +491,8 @@
                         </div>
                         <div id="scoreError" class="text-danger"></div>
                     </div>
-                    <div class="col-md-5 d-flex align-items-center gap-3 mb-4">
-                        <label for="examTypeDropdown" class="col-md-3">Exam Type:</label>
+                    <div class="col-md-5 d-flex align-items-center gap-3 mb-5">
+                        <label for="examTypeDropdown" class="col-md-2">Exam Type:</label>
                         <select class="form-select " id="examTypeDropdown"
                             aria-haspopup="true" aria-expanded="false"
                             style="width: 300px;" name="examTypeDropdown">
@@ -503,8 +504,8 @@
                         </select>
 
                     </div>
-                    <div class="col-md-5 d-flex align-items-center mb-4" style="margin-top: 15px;">
-                        <label for="incentiveStatusDropdown" class="col-md-5">Incentive
+                    <div class="col-md-5 d-flex align-items-center mb-4" >
+                        <label for="incentiveStatusDropdown" class="col-md-4">Incentive
                             Status:</label>
                         <select class="form-select " id="incentiveStatusDropdown"
                             aria-haspopup="true" aria-expanded="false"
@@ -517,8 +518,8 @@
 
                     </div>
 
-                    <div class="col-md-7 d-flex align-items-center mb-4" style="margin-top: 15px;">
-                        <label for="incentiveDetailsDropdown" class="col-md-3  ">Incentive
+                    <div class="col-md-7 d-flex align-items-center mb-4">
+                        <label for="incentiveDetailsDropdown" class="col-md-3 ">Incentive
                             Details:</label>
                         <select class="form-select" id="incentiveDetailsDropdown"
                             aria-haspopup="true" aria-expanded="false"
@@ -552,8 +553,7 @@
 
                     </div>
 
-                    <div class="col-md-5  align-items-center gap-2 mb-2"
-                        style="margin-top: 15px;">
+                    <div class="col-md-5  align-items-center gap-2 mt-2">
                         <div class="input-group mb-2">
                             <div class="input-group-prepend">
                                 <div class="input-group-text">Incentive Amount:</div>

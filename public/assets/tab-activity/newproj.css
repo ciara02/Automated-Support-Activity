@@ -10,13 +10,12 @@
 }
 
 .vst-logo{
-    width:236%;
-    max-width:400px;
+    width:100%;
+    max-width:460px;
 }
 
 .logo_ref{
-    margin-left: 5%;
-    position: absolute;
+    width: fit-content;
 }
 
 .card {
@@ -140,9 +139,10 @@ input[type=number] {
 }
 
 .custom-header-bg{
-    background-color:#D3E4E0;
-    border: solid #00bc90 2px;
+    background-color:#2D718C;
     font-size: 15px;
+    color: white;
+    font-weight: bold;
   }
 
   #datatable1 tbody td,

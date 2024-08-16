@@ -1573,9 +1573,14 @@ $(document).ready(function () {
                                 return data ? data : 'N/A'; // 'N/A' is the default value if data is null
                             }},
 
-                            { title: "Activity Done", data: "ar_activityDone" , render: function(data, type, row) {
-                                return data ? data : 'N/A'; // 'N/A' is the default value if data is null
-                            }},
+                            { 
+                                title: "Activity Done", 
+                                data: "ar_activityDone", 
+                                render: function(data, type, row) {
+                                  const displayData = data ? data : 'N/A'; // 'N/A' is the default value if data is null
+                                  return `<span class="truncate-text" title="${displayData}">${displayData}</span>`;
+                                }
+                              },
                             { title: "Agreements", data: "ar_agreements" , render: function(data, type, row) {
                                 return data ? data : 'N/A'; // 'N/A' is the default value if data is null
                             }},
