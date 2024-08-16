@@ -166,10 +166,10 @@
 }
 
 .custom-header-bg{
-  background-color:#D3E4E0;
-  border: solid #00bc90 2px;
-  font-size: 14px;
-  color: black;
+  background-color:#2D718C;
+  font-size: 15px;
+  color: white;
+  font-weight: bold;
 }
 #action_plan_recommendation,
 #action_plan_recommendation * {

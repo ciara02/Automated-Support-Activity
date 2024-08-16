@@ -26,8 +26,8 @@
                 </div>
                 <div class="modal-body">
                     <div class="card">
-                        <div class="card-header">
-                            Activity Details
+                        <div class="card-header" style="background-color: #0056b3; color:white">
+                            <b> <i class="bi bi-file-text"></i> Activity Details</b>
                         </div>
                         <div class="card-body">
                             <div class="row"
@@ -329,7 +329,7 @@
                     <button type="button" class="btn btn-warning" id="proj_signOffBtn">View Project Signoff</button>
                     <button type="button" class="btn btn-secondary"id="backBtn"
                         data-bs-dismiss="modal">Back</button>
-                    <button type="button" class="btn btn-success" id="saveBtn">Save1</button>
+                    <button type="button" class="btn btn-success" id="saveBtn">Save</button>
                 </div>
                 <div class="modal-footer justify-content-center">
                     <p class="text-center">

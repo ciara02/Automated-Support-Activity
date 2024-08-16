@@ -15,7 +15,7 @@
         <form id="projectCreate" method="POST" action="{{ route('tab-isupport-service.implementation.store') }}" enctype="multipart/form-data">
             @csrf
             <div class="card">
-                <div class="card-header">
+                <div class="card-header" style="background-color: #0056b3; color:white">
                     Add Project/Opportunity
                 </div>
 

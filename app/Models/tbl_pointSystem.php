@@ -12,7 +12,7 @@ class tbl_pointSystem extends Model
     protected $table = 'tbl_pointSystem';
 
     protected $primaryKey = 'id';
-    public $timestamps = true;
+    public $timestamps = false;
 
     protected $fillable = [
         'engineer',
