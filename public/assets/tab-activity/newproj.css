@@ -123,6 +123,11 @@
     margin-right: 6px; /* Push the print button to the far right */
 }
 
+.no-line-height {
+    line-height: 1.5em !important;
+    background-image: none !important;
+}
+
 /* Remove the spinners in all browsers */
 input[type=number]::-webkit-inner-spin-button,
 input[type=number]::-webkit-outer-spin-button {

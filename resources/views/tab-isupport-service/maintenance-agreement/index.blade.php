@@ -19,7 +19,7 @@
 
     <div class="">
 
-        <div class="mx-auto mt-3" style="width:100%">
+        <div class="mx-auto" style="width:100%">
             @if (session()->has('success'))
                 <div class="custom-alert">
                     <span class="closebtnnotif" onclick="this.parentElement.style.display='none';">&times;</span>
@@ -33,12 +33,12 @@
             <div class="spinner"></div>
         </div>
 
-        <p class="title">MAINTENANCE AGREEMENT</p>
+        <p class="title-text"><i class="bi bi-inboxes-fill" style="color: #dc3545"></i> Maintenance Agreement</p>
 
-        <div class="row d-flex flex-row justify-content-center align-items-center">
-            <p class="title-2">Select Status</p>
-        
-            <div class="col-2 d-flex p-2 align-items-center">
+        <p>Filter by Type & Status:</p>
+        <div class="d-flex align-items-center" style="gap: 1rem; margin-bottom: 1rem;">
+            <div class="d-flex align-items-center">
+                <label class="pe-2 mb-0" style="white-space: nowrap;"><b>Select Status</b></label>
                 <select class="form-control form-select" name="Status" id="status">
                     <option value="All">All</option>
                     <option value="Completed">Completed</option>
@@ -52,11 +52,11 @@
                 <div class="table-btn-container d-flex justify-content-start gap-2">
                     <div id="printButtonContainer" class="dt-buttons"></div>
                     {{-- <a class="btn btn-success" href="{{ route('tab-isupport-service.maintenance-agreement.print') }}" role="button" target="_blank">Print</a> --}}
-                    <a class="btn btn-primary" href="{{ route('tab-isupport-service.maintenance-agreement.create') }}" role="button"><i class="bi bi-plus-lg"></i> New
+                    <a class="main-btn" href="{{ route('tab-isupport-service.maintenance-agreement.create') }}" role="button"><i class="bi bi-plus-lg"></i> New
                         Project/Opportunity</a>
                 </div>
         
-                <table id="implementation-datatable" class="row-border" >
+                <table id="implementation-datatable" class="basic-border" >
                     <thead>
                         <tr>
                             <th>Project Code</th>

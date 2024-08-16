@@ -73,7 +73,7 @@
                     <ul class="submenu {{ request()->is('tab-isupport-service*') ? 'show' : '' }}" id="isupportSubmenu">
                         <li><a class="{{ request()->is('tab-isupport-service/implementation') ? 'active-submenu' : '' }}" href="{{ route('tab-isupport-service.implementation.index') }}"><i class="bi bi-dot"></i>Implementation</a></li>
                         <li><a class="{{ request()->is('tab-isupport-service/maintenance-agreement') ? 'active-submenu' : '' }}" href="{{ route('tab-isupport-service.maintenance-agreement.index') }}"><i class="bi bi-dot"></i>Maintenance Agreement</a></li>
-                        <li><a class="{{ request()->is('tab-isupport-service/project-sign-off') ? 'active-submenu' : '' }}" href="{{ route('tab-isupport-service.project-sign-off.index') }}"><i class="bi bi-dot"></i>Project Sign-off</a></li>
+                        <li><a class="{{ request()->is('tab-isupport-service/project-sign-off*') ? 'active-submenu' : '' }}" href="{{ route('tab-isupport-service.project-sign-off.index') }}"><i class="bi bi-dot"></i>Project Sign-off</a></li>
                     </ul>
                 </li>
                 <li>
