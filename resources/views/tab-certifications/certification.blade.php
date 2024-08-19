@@ -44,7 +44,7 @@
 
     <div class="d-flex align-items-center" style="gap: 1rem; margin-bottom: 1rem;">
         <div class="d-flex align-items-center">
-            <label class="pe-2 mb-0" style="white-space: nowrap;"><b>Rearange table:</b></label>
+            <label class="pe-2 mb-0" style="white-space: nowrap;"><b>Rearrange table:</b></label>
             <select class="form-control form-select" id="perCertDropdown" aria-haspopup="true"
             aria-expanded="false" name="perCertDropdown">
                 <option value="inc_Status" selected>Per Incentive Status</option>
