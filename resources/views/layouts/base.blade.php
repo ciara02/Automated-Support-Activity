@@ -55,7 +55,7 @@
                         <i class="arrow bi bi-caret-down-fill" id="activityArrow"></i>
                     </a>
                     <ul class="submenu {{ request()->is('tab-activity*') ? 'show' : '' }}" id="activitySubmenu">
-                        <li><a class="{{ request()->is('tab-activity') ? 'active-submenu' : '' }}" href="{{ route('tab-activity.index') }}"><i class="bi bi-dot"></i>Activity Reports</a></li>
+                        <li><a class="{{ request()->is('tab-activity') || request()->is('tab-activity/create-activity') ? 'active-submenu' : '' }}" href="{{ route('tab-activity.index') }}"><i class="bi bi-dot"></i>Activity Reports</a></li>
                         <li><a class="{{ request()->is('tab-activity/ActivityCompletionAcceptance') ? 'active-submenu' : '' }}" href="{{ route('tab-activity-completion-acceptance.index') }}"><i class="bi bi-dot"></i>Activity Completion Acceptance</a></li>
                     </ul>
                 </li>
@@ -71,10 +71,10 @@
                         <i class="arrow bi bi-caret-down-fill" id="isupportArrow"></i>
                     </a>
                     <ul class="submenu {{ request()->is('tab-isupport-service*') ? 'show' : '' }}" id="isupportSubmenu">
-                        <li><a class="{{ request()->is('tab-isupport-service/implementation') ? 'active-submenu' : '' }}" href="{{ route('tab-isupport-service.implementation.index') }}"><i class="bi bi-dot"></i>Implementation</a></li>
-                        <li><a class="{{ request()->is('tab-isupport-service/maintenance-agreement') ? 'active-submenu' : '' }}" href="{{ route('tab-isupport-service.maintenance-agreement.index') }}"><i class="bi bi-dot"></i>Maintenance Agreement</a></li>
+                        <li><a class="{{ request()->is('tab-isupport-service/implementation') || request()->is('tab-isupport-service/implementation/create') ? 'active-submenu' : '' }}" href="{{ route('tab-isupport-service.implementation.index') }}"><i class="bi bi-dot"></i>Implementation</a></li>
+                        <li><a class="{{ request()->is('tab-isupport-service/maintenance-agreement') || request()->is('tab-isupport-service/maintenance-agreement/create') ? 'active-submenu' : '' }}" href="{{ route('tab-isupport-service.maintenance-agreement.index') }}"><i class="bi bi-dot"></i>Maintenance Agreement</a></li>
                         <li><a class="{{ request()->is('tab-isupport-service/project-sign-off*') ? 'active-submenu' : '' }}" href="{{ route('tab-isupport-service.project-sign-off.index') }}"><i class="bi bi-dot"></i>Project Sign-off</a></li>
-                    </ul>
+                    </ul>                    
                 </li>
                 <li>
                     <a class="nav-item {{ request()->is('tab-report/index') ? 'active' : '' }}"
