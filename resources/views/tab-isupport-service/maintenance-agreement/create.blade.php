@@ -42,7 +42,7 @@
                                 <input type="date" name="projectPeriodFrom" id="projectPeriodFrom" class="form-control projectPeriodFrom" placeholder="mm/dd/yyyy">
                             </div>
                             <div class="d-flex align-items-center gap-4 ">
-                                <label for="projectPeriodTo" class="form-label col-md-1 ">To:</label>
+                                <label for="projectPeriodTo" class="form-label ">To:</label>
                                 <input type="date" name="projectPeriodTo" id="projectPeriodTo" class="form-control projectPeriodTo" placeholder="mm/dd/yyyy">
                             </div>
                         </div>
