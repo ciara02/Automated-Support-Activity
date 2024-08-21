@@ -60,7 +60,7 @@
                     </ul>
                 </li>
                 <li>
-                    <a class="nav-item {{ 'tab-point-system/merit-demerit' == request()->path() ? 'active' : '' }}"
+                    <a class="nav-item {{ 'tab-point-system/merit-demerit' == request()->path() || request()->is('tab-point-system/create-merit-demerit') ? 'active' : '' }}"
                         href="{{ route('tab-point-system.index') }}" id="pointSystem">
                         <i class="bi bi-star-fill" style="color: #ffc107"></i>Point System
                     </a>
