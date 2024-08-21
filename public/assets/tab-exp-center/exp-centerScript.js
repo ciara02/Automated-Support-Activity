@@ -319,7 +319,7 @@ $(document).ready(function () {
                 category = "iSupport Services";
                 break;
             case "3":
-                category = "Client Call";
+                category = "Client Calls";
                 break;
             case "4":
                 category = "Internal Enablement";
@@ -358,6 +358,7 @@ $(document).ready(function () {
 
         $('#report_category .report').text(category);
         $('#reportDropdown1').val(category);
+        console.log('report type: ',reportValue)
 
         $('#report_status .status').text(status);
         $('#statusDropdown1').val(status);
