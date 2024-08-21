@@ -60,10 +60,10 @@
                     </ul>
                 </li>
                 <li>
-                    <a class="nav-item {{ 'tab-point-system/merit-demerit' == request()->path() || request()->is('tab-point-system/create-merit-demerit') ? 'active' : '' }}"
+                    <a class="nav-item {{ request()->routeIs('tab-point-system.index') || request()->routeIs('tab-point-system.create-merit-demerit') || request()->routeIs('tab-point-system.edit') ||  request()->routeIs('tab-point-system.edit-approval') ||  request()->routeIs('tab-point-system.approve') ||  request()->routeIs('tab-point-system.disapprove') ||  request()->routeIs('tab-point-system.updateLevel') ? 'active' : '' }}"
                         href="{{ route('tab-point-system.index') }}" id="pointSystem">
                         <i class="bi bi-star-fill" style="color: #ffc107"></i>Point System
-                    </a>
+                     </a>                                        
                 </li>
                 <li>
                     <a class="nav-item {{ request()->is('tab-isupport-service*') ? 'active' : '' }}" href="#" id="isupportMenu">
