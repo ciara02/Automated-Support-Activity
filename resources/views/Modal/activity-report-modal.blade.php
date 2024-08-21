@@ -1042,7 +1042,7 @@
 
                 <div class="modal-footer justify-content-center">
                     <p class="text-center">
-                        © 2024 Copyright VST-ECS Phils. All rights reserved.
+                        © 2024 Copyright VST ECS Phils., Inc. All rights reserved.
                     </p>
                 </div>
 
