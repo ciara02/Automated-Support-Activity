@@ -254,7 +254,7 @@
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="mondayUsed" class="form-label">Manday/s Used:</label>
                             <div>
-                                <input type="text" name="mondayUsed" id="mondayUsed" class="form-control" disabled placeholder="Total manday used">
+                                <input type="text" name="mondayUsed" id="mondayUsed" class="form-control" disabled placeholder="Total Manday used">
                                 <div id="mondayUsedError" class="text-danger"></div>
                             </div>
                         </div>
@@ -269,7 +269,7 @@
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="ftNumber" class="form-label">FT #:</label>
                             <div>
-                                <input type="text" name="ftNumber" id="ftNumber" class="form-control" placeholder="input FT number">
+                                <input type="text" name="ftNumber" id="ftNumber" class="form-control" placeholder="Input FT number">
                             </div>
                         </div>
                     </div>
@@ -310,7 +310,7 @@
                                     class="form-control">
                             </div>
                             <div class=" align-items-center gap-2 mb-3">
-                                <label for="endUserLocation" class="form-label">EndUser Location:</label>
+                                <label for="endUserLocation" class="form-label">End User Location:</label>
                                 <input type="text" name="endUserLocation" id="endUserLocation" class="form-control">
                             </div>
                         </div>
