@@ -6,7 +6,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <link href="{{ asset('assets/tab-point-system/point_system.css') }}" rel="stylesheet">
-    <div class="container" style="margin-top: 5%;">
+    <div class="container">
 
 
         @if (session('status'))
@@ -32,7 +32,6 @@
                     MERIT AND DEMERIT EDIT FORM
                 </div>
 
-                <div class="card-body">
                     <div class="card-body">
                         <div class="row">
                             <div class="col-md-4 d-flex align-items-center gap-2">
@@ -145,7 +144,7 @@
                                     
 
                         <div>
-                            <div class="col-md-4 d-flex align-items-center gap-2" style="margin-top: 2%;">
+                            <div class="col-md-4 d-flex align-items-center gap-2" style="margin-top: 1%;">
                                 <label for="statusvalidation" class="form-label">Status:</label>
                                 <h1 id="statusValue" style="font-size: 15px; font-weight: bold;">{{ $record->status }}</h1>
                             </div>
@@ -153,7 +152,6 @@
 
 
                     </div>
-                </div>
               
             </div>
             @endif 
@@ -179,7 +177,6 @@
                         MERIT AND DEMERIT EDIT FORM
                     </div>
     
-                    <div class="card-body">
                         <div class="card-body">
                             <div class="row">
                                 <div class="col-md-4 d-flex align-items-center gap-2">
@@ -292,7 +289,7 @@
                                         
     
                             <div>
-                                <div class="col-md-4 d-flex align-items-center gap-2" style="margin-top: 2%;">
+                                <div class="col-md-4 d-flex align-items-center gap-2"  style="margin-top: 1%;">
                                     <label for="statusvalidation" class="form-label">Status:</label>
                                     <h1 id="statusValue" style="font-size: 15px; font-weight: bold;">{{ $record->status }}</h1>
                                 </div>
@@ -300,7 +297,6 @@
     
     
                         </div>
-                    </div>
                   
                 </div>
                  <div class="justify-content-center mt-3" style="margin-left:34%; ">

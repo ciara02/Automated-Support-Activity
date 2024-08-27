@@ -11,7 +11,7 @@
         </div>
       </div>
       
-    <div class="container" style="margin-top: 5%;">
+    <div class="container" style="margin-top: 1%;">
 
         <div class="card">
 
@@ -115,11 +115,11 @@
                         </div>
                     </div>
 
-                    <div>
-                        <div class="align-items-center gap-4" style="margin-top: 2%;">
+                    <div class="mb-2">
+                        {{-- <div class="align-items-center gap-4" style="margin-top: 2%;">
                             <label for="statusvalidation" class="form-label">Status:</label>
                             <h1 style="font-size: 15px; font-weight: bold;"></h1>
-                        </div>
+                        </div> --}}
                     </div>
 
 
