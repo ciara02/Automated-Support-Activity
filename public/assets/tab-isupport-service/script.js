@@ -12,6 +12,40 @@
 //         // You can add additional validation or formatting here if needed
 //     });
 //   });
+
+$(document).ready(function () {
+    // Function to disable dateFrom if StartDate is empty
+    function disableDateTo() {
+        var startDate = $("#startDate").val();
+        if (startDate === "") {
+            $("#projectPeriodTo").prop("disabled", true);
+            $("#projectPeriodTo").val("");
+        } else {
+            $("#projectPeriodTo").prop("disabled", false);
+        }
+    }
+    // Call the function initially
+    disableDateTo();
+
+    // Event listener for changes in StartDate
+    $("#startDate").change(function () {
+        disableDateTo();
+    });
+
+    // Event listener for changes in EndDate
+    $("#projectPeriodTo").change(function () {
+        // Date Restriction
+        var dateFrom = new Date($("#projectPeriodFrom").val());
+        var dateTo = new Date($("#projectPeriodTo").val());
+
+        // Check if dateFrom is greater than dateTo
+        if (dateFrom > dateTo) {
+            Swal.fire('End date error!', 'End date cannot be earlier than start date.', 'error');
+            $("#projectPeriodTo").val("");
+        }
+    });
+});
+
 $(document).ready(function () {
     // IMPLEMENTATION's DATATABLE
     var table = $('#implementation-datatable').DataTable({
@@ -437,7 +471,7 @@ $(document).ready(function () {
 
         // Check if dateFrom is greater than dateTo
         if (dateFrom > dateTo) {
-            Swal.fire({ text: "End date cannot be less than start date", icon: "warning"});
+            Swal.fire({title:"End date error!", text: "End date cannot be less than start date", icon: "error"});
             $("#dateTo").val("");
         }
     });

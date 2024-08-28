@@ -1050,7 +1050,7 @@ $(document).ready(function() {
         // Check if dateFrom is greater than dateTo
         if (dateFrom > dateTo) {
            
-            Swal.fire({ text: "End date cannot be less than start date", icon: "warning"});
+            Swal.fire({title:"End date error!", text: "End date cannot be less than start date", icon: "error"});
            
             $("#endDate").val("");
         } 
