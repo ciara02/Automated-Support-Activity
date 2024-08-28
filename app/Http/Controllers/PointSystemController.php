@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\MeritUpdateNotification; // Import your mail class
 use App\Mail\MeritCreatedNotification; // Import your mail class
+use App\Mail\MeritApprovedNotif; // Import your mail class
+use App\Mail\MeritDisapprovedNotif;
+use App\Mail\UpdateSeverityLevel;
 use Illuminate\Support\Facades\Log;
 
 
@@ -192,6 +195,10 @@ class PointSystemController extends Controller
             // Update status to 'Approved'
             $record->update(['status' => 'Approved']);
 
+            $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
+
+            Mail::to(['ciara_dymosco@msi-ecs.com.ph', 'mak-mak_canta@msi-ecs.com.ph', 'keem_eslera@msi-ecs.com.ph'])->send(new MeritApprovedNotif($record, $editUrl));
+
             // Perform other necessary actions...
 
             return redirect()->route('tab-point-system.edit-approval', ['id' => $id])->with('status', 'The record has been approved.');
@@ -211,6 +218,10 @@ class PointSystemController extends Controller
 
             // Update status to 'Disapproved'
             $record->update(['status' => 'Disapproved']);
+
+            $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
+
+            Mail::to(['ciara_dymosco@msi-ecs.com.ph', 'mak-mak_canta@msi-ecs.com.ph', 'keem_eslera@msi-ecs.com.ph'])->send(new MeritDisapprovedNotif($record, $editUrl));
 
             // Perform other necessary actions...
 
@@ -248,7 +259,7 @@ class PointSystemController extends Controller
                 $record = tbl_pointSystem::findOrFail($id);
                 $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
 
-                Mail::to(['ciara_dymosco@msi-ecs.com.ph', 'mak-mak_canta@msi-ecs.com.ph'])->send(new MeritUpdateNotification($record, $editUrl));
+                Mail::to(['ciara_dymosco@msi-ecs.com.ph', 'mak-mak_canta@msi-ecs.com.ph', 'keem_eslera@msi-ecs.com.ph'])->send(new MeritUpdateNotification($record, $editUrl));
 
                 if ($request->ajax()) {
                     return response()->json(['status' => 'success', 'redirect' => route('tab-point-system.index'), 'message' => 'You have successfully updated a merit and demerit request. Kindly wait for approval. Thank you']);
@@ -296,6 +307,10 @@ class PointSystemController extends Controller
             $record->update([
                 'points' => $request->input('points'),
             ]);
+
+            $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
+
+            Mail::to(['ciara_dymosco@msi-ecs.com.ph', 'mak-mak_canta@msi-ecs.com.ph', 'keem_eslera@msi-ecs.com.ph'])->send(new UpdateSeverityLevel($record, $editUrl));
 
             return redirect()->route('tab-point-system.index', ['id' => $id])->with('status', 'Points updated successfully.');
         } catch (\Exception $e) {
