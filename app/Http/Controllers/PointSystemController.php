@@ -297,9 +297,9 @@ class PointSystemController extends Controller
                 'points' => $request->input('points'),
             ]);
 
-            return redirect()->route('tab-point-system.edit-approval', ['id' => $id])->with('status', 'Points updated successfully.');
+            return redirect()->route('tab-point-system.index', ['id' => $id])->with('status', 'Points updated successfully.');
         } catch (\Exception $e) {
-            return redirect()->route('tab-point-system.edit-approval', ['id' => $id])->with('error', 'Error updating points: ' . $e->getMessage());
+            return redirect()->route('tab-point-system.index', ['id' => $id])->with('error', 'Error updating points: ' . $e->getMessage());
         }
     }
 }

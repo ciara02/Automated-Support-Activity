@@ -3,19 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Merit and Demerit Request Updated</title>
+    <title>Merit and Demerit Request</title>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>Merit and Demerit Request Updated For Approval</h1>
+            <h1>Merit and Demerit Request Created For Approval</h1>
         </div>
         <div class="content">
-            <p>Good Day, this is to inform you that a new merit and demerit request has been created by {{ Auth::user()->name }}</p>
-            <a href="{{ $editUrl }}" class="button">View/Edit Request Here</a>
+            <p>Good Day,</p> 
+            <p>This is to inform you that a new merit and demerit request (ID: <b>{{ $record->id }}</b>) has been created by <b>{{ Auth::user()->name }}</b>.</p>
+            <p>The request is associated with the Engineer name: <b>{{ $record->engineer }}</b>.</p>
+            <p>You can view or edit the request by clicking the link below:</p>
+            <p><a href="{{ $editUrl }}" class="button">View/Edit Request Here</a></p>
         </div>
         <div class="footer">
-            <p>Thank you for your attention,</p>
+            <p>Thank you for your attention.</p>
             <p>Automated Support Activity</p>
         </div>
         <div class="logo">
@@ -24,3 +27,4 @@
     </div>
 </body>
 </html>
+
