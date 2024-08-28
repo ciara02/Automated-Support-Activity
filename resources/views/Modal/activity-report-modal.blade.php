@@ -1032,8 +1032,8 @@
                         <button type="button" id="saveButton" class="btn btn-success custom-button">Save</button>
                         <button type="button" id="cancelButton" class="btn btn-danger custom-button">Cancel</button>
 
-                        {{-- <button type="button" id="" class="btn btn-secondary custom-button"
-                            data-bs-dismiss="modal">Close</button> --}}
+                        <button type="button" id="" class="btn btn-secondary custom-button"
+                            data-bs-dismiss="modal">Close</button>
 
                     </div>
 
@@ -1107,7 +1107,7 @@
                 </div>
             </div>
             <div class="modal-footer d-flex justify-content-center gap-2 custom-position">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                {{-- <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button> --}}
                 <button type="button" id="Back" class="btn btn-warning" data-bs-toggle="modal"
                     data-bs-target="#exampleModal">Cancel</button>
                 <button type="button" id="sendactivity" class="btn btn-info">Send </button>
