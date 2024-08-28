@@ -122,7 +122,7 @@
 
                         <div class="col-md-4 align-items-center gap-2">
                             <label for="validationServer12" class="form-label">Date Filed:</label>
-                            <input type="date" class="form-control" id="validationServer12" name="date_filed_Input"
+                            <input type="date" class="form-control" id="dateFiled" name="date_filed_Input"
                                 value="{{ now()->format('Y-m-d') }}"  readonly>
                         </div>
 
@@ -147,7 +147,7 @@
 
                         <div class="col-md-4 align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">Date Needed:</label> 
-                            <input type="date" class="form-control datepicker" id="validationServer12" placeholder="" name="date_needed_Input"
+                            <input type="date" class="form-control datepicker" id="dateNeeded" placeholder="" name="date_needed_Input"
                                value="{{ now()->format('Y-m-d') }}" >
                         </div>
 
