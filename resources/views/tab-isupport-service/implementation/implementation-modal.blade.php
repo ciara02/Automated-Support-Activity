@@ -43,19 +43,19 @@
 
                                 <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                                     <label for="projectPeriodFrom" class="form-label">Project Period:</label>
-                                    <div class="d-flex align-items-center gap-2 mb-3">
-                                        <label for="projectPeriodFrom" class="form-label">From:</label>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <label for="projectPeriodFrom" class="form-label col-md-2">From:</label>
                                         <input type="date" name="projectPeriodFrom" id="projectPeriodFrom" placeholder="mm/dd/yyyy"
                                             class="form-control projectPeriodFrom">
                                     </div>
-                                    <div class="d-flex align-items-center gap-4 ">
-                                        <label for="projectPeriodTo" class="form-label col-md-1 ">To:</label>
+                                    <div class="d-flex align-items-center ">
+                                        <label for="projectPeriodTo" class="form-label col-md-2">To:</label>
                                         <input type="date" name="projectPeriodTo" id="projectPeriodTo" placeholder="mm/dd/yyyy"
                                             class="form-control projectPeriodTo">
                                     </div>
                                 </div>
 
-                                <div class="col-md-4 d-flex align-items-center gap-2">
+                                <div class="col-md-4 d-flex align-items-center">
                                     <label for="createdBy" class="form-label col-md-3">Created By:</label>
                                     <input type="text" name="createdBy_Input" id="createdBy" class="form-control"
                                         readonly>
@@ -68,7 +68,7 @@
                                 </div>
 
                                 <div class="col-md-4 d-flex align-items-center gap-1">
-                                    <label for="serviceCategory" class="form-label col-md-3">Service Category:</label>
+                                    <label for="serviceCategory" class="form-label col-md-2">Service Category:</label>
                                     <select class="form-select" name="serviceCategory" id="serviceCategory"
                                         aria-describedby="serviceCategory" value="" required>
                                         <option disabled selected value="">--Select Service Category--</option>
@@ -79,7 +79,7 @@
 
                                 <div class="col-md-4 d-flex flex-column ">
                                     <div class="col d-flex align-items-center mb-4">
-                                        <label for="projectManager" class="form-label col-md-5 ">Project
+                                        <label for="projectManager" class="form-label col-md-3 ">Project
                                             Manager:</label>
                                         <select type="text" name="projectManager" id="projectManager"
                                             class="form-control" required>
@@ -89,7 +89,7 @@
                                     <input type="hidden" id="pm_email" name="pm_email" value="">
 
                                     <div class="col d-flex align-items-center ">
-                                        <label for="addMember" class="form-label col-md-5">Team Member/s: <small
+                                        <label for="addMember" class="form-label col-md-3">Team Member/s: <small
                                                 style="color:rgb(142, 142, 142);"><i>(Select
                                                     Engineers)</i></small></label>
                                         <select class="form-control" id="engineers" name="engineers[]"
@@ -286,7 +286,7 @@
                                             class="form-control">
                                     </div>
                                     <div class="d-flex align-items-center gap-2 mb-3">
-                                        <label for="endUserContactNumber" class="form-label">EndUser Location:</label>
+                                        <label for="endUserContactNumber" class="form-label">End User Location:</label>
                                         <input type="text" name="endUserContactNumber" id="endUserLocation"
                                             class="form-control">
                                     </div>
