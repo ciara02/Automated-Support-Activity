@@ -13,9 +13,9 @@
         <div class="content">
             <p>Good Day,</p> 
             <p>This is to inform you that a new merit and demerit request (ID: <b>{{ $record->id }}</b>) has been created by <b>{{ Auth::user()->name }}</b>.</p>
-            <p>The request is associated with the Engineer name: <b>{{ $record->engineer }}</b>.</p>
-            <p>You can view or edit the request by clicking the link below:</p>
-            <p><a href="{{ $editUrl }}" class="button">View/Edit Request Here</a></p>
+            <p>The request is associated with the Engineer name: <b>{{ $record->engineer }}</b></p>
+            <p>You can view the request by clicking the link below:</p>
+            <p><a href="{{ $editUrl }}" class="button">View Request Here</a></p>
         </div>
         <div class="footer">
             <p>Thank you for your attention.</p>
