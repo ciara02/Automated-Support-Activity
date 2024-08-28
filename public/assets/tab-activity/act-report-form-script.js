@@ -1,3 +1,134 @@
+$(document).ready(function () {
+    // Function to disable dateFrom if StartDate is empty
+    function disableDateTo() {
+        var startDate = $("#Date_Filed").val();
+        if (startDate === "") {
+            $("#Date_Needed").prop("disabled", true);
+            $("#Date_Needed").val("");
+        } else {
+            $("#Date_Needed").prop("disabled", false);
+        }
+    }
+    // Call the function initially
+    disableDateTo();
+  
+    // Event listener for changes in StartDate
+    $("#Date_Filed").change(function () {
+        disableDateTo();
+    });
+  
+    // Event listener for changes in EndDate
+    $("#Date_Needed").change(function () {
+        // Date Restriction
+        var dateFrom = new Date($("#Date_Filed").val());
+        var dateTo = new Date($("#Date_Needed").val());
+  
+        // Check if dateFrom is greater than dateTo
+        if (dateFrom > dateTo) {
+            Swal.fire({title:"Date error!", text: "Date needed cannot be less than date filed", icon: "error"});
+            $("#Date_Needed").val("");
+        }
+    });
+  });
+
+  $(document).ready(function () {
+    // Function to disable dateFrom if StartDate is empty
+    function disableDateTo() {
+        var stra_dateStart = $("#stra_dateStart").val();
+        if (stra_dateStart === "") {
+            $("#stra_dateEnd").prop("disabled", true);
+            $("#stra_dateEnd").val("");
+        } else {
+            $("#stra_dateEnd").prop("disabled", false);
+        }
+    }
+    // Call the function initially
+    disableDateTo();
+  
+    // Event listener for changes in StartDate
+    $("#stra_dateStart").change(function () {
+        disableDateTo();
+    });
+  
+    // Event listener for changes in EndDate
+    $("#stra_dateEnd").change(function () {
+        // Date Restriction
+        var stra_dateStart = new Date($("#stra_dateStart").val());
+        var stra_dateEnd = new Date($("#stra_dateEnd").val());
+  
+        // Check if dateFrom is greater than dateTo
+        if (stra_dateStart > stra_dateEnd) {
+            Swal.fire({title:"End Date error!", text: "End date cannot be less than start date", icon: "error"});
+            $("#stra_dateEnd").val("");
+        }
+    });
+  });
+
+  $(document).ready(function () {
+    // Function to disable dateFrom if StartDate is empty
+    function disableDateTo() {
+        var modal_poc_dateStart = $("#modal_poc_dateStart").val();
+        if (modal_poc_dateStart === "") {
+            $("#modal_poc_dateEnd").prop("disabled", true);
+            $("#modal_poc_dateEnd").val("");
+        } else {
+            $("#modal_poc_dateEnd").prop("disabled", false);
+        }
+    }
+    // Call the function initially
+    disableDateTo();
+  
+    // Event listener for changes in StartDate
+    $("#modal_poc_dateStart").change(function () {
+        disableDateTo();
+    });
+  
+    // Event listener for changes in EndDate
+    $("#modal_poc_dateEnd").change(function () {
+        // Date Restriction
+        var modal_poc_dateStart = new Date($("#modal_poc_dateStart").val());
+        var modal_poc_dateEnd = new Date($("#modal_poc_dateEnd").val());
+  
+        // Check if dateFrom is greater than dateTo
+        if (modal_poc_dateStart > modal_poc_dateEnd) {
+            Swal.fire({title:"End Date error!", text: "End date cannot be less than start date", icon: "error"});
+            $("#modal_poc_dateEnd").val("");
+        }
+    });
+  });
+
+  $(document).ready(function () {
+    // Function to disable dateFrom if StartDate is empty
+    function disableDateTo() {
+        var modal_dateStart = $("#modal_dateStart").val();
+        if (modal_dateStart === "") {
+            $("#modal_dateEnd").prop("disabled", true);
+            $("#modal_dateEnd").val("");
+        } else {
+            $("#modal_dateEnd").prop("disabled", false);
+        }
+    }
+    // Call the function initially
+    disableDateTo();
+  
+    // Event listener for changes in StartDate
+    $("#modal_dateStart").change(function () {
+        disableDateTo();
+    });
+  
+    // Event listener for changes in EndDate
+    $("#modal_dateEnd").change(function () {
+        // Date Restriction
+        var modal_dateStart = new Date($("#modal_dateStart").val());
+        var modal_dateEnd = new Date($("#modal_dateEnd").val());
+  
+        // Check if dateFrom is greater than dateTo
+        if (modal_dateStart > modal_dateEnd) {
+            Swal.fire({title:"End Date error!", text: "End date cannot be less than start date", icon: "error"});
+            $("#modal_dateEnd").val("");
+        }
+    });
+  });
 
 $(document).ready(function () {
 

@@ -16,8 +16,8 @@
 $(document).ready(function () {
     // Function to disable dateFrom if StartDate is empty
     function disableDateTo() {
-        var startDate = $("#startDate").val();
-        if (startDate === "") {
+        var projectPeriodFrom = $("#projectPeriodFrom").val();
+        if (projectPeriodFrom === "") {
             $("#projectPeriodTo").prop("disabled", true);
             $("#projectPeriodTo").val("");
         } else {
@@ -28,18 +28,18 @@ $(document).ready(function () {
     disableDateTo();
 
     // Event listener for changes in StartDate
-    $("#startDate").change(function () {
+    $("#projectPeriodFrom").change(function () {
         disableDateTo();
     });
 
     // Event listener for changes in EndDate
     $("#projectPeriodTo").change(function () {
         // Date Restriction
-        var dateFrom = new Date($("#projectPeriodFrom").val());
-        var dateTo = new Date($("#projectPeriodTo").val());
+        var projectPeriodFrom = new Date($("#projectPeriodFrom").val());
+        var projectPeriodTo = new Date($("#projectPeriodTo").val());
 
         // Check if dateFrom is greater than dateTo
-        if (dateFrom > dateTo) {
+        if (projectPeriodFrom > projectPeriodTo) {
             Swal.fire('End date error!', 'End date cannot be earlier than start date.', 'error');
             $("#projectPeriodTo").val("");
         }
