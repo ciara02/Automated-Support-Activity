@@ -16,13 +16,26 @@ function showbutton() {
 
 function disableform() {
     // Disable text fields and dropdowns in modal body
-    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select').prop('disabled', true);
+    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="number"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select').prop('disabled', true);
 }
 
 function enableform() {
     // Disable text fields and dropdowns in modal body
-    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select').not('#mondayUsed').prop('disabled', false);
+    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="number"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select').not('#mondayUsed, #perMondayCost, #projectAmountNet, #projectMandays').prop('disabled', false);
 }
+$('#projectAmountGross').on('input', function() {
+    // Allow numbers and one decimal point
+    var inputVal = $(this).val().replace(/[^0-9.]/g, '');
+    
+    // Ensure only one decimal point is allowed
+    var parts = inputVal.split('.');
+    if (parts.length > 2) {
+        inputVal = parts[0] + '.' + parts.slice(1).join('');
+    }
+    
+    $(this).val(inputVal);
+});
+
 
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
@@ -220,11 +233,31 @@ $(document).ready(function () {
 
         ////////////MBS////////////////////////
         var proj_amount = $(this).find('.proj_amount').text().trim();
-        // Remove commas from proj_amount
-        proj_amount = proj_amount.replace(/,/g, '');
-        console.log(proj_amount);
+        // // Remove commas from proj_amount
+        // proj_amount = proj_amount.replace(/,/g, '');
+        // console.log(proj_amount);
         $("#projectAmountGross").val(proj_amount);
 
+        $('#edit_button').on('click', function() {
+            // Get the text of the proj_amount element and remove commas
+            proj_amount = proj_amount.replace(/,/g, '');
+            console.log(proj_amount);
+            
+            // Update the value of #projectAmountGross without commas
+            $("#projectAmountGross").val(proj_amount);
+        });
+    
+        // When the modal or any other part of the UI is loaded or updated
+        // Make sure to format the proj_amount value with commas
+        function formatAmountWithCommas() {
+            var proj_amount = $("#projectAmountGross").val();
+            // Format the number with commas
+            var formatted_amount = proj_amount.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            $("#projectAmountGross").val(formatted_amount);
+        }
+    
+        // Call this function to format the amount when needed (e.g., when the page loads or after an update)
+        formatAmountWithCommas();
 
         ////////////PO#///////////////////////
         var po_number = $(this).find('.po_number').text().trim();
@@ -265,23 +298,51 @@ $(document).ready(function () {
         $("#endUserContactNumber").val(endUserContact);
         $("#endUserPhoneEmail").val(endUserEmail);
 
-        if (projectNet === 0) {
-            $("#projectAmountNet").val(0);
-        } else if (projectNet === '') {
-            $("#projectAmountNet").val(0);
-        } else {
-            $("#projectAmountNet").val(projectNet);
+        function formatNumberWithCommas(number) {
+            if (number === 0 || number === '') {
+                return '0';
+            }
+            return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
         }
-
-        if (projectCost === '0') {
-            $("#perMondayCost").val(0);
+        
+        function removeCommas(number) {
+            return number.replace(/,/g, '');
         }
-        else if (projectCost === '') {
-            $("#perMondayCost").val(0);
+        
+        // Set initial values with commas for display
+        function setDisplayValues(projectNet, projectCost) {
+            if (projectNet === 0 || projectNet === '') {
+                $("#projectAmountNet").val('0');
+            } else {
+                $("#projectAmountNet").val(formatNumberWithCommas(projectNet));
+            }
+        
+            if (projectCost === '0' || projectCost === '') {
+                $("#perMondayCost").val('0');
+            } else {
+                $("#perMondayCost").val(formatNumberWithCommas(projectCost));
+            }
         }
-        else {
-            $("#perMondayCost").val(projectCost);
+        
+        // Convert values to their original format when the edit button is clicked
+        function handleEditButtonClick() {
+            var projectNet = $("#projectAmountNet").val();
+            var projectCost = $("#perMondayCost").val();
+            
+            // Remove commas for editing
+            $("#projectAmountNet").val(removeCommas(projectNet));
+            $("#perMondayCost").val(removeCommas(projectCost));
         }
+        
+        // Example usage
+        setDisplayValues(projectNet, projectCost);
+        
+        // Attach the click event to your edit button
+        $("#edit_button").on('click', function() {
+            handleEditButtonClick();
+        });
+        
+        
 
         var eu_loc = $(this).data('euloc');
         $("#endUserLocation").val(eu_loc);
@@ -689,8 +750,10 @@ $(document).ready(function () {
                 success: function (response) {
                     // Handle success response
                     console.log(response);
-                    // You can do something with the response here, for example, update UI
-                    $('#mondayUsed').val(response.totalMandaysAll);
+                    // Round the totalMandaysAll value to the nearest whole number
+                    var roundedMandays = Math.round(response.totalMandaysAll);
+                    // Set the rounded value to the mondayUsed input field
+                    $('#mondayUsed').val(roundedMandays);
                 },
                 error: function (xhr, status, error) {
                     // Handle error
@@ -789,6 +852,11 @@ $(document).ready(function () {
                     // Empty the container first
                     $("#mandayRefContainer").empty();
 
+                    $("#mandayRefContainer").css({
+                        'max-height': '300px',  // Adjust this value as needed
+                        'overflow-y': 'auto',
+                        'overflow-x': 'hidden' // Optional: hides horizontal scrolling
+                    });
                     // Iterate over each ar_refNo in the response array
                     response.forEach(function (arRefNo) {
                         // Create input fields for reference numbers
