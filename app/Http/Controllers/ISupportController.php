@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Models\LDAPEngineer;
 use App\Services\ProductLineQuery;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 
 
@@ -562,12 +563,12 @@ class ISupportController extends Controller
             $refDate = isset($StoreData['ref_date']) ? strtotime($StoreData['ref_date']) : null;
 
             // Find the existing project record by ID
-            $paymentStatus = tbl_payment::firstOrNew(['project_id' => $Project_id]);
+            $paymentStatus = new tbl_payment();
             $paymentStatus->payment_status = $StoreData['payment_stat'];
             $paymentStatus->date = $refDate;
             $paymentStatus->project_id = $Project_id;
-            $paymentStatus->updated_by = $StoreData['createdBy'];
-            $paymentStatus->save();
+            $paymentStatus->updated_by = Auth::user()->name;
+            $paymentStatus->save();            
 
             $Engineers = $StoreData['engineers'];
 

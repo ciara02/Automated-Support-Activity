@@ -1274,7 +1274,7 @@ function validateFormData() {
         );
     }
 
-    if (report === "Support Request" && (status === "Cancelled" || status === "Activity Report being created" || status === "Completed")) {
+    if (report === "Support Request" && (status === "" || status === "For Follow up" || status === "Activity Report being created" || status === "Completed")) {
         requiredFields.push(
             ////////////////////// Activity Details ///////////////////////////////
             { element: $('#act_details_requester'), name: 'Activity Details Requester' },
@@ -1368,7 +1368,7 @@ function validateFormData() {
         }
     }
 
-    if (report === 'iSupport Services' && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
+    if (report === 'iSupport Services' && (status === 'Cancelled' || status === "For Follow up" || status === 'Activity Report being created' || status === 'Completed')) {
         requiredFields.push(
             ////////////////////// Project Details ////////////////////////////////
 
@@ -1403,7 +1403,7 @@ function validateFormData() {
         );
     }
 
-    if ((report === 'Client Calls' || report === 'Partner Enablement/Recruitment' || report === 'Supporting Activity') && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
+    if ((report === 'Client Calls' || report === 'Partner Enablement/Recruitment' || report === 'Supporting Activity') && (status === 'Cancelled' || status === "For Follow up" || status === 'Activity Report being created' || status === 'Completed')) {
         requiredFields.push(
 
             ////////////////////// Activity Details ///////////////////////////////
@@ -1468,7 +1468,7 @@ function validateFormData() {
         }
     }
 
-    if (report === 'Internal Enablement' && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
+    if (report === 'Internal Enablement' && (status === 'Cancelled' || status === "For Follow up" || status === 'Activity Report being created' || status === 'Completed')) {
         requiredFields.push(
             ////////////////////// Activity Details ///////////////////////////////
             { element: $('#Activity_details'), name: 'Activity Details' },
@@ -1497,7 +1497,7 @@ function validateFormData() {
 
         }
     }
-    if (report === 'Skills Development' && (status === 'Pending' || status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
+    if (report === 'Skills Development' && (status === 'Pending' || status === 'Cancelled' || status === "For Follow up" || status === 'Activity Report being created' || status === 'Completed')) {
         requiredFields.push(
             ////////////////////// Activity Details ///////////////////////////////
             { element: $('#Activity_details'), name: 'Activity Details' },
@@ -1533,7 +1533,7 @@ function validateFormData() {
             );
         }
     }
-    if (report === 'Others' && (status === 'Pending' || status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
+    if (report === 'Others' && (status === 'Pending' || status === 'Cancelled' || status === "For Follow up" || status === 'Activity Report being created' || status === 'Completed')) {
         requiredFields.push(
             ////////////////////// Activity Details ///////////////////////////////
             { element: $('#Activity_details'), name: 'Activity Details' },

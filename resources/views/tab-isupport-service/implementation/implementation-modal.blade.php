@@ -150,12 +150,12 @@
                                 style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc">
                                 <div class="col-md-4 d-flex align-items-center gap-2">
                                     <label for="projectMandays" class="form-label">Project Manday/s:</label>
-                                    <input type="number" name="projectMandays" id="projectMandays"
+                                    <input type="text" name="projectMandays" id="projectMandays"
                                         class="form-control" placeholder="How many manday/s?" disabled>
                                 </div>
                                 <div class="col-md-4 d-flex align-items-center gap-2">
                                     <label for="projectAmountGross" class="form-label">Project Amount (Gross):</label>
-                                    <input type="number" name="projectAmountGross" id="projectAmountGross"
+                                    <input type="text" name="projectAmountGross" id="projectAmountGross"
                                         class="form-control" placeholder="iSupport Revenue only." value=""
                                         required>
                                 </div>
@@ -167,12 +167,12 @@
 
                                 <div class="col-md-4 d-flex align-items-center gap-2">
                                     <label for="perMondayCost" class="form-label">Per Manday's Cost:</label>
-                                    <input type="number" name="perMondayCost" id="perMondayCost" value="0"
+                                    <input type="text" name="perMondayCost" id="perMondayCost" value="0"
                                         class="form-control" disabled>
                                 </div>
                                 <div class="col-md-4 d-flex align-items-center gap-2">
                                     <label for="projectAmountNet" class="form-label">Project Amount (Net):</label>
-                                    <input type="number" name="projectAmountNet" id="projectAmountNet"
+                                    <input type="text" name="projectAmountNet" id="projectAmountNet"
                                         value="0" class="form-control" disabled>
                                 </div>
                                 <div class="col-md-4 d-flex align-items-center gap-2">
@@ -237,7 +237,7 @@
                                             {{-- <button type="button" id="payment" class="btn btn-success"><i
                                                     class="bi bi-floppy"></i></button> --}}
                                         </div>
-                                        <p class="mt-2" style="margin-left:24%; font-size:18px;">Payment Status
+                                        <p class="mt-2">Payment Status
                                             History</p>
 
                                         <div id="paymentStatusContainer" class="row"></div>
@@ -425,6 +425,7 @@
                             <textarea class="form-control" id="txtDeliverables" name="txtDeliverables" rows="10" placeholder="Required."
                                 required></textarea>
                         </div>
+                        <div id="txtDeliverablesError" class="text-danger"></div>
                     </div>
 
                     <div class="col-md-12 mb-3">
@@ -449,13 +450,13 @@
                         <label>Approvers</label>
                         <div class="divApprovers" id="divApprovers">
                             <div class="cloned-fields d-flex align-items-center mb-2">
-                                <input type="text" class="form-control me-2" name="txtCompany[]"
+                                <input id="txtCompany" type="text" class="form-control me-2" name="txtCompany[]"
                                     placeholder="Company" required />
-                                <input type="text" class="form-control me-2" name="txtApprover[]"
+                                <input id="txtApprover" type="text" class="form-control me-2" name="txtApprover[]"
                                     placeholder="Name" required />
-                                <input type="text" class="form-control me-2" name="txtPositions[]"
+                                <input id="txtPositions" type="text" class="form-control me-2" name="txtPositions[]"
                                     placeholder="Position" required />
-                                <input type="email" class="form-control me-2" name="txtEmail[]"
+                                <input id="txtEmail" type="email" class="form-control me-2" name="txtEmail[]"
                                     placeholder="Email Address" required />
                                 <button type="button" class="btn btn-sm btn-danger me-2 remove-field"><i
                                         class="bi bi-dash"></i></button>
@@ -463,6 +464,7 @@
                                         class="bi bi-plus"></i></button>
                             </div>
                         </div>
+                        <div id="divApproversError" class="text-danger"></div>
                     </div>
                     <!-- Approvers -->
                 </div>

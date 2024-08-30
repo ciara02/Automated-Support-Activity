@@ -16,13 +16,26 @@ function showbutton() {
 
 function disableform() {
     // Disable text fields and dropdowns in modal body
-    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select').prop('disabled', true);
+    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="number"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select').prop('disabled', true);
 }
 
 function enableform() {
     // Disable text fields and dropdowns in modal body
-    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select').not('#mondayUsed').prop('disabled', false);
+    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="number"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select').not('#mondayUsed, #perMondayCost, #projectAmountNet, #projectMandays').prop('disabled', false);
 }
+$('#projectAmountGross').on('input', function() {
+    // Allow numbers and one decimal point
+    var inputVal = $(this).val().replace(/[^0-9.]/g, '');
+    
+    // Ensure only one decimal point is allowed
+    var parts = inputVal.split('.');
+    if (parts.length > 2) {
+        inputVal = parts[0] + '.' + parts.slice(1).join('');
+    }
+    
+    $(this).val(inputVal);
+});
+
 
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
@@ -30,6 +43,7 @@ $(document).ready(function () {
         $('#implementation-modal').modal('show');
         disableform();
         var status = $(this).find('.signoff-status').text().trim();
+        var completed_status = $(this).find('.status').text().trim();
         console.log(status);
 
         if (status == "For Approval") {
@@ -65,7 +79,20 @@ $(document).ready(function () {
             $("#mandayrefCard").hide();
             hideSaveBackbutton();
         }
-
+        
+        if (completed_status == "Completed") {
+            $("#proj_signOffBtn").hide();
+            $("#proj_completedBtn").hide();
+            $("#edit_button").hide();
+            $("#mandayrefCard").hide();
+            hideSaveBackbutton();
+            $("#backBtn").show();
+        }else {
+            showbutton();
+            $("#proj_signOffBtn").hide();
+            $("#mandayrefCard").hide();
+            hideSaveBackbutton();
+        }
         var projectPeriodFrom = $(this).find('.proj_startDate').text().trim();
         var projectPeriodTo = $(this).find('.proj_EndDate').text().trim();
         
@@ -206,11 +233,31 @@ $(document).ready(function () {
 
         ////////////MBS////////////////////////
         var proj_amount = $(this).find('.proj_amount').text().trim();
-        // Remove commas from proj_amount
-        proj_amount = proj_amount.replace(/,/g, '');
-        console.log(proj_amount);
+        // // Remove commas from proj_amount
+        // proj_amount = proj_amount.replace(/,/g, '');
+        // console.log(proj_amount);
         $("#projectAmountGross").val(proj_amount);
 
+        $('#edit_button').on('click', function() {
+            // Get the text of the proj_amount element and remove commas
+            proj_amount = proj_amount.replace(/,/g, '');
+            console.log(proj_amount);
+            
+            // Update the value of #projectAmountGross without commas
+            $("#projectAmountGross").val(proj_amount);
+        });
+    
+        // When the modal or any other part of the UI is loaded or updated
+        // Make sure to format the proj_amount value with commas
+        function formatAmountWithCommas() {
+            var proj_amount = $("#projectAmountGross").val();
+            // Format the number with commas
+            var formatted_amount = proj_amount.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            $("#projectAmountGross").val(formatted_amount);
+        }
+    
+        // Call this function to format the amount when needed (e.g., when the page loads or after an update)
+        formatAmountWithCommas();
 
         ////////////PO#///////////////////////
         var po_number = $(this).find('.po_number').text().trim();
@@ -251,23 +298,51 @@ $(document).ready(function () {
         $("#endUserContactNumber").val(endUserContact);
         $("#endUserPhoneEmail").val(endUserEmail);
 
-        if (projectNet === 0) {
-            $("#projectAmountNet").val(0);
-        } else if (projectNet === '') {
-            $("#projectAmountNet").val(0);
-        } else {
-            $("#projectAmountNet").val(projectNet);
+        function formatNumberWithCommas(number) {
+            if (number === 0 || number === '') {
+                return '0';
+            }
+            return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
         }
-
-        if (projectCost === '0') {
-            $("#perMondayCost").val(0);
+        
+        function removeCommas(number) {
+            return number.replace(/,/g, '');
         }
-        else if (projectCost === '') {
-            $("#perMondayCost").val(0);
+        
+        // Set initial values with commas for display
+        function setDisplayValues(projectNet, projectCost) {
+            if (projectNet === 0 || projectNet === '') {
+                $("#projectAmountNet").val('0');
+            } else {
+                $("#projectAmountNet").val(formatNumberWithCommas(projectNet));
+            }
+        
+            if (projectCost === '0' || projectCost === '') {
+                $("#perMondayCost").val('0');
+            } else {
+                $("#perMondayCost").val(formatNumberWithCommas(projectCost));
+            }
         }
-        else {
-            $("#perMondayCost").val(projectCost);
+        
+        // Convert values to their original format when the edit button is clicked
+        function handleEditButtonClick() {
+            var projectNet = $("#projectAmountNet").val();
+            var projectCost = $("#perMondayCost").val();
+            
+            // Remove commas for editing
+            $("#projectAmountNet").val(removeCommas(projectNet));
+            $("#perMondayCost").val(removeCommas(projectCost));
         }
+        
+        // Example usage
+        setDisplayValues(projectNet, projectCost);
+        
+        // Attach the click event to your edit button
+        $("#edit_button").on('click', function() {
+            handleEditButtonClick();
+        });
+        
+        
 
         var eu_loc = $(this).data('euloc');
         $("#endUserLocation").val(eu_loc);
@@ -376,6 +451,13 @@ $('#implementAttachment').append(attachmentsWrapper);
         $("#proj_signOffBtn").hide();
         $("#report_text").hide();
         $("#project_type").hide();
+    });
+    $('#backBtn').click(function () {
+        $("#edit_button").show();
+        $("#mandayrefCard").hide();
+        $("#proj_signOffBtn").show();
+        $("#report_text").show();
+        $("#project_type").show();
     });
     // Prevent form submission if "N/A" is selected
     $('#implement_maintain').submit(function (event) {
@@ -668,8 +750,10 @@ $(document).ready(function () {
                 success: function (response) {
                     // Handle success response
                     console.log(response);
-                    // You can do something with the response here, for example, update UI
-                    $('#mondayUsed').val(response.totalMandaysAll);
+                    // Round the totalMandaysAll value to the nearest whole number
+                    var roundedMandays = Math.round(response.totalMandaysAll);
+                    // Set the rounded value to the mondayUsed input field
+                    $('#mondayUsed').val(roundedMandays);
                 },
                 error: function (xhr, status, error) {
                     // Handle error
@@ -768,6 +852,11 @@ $(document).ready(function () {
                     // Empty the container first
                     $("#mandayRefContainer").empty();
 
+                    $("#mandayRefContainer").css({
+                        'max-height': '300px',  // Adjust this value as needed
+                        'overflow-y': 'auto',
+                        'overflow-x': 'hidden' // Optional: hides horizontal scrolling
+                    });
                     // Iterate over each ar_refNo in the response array
                     response.forEach(function (arRefNo) {
                         // Create input fields for reference numbers
@@ -964,6 +1053,24 @@ $(document).ready(function () {
 
 
 /////////////////////////////// Send to Database the Project Signoff Document //////////////////
+function addIndicator(inputElement) {
+    // Add red border, padding, and glow effect to the input field
+    inputElement.style.border = '1px solid red';
+    inputElement.style.padding = '4px'; // Adjust the padding as needed
+    inputElement.style.boxShadow = '0 0 2px red'; // Glow effect, adjust as needed
+    // Remove the indicator after 3 seconds
+    setTimeout(function() {
+    removeIndicator(inputElement);
+    }, 3000);
+  
+  }
+
+  function removeIndicator(inputElement) {
+    // Remove the border, padding, and glow effect from the input field
+    inputElement.style.border = '';
+    inputElement.style.padding = '';
+    inputElement.style.boxShadow = '';
+  }
 
 $(document).ready(function () {
 
@@ -979,23 +1086,38 @@ $(document).ready(function () {
 
         return year + '-' + month + '-' + day + ' ' + hours + ':' + minutes + ':' + seconds;
     }
-
+    
 
     $("#ProjectSave").off("click").on("click", function () {
+        var txtDeliverablesError = document.getElementById('txtDeliverablesError');
+        var txtDeliverablesInput = document.getElementById('txtDeliverables');
+        var divApproversError = document.getElementById('divApproversError');
+        var txtCompanyInput = document.getElementById('txtCompany');
+        var txtApproverInput = document.getElementById('txtApprover');
+        var txtPositionsInput = document.getElementById('txtPositions');
+        var txtEmailInput = document.getElementById('txtEmail');
+
 
         if ($('#attachments')[0].files.length > 0) {
             Swal.fire('Import error!', 'Please Click Import if you want to attach file.', 'warning');
             return false;
         }
 
-        $("#loading-overlay").show();
 
         var currentDateTime = getCurrentDateTime();
         $('#time').val(currentDateTime);
 
         var project_id = ($('#Projectlist_id').val());
         var Created_By = ($('#createdBy').val());
-        var Deliverables = ($('#txtDeliverables').val());
+        var Deliverables = $('#txtDeliverables').val();
+        if (Deliverables.trim() === "") {
+            Swal.fire({text: 'Deliverables is required.', icon: 'warning'});
+            addIndicator(txtDeliverablesInput);
+            txtDeliverablesError.innerText = "Please fill in this field";
+            return false;
+        }else if (txtDeliverablesError.innerText !== "") { 
+            txtDeliverablesError.innerText = ""; // Clear the error message
+        }
         // var CreatedDate = ($('#CreatedDate').val());
         var CreatedDateTime = ($('#time').val());
         // var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
@@ -1006,6 +1128,7 @@ $(document).ready(function () {
 
         // Initialize an array to store the approvers' details
         var approversArray = [];
+        var approversValid = true;
 
         // Get and log details of all Approvers fields
         $('#divApprovers .cloned-fields').each(function (index, element) {
@@ -1013,6 +1136,12 @@ $(document).ready(function () {
             var approver = $(element).find('input[name="txtApprover[]"]').val();
             var position = $(element).find('input[name="txtPositions[]"]').val();
             var email = $(element).find('input[name="txtEmail[]"]').val();
+
+            // Check if all fields for the current approver are filled
+            if (company.trim() === "" || approver.trim() === "" || position.trim() === "" || email.trim() === "") {
+                approversValid = false;
+                return false; // Break out of the loop if validation fails
+            }
 
             // Create an object for the current approver
             var approverDetails = {
@@ -1026,6 +1155,21 @@ $(document).ready(function () {
             approversArray.push(approverDetails);
 
         });
+
+            // If approver validation fails, show an alert and stop the process
+            if (!approversValid) {
+                Swal.fire({ text: 'Please ensure all approvers fields are filled.', icon: 'warning'});
+                addIndicator(txtCompanyInput);
+                addIndicator(txtApproverInput);
+                addIndicator(txtPositionsInput);
+                addIndicator(txtEmailInput);
+                divApproversError.innerText = "Please fill in this field";
+                return false;
+            }else if (divApproversError.innerText !== "") { 
+                divApproversError.innerText = ""; // Clear the error message
+            }
+
+            $("#loading-overlay").show();
 
         var ProjectCompletion = {
             project_id, Deliverables, Created_By, CreatedDateTime, Project, Reseller, EndUser, approversArray

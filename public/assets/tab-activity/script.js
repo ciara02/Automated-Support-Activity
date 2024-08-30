@@ -561,7 +561,7 @@ $(document).ready(function () {
   function handleSupportServices(status) {
     if (status === "1") {
       showForms(["act_details", "contract_details", "newAct_Btn"]);
-    } else if (status === "2" || status === "4" || status === "5") {
+    } else if (status === "2" || status === "3" || status === "4" || status === "5") {
       showForms([
         "act_details", "contract_details", "act_summary_report", "MultiParticipant",
         "customer_req", "time_form", "venue_form", "act_done", "agreements",
@@ -573,7 +573,7 @@ $(document).ready(function () {
   function handleISupportServices(status) {
     if (status === "1") {
       showForms(["act_form", "contract_details", "act_summary_report", "new_Activity_ProjNameDropdown", "new_Activity_ProjTypeDropdown", "newAct_Btn", "time_form", "venue_form"]);
-    } else if (status === "2" || status === "4" || status === "5") {
+    } else if (status === "2" || status === "3" || status === "4" || status === "5") {
       showForms([
         "act_form", "contract_details", "act_summary_report", "MultiParticipant",
         "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment",
@@ -589,7 +589,7 @@ $(document).ready(function () {
   function handleClientCalls(status, selectedValue) {
     if (selectedValue === "POC (Proof of Concept)" && status === "1") {
       showForms(["act_form", "contract_details", "act_summary_report", "newAct_Btn", "OthersTopicCard", "pocCardBody", "time_form", "venue_form", "dateStartEnd"]);
-    } else if (selectedValue === "POC (Proof of Concept)" && (status === "2" || status === "4" || status === "5")) {
+    } else if (selectedValue === "POC (Proof of Concept)" && (status === "2" || status === "3" || status === "4" || status === "5")) {
       showForms([
         "act_form", "contract_details", "act_summary_report", "MultiParticipant",
         "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment",
@@ -597,7 +597,7 @@ $(document).ready(function () {
       ]);
     } else {
       // Check if status is one of the specified values
-      if (["2", "4", "5"].includes(status)) {
+      if (["2", "3", "4", "5"].includes(status)) {
         showForms(["act_form", "contract_details", "act_summary_report", "newAct_Btn", "MultiParticipant",
         "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment", "time_form", "venue_form"]);
       } else {
@@ -612,7 +612,7 @@ $(document).ready(function () {
       showForms(["act_form", "act_summary_report", "newAct_Btn", "time_form", "OthersTopicCard", "topic_input", "venue_form", "dateStartEnd"]);
     } 
     // If selectedProgram is "PKOC / MSLC" and status is 2, 4, or 5
-    else if (selectedProgram === "PKOC / MSLC" && (status === "2" || status === "4" || status === "5")) {
+    else if (selectedProgram === "PKOC / MSLC" && (status === "2" || status === "3" || status === "4" || status === "5")) {
       showForms([
         "act_form", "act_summary_report", "MultiParticipant", "customer_req", "act_done",
         "agreements", "act_plan_recommendation", "attachment", "newAct_Btn", "time_form", "venue_form",
@@ -621,7 +621,7 @@ $(document).ready(function () {
     } else {
       if (status === "1") {
         showForms(["act_form", "act_summary_report", "newAct_Btn", "time_form", "venue_form"]);
-      } else if (status === "2" || status === "4" || status === "5") {
+      } else if (status === "2" || status === "3" || status === "4" || status === "5") {
         showForms([
           "act_form", "act_summary_report", "MultiParticipant", "customer_req", "act_done",
           "agreements", "act_plan_recommendation", "attachment", "newAct_Btn", "time_form", "venue_form"
@@ -633,7 +633,7 @@ $(document).ready(function () {
   function handlePartnerEnablement(status, selectedProgram) {
     if (selectedProgram === "sTraCert" && status === "1") {
       showForms(["act_form", "contract_details", "act_summary_report", "time_form", "newAct_Btn", "venue_form", "OthersTopicCard", "topic_input", "dateStartEnd"]);
-    } else if (selectedProgram === "sTraCert" && (status === "2" || status === "4" || status === "5")) {
+    } else if (selectedProgram === "sTraCert" && (status === "2" || status === "3" || status === "4" || status === "5")) {
       showForms([
         "act_form", "contract_details", "act_summary_report", "MultiParticipant",
         "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment",
@@ -642,7 +642,7 @@ $(document).ready(function () {
     } else {
       if (status === "1") {
         showForms(["act_form", "contract_details", "act_summary_report", "time_form", "newAct_Btn", "venue_form"]);
-      } else if (status === "2" || status === "4" || status === "5") {
+      } else if (status === "2" || status === "3" || status === "4" || status === "5") {
         showForms([
           "act_form", "contract_details", "act_summary_report", "MultiParticipant",
           "customer_req", "act_done", "agreements", "act_plan_recommendation", "attachment",
@@ -654,7 +654,7 @@ $(document).ready(function () {
   
 
   function handleSkillsDevelopment(status, selectedValue) {
-    if (["1", "2", "4", "5"].includes(status)) {
+    if (["1", "2", "3", "4", "5"].includes(status)) {
       showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn"]);
     }
     if (selectedValue === "Sales Certification" || selectedValue === "Technical Certification") {
@@ -667,7 +667,7 @@ $(document).ready(function () {
   }
 
   function handleOthers(status, selectedValue) {
-    if (["1", "2", "4", "5"].includes(status)) {
+    if (["1", "2", "3", "4", "5"].includes(status)) {
       showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn",  "venue_form"]);
     }
     if (selectedValue === "DIGIKnow") {
