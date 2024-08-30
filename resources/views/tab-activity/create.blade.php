@@ -58,6 +58,7 @@
                             <option value="" disabled selected>--Select Status--</option>
                             <option value="1" class="pending">Pending</option>
                             <option value="2" class="cancelled">Cancelled</option>
+                            <option value="3" class="followUp">For Follow Up</option>
                             <option value="4" class="creating">Activity Report Being Created</option>
                             <option value="5" class="completed">Completed</option>
                         </select>

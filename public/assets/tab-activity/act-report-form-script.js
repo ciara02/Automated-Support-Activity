@@ -1312,7 +1312,7 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('activity_details').style.display = '';
             document.getElementById('Contract_Details').style.display = '';
         }
-        if (category === 'Support Request' && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
+        if (category === 'Support Request' && (status === 'Cancelled' || status === "For Follow up" || status === 'Activity Report being created' || status === 'Completed')) {
             document.getElementById('activity_details').style.display = '';
             document.getElementById('Contract_Details').style.display = '';
             document.getElementById('Act_summary_report').style.display = '';
@@ -1332,7 +1332,7 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('Act_summary_report').style.display = '';
 
         }
-        if ((category === 'iSupport Services' || category === 'Client Calls' || category === 'Partner Enablement/Recruitment' || category === 'Supporting Activity') && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
+        if ((category === 'iSupport Services' || category === 'Client Calls' || category === 'Partner Enablement/Recruitment' || category === 'Supporting Activity') && (status === 'Cancelled' || status === "For Follow up" || status === 'Activity Report being created' || status === 'Completed')) {
             document.getElementById('quick_addActivity1').style.display = '';
             document.getElementById('Contract_Details').style.display = '';
             document.getElementById('Act_summary_report').style.display = '';
@@ -1351,7 +1351,7 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('Act_summary_report').style.display = '';
         }
 
-        if (category === 'Internal Enablement' && (status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
+        if (category === 'Internal Enablement' && (status === 'Cancelled' || status === "For Follow up" || status === 'Activity Report being created' || status === 'Completed')) {
             document.getElementById('quick_addActivity1').style.display = '';
             document.getElementById('Act_summary_report').style.display = '';
             document.getElementById('Participant_Position').style.display = '';
@@ -1364,7 +1364,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         ///////////////////////////// Skills Development //////////////////////////
-        if ((category === 'Skills Development' || category === 'Others') && (status === 'Pending' || status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
+        if ((category === 'Skills Development' || category === 'Others') && (status === 'Pending' || status === 'Cancelled' || status === "For Follow up" || status === 'Activity Report being created' || status === 'Completed')) {
             document.getElementById('quick_addActivity1').style.display = '';
             document.getElementById('Act_summary_report').style.display = '';
             attachmentSection.style.display = '';
@@ -1395,7 +1395,7 @@ document.addEventListener('DOMContentLoaded', function () {
                $('#time_Reported_modal').show();
                $('#time_Exited_modal').show();
         }
-        if ((category === 'Skills Development') && (status === 'Pending' || status === 'Cancelled' || status === 'Activity Report being created' || status === 'Completed')) {
+        if ((category === 'Skills Development') && (status === 'Pending' || status === 'Cancelled' || status === "For Follow up" || status === 'Activity Report being created' || status === 'Completed')) {
             document.getElementById('quick_addActivity1').style.display = '';
             document.getElementById('Act_summary_report').style.display = '';
             attachmentSection.style.display = '';

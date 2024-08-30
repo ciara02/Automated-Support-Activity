@@ -61,6 +61,8 @@
 
                                 <option value="Cancelled" class="cancelled">Cancelled</option>
 
+                                <option value="For Follow up" class="followUp">For Follow Up</option>
+
                                 <option value="Activity Report being created" class="creating">Activity Report being
                                     created</option>
                                 <option value="Completed" class="completed">Completed</option>

@@ -172,6 +172,9 @@ class EditandCloneController extends Controller
             case "Cancelled":
                 $statusconvert = 2;
                 break;
+            case "For Follow Up":
+                $statusconvert = 3;
+                break;
             case "Activity Report being created":
                 $statusconvert = 4;
                 break;
@@ -752,6 +755,9 @@ class EditandCloneController extends Controller
                 break;
             case "Cancelled":
                 $statusconvert = 2;
+                break;
+            case "For Follow up":
+                $statusconvert = 3;
                 break;
             case "Activity Report being created":
                 $statusconvert = 4;
