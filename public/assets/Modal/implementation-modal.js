@@ -30,6 +30,7 @@ $(document).ready(function () {
         $('#implementation-modal').modal('show');
         disableform();
         var status = $(this).find('.signoff-status').text().trim();
+        var completed_status = $(this).find('.status').text().trim();
         console.log(status);
 
         if (status == "For Approval") {
@@ -65,7 +66,20 @@ $(document).ready(function () {
             $("#mandayrefCard").hide();
             hideSaveBackbutton();
         }
-
+        
+        if (completed_status == "Completed") {
+            $("#proj_signOffBtn").hide();
+            $("#proj_completedBtn").hide();
+            $("#edit_button").hide();
+            $("#mandayrefCard").hide();
+            hideSaveBackbutton();
+            $("#backBtn").show();
+        }else {
+            showbutton();
+            $("#proj_signOffBtn").hide();
+            $("#mandayrefCard").hide();
+            hideSaveBackbutton();
+        }
         var projectPeriodFrom = $(this).find('.proj_startDate').text().trim();
         var projectPeriodTo = $(this).find('.proj_EndDate').text().trim();
         
@@ -376,6 +390,13 @@ $('#implementAttachment').append(attachmentsWrapper);
         $("#proj_signOffBtn").hide();
         $("#report_text").hide();
         $("#project_type").hide();
+    });
+    $('#backBtn').click(function () {
+        $("#edit_button").show();
+        $("#mandayrefCard").hide();
+        $("#proj_signOffBtn").show();
+        $("#report_text").show();
+        $("#project_type").show();
     });
     // Prevent form submission if "N/A" is selected
     $('#implement_maintain').submit(function (event) {
@@ -964,6 +985,24 @@ $(document).ready(function () {
 
 
 /////////////////////////////// Send to Database the Project Signoff Document //////////////////
+function addIndicator(inputElement) {
+    // Add red border, padding, and glow effect to the input field
+    inputElement.style.border = '1px solid red';
+    inputElement.style.padding = '4px'; // Adjust the padding as needed
+    inputElement.style.boxShadow = '0 0 2px red'; // Glow effect, adjust as needed
+    // Remove the indicator after 3 seconds
+    setTimeout(function() {
+    removeIndicator(inputElement);
+    }, 3000);
+  
+  }
+
+  function removeIndicator(inputElement) {
+    // Remove the border, padding, and glow effect from the input field
+    inputElement.style.border = '';
+    inputElement.style.padding = '';
+    inputElement.style.boxShadow = '';
+  }
 
 $(document).ready(function () {
 
@@ -979,23 +1018,38 @@ $(document).ready(function () {
 
         return year + '-' + month + '-' + day + ' ' + hours + ':' + minutes + ':' + seconds;
     }
-
+    
 
     $("#ProjectSave").off("click").on("click", function () {
+        var txtDeliverablesError = document.getElementById('txtDeliverablesError');
+        var txtDeliverablesInput = document.getElementById('txtDeliverables');
+        var divApproversError = document.getElementById('divApproversError');
+        var txtCompanyInput = document.getElementById('txtCompany');
+        var txtApproverInput = document.getElementById('txtApprover');
+        var txtPositionsInput = document.getElementById('txtPositions');
+        var txtEmailInput = document.getElementById('txtEmail');
+
 
         if ($('#attachments')[0].files.length > 0) {
             Swal.fire('Import error!', 'Please Click Import if you want to attach file.', 'warning');
             return false;
         }
 
-        $("#loading-overlay").show();
 
         var currentDateTime = getCurrentDateTime();
         $('#time').val(currentDateTime);
 
         var project_id = ($('#Projectlist_id').val());
         var Created_By = ($('#createdBy').val());
-        var Deliverables = ($('#txtDeliverables').val());
+        var Deliverables = $('#txtDeliverables').val();
+        if (Deliverables.trim() === "") {
+            Swal.fire({text: 'Deliverables is required.', icon: 'warning'});
+            addIndicator(txtDeliverablesInput);
+            txtDeliverablesError.innerText = "Please fill in this field";
+            return false;
+        }else if (txtDeliverablesError.innerText !== "") { 
+            txtDeliverablesError.innerText = ""; // Clear the error message
+        }
         // var CreatedDate = ($('#CreatedDate').val());
         var CreatedDateTime = ($('#time').val());
         // var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
@@ -1006,6 +1060,7 @@ $(document).ready(function () {
 
         // Initialize an array to store the approvers' details
         var approversArray = [];
+        var approversValid = true;
 
         // Get and log details of all Approvers fields
         $('#divApprovers .cloned-fields').each(function (index, element) {
@@ -1013,6 +1068,12 @@ $(document).ready(function () {
             var approver = $(element).find('input[name="txtApprover[]"]').val();
             var position = $(element).find('input[name="txtPositions[]"]').val();
             var email = $(element).find('input[name="txtEmail[]"]').val();
+
+            // Check if all fields for the current approver are filled
+            if (company.trim() === "" || approver.trim() === "" || position.trim() === "" || email.trim() === "") {
+                approversValid = false;
+                return false; // Break out of the loop if validation fails
+            }
 
             // Create an object for the current approver
             var approverDetails = {
@@ -1026,6 +1087,21 @@ $(document).ready(function () {
             approversArray.push(approverDetails);
 
         });
+
+            // If approver validation fails, show an alert and stop the process
+            if (!approversValid) {
+                Swal.fire({ text: 'Please ensure all approvers fields are filled.', icon: 'warning'});
+                addIndicator(txtCompanyInput);
+                addIndicator(txtApproverInput);
+                addIndicator(txtPositionsInput);
+                addIndicator(txtEmailInput);
+                divApproversError.innerText = "Please fill in this field";
+                return false;
+            }else if (divApproversError.innerText !== "") { 
+                divApproversError.innerText = ""; // Clear the error message
+            }
+
+            $("#loading-overlay").show();
 
         var ProjectCompletion = {
             project_id, Deliverables, Created_By, CreatedDateTime, Project, Reseller, EndUser, approversArray
