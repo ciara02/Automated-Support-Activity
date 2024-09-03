@@ -151,15 +151,15 @@
                             <div class="divApprovers" id="divApprovers">
                                 @foreach ($Getprojects as $index => $project)
                                     <div class="cloned-fields d-flex align-items-center mb-2">
-                                        <input type="text" class="form-control me-2" name="txtCompany[]"
+                                        <input type="text" class="form-control me-2" name="txtCompany[]" id="company"
                                             placeholder="Company" value="{{ $project->company }}" required
                                             disabled  style="width: 150px;"  />
-                                        <input type="text" class="form-control me-2" name="txtApprover[]"
+                                        <input type="text" class="form-control me-2" name="txtApprover[]" id="name"
                                             placeholder="Name" value="{{ $project->name }}" required disabled />
-                                        <input type="text" class="form-control me-2" name="txtPositions[]"
+                                        <input type="text" class="form-control me-2" name="txtPositions[]" id="position"
                                             placeholder="Position" value="{{ $project->position }}" required
                                             disabled   style="width: 150px;" />
-                                        <input type="email" class="form-control me-2" name="txtEmail[]"
+                                        <input type="email" class="form-control me-2" name="txtEmail[]" id="email"
                                             placeholder="Email Address" value="{{ $project->email_address }}"
                                             required disabled />
                                         <p class="approvers" style="margin: 0;">
@@ -173,6 +173,7 @@
                                     </div>
                                 @endforeach
                             </div>
+                        <div id="divApproversError" class="text-danger"></div>
                         </div>
                     </div>
                 </div>
@@ -182,10 +183,11 @@
                 <!-- Buttons -->
                 <div class="row mb-4">
                     <div class="col text-center">
-                        <button type="button" class="btn btn-danger" id="cancelBtn">Cancel</button>
-                        <button type="button" class="btn btn-warning" id="editBtn">Edit</button>
-                        <button type="button" class="btn btn-success" id="saveEditBtn">Save</button>
-                        <button type="button" class="btn btn-info" id="confirmBtn">For Approval</button>
+                        <button type="button" class="btn btn-danger me-1" id="cancelBtn">Cancel</button>
+                        <a href="javascript:void(0);" class="btn btn-danger me-1" id="backBtn">Back</a>
+                        <button type="button" class="btn btn-warning me-1" id="editBtn">Edit</button>
+                        <button type="button" class="btn btn-success me-1" id="saveEditBtn">Save</button>
+                        <button type="button" class="btn btn-info me-1" id="confirmBtn">For Approval</button>
                     </div>
                 </div>
                 <!-- End Buttons -->

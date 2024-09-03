@@ -1169,7 +1169,7 @@ $(document).ready(function () {
                 divApproversError.innerText = ""; // Clear the error message
             }
 
-            $("#loading-overlay").show();
+         
 
         var ProjectCompletion = {
             project_id, Deliverables, Created_By, CreatedDateTime, Project, Reseller, EndUser, approversArray
@@ -1271,6 +1271,7 @@ $(document).ready(function () {
 $(document).ready(function () {
 
     $("#saveEditBtn").off("click").on("click", function () {
+        var divApproversError = document.getElementById('divApproversError');
 
         function getCurrentDateTime() {
             var now = new Date();
@@ -1285,7 +1286,6 @@ $(document).ready(function () {
         }
 
 
-        $("#loading-overlay").show();
 
         var currentDateTime = getCurrentDateTime();
         $('#time').val(currentDateTime);
@@ -1304,15 +1304,47 @@ $(document).ready(function () {
 
         // Initialize an array to store the approvers' details
         var approversArray = [];
+        var approversValid = true;
 
-        // Get and log details of all Approvers fields
-        $('#divApprovers .cloned-fields').each(function (index, element) {
-            var company = $(element).find('input[name="txtCompany[]"]').val();
-            var approver = $(element).find('input[name="txtApprover[]"]').val();
-            var position = $(element).find('input[name="txtPositions[]"]').val();
-            var email = $(element).find('input[name="txtEmail[]"]').val();
+      // Get and log details of all Approvers fields
+    $('#divApprovers .cloned-fields').each(function (index, element) {
+        var company = $(element).find('input[name="txtCompany[]"]').val();
+        var approver = $(element).find('input[name="txtApprover[]"]').val();
+        var position = $(element).find('input[name="txtPositions[]"]').val();
+        var email = $(element).find('input[name="txtEmail[]"]').val();
 
-            // Create an object for the current approver
+        var emailPattern = /^[a-zA-Z0-9._%+-]+@msi-ecs\.com\.ph$/;
+
+        // Check for empty fields first
+        if (company.trim() === "" || approver.trim() === "" || position.trim() === "" || email.trim() === "") {
+            approversValid = false;
+            // Show specific indicators for the current field
+            addIndicator($(element).find('input[name="txtCompany[]"]')[0]);
+            addIndicator($(element).find('input[name="txtApprover[]"]')[0]);
+            addIndicator($(element).find('input[name="txtPositions[]"]')[0]);
+            addIndicator($(element).find('input[name="txtEmail[]"]')[0]);
+        } else {
+            // Remove any previous indicators if the field is valid
+            removeIndicator($(element).find('input[name="txtCompany[]"]')[0]);
+            removeIndicator($(element).find('input[name="txtApprover[]"]')[0]);
+            removeIndicator($(element).find('input[name="txtPositions[]"]')[0]);
+            removeIndicator($(element).find('input[name="txtEmail[]"]')[0]);
+        }
+
+        // If fields are not empty, check for valid email format
+        if (approversValid && !emailPattern.test(email)) {
+            Swal.fire({ 
+                text: 'Please enter a valid email ending with @msi-ecs.com.ph.', 
+                icon: 'warning' 
+            }).then(() => {
+                $(element).find('input[name="txtEmail[]"]').focus(); // Set focus back to the invalid email field
+            });
+            approversValid = false;  // Set approversValid to false
+            return false; // Exit the loop and prevent further processing
+        }
+
+        // If all validations pass, create an object for the current approver
+        if (approversValid) {
             var approverDetails = {
                 company: company,
                 approver: approver,
@@ -1322,9 +1354,15 @@ $(document).ready(function () {
 
             // Add the object to the array
             approversArray.push(approverDetails);
+        }
+    });
 
-        });
-
+    // Check if all approvers are valid
+    if (!approversValid) {
+        divApproversError.innerText = "Please fill in all required fields correctly.";
+        return false;
+    } 
+    $("#loading-overlay").show();
         var ProjectCompletion = {
             project_id, Deliverables, Created_By, CreatedDateTime, Project, Reseller, EndUser, approversArray
         };
@@ -1362,6 +1400,18 @@ $(document).ready(function () {
     });
 });
 
+document.getElementById('cancelBtn').addEventListener('click', function () {
+    // Get the error message element
+    const divApproversError = document.getElementById('divApproversError'); // Ensure this ID is correct
+    
+    if (divApproversError) {
+        // Clear the error message when the cancel button is clicked
+        divApproversError.innerText = "";
+        console.log('Cancel Button is clicked, and error message is cleared');
+    } else {
+        console.log('Error message element not found');
+    }
+});
 ///////////////////// End Save Edit Button ////////////////////////////////////
 
 
@@ -1580,6 +1630,7 @@ $(document).ready(function () {
         $("#saveEditBtn").show();
         $("#confirmBtn").hide();
         $("#editBtn").hide();
+        $("#backBtn").hide();
 
     });
 
@@ -1592,7 +1643,12 @@ $(document).ready(function () {
         $("#saveEditBtn").hide();
         $("#confirmBtn").show();
         $("#editBtn").show();
+        $("#backBtn").show();
     });
+});
+
+document.getElementById('backBtn').addEventListener('click', function() {
+    window.close();
 });
 
 $(document).ready(function () {

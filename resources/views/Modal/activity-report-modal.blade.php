@@ -1172,7 +1172,7 @@
     
                                 <div class="col-md-4 mb-3">
                                     <label for="reseller" class="form-label">Reseller:</label>
-                                    <input type="text" class="form-control" id="reseller" placeholder=""
+                                    <input type="text" class="form-control" id="reseller" placeholder="" disabled
                                         value="" required>
                                 </div>
     
@@ -1190,7 +1190,7 @@
     
                                 <div class="col-md-4 mb-3">
                                     <label for="end_user" class="form-label">End User:</label>
-                                    <input type="text" class="form-control" id="end_user" placeholder=""
+                                    <input type="text" class="form-control" id="end_user" placeholder="" disabled
                                         value="" required>
                                 </div>
     
