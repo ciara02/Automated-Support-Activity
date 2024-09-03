@@ -1,5 +1,5 @@
 .modal-xl{
-    max-width: 1500px;
+    max-width: 1400px;
 }
 
 .vst-logo{
@@ -37,7 +37,7 @@
     align-items: center;
     text-align: center;
   }
-  
+
   .spinner {
     border: 16px solid #f3f3f3;
     border-top: 16px solid #3498db;
@@ -46,16 +46,16 @@
     height: 120px;
     animation: spin 2s linear infinite;
   }
-  
+
   .hidden {
     display: none;
   }
-  
+
   .error {
     border: 2px solid red !important;
   }
 
-  
+
 .progress-overlay {
     position: fixed;
     top: 50%;
@@ -71,13 +71,13 @@
     border-radius: 50%;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   }
-  
+
   .spinner-container {
     position: relative;
     width: 100%;
     height: 100%;
   }
-  
+
   .spinner-modal {
     width: 100%;
     height: 100%;
@@ -85,8 +85,8 @@
     border-top: 12px solid #346ca3;
     border-radius: 50%;
     animation: spin 1s linear infinite;
-  } 
-  
+  }
+
   .spinner-text {
     position: absolute;
     top: 50%;
@@ -95,12 +95,12 @@
     font-size: 1.5rem;
     color: #3498db;
   }
-  
+
   @keyframes spin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
   }
-  
+
 /*   Status color */
   .alert-warning {
     background-color: #ffc107;
@@ -129,20 +129,20 @@
 
 /*  Data Table Engineer in Row  */
 /* .doer_eng {
-  max-height: 150px; 
+  max-height: 150px;
   overflow-y: auto;
-   
+
 } */
-/* 
+/*
 .doer_eng {
-  max-height: 100px; 
+  max-height: 100px;
   overflow-y: auto;
   display: block;
 } */
 
 
 .doer_eng{
-  max-height: 100px; 
+  max-height: 100px;
   overflow-y: auto;
 }
 
