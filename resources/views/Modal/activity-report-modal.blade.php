@@ -1166,13 +1166,13 @@
     
                                 <div class="col-md-4 mb-3">
                                     <label for="Proj_Name" class="form-label">Project Name:</label>
-                                    <input type="text" class="form-control" id="Proj_Name" placeholder=""
+                                    <input type="text" class="form-control" id="Proj_Name_input" placeholder=""
                                         value="" required>
                                 </div>
     
                                 <div class="col-md-4 mb-3">
                                     <label for="reseller" class="form-label">Reseller:</label>
-                                    <input type="text" class="form-control" id="reseller" placeholder="" disabled
+                                    <input type="text" class="form-control" id="reseller_input" placeholder=""
                                         value="" required>
                                 </div>
     
@@ -1190,7 +1190,7 @@
     
                                 <div class="col-md-4 mb-3">
                                     <label for="end_user" class="form-label">End User:</label>
-                                    <input type="text" class="form-control" id="end_user" placeholder="" disabled
+                                    <input type="text" class="form-control" id="end_user_input" placeholder=""
                                         value="" required>
                                 </div>
     
