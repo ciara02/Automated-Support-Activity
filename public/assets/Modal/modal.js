@@ -1816,7 +1816,8 @@ $(document).ready(function () {
             url: '/tab-activity/getRefNumber',
             method: 'POST',
             data: {
-                refNumber: reportnumber
+                refNumber: reportnumber,
+                _token: $('meta[name="csrf-token"]').attr('content')
             },
             success: function (response) {
                 var container = $('#approvers-container1');
