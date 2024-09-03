@@ -1768,14 +1768,15 @@ $(document).ready(function () {
                 $('#refno').val(response.ar_refNo).prop('disabled', true);
                 $('#date').val(response.ar_date_filed).prop('disabled', true);
                 $('#created_by').val(response.ar_requester).prop('disabled', true);
-                $('#reseller').val(response.ar_resellers).prop('disabled', true);
                 $('#reseller_contact').val(response.ar_resellers_contact).prop('disabled', true);
                 $('#activity_date').val(response.ar_activityDate).prop('disabled', true);
-                $('#end_user').val(response.ar_endUser).prop('disabled', true);
                 $('#EU_Contact').val(response.ar_endUser_contact).prop('disabled', true);
                 $('#actcompletion_activity').val(response.ar_activity).prop('disabled', true);
                 $('#activity_done').val(response.ar_activityDone).prop('disabled', true);
-                $('#Proj_Name').val(response.proj_name).prop('disabled', true);
+                $('#Proj_Name_input').val(response.proj_name).prop('disabled', true);
+                $('#reseller_input').val(response.ar_resellers).prop('disabled', true);
+                $('#end_user_input').val(response.ar_endUser).prop('disabled', true);
+
 
                 // Show the modal
                 $('#CompletionAcceptanceModal').modal('show');
@@ -1816,7 +1817,8 @@ $(document).ready(function () {
             url: '/tab-activity/getRefNumber',
             method: 'POST',
             data: {
-                refNumber: reportnumber
+                refNumber: reportnumber,
+                _token: $('meta[name="csrf-token"]').attr('content')
             },
             success: function (response) {
                 var container = $('#approvers-container1');
@@ -2137,11 +2139,11 @@ $(document).ready(function () {
         var approval_refno = $('#refno').val();
         var Ar_id = $('#ArId').val();
         console.log("Activity Report:", Ar_id);
-        var Project_Name = $('#Proj_Name').val();
-        var Reseller = $('#reseller').val();
+        var Project_Name = $('#Proj_Name_input').val();
+        var Reseller = $('#reseller_input').val();
         var Reseller_Contact = $('#reseller_contact').val();
         var ActivityDate = $('#activity_date').val();
-        var EndUser = $('#end_user').val();
+        var EndUser = $('#end_user_input').val();
         var EndUser_Contact = $('#EU_Contact').val();
         var Activity_Details = $('#actcompletion_activity').val();
 

@@ -348,6 +348,9 @@ $(document).ready(function () {
             case "2":
                 status = "Pending";
                 break;
+            case "3":
+                status = "For Follow up";
+                break;
             case "4":
                 status = "Activity Report being created";
                 break;
