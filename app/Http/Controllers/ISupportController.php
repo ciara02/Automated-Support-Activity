@@ -6,6 +6,9 @@ use App\Models\tbl_activityReport;
 use App\Models\tbl_attachments;
 use App\Models\tbl_business_unit;
 use App\Models\tbl_cashAdvance;
+use App\Models\tbl_time_list;
+use App\Models\tbl_report_list;
+use App\Models\tbl_status_list;
 use App\Services\ProjectQuery;
 use Illuminate\Http\Request;
 use App\Models\tbl_engineers;
@@ -19,6 +22,8 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Models\LDAPEngineer;
+use App\Models\tbl_activityType_list;
+use App\Models\tbl_program_list;
 use App\Services\ProductLineQuery;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
@@ -444,16 +449,68 @@ class ISupportController extends Controller
     public function getMandayRefNo(Request $request)
     {
         $projectId = $request->input('projectId');
-
+    
         // Ensure project ID is an array
         $projectIds = is_array($projectId) ? $projectId : [$projectId];
-
-        // Fetch ar_refNo based on project IDs
+    
+        // Fetch relevant columns based on project IDs
         $getMandayRef = tbl_activityReport::whereIn('ar_project', $projectIds)
-            ->pluck('ar_refNo'); // Pluck only ar_refNo
+            ->get([
+                'ar_refNo', 
+                'ar_report', 
+                'ar_status', 
+                'ar_requester', 
+                'ar_date_filed', 
+                'ar_date_needed', 
+                'ar_activity', 
+                'ar_instruction', 
+                'ar_resellers', 
+                'ar_resellers_contact', 
+                'ar_resellers_phoneEmail', 
+                'ar_endUser', 
+                'ar_endUser_contact',
+                'ar_endUser_loc', 
+                'ar_endUser_phoneEmail', 
+                'ar_activityDate', 
+                'ar_timeReported', 
+                'ar_timeExited', 
+                'ar_productLine', 
+                'ar_productCode', 
+                'ar_timeExpected', 
+                'ar_venue', 
+                'ar_activityType', 
+                'ar_program', 
+                'ar_custRequirements', 
+                'ar_activityDone',
+                'ar_agreements', 
+                'ar_targetDate', 
+                'ar_details',
+                'ar_sendCopyTo'
+            ]); 
 
+            foreach ($getMandayRef as $activityReport) {
+                $activityTypeName = tbl_activityType_list::where('type_id', $activityReport->ar_activityType)->value('type_name');
+                $activityReport->ar_activityType = $activityTypeName; // Set the activity type name
+                $activityReportName = tbl_report_list::where('report_id', $activityReport->ar_report)->value('report_name');
+                $activityReport->ar_report = $activityReportName; // Set the activity type name
+                $activityStatustName = tbl_status_list::where('status_id', $activityReport->ar_status)->value('status_name');
+                $activityReport->ar_status = $activityStatustName; // Set the activity type name
+                $programsName = tbl_program_list::where('program_id', $activityReport->ar_program)->value('program_name');
+                $activityReport->ar_program = $programsName; // Set the activity type name
+                $timeReported = tbl_time_list::where('key_id', $activityReport->ar_timeReported)->value('key_time');
+                $activityReport->ar_timeReported = $timeReported; // Set the activity type name
+                $timeExpected = tbl_time_list::where('key_id', $activityReport->ar_timeExpected)->value('key_time');
+                $activityReport->ar_timeExpected = $timeExpected; // Set the activity type name
+                $timeExited = tbl_time_list::where('key_id', $activityReport->ar_timeExited)->value('key_time');
+                $activityReport->ar_timeExited = $timeExited; // Set the activity type name
+
+            }
+            
+    
         return response()->json($getMandayRef);
     }
+    
+    
 
 
     public function paymentStatus(Request $request)
