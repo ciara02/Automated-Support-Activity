@@ -449,8 +449,8 @@ $('#implementAttachment').append(attachmentsWrapper);
         $("#edit_button").hide();
         $("#mandayrefCard").show();
         $("#proj_signOffBtn").hide();
-        $("#report_text").hide();
-        $("#project_type").hide();
+        // $("#report_text").hide();
+        // $("#project_type").hide();
     });
     $('#backBtn').click(function () {
         $("#edit_button").show();
@@ -820,9 +820,10 @@ $(document).ready(function () {
     });
 });
 
-
 $(document).ready(function () {
+    // Event delegation for table row clicks
     $('#implementation-datatable tbody').on('click', 'tr', function () {
+        // When the modal is shown, perform AJAX request
         $('#implementation-modal').on('shown.bs.modal', function () {
             $.ajaxSetup({
                 headers: {
@@ -851,24 +852,227 @@ $(document).ready(function () {
 
                     // Empty the container first
                     $("#mandayRefContainer").empty();
-
+                    
                     $("#mandayRefContainer").css({
                         'max-height': '300px',  // Adjust this value as needed
                         'overflow-y': 'auto',
                         'overflow-x': 'hidden' // Optional: hides horizontal scrolling
                     });
-                    // Iterate over each ar_refNo in the response array
-                    response.forEach(function (arRefNo) {
-                        // Create input fields for reference numbers
-                        var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2" style="text-align: center;">\
-                        <p class="ar_refNo" style="width: 100%;"><strong>ASA#: </strong><a href="/your-link/' + arRefNo + '" target="_blank">' + arRefNo + '</a></p>\
-                            </div>';
+                    // Iterate over each item in the response array
+                    response.forEach(function (item) {
+
+                        // Create HTML for each reference number and report
+                        var inputHTML = `
+                        <div class="col-md-12 d-flex align-items-center gap-2" style="text-align: center;">
+                            <p class="ar_refNo" style="width: 100%;">
+                                <strong>ASA#: </strong>
+                                <a href="#" class="ar_ref_link"
+                                    data-ar-ref="${item.ar_refNo}" 
+                                    data-ar-report="${item.ar_report}" 
+                                    data-status-name="${item.ar_status}"
+                                    data-ar-requester="${item.ar_requester}" 
+                                    data-ar-date-filed="${item.ar_date_filed}" 
+                                    data-ar-date-needed="${item.ar_date_needed}" 
+                                    data-ar-activity="${item.ar_activity}" 
+                                    data-ar-instruction="${item.ar_instruction}" 
+                                    data-ar-reseller="${item.ar_resellers}"
+                                    data-ar-reseller-contact="${item.ar_resellers_contact}"  
+                                    data-ar-reseller-email="${item.ar_resellers_phoneEmail}" 
+                                    data-ar-end-user="${item.ar_endUser}" 
+                                    data-ar-end-user-contact="${item.ar_endUser_contact}" 
+                                    data-ar-end-user-loc="${item.ar_endUser_loc}" 
+                                    data-ar-end-user-email="${item.ar_endUser_phoneEmail}"
+                                    data-ar-act-date="${item.ar_activityDate}" 
+                                    data-ar-time-reported="${item.ar_timeReported}" 
+                                    data-ar-time-exited="${item.ar_timeExited}" 
+                                    data-ar-productline="${item.ar_productLine}"
+                                    data-ar-productcode="${item.ar_productCode}"
+                                    data-ar-time-expected="${item.ar_timeExpected}"
+                                    data-ar-venue="${item.ar_venue}"
+                                    data-ar-act-type="${item.ar_activityType}"
+                                    data-ar-program="${item.ar_program}"
+                                    data-ar-cust-reqrments="${item.ar_custRequirements}"
+                                    data-ar-act-done="${item.ar_activityDone}"
+                                    data-ar-agreements="${item.ar_agreements}"
+                                    data-ar-sendcopyto="${item.ar_sendCopyTo}"                                   
+                                    data-ar-target-date="${item.ar_targetDate}"
+                                    data-ar-details="${item.ar_details}"
+                                    >
+                                    ${item.ar_refNo}
+                                </a>
+                            </p>
+                        </div>
+                    `;
+                    
                         // Append input fields to the container
                         $("#mandayRefContainer").append(inputHTML);
                     });
+
+                    // Attach a click event to the dynamically created links
+                  // Attach a click event to the dynamically created links
+                $('.ar_ref_link').off('click').on('click', function (e) {
+                    e.preventDefault();
+
+                    // Retrieve data attributes from the clicked link
+                    var arRefNo = $(this).data('ar-ref');
+                    var arRequester = $(this).data('ar-requester');
+                    var reportName = $(this).data('ar-report');
+                    var statusName = $(this).data('status-name');
+                    var instruction = $(this).data('ar-instruction');
+                    var dateNeeded = $(this).data('ar-date-needed');
+                    var dateFiled = $(this).data('ar-date-filed');
+                    var activity = $(this).data('ar-activity');
+                    var reseller = $(this).data('ar-reseller');
+                    var resellerContact = $(this).data('ar-reseller-contact');
+                    var resellerEmail = $(this).data('ar-reseller-email');
+                    var endUser = $(this).data('ar-end-user');
+                    var endUserContact = $(this).data('ar-end-user-contact');
+                    var endUserLoc = $(this).data('ar-end-user-loc');
+                    var endUserEmail = $(this).data('ar-end-user-email');
+                    var actDate = $(this).data('ar-act-date');
+                    var timeReported = $(this).data('ar-time-reported'); 
+                    if (timeReported) {
+                        var timeReporteddropdown = $('#time_reported1');
+                        timeReporteddropdown.empty(); // Clear existing options
+                        
+                        // Append the single value as an option
+                        timeReporteddropdown.append(new Option(timeReported, timeReported, true, true));
+                        
+                        timeReporteddropdown.trigger('change'); // Update the Select2 dropdown
+                    }
+                    var timeExited = $(this).data('ar-time-exited');
+                    if (timeExited) {
+                        var timeExiteddropdown = $('#time_exited1');
+                        timeExiteddropdown.empty(); // Clear existing options
+                        
+                        // Append the single value as an option
+                        timeExiteddropdown.append(new Option(timeExited, timeExited, true, true));
+                        
+                        timeExiteddropdown.trigger('change'); // Update the Select2 dropdown
+                    }
+                    var Product_line = $(this).data('ar-productline');                 
+                    var timeExpected = $(this).data('ar-time-expected');
+                    if (timeExpected) {
+                        var timeExpecteddropdown = $('#time_expected1');
+                        timeExpecteddropdown.empty(); // Clear existing options
+                        
+                        // Append the single value as an option
+                        timeExpecteddropdown.append(new Option(timeExpected, timeExpected, true, true));
+                        
+                        timeExpecteddropdown.trigger('change'); // Update the Select2 dropdown
+                    }
+                    var venue = $(this).data('ar-venue');
+                    var activityType = $(this).data('ar-act-type');
+                    if (activityType) {
+                        var act_type_dropdown = $('#Activity_Type');
+                        act_type_dropdown.empty(); // Clear existing options
+                        
+                        // Append the single value as an option
+                        act_type_dropdown.append(new Option(activityType, activityType, true, true));
+                        
+                        act_type_dropdown.trigger('change'); // Update the Select2 dropdown
+                    }
+                    var program_name = $(this).data('ar-program');
+                    if (program_name) {
+                        var program_name_dropdown = $('#program');
+                        program_name_dropdown.empty(); // Clear existing options
+                        
+                        // Append the single value as an option
+                        program_name_dropdown.append(new Option(program_name, program_name, true, true));
+                        
+                        program_name_dropdown.trigger('change'); // Update the Select2 dropdown
+                    }
+                    var cust_requirements = $(this).data('ar-cust-reqrments');
+                    var act_done = $(this).data('ar-act-done');
+                    var agreements = $(this).data('ar-agreements');
+                    var sendCopyTo = $(this).data('ar-sendcopyto');
+
+                    console.log('timeexited:', timeExited)
+                    
+
+
+
+                    // Show the modal and set values
+                    $('#exampleModal').modal('show');
+
+                    // Populate modal fields with retrieved data
+                    $('#exampleModal').on('shown.bs.modal', function () {
+                        $('#reference_no .reference_no').text(arRefNo); // Set text
+                        $('#Ref_No').val(arRefNo); // Set input value
+                        $('#reportDropdown1').val(reportName);
+                        $('#statusDropdown1').val(statusName);
+                        $('#act_details_requester').val(arRequester);
+                        $('#special_instr').val(instruction);
+                        $('#Date_Needed').val(dateNeeded);
+                        $('#Date_Filed').val(dateFiled);
+                        $('#act_details_activity').val(activity);
+                        $('#Activity_details').val(activity);
+                        $('#Reseller').val(reseller);
+                        $('#reseller_contact_info').val(resellerContact);
+                        $('#reseller_phone_email').val(resellerEmail);
+                        $('#end_user_name').val(endUser);
+                        $('#end_user_contact').val(endUserContact);
+                        $('#end_user_loc').val(endUserLoc);
+                        $('#end_user_email').val(endUserEmail);
+                        $('#act_date').val(actDate);
+                        
+                        $('#Activity_Type').val(activityType);
+                        const category = reportName;
+                        $('#Activity_Type').select2({
+                            width: '100%',
+                            dropdownParent: $('#exampleModal .modal-content'),
+                            ajax: {
+                                url: `/getActivityTypes/${encodeURIComponent(category)}`,
+                                dataType: 'json',
+                                processResults: function (data) {
+                                    return {
+                                        results: $.map(data, function (activityType) {
+                                            return {
+                                                id: activityType,
+                                                text: activityType
+                                            };
+                                        })
+                                    };
+                                }
+                            }
+                        });
+                        $('#program').select2({
+                            width: '100%',
+                            dropdownParent: $('#exampleModal .modal-content'),
+                            ajax: {
+                                url: `/getProgram/${encodeURIComponent(category)}`,
+                                dataType: 'json',
+                                processResults: function (data) {
+                                    return {
+                                        results: $.map(data, function (program) {
+                                            return {
+                                                id: program,
+                                                text: program
+                                            };
+                                        })
+                                    };
+                                }
+                            },
+                            success: function (data) {
+                                console.log("Success:", data); // Log successful response
+                            },
+                            error: function (xhr, status, error) {
+                                console.error("Error:", status, error); // Log AJAX error
+                            }
+                        });
+
+                        $('#product_line').val(Product_line);
+                        $('#venue').val(venue);
+                        $('#customerReqfield').val(cust_requirements);
+                        $('#activity_donefield').val(act_done);
+                        $('#Agreementsfield').val(agreements);
+                        $('#sendcopyto').val(sendCopyTo);
+
+                        console.log('Program:', program_name); // Debugging log for report name
+                    });
+                });
+
                 },
-
-
                 error: function (xhr, status, error) {
                     console.error(xhr.responseText);
                 }
@@ -876,6 +1080,8 @@ $(document).ready(function () {
         });
     });
 });
+
+
 
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
