@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Models\LDAPEngineer;
 use App\Models\tbl_activityType_list;
+use App\Models\tbl_prodEngineers;
 use App\Models\tbl_program_list;
 use App\Services\ProductLineQuery;
 use Illuminate\Support\Facades\Auth;
@@ -485,7 +486,8 @@ class ISupportController extends Controller
                 'ar_agreements', 
                 'ar_targetDate', 
                 'ar_details',
-                'ar_sendCopyTo'
+                'ar_sendCopyTo',
+                'tbl_activityReport.ar_id'
             ]); 
 
             foreach ($getMandayRef as $activityReport) {
@@ -503,6 +505,10 @@ class ISupportController extends Controller
                 $activityReport->ar_timeExpected = $timeExpected; // Set the activity type name
                 $timeExited = tbl_time_list::where('key_id', $activityReport->ar_timeExited)->value('key_time');
                 $activityReport->ar_timeExited = $timeExited; // Set the activity type name
+                $engineers = tbl_engineers::where('engr_ar_id', $activityReport->ar_id)->pluck('engr_name');
+                $activityReport->engineers = $engineers; // Store the array of engineer names
+                $prod_engineers = tbl_prodEngineers::where('prodEngr_ar_id', $activityReport->ar_id)->pluck('prodEngr_name');
+                $activityReport->prod_engineers = $prod_engineers; // Store the array of engineer names
 
             }
             

@@ -169,7 +169,7 @@
     <!-- Include your script.js file -->
     <script src="{{ asset('assets/tab-isupport-service/script.js') }}"></script>
     <script src="{{ asset('assets/Modal/implementation-modal.js') }}"></script>
-    {{-- <script src="{{ asset('assets/tab-activity/act-report-form-script.js') }}"></script> --}}
+    <script src="{{ asset('assets/tab-isupport-service/act-report-form-script.js') }}"></script>
     <script src="{{ asset('assets/tab-isupport-service/act-report-modal.js') }}"></script>
     <script src="{{ asset('assets/template/forward.js') }}"></script>
 

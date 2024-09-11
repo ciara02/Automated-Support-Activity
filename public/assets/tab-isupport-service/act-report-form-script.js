@@ -1287,17 +1287,19 @@ $(document).ready(function () {
 });
 
 
-
-
 ////////////////////////// Show/Hide Forms //////////////////////////////////
 
 document.addEventListener('DOMContentLoaded', function () {
+    let category = null; // Initialize as null
+    let status = null;   // Initialize as null
+    let isreportNameSet = false;
+    let isStatusNameSet = false;
     // Define a function to check conditions and toggle visibility of cards
     function checkConditionsAndToggleVisibility() {
-
-        const category = document.querySelector('#reportDropdown1').value;
-        const status = document.querySelector('#statusDropdown1').value;
+       
         const attachmentSection = document.getElementById('Attachment');
+        console.log('Category:', category);
+        console.log('Status:', status);
         // Hide all cards first
         document.querySelectorAll('.modal-body .card').forEach(card => card.style.display = 'none');
         attachmentSection.style.display = 'none';
@@ -1420,8 +1422,43 @@ document.addEventListener('DOMContentLoaded', function () {
         checkConditionsAndToggleVisibility();
     });
     // Add event listeners for dropdown change events
+   
+
+    // Event listener for when 'reportNameSet' is triggered
+    $(document).on('reportNameSet', function () {
+        category = document.querySelector('#reportDropdown1').value;
+        console.log("reportNameSet event triggered, reportName:", category);
+        isreportNameSet = true;
+
+        // Call the function to check conditions and toggle visibility
+        checkConditionsAndToggleVisibility();
+    });
+
+    // Event listener for when 'statusNameSet' is triggered
+    $(document).on('statusNameSet', function () {
+        status = document.querySelector('#statusDropdown1').value;
+        console.log("statusNameSet event triggered, statusName:", status);
+        isStatusNameSet = true;
+
+        // Call the function to check conditions and toggle visibility
+        checkConditionsAndToggleVisibility();
+    });
+
+    // Add change event listeners only once
     document.querySelector('#reportDropdown1').addEventListener('change', handleDropdownChange);
     document.querySelector('#statusDropdown1').addEventListener('change', handleDropdownChange);
+
+    // Define the handleDropdownChange function
+    function handleDropdownChange() {
+        // Update category or status based on which dropdown changed
+        category = document.querySelector('#reportDropdown1').value;
+        status = document.querySelector('#statusDropdown1').value;
+
+        console.log('Dropdown change detected. Category:', category, 'Status:', status);
+
+        // Re-check conditions after a dropdown change
+        checkConditionsAndToggleVisibility();
+    }
 });
 
 // ////////////////// Dynamic Activity Type Dropdown /////////////////////////

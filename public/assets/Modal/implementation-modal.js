@@ -897,6 +897,8 @@ $(document).ready(function () {
                                     data-ar-sendcopyto="${item.ar_sendCopyTo}"                                   
                                     data-ar-target-date="${item.ar_targetDate}"
                                     data-ar-details="${item.ar_details}"
+                                    data-engr-name="${item.engineers}"
+                                    data-engr-prod-name="${item.prod_engineers}"
                                     >
                                     ${item.ar_refNo}
                                 </a>
@@ -986,8 +988,32 @@ $(document).ready(function () {
                     var act_done = $(this).data('ar-act-done');
                     var agreements = $(this).data('ar-agreements');
                     var sendCopyTo = $(this).data('ar-sendcopyto');
+                    var engineerName = $(this).data('engr-name');
+                    if (engineerName) {
+                        var engineerName = engineerName.split(',');
+                        // Populate the second dropdown with ID #engineers_modal_two
+                        var engineersDropdownTwo = $('#engineers_modal_two');
+                        engineersDropdownTwo.empty(); // Clear existing options
+                        engineerName.forEach(function (value) {
+                            engineersDropdownTwo.append(new Option(value.trim(), value.trim(), true, true));
+                        });
+                        engineersDropdownTwo.trigger('change'); // Update the Select2 dropdown
+            
+                    }
+                    var prodengineerName = $(this).data('engr-prod-name');
+                    if (prodengineerName) {
+                        var prodengineerName = prodengineerName.split(',');
+                        // Populate the second dropdown with ID #engineers_modal_two
+                        var prodengineersDropdownTwo = $('#engineers_modal');
+                        prodengineersDropdownTwo.empty(); // Clear existing options
+                        prodengineerName.forEach(function (value) {
+                            prodengineersDropdownTwo.append(new Option(value.trim(), value.trim(), true, true));
+                        });
+                        prodengineersDropdownTwo.trigger('change'); // Update the Select2 dropdown
+            
+                    }
 
-                    console.log('timeexited:', timeExited)
+                    console.log('report Name:', timeExited)
                     
 
 
@@ -999,8 +1025,11 @@ $(document).ready(function () {
                     $('#exampleModal').on('shown.bs.modal', function () {
                         $('#reference_no .reference_no').text(arRefNo); // Set text
                         $('#Ref_No').val(arRefNo); // Set input value
-                        $('#reportDropdown1').val(reportName);
+                        $('#reportDropdown1').val(reportName);  // Assuming 'someReportName' is the value you want to set
+                        $(document).trigger('reportNameSet');  // Trigger the event after setting the value
+                        
                         $('#statusDropdown1').val(statusName);
+                        $(document).trigger('statusNameSet');  // Trigger the event after setting the value
                         $('#act_details_requester').val(arRequester);
                         $('#special_instr').val(instruction);
                         $('#Date_Needed').val(dateNeeded);
@@ -1036,6 +1065,7 @@ $(document).ready(function () {
                                 }
                             }
                         });
+                        
                         $('#program').select2({
                             width: '100%',
                             dropdownParent: $('#exampleModal .modal-content'),
@@ -1067,8 +1097,8 @@ $(document).ready(function () {
                         $('#activity_donefield').val(act_done);
                         $('#Agreementsfield').val(agreements);
                         $('#sendcopyto').val(sendCopyTo);
-
-                        console.log('Program:', program_name); // Debugging log for report name
+                        var selectedValue = $('#reportDropdown1').val();
+                        console.log('Selected reportDropdown value:', selectedValue);
                     });
                 });
 
