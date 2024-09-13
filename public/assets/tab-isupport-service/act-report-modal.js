@@ -503,8 +503,8 @@ $(document).ready(function () {
         $('#myDropdown1').empty();
 
         // Revert back to the original reference number
-        $('#reference_no .reference_no').text(originalReferenceNumber);
-        $('#Ref_No').val(originalReferenceNumber);
+        // $('#reference_no .reference_no').text(originalReferenceNumber);
+        // $('#Ref_No').val(originalReferenceNumber);
     });
 });
 

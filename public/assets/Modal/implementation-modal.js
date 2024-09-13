@@ -1046,7 +1046,19 @@ $(document).ready(function () {
                         $('#Ref_No').val(arRefNo); // Set input value
                         $('#reportDropdown1').val(reportName);  // Assuming 'someReportName' is the value you want to set
                         $(document).trigger('reportNameSet');  // Trigger the event after setting the value
-                        
+                        var reportValue = $('#reportDropdown1').val(); 
+
+                        if (reportValue === 'iSupport Services' || reportValue === '2') {
+                            // Show the required elements
+                            $('#projecttype').show();
+                            $('#projectname').show();
+                            $('#completion_acceptance').show();
+                            
+                            // Disable buttons
+                            $('#projtype_button1').prop('disabled', true);
+                            $('#myDropdown1').prop('disabled', true);
+                        }
+
                         $('#statusDropdown1').val(statusName);
                         $(document).trigger('statusNameSet');  // Trigger the event after setting the value
                         $('#act_details_requester').val(arRequester);
