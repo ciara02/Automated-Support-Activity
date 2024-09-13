@@ -6,6 +6,7 @@ use App\Models\tbl_activityReport;
 use App\Models\tbl_attachments;
 use App\Models\tbl_business_unit;
 use App\Models\tbl_cashAdvance;
+use App\Models\tbl_productLine;
 use App\Models\tbl_time_list;
 use App\Models\tbl_report_list;
 use App\Models\tbl_status_list;
@@ -509,6 +510,8 @@ class ISupportController extends Controller
                 $activityReport->engineers = $engineers; // Store the array of engineer names
                 $prod_engineers = tbl_prodEngineers::where('prodEngr_ar_id', $activityReport->ar_id)->pluck('prodEngr_name');
                 $activityReport->prod_engineers = $prod_engineers; // Store the array of engineer names
+                $product_line = tbl_productLine::where('ar_id', $activityReport->ar_id)->pluck('ProductLine');
+                $activityReport->product_line = $product_line; // Store the array of engineer names
 
             }
             

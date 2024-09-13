@@ -1301,12 +1301,12 @@ document.addEventListener('DOMContentLoaded', function () {
         console.log('Category:', category);
         console.log('Status:', status);
         // Hide all cards first
-        document.querySelectorAll('.modal-body .card').forEach(card => card.style.display = 'none');
+        document.querySelectorAll('#exampleModal .modal-body .card').forEach(card => card.style.display = 'none');
         attachmentSection.style.display = 'none';
 
-        $('#time_expected1').prop('disabled', false);
-        $('#time_reported1').prop('disabled', false);
-        $('#time_exited1').prop('disabled', false);
+        $('#time_expected1').prop('disabled', true);
+        $('#time_reported1').prop('disabled', true);
+        $('#time_exited1').prop('disabled', true);
 
         // Show the required cards if conditions are met
         ///////////////////////////// Support Request //////////////////////////
