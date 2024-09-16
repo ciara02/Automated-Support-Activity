@@ -905,6 +905,8 @@ $(document).ready(function () {
                                     data-ar-details="${item.ar_details}"
                                     data-engr-name="${item.engineers}"
                                     data-engr-prod-name="${item.prod_engineers}"
+                                    data-proj-name="${item.projectName}"
+                                    data-proj-type="${item.projectType}"
                                     >
                                     ${item.ar_refNo}
                                 </a>
@@ -1033,7 +1035,29 @@ $(document).ready(function () {
                 
                     console.log('Product_lineDropdown Name:', Product_lineDropdown)
                     
+                    var projName = $(this).data('proj-name');
+                    if (projName) {
+                        var projName_dropdown = $('#myDropdown1');
+                        projName_dropdown.empty(); // Clear existing options
+                        
+                        // Append the single value as an option
+                        projName_dropdown.append(new Option(projName, projName, true, true));
+                        
+                        projName_dropdown.trigger('change'); // Update the Select2 dropdown
+                    }
+                    var projType = $(this).data('proj-type');
+                    if (projType) {
+                        var projType_dropdown = $('#projtype_button1');
+                        projType_dropdown.empty(); // Clear existing options
+                        
+                        // Append the single value as an option
+                        projType_dropdown.append(new Option(projType, projType, true, true));
+                        
+                        projType_dropdown.trigger('change'); // Update the Select2 dropdown
+                    }
 
+                    console.log('projType: ',projType)
+                    console.log('projName: ', projName)
 
 
                     // Show the modal and set values

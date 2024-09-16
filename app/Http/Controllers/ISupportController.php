@@ -7,6 +7,7 @@ use App\Models\tbl_attachments;
 use App\Models\tbl_business_unit;
 use App\Models\tbl_cashAdvance;
 use App\Models\tbl_productLine;
+use App\Models\tbl_project_type_list;
 use App\Models\tbl_time_list;
 use App\Models\tbl_report_list;
 use App\Models\tbl_status_list;
@@ -488,32 +489,53 @@ class ISupportController extends Controller
                 'ar_targetDate', 
                 'ar_details',
                 'ar_sendCopyTo',
-                'tbl_activityReport.ar_id'
+                'tbl_activityReport.ar_id',
+                'ar_project'
             ]); 
 
             foreach ($getMandayRef as $activityReport) {
+                // Fetch multiple values from the related tables in one query where possible
                 $activityTypeName = tbl_activityType_list::where('type_id', $activityReport->ar_activityType)->value('type_name');
                 $activityReport->ar_activityType = $activityTypeName; // Set the activity type name
+                
                 $activityReportName = tbl_report_list::where('report_id', $activityReport->ar_report)->value('report_name');
-                $activityReport->ar_report = $activityReportName; // Set the activity type name
+                $activityReport->ar_report = $activityReportName; // Set the report name
+                
                 $activityStatustName = tbl_status_list::where('status_id', $activityReport->ar_status)->value('status_name');
-                $activityReport->ar_status = $activityStatustName; // Set the activity type name
+                $activityReport->ar_status = $activityStatustName; // Set the status name
+                
                 $programsName = tbl_program_list::where('program_id', $activityReport->ar_program)->value('program_name');
-                $activityReport->ar_program = $programsName; // Set the activity type name
-                $timeReported = tbl_time_list::where('key_id', $activityReport->ar_timeReported)->value('key_time');
-                $activityReport->ar_timeReported = $timeReported; // Set the activity type name
-                $timeExpected = tbl_time_list::where('key_id', $activityReport->ar_timeExpected)->value('key_time');
-                $activityReport->ar_timeExpected = $timeExpected; // Set the activity type name
-                $timeExited = tbl_time_list::where('key_id', $activityReport->ar_timeExited)->value('key_time');
-                $activityReport->ar_timeExited = $timeExited; // Set the activity type name
-                $engineers = tbl_engineers::where('engr_ar_id', $activityReport->ar_id)->pluck('engr_name');
-                $activityReport->engineers = $engineers; // Store the array of engineer names
-                $prod_engineers = tbl_prodEngineers::where('prodEngr_ar_id', $activityReport->ar_id)->pluck('prodEngr_name');
-                $activityReport->prod_engineers = $prod_engineers; // Store the array of engineer names
-                $product_line = tbl_productLine::where('ar_id', $activityReport->ar_id)->pluck('ProductLine');
-                $activityReport->product_line = $product_line; // Store the array of engineer names
-
+                $activityReport->ar_program = $programsName; // Set the program name
+            
+                // Fetch time values from the time list
+                $times = tbl_time_list::whereIn('key_id', [
+                    $activityReport->ar_timeReported, 
+                    $activityReport->ar_timeExpected, 
+                    $activityReport->ar_timeExited
+                ])->pluck('key_time', 'key_id');
+            
+                $activityReport->ar_timeReported = $times[$activityReport->ar_timeReported] ?? null;
+                $activityReport->ar_timeExpected = $times[$activityReport->ar_timeExpected] ?? null;
+                $activityReport->ar_timeExited = $times[$activityReport->ar_timeExited] ?? null;
+            
+                // Fetch related engineers and product lines
+                $activityReport->engineers = tbl_engineers::where('engr_ar_id', $activityReport->ar_id)->pluck('engr_name');
+                $activityReport->prod_engineers = tbl_prodEngineers::where('prodEngr_ar_id', $activityReport->ar_id)->pluck('prodEngr_name');
+                $activityReport->product_line = tbl_productLine::where('ar_id', $activityReport->ar_id)->pluck('ProductLine');
+            
+                // Fetch project-related information
+                $project = tbl_project_list::where('id', $activityReport->ar_project)
+                    ->select('proj_name', 'proj_type_id')
+                    ->first();
+                
+                if ($project) {
+                    $activityReport->projectName = $project->proj_name;
+            
+                    $projectType = tbl_project_type_list::where('id', $project->proj_type_id)->value('name');
+                    $activityReport->projectType = $projectType;
+                }
             }
+            
             
     
         return response()->json($getMandayRef);

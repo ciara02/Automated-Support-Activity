@@ -129,6 +129,9 @@
         </div>
     </div>
 
+    @include('Modal.activity-report-modal')
+
+
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
 
@@ -141,6 +144,8 @@
     <!-- Include your script.js file -->
     <script src="{{ asset('assets/tab-isupport-service/script.js') }}"></script>
     <script src="{{ asset('assets/Modal/implementation-modal.js') }}"></script>   
+    <script src="{{ asset('assets/tab-isupport-service/act-report-form-script.js') }}"></script>
+    <script src="{{ asset('assets/tab-isupport-service/act-report-modal.js') }}"></script>
     
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
