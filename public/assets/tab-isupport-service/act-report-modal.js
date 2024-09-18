@@ -499,8 +499,8 @@ $(document).ready(function () {
         $('#projtype_button1').prop('disabled', true);
         $('#myDropdown1').prop('disabled', true);
 
-        $("#projtype_button1").val("");
-        $('#myDropdown1').empty();
+        // $("#projtype_button1").val("");
+        // $('#myDropdown1').empty();
 
         // Revert back to the original reference number
         // $('#reference_no .reference_no').text(originalReferenceNumber);
@@ -1750,6 +1750,7 @@ $(document).ready(function () {
 
     $("#completion_acceptance").off("click").on("click", function () {
 
+        $('#loadingOverlay').show();
         // var report = $('#reference_no').val();
         var reportnumber = $('#reference_no .reference_no').text();
 
@@ -1777,7 +1778,7 @@ $(document).ready(function () {
                 $('#reseller_input').val(response.ar_resellers).prop('disabled', true);
                 $('#end_user_input').val(response.ar_endUser).prop('disabled', true);
 
-
+                $('#loadingOverlay').hide();
                 // Show the modal
                 $('#CompletionAcceptanceModal').modal('show');
             },

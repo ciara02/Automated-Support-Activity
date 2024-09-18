@@ -40,7 +40,7 @@ $('#projectAmountGross').on('input', function() {
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
         // Show the modal and disable inputs (assuming disableInputs function is defined)
-        $('#implementation-modal').modal('show');
+        // $('#implementation-modal').modal('show');
         disableform();
         var status = $(this).find('.signoff-status').text().trim();
         var completed_status = $(this).find('.status').text().trim();
@@ -474,7 +474,7 @@ $('#implementAttachment').append(attachmentsWrapper);
 });
 
 $(document).ready(function () {
-    $('#implementation-modal').on('shown.bs.modal', function () {
+    
 
         $('#projectManager').select2({
             width: '100%',
@@ -665,7 +665,7 @@ $(document).ready(function () {
                 return markup;
             }
         });
-    });
+    
     // Event listener for changes in the selected team members
     $('#engineers').on('change', function (e) {
         var selectedEngineers = $(this).select2('data');
@@ -724,7 +724,7 @@ $(document).ready(function () {
 
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
-        $('#implementation-modal').on('shown.bs.modal', function () {
+       
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -760,12 +760,13 @@ $(document).ready(function () {
                     console.error(xhr.responseText);
                 }
             });
-        });
+        
     });
 });
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
-        $('#implementation-modal').on('shown.bs.modal', function () {
+
+        
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -816,7 +817,7 @@ $(document).ready(function () {
                     console.error(xhr.responseText);
                 }
             });
-        });
+        
     });
 });
 function toggleInputsParticipant(disabled) {
@@ -829,8 +830,10 @@ function toggleInputsActionPlan(disabled) {
 $(document).ready(function () {
     // Event delegation for table row clicks
     $('#implementation-datatable tbody').on('click', 'tr', function () {
-        // When the modal is shown, perform AJAX request
-        $('#implementation-modal').on('shown.bs.modal', function () {
+        $('#loadingOverlay').show();
+
+        // When the modal is shown, perform AJAX request      
+           
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -866,6 +869,7 @@ $(document).ready(function () {
                     });
                     // Iterate over each item in the response array
                     response.forEach(function (item) {
+                        
 
                         // Create HTML for each reference number and report
                         var inputHTML = `
@@ -913,16 +917,19 @@ $(document).ready(function () {
                             </p>
                         </div>
                     `;
-                    
+                    $('#loadingOverlay').hide();
+                    $('#implementation-modal').modal('show');
                         // Append input fields to the container
                         $("#mandayRefContainer").append(inputHTML);
                     });
-
                     // Attach a click event to the dynamically created links
                   // Attach a click event to the dynamically created links
                 $('.ar_ref_link').off('click').on('click', function (e) {
                     e.preventDefault();
+                    $('#loadingOverlay').show();
 
+                    setTimeout(function() {
+                 
                     // Retrieve data attributes from the clicked link
                     var arRefNo = $(this).data('ar-ref');
                     var arRequester = $(this).data('ar-requester');
@@ -1036,32 +1043,12 @@ $(document).ready(function () {
                     console.log('Product_lineDropdown Name:', Product_lineDropdown)
                     
                     var projName = $(this).data('proj-name');
-                    if (projName) {
-                        var projName_dropdown = $('#myDropdown1');
-                        projName_dropdown.empty(); // Clear existing options
-                        
-                        // Append the single value as an option
-                        projName_dropdown.append(new Option(projName, projName, true, true));
-                        
-                        projName_dropdown.trigger('change'); // Update the Select2 dropdown
-                    }
                     var projType = $(this).data('proj-type');
-                    if (projType) {
-                        var projType_dropdown = $('#projtype_button1');
-                        projType_dropdown.empty(); // Clear existing options
-                        
-                        // Append the single value as an option
-                        projType_dropdown.append(new Option(projType, projType, true, true));
-                        
-                        projType_dropdown.trigger('change'); // Update the Select2 dropdown
-                    }
 
-                    console.log('projType: ',projType)
-                    console.log('projName: ', projName)
+                    console.log('projType: ',projType);
+                    console.log('projName: ', projName);
+                    
 
-
-                    // Show the modal and set values
-                    $('#exampleModal').modal('show');
 
                     // Populate modal fields with retrieved data
                     $('#exampleModal').on('shown.bs.modal', function () {
@@ -1071,18 +1058,18 @@ $(document).ready(function () {
                         $('#reportDropdown1').val(reportName);  // Assuming 'someReportName' is the value you want to set
                         $(document).trigger('reportNameSet');  // Trigger the event after setting the value
                         var reportValue = $('#reportDropdown1').val(); 
-
-                        if (reportValue === 'iSupport Services' || reportValue === '2') {
+                        if (reportValue === 'iSupport Services') {
                             // Show the required elements
                             $('#projecttype').show();
                             $('#projectname').show();
                             $('#completion_acceptance').show();
                             
-                            // Disable buttons
-                            $('#projtype_button1').prop('disabled', true);
+                            // Reapply disabled states again here if necessary
                             $('#myDropdown1').prop('disabled', true);
+                            $('#projtype_button1').prop('disabled', true);
                         }
-
+                        console.log($('#myDropdown1').length);   
+                        
                         $('#statusDropdown1').val(statusName);
                         $(document).trigger('statusNameSet');  // Trigger the event after setting the value
                         $('#act_details_requester').val(arRequester);
@@ -1099,6 +1086,30 @@ $(document).ready(function () {
                         $('#end_user_loc').val(endUserLoc);
                         $('#end_user_email').val(endUserEmail);
                         $('#act_date').val(actDate);
+                        $('#projtype_button1').val(projType);
+
+
+                        ajaxRequests.push($.ajax({
+                            url: '/tab-activity/index/getProjName',  // update this URL as per your route
+                            type: 'GET',
+                            data: { refNo: arRefNo },
+                            success: function (response) {
+                                console.log('Response from server: ', response);
+                                $('#project .proj_name').text(response.projectName);
+                                $('#project_type .proj_type').text(response.projectTypeName);
+                
+                                $('#projtype_button1').val(response.projectTypeName);
+                
+                                // Display Project Name in Dropdown Button
+                                var project_name_dropdown = $('#myDropdown1');
+                                project_name_dropdown.empty();
+                                project_name_dropdown.append(new Option(response.projectName, response.projectName, true, true));
+                                project_name_dropdown.trigger('change');
+                            },
+                            error: function (xhr, status, error) {
+                                console.error('AJAX error:', status, error);
+                            },
+                        }));
                         
                         $('#Activity_Type').val(activityType);
                         const category = reportName;
@@ -1150,6 +1161,12 @@ $(document).ready(function () {
                         $('#activity_donefield').val(act_done);
                         $('#Agreementsfield').val(agreements);
                         $('#sendcopyto').val(sendCopyTo);
+
+                        $('#cancelButton').click(function () {                 
+                            // Revert back to the original reference number
+                            $('#reference_no .reference_no').text(arRefNo);
+                            $('#Ref_No').val(arRefNo);
+                        });
                         var selectedValue = $('#reportDropdown1').val();
 
                         ajaxRequests.push($.ajax({
@@ -1403,7 +1420,6 @@ $(document).ready(function () {
             
                                     $('#cloneButton').click(function () {
                                         $('#fileDisplay').empty();
-                                        $('#cancelButton').hide();
                                     });
             
                                     // Handle remove file button click (using event delegation)
@@ -1525,7 +1541,10 @@ $(document).ready(function () {
                     
                         return iconPath;
                     }
-                    
+
+                    $('#loadingOverlay').hide();
+                    $('#exampleModal').modal('show');
+                }.bind(this), 1000); // Optional 
                 });
 
                 },
@@ -1533,7 +1552,7 @@ $(document).ready(function () {
                     console.error(xhr.responseText);
                 }
             });
-        });
+       
     });
 });
 
@@ -1541,7 +1560,7 @@ $(document).ready(function () {
 
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
-        $('#implementation-modal').on('shown.bs.modal', function () {
+        
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -1588,7 +1607,7 @@ $(document).ready(function () {
                     console.error(xhr.responseText);
                 }
             });
-        });
+        
     });
 });
 
