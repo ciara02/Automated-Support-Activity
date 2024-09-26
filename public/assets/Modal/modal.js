@@ -1630,28 +1630,24 @@ function validateFormData() {
     
         if (value !== "") {
             if ((field.name === 'Reseller\'s Contact Number' || field.name === 'End User\'s Contact Number')) {
-                if (!/^\+?\d+$/.test(value)) {
-                    Swal.fire({ text: field.name + " should contain only numbers or start with a '+' sign.", icon: "warning" });
-    
+                if (value.trim() === '') {
+                    Swal.fire({ 
+                        text: field.name + " cannot be empty.", 
+                        icon: "warning" 
+                    });
+                
                     field.element.addClass('error');
-                    field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' should contain only numbers or start with a '+' sign.</div>');
+                    field.element.closest('.col-md-4, .col-md-12, .form-group')
+                        .append('<div class="error-message" style="color: red; display: block;">' + field.name + ' cannot be empty.</div>');
+                    
                     // Set the form validity flag to false
                     isFormValid = false;
-    
+                
                     // Skip the remaining checks for this field
                     continue;
                 }
     
-                if (!/^\+?\d{0,12}$/.test(value)) { // Check if it has more than 12 digits after optional "+"
-                    Swal.fire({ text: field.name + " contains too many numbers.", icon: "warning" });
-                    field.element.addClass('error');
-                    field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' contains too many numbers.</div>');
-                    // Set the form validity flag to false
-                    isFormValid = false;
-    
-                    // Skip the remaining checks for this field
-                    continue;
-                }
+                // No validation restricting the number of digits
             }
     
             // Check if the field should only contain valid email addresses
