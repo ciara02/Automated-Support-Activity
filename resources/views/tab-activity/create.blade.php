@@ -191,8 +191,8 @@
 
                         <div class="col-md-4 align-items-center gap-2">
                             <div class="col align-items-center gap-2">
-                                <label for="validationServer11" class="form-label">Resellers Contact asdasd #:</label>
-                                <input type="text" class="form-control" id="resellersContact" value="" name="resellers_contact_Input" data-toggle="tooltip" data-placement="right" title="asdasd should contain only numbers">
+                                <label for="validationServer11" class="form-label">Resellers Contact #:</label>
+                                <input type="text" class="form-control" id="resellersContact" value="" name="resellers_contact_Input" data-toggle="tooltip" data-placement="right">
                             </div>
                             <div id="resellersContactError" class="text-danger"></div>
                         </div>
@@ -213,7 +213,7 @@
 
                         <div class="col-md-4 align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">End User Contact #:</label>
-                            <input type="text" class="form-control" id="endUserContact" placeholder="" name="enduser_contact_Input"  data-toggle="tooltip" data-placement="right" title=" asdfasdf should contain only numbers"
+                            <input type="text" class="form-control" id="endUserContact" placeholder="" name="enduser_contact_Input"  data-toggle="tooltip" data-placement="right"
                                 value="" >
                         </div>
 
