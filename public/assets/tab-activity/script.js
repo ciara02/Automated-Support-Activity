@@ -671,7 +671,7 @@ $(document).ready(function () {
       showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn",  "venue_form"]);
     }
     if (selectedValue === "DIGIKnow") {
-      showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "othersDigiKnow", "venue_form"]);
+      showForms(["act_form", "act_summary_report", "newAct_Btn", "OthersTopicCard", "othersDigiKnow", "venue_form"]);
     } else if (selectedValue === "Internal Project") {
       showForms(["act_form", "act_summary_report", "attachment", "newAct_Btn", "OthersTopicCard", "otherInternalProject", "venue_form"]);
     } else if (selectedValue === "Perfect Attendance under Merit") {

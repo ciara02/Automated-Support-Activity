@@ -1541,43 +1541,55 @@ $(document).ready(function () {
         // Function to handle form display based on selected values
         function handleFormDisplay(category, selectedValue, source) {
             // Hide all form elements initially
-         
+            const attachmentSection = document.getElementById('Attachment');
+
 
             if (source === 'activity_type') {
                    $('#othersDigiKnow, #otherInternalProject, #otherAttendance, #otherMemo, #otherFeedback, #otherTrainToRetain, #skillsTech, #TechAndSkillsDevt, #POC').hide();
                 if (category === 'Client Calls' && selectedValue === 'POC (Proof of Concept)') {
                     document.getElementById('POC').style.display = '';
+                     attachmentSection.style.display = '';
                 }
     
                 if (category === 'Skills Development' && (selectedValue === 'Technical Certification' || selectedValue === 'Sales Certification')) {
                     document.getElementById('skillsTech').style.display = '';
+                     attachmentSection.style.display = '';
                 }
     
                 if (category === 'Skills Development' && selectedValue === 'Technology or Product Skills Devt') {
                     document.getElementById('TechAndSkillsDevt').style.display = '';
+                     attachmentSection.style.display = '';
                 }
     
                 if (category === 'Skills Development' && (selectedValue === 'Vendor Training' || selectedValue === 'Bootcamp Attended' || selectedValue === 'TCT (Technology Cross Training)-Attended')) {
                     document.getElementById('SkillsDevOthers').style.display = '';
+                     attachmentSection.style.display = '';
                 }
     
                 if (category === 'Others' && selectedValue === 'DIGIKnow') {
                     document.getElementById('othersDigiKnow').style.display = '';
+                     attachmentSection.style.display = 'none';
+
                 }
                 if (category === 'Others' && selectedValue === 'Internal Project') {
                     document.getElementById('otherInternalProject').style.display = '';
+                     attachmentSection.style.display = '';
                 }
                 if (category === 'Others' && selectedValue === 'Perfect Attendance under Merit') {
                     document.getElementById('otherAttendance').style.display = '';
+                     attachmentSection.style.display = '';
                 }
                 if (category === 'Others' && selectedValue === 'Memo from HR under Demerit') {
                     document.getElementById('otherMemo').style.display = '';
+                     attachmentSection.style.display = '';
                 }
                 if (category === 'Others' && selectedValue === 'Feedback On Engineer') {
                     document.getElementById('otherFeedback').style.display = '';
+                     attachmentSection.style.display = '';
                 }
                 if (category === 'Others' && selectedValue === 'Train To Retain (T2R)') {
                     document.getElementById('otherTrainToRetain').style.display = '';
+                     attachmentSection.style.display = '';
                 }
             }
 

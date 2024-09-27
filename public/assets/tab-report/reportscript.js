@@ -756,12 +756,6 @@ $(document).ready(function () {
             console.error('AJAX error:', status, error);
         },
     });
-    flatpickr("#targetPlan", {
-        dateFormat: "m/d/Y", // Change this to your desired format
-        altInput: true,
-        altFormat: "m/d/Y",
-        allowInput: true
-    });
 });
 
 ///////////////////////////////////  Participant/Position Modal  //////////////////////////////////////////////////////
