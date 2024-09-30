@@ -5,9 +5,6 @@
 }
 
 
-#project-table tbody td {
-    height: 30px; /* Adjust the height value as needed */
-}
 
 .truncate-text {
     display: inline-block;

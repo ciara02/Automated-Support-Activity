@@ -56,7 +56,7 @@
 
     <div class="datatable_custom_style">
         <div class="datatable_custom_borderbox">
-            <table id="certificationTable" class="basic-border custom-table">
+            <table id="certificationTable" class="basic-border custom-table" style="width: 250%;">
                 <thead>
                     <tr>
                         <th>Release Status</th>
