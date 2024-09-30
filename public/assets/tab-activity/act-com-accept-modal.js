@@ -40,7 +40,7 @@ $(document).ready(function () {
             return false;
         }
 
-        toggleInputs(true); // Enable inputs
+        toggleInputs(false); // Enable inputs
         toggleButtons(true);
 
         // toggleApproversInputs(false);
@@ -320,13 +320,6 @@ $(document).ready(function () {
         });
     });
 
-
-    // Enable fields and buttons when Edit button is clicked
-    $('#EditButton').on('click', function () {
-        $('#approvers-container input').prop('disabled', false);
-        $('#approvers-container button').prop('disabled', false);
-        $('#add-approver').prop('disabled', false);
-    });
 });
 
 
