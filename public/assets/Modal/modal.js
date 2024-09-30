@@ -1852,7 +1852,7 @@ $(document).ready(function () {
                 case '3':
                     return "<div class='alert-success'>APPROVED</div>";
                 default:
-                    return "<div class='alert-danger'>DISAPPROVED</div>";
+                    return "<div class='alert-warning'>DRAFT</div>";
             }
         }
 
