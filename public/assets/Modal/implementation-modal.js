@@ -119,33 +119,42 @@ $(document).ready(function () {
         console.log("Project ID: " + projectID);
         $('#projectID').val(projectID);
 
-
         var service_Cat = $(this).find('.service_category').text().trim();
         // Check if service_Cat is null or empty and replace with "N/A"
         service_Cat = service_Cat ? service_Cat : "N/A";
-
+        
         var service_CatDropdown = $('#serviceCategory');
-        // Remove existing options (if any)
-        service_CatDropdown.empty();
-        // Add the new engineer option
-        service_CatDropdown.append(new Option(service_Cat, service_Cat, true, true));
+        
+        // Check if the option already exists to avoid duplicates
+        if ($("#serviceCategory option[value='" + service_Cat + "']").length === 0) {
+            // Append the new option
+            service_CatDropdown.append(new Option(service_Cat, service_Cat, true, true));
+        }
+        
         // Trigger change event to update Select2 dropdown
         service_CatDropdown.trigger('change');
         $("#serviceCategory").val(service_Cat);
+        
 
         var proj_types = $(this).data('type');
-        console.log("Project Type: " + proj_types);
-        // Check if service_Cat is null or empty and replace with "N/A"
-        proj_types = proj_types ? proj_types : "N/A";
-        var proj_typesDropdown = $('#projectType');
-        // Remove existing options (if any)
-        proj_typesDropdown.empty();
-        // Add the new engineer option
-        proj_typesDropdown.append(new Option(proj_types, proj_types, true, true));
-        // Trigger change event to update Select2 dropdown
+        console.log("Project Type: " + proj_types);       
+        // Check if proj_types is null or empty and replace with "N/A"
+        proj_types = proj_types ? proj_types : "N/A";     
+        var proj_typesDropdown = $('#projectType');        
+        // Check if the option already exists by matching both text and value (to avoid conflicts with predefined options like '1' or '2')
+        var existingOption = proj_typesDropdown.find("option").filter(function() {
+            return $(this).text().trim() === proj_types;
+        });     
+        if (existingOption.length === 0) {
+            // Append the new option if it doesn't exist
+            proj_typesDropdown.append(new Option(proj_types, proj_types, true, true));
+        } else {
+            // If the option exists, select it
+            existingOption.prop('selected', true);
+        }       
+        // Trigger change event to update Select2 dropdown (if applicable)
         proj_typesDropdown.trigger('change');
-        $("#projectType").val(proj_types);
-        $("#project_type").text(proj_types);
+         
 
         var proj_Manager = $(this).data('manager');
         console.log("Project Manager: " + proj_Manager);
@@ -472,9 +481,8 @@ $('#implementAttachment').append(attachmentsWrapper);
 
 
 });
-
 $(document).ready(function () {
-    
+    $('#implementation-modal').on('shown.bs.modal', function () {
 
         $('#projectManager').select2({
             width: '100%',
@@ -555,7 +563,7 @@ $(document).ready(function () {
 
         $('#serviceCategory').select2({
             width: '100%',
-            dropdownParent: $('#implementation-modal .modal-content'),
+            dropdownParent: $('#implementation-modal .modal-content')
         });
 
         $('#businessUnit').select2({
@@ -665,7 +673,7 @@ $(document).ready(function () {
                 return markup;
             }
         });
-    
+    });
     // Event listener for changes in the selected team members
     $('#engineers').on('change', function (e) {
         var selectedEngineers = $(this).select2('data');
@@ -724,7 +732,7 @@ $(document).ready(function () {
 
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
-       
+        $('#implementation-modal').on('shown.bs.modal', function () {
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -760,12 +768,12 @@ $(document).ready(function () {
                     console.error(xhr.responseText);
                 }
             });
-        
+        });
     });
 });
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
-
+        $('#implementation-modal').on('shown.bs.modal', function () {
         
             $.ajaxSetup({
                 headers: {
@@ -817,7 +825,7 @@ $(document).ready(function () {
                     console.error(xhr.responseText);
                 }
             });
-        
+        });
     });
 });
 function toggleInputsParticipant(disabled) {
@@ -1560,7 +1568,7 @@ $(document).ready(function () {
 
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
-        
+        $('#implementation-modal').on('shown.bs.modal', function () {
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -1607,7 +1615,7 @@ $(document).ready(function () {
                     console.error(xhr.responseText);
                 }
             });
-        
+        });
     });
 });
 

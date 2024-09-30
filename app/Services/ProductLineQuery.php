@@ -35,25 +35,29 @@ class ProductLineQuery extends Model
    }
 
    public function searchProductLines($term)
-   {
-      $sql = "SELECT flex_value_id,
-                   flex_value, 
-                   A.description,
-                   attribute1,
-                   attribute2 AS MSI_DFF_BUSINESS,
-                   attribute3 AS MSI_DFF_TYPE,
-                   attribute4 AS MSI_DFF_BUSINESS_UNIT,
-                   attribute5 AS MSI_DFF_BUSINESS_GROUP,
-                   attribute6 AS pm_llb
-            FROM fnd_flex_values_vl A, fnd_flex_value_sets b
-            WHERE A.flex_value_set_id = b.flex_value_set_id
-            AND flex_value_set_name = 'MSI_Product_Line'
-            AND enabled_flag = 'Y'
-            AND (flex_value LIKE '%$term%' OR A.description LIKE '%$term%')
-            ORDER BY A.description ASC";
+{
+   // Convert the search term to lowercase
+   $term = strtolower($term);
+   
+   $sql = "SELECT flex_value_id,
+                  flex_value, 
+                  A.description,
+                  attribute1,
+                  attribute2 AS MSI_DFF_BUSINESS,
+                  attribute3 AS MSI_DFF_TYPE,
+                  attribute4 AS MSI_DFF_BUSINESS_UNIT,
+                  attribute5 AS MSI_DFF_BUSINESS_GROUP,
+                  attribute6 AS pm_llb
+           FROM fnd_flex_values_vl A, fnd_flex_value_sets b
+           WHERE A.flex_value_set_id = b.flex_value_set_id
+           AND flex_value_set_name = 'MSI_Product_Line'
+           AND enabled_flag = 'Y'
+           AND (LOWER(flex_value) LIKE '%$term%' OR LOWER(A.description) LIKE '%$term%')
+           ORDER BY A.description ASC";
 
-      return DB::connection(self::connection)->select($sql);
-   }
+   return DB::connection(self::connection)->select($sql);
+}
+
 
 
    public function getProductCode($productName)
