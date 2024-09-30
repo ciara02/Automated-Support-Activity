@@ -1034,8 +1034,8 @@
                         <button type="button" id="saveButton" class="btn btn-success custom-button">Save</button>
                         <button type="button" id="cancelButton" class="btn btn-danger custom-button">Cancel</button>
 
-                        <button type="button" id="" class="btn btn-secondary custom-button"
-                            data-bs-dismiss="modal">Close</button>
+                        {{-- <button type="button" id="closeButton" class="btn btn-secondary custom-button"
+                            data-bs-dismiss="modal">Close</button> --}}
 
                     </div>
 

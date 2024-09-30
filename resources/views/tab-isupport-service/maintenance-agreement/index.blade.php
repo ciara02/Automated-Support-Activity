@@ -27,6 +27,14 @@
                 </div>
             @endif
         </div>
+
+        <div id="loadingOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.5); z-index:9999;">
+            <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); text-align:center;">
+                <div class="spinner-border" style="width: 3rem; height: 3rem;" role="status">
+                    <span class="sr-only"></span>
+                </div>
+            </div>
+        </div>
         
 
         <div id="loading-overlay" style="display:none;">
@@ -129,6 +137,9 @@
         </div>
     </div>
 
+    @include('Modal.activity-report-modal')
+
+
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
 
@@ -141,6 +152,8 @@
     <!-- Include your script.js file -->
     <script src="{{ asset('assets/tab-isupport-service/script.js') }}"></script>
     <script src="{{ asset('assets/Modal/implementation-modal.js') }}"></script>   
+    <script src="{{ asset('assets/tab-isupport-service/act-report-form-script.js') }}"></script>
+    <script src="{{ asset('assets/tab-isupport-service/act-report-modal.js') }}"></script>
     
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 

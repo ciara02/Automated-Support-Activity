@@ -1,5 +1,5 @@
 .modal-xl{
-    max-width: 1500px;
+    max-width: 1400px;
 }
 
 .vst-logo{
@@ -166,4 +166,16 @@
 
 .closebtnnotif:hover {
   color: black;
+}
+
+.spinner-border {
+  border: 0.25em solid rgba(0, 0, 0, 0.1);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+@keyframes spin {
+  100% {
+      transform: rotate(360deg);
+  }
 }
