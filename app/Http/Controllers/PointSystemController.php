@@ -92,16 +92,16 @@ class PointSystemController extends Controller
 
                 $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $tbl_pointSystem->id);
 
-                Mail::to(['ciara_dymosco@msi-ecs.com.ph', 'mak-mak_canta@msi-ecs.com.ph', 'keem_eslera@msi-ecs.com.ph'])->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl)); //testing
-                // Mail::to([ 
-                // 'gdelcastillo@msi-ecs.com.ph', 
-                // 'scalimutan@msi-ecs.com.ph', 
-                // 'jdionisio@msi-ecs.com.ph', 
-                // 'jrivera@msi-ecs.com.ph',
-                // 'lladio@msi-ecs.com.ph',
-                // 'mestipular@msi-ecs.com.ph',
-                // 'mmanzanares@msi-ecs.com.ph'
-                // ])->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl)); //Prod- Managers & Assistant Managers
+                // Mail::to(['ciara_dymosco@msi-ecs.com.ph', 'mak-mak_canta@msi-ecs.com.ph', 'keem_eslera@msi-ecs.com.ph'])->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl)); //testing
+                Mail::to([ 
+                'gdelcastillo@msi-ecs.com.ph', 
+                'scalimutan@msi-ecs.com.ph', 
+                'jdionisio@msi-ecs.com.ph', 
+                'jrivera@msi-ecs.com.ph',
+                'lladio@msi-ecs.com.ph',
+                'mestipular@msi-ecs.com.ph',
+                'mmanzanares@msi-ecs.com.ph'
+                ])->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl)); //Prod- Managers & Assistant Managers
             }
             // dd($request->all());
 
@@ -129,12 +129,18 @@ class PointSystemController extends Controller
                 'keem_eslera@msi-ecs.com.ph',
                 'mak-mak_canta@msi-ecs.com.ph',
                 'gdelcastillo@msi-ecs.com.ph', 
+                'gary_delcastillo@msi-ecs.com.ph',
                 'scalimutan@msi-ecs.com.ph', 
+                'sonnie_calimutan@msi-ecs.com.ph',
                 'jdionisio@msi-ecs.com.ph', 
+                'jennie_dionisio@msi-ecs.com.ph',
                 'jrivera@msi-ecs.com.ph',
+                'justin_rivera@msi-ecs.com.ph',
                 'lladio@msi-ecs.com.ph',
+                'louie_ladio@msi-ecs.com.ph',
                 'mestipular@msi-ecs.com.ph',
-                'mmanzanares@msi-ecs.com.ph'
+                'mmanzanares@msi-ecs.com.ph',
+                'melvin_manzanares@msi-ecs.com.ph'
                 
             ]; //assistant manager
             $isAllowedToEdit = in_array($user->email, $allowedEmails);
