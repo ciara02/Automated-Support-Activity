@@ -6,6 +6,11 @@ use App\Models\tbl_activityReport;
 use App\Models\tbl_attachments;
 use App\Models\tbl_business_unit;
 use App\Models\tbl_cashAdvance;
+use App\Models\tbl_productLine;
+use App\Models\tbl_project_type_list;
+use App\Models\tbl_time_list;
+use App\Models\tbl_report_list;
+use App\Models\tbl_status_list;
 use App\Services\ProjectQuery;
 use Illuminate\Http\Request;
 use App\Models\tbl_engineers;
@@ -19,6 +24,9 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Models\LDAPEngineer;
+use App\Models\tbl_activityType_list;
+use App\Models\tbl_prodEngineers;
+use App\Models\tbl_program_list;
 use App\Services\ProductLineQuery;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
@@ -444,16 +452,96 @@ class ISupportController extends Controller
     public function getMandayRefNo(Request $request)
     {
         $projectId = $request->input('projectId');
-
+    
         // Ensure project ID is an array
         $projectIds = is_array($projectId) ? $projectId : [$projectId];
-
-        // Fetch ar_refNo based on project IDs
+    
+        // Fetch relevant columns based on project IDs
         $getMandayRef = tbl_activityReport::whereIn('ar_project', $projectIds)
-            ->pluck('ar_refNo'); // Pluck only ar_refNo
+            ->get([
+                'ar_refNo', 
+                'ar_report', 
+                'ar_status', 
+                'ar_requester', 
+                'ar_date_filed', 
+                'ar_date_needed', 
+                'ar_activity', 
+                'ar_instruction', 
+                'ar_resellers', 
+                'ar_resellers_contact', 
+                'ar_resellers_phoneEmail', 
+                'ar_endUser', 
+                'ar_endUser_contact',
+                'ar_endUser_loc', 
+                'ar_endUser_phoneEmail', 
+                'ar_activityDate', 
+                'ar_timeReported', 
+                'ar_timeExited', 
+                'ar_productLine', 
+                'ar_productCode', 
+                'ar_timeExpected', 
+                'ar_venue', 
+                'ar_activityType', 
+                'ar_program', 
+                'ar_custRequirements', 
+                'ar_activityDone',
+                'ar_agreements', 
+                'ar_targetDate', 
+                'ar_details',
+                'ar_sendCopyTo',
+                'tbl_activityReport.ar_id',
+                'ar_project'
+            ]); 
 
+            foreach ($getMandayRef as $activityReport) {
+                // Fetch multiple values from the related tables in one query where possible
+                $activityTypeName = tbl_activityType_list::where('type_id', $activityReport->ar_activityType)->value('type_name');
+                $activityReport->ar_activityType = $activityTypeName; // Set the activity type name
+                
+                $activityReportName = tbl_report_list::where('report_id', $activityReport->ar_report)->value('report_name');
+                $activityReport->ar_report = $activityReportName; // Set the report name
+                
+                $activityStatustName = tbl_status_list::where('status_id', $activityReport->ar_status)->value('status_name');
+                $activityReport->ar_status = $activityStatustName; // Set the status name
+                
+                $programsName = tbl_program_list::where('program_id', $activityReport->ar_program)->value('program_name');
+                $activityReport->ar_program = $programsName; // Set the program name
+            
+                // Fetch time values from the time list
+                $times = tbl_time_list::whereIn('key_id', [
+                    $activityReport->ar_timeReported, 
+                    $activityReport->ar_timeExpected, 
+                    $activityReport->ar_timeExited
+                ])->pluck('key_time', 'key_id');
+            
+                $activityReport->ar_timeReported = $times[$activityReport->ar_timeReported] ?? null;
+                $activityReport->ar_timeExpected = $times[$activityReport->ar_timeExpected] ?? null;
+                $activityReport->ar_timeExited = $times[$activityReport->ar_timeExited] ?? null;
+            
+                // Fetch related engineers and product lines
+                $activityReport->engineers = tbl_engineers::where('engr_ar_id', $activityReport->ar_id)->pluck('engr_name');
+                $activityReport->prod_engineers = tbl_prodEngineers::where('prodEngr_ar_id', $activityReport->ar_id)->pluck('prodEngr_name');
+                $activityReport->product_line = tbl_productLine::where('ar_id', $activityReport->ar_id)->pluck('ProductLine');
+            
+                // Fetch project-related information
+                $project = tbl_project_list::where('id', $activityReport->ar_project)
+                    ->select('proj_name', 'proj_type_id')
+                    ->first();
+                
+                if ($project) {
+                    $activityReport->projectName = $project->proj_name;
+            
+                    $projectType = tbl_project_type_list::where('id', $project->proj_type_id)->value('name');
+                    $activityReport->projectType = $projectType;
+                }
+            }
+            
+            
+    
         return response()->json($getMandayRef);
     }
+    
+    
 
 
     public function paymentStatus(Request $request)

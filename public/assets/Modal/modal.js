@@ -34,12 +34,14 @@ $(document).ready(function () {
 
             $('#projecttype').show();
             $('#projectname').show();
-            $('#completion_acceptance').show();
+            // $('#completion_acceptance').show();
 
 
             $('#projtype_button1').prop('disabled', true);
             $('#myDropdown1').prop('disabled', true);
         }
+
+       
 
     });
 });
@@ -47,15 +49,20 @@ $(document).ready(function () {
 $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         const statusValue = $('#statusDropdown1').val();
+        const reportValue = document.querySelector('#reportDropdown1').value.replace(/\//g, '_');
+        console.log(statusValue);
+        console.log(reportValue);
 
-        // console.log(statusValue);
+        if (statusValue === 'Completed' && 
+            (reportValue !== 'Skills Development' && reportValue !== '7' && 
+            reportValue !== 'Others' && reportValue !== '8')) {
 
-        if (statusValue === 'Completed') {
             $('#completion_acceptance').show();
+
         } else {
             $('#completion_acceptance').hide();
         }
-    });
+});
 });
 
 
@@ -485,12 +492,12 @@ $(document).ready(function () {
         toggleInputs(true); // Disable inputs
         toggleButtons(false); // Show forward and clone buttons
 
-        const statusValue = $('#statusDropdown1').val();
-        if (statusValue === 'Completed') {
-            $('#completion_acceptance').show();
-        } else {
-            $('#completion_acceptance').hide();
-        }
+        // const statusValue = $('#statusDropdown1').val();
+        // if (statusValue === 'Completed') {
+        //     $('#completion_acceptance').show();
+        // } else {
+        //     $('#completion_acceptance').hide();
+        // }
 
         //Enable the report name and report status dropdown
         $('#reportDropdown1').prop('disabled', true);
@@ -1630,28 +1637,24 @@ function validateFormData() {
     
         if (value !== "") {
             if ((field.name === 'Reseller\'s Contact Number' || field.name === 'End User\'s Contact Number')) {
-                if (!/^\+?\d+$/.test(value)) {
-                    Swal.fire({ text: field.name + " should contain only numbers or start with a '+' sign.", icon: "warning" });
-    
+                if (value.trim() === '') {
+                    Swal.fire({ 
+                        text: field.name + " cannot be empty.", 
+                        icon: "warning" 
+                    });
+                
                     field.element.addClass('error');
-                    field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' should contain only numbers or start with a '+' sign.</div>');
+                    field.element.closest('.col-md-4, .col-md-12, .form-group')
+                        .append('<div class="error-message" style="color: red; display: block;">' + field.name + ' cannot be empty.</div>');
+                    
                     // Set the form validity flag to false
                     isFormValid = false;
-    
+                
                     // Skip the remaining checks for this field
                     continue;
                 }
     
-                if (!/^\+?\d{0,12}$/.test(value)) { // Check if it has more than 12 digits after optional "+"
-                    Swal.fire({ text: field.name + " contains too many numbers.", icon: "warning" });
-                    field.element.addClass('error');
-                    field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' contains too many numbers.</div>');
-                    // Set the form validity flag to false
-                    isFormValid = false;
-    
-                    // Skip the remaining checks for this field
-                    continue;
-                }
+                // No validation restricting the number of digits
             }
     
             // Check if the field should only contain valid email addresses
@@ -1856,7 +1859,7 @@ $(document).ready(function () {
                 case '3':
                     return "<div class='alert-success'>APPROVED</div>";
                 default:
-                    return "<div class='alert-danger'>DISAPPROVED</div>";
+                    return "<div class='alert-warning'>DRAFT</div>";
             }
         }
 

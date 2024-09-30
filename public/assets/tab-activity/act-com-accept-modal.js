@@ -40,7 +40,7 @@ $(document).ready(function () {
             return false;
         }
 
-        toggleInputs(true); // Enable inputs
+        toggleInputs(false); // Enable inputs
         toggleButtons(true);
 
         // toggleApproversInputs(false);
@@ -320,13 +320,6 @@ $(document).ready(function () {
         });
     });
 
-
-    // Enable fields and buttons when Edit button is clicked
-    $('#EditButton').on('click', function () {
-        $('#approvers-container input').prop('disabled', false);
-        $('#approvers-container button').prop('disabled', false);
-        $('#add-approver').prop('disabled', false);
-    });
 });
 
 
@@ -403,15 +396,13 @@ $(document).ready(function () {
             var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             return re.test(email);
         }
-
-        function isValidDomain(email) {
-            return email.endsWith("@msi-ecs.com.ph");
-        }
-
+        
+        // Remove the isValidDomain function as it's no longer needed
+        
         function getValidEmails(input) {
             return input.split(',')
                 .map(email => email.trim())
-                .filter(email => email !== '' && validateEmail(email) && isValidDomain(email));
+                .filter(email => email !== '' && validateEmail(email)); // Remove isValidDomain check here
         }
 
         // Function to check for duplicates in an array of Emails
@@ -461,7 +452,7 @@ $(document).ready(function () {
                 return false; // Exit the each loop
             }
 
-            if (!validateEmail(email) || !isValidDomain(email)) {
+            if (!validateEmail(email)) {
                 invalidDomain = true;
                 invalidEmails.push(email);
                 return false; // Exit the each loop

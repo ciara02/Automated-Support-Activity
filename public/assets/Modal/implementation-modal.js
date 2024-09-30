@@ -40,7 +40,7 @@ $('#projectAmountGross').on('input', function() {
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
         // Show the modal and disable inputs (assuming disableInputs function is defined)
-        $('#implementation-modal').modal('show');
+        // $('#implementation-modal').modal('show');
         disableform();
         var status = $(this).find('.signoff-status').text().trim();
         var completed_status = $(this).find('.status').text().trim();
@@ -119,33 +119,42 @@ $(document).ready(function () {
         console.log("Project ID: " + projectID);
         $('#projectID').val(projectID);
 
-
         var service_Cat = $(this).find('.service_category').text().trim();
         // Check if service_Cat is null or empty and replace with "N/A"
         service_Cat = service_Cat ? service_Cat : "N/A";
-
+        
         var service_CatDropdown = $('#serviceCategory');
-        // Remove existing options (if any)
-        service_CatDropdown.empty();
-        // Add the new engineer option
-        service_CatDropdown.append(new Option(service_Cat, service_Cat, true, true));
+        
+        // Check if the option already exists to avoid duplicates
+        if ($("#serviceCategory option[value='" + service_Cat + "']").length === 0) {
+            // Append the new option
+            service_CatDropdown.append(new Option(service_Cat, service_Cat, true, true));
+        }
+        
         // Trigger change event to update Select2 dropdown
         service_CatDropdown.trigger('change');
         $("#serviceCategory").val(service_Cat);
+        
 
         var proj_types = $(this).data('type');
-        console.log("Project Type: " + proj_types);
-        // Check if service_Cat is null or empty and replace with "N/A"
-        proj_types = proj_types ? proj_types : "N/A";
-        var proj_typesDropdown = $('#projectType');
-        // Remove existing options (if any)
-        proj_typesDropdown.empty();
-        // Add the new engineer option
-        proj_typesDropdown.append(new Option(proj_types, proj_types, true, true));
-        // Trigger change event to update Select2 dropdown
+        console.log("Project Type: " + proj_types);       
+        // Check if proj_types is null or empty and replace with "N/A"
+        proj_types = proj_types ? proj_types : "N/A";     
+        var proj_typesDropdown = $('#projectType');        
+        // Check if the option already exists by matching both text and value (to avoid conflicts with predefined options like '1' or '2')
+        var existingOption = proj_typesDropdown.find("option").filter(function() {
+            return $(this).text().trim() === proj_types;
+        });     
+        if (existingOption.length === 0) {
+            // Append the new option if it doesn't exist
+            proj_typesDropdown.append(new Option(proj_types, proj_types, true, true));
+        } else {
+            // If the option exists, select it
+            existingOption.prop('selected', true);
+        }       
+        // Trigger change event to update Select2 dropdown (if applicable)
         proj_typesDropdown.trigger('change');
-        $("#projectType").val(proj_types);
-        $("#project_type").text(proj_types);
+         
 
         var proj_Manager = $(this).data('manager');
         console.log("Project Manager: " + proj_Manager);
@@ -449,8 +458,8 @@ $('#implementAttachment').append(attachmentsWrapper);
         $("#edit_button").hide();
         $("#mandayrefCard").show();
         $("#proj_signOffBtn").hide();
-        $("#report_text").hide();
-        $("#project_type").hide();
+        // $("#report_text").hide();
+        // $("#project_type").hide();
     });
     $('#backBtn').click(function () {
         $("#edit_button").show();
@@ -472,7 +481,6 @@ $('#implementAttachment').append(attachmentsWrapper);
 
 
 });
-
 $(document).ready(function () {
     $('#implementation-modal').on('shown.bs.modal', function () {
 
@@ -555,7 +563,7 @@ $(document).ready(function () {
 
         $('#serviceCategory').select2({
             width: '100%',
-            dropdownParent: $('#implementation-modal .modal-content'),
+            dropdownParent: $('#implementation-modal .modal-content')
         });
 
         $('#businessUnit').select2({
@@ -766,6 +774,7 @@ $(document).ready(function () {
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
         $('#implementation-modal').on('shown.bs.modal', function () {
+        
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -819,11 +828,20 @@ $(document).ready(function () {
         });
     });
 });
+function toggleInputsParticipant(disabled) {
+    $('#participantAndPositionContainer input, #participantAndPositionContainer textarea, #participantAndPositionContainer select').prop('disabled', disabled);
+}
 
-
+function toggleInputsActionPlan(disabled) {
+    $('#ActionPlan_Recommendation input, #ActionPlan_Recommendation textarea, #ActionPlan_Recommendation select').prop('disabled', disabled);
+}
 $(document).ready(function () {
+    // Event delegation for table row clicks
     $('#implementation-datatable tbody').on('click', 'tr', function () {
-        $('#implementation-modal').on('shown.bs.modal', function () {
+        $('#loadingOverlay').show();
+
+        // When the modal is shown, perform AJAX request      
+           
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -851,31 +869,702 @@ $(document).ready(function () {
 
                     // Empty the container first
                     $("#mandayRefContainer").empty();
-
+                    
                     $("#mandayRefContainer").css({
                         'max-height': '300px',  // Adjust this value as needed
                         'overflow-y': 'auto',
                         'overflow-x': 'hidden' // Optional: hides horizontal scrolling
                     });
-                    // Iterate over each ar_refNo in the response array
-                    response.forEach(function (arRefNo) {
-                        // Create input fields for reference numbers
-                        var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2" style="text-align: center;">\
-                        <p class="ar_refNo" style="width: 100%;"><strong>ASA#: </strong><a href="/your-link/' + arRefNo + '" target="_blank">' + arRefNo + '</a></p>\
-                            </div>';
+                    // Iterate over each item in the response array
+                    response.forEach(function (item) {
+                        
+
+                        // Create HTML for each reference number and report
+                        var inputHTML = `
+                        <div class="col-md-12 d-flex align-items-center gap-2" style="text-align: center;">
+                            <p class="ar_refNo" style="width: 100%;">
+                                <strong>ASA#: </strong>
+                                <a href="#" class="ar_ref_link"
+                                    data-ar-ref="${item.ar_refNo}" 
+                                    data-ar-report="${item.ar_report}" 
+                                    data-status-name="${item.ar_status}"
+                                    data-ar-requester="${item.ar_requester}" 
+                                    data-ar-date-filed="${item.ar_date_filed}" 
+                                    data-ar-date-needed="${item.ar_date_needed}" 
+                                    data-ar-activity="${item.ar_activity}" 
+                                    data-ar-instruction="${item.ar_instruction}" 
+                                    data-ar-reseller="${item.ar_resellers}"
+                                    data-ar-reseller-contact="${item.ar_resellers_contact}"  
+                                    data-ar-reseller-email="${item.ar_resellers_phoneEmail}" 
+                                    data-ar-end-user="${item.ar_endUser}" 
+                                    data-ar-end-user-contact="${item.ar_endUser_contact}" 
+                                    data-ar-end-user-loc="${item.ar_endUser_loc}" 
+                                    data-ar-end-user-email="${item.ar_endUser_phoneEmail}"
+                                    data-ar-act-date="${item.ar_activityDate}" 
+                                    data-ar-time-reported="${item.ar_timeReported}" 
+                                    data-ar-time-exited="${item.ar_timeExited}" 
+                                    data-ar-productline="${item.product_line}"
+                                    data-ar-productcode="${item.ar_productCode}"
+                                    data-ar-time-expected="${item.ar_timeExpected}"
+                                    data-ar-venue="${item.ar_venue}"
+                                    data-ar-act-type="${item.ar_activityType}"
+                                    data-ar-program="${item.ar_program}"
+                                    data-ar-cust-reqrments="${item.ar_custRequirements}"
+                                    data-ar-act-done="${item.ar_activityDone}"
+                                    data-ar-agreements="${item.ar_agreements}"
+                                    data-ar-sendcopyto="${item.ar_sendCopyTo}"                                   
+                                    data-ar-target-date="${item.ar_targetDate}"
+                                    data-ar-details="${item.ar_details}"
+                                    data-engr-name="${item.engineers}"
+                                    data-engr-prod-name="${item.prod_engineers}"
+                                    data-proj-name="${item.projectName}"
+                                    data-proj-type="${item.projectType}"
+                                    >
+                                    ${item.ar_refNo}
+                                </a>
+                            </p>
+                        </div>
+                    `;
+                    $('#loadingOverlay').hide();
+                    $('#implementation-modal').modal('show');
                         // Append input fields to the container
                         $("#mandayRefContainer").append(inputHTML);
                     });
+                    // Attach a click event to the dynamically created links
+                  // Attach a click event to the dynamically created links
+                $('.ar_ref_link').off('click').on('click', function (e) {
+                    e.preventDefault();
+                    $('#loadingOverlay').show();
+
+                    setTimeout(function() {
+                 
+                    // Retrieve data attributes from the clicked link
+                    var arRefNo = $(this).data('ar-ref');
+                    var arRequester = $(this).data('ar-requester');
+                    var reportName = $(this).data('ar-report');
+                    var statusName = $(this).data('status-name');
+                    var instruction = $(this).data('ar-instruction');
+                    var dateNeeded = $(this).data('ar-date-needed');
+                    var dateFiled = $(this).data('ar-date-filed');
+                    var activity = $(this).data('ar-activity');
+                    var reseller = $(this).data('ar-reseller');
+                    var resellerContact = $(this).data('ar-reseller-contact');
+                    var resellerEmail = $(this).data('ar-reseller-email');
+                    var endUser = $(this).data('ar-end-user');
+                    var endUserContact = $(this).data('ar-end-user-contact');
+                    var endUserLoc = $(this).data('ar-end-user-loc');
+                    var endUserEmail = $(this).data('ar-end-user-email');
+                    var actDate = $(this).data('ar-act-date');
+                    var timeReported = $(this).data('ar-time-reported'); 
+                    if (timeReported) {
+                        var timeReporteddropdown = $('#time_reported1');
+                        timeReporteddropdown.empty(); // Clear existing options
+                        
+                        // Append the single value as an option
+                        timeReporteddropdown.append(new Option(timeReported, timeReported, true, true));
+                        
+                        timeReporteddropdown.trigger('change'); // Update the Select2 dropdown
+                    }
+                    var timeExited = $(this).data('ar-time-exited');
+                    if (timeExited) {
+                        var timeExiteddropdown = $('#time_exited1');
+                        timeExiteddropdown.empty(); // Clear existing options
+                        
+                        // Append the single value as an option
+                        timeExiteddropdown.append(new Option(timeExited, timeExited, true, true));
+                        
+                        timeExiteddropdown.trigger('change'); // Update the Select2 dropdown
+                    }
+                    var Product_line = $(this).data('ar-productline');   
+                    if (Product_line) {
+                        var Product_line = Product_line.split(',');
+                        // Populate the second dropdown with ID #engineers_modal_two
+                        var Product_lineDropdown = $('#product_line');
+                        Product_lineDropdown.empty(); // Clear existing options
+                        Product_line.forEach(function (value) {
+                            Product_lineDropdown.append(new Option(value.trim(), value.trim(), true, true));
+                        });
+                        Product_lineDropdown.trigger('change'); // Update the Select2 dropdown
+            
+                    }
+              
+                    var timeExpected = $(this).data('ar-time-expected');
+                    if (timeExpected) {
+                        var timeExpecteddropdown = $('#time_expected1');
+                        timeExpecteddropdown.empty(); // Clear existing options
+                        
+                        // Append the single value as an option
+                        timeExpecteddropdown.append(new Option(timeExpected, timeExpected, true, true));
+                        
+                        timeExpecteddropdown.trigger('change'); // Update the Select2 dropdown
+                    }
+                    var venue = $(this).data('ar-venue');
+                    var activityType = $(this).data('ar-act-type');
+                    if (activityType) {
+                        var act_type_dropdown = $('#Activity_Type');
+                        act_type_dropdown.empty(); // Clear existing options
+                        
+                        // Append the single value as an option
+                        act_type_dropdown.append(new Option(activityType, activityType, true, true));
+                        
+                        act_type_dropdown.trigger('change'); // Update the Select2 dropdown
+                    }
+                    var program_name = $(this).data('ar-program');
+                    if (program_name) {
+                        var program_name_dropdown = $('#program');
+                        program_name_dropdown.empty(); // Clear existing options
+                        
+                        // Append the single value as an option
+                        program_name_dropdown.append(new Option(program_name, program_name, true, true));
+                        
+                        program_name_dropdown.trigger('change'); // Update the Select2 dropdown
+                    }
+                    var cust_requirements = $(this).data('ar-cust-reqrments');
+                    var act_done = $(this).data('ar-act-done');
+                    var agreements = $(this).data('ar-agreements');
+                    var sendCopyTo = $(this).data('ar-sendcopyto');
+                    var engineerName = $(this).data('engr-name');
+                    if (engineerName) {
+                        var engineerName = engineerName.split(',');
+                        // Populate the second dropdown with ID #engineers_modal_two
+                        var engineersDropdownTwo = $('#engineers_modal_two');
+                        engineersDropdownTwo.empty(); // Clear existing options
+                        engineerName.forEach(function (value) {
+                            engineersDropdownTwo.append(new Option(value.trim(), value.trim(), true, true));
+                        });
+                        engineersDropdownTwo.trigger('change'); // Update the Select2 dropdown
+            
+                    }
+                    var prodengineerName = $(this).data('engr-prod-name');
+                    if (prodengineerName) {
+                        var prodengineerName = prodengineerName.split(',');
+                        // Populate the second dropdown with ID #engineers_modal_two
+                        var prodengineersDropdownTwo = $('#engineers_modal');
+                        prodengineersDropdownTwo.empty(); // Clear existing options
+                        prodengineerName.forEach(function (value) {
+                            prodengineersDropdownTwo.append(new Option(value.trim(), value.trim(), true, true));
+                        });
+                        prodengineersDropdownTwo.trigger('change'); // Update the Select2 dropdown
+            
+                    }
+                
+                    console.log('Product_lineDropdown Name:', Product_lineDropdown)
+                    
+                    var projName = $(this).data('proj-name');
+                    var projType = $(this).data('proj-type');
+
+                    console.log('projType: ',projType);
+                    console.log('projName: ', projName);
+                    
+
+
+                    // Populate modal fields with retrieved data
+                    $('#exampleModal').on('shown.bs.modal', function () {
+                        var ajaxRequests = [];
+                        $('#reference_no .reference_no').text(arRefNo); // Set text
+                        $('#Ref_No').val(arRefNo); // Set input value
+                        $('#reportDropdown1').val(reportName);  // Assuming 'someReportName' is the value you want to set
+                        $(document).trigger('reportNameSet');  // Trigger the event after setting the value
+                        var reportValue = $('#reportDropdown1').val(); 
+                        if (reportValue === 'iSupport Services') {
+                            // Show the required elements
+                            $('#projecttype').show();
+                            $('#projectname').show();
+                            $('#completion_acceptance').show();
+                            
+                            // Reapply disabled states again here if necessary
+                            $('#myDropdown1').prop('disabled', true);
+                            $('#projtype_button1').prop('disabled', true);
+                        }
+                        console.log($('#myDropdown1').length);   
+                        
+                        $('#statusDropdown1').val(statusName);
+                        $(document).trigger('statusNameSet');  // Trigger the event after setting the value
+                        $('#act_details_requester').val(arRequester);
+                        $('#special_instr').val(instruction);
+                        $('#Date_Needed').val(dateNeeded);
+                        $('#Date_Filed').val(dateFiled);
+                        $('#act_details_activity').val(activity);
+                        $('#Activity_details').val(activity);
+                        $('#Reseller').val(reseller);
+                        $('#reseller_contact_info').val(resellerContact);
+                        $('#reseller_phone_email').val(resellerEmail);
+                        $('#end_user_name').val(endUser);
+                        $('#end_user_contact').val(endUserContact);
+                        $('#end_user_loc').val(endUserLoc);
+                        $('#end_user_email').val(endUserEmail);
+                        $('#act_date').val(actDate);
+                        $('#projtype_button1').val(projType);
+
+
+                        ajaxRequests.push($.ajax({
+                            url: '/tab-activity/index/getProjName',  // update this URL as per your route
+                            type: 'GET',
+                            data: { refNo: arRefNo },
+                            success: function (response) {
+                                console.log('Response from server: ', response);
+                                $('#project .proj_name').text(response.projectName);
+                                $('#project_type .proj_type').text(response.projectTypeName);
+                
+                                $('#projtype_button1').val(response.projectTypeName);
+                
+                                // Display Project Name in Dropdown Button
+                                var project_name_dropdown = $('#myDropdown1');
+                                project_name_dropdown.empty();
+                                project_name_dropdown.append(new Option(response.projectName, response.projectName, true, true));
+                                project_name_dropdown.trigger('change');
+                            },
+                            error: function (xhr, status, error) {
+                                console.error('AJAX error:', status, error);
+                            },
+                        }));
+                        
+                        $('#Activity_Type').val(activityType);
+                        const category = reportName;
+                        $('#Activity_Type').select2({
+                            width: '100%',
+                            dropdownParent: $('#exampleModal .modal-content'),
+                            ajax: {
+                                url: `/getActivityTypes/${encodeURIComponent(category)}`,
+                                dataType: 'json',
+                                processResults: function (data) {
+                                    return {
+                                        results: $.map(data, function (activityType) {
+                                            return {
+                                                id: activityType,
+                                                text: activityType
+                                            };
+                                        })
+                                    };
+                                }
+                            }
+                        });
+                        
+                        $('#program').select2({
+                            width: '100%',
+                            dropdownParent: $('#exampleModal .modal-content'),
+                            ajax: {
+                                url: `/getProgram/${encodeURIComponent(category)}`,
+                                dataType: 'json',
+                                processResults: function (data) {
+                                    return {
+                                        results: $.map(data, function (program) {
+                                            return {
+                                                id: program,
+                                                text: program
+                                            };
+                                        })
+                                    };
+                                }
+                            },
+                            success: function (data) {
+                                console.log("Success:", data); // Log successful response
+                            },
+                            error: function (xhr, status, error) {
+                                console.error("Error:", status, error); // Log AJAX error
+                            }
+                        });
+                        $('#venue').val(venue);
+                        $('#customerReqfield').val(cust_requirements);
+                        $('#activity_donefield').val(act_done);
+                        $('#Agreementsfield').val(agreements);
+                        $('#sendcopyto').val(sendCopyTo);
+
+                        $('#cancelButton').click(function () {                 
+                            // Revert back to the original reference number
+                            $('#reference_no .reference_no').text(arRefNo);
+                            $('#Ref_No').val(arRefNo);
+                        });
+                        var selectedValue = $('#reportDropdown1').val();
+
+                        ajaxRequests.push($.ajax({
+                            url: '/tab-activity/index/getContractDetails_actionplan',  // 
+                            type: 'GET',
+                            data: { refNo: arRefNo },
+                            success: function (response) {
+                                console.log('Response from server: ', response);
+                                // Empty the container first
+                                $("#ActionPlan_Recommendation").empty();
+                        
+                                if (Array.isArray(response)) {
+                                    // If there is fetched data
+                                    response.forEach(function (data, index) {
+                                        var plantargetdate = data.PlanTargetDate || ''; // Handle null or undefined values
+                                        var details = data.PlanDetails || ''; // Handle null or undefined values
+                                        var planowner = data.PlanOwner || ''; // Handle null or undefined values
+                                        var inputHTML = '<div class="row actionplan mb-3">\
+                                            <div class="col-md-2">\
+                                                <div class="participant-container mb-3">\
+                                                    <label for="validationServer12" class="form-label">Plan Target</label>\
+                                                    <div class="input-group">\
+                                                        <input type="date" class="form-control PlanTarget" id="targetPlan" \
+                                                            value="' + plantargetdate + '">\
+                                                    </div>\
+                                                </div>\
+                                            </div>\
+                                            <div class="col-md-5">\
+                                                <div class="position-container mb-3">\
+                                                    <label for="validationServer12" class="form-label">Details</label>\
+                                                    <div class="input-group">\
+                                                        <textarea class="form-control Details" id="details" placeholder="Enter Details" rows="3">' + details + '</textarea>\
+                                                    </div>\
+                                                </div>\
+                                            </div>\
+                                            <div class="col-md-3">\
+                                                <div class="position-container mb-3">\
+                                                    <label for="validationServer12" class="form-label">Plan Owner</label>\
+                                                    <div class="input-group">\
+                                                        <input type="text" class="form-control PlanOwner" placeholder=" Enter Plan Owner"\
+                                                            value="' + planowner + '">\
+                                                    </div>\
+                                                </div>\
+                                            </div>\
+                                            <div class="col-md-2 align-self-center">\
+                                                <div class="button-container mb-3 d-flex justify-content-center">\
+                                                    <button type="button" class="btn btn-primary add-actionplan me-2">Add</button>\
+                                                    <button type="button" class="btn btn-danger delete-actionplan"' + (index === 0 ? ' style="display:none;"' : '') + '>Delete</button>\
+                                                </div>\
+                                            </div>\
+                                        </div>';
+                        
+                                        // Append it to the container
+                                        $("#ActionPlan_Recommendation").append(inputHTML);
+                                    });
+                                } else {
+                                    // If there is no fetched data, still display empty fields
+                                    var inputHTML = '<div class="row actionplan mb-3">\
+                                        <div class="col-md-2">\
+                                            <div class="participant-container mb-3">\
+                                                <label for="validationServer12" class="form-label">Plan Target</label>\
+                                                <div class="input-group">\
+                                                    <input type="date" class="form-control PlanTarget" id="targetPlan"\
+                                                        value="">\
+                                                </div>\
+                                            </div>\
+                                        </div>\
+                                        <div class="col-md-5">\
+                                            <div class="position-container mb-3">\
+                                                <label for="validationServer12" class="form-label">Details</label>\
+                                                <div class="input-group">\
+                                                    <textarea class="form-control Details" id="details" placeholder="Enter Details" rows="3"></textarea>\
+                                                </div>\
+                                            </div>\
+                                        </div>\
+                                        <div class="col-md-3">\
+                                            <div class="position-container mb-3">\
+                                                <label for="validationServer12" class="form-label">Plan Owner</label>\
+                                                <div class="input-group">\
+                                                    <input type="text" class="form-control PlanOwner" placeholder=" Enter Plan Owner"\
+                                                        value="">\
+                                                </div>\
+                                            </div>\
+                                        </div>\
+                                        <div class="col-md-2 align-self-center">\
+                                            <div class="button-container mb-3 d-flex justify-content-center">\
+                                                <button type="button" class="btn btn-primary add-actionplan me-2">Add</button>\
+                                                <button type="button" class="btn btn-danger delete-actionplan" style="display:none;">Delete</button>\
+                                            </div>\
+                                        </div>\
+                                    </div>';
+                        
+                                    // Append empty fields to the container
+                                    $("#ActionPlan_Recommendation").append(inputHTML);
+                                }
+                                toggleInputsActionPlan(true);
+                            },
+                            error: function (xhr, status, error) {
+                                console.error('AJAX error:', status, error);
+                            },
+                            // complete: trackProgress
+                        }));
+                
+                        /////////////////////////////// Participants and Position ////////////////////////  
+                        ajaxRequests.push($.ajax({
+                            url: '/tab-activity/index/getSummaryReport',
+                            type: 'GET',
+                            data: { refNo: arRefNo },
+                            success: function (response) {
+                                console.log('Response from server: ', response);
+                        
+                                // Empty the container first
+                                $("#participantAndPositionContainer").empty();
+                        
+                                if (Array.isArray(response)) {
+                                    // If there is fetched data
+                                    response.forEach(function (data, index) {
+                                        var participant = data.participant || ''; // Handle null or undefined values
+                                        var position = data.position || ''; // Handle null or undefined values
+                                        var inputHTML = '<div class="row participantposition mb-3">\
+                                    <div class="col-md-5">\
+                                        <div class="participant-container mb-3">\
+                                            <label for="validationServer12" class="form-label">Participant:</label>\
+                                            <div class="input-group">\
+                                                <input type="text" class="form-control participant" placeholder="Enter Participant"\
+                                                    value="' + participant + '">\
+                                            </div>\
+                                        </div>\
+                                    </div>\
+                                    <div class="col-md-5">\
+                                        <div class="position-container mb-3">\
+                                            <label for="validationServer12" class="form-label">Position:</label>\
+                                            <div class="input-group">\
+                                                <input type="text" class="form-control position" placeholder="Enter Position"\
+                                                    value="' + position + '">\
+                                            </div>\
+                                        </div>\
+                                    </div>\
+                                    <div class="col-md-2 align-self-end text-center"> <!-- Adjust this width based on your needs -->\
+                                        <div class="button-container mb-3 d-flex justify-content-center">\
+                                            <button type="button" class="btn btn-primary add-position me-2">Add</button>\
+                                            <button type="button" class="btn btn-danger delete-position"' + (index === 0 ? ' style="display:none;"' : '') + '>Delete</button>\
+                                        </div>\
+                                    </div>\
+                                </div>';
+                        
+                                        // Append it to the container
+                                        $("#participantAndPositionContainer").append(inputHTML);
+                                    });
+                                } else {
+                                    // If there is no fetched data, still display empty fields
+                                    var inputHTML = '<div class="row participantposition mb-3">\
+                                    <div class="col-md-5">\
+                                        <div class="participant-container mb-3">\
+                                            <label for="validationServer12" class="form-label">Participant:</label>\
+                                            <div class="input-group">\
+                                                <input type="text" class="form-control participant" placeholder="Enter Participant"\
+                                                    value="">\
+                                            </div>\
+                                        </div>\
+                                    </div>\
+                                    <div class="col-md-5">\
+                                        <div class="position-container mb-3">\
+                                            <label for="validationServer12" class="form-label">Position:</label>\
+                                            <div class="input-group">\
+                                                <input type="text" class="form-control position" placeholder="Enter Position"\
+                                                    value="">\
+                                            </div>\
+                                        </div>\
+                                    </div>\
+                                   <div class="col-md-2 align-self-end text-center"> <!-- Adjust this width based on your needs -->\
+                                        <div class="button-container mb-3 d-flex justify-content-center">\
+                                            <button type="button" class="btn btn-primary add-position me-2">Add</button>\
+                                            <button type="button" class="btn btn-danger delete-position" style="display:none;">Delete</button>\
+                                        </div>\
+                                    </div>\
+                                </div>';
+                        
+                                    // Append empty fields to the container
+                                    $("#participantAndPositionContainer").append(inputHTML);
+                                }
+                                toggleInputsParticipant(true);
+                            },
+                            error: function (xhr, status, error) {
+                                console.error('AJAX error:', status, error);
+                            },
+                            // complete: trackProgress
+                        }));
+                        console.log('Selected reportDropdown value:', selectedValue);
+                    });
+
+                    $(document).ready(function () {
+                        let removedFiles = []; // Array to store removed file names
+                        let originalFilesHTML = ''; // Variable to store original file HTML before edit
+            
+                        // AJAX request to get the files
+                        $.ajax({
+                            url: '/tab-activity/index/getFile',
+                            type: 'GET',
+                            data: { refNo: arRefNo },
+                            success: function (response) {
+                                console.log('Response from server: ', response);
+            
+                                if (response.retrieve_files && response.retrieve_files.length > 0) {
+                                    // Clear the container before appending new files
+                                    $('#fileDisplay').empty();
+            
+                                    response.retrieve_files.forEach(function (file) {
+                                        if (file) {
+                                            let filePath = 'uploads/' + file; // Adjust the path as needed
+                                            let fileName = file.split('/').pop(); // Extract filename from filePath
+            
+                                            // Determine MIME type based on filename extension
+                                            let mimeType = getMimeType(fileName);
+            
+                                            // Define icon path based on MIME type
+                                            let iconPath = getIconPath(mimeType);
+            
+                                            // Function to set the display for each file
+                                            function setFileDisplay(fileName, filePath, iconPath) {
+                                                // Shorten the filename for display if needed
+                                                let displayName = fileName.length > 20 ?
+                                                    fileName.substring(0, 17) + '...' :
+                                                    fileName;
+            
+                                                // Append each file display to the container
+                                                $('#fileDisplay').append(`
+                                                    <div class="file-container" style="margin-left: 2%;">
+                                                        <div style="position: relative; display: inline-block;" >
+                                                            <img src="${iconPath}" alt="File Icon" style="width:50px;height:50px;">
+                                                            <button class="btn btn-danger btn-sm remove-button general-file-remove-button" data-filename="${fileName}" style="position: absolute; top: -9px; right: 0; width: 20px; height: 20px; border-radius: 50%; padding: 0;"><i class="bi bi-x"></i></button>
+                                                        </div>
+                                                        <a href="${filePath}" target="_blank">${displayName}</a>
+                                                    </div>
+                                                `);
+                                            }
+            
+                                            setFileDisplay(fileName, filePath, iconPath); // Set the file display for each file
+                                        }
+                                    });
+            
+                                    originalFilesHTML = $('#fileDisplay').html(); // Store the original HTML
+                                    $('.remove-button').hide(); // Show remove button on edit
+            
+            
+                                    // Handle edit button click to show respective remove button
+                                    $('#editbutton').click(function () {
+                                        originalFilesHTML = $('#fileDisplay').html();
+                                        $('.remove-button').show(); // Show remove button on edit
+                                    });
+            
+                                    $('#cloneButton').click(function () {
+                                        $('#fileDisplay').empty();
+                                    });
+            
+                                    // Handle remove file button click (using event delegation)
+                                    $(document).on('click', '.general-file-remove-button', function () {
+                                        let button = $(this);
+                                        let fileName = button.data('filename');
+                                        var ar_id = row.find(ar_idClass).text().trim();
+                                        console.log("Ar_id:", ar_id);
+            
+                                        // Show confirmation alert
+                                        Swal.fire({
+                                            title: 'Are you sure?',
+                                            text: "Clicking this will permanently delete the image.",
+                                            icon: 'warning',
+                                            showCancelButton: true,
+                                            confirmButtonText: 'Yes, delete it!',
+                                            cancelButtonText: 'No, keep it!',
+                                        }).then((result) => {
+                                            if (result.isConfirmed) {
+                                                console.log('Remove button clicked');
+                                                removedFiles.push(fileName); // Store the removed file name
+                                                // Remove the file display container from DOM
+                                                button.closest('.file-container').remove();
+            
+                                                // Handle the file deletion immediately
+                                                if (ar_id) {
+                                                    $.ajax({
+                                                        url: '/tab-activity/index/deleteImage',
+                                                        type: 'POST',
+                                                        data: {
+                                                            ar_id: ar_id,
+                                                            files: [fileName], // Pass the single file name to delete
+                                                            _token: $('meta[name="csrf-token"]').attr('content') // Include CSRF token
+                                                        },
+                                                        success: function (response) {
+                                                            console.log('File deleted successfully:', fileName + ar_id);
+                                                            // Show and hide appropriate elements after deletion
+                                                            $('.remove-button').show(); // Show remove buttons after deletion
+                                                        },
+                                                        error: function (xhr, status, error) {
+                                                            console.error('Error deleting file:', error);
+                                                        }
+                                                    });
+                                                } else {
+                                                    console.error("Error: ar_id is not available.");
+                                                }
+            
+                                                Swal.fire(
+                                                    'Deleted!',
+                                                    'The file has been deleted.',
+                                                    'success'
+                                                );
+                                            } else if (result.dismiss === Swal.DismissReason.cancel) {
+                                                $('.remove-button').show(); // Show remove buttons after cancel
+                                            }
+                                        });
+                                    });
+            
+                                } else {
+                                    // No files found case
+                                    $('#fileDisplay').html('<p>No files found.</p>');
+                                }
+                            },
+                            error: function (xhr, status, error) {
+                                console.error('AJAX error:', status, error);
+                                $('#fileDisplay').html('<p>Error fetching files.</p>');
+                            }
+                        });
+            
+                        // Handle cancel button click to restore original HTML
+                        $('#cancelButton').click(function () {
+                           // Hide remove buttons after cancel
+                           $('.remove-button').hide();
+                        });
+                    });
+                    function getMimeType(fileName) {
+                        // Implement logic to determine MIME type based on file extension or other criteria
+                        // Example implementation:
+                        if (fileName.endsWith('.pdf')) {
+                            return 'application/pdf';
+                        } else if (fileName.endsWith('.png')) {
+                            return 'image/png';
+                        } else if (fileName.endsWith('.jpg') || fileName.endsWith('.jpeg')) {
+                            return 'image/jpeg';
+                        } else if (fileName.endsWith('.xlsx') || fileName.endsWith('.xls')) {
+                            return 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+                        } else if (fileName.endsWith('.svg')) {
+                            return 'image/svg+xml';
+                        } else if (fileName.endsWith('.doc') || fileName.endsWith('.docx')) {
+                            return 'application/msword';
+                        } else if (fileName.endsWith('.txt')) {
+                            return 'text/plain';
+                        } else if (fileName.endsWith('.csv')) {
+                            return 'text/csv';
+                        } else {
+                            return 'application/json'; // Default MIME type if none match
+                        }
+                    }
+                    
+                    function getIconPath(mimeType) {
+                        // Define icon paths based on MIME type
+                        const mimeToIcon = {
+                            'application/pdf': '/assets/img/pdf.png',
+                            'image/png': '/assets/img/png.png',
+                            'image/jpeg': '/assets/img/jpg.png',
+                            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': '/assets/img/excel.png',
+                            'image/svg+xml': '/assets/img/svg.png',
+                            'application/msword': '/assets/img/doc.png',
+                            'text/plain': '/assets/img/txt.png',
+                            'text/csv': '/assets/img/csv.png'
+                            // Add more mappings as needed
+                        };
+                    
+                        // Default icon path
+                        let iconPath = '/assets/img/download.png';
+                        if (mimeToIcon[mimeType]) {
+                            iconPath = mimeToIcon[mimeType];
+                        }
+                    
+                        return iconPath;
+                    }
+
+                    $('#loadingOverlay').hide();
+                    $('#exampleModal').modal('show');
+                }.bind(this), 1000); // Optional 
+                });
+
                 },
-
-
                 error: function (xhr, status, error) {
                     console.error(xhr.responseText);
                 }
             });
-        });
+       
     });
 });
+
+
 
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {

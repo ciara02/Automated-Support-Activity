@@ -45,12 +45,12 @@
                                     <label for="projectPeriodFrom" class="form-label">Project Period:</label>
                                     <div class="d-flex align-items-center mb-3">
                                         <label for="projectPeriodFrom" class="form-label col-md-2">From:</label>
-                                        <input type="date" name="projectPeriodFrom" id="projectPeriodFrom" placeholder="mm/dd/yyyy"
+                                        <input type="date" name="projectPeriodFrom" id="projectPeriodFrom" min="2023-01-01" placeholder="mm/dd/yyyy"
                                             class="form-control projectPeriodFrom">
                                     </div>
                                     <div class="d-flex align-items-center ">
                                         <label for="projectPeriodTo" class="form-label col-md-2">To:</label>
-                                        <input type="date" name="projectPeriodTo" id="projectPeriodTo" placeholder="mm/dd/yyyy"
+                                        <input type="date" name="projectPeriodTo" id="projectPeriodTo" min="2023-01-01" placeholder="mm/dd/yyyy"
                                             class="form-control projectPeriodTo">
                                     </div>
                                 </div>
