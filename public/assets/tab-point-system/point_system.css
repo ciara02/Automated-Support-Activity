@@ -67,18 +67,6 @@
     width:auto;
 }
 
-.truncate {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 400px; /* Adjust as needed */
-}
-
-.truncate:hover {
-    white-space: normal;
-    overflow: visible;
-}
-
 #meritdemeritTable th, #meritdemeritTable td {
     white-space: normal; /* Allows text to wrap */
     word-wrap: break-word; /* Breaks long words if necessary */

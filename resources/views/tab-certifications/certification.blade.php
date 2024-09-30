@@ -90,7 +90,7 @@
                                 <td class="engr">{{ $incentive->engr_name }}</td>
                                 <td class="type">{{ $incentive->type_name }}</td>
                                 <td class="exam_type">{{ $incentive->exam_name }}</td>
-                                <td class="incentive-details" style=" white-space: normal;">
+                                <td class="incentive-details">
                                     {{ $incentive->incDetails_name }}</td>
                                 <td class="amt">
                                     {{ empty($incentive->ar_incAmount) ? 0 : $incentive->ar_incAmount }}
@@ -101,7 +101,7 @@
                                 <td class="inc_title" style="width: 30%; white-space: normal;">
                                     {{ $incentive->ar_title }}
                                 </td>
-                                <td class="exam_code" style=" white-space: normal;">{{ $incentive->ar_examName }}</td>
+                                <td class="exam_code">{{ $incentive->ar_examName }}</td>
                                 <td class="score">{{ $incentive->ar_score }}</td>
                                 <td class="takes" id="takeStatus">
                                     {{ $incentive->ar_takeStatus }}
