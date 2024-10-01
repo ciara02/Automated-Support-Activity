@@ -43,7 +43,7 @@ $(document).ready(function () {
         toggleInputs(false); // Enable inputs
         toggleButtons(true);
 
-        // toggleApproversInputs(false);
+        toggleApproversInputs(false);
     });
 
     // Cancel button click event

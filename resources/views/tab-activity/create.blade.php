@@ -149,7 +149,7 @@
                         <div class="col-md-4 align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">Date Needed:</label> 
                             <input type="date" class="form-control datepicker" id="dateNeeded" placeholder="" name="date_needed_Input"
-                               value="{{ now()->format('Y-m-d') }}" >
+                               value="{{ now()->format('Y-m-d') }}" min="2023-01-01">
                         </div>
 
                         <div class="col-md-8 align-items-center gap-2 mt-2">
@@ -244,8 +244,9 @@
                         <div class="col-md-4 align-items-center gap-2">
                             <label for="validationServer10" class="form-label">Activity Date:</label>
                             <input type="date" class="form-control" id="validationServer10" name="act_date_Input"
-                            value="{{ now()->format('Y-m-d') }}" readonly >
+                            value="{{ now()->format('Y-m-d') }}" min="2023-01-01">
                         </div>
+                    
 
                         <div class="col-md-4 align-items-center gap-2">
                             <div class="col align-items-center gap-2">
