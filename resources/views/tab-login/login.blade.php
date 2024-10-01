@@ -41,7 +41,7 @@
                                 <h2>Automated Support Activity System</h2>
                                 <p>Note: Please use your Azure AD to login</p>
 
-                                <a class="btn btn-dark" href="{{ route('azure-auth') }}" role="button" style="width:75%;">Login</a>
+                                <a class="btn-login" href="{{ route('azure-auth') }}" role="button" style="width:75%;">Login</a>
 
                             </div>
 

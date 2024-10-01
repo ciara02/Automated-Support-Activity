@@ -3,10 +3,10 @@
 
 :root {
  
-  --left-box-color: #C5EBAA;
+  --left-box-color: #212529;
   --right-box-color: #fff;
   --shadow-color: 0 0 40px 0 #e1e1e1;
-  --left-box-text:#000000;
+  --left-box-text:#fefeff;
   --button-text:#fff;
 
 }
@@ -75,7 +75,7 @@
 .myform-area .form-area .form-input{
   position: relative;
   overflow: hidden;
-  box-shadow: var(--shadow-color);
+  /* box-shadow: var(--shadow-color); */
   display: flex;
   justify-content: center; 
   align-items: center; 
@@ -103,6 +103,14 @@
     margin: auto; 
   }
 
+  .btn-login {
+    background-color: #6f42c1;
+    color: var(--left-box-text);
+    padding: 0.5rem;
+    border-radius: 1rem;
+    text-decoration: none;
+    text-align: center;
+  }
 
 
   
