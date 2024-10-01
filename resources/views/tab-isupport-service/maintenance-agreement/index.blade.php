@@ -120,13 +120,17 @@
                                     <td class="financial_stat">{{ optional($project->financial_status)->payment_status }}</td>
                                     <td class="doer_eng">
                                         @if ($project->doer_engineers && $project->doer_engineers->isNotEmpty())
-                                        {!! implode('<br><br>', $project->doer_engineers->pluck('eng_name')->toArray()) !!}
-                                    @else
-                                        No Doers/Engineers
-                                    @endif
-                                    </td>
+                                            {{-- Convert engineer names into a single string, separated by commas --}}
+                                            {{ $project->doer_engineers->pluck('eng_name')->implode(', ') }}
+                                        @else
+                                            No Doers/Engineers
+                                        @endif
+                                    </td>  
                                     <td class="signoff-status">{{ $project->signoff }}</td>
-                                    <td class="special_ins">{!! nl2br($project->special_instruction) !!}</td>
+                                    <td class="special_ins">
+                                        {{-- Remove <br /> tags and replace them with a comma --}}
+                                        {{ str_replace(['<br>', '<br/>', '<br />'], ', ', $project->special_instruction) }}
+                                    </td> 
                                     <td class="d-none">{{ $project->id }}</td>
                                 </tr>
                             @endforeach

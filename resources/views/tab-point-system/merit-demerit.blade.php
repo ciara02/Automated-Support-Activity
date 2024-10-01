@@ -69,7 +69,7 @@
                 </div>
         
                 <div class="table-responsive">
-                    <table id="meritdemeritTable" class="basic-border" style="width:100%; overflow-x: auto;">
+                    <table id="meritdemeritTable" class="basic-border" style="width:100%">
                         <thead>
                             <tr>
                                 <th>Engineer</th>
@@ -87,16 +87,16 @@
                                 @foreach ($records as $record)
                                     <tr class="clickable-row"
                                         data-href="{{ route('tab-point-system.edit', ['id' => $record->id]) }}">
-                                        <td style="width: 10%;">{{ $record->engineer }}</td>
-                                        <td style="width: 10%;">{{ $record->created_date }}</td>
-                                        <td style="width: 10%;">{{ $record->status }}</td>
-                                        <td style="width: 10%;">
+                                        <td>{{ $record->engineer }}</td>
+                                        <td>{{ $record->created_date }}</td>
+                                        <td>{{ $record->status }}</td>
+                                        <td>
                                             {{ $record->type == 1 ? 'Merit' : ($record->type == 0 ? 'Demerit' : 'Unknown Type') }}
                                         </td>
-                                        <td style="width: 10%;">{{ $record->points }}</td>
-                                        <td>{{strip_tags($record->details) }}</td>
-                                        <td style="width: 10%;">{{ $record->author }}</td>
-                                        <td>{{ $record->defense }}</td>
+                                        <td>{{ $record->points }}</td>
+                                        <td class="truncate">{{strip_tags($record->details) }}</td>
+                                        <td>{{ $record->author }}</td>
+                                        <td class="truncate">{{ $record->defense }}</td>
                                     </tr>
                                 @endforeach
                             @endif

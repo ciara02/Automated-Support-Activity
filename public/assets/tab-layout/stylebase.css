@@ -336,12 +336,7 @@ table.basic-border tr th,
 table.basic-border tr td {
     padding: 0.5rem;
     border-bottom: 1px solid #ccc;
-    border-right: 1px solid #ccc;
-}
-
-table.basic-border tr td:first-child,
-table.basic-border tr th:first-child {
-    border-left: 1px solid #ccc;
+    white-space: nowrap; 
 }
 
 table.basic-border tr th {
@@ -349,7 +344,7 @@ table.basic-border tr th {
 }
 
 table.basic-border {
-    white-space: normal;
+    white-space: normal; /* Allow wrapping */
 }
 
 .dataTables_wrapper tbody .highlight td {
@@ -363,7 +358,6 @@ table.basic-border {
 table.dataTable th {
     text-transform: uppercase;
 }
-
 
 /* PRINT */
 .print-btn {
@@ -424,16 +418,16 @@ table.dataTable th {
 }
 
 .truncate {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 200px;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 256px !important;
     /* Adjust as needed */
 }
 
 .truncate:hover {
-    white-space: normal;
-    overflow: visible;
+    white-space: normal !important;
+    overflow: visible !important;
 }
 
 .error {

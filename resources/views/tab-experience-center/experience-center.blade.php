@@ -67,13 +67,13 @@
                                         {{ optional($exp->program_ExpCenter)->program_name }}</td>
                                     <td class="ar_activityDate">{{ $exp->ar_activityDate }}</td>
                                     <td class="ar_refNo">{{ $exp->ar_refNo }}</td>
-                                    <td class="engr_ExpCenter" style="width:10%; height: 50px; white-space: normal;">
+                                    <td class="engr_ExpCenter" style="width:10%">
                                         {{ implode(',', $exp->engineers) }}</td>
-                                    <td class="productLine_ExpCenter" style="width:10%; height: 50px; white-space: normal;">
+                                    <td class="productLine_ExpCenter" style="width:10%">
                                         {{ implode(',', $exp->productLines) }}
                                     </td>
                                     <td class="ar_resellers">{{ $exp->ar_resellers }}</td>
-                                    <td class="ar_activity" style="width:10%; height: 50px; white-space: normal;">
+                                    <td class="ar_activity" style="width:10%">
                                         {{ $exp->ar_activity }}</td>
                                     <td class="status_ExpCenter">{{ optional($exp->status_ExpCenter)->status_name }}</td>  
                                 </tr>
