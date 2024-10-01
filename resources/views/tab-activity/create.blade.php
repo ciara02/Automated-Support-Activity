@@ -869,7 +869,7 @@
                                 <label for="validationServer12" class="form-label">Starting Date:</label>
                                 <div class="input-group">
                                     <input type="date" class="form-control email-input"
-                                        placeholder="Enter Starting Date" name="starting_date[]" >
+                                        placeholder="Enter Starting Date" name="starting_date[]" min="2023-01-01">
                                 </div>
                             </div>
                         </div>
