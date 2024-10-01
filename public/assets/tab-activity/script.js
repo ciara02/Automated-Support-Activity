@@ -783,16 +783,20 @@ $(document).ready(function () {
 ////////////////////////// Participants and Positions Cloning //////////////////////////////////
 
 $(document).ready(function () {
-  // Add new participant and position field
-  $(".card-body").on("click", ".add-field", function () {
-    var newFields = $(".cloned-fields:first").clone();
+// Add new participant and position field
+$(".card-body").on("click", ".add-field", function () {
+  // Clone the first set of fields
+  var newFields = $(".cloned-fields:first").clone();
 
-    // Show both "Add" and "Remove" buttons in the new clone
-    newFields.find('.add-field, .remove-field').show();
+  // Show both "Add" and "Remove" buttons in the new clone
+  newFields.find('.add-field, .remove-field').show();
 
-    // Append the clones to their respective containers
-    $(this).closest('.cloned-fields').after(newFields);
-  });
+  // Clear the values in the cloned input fields
+  newFields.find('input').val('');
+
+  // Append the cloned fields after the current set of fields
+  $(this).closest('.cloned-fields').after(newFields);
+});
 
   // Remove participant and position field with confirmation
   $(".card-body").on("click", ".remove-field", function (e) {
@@ -829,16 +833,20 @@ $(document).ready(function () {
 ////////////////////////// Action Plan / Recommendation Cloning//////////////////////////////////
 
 $(document).ready(function () {
-  // Add new participant and position field
-  $(".card-body").on("click", ".add-field1", function () {
-    var clonefields = $(".cloned-action-plan-recommendation:first").clone();
+// Add new participant and position field
+$(".card-body").on("click", ".add-field1", function () {
+  // Clone the first set of fields
+  var clonefields = $(".cloned-action-plan-recommendation:first").clone();
 
-    // Show both "Add" and "Remove" buttons in the new clone
-    clonefields.find('.add-field1, .remove-field1').show();
+  // Show both "Add" and "Remove" buttons in the new clone
+  clonefields.find('.add-field1, .remove-field1').show();
 
-    // Append the clones to their respective containers
-    $(this).closest('.cloned-action-plan-recommendation').after(clonefields);
-  });
+  // Clear the values in the cloned input fields
+  clonefields.find('input, textarea').val('');
+
+  // Append the cloned fields after the current set of fields
+  $(this).closest('.cloned-action-plan-recommendation').after(clonefields);
+});
 
   // Remove participant and position field with confirmation
   $(".card-body").on("click", ".remove-field1", function (e) {
