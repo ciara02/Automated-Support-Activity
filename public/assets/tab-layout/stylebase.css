@@ -340,7 +340,7 @@ table.basic-border tr td {
 }
 
 table.basic-border tr th {
-    border-top: 1px solid #ccc;
+    border-bottom: none !important;
 }
 
 table.basic-border {
