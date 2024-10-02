@@ -471,6 +471,16 @@ $('#implementAttachment').append(attachmentsWrapper);
         $("#report_text").show();
         $("#project_type").show();
     });
+
+    $('#implementation-modal, #exampleModal').on('hidden.bs.modal', function () {
+        // Your code to execute when the modal is dismissed
+        $("#edit_button").show();
+        $("#mandayrefCard").hide();
+        $("#proj_signOffBtn").show();
+        $("#report_text").show();
+        $("#project_type").show();
+    });
+    
     // Prevent form submission if "N/A" is selected
     $('#implement_maintain').submit(function (event) {
         var serviceCategory = $('#serviceCategory').val();
