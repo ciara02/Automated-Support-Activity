@@ -154,6 +154,9 @@ $(document).ready(function () {
         }       
         // Trigger change event to update Select2 dropdown (if applicable)
         proj_typesDropdown.trigger('change');
+
+        $("#project_type").text(proj_types);
+
          
 
         var proj_Manager = $(this).data('manager');
@@ -459,7 +462,7 @@ $('#implementAttachment').append(attachmentsWrapper);
         $("#mandayrefCard").show();
         $("#proj_signOffBtn").hide();
         // $("#report_text").hide();
-        // $("#project_type").hide();
+        $("#project_type").hide();
     });
     $('#backBtn').click(function () {
         $("#edit_button").show();
