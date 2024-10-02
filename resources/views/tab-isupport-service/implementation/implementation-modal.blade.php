@@ -17,7 +17,7 @@
                             </div>
 
                             <div class=" d-flex align-items-center gap-2">
-                                <label for="projectTypesDropdown" class="mb-4"><strong>Project Types: </strong><span
+                                <label for="projectTypesDropdown" class="mb-4"><strong>Project Type: </strong><span
                                         id="project_type"></span></label>
                             </div>
                         </div>

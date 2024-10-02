@@ -154,6 +154,9 @@ $(document).ready(function () {
         }       
         // Trigger change event to update Select2 dropdown (if applicable)
         proj_typesDropdown.trigger('change');
+
+        $("#project_type").text(proj_types);
+
          
 
         var proj_Manager = $(this).data('manager');
@@ -459,7 +462,7 @@ $('#implementAttachment').append(attachmentsWrapper);
         $("#mandayrefCard").show();
         $("#proj_signOffBtn").hide();
         // $("#report_text").hide();
-        // $("#project_type").hide();
+        $("#project_type").hide();
     });
     $('#backBtn').click(function () {
         $("#edit_button").show();
@@ -867,7 +870,14 @@ $(document).ready(function () {
                 success: function (response) {
                     console.log('Success', response);
 
-                    // Empty the container first
+                    if (response.length === 0) {
+                        console.log("No reference number found or no data returned.");
+                        $('#implementation-modal').modal('show');
+                      return; // Stop further execution if no valid reference number is found
+
+                    } else{
+                        console.log("Manday reference numbers:", response);
+                          // Empty the container first
                     $("#mandayRefContainer").empty();
                     
                     $("#mandayRefContainer").css({
@@ -875,6 +885,7 @@ $(document).ready(function () {
                         'overflow-y': 'auto',
                         'overflow-x': 'hidden' // Optional: hides horizontal scrolling
                     });
+                    }               
                     // Iterate over each item in the response array
                     response.forEach(function (item) {
                         
@@ -925,7 +936,6 @@ $(document).ready(function () {
                             </p>
                         </div>
                     `;
-                    $('#loadingOverlay').hide();
                     $('#implementation-modal').modal('show');
                         // Append input fields to the container
                         $("#mandayRefContainer").append(inputHTML);
@@ -1558,6 +1568,10 @@ $(document).ready(function () {
                 },
                 error: function (xhr, status, error) {
                     console.error(xhr.responseText);
+                },
+                complete: function () {
+                    // Always hide the loading overlay once the request completes (whether success or error)
+                    $('#loadingOverlay').hide();
                 }
             });
        
