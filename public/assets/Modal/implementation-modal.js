@@ -2044,17 +2044,7 @@ $(document).ready(function () {
             removeIndicator($(element).find('input[name="txtEmail[]"]')[0]);
         }
 
-        // If fields are not empty, check for valid email format
-        if (approversValid && !emailPattern.test(email)) {
-            Swal.fire({ 
-                text: 'Please enter a valid email ending with @msi-ecs.com.ph.', 
-                icon: 'warning' 
-            }).then(() => {
-                $(element).find('input[name="txtEmail[]"]').focus(); // Set focus back to the invalid email field
-            });
-            approversValid = false;  // Set approversValid to false
-            return false; // Exit the loop and prevent further processing
-        }
+        // Removed validation for @msi-ecs.com.ph email
 
         // If all validations pass, create an object for the current approver
         if (approversValid) {
