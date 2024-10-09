@@ -1656,18 +1656,8 @@ function validateFormData() {
     
                 // No validation restricting the number of digits
             }
-    
-            // Check if the field should only contain valid email addresses
-            if ((field.name === 'Reseller\'s Email Address' || field.name === 'End User\'s Email Address' || field.name === 'Send Copy To') && !/@/.test(value)) {
-                Swal.fire({ text: field.name + " should contain a valid email address.", icon: "warning" });
-                field.element.addClass('error');
-                field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' should contain a valid email address.</div>');
-                // Set the form validity flag to false
-                isFormValid = false;
-    
-                // Skip the remaining checks for this field
-                continue;
-            }
+            
+            // Remove validation for valid email address to allow "N/A" input
         }
     }
 

@@ -375,12 +375,7 @@ function validateFormData() {
             }
         }
 
-        // Check if the field should only contain valid email addresses
-        if (field.name === 'Email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-            Swal.fire({ text: field.name + " should contain a valid email address.", icon: "warning" });
-            field.element.addClass('error');
-            return false;
-        }
+        // Remove validation for valid email address to allow "N/A" input
     }
 
     return true;
