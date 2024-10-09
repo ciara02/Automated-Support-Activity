@@ -236,7 +236,7 @@
                     </div>
 
                     <div class="d-flex justify-content-center gap-2 mt-2 custom-position">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" id="CloseButton" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                         <button type="button" id = "EditButton" class="btn btn-primary">Edit</button>
                         <button type="button" id = "SaveChanges" class="btn btn-success">Save Changes</button>
                         <button type="button" id = "SendtoClient" class="btn btn-warning" disabled>Send to

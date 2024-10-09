@@ -16,10 +16,10 @@ $(document).ready(function () {
         if (editMode) {
             // Show save and cancel buttons
             $('#SaveChanges, #Cancel, #SendtoClient').show();
-            $('#EditButton').hide();
+            $('#EditButton, #CloseButton').hide();
         } else {
             $('#SaveChanges, #Cancel, #SendtoClient').hide();
-            $('#EditButton').show();
+            $('#EditButton, #CloseButton').show();
         }
     }
 
@@ -40,7 +40,7 @@ $(document).ready(function () {
             return false;
         }
 
-        toggleInputs(false); // Enable inputs
+        toggleInputs(true); // Enable inputs
         toggleButtons(true);
 
         toggleApproversInputs(false);
