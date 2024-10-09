@@ -1254,7 +1254,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   
   var resellersEmailInput = document.getElementById('resellersEmail');
   var sendCopyToInput = document.getElementById('send_copy_To');
-  var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  // var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   
   if (resellersEmailInput && resellersEmailInput.offsetParent !== null) {
       if (resellersEmailInput.value.trim() === '') {
@@ -1266,18 +1266,6 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
           // Add indicator
           addIndicator(resellersEmailInput);
           resellersEmailError.innerText = "Please specify the Reseller's email address";
-          // Scroll to the location of the indicator error
-          // scrollToElement(resellersEmailInput);
-          return;
-      } else if (!emailPattern.test(resellersEmailInput.value.trim())) {
-          Swal.fire({
-              text: 'Please enter a valid email address for ' + $('#resellers').val(),
-              icon: 'warning'
-          });
-  
-          // Add indicator
-          addIndicator(resellersEmailInput);
-          resellersEmailError.innerText = "Please enter a valid Reseller's email address";
           // Scroll to the location of the indicator error
           // scrollToElement(resellersEmailInput);
           return;

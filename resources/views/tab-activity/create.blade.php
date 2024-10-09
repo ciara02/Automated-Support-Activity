@@ -200,7 +200,7 @@
                         <div class="col-md-4 align-items-center gap-2">
                             <div class="col align-items-center gap-2">
                                 <label for="validationServer12" class="form-label">Resellers Email:</label>
-                                <input type="email" class="form-control" id="resellersEmail" value="" name="resellers_email_Input"  data-toggle="tooltip" data-placement="right" >
+                                <input type="text" class="form-control" id="resellersEmail" value="" name="resellers_email_Input"  data-toggle="tooltip" data-placement="right" >
                             </div>
                             <div id="resellersEmailError" class="text-danger"></div>
                         </div>
@@ -219,7 +219,7 @@
 
                         <div class="col-md-4 align-items-center gap-2 mt-2">
                             <label for="validationServer12" class="form-label">End User Email:</label>
-                            <input type="email" class="form-control" id="validationServer12" placeholder="" name="enduser_email_Input"
+                            <input type="text" class="form-control" id="validationServer12" placeholder="" name="enduser_email_Input"
                                 value="" >
                         </div>
 
