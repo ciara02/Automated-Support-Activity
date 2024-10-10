@@ -51,6 +51,10 @@
 /* BODY */
 
 /* TEXTS & TITLES */
+* {
+    font-size: 12px;
+}
+
 a {
     text-decoration: none !important;
 }
@@ -191,7 +195,7 @@ ul.submenu li:last-child a:hover i::before {
 /* MAIN */
 main {
     position: relative;
-    min-height: 100%;
+    min-height: 100vh;
     height: fit-content;
     margin-left: 256px;
     background-color: var(--back-color);

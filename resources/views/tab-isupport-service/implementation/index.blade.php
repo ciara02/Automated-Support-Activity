@@ -115,7 +115,7 @@
                                     data-euloc="{{ $project->eu_location }}"
                                     data-attachments="@foreach ($project->proj_attachments as $projAttachments){{ $projAttachments->attachment }}, @endforeach">
                                     <td class="proj_code">{{ $project->proj_code }}</td>
-                                    <td class="proj_name">{{ $project->proj_name }}</td>
+                                    <td class="proj_name truncate">{{ $project->proj_name }}</td>
                                     <td class="created_date">{{ $project->created_date }}</td>
                                     <td class="business_unit">{{ optional($project->businessUnit)->business_unit }}</td>
                                     <td class="prod_Line">{{ $project->product_line }}</td>

@@ -2,6 +2,7 @@ $(document).ready(function () {
     var table = $('#certificationTable').DataTable({
         responsive: true, // Enable responsive design
         autoWidth: true,
+        pageLength: 16,
         dom: 'Bfrtip',
         buttons: [
             // {

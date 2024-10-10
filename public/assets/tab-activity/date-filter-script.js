@@ -1,6 +1,7 @@
 $(document).ready(function () {
     $('#datatable1').DataTable({
         scrollX: true,
+        pageLength: 16,
         dom: 'frtip',
         order: [
             [0, 'ASC']
@@ -137,6 +138,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         order: [[0, 'ASC']],
                         dom: 'Bfrtip',
                         autoWidth: true,
+                        pageLength: 16,
                         createdRow: function(row, data, dataIndex) {
                             // Add the highlight-hover class to each row
                             $(row).addClass('highlight-hover');

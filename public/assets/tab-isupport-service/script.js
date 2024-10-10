@@ -55,6 +55,7 @@ $(document).ready(function () {
         scrollX: true,
         order: [[2, 'ASC']],
         scrollCollapse: true,
+        pageLength: 16,
         fixedColumns: true,
         createdRow: function(row, data, dataIndex) {
             // Add the highlight-hover class to each row
