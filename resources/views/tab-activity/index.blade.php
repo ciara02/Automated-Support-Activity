@@ -35,7 +35,7 @@
         @if (session()->has('success'))
             <div
                 style="background-color: rgb(119, 205, 119); color: rgb(0, 0, 0); padding: 15px; border-radius: 5px; position: relative;">
-                {{ session()->get('success') }}
+                {!! session()->get('success') !!}
                 <button
                     style="background: none; border: none; color: rgb(63, 56, 56); font-size: 20px; position: absolute; top: 10px; right: 10px; cursor: pointer;"
                     onclick="this.parentElement.style.display='none';">&times;</button>
