@@ -31,6 +31,7 @@
             width: 80%;
             background-color: #EEEEEE;
             margin: 0 10%;
+            padding-bottom: 1rem
         }
 
         .header {
@@ -156,11 +157,8 @@
         <div style="margin-top: 20px;">
             <a href="{{ route('disapprove', ['hash' => $randomHash]) }}" style="background-color: #ec0c00; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-right:1rem; text-decoration: none; display: inline-block;">Comment</a>
             <a href="{{ route('approve', ['hash' => $randomHash, 'type' => 'ACTIVITY', 'action' => 'APPROVE']) }}" style="background-color: #38a041; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-right:1rem; text-decoration: none; display: inline-block;">Approve</a>
-
         </div>
     </div>
 </center>
-
-
 </body>
 <html>
