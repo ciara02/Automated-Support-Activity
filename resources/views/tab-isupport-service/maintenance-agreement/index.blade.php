@@ -99,7 +99,7 @@
                             @foreach ($implementationProjects as $project)
                                 <tr data-createdby="{{$project->created_by}}" data-proj="{{$project->proj_code}}" data-id="@foreach($project->getTeamMember as $teamMemberID){{ $teamMemberID->project_id }}, @endforeach" data-type="{{optional($project->project_type)->name}}" data-manager="{{$project->PM}}" data-members="@foreach($project->getTeamMember as $teamMember){{ $teamMember->eng_name }}, @endforeach" data-value="{{optional($project->cashAdvance)->cash_advance .'|'. $project->rs_contact . '|' . $project->rs_email . '|' . $project->endUser . '|' . $project->eu_contact . '|' . $project->eu_email . '|' . $project->project_net . '|' . $project->manday_cost}}" data-euloc="{{$project->eu_location}}" data-attachments="@foreach($project->proj_attachments as $projAttachments){{ $projAttachments->attachment }}, @endforeach">
                                     <td class="proj_code">{{ $project->proj_code }}</td>
-                                    <td class="proj_name">{{ $project->proj_name }}</td>
+                                    <td class="proj_name truncate">{{ $project->proj_name }}</td>
                                     <td class="created_date">{{ $project->created_date }}</td>
                                     <td class="business_unit">{{ optional($project->businessUnit)->business_unit}}</td>
                                     <td class="prod_Line">{{ $project->product_line }}</td>

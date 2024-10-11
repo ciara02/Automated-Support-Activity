@@ -43,6 +43,7 @@ document.addEventListener("DOMContentLoaded", function() {
 $(document).ready(function () {
     var table = $('#meritdemeritTable').DataTable({
         dom: 'Bfrtip',
+        pageLength: 16,
         buttons: [{
             extend: 'print',
             text: '<i class="bi bi-printer"></i> Print',

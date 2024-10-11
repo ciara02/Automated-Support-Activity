@@ -99,6 +99,7 @@
 $(document).ready(function () {
     $('#expCenterTable').DataTable({
         dom: 'Bfrtip',
+        pageLength: 18,
         buttons: [
             {
                 extend: 'print',

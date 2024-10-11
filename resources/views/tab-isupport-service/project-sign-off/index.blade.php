@@ -92,8 +92,8 @@
                             @if (isset($projects))
                                 @foreach ($projects as $project)
                                 <tr data-toggle="modal" data-target="#porjectSignOffModal" data-project-id="{{ $project->id }}" data-created="{{ $project->created_by }}" data-deliverables="{{$project->deliverables}}" data-attachment="{{$project->attachment}}">
-                                        <td>{{ $project->date_created }}</td>
-                                        <td>{{ $project->proj_name }}</td>
+                                        <td>{{ \Carbon\Carbon::parse($project->date_created)->format('Y-m-d') }}</td>
+                                        <td class="truncate">{{ $project->proj_name }}</td>
                                         <td>{{ $project->business_unit }}</td>
                                         <td>{{ $project->product_line }}</td>
                                         <td>{{ $project->service_category }}</td>
