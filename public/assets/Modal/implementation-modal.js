@@ -842,11 +842,11 @@ $(document).ready(function () {
     });
 });
 function toggleInputsParticipant(disabled) {
-    $('#participantAndPositionContainer input, #participantAndPositionContainer textarea, #participantAndPositionContainer select').prop('disabled', disabled);
+    $('#participantAndPositionContainer input, #participantAndPositionContainer textarea, #participantAndPositionContainer select, , #participantAndPositionContainer button').prop('disabled', disabled);
 }
 
 function toggleInputsActionPlan(disabled) {
-    $('#ActionPlan_Recommendation input, #ActionPlan_Recommendation textarea, #ActionPlan_Recommendation select').prop('disabled', disabled);
+    $('#ActionPlan_Recommendation input, #ActionPlan_Recommendation textarea, #ActionPlan_Recommendation select, #ActionPlan_Recommendation button').prop('disabled', disabled);
 }
 $(document).ready(function () {
     // Event delegation for table row clicks
