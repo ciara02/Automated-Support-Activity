@@ -365,7 +365,7 @@ $(document).ready(function () {
 $(document).ready(function () {
     // Function to toggle the disabled attribute of input fields
     function toggleInputs(disabled) {
-        $('.modal-body input:not(#act_details_requester), .modal-body textarea, .modal-body select').prop('disabled', disabled);
+        $('.modal-body input:not(#act_details_requester), .modal-body textarea, .modal-body select,  #ActionPlan_Recommendation button, #participantAndPositionContainer button').prop('disabled', disabled);
     }
 
     // Function to toggle visibility of buttons

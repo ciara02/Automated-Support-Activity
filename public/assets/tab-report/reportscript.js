@@ -656,7 +656,7 @@ $(document).ready(function () {
   ///////////////////////////////////  Action Plan / Recommendation Modal  //////////////////////////////////////////////////////
   $(document).ready(function () {
     function toggleInputsActionPlan(disabled) {
-        $('#ActionPlan_Recommendation input, #ActionPlan_Recommendation textarea, #ActionPlan_Recommendation select').prop('disabled', disabled);
+        $('#ActionPlan_Recommendation input, #ActionPlan_Recommendation textarea, #ActionPlan_Recommendation select, #ActionPlan_Recommendation button').prop('disabled', disabled);
     }
     $.ajax({
         url: '/tab-activity/index/getContractDetails_actionplan',  // 
@@ -761,7 +761,7 @@ $(document).ready(function () {
 ///////////////////////////////////  Participant/Position Modal  //////////////////////////////////////////////////////
 $(document).ready(function () {
     function toggleInputsParticipant(disabled) {
-        $('#participantAndPositionContainer input, #participantAndPositionContainer textarea, #participantAndPositionContainer select').prop('disabled', disabled);
+        $('#participantAndPositionContainer input, #participantAndPositionContainer textarea, #participantAndPositionContainer select,  #participantAndPositionContainer button' ).prop('disabled', disabled);
     }
     $.ajax({
         url: '/tab-activity/index/getSummaryReport',
