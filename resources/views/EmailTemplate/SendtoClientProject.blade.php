@@ -131,7 +131,7 @@
 
     <!-- End Deliverables Card -->
 
-    <div style="text-align: center; margin-top: 20px;">
+    <div style="text-align: center; margin-top: 20px; padding-bottom: 2rem">
         <a href="{{ route('projectapprove', ['hash' => $randomHash, 'type' => 'PROJECT', 'action' => 'APPROVE']) }}"
             style="background-color: #2b6b2d; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px;">Approve</a>
         <a href="{{ route('projectdisapprovedpage', ['hash' => $randomHash]) }}"
