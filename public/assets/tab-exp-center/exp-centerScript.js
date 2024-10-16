@@ -189,8 +189,26 @@ $(document).ready(function () {
 });
 
 
+$('#exampleModal').on('show.bs.modal', function () {
+    $(this).find('input, select, textarea').each(function () {
+        var $element = $(this);
+        $element.data('original-value', $element.val());
+        if ($element.is(':checkbox, :radio')) {
+            $element.data('original-checked', $element.prop('checked'));
+        }
+    });
+});
+$('#cancelButton').click(function () {
 
-
+    $('#exampleModal').find('input, select, textarea').each(function () {
+        var $element = $(this);
+        if ($element.is(':checkbox, :radio')) {
+            $element.prop('checked', $element.data('original-checked'));
+        } else {
+            $element.val($element.data('original-value'));
+        }
+    });
+});
 
 $(document).ready(function () {
 
@@ -749,7 +767,7 @@ $(document).ready(function () {
                     // Append empty fields to the container
                     $("#participantAndPositionContainer").append(inputHTML);
                 }
-                toggleInputsParticipant(true);
+                // toggleInputsParticipant(true);
             },
             error: function (xhr, status, error) {
                 console.error('AJAX error:', status, error);

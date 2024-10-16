@@ -842,7 +842,7 @@ $(document).ready(function () {
     });
 });
 function toggleInputsParticipant(disabled) {
-    $('#participantAndPositionContainer input, #participantAndPositionContainer textarea, #participantAndPositionContainer select, , #participantAndPositionContainer button').prop('disabled', disabled);
+    $('#participantAndPositionContainer input, #participantAndPositionContainer textarea, #participantAndPositionContainer select,  #participantAndPositionContainer button').prop('disabled', disabled);
 }
 
 function toggleInputsActionPlan(disabled) {
