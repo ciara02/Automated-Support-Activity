@@ -189,8 +189,27 @@ $(document).ready(function () {
         var productCodes = data[1].split(', '); // Split multiple product codes by comma and space
 
         $('#cancelButton').click(function () {
-            $('#reference_no .reference_no').text(refNo);
-            $('#Ref_No').val(refNo);
+            Swal.fire({
+                title: "Are you sure you want to cancel?",
+                text: "Unsaved data will be removed.",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No'
+            }).then((result) => {
+                if (result.isConfirmed) { // Check if the confirm button was clicked
+                    $('#exampleModal').find('input, select, textarea').each(function () {
+                        var $element = $(this);
+                        if ($element.is(':checkbox, :radio')) {
+                            $element.prop('checked', $element.data('original-checked'));
+                        } else {
+                            $element.val($element.data('original-value'));
+                        }
+                    });
+                    $('#reference_no .reference_no').text(refNo);
+                    $('#Ref_No').val(refNo);
+                }
+            });
         });
         
         var programName = data[2].trim();

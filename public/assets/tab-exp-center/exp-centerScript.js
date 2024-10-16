@@ -199,13 +199,23 @@ $('#exampleModal').on('show.bs.modal', function () {
     });
 });
 $('#cancelButton').click(function () {
-
-    $('#exampleModal').find('input, select, textarea').each(function () {
-        var $element = $(this);
-        if ($element.is(':checkbox, :radio')) {
-            $element.prop('checked', $element.data('original-checked'));
-        } else {
-            $element.val($element.data('original-value'));
+    Swal.fire({
+        title: "Are you sure you want to cancel?",
+        text: "Unsaved data will be removed.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+    }).then((result) => {
+        if (result.isConfirmed) { // Check if the confirm button was clicked
+            $('#exampleModal').find('input, select, textarea').each(function () {
+                var $element = $(this);
+                if ($element.is(':checkbox, :radio')) {
+                    $element.prop('checked', $element.data('original-checked'));
+                } else {
+                    $element.val($element.data('original-value'));
+                }
+            });
         }
     });
 });
