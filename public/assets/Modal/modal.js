@@ -496,39 +496,42 @@ $(document).ready(function () {
 
     // Cancel button click event
     $('#cancelButton').click(function () {
-
-        $('#exampleModal').find('input, select, textarea').each(function () {
-            var $element = $(this);
-            if ($element.is(':checkbox, :radio')) {
-                $element.prop('checked', $element.data('original-checked'));
-            } else {
-                $element.val($element.data('original-value'));
+        Swal.fire({
+            title: "Are you sure you want to cancel?",
+            text: "Unsaved data will be removed.",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No'
+        }).then((result) => {
+            if (result.isConfirmed) { // Check if the confirm button was clicked
+                $('#exampleModal').find('input, select, textarea').each(function () {
+                    var $element = $(this);
+                    if ($element.is(':checkbox, :radio')) {
+                        $element.prop('checked', $element.data('original-checked'));
+                    } else {
+                        $element.val($element.data('original-value'));
+                    }
+                });
+    
+                toggleInputs(true); // Disable inputs
+                toggleButtons(false); // Show forward and clone buttons
+    
+                // Enable the report name and report status dropdown
+                $('#reportDropdown1').prop('disabled', true);
+                $('#statusDropdown1').prop('disabled', true);
+    
+                $('#projtype_button1').prop('disabled', true);
+                $('#myDropdown1').prop('disabled', true);
+    
+                $("#projtype_button1").val("");
+                $('#myDropdown1').empty();
+    
+                // Revert back to the original reference number
+                $('#reference_no .reference_no').text(originalReferenceNumber);
+                $('#Ref_No').val(originalReferenceNumber);
             }
         });
-        
-        toggleInputs(true); // Disable inputs
-        toggleButtons(false); // Show forward and clone buttons
-
-        // const statusValue = $('#statusDropdown1').val();
-        // if (statusValue === 'Completed') {
-        //     $('#completion_acceptance').show();
-        // } else {
-        //     $('#completion_acceptance').hide();
-        // }
-
-        //Enable the report name and report status dropdown
-        $('#reportDropdown1').prop('disabled', true);
-        $('#statusDropdown1').prop('disabled', true);
-
-        $('#projtype_button1').prop('disabled', true);
-        $('#myDropdown1').prop('disabled', true);
-
-        $("#projtype_button1").val("");
-        $('#myDropdown1').empty();
-
-        // Revert back to the original reference number
-        $('#reference_no .reference_no').text(originalReferenceNumber);
-        $('#Ref_No').val(originalReferenceNumber);
     });
 });
 

@@ -486,29 +486,7 @@ $(document).ready(function () {
     // Cancel button click event
     $('#cancelButton').click(function () {
 
-        toggleInputs(true); // Disable inputs
-        toggleButtons(false); // Show forward and clone buttons
-
-        // const statusValue = $('#statusDropdown1').val();
-        // if (statusValue === 'Completed') {
-        //     $('#completion_acceptance').show();
-        // } else {
-        //     $('#completion_acceptance').hide();
-        // }
-
-        //Enable the report name and report status dropdown
-        $('#reportDropdown1').prop('disabled', true);
-        $('#statusDropdown1').prop('disabled', true);
-
-        $('#projtype_button1').prop('disabled', true);
-        $('#myDropdown1').prop('disabled', true);
-
-        // $("#projtype_button1").val("");
-        // $('#myDropdown1').empty();
-
-        // Revert back to the original reference number
-        // $('#reference_no .reference_no').text(originalReferenceNumber);
-        // $('#Ref_No').val(originalReferenceNumber);
+        $('#exampleModal').modal('hide');
     });
 });
 
