@@ -363,7 +363,15 @@ $(document).ready(function () {
     });
 });
 
-
+$('#exampleModal').on('show.bs.modal', function () {
+    $(this).find('input, select, textarea').each(function () {
+        var $element = $(this);
+        $element.data('original-value', $element.val());
+        if ($element.is(':checkbox, :radio')) {
+            $element.data('original-checked', $element.prop('checked'));
+        }
+    });
+});
 ///////////////////////////// Disable Formfields in Display ///////////////////////////
 $(document).ready(function () {
     // Function to toggle the disabled attribute of input fields
@@ -489,6 +497,15 @@ $(document).ready(function () {
     // Cancel button click event
     $('#cancelButton').click(function () {
 
+        $('#exampleModal').find('input, select, textarea').each(function () {
+            var $element = $(this);
+            if ($element.is(':checkbox, :radio')) {
+                $element.prop('checked', $element.data('original-checked'));
+            } else {
+                $element.val($element.data('original-value'));
+            }
+        });
+        
         toggleInputs(true); // Disable inputs
         toggleButtons(false); // Show forward and clone buttons
 
@@ -873,7 +890,11 @@ $(document).ready(function () {
     });
 });
 
-
+$('#exampleModal').on('shown.bs.modal', function () {
+    // Reset the file inputs
+    $('#upload_file').val('');
+    $('#modal_digiknowFlyersattachment').val('');
+});
 
 $(document).ready(function () {
 

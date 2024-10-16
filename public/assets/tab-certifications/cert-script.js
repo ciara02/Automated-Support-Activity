@@ -188,6 +188,11 @@ $(document).ready(function () {
         var refNo = data[0];
         var productCodes = data[1].split(', '); // Split multiple product codes by comma and space
 
+        $('#cancelButton').click(function () {
+            $('#reference_no .reference_no').text(refNo);
+            $('#Ref_No').val(refNo);
+        });
+        
         var programName = data[2].trim();
         var programDropdown = $('#program');
         // Remove existing options (if any)
