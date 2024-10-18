@@ -341,7 +341,8 @@ class tbl_activityReport extends Model
             $query->whereBetween('ar_activityDate', [$startDate, $endDate]);
         }
         if (!empty($engineerName)) {
-            $query->where('engr_name', $engineerName);
+            // If multiple engineer names are provided, use whereIn
+            $query->whereIn('engr_name', (array) $engineerName);
         }
 
         return $query->get();

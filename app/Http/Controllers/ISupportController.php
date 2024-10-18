@@ -94,7 +94,7 @@ class ISupportController extends Controller
     {
         $dateFrom = $request->input('dateFrom');
         $dateTo = $request->input('dateTo');
-        $engineers = $request->input('engineers');
+        $engineers = $request->input('engineer');
 
         // Create an instance of tbl_projectSignOff model
         $projectSignOff = new tbl_projectSignOff();

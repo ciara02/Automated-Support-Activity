@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // Retrieve the values of startDate, endDate, and engineername
         var startDate = document.getElementById('startDate').value;
         var endDate = document.getElementById('endDate').value;
-        var engineerName = document.getElementById('engineername').value;
+        var engineerName = Array.from(document.getElementById('engineername').selectedOptions).map(option => option.value);
 
 
         if (startDate === '' && endDate === '' && engineerName === '') {
@@ -72,7 +72,10 @@ document.addEventListener('DOMContentLoaded', function () {
         function restoreInputValues() {
             document.getElementById('startDate').value = startDate;
             document.getElementById('endDate').value = endDate;
-            document.getElementById('engineername').value = engineerName;
+            var engineerSelect = document.getElementById('engineername');
+            Array.from(engineerSelect.options).forEach(option => {
+                option.selected = engineerName.includes(option.value);
+            });
         }
 
         // Parse the startDate and endDate to JavaScript Date objects

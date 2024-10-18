@@ -52,7 +52,7 @@ class tbl_projectSignOff extends Model
             $query->whereIn('tbl_projectSignoff.project_id', function ($subquery) use ($engineers) {
                 $subquery->select('project_id')
                         ->from('tbl_projectMember')
-                        ->whereIn('eng_name', $engineers);
+                        ->whereIn('eng_name', (array) $engineers);
             });
         })
         ->get();

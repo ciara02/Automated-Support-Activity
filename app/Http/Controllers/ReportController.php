@@ -143,7 +143,7 @@ class ReportController extends Controller
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
             if (!empty($engineers)) {
-                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', $engineers);
+                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', (array) $engineers);
             }
         } 
         elseif ($projectCategory == 'DigiKnow Per Engineer') {
@@ -232,7 +232,7 @@ class ReportController extends Controller
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
             if (!empty($engineers)) {
-                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', $engineers);
+                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', (array) $engineers);
             }
         }  elseif ($projectCategory == 'DigiKnow Per Product Line') {
 
@@ -321,7 +321,7 @@ class ReportController extends Controller
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
             if (!empty($engineers)) {
-                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', $engineers);
+                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', (array) $engineers);
             }
         }elseif ($projectCategory == 'Ongoing Projects') {
             $DigiknowEngr = tbl_project_list::select(
@@ -435,7 +435,7 @@ class ReportController extends Controller
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
             if (!empty($engineers)) {
-                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', $engineers);
+                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', (array) $engineers);
             }
         } elseif ($projectCategory == 'Solution Center') {
             $DigiknowEngr = tbl_activityReport::leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
@@ -532,7 +532,7 @@ class ReportController extends Controller
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
             if (!empty($engineers)) {
-                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', $engineers);
+                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', (array) $engineers);
             }
 
             $DigiknowEngr = $DigiknowEngr->values()->toArray();
@@ -629,7 +629,7 @@ class ReportController extends Controller
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
             if (!empty($engineers)) {
-                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', $engineers);
+                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', (array) $engineers);
             }
         } elseif ($projectCategory == 'sTraCert') {
             $DigiknowEngr = tbl_activityReport::leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
@@ -712,7 +712,7 @@ class ReportController extends Controller
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
             if (!empty($engineers)) {
-                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', $engineers);
+                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', (array) $engineers);
             }
         } elseif ($projectCategory == 'Compiled Reports') {
             $DigiknowEngr = tbl_activityReport::leftjoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
@@ -808,7 +808,7 @@ class ReportController extends Controller
                 $DigiknowEngr = $DigiknowEngr->whereBetween('ar_activityDate', [$startDate, $endDate]);
             }
             if (!empty($engineers)) {
-                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', $engineers);
+                $DigiknowEngr = $DigiknowEngr->whereIn('engr_name', (array) $engineers);
             }
         } elseif ($projectCategory == 'Maintain Projects') {
             $DigiknowEngr = tbl_project_list::leftjoin('tbl_business_unit as BU', 'tbl_project_list.business_unit_id', '=', 'BU.id')

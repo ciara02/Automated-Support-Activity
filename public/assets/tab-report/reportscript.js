@@ -1058,7 +1058,7 @@ $(document).ready(function () {
         var startDate = $('#startDate').val();
         var endDate = $('#endDate').val();
         var projectCategory = $('.projcategory').val();
-        var engineername = $('#engineername').val();
+        var engineername = Array.from(document.getElementById('engineername').selectedOptions).map(option => option.value);
 
         if (startDate === '' || endDate === '' || projectCategory === '') {
             Swal.fire({ text: "Please provide Start Date, End Date, and Project Category", icon: "warning"});
@@ -1071,7 +1071,10 @@ $(document).ready(function () {
             document.getElementById('endDate').value = endDate;
             document.getElementById('projectcategorydropdown').value = projectCategory;
             if (projectCategory !== 'Maintain Projects' && projectCategory !== 'Ongoing Projects') {
-                document.getElementById('engineername').value = engineername;
+                var engineerSelect = document.getElementById('engineername');
+                 Array.from(engineerSelect.options).forEach(option => {
+                option.selected = engineername.includes(option.value);
+            });
             }
         }
 

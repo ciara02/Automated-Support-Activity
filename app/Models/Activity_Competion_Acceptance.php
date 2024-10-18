@@ -21,7 +21,11 @@ class Activity_Competion_Acceptance extends Model
         }
 
         if (!empty($engineerName)) {
-            $query->where('tbl_engineers.engr_name', 'like', '%' . $engineerName . '%');
+            if (is_array($engineerName)) {
+                $query->whereIn('tbl_engineers.engr_name', $engineerName);
+            } else {
+                $query->where('tbl_engineers.engr_name', 'like', '%' . $engineerName . '%');
+            }
         }
 
         return $query->get();

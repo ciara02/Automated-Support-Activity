@@ -128,7 +128,8 @@ document.addEventListener('DOMContentLoaded', function() {
         // Retrieve the values of startDate, endDate, and engineername
         var startDate = document.getElementById('dateFrom').value;
         var endDate = document.getElementById('dateTo').value;
-        var engineerName = document.getElementById('engineername').value;
+        var engineerName = Array.from(document.getElementById('engineername').selectedOptions).map(option => option.value);
+
 
         if (startDate === '' && endDate === '' && engineerName === '') {
             Swal.fire({ text: "Please provide Start Date, End Date, or Engineer Name", icon: "warning"});
@@ -144,7 +145,10 @@ document.addEventListener('DOMContentLoaded', function() {
         function restoreInputValues() {
         document.getElementById('dateFrom').value = startDate;
         document.getElementById('dateTo').value = endDate;
-        document.getElementById('engineername').value = engineerName;
+        var engineerSelect = document.getElementById('engineername');
+        Array.from(engineerSelect.options).forEach(option => {
+            option.selected = engineerName.includes(option.value);
+        });
         }
             // Proceed with AJAX request if the difference is within 1 year
             // Show loading animation
