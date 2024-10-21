@@ -299,11 +299,18 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row mt-3 mt-4" style="margin-left:5%;">
-                        <div class="col-md-4 text-center">
+                    <div class="row mt-3" style="margin-left:5%;">
+                        <div class="col-md-4">
                             <label for="implementationSupportingDocument" class="form-label"><strong>Supporting
                                     documents: </strong></label>
                             <div id="implementAttachment"></div>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-left:5%;" id="signOffdocupload">
+                        <div class="col-md-4">
+                            <label for="signOffSupportingDocument" class="form-label"><strong>Sign-off document 
+                                attachment:</strong></label>
+                            <div id="signOffSupportingDocument"></div>
                         </div>
                     </div>
             

@@ -87,10 +87,12 @@ $(document).ready(function () {
             $("#mandayrefCard").hide();
             hideSaveBackbutton();
             $("#backBtn").show();
+            $("#signOffdocupload").show();
         }else {
             showbutton();
             $("#proj_signOffBtn").hide();
             $("#mandayrefCard").hide();
+            $("#signOffdocupload").hide();
             hideSaveBackbutton();
         }
         var projectPeriodFrom = $(this).find('.proj_startDate').text().trim();
@@ -372,7 +374,7 @@ var attachmentArray = attachmentImplement.split(',').map(function (item) {
 
 // Create a container div for all attachments
 var attachmentsWrapper = $('<div class="attachments-wrapper"></div>');
-attachmentsWrapper.css({ display: 'flex', justifyContent: "center" }); // Display all attachments in a single row
+attachmentsWrapper.css({ display: 'flex' }); // Display all attachments in a single row
 
 // Iterate over each attachment in the array
 attachmentArray.forEach(function (attachment) {
