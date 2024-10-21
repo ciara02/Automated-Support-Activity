@@ -355,17 +355,17 @@
             <div class="modal-body">
                 <div class="container text-center">
                     <div class="row">
-                        {{-- <div class="col-6">
+                        <div class="col-6">
                             <div class="project-completion-option" id="uploadSignoffBtn">
                                 <img class="mb-2" src="{{ asset('assets/img/upload.svg') }}" height="50" />
-                                <div>Upload Project Signoff Document</div>
-                                <button type="button" class="btn btn-primary" id="upload_button">Enter</button>
+                                <div class="mb-2">Upload Project Signoff Document</div>
+                                <button type="button" class="btn btn-primary" id="upload_button">Upload</button>
                             </div>
-                        </div> --}}
-                        <div class="col-12">
+                        </div>
+                        <div class="col-6">
                             <div class="project-completion-option" id="createSignoffBtn"></div>
                             <img class="mb-2" src="{{ asset('assets/img/create.svg') }}" height="50" />
-                            <div>Create Project Signoff Document</div>
+                            <div class="mb-2">Create Project Signoff Document</div>
 
                             <button type="button" id="create_button" class="btn btn-warning" data-bs-toggle="modal"
                                 data-bs-target="#signoffForm">Create</button>
