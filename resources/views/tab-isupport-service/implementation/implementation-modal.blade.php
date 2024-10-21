@@ -366,7 +366,8 @@
                             <div class="project-completion-option" id="uploadSignoffBtn">
                                 <img class="mb-2" src="{{ asset('assets/img/upload.svg') }}" height="50" />
                                 <div class="mb-2">Upload Project Signoff Document</div>
-                                <button type="button" class="btn btn-primary" id="upload_button">Upload</button>
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" id="upload_button"  
+                                data-bs-target="#uploadSignOffFile">Upload</button>
                             </div>
                         </div>
                         <div class="col-6">
@@ -484,6 +485,30 @@
                 </div>
             </div>
 
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" tabindex="-1" id="uploadSignOffFile">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Upload Project Signoff Document</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="uploadForm">
+                    <div class="mb-3">
+                        <label for="signoffFile" class="form-label">Select file to upload:</label>
+                        <input type="file" class="form-control" id="signoffFile" name="signoffFile" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="uploadSignOffDocButton">Upload</button>
+            </div>
         </div>
     </div>
 </div>
