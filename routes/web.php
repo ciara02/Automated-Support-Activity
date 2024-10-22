@@ -161,6 +161,9 @@ Route::post('/tab-isupport-service/implementation/saveEditProject', [ISupportCon
 // Save Attachment/s
 Route::post('/EmailTemplate/Act-Report-Email-Forward/SignoffAttachment', [EmailSendingController::class, 'SignoffAttachment']);
 
+// Save Attachment/s for Project Sign Off Files
+Route::post('/tab-isupport-service/signOfftAttachment', [ISupportController::class, 'signOfftAttachment']);
+
 // Save Attachment/s for Isupport Files
 Route::post('/EmailTemplate/Act-Report-Email-Forward/IsupportAttachment', [ISupportController::class, 'IsupportAttachment']);
 

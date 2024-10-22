@@ -976,6 +976,69 @@ $(document).ready(function () {
             $("#spinner").hide();
         }
     });
+
+    $("#uploadSignOffDocButton").off("click").on("click", function () {
+        var projectListId = selectedData[23];
+        $('#projectsignoff_id').val(projectListId);
+    
+        // Get selected files
+        var fileInput = $('#signoffFile')[0].files;
+        var project_id = $('#projectsignoff_id').val();
+    
+        console.log("Attachment: ", project_id);
+    
+        // Show the spinner beside the upload button
+        $("#spinner").css("display", "inline-block");
+    
+        if (fileInput.length > 0) {
+            var form_data = new FormData();
+            for (var i = 0; i < fileInput.length; i++) {
+                form_data.append('files[]', fileInput[i]);
+            }
+            form_data.append('project_id', project_id);
+    
+            // Log FormData entries
+            form_data.forEach(function (value, key) {
+                console.log(key, value);
+            });
+    
+            $.ajax({
+                url: '/tab-isupport-service/signOfftAttachment',
+                dataType: 'json',
+                cache: false,
+                contentType: false,
+                processData: false,
+                data: form_data,
+                type: 'post',
+                success: function (output) {
+                    console.log('Response from server:', output);
+                    Swal.fire({ text: "Project is completed successfully!", icon: "success" });
+    
+                    // Hide the spinner
+                    $("#spinner").hide();
+                    $("#signoffFile").val('');
+    
+                    // Hide the modal using Bootstrap's modal API
+                    $('#uploadSignOffFile').modal('hide').on('hidden.bs.modal', function () {
+                        $('.modal-backdrop').remove(); // Remove the backdrop
+                    });
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error:', error);
+                    Swal.fire({ text: "Error saving files.", icon: "error" });
+    
+                    // Hide the spinner
+                    $("#spinner").hide();
+                }
+            });
+        } else {
+            Swal.fire({ text: "Please select at least one file to upload", icon: "warning" });
+    
+            // Hide the spinner
+            $("#spinner").hide();
+        }
+    });
+    
 });
 
 

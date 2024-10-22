@@ -7,6 +7,7 @@ use App\Models\tbl_attachments;
 use App\Models\tbl_business_unit;
 use App\Models\tbl_cashAdvance;
 use App\Models\tbl_productLine;
+use App\Models\tbl_project_signoff_attachment;
 use App\Models\tbl_project_type_list;
 use App\Models\tbl_time_list;
 use App\Models\tbl_report_list;
@@ -712,6 +713,37 @@ class ISupportController extends Controller
                 // Save the file path to the database
                 $imageModel = new tbl_proj_attachment();
                 $imageModel->proj_id = $project_id;
+                $imageModel->attachment = $filename;
+                $imageModel->save();
+            }
+    
+            // Return success message
+            return response()->json(['message' => 'Files saved successfully'], 200);
+        } else {
+            Log::error("Error in Saving Files");
+            return response()->json(['error' => 'Error while uploading files'], 400);
+        }
+    }
+
+    public function signOfftAttachment(Request $request)
+    {
+        $files = $request->file('files');
+        $project_id = $request->input('project_id');
+    
+        if ($files && count($files) > 0) {
+            foreach ($files as $file) {
+                // Generate a unique filename
+                $filename = uniqid() . '_' . $file->getClientOriginalName();
+    
+                // Specify the destination path
+                $destinationPath = public_path('uploads/Sign-off-Attachments');
+    
+                // Move the uploaded file to the destination path
+                $file->move($destinationPath, $filename);
+    
+                // Save the file path to the database
+                $imageModel = new tbl_project_signoff_attachment();
+                $imageModel->project_id = $project_id;
                 $imageModel->attachment = $filename;
                 $imageModel->save();
             }
