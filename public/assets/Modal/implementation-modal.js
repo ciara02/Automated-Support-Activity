@@ -329,12 +329,18 @@ $(document).ready(function () {
                 $("#projectAmountNet").val(formatNumberWithCommas(projectNet));
             }
         
-            if (projectCost === '0' || projectCost === '') {
+            if (projectCost === 0 || projectCost === '') {
                 $("#perMondayCost").val('0');
             } else {
                 $("#perMondayCost").val(formatNumberWithCommas(projectCost));
             }
         }
+        
+        function formatNumberWithCommas(number) {
+            // Convert the number to a string and format it with commas as thousand separators
+            return parseFloat(number).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        
         
         // Convert values to their original format when the edit button is clicked
         function handleEditButtonClick() {
