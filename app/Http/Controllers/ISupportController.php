@@ -697,37 +697,25 @@ class ISupportController extends Controller
     {
         $files = $request->file('files');
         $project_id = $request->input('project_id');
-
-        // Retrieve existing attachments from the database
-        $existingAttachments = tbl_proj_attachment::where('proj_id', $project_id)->get();
-
-        // Delete existing files from the directory and remove the database records
-        foreach ($existingAttachments as $attachment) {
-            $filePath = public_path('uploads/Isupport-Attachments/' . $attachment->attachment);
-            if (File::exists($filePath)) {
-                File::delete($filePath);  // Delete the file from the directory
-            }
-            $attachment->delete();  // Delete the record from the database
-        }
-
+    
         if ($files && count($files) > 0) {
             foreach ($files as $file) {
                 // Generate a unique filename
                 $filename = uniqid() . '_' . $file->getClientOriginalName();
-
+    
                 // Specify the destination path
                 $destinationPath = public_path('uploads/Isupport-Attachments');
-
+    
                 // Move the uploaded file to the destination path
                 $file->move($destinationPath, $filename);
-
+    
                 // Save the file path to the database
                 $imageModel = new tbl_proj_attachment();
                 $imageModel->proj_id = $project_id;
                 $imageModel->attachment = $filename;
                 $imageModel->save();
             }
-
+    
             // Return success message
             return response()->json(['message' => 'Files saved successfully'], 200);
         } else {
@@ -735,4 +723,5 @@ class ISupportController extends Controller
             return response()->json(['error' => 'Error while uploading files'], 400);
         }
     }
+    
 }
