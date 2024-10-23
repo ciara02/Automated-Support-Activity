@@ -411,7 +411,7 @@ attachmentArray.forEach(function (attachment) {
         imageElement.attr('src', imagePaths[fileType]); // Set the image source based on file type
 
         // Set the width and height of the image
-        imageElement.css({ width: '75px', height: '75px', transition: "transform 0.2s ease-in-out" }); // Adjust the width and height as needed
+        imageElement.css({ width: '55px', height: '55px', transition: "transform 0.2s ease-in-out" }); // Adjust the width and height as needed
         imageElement.hover(
             function () {
                 $(this).css("transform", "scale(1.2)"); // Increase size on hover
@@ -437,9 +437,10 @@ attachmentArray.forEach(function (attachment) {
     attachmentSpan.css('word-break', 'break-all');
     attachmentSpan.css('max-width', '100px'); // Adjust the width as needed
     attachmentSpan.css('font-weight', 'bold');
+    attachmentSpan.css('font-size', '10px');
     // Shorten attachment name if necessary
-    if (attachmentName.length > 15) {
-        attachmentSpan.text(attachmentName.substring(0, 15) + "...");
+    if (attachmentName.length > 30) {
+        attachmentSpan.text(attachmentName.substring(0, 30) + "...");
     }
 
     // Set display property to inline-block to allow for width adjustments
@@ -454,7 +455,100 @@ attachmentArray.forEach(function (attachment) {
 // Append the attachments wrapper to #implementAttachment
 $('#implementAttachment').append(attachmentsWrapper);
 
+////////////////////Proj Sign Off Attachments////////////////////////////////////////////////////////
 
+$("#signOffSupportingDocument").empty();
+
+var attachmentSignOff = $(this).data('signoffattachments');
+var attachmentSignoffArray = attachmentSignOff.split(',').map(function (item) {
+    return item.trim(); // Remove any leading or trailing whitespace from each item
+});
+
+// Create a container div for all attachments
+var attachmentsSignOffWrapper = $('<div class="attachments-wrapper"></div>');
+attachmentsSignOffWrapper.css({ display: 'flex' }); // Display all attachments in a single row
+
+// Iterate over each attachment in the array
+attachmentSignoffArray.forEach(function (signoffattachment) {
+    var attachmentPartsSignoff = signoffattachment.split('.');
+    var attachmentSignOffName = attachmentPartsSignoff.slice(0, -1).join('.'); // Join all parts except the last one
+    var signOfffileType = attachmentPartsSignoff.slice(-1)[0];
+
+    // Map file types to their corresponding image paths
+    var imagePaths = {
+        'pdf': '/assets/img/pdf.png',
+        'png': '/assets/img/png.png',
+        'jpg': '/assets/img/jpg.png',
+        'jpeg': '/assets/img/jpeg.png',
+        'xlsx': '/assets/img/excel.png',
+        'xls': '/assets/img/excel.png',
+        'doc': '/assets/img/doc.png',
+        'docx': '/assets/img/doc.png',
+        'txt': '/assets/img/txt.png'
+        // Add more file types and image paths as needed
+    };
+
+    // Create a container div for the attachment
+    var attachmentContainerSignOff = $('<div class="attachment-container"></div>');
+    attachmentContainerSignOff.css({ textAlign: "center", marginBottom: "10px", fontSize: "12px", marginRight: "20px" }); // Apply CSS styles to the container
+
+    // Create a download link
+    var downloadLink = $('<a></a>');
+
+    if (signOfffileType in imagePaths) {
+        // Create an image element
+        var imageElement = $('<img>');
+
+        // Set the source (URL) of the image based on the file type
+        imageElement.attr('src', imagePaths[signOfffileType]); // Set the image source based on file type
+
+        // Set the width and height of the image
+        imageElement.css({ width: '55px', height: '55px', transition: "transform 0.2s ease-in-out" }); // Adjust the width and height as needed
+        imageElement.hover(
+            function () {
+                $(this).css("transform", "scale(1.2)"); // Increase size on hover
+            },
+            function () {
+                $(this).css("transform", "scale(1)"); // Reset size when not hovered
+            }
+        );
+        // Append the image element to the download link
+        downloadLink.append(imageElement);
+    }
+
+    // Set download link attributes
+    var filePath = '/uploads/Isupport-Attachments/' + signoffattachment; // Update this to match your file path
+    downloadLink.attr({ href: filePath, download: attachmentSignOffName });
+    downloadLink.css({ display: 'block', textAlign: 'center', marginBottom: '10px' }); // Apply CSS styles to the download link
+
+    // Append the download link to the container div
+    attachmentContainerSignOff.append(downloadLink);
+
+    // Create a span element for the attachment name
+    var attachmentSpan = $('<span></span>').text(attachmentSignOffName);
+    attachmentSpan.css('word-break', 'break-all');
+    attachmentSpan.css('max-width', '100px'); // Adjust the width as needed
+    attachmentSpan.css('font-weight', 'bold');
+    attachmentSpan.css('font-size', '10px');
+    // Shorten attachment name if necessary
+    if (attachmentSignOffName.length > 30) {
+        attachmentSpan.text(attachmentSignOffName.substring(0, 30) + "...");
+    }
+
+    // Set display property to inline-block to allow for width adjustments
+    attachmentSpan.css('display', 'inline-block');
+    // Append the attachment span to the container div
+    attachmentContainerSignOff.append(attachmentSpan);
+
+    // Append the container div to the attachments wrapper
+    attachmentsSignOffWrapper.append(attachmentContainerSignOff);
+});
+
+// Append the attachments wrapper to #implementAttachment
+$('#signOffSupportingDocument').append(attachmentsSignOffWrapper);
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
     });
     $('#edit_button').click(function () {
         enableform();
