@@ -755,5 +755,28 @@ class ISupportController extends Controller
             return response()->json(['error' => 'Error while uploading files'], 400);
         }
     }
+
+    public function updateProjectStatus(Request $request)
+    {
+        // Validate the request
+        $request->validate([
+            'project_id' => 'required|exists:tbl_project_list,id', // Make sure the table name matches your database
+            'status' => 'required|string'
+        ]);
+    
+        // Find the project by ID
+        $project = tbl_project_list::find($request->input('project_id'));
+    
+        if (!$project) {
+            return response()->json(['message' => 'Project not found'], 404);
+        }
+    
+        // Update the project status
+        $project->status = $request->input('status');
+        $project->save();
+    
+        return response()->json(['message' => 'Project status updated successfully']);
+    }
+    
     
 }

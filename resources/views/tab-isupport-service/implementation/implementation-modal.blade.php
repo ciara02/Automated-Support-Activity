@@ -508,6 +508,7 @@
             <div class="modal-footer justify-content-center">
                 <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
                 <button type="button" class="btn btn-primary" id="uploadSignOffDocButton">Upload</button>
+                <span id="spinner2" class="spinner-border spinner-border-sm text-dark ms-2" style="display:none;"></span>
             </div>
         </div>
     </div>
