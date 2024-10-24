@@ -754,6 +754,9 @@ $("#saveBtn").off("click").on("click", function () {
     $("#loading-overlay").show();
 
     var projectListId = selectedData[23];
+    var projectListStatus = selectedData[15];
+
+    
 
     $('#projectsignoff_id').val(projectListId);
 
@@ -872,7 +875,8 @@ $("#saveBtn").off("click").on("click", function () {
         endUser: endUser,
         endUserContactNumber: endUserContactNumber,
         endUserLocation: endUserLocation,
-        endUserPhoneEmail: endUserPhoneEmail
+        endUserPhoneEmail: endUserPhoneEmail,
+        projectListStatus: projectListStatus
     };
     
 

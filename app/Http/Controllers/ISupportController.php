@@ -631,6 +631,7 @@ class ISupportController extends Controller
             $ProjectSave->creator_email = $StoreData['email'] ?? null;
             $ProjectSave->pm_email = $StoreData['pm_email'] ?? null;
             $ProjectSave->created_date = $StoreData['created_date'] ?? null;
+            $ProjectSave->status = $StoreData['projectListStatus'];
 
             $ProjectSave->save();
 
