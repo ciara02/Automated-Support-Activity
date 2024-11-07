@@ -92,7 +92,6 @@ class PointSystemController extends Controller
 
                 $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $tbl_pointSystem->id);
 
-                // Mail::to(['ciara_dymosco@msi-ecs.com.ph', 'mak-mak_canta@msi-ecs.com.ph', 'keem_eslera@msi-ecs.com.ph'])->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl)); //testing
                 Mail::to([
                 'gary_delcastillo@msi-ecs.com.ph',
                 'sonnie_calimutan@msi-ecs.com.ph',
@@ -125,9 +124,6 @@ class PointSystemController extends Controller
         try {
             $user = Auth::user();
             $allowedEmails = [
-                'ciara_dymosco@msi-ecs.com.ph',
-                'keem_eslera@msi-ecs.com.ph',
-                'mak-mak_canta@msi-ecs.com.ph',
                 'gary_delcastillo@msi-ecs.com.ph',
                 'sonnie_calimutan@msi-ecs.com.ph',
                 'jennie_dionisio@msi-ecs.com.ph',
@@ -154,9 +150,6 @@ class PointSystemController extends Controller
         try {
             $user = Auth::user();
             $allowedEmails = [
-                'ciara_dymosco@msi-ecs.com.ph',
-                'keem_eslera@msi-ecs.com.ph',
-                'mak-mak_canta@msi-ecs.com.ph',
                 'gary_delcastillo@msi-ecs.com.ph',
                 'sonnie_calimutan@msi-ecs.com.ph',
                 'jennie_dionisio@msi-ecs.com.ph',
@@ -198,9 +191,6 @@ class PointSystemController extends Controller
             $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
 
             Mail::to([
-                'ciara_dymosco@msi-ecs.com.ph',
-                'mak-mak_canta@msi-ecs.com.ph',
-                'keem_eslera@msi-ecs.com.ph',
                 'gary_delcastillo@msi-ecs.com.ph',
                 'sonnie_calimutan@msi-ecs.com.ph',
                 'jennie_dionisio@msi-ecs.com.ph',
@@ -233,9 +223,6 @@ class PointSystemController extends Controller
             $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
 
             Mail::to([
-                'ciara_dymosco@msi-ecs.com.ph',
-                'mak-mak_canta@msi-ecs.com.ph',
-                'keem_eslera@msi-ecs.com.ph',
                 'gary_delcastillo@msi-ecs.com.ph',
                 'sonnie_calimutan@msi-ecs.com.ph',
                 'jennie_dionisio@msi-ecs.com.ph',
@@ -288,9 +275,6 @@ class PointSystemController extends Controller
                 $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
 
                 Mail::to([
-                    'ciara_dymosco@msi-ecs.com.ph',
-                    'mak-mak_canta@msi-ecs.com.ph',
-                    'keem_eslera@msi-ecs.com.ph',
                     'gary_delcastillo@msi-ecs.com.ph',
                     'sonnie_calimutan@msi-ecs.com.ph',
                     'jennie_dionisio@msi-ecs.com.ph',
@@ -350,9 +334,6 @@ class PointSystemController extends Controller
             $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
 
             Mail::to([
-                'ciara_dymosco@msi-ecs.com.ph',
-                'mak-mak_canta@msi-ecs.com.ph',
-                'keem_eslera@msi-ecs.com.ph',
                 'gary_delcastillo@msi-ecs.com.ph',
                 'sonnie_calimutan@msi-ecs.com.ph',
                 'jennie_dionisio@msi-ecs.com.ph',
