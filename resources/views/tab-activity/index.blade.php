@@ -97,7 +97,7 @@
                 <a class="main-btn" href="{{ route('tab-activity.create') }}" role="button"><i class="bi bi-plus-lg"></i> New Activity</a>
             </div>
 
-            <table id="datatable1" class="basic-border" style="width:150%; overflow-x: auto;">
+            <table id="datatable1" class="basic-border" style="width:100%; overflow-x: auto;">
                 <thead>
                     <tr>
                         <th>Date</th>

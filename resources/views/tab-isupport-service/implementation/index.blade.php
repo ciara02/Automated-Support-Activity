@@ -74,7 +74,7 @@
         
                 </div>
         
-                <table id="implementation-datatable" class="basic-border" style="width: 350%;">
+                <table id="implementation-datatable" class="basic-border" style="width: 250%;">
                     <thead>
                         <tr>
                             <th>Project Code</th>

@@ -56,7 +56,7 @@
 
     <div class="datatable_custom_style">
         <div class="datatable_custom_borderbox">
-            <table id="certificationTable" class="basic-border custom-table" style="width: 250%;">
+            <table id="certificationTable" class="basic-border custom-table" style="width: 150%;">
                 <thead>
                     <tr>
                         <th>Release Status</th>
@@ -98,7 +98,7 @@
                                 </td>
                                 <td class="prod_Line">
                                     {{ $incentive->ProductLine }}</td>
-                                <td class="inc_title" style="width: 30%; white-space: normal;">
+                                <td class="inc_title">
                                     {{ $incentive->ar_title }}
                                 </td>
                                 <td class="exam_code">{{ $incentive->ar_examName }}</td>
