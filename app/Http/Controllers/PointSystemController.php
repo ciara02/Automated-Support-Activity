@@ -93,17 +93,11 @@ class PointSystemController extends Controller
                 $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $tbl_pointSystem->id);
 
                 Mail::to([
-                    'ciara_dymosco@msi-ecs.com.ph'
-                ])->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl));
-                // Mail::to([
-                // 'gary_delcastillo@msi-ecs.com.ph',
-                // 'sonnie_calimutan@msi-ecs.com.ph',
-                // 'jennie_dionisio@msi-ecs.com.ph',
-                // 'justin_rivera@msi-ecs.com.ph',
-                // 'louie_ladio@msi-ecs.com.ph',
-                // 'maybel_estipular@msi-ecs.com.ph',
-                // 'melvin_manzanares@msi-ecs.com.ph'
-                // ])->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl)); //Prod- Managers & Assistant Managers
+                'MSITPSHeads@msi-ecs.com.ph'
+                ])->cc([
+                    'TPSB@msi-ecs.com.ph',
+                    'TPSA@msi-ecs.com.ph'])
+                ->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl)); //Prod- Managers & Assistant Managers
             }
             // dd($request->all());
 
@@ -127,22 +121,26 @@ class PointSystemController extends Controller
         try {
             $user = Auth::user();
             $allowedEmails = [
-                'ciara_dymosco@msi-ecs.com.ph'
-
-                // 'gary_delcastillo@msi-ecs.com.ph',
-                // 'sonnie_calimutan@msi-ecs.com.ph',
-                // 'jennie_dionisio@msi-ecs.com.ph',
-                // 'justin_rivera@msi-ecs.com.ph',
-                // 'louie_ladio@msi-ecs.com.ph',
-                // 'maybel_estipular@msi-ecs.com.ph',
-                // 'melvin_manzanares@msi-ecs.com.ph'
+                'gary_delcastillo@msi-ecs.com.ph',
+                'sonnie_calimutan@msi-ecs.com.ph',
+                'jennie_dionisio@msi-ecs.com.ph',
+                'justin_rivera@msi-ecs.com.ph',
+                'louie_ladio@msi-ecs.com.ph',
+                'maybel_estipular@msi-ecs.com.ph',
+                'melvin_manzanares@msi-ecs.com.ph',
+                'chux_lunar@msi-ecs.com.ph',
+                'rey_fuyonan@msi-ecs.com.ph',
+                'ed_recinto@msi-ecs.com.ph',
+                'reeree_delosreyes@msi-ecs.com.ph',
+                'el_linugo@msi-ecs.com.ph',
+                'jay_ballesteros@msi-ecs.com.ph'
 
             ]; //assistant manager
             $isAllowedToEdit = in_array($user->email, $allowedEmails);
 
             $record = tbl_pointSystem::findOrFail($id);
             $action = route('tab-point-system.update', ['id' => $record->id]);
-
+            
             return view('tab-point-system.edit-merit-demerit', compact('record', 'isAllowedToEdit', 'action'));
         } catch (\Exception $e) {
             dd($e->getMessage());
@@ -155,14 +153,19 @@ class PointSystemController extends Controller
         try {
             $user = Auth::user();
             $allowedEmails = [
-                 'ciara_dymosco@msi-ecs.com.ph'
-                // 'gary_delcastillo@msi-ecs.com.ph',
-                // 'sonnie_calimutan@msi-ecs.com.ph',
-                // 'jennie_dionisio@msi-ecs.com.ph',
-                // 'justin_rivera@msi-ecs.com.ph',
-                // 'louie_ladio@msi-ecs.com.ph',
-                // 'maybel_estipular@msi-ecs.com.ph',
-                // 'melvin_manzanares@msi-ecs.com.ph'
+                'gary_delcastillo@msi-ecs.com.ph',
+                'sonnie_calimutan@msi-ecs.com.ph',
+                'jennie_dionisio@msi-ecs.com.ph',
+                'justin_rivera@msi-ecs.com.ph',
+                'louie_ladio@msi-ecs.com.ph',
+                'maybel_estipular@msi-ecs.com.ph',
+                'melvin_manzanares@msi-ecs.com.ph',
+                'chux_lunar@msi-ecs.com.ph',
+                'rey_fuyonan@msi-ecs.com.ph',
+                'ed_recinto@msi-ecs.com.ph',
+                'reeree_delosreyes@msi-ecs.com.ph',
+                'el_linugo@msi-ecs.com.ph',
+                'jay_ballesteros@msi-ecs.com.ph'
             ];
             $isAllowedToEdit = in_array($user->email, $allowedEmails);
 
@@ -197,15 +200,11 @@ class PointSystemController extends Controller
             $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
 
             Mail::to([
-                 'ciara_dymosco@msi-ecs.com.ph'
-                // 'gary_delcastillo@msi-ecs.com.ph',
-                // 'sonnie_calimutan@msi-ecs.com.ph',
-                // 'jennie_dionisio@msi-ecs.com.ph',
-                // 'justin_rivera@msi-ecs.com.ph',
-                // 'louie_ladio@msi-ecs.com.ph',
-                // 'maybel_estipular@msi-ecs.com.ph',
-                // 'melvin_manzanares@msi-ecs.com.ph'
-            ])->send(new MeritApprovedNotif($record, $editUrl));
+                'MSITPSHeads@msi-ecs.com.ph'
+                ])->cc([
+                    'TPSB@msi-ecs.com.ph',
+                    'TPSA@msi-ecs.com.ph'])
+                    ->send(new MeritApprovedNotif($record, $editUrl));
 
             // Perform other necessary actions...
 
@@ -230,15 +229,11 @@ class PointSystemController extends Controller
             $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
 
             Mail::to([
-                 'ciara_dymosco@msi-ecs.com.ph'
-                // 'gary_delcastillo@msi-ecs.com.ph',
-                // 'sonnie_calimutan@msi-ecs.com.ph',
-                // 'jennie_dionisio@msi-ecs.com.ph',
-                // 'justin_rivera@msi-ecs.com.ph',
-                // 'louie_ladio@msi-ecs.com.ph',
-                // 'maybel_estipular@msi-ecs.com.ph',
-                // 'melvin_manzanares@msi-ecs.com.ph'
-            ])->send(new MeritDisapprovedNotif($record, $editUrl));
+                'MSITPSHeads@msi-ecs.com.ph'
+                ])->cc([
+                    'TPSB@msi-ecs.com.ph',
+                    'TPSA@msi-ecs.com.ph'])
+                ->send(new MeritDisapprovedNotif($record, $editUrl));
 
             // Perform other necessary actions...
 
@@ -283,15 +278,11 @@ class PointSystemController extends Controller
                 $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
 
                 Mail::to([
-                     'ciara_dymosco@msi-ecs.com.ph'
-                    // 'gary_delcastillo@msi-ecs.com.ph',
-                    // 'sonnie_calimutan@msi-ecs.com.ph',
-                    // 'jennie_dionisio@msi-ecs.com.ph',
-                    // 'justin_rivera@msi-ecs.com.ph',
-                    // 'louie_ladio@msi-ecs.com.ph',
-                    // 'maybel_estipular@msi-ecs.com.ph',
-                    // 'melvin_manzanares@msi-ecs.com.ph'
-                ])->send(new MeritUpdateNotification($record, $editUrl));
+                    'MSITPSHeads@msi-ecs.com.ph'
+                     ])->cc([
+                    'TPSB@msi-ecs.com.ph',
+                    'TPSA@msi-ecs.com.ph'])
+                    ->send(new MeritUpdateNotification($record, $editUrl));
 
                 if ($request->ajax()) {
                     return response()->json(['status' => 'success', 'redirect' => route('tab-point-system.index'), 'message' => 'You have successfully updated a merit and demerit request. Kindly wait for approval. Thank you']);
@@ -343,15 +334,11 @@ class PointSystemController extends Controller
             $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
 
             Mail::to([
-                 'ciara_dymosco@msi-ecs.com.ph'
-                // 'gary_delcastillo@msi-ecs.com.ph',
-                // 'sonnie_calimutan@msi-ecs.com.ph',
-                // 'jennie_dionisio@msi-ecs.com.ph',
-                // 'justin_rivera@msi-ecs.com.ph',
-                // 'louie_ladio@msi-ecs.com.ph',
-                // 'maybel_estipular@msi-ecs.com.ph',
-                // 'melvin_manzanares@msi-ecs.com.ph'
-            ])->send(new UpdateSeverityLevel($record, $editUrl));
+                'MSITPSHeads@msi-ecs.com.ph'
+                ])->cc([
+                    'TPSB@msi-ecs.com.ph',
+                    'TPSA@msi-ecs.com.ph'])
+                    ->send(new UpdateSeverityLevel($record, $editUrl));
 
             return redirect()->route('tab-point-system.index', ['id' => $id])->with('status', 'Points updated successfully.');
         } catch (\Exception $e) {
