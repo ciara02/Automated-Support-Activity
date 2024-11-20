@@ -12,6 +12,7 @@ use App\Mail\MeritCreatedNotification; // Import your mail class
 use App\Mail\MeritApprovedNotif; // Import your mail class
 use App\Mail\MeritDisapprovedNotif;
 use App\Mail\UpdateSeverityLevel;
+use App\Models\tbl_pointsystem_attachment;
 use Illuminate\Support\Facades\Log;
 
 
@@ -88,31 +89,105 @@ class PointSystemController extends Controller
                 $engineer->engr_ar_id = $tbl_pointSystem->id; // Associate with tbl_pointSystem ID
                 $engineer->engr_name = $engineerName;
                 $engineer->save();
-
-
-                $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $tbl_pointSystem->id);
-
-                Mail::to([
-                'MSITPSHeads@msi-ecs.com.ph'
-                ])->cc([
-                    'TPSB@msi-ecs.com.ph',
-                    'TPSA@msi-ecs.com.ph'])
-                ->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl)); //Prod- Managers & Assistant Managers
+                
+                session()->flash('status', 'You have successfully created a merit and demerit request. Kindly wait for approval. Thank you');
+    
+                // Return JSON response with redirect URL and status message
+                return response()->json([
+                    'status' => 'success',
+                    'id' => $tbl_pointSystem->id,
+                    'message' => 'Point system created successfully.',
+                    'redirect_url' => route('tab-point-system.index'), // Redirect URL
+                    'status_message' => 'You have successfully created a merit and demerit request. Kindly wait for approval. Thank you' // Status message to display
+                ]);
+                
+                
+                // Optional: Send email notification (commented out for now)
+                // $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $tbl_pointSystem->id);
+                // Mail::to(['MSITPSHeads@msi-ecs.com.ph'])
+                //     ->cc(['TPSB@msi-ecs.com.ph', 'TPSA@msi-ecs.com.ph'])
+                //     ->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl));
             }
-            // dd($request->all());
-
-            // Check if the save operation was successful
-            if ($tbl_pointSystem) {
-                return redirect()->route('tab-point-system.index')->with('status', 'You have successfully created a merit and demerit request. Kindly wait for approval. Thank you');
-            } else {
-                return redirect()->route('tab-point-system.index')->with('status', 'Failed to Create Record');
-            }
-        } catch (\Exception $e) {
-            // Handle exceptions, you may want to log or display an error message
-            dd($e->getMessage());
+            
+            // Redirect with success message
+            return redirect()->route('tab-point-system.index')->with('status', 'You have successfully created a merit and demerit request. Kindly wait for approval. Thank you');
+          } catch (\Exception $e) {
+            // Log the error message for further debugging
+            Log::error('Error occurred while storing point system data: ' . $e->getMessage());
+        
+            // Log the full exception trace for further inspection
+            Log::error($e->getTraceAsString());
+        
+            // Optionally, display the error to the user in a more controlled manner
+            return redirect()->route('tab-point-system.index')->with('error', 'An error occurred while processing your request. Please try again.');
+                
         }
     }
+    
+    public function uploadPSFiles(Request $request, $id)
+    {
+        try {
+            $tbl_pointSystem = tbl_pointSystem::findOrFail($id);
+    
+            // Ensure files are present
+            if ($request->hasFile('files')) {
+                $files = $request->file('files'); // This should now be an array of files
+    
+                // Make sure it's an array before calling count()
+                if (is_array($files) && count($files) > 0) {
+                    foreach ($files as $file) {
+                        // Check if the file is valid before proceeding
+                        if ($file->isValid()) {
+                            $filename = uniqid() . '_' . $file->getClientOriginalName();
+                            $destinationPath = public_path('uploads/PointSystem-Attachments');
+    
+                            // Ensure directory exists
+                            if (!is_dir($destinationPath)) {
+                                mkdir($destinationPath, 0777, true); // Create folder if it doesn't exist
+                            }
+    
+                            // Log file information (for debugging)
+                            Log::info('Uploading file: ' . $filename);
+    
+                            // Move the file to the destination folder
+                            $file->move($destinationPath, $filename);
+    
+                            // Save the file information in the database
+                            $imageModel = new tbl_pointsystem_attachment();
+                            $imageModel->ps_att_id = $tbl_pointSystem->id;
+                            $imageModel->ps_att_name = $filename;
+                            $imageModel->save();
+                        } else {
+                            // Return an error if the file is invalid
+                            return response()->json(['error' => 'Invalid file uploaded'], 400);
+                        }
+                    }
+                    session()->flash('status', 'You have successfully created a merit and demerit request with the provided attachment. Kindly wait for approval. Thank you');
+    
+                    // After successful upload, return a success response
+                    return response()->json([
+                        'status' => 'success',
+                        'message' => 'Files uploaded successfully',
+                        'redirect_url' => route('tab-point-system.index'),
+                        'status_message' => 'You have successfully created a merit and demerit request with the provided attachment. Kindly wait for approval. Thank you.' // Status message
+                    ]);
 
+                } else {
+                    // Return an error if no files were uploaded
+                    return response()->json(['error' => 'No files uploaded or invalid input'], 400);
+                }
+            } else {
+                // Return an error if no files are uploaded
+                return response()->json(['error' => 'No files uploaded'], 400);
+            }
+        } catch (\Exception $e) {
+            // Log the exception for debugging purposes
+            Log::error('Error uploading files: ' . $e->getMessage());
+            
+            // Return a 500 error response
+            return response()->json(['error' => 'An error occurred during file upload: ' . $e->getMessage()], 500);
+        }
+    }    
 
 
 
