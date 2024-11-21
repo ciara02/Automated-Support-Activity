@@ -129,6 +129,29 @@ $(document).ready(function() {
     });
 });
 
+$('#editform').submit(function(event) {
+    event.preventDefault(); // Prevent the default form submission
+
+    var formData = new FormData(this);  // Create FormData object from form
+
+    $.ajax({
+        url: $(this).attr('action'),  // Use the form action
+        type: 'POST',
+        data: formData,
+        contentType: false,  // Don't set content type
+        processData: false,  // Don't process the data
+        success: function(response) {
+            console.log(response);  // Handle the success response
+            showLoadingScreen();
+        },
+        error: function(xhr, status, error) {
+            console.log(error);  // Handle errors
+            hideLoadingScreen(); 
+        }
+    });
+});
+
+
 
 ////////////////// Point System /////////////////////////////////////////////////////
 document.addEventListener('DOMContentLoaded', function() {
@@ -335,34 +358,18 @@ function updatePoints(level, points) {
     document.getElementById('pointsDisplay1').innerText = `(${level}.00) points`;
     document.getElementById('pointsDisplay2').innerText = `(${points}.00) amount`;
 }
-///////////////////////////////////////-fetch data-//////////////////////////////////
-$(document).ready(function () {
-
-    $(".clickable-row").click(function () {
-        var recordId = $(this).data("type");
-
-        // Fetch data using AJAX
-        $.ajax({
-            url: "{{ route('tab-point-system.edit-merit-demerit') }}",
-            type: "GET",
-            data: { id: recordId },
-            success: function (data) {
-                // Handle the fetched data, you can display it in a modal or wherever you want
-                console.log(data);
-            },
-            error: function () {
-                console.log("Error fetching data");
-            }
-        });
-    });
-});
 
 ////////////////////////////////////////-disable form-//////////////////////////////////////////////////
 document.addEventListener("DOMContentLoaded", function () {
-    // Get all form elements
-    var formElements = document.querySelectorAll('#editform input, #editform select, #editform textarea');
+    const formElements = document.querySelectorAll('#editform input, #editform select, #editform textarea, #editform a');
+    const editMeritButton = document.getElementById('edit-merit');
+    const uploadFileEdit = document.getElementById('uploadFileEdit');
 
-    // Set input and textarea elements to readonly and disable select and radio
+    if (uploadFileEdit) {
+        $(uploadFileEdit).hide();
+    }
+
+    // Disable form elements by default
     formElements.forEach(function (element) {
         if (!element.classList.contains('always-readonly')) {
             if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
@@ -377,8 +384,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Enable the form on "Edit" button click
-    var editMeritButton = document.getElementById('edit-merit');
+    // Enable form and delete buttons on "Edit" click
     if (editMeritButton) {
         editMeritButton.addEventListener('click', function () {
             formElements.forEach(function (element) {
@@ -396,9 +402,59 @@ document.addEventListener("DOMContentLoaded", function () {
             });
             document.getElementById('save-merit').removeAttribute('disabled');
             this.setAttribute('disabled', true); // Disable the "Edit" button
+            
+            document.querySelectorAll('.delete-file-btn').forEach(function (button) {
+                button.style.display = 'inline-block';
+            });
+
+            if (uploadFileEdit) {
+                $(uploadFileEdit).show();
+            }
         });
     }
 
+    // Delegate the delete button click event to a parent element for dynamic handling
+    document.getElementById('pointsystem_att_edit_Display').addEventListener('click', function (event) {
+        if (event.target && event.target.classList.contains('delete-file-btn')) {
+            const button = event.target;
+            const fileName = button.getAttribute('data-file');
+
+            Swal.fire({
+                title: 'Are you sure?',
+                text: 'You won\'t be able to revert this!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    fetch('/tab-point-system/delete-attachment', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        body: JSON.stringify({ attachment: fileName })
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                Swal.fire('Deleted!', data.message, 'success');
+                                // Remove the attachment from the DOM
+                                button.parentElement.remove();
+                            } else {
+                                Swal.fire('Error!', data.message, 'error');
+                            }
+                        })
+                        .catch(error => {
+                            Swal.fire('Error!', 'An error occurred while deleting the attachment.', 'error');
+                            console.error(error);
+                        });
+                }
+            });
+        }
+    });
 });
 
 document.addEventListener("DOMContentLoaded", function () {

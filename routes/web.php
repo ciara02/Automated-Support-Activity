@@ -143,6 +143,7 @@ Route::post('/tab-point-system/disapprove/{id}', [PointSystemController::class, 
 Route::put('/tab-point-system/levelUpdate/{id}', [PointSystemController::class, 'severityUpdate'])->name('tab-point-system.updateLevel');
 
 Route::post('/tab-point-system/uploadPSFiles/{id}', [PointSystemController::class, 'uploadPSFiles']);
+Route::post('/tab-point-system/delete-attachment', [PointSystemController::class, 'deleteAttachment'])->name('tab-point-system.delete-attachment');
 
 
 // ISUPPORT SERVICES

@@ -72,3 +72,42 @@
     word-wrap: break-word; /* Breaks long words if necessary */
     overflow-wrap: break-word; /* Ensures compatibility with all browsers */
 }
+
+.file-icon {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.file-icon[data-extension="pdf"] {
+    background-image: url('/assets/img/pdf.png');
+}
+
+.file-icon[data-extension="doc"],
+.file-icon[data-extension="docx"] {
+    background-image: url('/assets/img/doc.png');
+}
+
+.file-icon[data-extension="xls"],
+.file-icon[data-extension="xlsx"] {
+    background-image: url('/assets/img/excel.png');
+}
+
+.file-icon[data-extension="jpg"],
+.file-icon[data-extension="jpeg"],
+.file-icon[data-extension="png"] {
+    background-image: url('/assets/img/jpg.png');
+}
+
+#pointsystem_att_edit_Display p {
+    display: flex;            /* Aligns the icon and file name in a row */
+    align-items: center;      /* Vertically centers the content (icon and text) */
+}
+
+.delete-file-btn{
+    margin-left: 10px;
+    font-size: 10px;
+}
