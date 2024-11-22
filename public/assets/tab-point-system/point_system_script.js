@@ -380,6 +380,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             } else if (element.tagName === 'SELECT') {
                 element.setAttribute('disabled', true);
+            } else if (element.tagName === 'A') {
+                element.style.pointerEvents = 'none'; // Disable clickability
+                element.style.cursor = 'default'; // Change cursor appearance
             }
         }
     });
@@ -397,12 +400,16 @@ document.addEventListener("DOMContentLoaded", function () {
                         }
                     } else if (element.tagName === 'SELECT') {
                         element.removeAttribute('disabled');
+                    } else if (element.tagName === 'A') {
+                        element.style.pointerEvents = 'auto'; // Enable clickability
+                        element.style.cursor = 'pointer'; // Restore cursor appearance
                     }
                 }
             });
+
             document.getElementById('save-merit').removeAttribute('disabled');
             this.setAttribute('disabled', true); // Disable the "Edit" button
-            
+
             document.querySelectorAll('.delete-file-btn').forEach(function (button) {
                 button.style.display = 'inline-block';
             });

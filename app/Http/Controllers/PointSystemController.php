@@ -15,7 +15,7 @@ use App\Mail\UpdateSeverityLevel;
 use App\Models\tbl_pointsystem_attachment;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
-
+use Illuminate\Support\Facades\Cache;
 
 class PointSystemController extends Controller
 {
@@ -104,10 +104,10 @@ class PointSystemController extends Controller
                 
                 
                 // Optional: Send email notification (commented out for now)
-                // $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $tbl_pointSystem->id);
-                // Mail::to(['MSITPSHeads@msi-ecs.com.ph'])
-                //     ->cc(['TPSB@msi-ecs.com.ph', 'TPSA@msi-ecs.com.ph'])
-                //     ->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl));
+                $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $tbl_pointSystem->id);
+                Mail::to(['MSITPSHeads@msi-ecs.com.ph'])
+                    ->cc(['TPSB@msi-ecs.com.ph', 'TPSA@msi-ecs.com.ph'])
+                    ->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl));
             }
             
             // Redirect with success message
@@ -310,12 +310,12 @@ class PointSystemController extends Controller
 
             $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
 
-            // Mail::to([
-            //     'MSITPSHeads@msi-ecs.com.ph'
-            //     ])->cc([
-            //         'TPSB@msi-ecs.com.ph',
-            //         'TPSA@msi-ecs.com.ph'])
-            //         ->send(new MeritApprovedNotif($record, $editUrl));
+            Mail::to([
+                'MSITPSHeads@msi-ecs.com.ph'
+                ])->cc([
+                    'TPSB@msi-ecs.com.ph',
+                    'TPSA@msi-ecs.com.ph'])
+                    ->send(new MeritApprovedNotif($record, $editUrl));
 
             // Perform other necessary actions...
 
@@ -339,12 +339,12 @@ class PointSystemController extends Controller
 
             $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
 
-            // Mail::to([
-            //     'MSITPSHeads@msi-ecs.com.ph'
-            //     ])->cc([
-            //         'TPSB@msi-ecs.com.ph',
-            //         'TPSA@msi-ecs.com.ph'])
-            //     ->send(new MeritDisapprovedNotif($record, $editUrl));
+            Mail::to([
+                'MSITPSHeads@msi-ecs.com.ph'
+                ])->cc([
+                    'TPSB@msi-ecs.com.ph',
+                    'TPSA@msi-ecs.com.ph'])
+                ->send(new MeritDisapprovedNotif($record, $editUrl));
 
             // Perform other necessary actions...
 
@@ -445,19 +445,27 @@ class PointSystemController extends Controller
     
             // No need to check for changes since the record is being updated directly
             $record = tbl_pointSystem::findOrFail($id);
+          
             $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
 
-            Mail::to([
-                   'ciara_dymosco@msi-ecs.com.ph'
-            ])
-                    ->send(new MeritUpdateNotification($record, $editUrl));
+                 // Check if the email has been sent recently (within the last 3 seconds)
+            $lastEmailSent = Cache::get('last_email_sent_' . $id);
 
-            // Mail::to([
-            //     'MSITPSHeads@msi-ecs.com.ph'
-            //      ])->cc([
-            //     'TPSB@msi-ecs.com.ph',
-            //     'TPSA@msi-ecs.com.ph'])
-            //     ->send(new MeritUpdateNotification($record, $editUrl));
+            if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
+                // Send email only if enough time has passed or if it hasn't been sent before
+               Mail::to([
+                    'MSITPSHeads@msi-ecs.com.ph'
+                     ])->cc([
+                    'TPSB@msi-ecs.com.ph',
+                    'TPSA@msi-ecs.com.ph'])
+                ->send(new MeritUpdateNotification($record, $editUrl));
+
+                // Update cache to track the last email sent timestamp
+                // Store for 3 seconds, allowing resend after this period
+                Cache::put('last_email_sent_' . $id, now(), now()->addSeconds(3)); 
+            } else {
+                Log::info('Email already sent recently. Not sending again.');
+            }
 
             if ($request->ajax()) {
                 return response()->json(['status' => 'success', 'redirect' => route('tab-point-system.index'), 'message' => 'You have successfully updated a merit and demerit request. Kindly wait for approval. Thank you']);
@@ -502,12 +510,12 @@ class PointSystemController extends Controller
 
             $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
 
-            // Mail::to([
-            //     'MSITPSHeads@msi-ecs.com.ph'
-            //     ])->cc([
-            //         'TPSB@msi-ecs.com.ph',
-            //         'TPSA@msi-ecs.com.ph'])
-            //         ->send(new UpdateSeverityLevel($record, $editUrl));
+            Mail::to([
+                'MSITPSHeads@msi-ecs.com.ph'
+                ])->cc([
+                    'TPSB@msi-ecs.com.ph',
+                    'TPSA@msi-ecs.com.ph'])
+                    ->send(new UpdateSeverityLevel($record, $editUrl));
 
             return redirect()->route('tab-point-system.index', ['id' => $id])->with('status', 'Points updated successfully.');
         } catch (\Exception $e) {

@@ -134,9 +134,9 @@ Route::get('/tab-point-system/create-merit-demerit', [PointSystemController::cla
 Route::post('/tab-point-system/store', [PointSystemController::class, 'store'])->name('tab-point-system.store');
 Route::get('/tab-point-system/create-merit-demerit/getEngineer', [PointSystemController::class, 'getEngineers']);
 Route::get('/tab-point-system/edit-merit-demerit/edit/{id}', [PointSystemController::class, 'edit'])->name('tab-point-system.edit');
-Route::put('/tab-point-system/edit-merit-demerit/edit/{id}', [PointSystemController::class, 'update'])->name('tab-point-system.update');
-Route::get('/tab-point-system/edit-merit-demerit-approval/edit/{id}', [PointSystemController::class, 'editForApproval'])->name('tab-point-system.edit-approval');
-Route::put('/tab-point-system/edit-merit-demerit-approval/edit/{id}', [PointSystemController::class, 'updateForApproval'])->name('tab-point-system.update-approval');
+Route::put('/tab-point-system/edit-merit-demerit/update/{id}', [PointSystemController::class, 'update'])->name('tab-point-system.update');
+Route::get('/tab-point-system/edit-merit-demerit-approval/editForApproval/{id}', [PointSystemController::class, 'editForApproval'])->name('tab-point-system.edit-approval');
+Route::put('/tab-point-system/edit-merit-demerit-approval/updateForApproval/{id}', [PointSystemController::class, 'updateForApproval'])->name('tab-point-system.update-approval');
 Route::get('/tab-point-system/print-merit-demerit/', [PointSystemController::class, 'meritdemeritPrint']);
 Route::post('/tab-point-system/approve/{id}', [PointSystemController::class, 'approve'])->name('tab-point-system.approve');
 Route::post('/tab-point-system/disapprove/{id}', [PointSystemController::class, 'disapprove'])->name('tab-point-system.disapprove');

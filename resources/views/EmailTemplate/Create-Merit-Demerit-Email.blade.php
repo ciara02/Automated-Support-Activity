@@ -88,6 +88,11 @@
                     <td>Defense:</td>
                     <td><b>{{ $record->defense }}</b></td>
                 </tr>
+
+                <tr>
+                    <td>Attachments:</td>
+                    <td><b>Click the request link to view any attachments, if available</b></td>
+                </tr>
             </tbody>
         </table>
 
