@@ -12,8 +12,10 @@ use App\Mail\MeritCreatedNotification; // Import your mail class
 use App\Mail\MeritApprovedNotif; // Import your mail class
 use App\Mail\MeritDisapprovedNotif;
 use App\Mail\UpdateSeverityLevel;
+use App\Models\tbl_pointsystem_attachment;
 use Illuminate\Support\Facades\Log;
-
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
 
 class PointSystemController extends Controller
 {
@@ -88,39 +90,112 @@ class PointSystemController extends Controller
                 $engineer->engr_ar_id = $tbl_pointSystem->id; // Associate with tbl_pointSystem ID
                 $engineer->engr_name = $engineerName;
                 $engineer->save();
-
-
+                
+                session()->flash('status', 'You have successfully created a merit and demerit request. Kindly wait for approval. Thank you');
+    
+                // Return JSON response with redirect URL and status message
+                return response()->json([
+                    'status' => 'success',
+                    'id' => $tbl_pointSystem->id,
+                    'message' => 'Point system created successfully.',
+                    'redirect_url' => route('tab-point-system.index'), // Redirect URL
+                    'status_message' => 'You have successfully created a merit and demerit request. Kindly wait for approval. Thank you' // Status message to display
+                ]);
+                
+                
+                // Optional: Send email notification (commented out for now)
                 $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $tbl_pointSystem->id);
-
-                Mail::to([
-                'MSITPSHeads@msi-ecs.com.ph'
-                ])->cc([
-                    'TPSB@msi-ecs.com.ph',
-                    'TPSA@msi-ecs.com.ph'])
-                ->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl)); //Prod- Managers & Assistant Managers
+                Mail::to(['MSITPSHeads@msi-ecs.com.ph'])
+                    ->cc(['TPSB@msi-ecs.com.ph', 'TPSA@msi-ecs.com.ph'])
+                    ->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl));
             }
-            // dd($request->all());
-
-            // Check if the save operation was successful
-            if ($tbl_pointSystem) {
-                return redirect()->route('tab-point-system.index')->with('status', 'You have successfully created a merit and demerit request. Kindly wait for approval. Thank you');
-            } else {
-                return redirect()->route('tab-point-system.index')->with('status', 'Failed to Create Record');
-            }
-        } catch (\Exception $e) {
-            // Handle exceptions, you may want to log or display an error message
-            dd($e->getMessage());
+            
+            // Redirect with success message
+            return redirect()->route('tab-point-system.index')->with('status', 'You have successfully created a merit and demerit request. Kindly wait for approval. Thank you');
+          } catch (\Exception $e) {
+            // Log the error message for further debugging
+            Log::error('Error occurred while storing point system data: ' . $e->getMessage());
+        
+            // Log the full exception trace for further inspection
+            Log::error($e->getTraceAsString());
+        
+            // Optionally, display the error to the user in a more controlled manner
+            return redirect()->route('tab-point-system.index')->with('error', 'An error occurred while processing your request. Please try again.');
+                
         }
     }
+    
+    public function uploadPSFiles(Request $request, $id)
+    {
+        try {
+            $tbl_pointSystem = tbl_pointSystem::findOrFail($id);
+    
+            // Ensure files are present
+            if ($request->hasFile('files')) {
+                $files = $request->file('files'); // This should now be an array of files
+    
+                // Make sure it's an array before calling count()
+                if (is_array($files) && count($files) > 0) {
+                    foreach ($files as $file) {
+                        // Check if the file is valid before proceeding
+                        if ($file->isValid()) {
+                            $filename = uniqid() . '_' . $file->getClientOriginalName();
+                            $destinationPath = public_path('uploads/PointSystem-Attachments');
+    
+                            // Ensure directory exists
+                            if (!is_dir($destinationPath)) {
+                                mkdir($destinationPath, 0777, true); // Create folder if it doesn't exist
+                            }
+    
+                            // Log file information (for debugging)
+                            Log::info('Uploading file: ' . $filename);
+    
+                            // Move the file to the destination folder
+                            $file->move($destinationPath, $filename);
+    
+                            // Save the file information in the database
+                            $imageModel = new tbl_pointsystem_attachment();
+                            $imageModel->ps_att_id = $tbl_pointSystem->id;
+                            $imageModel->ps_att_name = $filename;
+                            $imageModel->save();
+                        } else {
+                            // Return an error if the file is invalid
+                            return response()->json(['error' => 'Invalid file uploaded'], 400);
+                        }
+                    }
+                    session()->flash('status', 'You have successfully created a merit and demerit request with the provided attachment. Kindly wait for approval. Thank you');
+    
+                    // After successful upload, return a success response
+                    return response()->json([
+                        'status' => 'success',
+                        'message' => 'Files uploaded successfully',
+                        'redirect_url' => route('tab-point-system.index'),
+                        'status_message' => 'You have successfully created a merit and demerit request with the provided attachment. Kindly wait for approval. Thank you.' // Status message
+                    ]);
 
+                } else {
+                    // Return an error if no files were uploaded
+                    return response()->json(['error' => 'No files uploaded or invalid input'], 400);
+                }
+            } else {
+                // Return an error if no files are uploaded
+                return response()->json(['error' => 'No files uploaded'], 400);
+            }
+        } catch (\Exception $e) {
+            // Log the exception for debugging purposes
+            Log::error('Error uploading files: ' . $e->getMessage());
+            
+            // Return a 500 error response
+            return response()->json(['error' => 'An error occurred during file upload: ' . $e->getMessage()], 500);
+        }
+    }    
 
-
-
-    public function edit(int $id)
+        public function edit(int $id)
     {
         try {
             $user = Auth::user();
             $allowedEmails = [
+                'ciara_dymosco@msi-ecs.com.ph',
                 'gary_delcastillo@msi-ecs.com.ph',
                 'sonnie_calimutan@msi-ecs.com.ph',
                 'jennie_dionisio@msi-ecs.com.ph',
@@ -134,19 +209,51 @@ class PointSystemController extends Controller
                 'reeree_delosreyes@msi-ecs.com.ph',
                 'el_linugo@msi-ecs.com.ph',
                 'jay_ballesteros@msi-ecs.com.ph'
-
-            ]; //assistant manager
+            ]; // Assistant Manager Emails
             $isAllowedToEdit = in_array($user->email, $allowedEmails);
 
+            // Fetch record
             $record = tbl_pointSystem::findOrFail($id);
+
+            // Fetch attachments
+            $attachments = tbl_pointSystem::leftJoin('tbl_pointsystem_attachment', 'tbl_pointSystem.id', '=', 'tbl_pointsystem_attachment.ps_att_id')
+                ->where('tbl_pointSystem.id', '=', $id)
+                ->pluck('ps_att_name'); // Only get the attachment names
+
             $action = route('tab-point-system.update', ['id' => $record->id]);
-            
-            return view('tab-point-system.edit-merit-demerit', compact('record', 'isAllowedToEdit', 'action'));
+
+            // Pass attachments to the view
+            return view('tab-point-system.edit-merit-demerit', compact('record', 'attachments', 'isAllowedToEdit', 'action'));
         } catch (\Exception $e) {
-            dd($e->getMessage());
-            return redirect()->back()->with('error', 'An error occurred while approving the record. Please try again.');
+            return redirect()->back()->with('error', 'An error occurred while loading the record. Please try again.');
         }
     }
+
+    public function deleteAttachment(Request $request)
+{
+    try {
+        $attachment = $request->input('attachment');
+
+        // File path
+        $filePath = public_path("uploads/PointSystem-Attachments/{$attachment}");
+
+        // Delete the file
+        if (file_exists($filePath)) {
+            unlink($filePath);
+        }
+
+        // Optionally, delete the attachment record in the database if applicable
+        DB::table('tbl_pointsystem_attachment')
+            ->where('ps_att_name', $attachment)
+            ->delete();
+
+        return response()->json(['success' => true, 'message' => 'Attachment deleted successfully.']);
+    } catch (\Exception $e) {
+        return response()->json(['success' => false, 'message' => 'Failed to delete attachment.']);
+    }
+}
+
+
 
     public function editForApproval(int $id)
     {
@@ -172,7 +279,11 @@ class PointSystemController extends Controller
             $record = tbl_pointSystem::findOrFail($id);
             $action = route('tab-point-system.update-approval', ['id' => $record->id]);
 
-            return view('tab-point-system.edit-merit-demerit', compact('record', 'isAllowedToEdit', 'action'));
+            $attachments = tbl_pointSystem::leftJoin('tbl_pointsystem_attachment', 'tbl_pointSystem.id', '=', 'tbl_pointsystem_attachment.ps_att_id')
+            ->where('tbl_pointSystem.id', '=', $id)
+            ->pluck('ps_att_name'); // Only get the attachment names
+            
+            return view('tab-point-system.edit-merit-demerit', compact('record','attachments', 'isAllowedToEdit', 'action'));
         } catch (\Exception $e) {
             dd($e->getMessage());
             return redirect()->back()->with('error', 'An error occurred while approving the record. Please try again.');
@@ -248,9 +359,12 @@ class PointSystemController extends Controller
     }
     private function processUpdate(Request $request, int $id, bool $isApproval)
     {
+        Log::info('Entered processUpdate method');
         try {
+            // Find the record to update
             $record = tbl_pointSystem::findOrFail($id);
-
+    
+            // Validate the request input
             $request->validate([
                 'type' => 'required|in:0,1',
                 'details' => 'required',
@@ -258,9 +372,67 @@ class PointSystemController extends Controller
                 'amount' => 'required',
                 'points' => 'required',
                 'author' => 'required',
-                'createdDate' => 'required'
+                'createdDate' => 'required',
+                'files' => 'nullable|array',  // Allow files as an array
+                'files.*' => 'file|mimes:jpg,png,pdf,docx|max:2048', // File validation rules
             ]);
-
+    
+            // Handle file upload only if there are new files
+            if ($request->hasFile('files')) {
+                $files = $request->file('files');
+                Log::info('Files received: ' . count($files)); // Log number of files received
+    
+                $destinationPath = public_path('uploads/PointSystem-Attachments');
+    
+                // Ensure the directory exists
+                if (!is_dir($destinationPath)) {
+                    mkdir($destinationPath, 0777, true); // Create folder if it doesn't exist
+                    Log::info('Created folder: ' . $destinationPath);
+                }
+    
+                // Remove old attachments if necessary
+                if ($isApproval && $request->has('remove_attachments')) {
+                    foreach ($request->input('remove_attachments', []) as $attachmentId) {
+                        $attachment = tbl_pointsystem_attachment::find($attachmentId);
+                        if ($attachment) {
+                            // Delete the file from disk
+                            $filePath = $destinationPath . '/' . $attachment->ps_att_name;
+                            if (file_exists($filePath)) {
+                                unlink($filePath); // Delete the file
+                            }
+                            // Remove from database
+                            $attachment->delete();
+                            Log::info('Deleted attachment: ' . $attachment->ps_att_name);
+                        }
+                    }
+                }
+    
+                // Upload new files
+                foreach ($files as $file) {
+                    // Check if the file is valid before proceeding
+                    if ($file->isValid()) {
+                        $filename = uniqid() . '_' . $file->getClientOriginalName();
+    
+                        // Move the file to the destination folder
+                        $file->move($destinationPath, $filename);
+                        Log::info('File uploaded: ' . $filename);
+    
+                        // Save the file information in the database
+                        $attachment = new tbl_pointsystem_attachment();
+                        $attachment->ps_att_id = $record->id;
+                        $attachment->ps_att_name = $filename;
+                        $attachment->save();
+                        Log::info('Attachment saved to DB: ' . $filename);
+                    } else {
+                        Log::error('Invalid file: ' . $file->getClientOriginalName());
+                        return response()->json(['error' => 'Invalid file uploaded'], 400);
+                    }
+                }
+            } else {
+                Log::info('No files uploaded');
+            }
+    
+            // Proceed with other updates (but do not overwrite existing attachments)
             $record->update($request->only([
                 'type',
                 'details',
@@ -270,40 +442,45 @@ class PointSystemController extends Controller
                 'author',
                 'createdDate'
             ]));
+    
+            // No need to check for changes since the record is being updated directly
+            $record = tbl_pointSystem::findOrFail($id);
+          
+            $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
 
-            $changesMade = $record->wasChanged();
+                 // Check if the email has been sent recently (within the last 3 seconds)
+            $lastEmailSent = Cache::get('last_email_sent_' . $id);
 
-            if ($changesMade) {
-                $record = tbl_pointSystem::findOrFail($id);
-                $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
-
-                Mail::to([
+            if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
+                // Send email only if enough time has passed or if it hasn't been sent before
+               Mail::to([
                     'MSITPSHeads@msi-ecs.com.ph'
                      ])->cc([
                     'TPSB@msi-ecs.com.ph',
                     'TPSA@msi-ecs.com.ph'])
-                    ->send(new MeritUpdateNotification($record, $editUrl));
+                ->send(new MeritUpdateNotification($record, $editUrl));
 
-                if ($request->ajax()) {
-                    return response()->json(['status' => 'success', 'redirect' => route('tab-point-system.index'), 'message' => 'You have successfully updated a merit and demerit request. Kindly wait for approval. Thank you']);
-                }
-
-                return redirect()->route('tab-point-system.index')->with('status', 'You have successfully updated a merit and demerit request. Kindly wait for approval. Thank you');
+                // Update cache to track the last email sent timestamp
+                // Store for 3 seconds, allowing resend after this period
+                Cache::put('last_email_sent_' . $id, now(), now()->addSeconds(3)); 
+            } else {
+                Log::info('Email already sent recently. Not sending again.');
             }
 
             if ($request->ajax()) {
-                return response()->json(['status' => 'info', 'message' => 'No changes were made. Request not saved.']);
+                return response()->json(['status' => 'success', 'redirect' => route('tab-point-system.index'), 'message' => 'You have successfully updated a merit and demerit request. Kindly wait for approval. Thank you']);
             }
-
-            return redirect()->route('tab-point-system.index')->with('status', 'No changes were made. Request not saved.');
+    
+            return redirect()->route('tab-point-system.index')->with('status', 'You have successfully updated a merit and demerit request. Kindly wait for approval. Thank you');
         } catch (\Exception $e) {
             if ($request->ajax()) {
                 return response()->json(['status' => 'error', 'message' => $e->getMessage()]);
             }
-
+    
             dd($e->getMessage());
         }
     }
+    
 
     public function getEngineers(Request $request)
     {

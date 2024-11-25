@@ -32,17 +32,17 @@ class EmailSender extends Mailable
 
         if ($report === 'Support Request' && $status === 'Pending') {
             $view = 'EmailTemplate.Act-Report-Email-Forward';
-        } elseif ($report === 'Support Request' && in_array($status, ['Cancelled', 'Activity Report being created', 'Completed'])) {
+        } elseif ($report === 'Support Request' && in_array($status, ['Cancelled', 'Activity Report being created','For Follow up', 'Completed'])) {
             $view = 'EmailTemplate.Act-Report-Email-Forward-2';
         } elseif (in_array($report, ['iSupport Services', 'Client Calls', 'Partner Enablement/Recruitment', 'Supporting Activity']) && $status === 'Pending') {
             $view = 'EmailTemplate.Act-Report-Email-Forward-3';
-        } elseif (in_array($report, ['iSupport Services', 'Client Calls', 'Partner Enablement/Recruitment', 'Supporting Activity']) && in_array($status, ['Cancelled', 'Activity Report being created', 'Completed'])) {
+        } elseif (in_array($report, ['iSupport Services', 'Client Calls', 'Partner Enablement/Recruitment', 'Supporting Activity']) && in_array($status, ['Cancelled', 'Activity Report being created', 'For Follow up', 'Completed'])) {
             $view = 'EmailTemplate.Act-Report-Email-Forward-4';
         } elseif ($report === 'Internal Enablement' && $status === 'Pending') {
             $view = 'EmailTemplate.Act-Report-Email-Forward-5';
-        } elseif ($report === 'Internal Enablement' && in_array($status, ['Cancelled', 'Activity Report being created', 'Completed'])) {
+        } elseif ($report === 'Internal Enablement' && in_array($status, ['Cancelled', 'Activity Report being created', 'For Follow up', 'Completed' ])) {
             $view = 'EmailTemplate.Act-Report-Email-Forward-6';
-        } elseif (in_array($report, ['Skills Development', 'Others']) && in_array($status, ['Pending', 'Cancelled', 'Activity Report being created', 'Completed'])) {
+        } elseif (in_array($report, ['Skills Development', 'Others']) && in_array($status, ['Pending', 'Cancelled', 'Activity Report being created', 'For Follow up', 'Completed'])) {
             $view = 'EmailTemplate.Act-Report-Email-Forward-7';
         }
 

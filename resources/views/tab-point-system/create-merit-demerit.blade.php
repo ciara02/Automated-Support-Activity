@@ -122,6 +122,10 @@
                         </div> --}}
                     </div>
 
+                    <div class="mb-3">
+                        <label for="pointsystem_att" class="form-label">Upload File/s:</label>
+                        <input class="form-control" type="file" id="pointsystem_att" name="files[]" multiple>
+                    </div>
 
                 </div>
 
@@ -134,7 +138,7 @@
 
         <a href="{{ route('tab-point-system.index') }}" class="btn btn-danger col-md-1" type="button">Cancel</a>
 
-        <button class="btn btn-info col-md-2" id="saveData"type="submit">Save & Notify
+        <button class="btn btn-info col-md-2" id="saveData" type="submit">Save & Notify
         </button>
 
     </div>
