@@ -299,11 +299,18 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row mt-3 mt-4" style="margin-left:5%;">
-                        <div class="col-md-4 text-center">
+                    <div class="row mt-3" style="margin-left:5%;">
+                        <div class="col-md-4">
                             <label for="implementationSupportingDocument" class="form-label"><strong>Supporting
                                     documents: </strong></label>
                             <div id="implementAttachment"></div>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-left:5%;" id="signOffdocupload">
+                        <div class="col-md-4">
+                            <label for="signOffSupportingDocument" class="form-label"><strong>Sign-off document 
+                                attachment:</strong></label>
+                            <div id="signOffSupportingDocument"></div>
                         </div>
                     </div>
             
@@ -355,17 +362,18 @@
             <div class="modal-body">
                 <div class="container text-center">
                     <div class="row">
-                        {{-- <div class="col-6">
+                        <div class="col-6">
                             <div class="project-completion-option" id="uploadSignoffBtn">
                                 <img class="mb-2" src="{{ asset('assets/img/upload.svg') }}" height="50" />
-                                <div>Upload Project Signoff Document</div>
-                                <button type="button" class="btn btn-primary" id="upload_button">Enter</button>
+                                <div class="mb-2">Upload Project Signoff Document</div>
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" id="upload_button"  
+                                data-bs-target="#uploadSignOffFile">Upload</button>
                             </div>
-                        </div> --}}
-                        <div class="col-12">
+                        </div>
+                        <div class="col-6">
                             <div class="project-completion-option" id="createSignoffBtn"></div>
                             <img class="mb-2" src="{{ asset('assets/img/create.svg') }}" height="50" />
-                            <div>Create Project Signoff Document</div>
+                            <div class="mb-2">Create Project Signoff Document</div>
 
                             <button type="button" id="create_button" class="btn btn-warning" data-bs-toggle="modal"
                                 data-bs-target="#signoffForm">Create</button>
@@ -477,6 +485,31 @@
                 </div>
             </div>
 
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" tabindex="-1" id="uploadSignOffFile">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Upload Project Signoff Document</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="uploadForm">
+                    <div class="mb-3">
+                        <label for="signoffFile" class="form-label">Select file to upload:</label>
+                        <input type="file" class="form-control" id="signoffFile" name="signoffFile" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="uploadSignOffDocButton">Upload</button>
+                <span id="spinner2" class="spinner-border spinner-border-sm text-dark ms-2" style="display:none;"></span>
+            </div>
         </div>
     </div>
 </div>

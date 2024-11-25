@@ -7,6 +7,7 @@ use App\Models\tbl_attachments;
 use App\Models\tbl_business_unit;
 use App\Models\tbl_cashAdvance;
 use App\Models\tbl_productLine;
+use App\Models\tbl_project_signoff_attachment;
 use App\Models\tbl_project_type_list;
 use App\Models\tbl_time_list;
 use App\Models\tbl_report_list;
@@ -630,6 +631,7 @@ class ISupportController extends Controller
             $ProjectSave->creator_email = $StoreData['email'] ?? null;
             $ProjectSave->pm_email = $StoreData['pm_email'] ?? null;
             $ProjectSave->created_date = $StoreData['created_date'] ?? null;
+            $ProjectSave->status = $StoreData['projectListStatus'];
 
             $ProjectSave->save();
 
@@ -697,37 +699,25 @@ class ISupportController extends Controller
     {
         $files = $request->file('files');
         $project_id = $request->input('project_id');
-
-        // Retrieve existing attachments from the database
-        $existingAttachments = tbl_proj_attachment::where('proj_id', $project_id)->get();
-
-        // Delete existing files from the directory and remove the database records
-        foreach ($existingAttachments as $attachment) {
-            $filePath = public_path('uploads/Isupport-Attachments/' . $attachment->attachment);
-            if (File::exists($filePath)) {
-                File::delete($filePath);  // Delete the file from the directory
-            }
-            $attachment->delete();  // Delete the record from the database
-        }
-
+    
         if ($files && count($files) > 0) {
             foreach ($files as $file) {
                 // Generate a unique filename
                 $filename = uniqid() . '_' . $file->getClientOriginalName();
-
+    
                 // Specify the destination path
                 $destinationPath = public_path('uploads/Isupport-Attachments');
-
+    
                 // Move the uploaded file to the destination path
                 $file->move($destinationPath, $filename);
-
+    
                 // Save the file path to the database
                 $imageModel = new tbl_proj_attachment();
                 $imageModel->proj_id = $project_id;
                 $imageModel->attachment = $filename;
                 $imageModel->save();
             }
-
+    
             // Return success message
             return response()->json(['message' => 'Files saved successfully'], 200);
         } else {
@@ -735,4 +725,59 @@ class ISupportController extends Controller
             return response()->json(['error' => 'Error while uploading files'], 400);
         }
     }
+
+    public function signOfftAttachment(Request $request)
+    {
+        $files = $request->file('files');
+        $project_id = $request->input('project_id');
+    
+        if ($files && count($files) > 0) {
+            foreach ($files as $file) {
+                // Generate a unique filename
+                $filename = uniqid() . '_' . $file->getClientOriginalName();
+    
+                // Specify the destination path
+                $destinationPath = public_path('uploads/Sign-off-Attachments');
+    
+                // Move the uploaded file to the destination path
+                $file->move($destinationPath, $filename);
+    
+                // Save the file path to the database
+                $imageModel = new tbl_project_signoff_attachment();
+                $imageModel->project_id = $project_id;
+                $imageModel->attachment = $filename;
+                $imageModel->save();
+            }
+    
+            // Return success message
+            return response()->json(['message' => 'Files saved successfully'], 200);
+        } else {
+            Log::error("Error in Saving Files");
+            return response()->json(['error' => 'Error while uploading files'], 400);
+        }
+    }
+
+    public function updateProjectStatus(Request $request)
+    {
+        // Validate the request
+        $request->validate([
+            'project_id' => 'required|exists:tbl_project_list,id', // Make sure the table name matches your database
+            'status' => 'required|string'
+        ]);
+    
+        // Find the project by ID
+        $project = tbl_project_list::find($request->input('project_id'));
+    
+        if (!$project) {
+            return response()->json(['message' => 'Project not found'], 404);
+        }
+    
+        // Update the project status
+        $project->status = $request->input('status');
+        $project->save();
+    
+        return response()->json(['message' => 'Project status updated successfully']);
+    }
+    
+    
 }

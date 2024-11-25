@@ -100,12 +100,16 @@ class tbl_project_list extends Model
         return $this->hasMany(tbl_proj_attachment::class, 'proj_id', 'id');
     }
 
+    public function signOff_attachments(){
+        return $this->hasMany(tbl_project_signoff_attachment::class, 'project_id', 'id');
+    }
+
    ////////////////////////// Isupport Implementation and Maintenance Agreement Datatable Show Data /////////////////////////////////
 
     public function fetchImplementationProjects($projTypeId)
     {
         // return Cache::remember("implementation_projects_{$projTypeId}", 60, function () use ($projTypeId) {
-        return $this->with('businessUnit', 'financial_status', 'project_signoff', 'doer_engineers', 'project_type', 'getTeamMember', 'cashAdvance', 'proj_attachments')
+        return $this->with('businessUnit', 'financial_status', 'project_signoff', 'doer_engineers', 'project_type', 'getTeamMember', 'cashAdvance', 'proj_attachments', 'signOff_attachments')
             ->select(
                 'proj_code',
                 'proj_name',

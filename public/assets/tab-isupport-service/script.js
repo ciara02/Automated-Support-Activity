@@ -754,6 +754,9 @@ $("#saveBtn").off("click").on("click", function () {
     $("#loading-overlay").show();
 
     var projectListId = selectedData[23];
+    var projectListStatus = selectedData[15];
+
+    
 
     $('#projectsignoff_id').val(projectListId);
 
@@ -872,7 +875,8 @@ $("#saveBtn").off("click").on("click", function () {
         endUser: endUser,
         endUserContactNumber: endUserContactNumber,
         endUserLocation: endUserLocation,
-        endUserPhoneEmail: endUserPhoneEmail
+        endUserPhoneEmail: endUserPhoneEmail,
+        projectListStatus: projectListStatus
     };
     
 
@@ -920,7 +924,6 @@ $(document).ready(function () {
     // Store the data when a row is clicked
     $('#implementation-datatable tbody').on('click', 'tr', function () {
         selectedData = table.row(this).data();
-
     });
     
 
@@ -976,6 +979,97 @@ $(document).ready(function () {
             $("#spinner").hide();
         }
     });
+
+    $("#uploadSignOffDocButton").off("click").on("click", function () {
+        var projectListId = selectedData[23];
+        var proj_completed = selectedData[15];
+        $('#projectsignoff_id').val(projectListId);
+    
+        // Get selected files
+        var fileInput = $('#signoffFile')[0].files;
+        var project_id = $('#projectsignoff_id').val();
+    
+        console.log("Attachment: ", project_id);
+    
+        // Show the spinner
+        console.log("Showing the spinner");
+        $("#spinner2").css({"display": "inline-block", "opacity": 1});
+    
+        if (fileInput.length > 0) {
+            var form_data = new FormData();
+            for (var i = 0; i < fileInput.length; i++) {
+                form_data.append('files[]', fileInput[i]);
+            }
+            form_data.append('project_id', project_id);
+    
+            // Log FormData entries
+            form_data.forEach(function (value, key) {
+                console.log(key, value);
+            });
+    
+            $.ajax({
+                url: '/tab-isupport-service/signOfftAttachment',
+                dataType: 'json',
+                cache: false,
+                contentType: false,
+                processData: false,
+                data: form_data,
+                type: 'post',
+                success: function (output) {
+                    console.log('Response from server:', output);
+                    Swal.fire({
+                        text: "Project is completed successfully!",
+                        icon: "success"
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            // Reload the page
+                            location.reload();
+                        }
+                    });
+    
+                    // Hide the spinner after showing the alert
+                    $("#spinner2").hide();
+                    $("#signoffFile").val('');
+    
+                    // Update the project status if it is "On Going"
+                    if (proj_completed === "On Going") {
+                        $.ajax({
+                            url: '/tab-isupport-service/updateProjectStatus',
+                            type: 'post',
+                            data: {
+                                project_id: project_id,
+                                status: 'Completed'
+                            },
+                            success: function (response) {
+                                console.log('Project status updated:', response);
+                            },
+                            error: function (xhr, status, error) {
+                                console.error('Failed to update project status:', error);
+                            }
+                        });
+                    }
+    
+                    // Hide the modal using Bootstrap's modal API
+                    $('#uploadSignOffFile').modal('hide').on('hidden.bs.modal', function () {
+                        $('.modal-backdrop').remove(); // Remove the backdrop
+                    });
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error:', error);
+                    Swal.fire({ text: "Error saving files.", icon: "error" });
+    
+                    // Hide the spinner if an error occurs
+                    $("#spinner2").hide();
+                }
+            });
+        } else {
+            Swal.fire({ text: "Please select at least one file to upload", icon: "warning" });
+    
+            // Hide the spinner if no files are selected
+            $("#spinner").hide();
+        }
+    });    
+       
 });
 
 
