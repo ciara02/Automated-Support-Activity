@@ -1976,10 +1976,6 @@ $(document).ready(function () {
                 return re.test(email);
             }
     
-            function isValidDomain(email) {
-                return email.endsWith("@msi-ecs.com.ph");
-            }
-    
             function getValidEmails(input) {
                 return input.split(',')
                     .map(email => email.trim())
@@ -2046,7 +2042,7 @@ $(document).ready(function () {
                 if (!email) {
                     showError($(this).find('input[id^="act_email_add"]').attr('id'), "*Please provide an email address.");
                     hasEmptyFields = true;
-                } else if (!validateEmail(email) || !isValidDomain(email)) {
+                } else if (!validateEmail(email)) {
                     invalidDomain = true;
                     invalidEmails.push(email);
                 }

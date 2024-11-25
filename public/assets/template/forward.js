@@ -230,17 +230,17 @@ $(document).ready(function () {
         var sendSubject = $('#txtSubject').val();
         var sendMessage = $('#txtMessage').val();
 
-        var invalidEmails = sendTo.filter(email => !validateEmail(email));
+        // var invalidEmails = sendTo.filter(email => !validateEmail(email));
 
-        if (invalidEmails.length > 0) {
-            showError("txtTo", "*Invalid email/s: " + invalidEmails.join(', '));
-            Swal.fire({
-                text: "Please provide valid email addresses ending with @msi-ecs.com.ph. Invalid email/s: " + invalidEmails.join(', '),
-                icon: "warning"
-            });
-            $("#loading-overlay").hide();
-            return; // Abort the process
-        }
+        // if (invalidEmails.length > 0) {
+        //     showError("txtTo", "*Invalid email/s: " + invalidEmails.join(', '));
+        //     Swal.fire({
+        //         text: "Please provide valid email addresses ending with @msi-ecs.com.ph. Invalid email/s: " + invalidEmails.join(', '),
+        //         icon: "warning"
+        //     });
+        //     $("#loading-overlay").hide();
+        //     return; // Abort the process
+        // }
 
         if (sendTo.length === 0) {
             showError("txtTo", "*Please provide an Email Address.");
@@ -426,5 +426,6 @@ function clearModalFields() {
 // Clear the modal fields when the modal is hidden
 $('#forwardmodal').on('hidden.bs.modal', function () {
     clearModalFields();
+    $('#exampleModal').focus(); 
 });
 
