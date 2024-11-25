@@ -29,34 +29,35 @@ class AzureController extends Controller
     {
         // Check if the user is already authenticated
         if (Auth::check()) {
+            // Redirect to the intended URL after successful login
+            return redirect()->intended(route('tab-activity.index')); // Default route if no intended URL
+        Log::debug('Redirecting to: ' . url()->previous());
 
-            return redirect()->route('tab-activity.index');
         }
-
+    
         try {
             $azure_user = Socialite::with('azure')->stateless()->user();
             $user = User::where('email', '=', $azure_user->email)->first();
-
+    
             if (!$user) {
                 $new_user = User::create([
                     'name' => $azure_user->getName(),
                     'email' => $azure_user->getEmail(),
                     'azure_id' => $azure_user->getId()
                 ]);
-
+    
                 Auth::login($new_user);
-                // return view('Activity_Report');
-                return redirect()->route('tab-activity.index');
+                return redirect()->intended(route('tab-activity.index')); // Default route if no intended URL
             } else {
                 Auth::login($user);
-                // return view('Activity_Report');
-                return redirect()->route('tab-activity.index');
+                return redirect()->intended(route('tab-activity.index')); // Default route if no intended URL
             }
         } catch (\Throwable $th) {
             Log::error('Azure Callback Error: ' . $th->getMessage());
             dd('Something went wrong!' . $th->getMessage());
         }
     }
+    
 
     public function logout(Request $request)
     {

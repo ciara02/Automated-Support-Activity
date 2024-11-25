@@ -81,7 +81,7 @@ return [
         'sqlsrv' => [
             'driver' => 'sqlsrv',
             'host' => env('DB_HOST', '10.105.111.151'), // Your SQL Server IP address
-            'port' => env('DB_PORT', '1433'), // Default port for SQL Server
+            // 'port' => env('DB_PORT', '1433'), // Default port for SQL Server
             'database' => env('DB_DATABASE', 'db_ASA_Test'), // Your database name
             'username' => env('DB_USERNAME', 'web_sa_ronnie'), // Your database username
             'password' => env('DB_PASSWORD', 'ronnie@MSSQLSVR3'), // Your database password

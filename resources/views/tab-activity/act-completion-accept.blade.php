@@ -66,7 +66,7 @@
     <div class="datatable_custom_style">
         <div class="datatable_custom_borderbox">
             <div class="table-responsive">
-                <table id="activity-accept-table" class="basic-border" style="width:250%">
+                <table id="activity-accept-table" class="basic-border" style="width:100%">
                     <thead>
                         <tr>
                             <th>Date</th>

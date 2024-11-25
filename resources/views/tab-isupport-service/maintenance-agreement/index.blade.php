@@ -64,7 +64,7 @@
                         Project/Opportunity</a>
                 </div>
         
-                <table id="implementation-datatable" class="basic-border" style="width: 350%;" >
+                <table id="implementation-datatable" class="basic-border" style="width: 150%;" >
                     <thead>
                         <tr>
                             <th>Project Code</th>
@@ -127,7 +127,7 @@
                                         @endif
                                     </td>  
                                     <td class="signoff-status">{{ $project->signoff }}</td>
-                                    <td class="special_ins">
+                                    <td class="special_ins truncate">
                                         {{-- Remove <br /> tags and replace them with a comma --}}
                                         {{ str_replace(['<br>', '<br/>', '<br />'], ', ', $project->special_instruction) }}
                                     </td> 

@@ -1254,7 +1254,7 @@ document.getElementById('updateForm').addEventListener('submit', function(event)
   
   var resellersEmailInput = document.getElementById('resellersEmail');
   var sendCopyToInput = document.getElementById('send_copy_To');
-  // var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   
   if (resellersEmailInput && resellersEmailInput.offsetParent !== null) {
       if (resellersEmailInput.value.trim() === '') {

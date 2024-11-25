@@ -1358,8 +1358,8 @@ function validateFormData() {
             // { element: $('#time_reported1'), name: 'Time Reported From Client' },
             // { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' }
+            { element: $('#venue'), name: 'Venue' }
+            // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
     }
 
@@ -1385,8 +1385,8 @@ function validateFormData() {
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
             { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' }
+            { element: $('#venue'), name: 'Venue' }
+            // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
         if (activityType === "POC (Proof of Concept)") {
             requiredFields.push(
@@ -1425,8 +1425,8 @@ function validateFormData() {
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
             { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' },
+            { element: $('#venue'), name: 'Venue' }
+            // { element: $('#sendcopyto'), name: 'Send Copy To' },
             ////////////////// Customer, Activity Done, Agreements //////////////////////
             // { element: $('#customerReqfield'), name: 'Customer Request' },
             // { element: $('#activity_donefield'), name: 'Activity Done' },
@@ -1455,8 +1455,8 @@ function validateFormData() {
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
             { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' },
+            { element: $('#venue'), name: 'Venue' }
+            // { element: $('#sendcopyto'), name: 'Send Copy To' },
             ////////////////// Customer, Activity Done, Agreements //////////////////////
             // { element: $('#customerReqfield'), name: 'Customer Request' },
             // { element: $('#activity_donefield'), name: 'Activity Done' },
@@ -1486,8 +1486,8 @@ function validateFormData() {
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
             { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' }
+            { element: $('#venue'), name: 'Venue' }
+            // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
         if (activityType === "POC (Proof of Concept)") {
             requiredFields.push(
@@ -1512,8 +1512,8 @@ function validateFormData() {
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
             { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' },
+            { element: $('#venue'), name: 'Venue' }
+            // { element: $('#sendcopyto'), name: 'Send Copy To' },
             ////////////////// Customer, Activity Done, Agreements //////////////////////
             // { element: $('#customerReqfield'), name: 'Customer Request' },
             // { element: $('#activity_donefield'), name: 'Activity Done' },
@@ -1538,9 +1538,9 @@ function validateFormData() {
             { element: $('#Activity_Type'), name: 'Activity Type' },
             { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            { element: $('#engineers_modal_two'), name: 'Engineers' },
+            { element: $('#engineers_modal_two'), name: 'Engineers' }
             // { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' }
+            // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
         if (activityType === "Technical Certification " || activityType === "Sales Certification") {
             requiredFields.push(
@@ -1575,8 +1575,8 @@ function validateFormData() {
             { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' }
+            { element: $('#venue'), name: 'Venue' }
+            // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
         if (activityType === "DIGIKnow") {
             requiredFields.push(
@@ -1976,10 +1976,6 @@ $(document).ready(function () {
                 return re.test(email);
             }
     
-            function isValidDomain(email) {
-                return email.endsWith("@msi-ecs.com.ph");
-            }
-    
             function getValidEmails(input) {
                 return input.split(',')
                     .map(email => email.trim())
@@ -2046,7 +2042,7 @@ $(document).ready(function () {
                 if (!email) {
                     showError($(this).find('input[id^="act_email_add"]').attr('id'), "*Please provide an email address.");
                     hasEmptyFields = true;
-                } else if (!validateEmail(email) || !isValidDomain(email)) {
+                } else if (!validateEmail(email)) {
                     invalidDomain = true;
                     invalidEmails.push(email);
                 }

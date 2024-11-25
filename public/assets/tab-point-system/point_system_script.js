@@ -1,3 +1,158 @@
+// Function to show the loading screen
+function showLoadingScreen() {
+    $('#loadingScreen').show(); // Replace with your loading screen element selector
+}
+
+// Function to hide the loading screen
+function hideLoadingScreen() {
+    $('#loadingScreen').hide(); // Replace with your loading screen element selector
+}
+
+$(document).ready(function() {
+    // Get the CSRF token from the meta tag
+    var csrfToken = $('meta[name="csrf-token"]').attr('content');
+
+    // Set up AJAX to include the CSRF token in the request header
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': csrfToken
+        }
+    });
+
+    $('#create-form').submit(function(event) {
+        event.preventDefault(); // Prevent default form submission
+
+        var formData = new FormData(this);  // Collect form data, including text fields
+
+        // Show the loading screen before making the AJAX request
+        showLoadingScreen();
+
+        // Perform the first AJAX request to store the data
+        $.ajax({
+            url: '/tab-point-system/store', // Replace with the correct URL to the store method
+            type: 'POST',
+            data: formData,
+            processData: false, // Don't process the data
+            contentType: false, // Set content type to false
+            success: function(response) {
+                if (response.status === 'success') {
+                    var pointSystemId = response.id;
+
+                    var fileData = new FormData();
+                    var files = $('#pointsystem_att')[0].files;
+
+                    // Check if there are files selected
+                    if (files.length > 0) {
+                        // If files are selected, append them to fileData
+                        for (var i = 0; i < files.length; i++) {
+                            fileData.append('files[]', files[i]);
+                        }
+
+                        // Perform the second AJAX request to upload the files
+                        $.ajax({
+                            url: '/tab-point-system/uploadPSFiles/' + pointSystemId,
+                            type: 'POST',
+                            data: fileData,
+                            processData: false,
+                            contentType: false,
+                            success: function(response) {
+                                console.log(response); 
+                                if (response.status === 'success') {
+                                    var alertHtml = `
+                                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                        ${response.status_message}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                    </div>
+                                `;
+                                $('#alerts-container').html(alertHtml);  // Append to alerts container
+                                
+                                    
+                                    
+                                    // Hide the loading screen before redirect
+                                    showLoadingScreen();
+                                    
+                                    // Redirect to the desired page after showing the message
+                                    setTimeout(function() {
+                                        window.location.href = response.redirect_url;  // Redirect URL after creation
+                                    }, 2000);  // Delay redirect to allow the message to be visible
+                                } else {
+                                    // Handle errors if any
+                                    Swal.fire({
+                                        icon: 'error',
+                                        title: 'Error',
+                                        text: response.error,
+                                        confirmButtonText: 'Ok'
+                                    });
+                                    hideLoadingScreen(); // Hide loading screen in case of error
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error',
+                                    text: 'Something went wrong during the file upload.',
+                                    confirmButtonText: 'Ok'
+                                });
+                                hideLoadingScreen(); // Hide loading screen in case of error
+                            }
+                        });
+                    } else {
+                        // If no files are selected, show success message and redirect
+                        var alertHtml = `
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                ${response.status_message}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        `;
+                        $('#alerts-container').html(alertHtml);  // Append to alerts container
+                        
+                        // Hide the loading screen before redirect
+                        showLoadingScreen();
+                        
+                        // Redirect after creation (without files)
+                        setTimeout(function() {
+                            window.location.href = response.redirect_url;  // Redirect URL after creation
+                        }, 2000);  // Delay redirect to allow the message to be visible
+                    }
+                } else {
+                    // Handle failure scenario and redirect
+                    window.location.href = response.redirect_url;
+                    hideLoadingScreen(); // Hide loading screen in case of failure
+                }
+            },
+            error: function(xhr, status, error) {
+                // If form submission fails, redirect to a fallback page
+                window.location.href = '/error'; // Replace with an error page or fallback route
+                hideLoadingScreen(); // Hide loading screen in case of error
+            }
+        });
+    });
+});
+
+$('#editform').submit(function(event) {
+    event.preventDefault(); // Prevent the default form submission
+
+    var formData = new FormData(this);  // Create FormData object from form
+
+    $.ajax({
+        url: $(this).attr('action'),  // Use the form action
+        type: 'POST',
+        data: formData,
+        contentType: false,  // Don't set content type
+        processData: false,  // Don't process the data
+        success: function(response) {
+            console.log(response);  // Handle the success response
+            showLoadingScreen();
+        },
+        error: function(xhr, status, error) {
+            console.log(error);  // Handle errors
+            hideLoadingScreen(); 
+        }
+    });
+});
+
+
+
 ////////////////// Point System /////////////////////////////////////////////////////
 document.addEventListener('DOMContentLoaded', function() {
     var dropdown = document.getElementById('pointSystemDropdown');
@@ -203,34 +358,18 @@ function updatePoints(level, points) {
     document.getElementById('pointsDisplay1').innerText = `(${level}.00) points`;
     document.getElementById('pointsDisplay2').innerText = `(${points}.00) amount`;
 }
-///////////////////////////////////////-fetch data-//////////////////////////////////
-$(document).ready(function () {
-
-    $(".clickable-row").click(function () {
-        var recordId = $(this).data("type");
-
-        // Fetch data using AJAX
-        $.ajax({
-            url: "{{ route('tab-point-system.edit-merit-demerit') }}",
-            type: "GET",
-            data: { id: recordId },
-            success: function (data) {
-                // Handle the fetched data, you can display it in a modal or wherever you want
-                console.log(data);
-            },
-            error: function () {
-                console.log("Error fetching data");
-            }
-        });
-    });
-});
 
 ////////////////////////////////////////-disable form-//////////////////////////////////////////////////
 document.addEventListener("DOMContentLoaded", function () {
-    // Get all form elements
-    var formElements = document.querySelectorAll('#editform input, #editform select, #editform textarea');
+    const formElements = document.querySelectorAll('#editform input, #editform select, #editform textarea, #editform a');
+    const editMeritButton = document.getElementById('edit-merit');
+    const uploadFileEdit = document.getElementById('uploadFileEdit');
 
-    // Set input and textarea elements to readonly and disable select and radio
+    if (uploadFileEdit) {
+        $(uploadFileEdit).hide();
+    }
+
+    // Disable form elements by default
     formElements.forEach(function (element) {
         if (!element.classList.contains('always-readonly')) {
             if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
@@ -241,12 +380,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             } else if (element.tagName === 'SELECT') {
                 element.setAttribute('disabled', true);
+            } else if (element.tagName === 'A') {
+                element.style.pointerEvents = 'none'; // Disable clickability
+                element.style.cursor = 'default'; // Change cursor appearance
             }
         }
     });
 
-    // Enable the form on "Edit" button click
-    var editMeritButton = document.getElementById('edit-merit');
+    // Enable form and delete buttons on "Edit" click
     if (editMeritButton) {
         editMeritButton.addEventListener('click', function () {
             formElements.forEach(function (element) {
@@ -259,14 +400,68 @@ document.addEventListener("DOMContentLoaded", function () {
                         }
                     } else if (element.tagName === 'SELECT') {
                         element.removeAttribute('disabled');
+                    } else if (element.tagName === 'A') {
+                        element.style.pointerEvents = 'auto'; // Enable clickability
+                        element.style.cursor = 'pointer'; // Restore cursor appearance
                     }
                 }
             });
+
             document.getElementById('save-merit').removeAttribute('disabled');
             this.setAttribute('disabled', true); // Disable the "Edit" button
+
+            document.querySelectorAll('.delete-file-btn').forEach(function (button) {
+                button.style.display = 'inline-block';
+            });
+
+            if (uploadFileEdit) {
+                $(uploadFileEdit).show();
+            }
         });
     }
 
+    // Delegate the delete button click event to a parent element for dynamic handling
+    document.getElementById('pointsystem_att_edit_Display').addEventListener('click', function (event) {
+        if (event.target && event.target.classList.contains('delete-file-btn')) {
+            const button = event.target;
+            const fileName = button.getAttribute('data-file');
+
+            Swal.fire({
+                title: 'Are you sure?',
+                text: 'You won\'t be able to revert this!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    fetch('/tab-point-system/delete-attachment', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        body: JSON.stringify({ attachment: fileName })
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                Swal.fire('Deleted!', data.message, 'success');
+                                // Remove the attachment from the DOM
+                                button.parentElement.remove();
+                            } else {
+                                Swal.fire('Error!', data.message, 'error');
+                            }
+                        })
+                        .catch(error => {
+                            Swal.fire('Error!', 'An error occurred while deleting the attachment.', 'error');
+                            console.error(error);
+                        });
+                }
+            });
+        }
+    });
 });
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -467,9 +662,9 @@ $(document).ready(function () {
 
 
 
-document.getElementById('create-form').addEventListener('submit', function(event) {
-    document.getElementById('loadingScreen').style.display = 'flex';
-});
+// document.getElementById('create-form').addEventListener('submit', function(event) {
+//     document.getElementById('loadingScreen').style.display = 'flex';
+// });
 
 
 //////////////////////////////////refresh button////////////////////////////////////
@@ -477,4 +672,3 @@ document.getElementById('removeButton').addEventListener('click', function () {
     document.getElementById('meritdemeritDropdown').selectedIndex = 0;
     document.getElementById('approvalDropdown').selectedIndex = 0;
 });
-
