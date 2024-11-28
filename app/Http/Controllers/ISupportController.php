@@ -636,10 +636,18 @@ class ISupportController extends Controller
             $projectDate = $ProjectSave->created_Date;
 
             // Find the existing project record by ID
+            $cashAdvanceValue = is_numeric($StoreData['cashAdvance']) 
+            ? (float)$StoreData['cashAdvance'] 
+            : 0.0; // Default to 0.0 if not numeric or empty
+            
             $cashadvance = tbl_cashAdvance::firstOrNew(['project_id' => $Project_id]);
             $cashadvance->project_id = $Project_id;
-            $cashadvance->cash_advance = $StoreData['cashAdvance'];
+            $cashadvance->cash_advance = $cashAdvanceValue;
             $cashadvance->save();
+        
+            
+            Log::info('Cash Advance Value:', ['cashAdvance' => $StoreData['cashAdvance']]);
+
 
             // // Find the existing project record by ID
             $businessUnit = tbl_business_unit::firstOrNew(['id' => $Project_id]);
