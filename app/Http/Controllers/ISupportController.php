@@ -669,29 +669,42 @@ class ISupportController extends Controller
             $Engineers = $StoreData['engineers'];
 
             if ($Engineers) {
-                tbl_projectMember::where('project_id', $Project_id)->delete();
                 // Fetch engineers from LDAP
                 $ldapEngineers = LDAPEngineer::fetchFromLDAP();
-
-                if (is_array($Engineers)) {
-                    foreach ($Engineers as $engineerName) {
-                        foreach ($ldapEngineers as $ldapEngineer) {
-                            if ($ldapEngineer->fullName === trim($engineerName)) {
-                                $projectMember = new tbl_projectMember();
-                                $projectMember->eng_name = $ldapEngineer->fullName;
-                                $projectMember->eng_email = $ldapEngineer->email;
-                                $projectMember->project_id = $Project_id;
-                                $projectMember->date_assigned = $projectDate;
-                                $projectMember->save();
-                            }
+            
+                // Fetch existing project members
+                $existingEngineers = tbl_projectMember::where('project_id', $Project_id)->pluck('eng_name')->toArray();
+            
+                // Find engineers to remove
+                $engineersToRemove = array_diff($existingEngineers, $Engineers);
+            
+                // Find engineers to add
+                $engineersToAdd = array_diff($Engineers, $existingEngineers);
+            
+                // Remove engineers no longer in the form
+                if (!empty($engineersToRemove)) {
+                    tbl_projectMember::where('project_id', $Project_id)
+                        ->whereIn('eng_name', $engineersToRemove)
+                        ->delete();
+                }
+            
+                // Add new engineers from the form
+                foreach ($engineersToAdd as $engineerName) {
+                    foreach ($ldapEngineers as $ldapEngineer) {
+                        if ($ldapEngineer->fullName === trim($engineerName)) {
+                            $projectMember = new tbl_projectMember();
+                            $projectMember->eng_name = $ldapEngineer->fullName;
+                            $projectMember->eng_email = $ldapEngineer->email;
+                            $projectMember->project_id = $Project_id;
+                            $projectMember->date_assigned = $projectDate;
+                            $projectMember->save();
                         }
                     }
-                } else {
-                    Log::error("Error occurred while processing Engineers.");
                 }
             } else {
                 Log::error("No engineers data found in the request.");
             }
+            
 
 
             return response()->json(['success' => true]);
