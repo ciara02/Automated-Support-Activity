@@ -618,38 +618,44 @@ class ISupportController extends Controller
             $paymentStatus->updated_by = Auth::user()->name;
             $paymentStatus->save();            
 
-            $Engineers = $StoreData['engineers'];
+            $Engineers = $StoreData['engineers'] ?? []; // Default to an empty array if not provided
 
-            if ($Engineers) {              
-                $ldapEngineers = LDAPEngineer::fetchFromLDAP();
-            
+            if (empty($Engineers)) {
+                // Remove all engineers if none are selected
+                tbl_projectMember::where('project_id', $Project_id)->delete();
+            } else {
+                // Fetch existing project members
                 $existingEngineers = tbl_projectMember::where('project_id', $Project_id)->pluck('eng_name')->toArray();
             
+                // Determine engineers to remove and add
                 $engineersToRemove = array_diff($existingEngineers, $Engineers);
-            
                 $engineersToAdd = array_diff($Engineers, $existingEngineers);
             
+                // Remove engineers no longer in the list
                 if (!empty($engineersToRemove)) {
                     tbl_projectMember::where('project_id', $Project_id)
                         ->whereIn('eng_name', $engineersToRemove)
                         ->delete();
                 }
             
+                // Fetch engineers from LDAP (assuming this returns full details)
+                $ldapEngineers = LDAPEngineer::fetchFromLDAP();
+            
+                // Add new engineers
                 foreach ($engineersToAdd as $engineerName) {
                     foreach ($ldapEngineers as $ldapEngineer) {
                         if ($ldapEngineer->fullName === trim($engineerName)) {
-                            $projectMember = new tbl_projectMember();
-                            $projectMember->eng_name = $ldapEngineer->fullName;
-                            $projectMember->eng_email = $ldapEngineer->email;
-                            $projectMember->project_id = $Project_id;
-                            $projectMember->date_assigned = $projectDate;
-                            $projectMember->save();
+                            tbl_projectMember::create([
+                                'eng_name' => $ldapEngineer->fullName,
+                                'eng_email' => $ldapEngineer->email,
+                                'project_id' => $Project_id,
+                                'date_assigned' => $projectDate,
+                            ]);
                         }
                     }
                 }
-            } else {
-                Log::error("No engineers data found in the request.");
             }
+            
             
 
 
