@@ -34,11 +34,9 @@ use Illuminate\Support\Facades\File;
 
 class ISupportController extends Controller
 {
-    // IMPLEMENTATION MENU
 
     public function fetchImplementationProjects($projTypeId)
     {
-        // Create an instance of tbl_project_list
         $projectList = new tbl_project_list();
 
         return $projectList->fetchImplementationProjects($projTypeId);
@@ -60,7 +58,7 @@ class ISupportController extends Controller
 
     public function getEngineers(Request $request)
     {
-        $term = $request->input('term'); // Get the search term from the request
+        $term = $request->input('term'); 
 
         $engineers = tbl_engineers::where('engr_name', 'like', "%$term%")
             ->distinct()
@@ -96,10 +94,8 @@ class ISupportController extends Controller
         $dateTo = $request->input('dateTo');
         $engineers = $request->input('engineer');
 
-        // Create an instance of tbl_projectSignOff model
         $projectSignOff = new tbl_projectSignOff();
 
-        // Use the model method to search projects
         $projects = $projectSignOff->projectSignOffSearch($dateFrom, $dateTo, $engineers);
 
         return view('tab-isupport-service.project-sign-off.index', compact('projects'));
@@ -110,18 +106,15 @@ class ISupportController extends Controller
     {
         $term = $request->input('term');
         try {
-            // Assuming `ProjectQuery` class has a method to retrieve ERP project codes
             $projectCodeQuery = new ProjectQuery();
             $projectCodes = $projectCodeQuery->get_ERPprojects($term);
 
-            // Extract only the `code` property from each item in the result array
             $projectCodes = array_map(function ($project) {
                 return $project->code;
             }, $projectCodes);
 
             return response()->json(['data' => $projectCodes]);
         } catch (\Exception $e) {
-            // Log the error for debugging
             Log::error('Error fetching ERP Project Codes: ' . $e->getMessage());
             return response()->json(['data' => []], 500);
         }
@@ -131,7 +124,6 @@ class ISupportController extends Controller
     {
         $term = $request->input('term');
 
-        // Assuming `ProjectQuery` class has a method to retrieve ERP business units
         $businessUnitQuery = new ProjectQuery();
         $businessUnit = $businessUnitQuery->get_ERP_BusinessUnit($term); // Assuming you have a method like this
 
@@ -262,12 +254,9 @@ class ISupportController extends Controller
                 $cashValue->project_id = $tbl_project->id;
                 $cashValue->cash_advance = $cashAdvance;
 
-                // Attempt to save the record
                 if ($cashValue->save()) {
-                    // Record saved successfully
                     echo "Record saved successfully!";
                 } else {
-                    // Error occurred while saving the record
                     echo "Error: " . $cashValue->getError();
                 }
             }
@@ -276,7 +265,6 @@ class ISupportController extends Controller
                 is_array($teamMembers) && is_array($teamMembersEmailArray) && is_array($teamMembersDateAssigned) &&
                 count($teamMembers) === count($teamMembersEmailArray) && count($teamMembers) === count($teamMembersDateAssigned)
             ) {
-                // Iterate over the array of engineers' names
                 for ($i = 0; $i < count($teamMembers); $i++) {
                     $pm_engineer = new tbl_projectMember();
                     $pm_engineer->project_id = $tbl_project->id; // Set the foreign key to the id of the newly created activity report
@@ -287,39 +275,27 @@ class ISupportController extends Controller
                 }
             }
 
-            // Retrieve the uploaded file
             $file = $request->file('implementationSupportingDocument');
 
-            // Check if a file has been uploaded
             if ($file) {
-                // Generate a unique filename
                 $filename = uniqid() . '_' . $file->getClientOriginalName();
 
-                // Specify the destination path
                 $destinationPath = storage_path('app/public/uploads');
 
-                // Move the uploaded file to the destination path
                 $file->move($destinationPath, $filename);
 
-                // Save the file path to the database
                 $imageModel = new tbl_proj_attachment;
                 $imageModel->proj_id = $tbl_project->id;
                 $imageModel->attachment = $filename;
                 $imageModel->save();
             } else {
-                // Handle the case where no file has been uploaded
-                // For example, you can display a message to the user or perform other actions
-                // Here, we're setting a default value for the filename
+        
                 $filename = null;
 
-                // You can also display a message to the user if needed
-                // For example:
-                // return redirect()->back()->with('error', 'No file uploaded.');
             }
 
             return redirect()->route('tab-isupport-service.implementation.index')->with('success', 'New Project created successfully');
         } catch (ValidationException $e) {
-            // Handle validation errors
             dd($e->getMessage());
         }
     }
@@ -331,7 +307,6 @@ class ISupportController extends Controller
 
     public function editProjectSignoffModal(Request $request)
     {
-        // Validate the incoming request data
         $request->validate([
             'reseller_input' => 'required',
             'endUser_input' => 'required',
@@ -340,41 +315,35 @@ class ISupportController extends Controller
 
         $id = $request->input('project_id');
         try {
-            // Retrieve the existing record from the primary table (tbl_project_list)
             $project_list = tbl_project_list::findOrFail($id);
 
-            // Retrieve the existing record from the project sign off table (tbl_projectSignOff)
             $project_signoff = tbl_projectSignOff::where('project_id', $id)->firstOrFail();
 
-            // Check if the submitted data is different from the existing data
             if (
                 $project_list->reseller != $request->input('reseller_input') ||
                 $project_list->endUser != $request->input('endUser_input') ||
                 $project_signoff->deliverables != $request->input('Deliverables_Input')
             ) {
 
-                // Update the attributes of the existing record in tbl_project_list
                 $project_list->update([
                     'reseller' => $request->input('reseller_input'),
                     'endUser' => $request->input('endUser_input'),
                 ]);
 
-                // Update the attributes of the existing record in tbl_projectSignOff
                 $project_signoff->update([
                     'deliverables' => $request->input('Deliverables_Input'),
                 ]);
 
-                // Return a success response for AJAX requests
                 return response()->json(['message' => 'Project sign-off updated successfully']);
             } else {
-                // Return a response indicating that there were no changes
+
                 return response()->json(['message' => 'No changes were made']);
             }
         } catch (ValidationException $e) {
-            // Handle validation errors
+
             return response()->json(['error' => $e->errors()], 422);
         } catch (\Exception $e) {
-            // Handle any other exceptions
+
             return response()->json(['error' => 'An error occurred while updating the project sign-off'], 500);
         }
     }
@@ -384,7 +353,6 @@ class ISupportController extends Controller
         $engineers = $request->input('engineers');
         $projectId = $request->input('projectId');
 
-        // Ensure engineers and project IDs are arrays
         $engineerNames = is_array($engineers) ? $engineers : [$engineers];
         $projectIds = is_array($projectId) ? $projectId : [$projectId];
 
@@ -421,28 +389,25 @@ class ISupportController extends Controller
 
                 $durationInHours = (strtotime($MandaytimeTo) - strtotime($MandaytimeFrom)) / (60 * 60);
 
-                // Calculate the duration in days
                 $manday->durationInDays = $durationInHours / 8;
 
-                // Add durationInDays to respective engineer's mandays
+
                 $engineerName = $manday->MandayEngr->engr_name;
                 if (!isset($engineerMandays[$engineerName])) {
                     $engineerMandays[$engineerName] = 0;
                 }
                 $engineerMandays[$engineerName] += $manday->durationInDays;
 
-                // Add durationInDays to total mandays for all engineers
                 $totalMandaysAll += $manday->durationInDays;
             }
         }
 
-        // Create a new property to store the total mandays for all engineers
+
         $getTotalManday->totalMandaysAll = $totalMandaysAll;
 
-        // Add a property to store the total mandays for each engineer
         $getTotalManday->engineerMandays = $engineerMandays;
 
-        // Return the response in JSON format
+
         return response()->json([
             'totalMandaysAll' => $totalMandaysAll,
             'engineerMandays' => $engineerMandays,
@@ -453,10 +418,8 @@ class ISupportController extends Controller
     {
         $projectId = $request->input('projectId');
     
-        // Ensure project ID is an array
         $projectIds = is_array($projectId) ? $projectId : [$projectId];
     
-        // Fetch relevant columns based on project IDs
         $getMandayRef = tbl_activityReport::whereIn('ar_project', $projectIds)
             ->get([
                 'ar_refNo', 
@@ -494,20 +457,20 @@ class ISupportController extends Controller
             ]); 
 
             foreach ($getMandayRef as $activityReport) {
-                // Fetch multiple values from the related tables in one query where possible
+
                 $activityTypeName = tbl_activityType_list::where('type_id', $activityReport->ar_activityType)->value('type_name');
-                $activityReport->ar_activityType = $activityTypeName; // Set the activity type name
+                $activityReport->ar_activityType = $activityTypeName; 
                 
                 $activityReportName = tbl_report_list::where('report_id', $activityReport->ar_report)->value('report_name');
-                $activityReport->ar_report = $activityReportName; // Set the report name
+                $activityReport->ar_report = $activityReportName; 
                 
                 $activityStatustName = tbl_status_list::where('status_id', $activityReport->ar_status)->value('status_name');
-                $activityReport->ar_status = $activityStatustName; // Set the status name
+                $activityReport->ar_status = $activityStatustName; 
                 
                 $programsName = tbl_program_list::where('program_id', $activityReport->ar_program)->value('program_name');
-                $activityReport->ar_program = $programsName; // Set the program name
+                $activityReport->ar_program = $programsName; 
             
-                // Fetch time values from the time list
+
                 $times = tbl_time_list::whereIn('key_id', [
                     $activityReport->ar_timeReported, 
                     $activityReport->ar_timeExpected, 
@@ -518,12 +481,11 @@ class ISupportController extends Controller
                 $activityReport->ar_timeExpected = $times[$activityReport->ar_timeExpected] ?? null;
                 $activityReport->ar_timeExited = $times[$activityReport->ar_timeExited] ?? null;
             
-                // Fetch related engineers and product lines
                 $activityReport->engineers = tbl_engineers::where('engr_ar_id', $activityReport->ar_id)->pluck('engr_name');
                 $activityReport->prod_engineers = tbl_prodEngineers::where('prodEngr_ar_id', $activityReport->ar_id)->pluck('prodEngr_name');
                 $activityReport->product_line = tbl_productLine::where('ar_id', $activityReport->ar_id)->pluck('ProductLine');
             
-                // Fetch project-related information
+
                 $project = tbl_project_list::where('id', $activityReport->ar_project)
                     ->select('proj_name', 'proj_type_id')
                     ->first();
@@ -548,20 +510,15 @@ class ISupportController extends Controller
     {
         $projectId = $request->input('projectId');
 
-        // Ensure project ID is an array
         $projectIds = is_array($projectId) ? $projectId : [$projectId];
 
-        // Fetch payment status based on project IDs
         $paymentStatus = tbl_payment::whereIn('project_id', $projectIds)
-            ->select('payment_status', 'updated_by', 'date') // Select payment_status, updated_by, and date
+            ->select('payment_status', 'updated_by', 'date') 
             ->get()
             ->map(function ($payment) {
-                // Ensure the date is an integer before conversion
                 if (is_numeric($payment->date)) {
-                    // Convert the integer timestamp to 'Y-m-d' format
                     $payment->date = date('Y-m-d', $payment->date);
                 } else {
-                    // Handle cases where the date is not a valid timestamp
                     $payment->date = null;
                 }
                 return $payment;
@@ -576,7 +533,6 @@ class ISupportController extends Controller
     public function saveEditProject(Request $request)
     {
         try {
-            // Decode the JSON data
             $StoreData = json_decode($request->input('projectdata'), true);
 
             if (json_last_error() !== JSON_ERROR_NONE) {
@@ -589,14 +545,12 @@ class ISupportController extends Controller
                 throw new \Exception('Project ID is missing');
             }
 
-            // Find the existing project record by ID
             $ProjectSave = tbl_project_list::find($Project_id);
 
             if (!$ProjectSave) {
                 throw new \Exception('Project not found');
             }
 
-            // Update the project fields
             $ProjectSave->proj_code = $StoreData['projectCode'];
             $ProjectSave->proj_startDate = $StoreData['projectPeriodFrom'];
             $ProjectSave->proj_endDate = $StoreData['projectPeriodTo'];
@@ -635,10 +589,9 @@ class ISupportController extends Controller
 
             $projectDate = $ProjectSave->created_Date;
 
-            // Find the existing project record by ID
             $cashAdvanceValue = is_numeric($StoreData['cashAdvance']) 
             ? (float)$StoreData['cashAdvance'] 
-            : 0.0; // Default to 0.0 if not numeric or empty
+            : 0.0; 
             
             $cashadvance = tbl_cashAdvance::firstOrNew(['project_id' => $Project_id]);
             $cashadvance->project_id = $Project_id;
@@ -649,16 +602,13 @@ class ISupportController extends Controller
             Log::info('Cash Advance Value:', ['cashAdvance' => $StoreData['cashAdvance']]);
 
 
-            // // Find the existing project record by ID
             $businessUnit = tbl_business_unit::firstOrNew(['id' => $Project_id]);
             $businessUnit->id = $Project_id;
             $businessUnit->business_unit = $StoreData['businessUnit'];
             $businessUnit->save();
 
-            // Check if ref_date is set and convert it to an integer if possible
             $refDate = isset($StoreData['ref_date']) ? strtotime($StoreData['ref_date']) : null;
-
-            // Find the existing project record by ID
+  
             $paymentStatus = new tbl_payment();
             $paymentStatus->payment_status = $StoreData['payment_stat'];
             $paymentStatus->date = $refDate;
@@ -668,27 +618,21 @@ class ISupportController extends Controller
 
             $Engineers = $StoreData['engineers'];
 
-            if ($Engineers) {
-                // Fetch engineers from LDAP
+            if ($Engineers) {              
                 $ldapEngineers = LDAPEngineer::fetchFromLDAP();
             
-                // Fetch existing project members
                 $existingEngineers = tbl_projectMember::where('project_id', $Project_id)->pluck('eng_name')->toArray();
             
-                // Find engineers to remove
                 $engineersToRemove = array_diff($existingEngineers, $Engineers);
             
-                // Find engineers to add
                 $engineersToAdd = array_diff($Engineers, $existingEngineers);
             
-                // Remove engineers no longer in the form
                 if (!empty($engineersToRemove)) {
                     tbl_projectMember::where('project_id', $Project_id)
                         ->whereIn('eng_name', $engineersToRemove)
                         ->delete();
                 }
             
-                // Add new engineers from the form
                 foreach ($engineersToAdd as $engineerName) {
                     foreach ($ldapEngineers as $ldapEngineer) {
                         if ($ldapEngineer->fullName === trim($engineerName)) {
@@ -719,30 +663,24 @@ class ISupportController extends Controller
         $files = $request->file('files');
         $project_id = $request->input('project_id');
 
-        // Retrieve existing attachments from the database
         $existingAttachments = tbl_proj_attachment::where('proj_id', $project_id)->get();
 
-        // Delete existing files from the directory and remove the database records
         foreach ($existingAttachments as $attachment) {
             $filePath = public_path('uploads/Isupport-Attachments/' . $attachment->attachment);
             if (File::exists($filePath)) {
-                File::delete($filePath);  // Delete the file from the directory
+                File::delete($filePath); 
             }
-            $attachment->delete();  // Delete the record from the database
+            $attachment->delete();  
         }
 
         if ($files && count($files) > 0) {
             foreach ($files as $file) {
-                // Generate a unique filename
                 $filename = uniqid() . '_' . $file->getClientOriginalName();
 
-                // Specify the destination path
                 $destinationPath = public_path('uploads/Isupport-Attachments');
 
-                // Move the uploaded file to the destination path
                 $file->move($destinationPath, $filename);
 
-                // Save the file path to the database
                 $imageModel = new tbl_proj_attachment();
                 $imageModel->proj_id = $project_id;
                 $imageModel->attachment = $filename;
