@@ -267,10 +267,10 @@ class ISupportController extends Controller
             ) {
                 for ($i = 0; $i < count($teamMembers); $i++) {
                     $pm_engineer = new tbl_projectMember();
-                    $pm_engineer->project_id = $tbl_project->id; // Set the foreign key to the id of the newly created activity report
-                    $pm_engineer->eng_email = $teamMembersEmailArray[$i]; // Set the engineer's email
-                    $pm_engineer->eng_name = $teamMembers[$i]; // Set the engineer's name
-                    $pm_engineer->date_assigned = $teamMembersDateAssigned[$i]; // Set the date assigned
+                    $pm_engineer->project_id = $tbl_project->id; 
+                    $pm_engineer->eng_email = $teamMembersEmailArray[$i]; 
+                    $pm_engineer->eng_name = $teamMembers[$i]; 
+                    $pm_engineer->date_assigned = $teamMembersDateAssigned[$i]; 
                     $pm_engineer->save();
                 }
             }
