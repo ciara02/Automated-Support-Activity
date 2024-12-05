@@ -39,12 +39,31 @@ class crud_model extends Model
                     'ar_activityDate',
                     'ar_date_filed',
                     'ar_refNo',
+                    DB::raw("
+                    (SELECT 
+                        STUFF(
+                            (SELECT ', ' + eng.engr_name 
+                             FROM tbl_engineers eng 
+                             WHERE eng.engr_ar_id = tbl_activityReport.ar_id 
+                             FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 
+                        1, 1, '') 
+                    ) as EngrNames
+                "),
                     'engr_name',
                     'tr.key_time as time_reported',
                     't_exited.key_time as time_exited',
                     'report_name',
                     'type_name',
-                    DB::raw("(SELECT STUFF((SELECT ',' + pl.ProductLine FROM tbl_productLine pl WHERE pl.ar_id = tbl_activityReport.ar_id FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 1, '')) as ProductLine"),
+                    DB::raw("
+                    (SELECT 
+                        STUFF(
+                            (SELECT ', ' + pl.ProductLine 
+                             FROM tbl_productLine pl 
+                             WHERE pl.ar_id = tbl_activityReport.ar_id 
+                             FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 
+                        1, 1, '') 
+                    ) as ProductLine
+                "),
                     'ar_activity',
                     'ar_resellers',
                     'ar_venue',

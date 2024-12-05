@@ -119,12 +119,12 @@
                         <tr>
                             <td>{{ $result->ar_activityDate }}</td>
                             <td>{{ $result->ar_refNo }}</td>
-                            <td>{{ $result->engr_name }}</td>
+                            <td class='truncate'>{{ $result->EngrNames }}</td>
                             <td>{{ $result->time_reported }}</td>
                             <td>{{ $result->time_exited }}</td>
                             <td>{{ $result->report_name }}</td>
                             <td>{{ $result->type_name }}</td>
-                            <td>{{ $result->ProductLine }}</td>
+                            <td class='truncate'>{{ $result->ProductLine }}</td>
                             <td>{{ $result->ar_activity }}</td>
                             <td>{{ $result->ar_resellers }}</td>
                             <td>{{ $result->ar_venue }}</td>
