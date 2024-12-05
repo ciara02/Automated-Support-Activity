@@ -91,6 +91,16 @@ class PointSystemController extends Controller
                 $engineer->engr_name = $engineerName;
                 $engineer->save();
                 
+                   // Optional: Send email notification (commented out for now)
+                   $editUrl = url('/tab-point-system/edit-merit-demerit-approval/editForApproval/' . $tbl_pointSystem->id);
+
+                //    Mail::to(['ciara_dymosco@msi-ecs.com.ph'])
+                //    ->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl));
+                
+                   Mail::to(['MSITPSHeads@msi-ecs.com.ph'])
+                       ->cc(['TPSB@msi-ecs.com.ph', 'TPSA@msi-ecs.com.ph'])
+                       ->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl));
+
                 session()->flash('status', 'You have successfully created a merit and demerit request. Kindly wait for approval. Thank you');
     
                 // Return JSON response with redirect URL and status message
@@ -103,11 +113,7 @@ class PointSystemController extends Controller
                 ]);
                 
                 
-                // Optional: Send email notification (commented out for now)
-                $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $tbl_pointSystem->id);
-                Mail::to(['MSITPSHeads@msi-ecs.com.ph'])
-                    ->cc(['TPSB@msi-ecs.com.ph', 'TPSA@msi-ecs.com.ph'])
-                    ->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl));
+             
             }
             
             // Redirect with success message
@@ -308,7 +314,7 @@ class PointSystemController extends Controller
             // Update status to 'Approved'
             $record->update(['status' => 'Approved']);
 
-            $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
+            $editUrl = url('/tab-point-system/edit-merit-demerit-approval/editForApproval/' . $record->id);
 
             Mail::to([
                 'MSITPSHeads@msi-ecs.com.ph'
@@ -337,7 +343,7 @@ class PointSystemController extends Controller
             // Update status to 'Disapproved'
             $record->update(['status' => 'Disapproved']);
 
-            $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
+            $editUrl = url('/tab-point-system/edit-merit-demerit-approval/editForApproval/' . $record->id);
 
             Mail::to([
                 'MSITPSHeads@msi-ecs.com.ph'
@@ -373,8 +379,8 @@ class PointSystemController extends Controller
                 'points' => 'required',
                 'author' => 'required',
                 'createdDate' => 'required',
-                'files' => 'nullable|array',  // Allow files as an array
-                'files.*' => 'file|mimes:jpg,png,pdf,docx|max:2048', // File validation rules
+                'files' => 'nullable|array',  
+               'files.*' => 'file|mimes:jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar|max:20480',
             ]);
     
             // Handle file upload only if there are new files
@@ -446,7 +452,7 @@ class PointSystemController extends Controller
             // No need to check for changes since the record is being updated directly
             $record = tbl_pointSystem::findOrFail($id);
           
-            $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
+            $editUrl = url('/tab-point-system/edit-merit-demerit-approval/editForApproval/' . $record->id);
 
                  // Check if the email has been sent recently (within the last 3 seconds)
             $lastEmailSent = Cache::get('last_email_sent_' . $id);
@@ -508,7 +514,7 @@ class PointSystemController extends Controller
                 'points' => $request->input('points'),
             ]);
 
-            $editUrl = url('/tab-point-system/edit-merit-demerit-approval/edit/' . $record->id);
+            $editUrl = url('/tab-point-system/edit-merit-demerit-approval/editForApproval/' . $record->id);
 
             Mail::to([
                 'MSITPSHeads@msi-ecs.com.ph'

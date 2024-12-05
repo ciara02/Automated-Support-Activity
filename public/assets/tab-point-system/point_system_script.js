@@ -364,6 +364,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const formElements = document.querySelectorAll('#editform input, #editform select, #editform textarea, #editform a');
     const editMeritButton = document.getElementById('edit-merit');
     const uploadFileEdit = document.getElementById('uploadFileEdit');
+    const backButton = document.getElementById('cancel');
 
     if (uploadFileEdit) {
         $(uploadFileEdit).hide();
@@ -371,7 +372,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Disable form elements by default
     formElements.forEach(function (element) {
-        if (!element.classList.contains('always-readonly')) {
+        if (!element.classList.contains('always-readonly') && element !== backButton) {
             if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
                 if (element.type === 'radio') {
                     element.setAttribute('disabled', true);
@@ -380,7 +381,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             } else if (element.tagName === 'SELECT') {
                 element.setAttribute('disabled', true);
-            } else if (element.tagName === 'A') {
+            } else if (element.tagName === 'A' && element !== backButton) {
                 element.style.pointerEvents = 'none'; // Disable clickability
                 element.style.cursor = 'default'; // Change cursor appearance
             }
@@ -391,7 +392,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (editMeritButton) {
         editMeritButton.addEventListener('click', function () {
             formElements.forEach(function (element) {
-                if (!element.classList.contains('always-readonly')) {
+                if (!element.classList.contains('always-readonly') && element !== backButton) {
                     if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
                         if (element.type === 'radio') {
                             element.removeAttribute('disabled');
@@ -400,7 +401,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         }
                     } else if (element.tagName === 'SELECT') {
                         element.removeAttribute('disabled');
-                    } else if (element.tagName === 'A') {
+                    } else if (element.tagName === 'A' && element !== backButton) {
                         element.style.pointerEvents = 'auto'; // Enable clickability
                         element.style.cursor = 'pointer'; // Restore cursor appearance
                     }
