@@ -148,14 +148,19 @@
 
 
 .custom-alert {
-  padding: 20px;
-  background-color: #04AA6D;
-  color: #ffffff;
+  padding:15px; /* Matches Bootstrap's alert padding */
+  background-color: #d4edda; /* Custom background color */
+  color: #155724; /* White text color */
+  border-radius: 0.375rem; /* Rounded corners similar to Bootstrap */
+  border: 1px solid #c3e6cb; /* Consistent border */
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); /* Subtle shadow for a modern look */
+  font-size: 1rem; /* Match Bootstrap's font size */
+  margin-bottom: 1rem; /* Space below the alert */
 }
 
 .closebtnnotif {
   margin-left: 15px;
-  color: white;
+  color: 155724;
   font-weight: bold;
   float: right;
   font-size: 22px;

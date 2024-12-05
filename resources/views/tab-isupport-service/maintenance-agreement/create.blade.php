@@ -224,7 +224,7 @@
             <div class="row mt-3">
                 <div class="col-md-4">
                     <label for="implementationSupportingDocument" class="form-label">Attach Supporting Documents Here:</label>
-                    <input class="form-control" type="file" name="implementationSupportingDocument" id="implementationSupportingDocument" multiple>
+                    <input class="form-control" type="file" name="implementationSupportingDocument[]" id="implementationSupportingDocument" multiple>
                 </div>
             </div>
 

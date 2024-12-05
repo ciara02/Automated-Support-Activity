@@ -197,7 +197,8 @@ class ISupportController extends Controller
                 'pm_email' => 'nullable',
                 'created_date' => 'nullable',
 
-                'implementationSupportingDocument' => 'nullable|image|mimes:jpeg,png,jpg,gif,pdf|max:10240', // Adjust the maximum file size as needed
+                'implementationSupportingDocument' => 'nullable|array',
+                'implementationSupportingDocument.*' => 'file|mimes:jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar|max:10240',
 
 
             ]);
@@ -276,24 +277,34 @@ class ISupportController extends Controller
                 }
             }
 
-            $file = $request->file('implementationSupportingDocument');
+            $files = $request->file('implementationSupportingDocument');
 
-            if ($file) {
-                $filename = uniqid() . '_' . $file->getClientOriginalName();
-
-                $destinationPath = storage_path('app/public/uploads');
-
-                $file->move($destinationPath, $filename);
-
-                $imageModel = new tbl_proj_attachment;
-                $imageModel->proj_id = $tbl_project->id;
-                $imageModel->attachment = $filename;
-                $imageModel->save();
+            if ($files) {
+                $destinationPath = public_path('uploads/Isupport-Attachments');
+            
+                // Ensure the directory exists
+                if (!is_dir($destinationPath)) {
+                    mkdir($destinationPath, 0777, true);
+                }
+            
+                foreach ($files as $file) {
+                    if ($file->isValid()) {
+                        $filename = uniqid() . '_' . $file->getClientOriginalName();
+            
+                        // Move the file to the destination folder
+                        $file->move($destinationPath, $filename);
+            
+                        // Save file information in the database
+                        $imageModel = new tbl_proj_attachment;
+                        $imageModel->proj_id = $tbl_project->id;
+                        $imageModel->attachment = $filename;
+                        $imageModel->save();
+                    }
+                }
             } else {
-        
                 $filename = null;
-
             }
+            
 
             return redirect()->route('tab-isupport-service.implementation.index')->with('success', 'New Project created successfully');
         } catch (ValidationException $e) {
