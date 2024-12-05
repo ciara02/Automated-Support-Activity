@@ -27,12 +27,12 @@
     <div class="">
 
         <div class="mx-auto" style="width:100%">
-            @if (session()->has('success'))
+            {{-- @if (session()->has('success')) --}}
                 <div class="custom-alert">
                     <span class="closebtnnotif" onclick="this.parentElement.style.display='none';">&times;</span>
                     <strong>Success!</strong> New Project created successfully
                 </div>
-            @endif
+            {{-- @endif --}}
         </div>
         
         <div id="loadingOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.5); z-index:9999;">
