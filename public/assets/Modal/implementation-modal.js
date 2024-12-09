@@ -16,12 +16,12 @@ function showbutton() {
 
 function disableform() {
     // Disable text fields and dropdowns in modal body
-    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="number"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select').prop('disabled', true);
+    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="number"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select, #UploadFileIsupport').prop('disabled', true);
 }
 
 function enableform() {
     // Disable text fields and dropdowns in modal body
-    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="number"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select').not('#mondayUsed, #perMondayCost, #projectAmountNet, #projectMandays').prop('disabled', false);
+    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="number"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select, #UploadFileIsupport').not('#mondayUsed, #perMondayCost, #projectAmountNet, #projectMandays').prop('disabled', false);
 }
 $('#projectAmountGross').on('input', function() {
     // Allow numbers and one decimal point
@@ -369,14 +369,18 @@ $(document).ready(function () {
         // console.log(endUserLocation);
 
 // ////////////////////attachments/////////////////////
-      
 
 $("#implementAttachment").empty();
 
 var attachmentImplement = $(this).data('attachments');
-var attachmentArray = attachmentImplement.split(',').map(function (item) {
-    return item.trim(); // Remove any leading or trailing whitespace from each item
-});
+var attachmentArray = attachmentImplement
+    .split(',')
+    .map(function (item) {
+        return item.trim(); // Remove any leading or trailing whitespace from each item
+    })
+    .filter(function (item) {
+        return item !== ''; // Exclude empty strings
+    });
 
 // Create a container div for all attachments
 var attachmentsWrapper = $('<div class="attachments-wrapper"></div>');
@@ -402,9 +406,23 @@ attachmentArray.forEach(function (attachment) {
         // Add more file types and image paths as needed
     };
 
-    // Create a container div for the attachment
+    // Create a container div for the attachment with box styles
     var attachmentContainer = $('<div class="attachment-container"></div>');
-    attachmentContainer.css({ textAlign: "center", marginBottom: "10px", fontSize: "12px", marginRight: "20px" }); // Apply CSS styles to the container
+    attachmentContainer.css({
+        textAlign: "center",
+        marginBottom: "10px",
+        fontSize: "12px",
+        marginRight: "20px",
+        display: 'flex',
+        flexDirection: 'column',  // Stack the elements vertically (image + delete button)
+        alignItems: 'center',  // Center items horizontally
+        justifyContent: 'center',
+        width: '150px',  // Set width for the container
+        border: '1px solid #ddd',  // Add a border to create the box effect
+        borderRadius: '8px',  // Rounded corners for the box
+        padding: '10px',  // Padding inside the box
+        backgroundColor: '#f9f9f9'  // Light background color
+    });
 
     // Create a download link
     var downloadLink = $('<a></a>');
@@ -445,14 +463,60 @@ attachmentArray.forEach(function (attachment) {
     attachmentSpan.css('font-weight', 'bold');
     attachmentSpan.css('font-size', '10px');
     // Shorten attachment name if necessary
-    if (attachmentName.length > 30) {
-        attachmentSpan.text(attachmentName.substring(0, 30) + "...");
+    if (attachmentName.length > 25) {
+        attachmentSpan.text(attachmentName.substring(0, 25) + "...");
     }
 
     // Set display property to inline-block to allow for width adjustments
     attachmentSpan.css('display', 'inline-block');
     // Append the attachment span to the container div
     attachmentContainer.append(attachmentSpan);
+
+    var deleteButton = $('<button type="button">Delete</button>'); // Prevent form submission
+    deleteButton.css({
+        backgroundColor: '#f44336',
+        color: '#fff',
+        border: 'none',
+        padding: '5px',
+        cursor: 'pointer',
+        fontSize: '10px',
+        borderRadius: '4px',
+        marginTop: '5px',
+        display: 'none' // Initially hide the button
+    }).on('click', function (event) {
+        event.preventDefault(); // Prevent form submission if inside a form
+        Swal.fire({
+            text: `Are you sure you want to delete the file: "${attachmentName}"?`,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!',
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: '/EmailTemplate/Act-Report-Email-Forward/deleteAttachment', // Update URL as necessary
+                    type: 'post',
+                    data: { file_name: attachment },
+                    success: function (response) {
+                        Swal.fire("Deleted!", "Your file has been deleted.", "success");
+                        attachmentContainer.remove(); // Remove the UI element
+                    },
+                    error: function () {
+                        Swal.fire("Error!", "Failed to delete the file.", "error");
+                    }
+                });
+            }
+        });
+    });
+// Append the delete button to the attachment container
+attachmentContainer.append(deleteButton);
+
+// Trigger to show the delete button
+$('#edit_button').click(function () {
+    $('.attachment-container button').css('display', 'block'); // Show all delete buttons
+});
+
 
     // Append the container div to the attachments wrapper
     attachmentsWrapper.append(attachmentContainer);
