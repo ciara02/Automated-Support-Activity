@@ -505,7 +505,7 @@ $(document).ready(function () {
                             // Show confirmation alert
                             Swal.fire({
                                 title: 'Are you sure?',
-                                text: "Clicking this will permanently delete the image.",
+                                text: `Clicking this will permanently delete the image "${fileName}".`,
                                 icon: 'warning',
                                 showCancelButton: true,
                                 confirmButtonText: 'Yes, delete it!',
@@ -641,7 +641,7 @@ $(document).ready(function () {
                             // Show confirmation alert
                             Swal.fire({
                                 title: 'Are you sure?',
-                                text: "Clicking this will permanently delete the file.",
+                                text: `Clicking this will permanently delete the file "${fileName}".`,
                                 icon: 'warning',
                                 showCancelButton: true,
                                 confirmButtonText: 'Yes, delete it!',

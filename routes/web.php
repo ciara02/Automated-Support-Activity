@@ -169,6 +169,7 @@ Route::post('/tab-isupport-service/signOfftAttachment', [ISupportController::cla
 
 // Save Attachment/s for Isupport Files
 Route::post('/EmailTemplate/Act-Report-Email-Forward/IsupportAttachment', [ISupportController::class, 'IsupportAttachment']);
+Route::post('/EmailTemplate/Act-Report-Email-Forward/deleteAttachment', [ISupportController::class, 'deleteAttachment']);
 
 Route::post('/tab-isupport-service/updateProjectStatus', [ISupportController::class, 'updateProjectStatus']);
 

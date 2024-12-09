@@ -681,44 +681,67 @@ class ISupportController extends Controller
     {
         $files = $request->file('files');
         $project_id = $request->input('project_id');
-
-        $existingAttachments = tbl_proj_attachment::where('proj_id', $project_id)->get();
-
-        foreach ($existingAttachments as $attachment) {
-            $filePath = public_path('uploads/Isupport-Attachments/' . $attachment->attachment);
-            if (File::exists($filePath)) {
-                File::delete($filePath); 
-            }
-            $attachment->delete();  
-        }
-
+    
         if ($files && count($files) > 0) {
             foreach ($files as $file) {
+                // Generate a unique filename
                 $filename = uniqid() . '_' . $file->getClientOriginalName();
     
                 // Specify the destination path
-
                 $destinationPath = public_path('uploads/Isupport-Attachments');
     
                 // Move the uploaded file to the destination path
-
                 $file->move($destinationPath, $filename);
     
                 // Save the file path to the database
-
                 $imageModel = new tbl_proj_attachment();
                 $imageModel->proj_id = $project_id;
                 $imageModel->attachment = $filename;
                 $imageModel->save();
             }
     
-            // Return success message
-            return response()->json(['message' => 'Files saved successfully'], 200);
+            // Retrieve all files associated with the project from the database
+            $allFiles = tbl_proj_attachment::where('proj_id', $project_id)
+                ->pluck('attachment')
+                ->toArray();
+    
+            // Return success message with all files
+            return response()->json([
+                'message' => 'Files saved successfully',
+                'files' => $allFiles
+            ], 200);
         } else {
             Log::error("Error in Saving Files");
             return response()->json(['error' => 'Error while uploading files'], 400);
         }
     }
+    public function deleteAttachment(Request $request)
+    {
+        $fileName = $request->input('file_name');
+        $filePath = public_path('uploads/Isupport-Attachments/' . $fileName);
+    
+        try {
+            // Delete the record from the database
+            $deleted = DB::table('tbl_proj_attachment')
+                ->where('attachment', $fileName)
+                ->delete();
+    
+            // Attempt to delete the file, but don't fail if it doesn't exist
+            if (file_exists($filePath)) {
+                unlink($filePath); // Delete the file from the filesystem
+            }
+    
+            // Respond with success regardless of file existence
+            if ($deleted) {
+                return response()->json(['message' => 'File deleted successfully'], 200);
+            } else {
+                return response()->json(['message' => 'Database record not found, but file check completed'], 200);
+            }
+        } catch (\Exception $e) {
+            // Catch any unexpected errors
+            return response()->json(['error' => 'An error occurred: ' . $e->getMessage()], 500);
+        }
+    }       
 
     public function signOfftAttachment(Request $request)
     {
