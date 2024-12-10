@@ -739,7 +739,15 @@ $(document).ready(function () {
         selectedData = table.row(this).data();
 
     });
-    
+
+    $('#backBtn').on('click', function() {
+        // Clear the file input value
+        $('#implementationSupportingDocument').val('');
+    });
+
+    $('#implementation-modal').on('hidden.bs.modal', function () {
+        $('#implementationSupportingDocument').val('');
+    });
 
 
     // Save Data to Database
