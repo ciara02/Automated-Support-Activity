@@ -142,9 +142,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         dom: 'Bfrtip',
                         autoWidth: true,
                         pageLength: 16,
-                        createdRow: function(row, data, dataIndex) {
+                        createdRow: function (row, data, dataIndex) {
                             // Add the highlight-hover class to each row
                             $(row).addClass('highlight-hover');
+                    
+                            // Apply truncation to Engineer Name
+                            $('td:eq(2)', row).addClass('truncate').text(data.EngrNames);
+                    
+                            // Apply truncation to Product Line
+                            $('td:eq(7)', row).addClass('truncate').text(data.ProductLine);
                         },
                         buttons: [
                             {
