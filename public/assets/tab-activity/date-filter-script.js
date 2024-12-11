@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     columns = [
                         { title: "Date", data: "ar_activityDate" },
                         { title: "Reference #", data: "ar_refNo" },
-                        { title: "Engineer Name", data: "engr_name" },
+                        { title: "Engineer Name", data: "EngrNames" },
                         { title: "From", data: "time_reported" },
                         { title: "To", data: "time_exited" },
                         { title: "Category", data: "report_name" },

@@ -320,7 +320,16 @@ class tbl_activityReport extends Model
                 'ar_activityDate',
                 'ar_date_filed',
                 'ar_refNo',
-                'engr_name',
+                DB::raw("
+                    (SELECT 
+                        STUFF(
+                            (SELECT ', ' + eng.engr_name 
+                             FROM tbl_engineers eng 
+                             WHERE eng.engr_ar_id = tbl_activityReport.ar_id 
+                             FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 
+                        1, 1, '') 
+                    ) as EngrNames
+                "),
                 'tr.key_time as time_reported',
                 't_exited.key_time as time_exited',
                 'report_name',
