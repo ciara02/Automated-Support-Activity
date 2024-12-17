@@ -140,6 +140,7 @@ class ActivityController extends Controller
                       ->orWhereNull('tbl_project_list.status') 
                       ->orWhere('tbl_project_list.status', '');
             })
+            ->whereNotNull('tbl_project_list.proj_name')
             ->orderBy('tbl_project_list.proj_name', 'ASC')   
             ->orderBy('tbl_project_list.status', 'ASC')      
             ->get();
