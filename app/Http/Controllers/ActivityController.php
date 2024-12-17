@@ -135,7 +135,10 @@ class ActivityController extends Controller
         $projectData = tbl_project_type_list::select('tbl_project_type_list.id', 'tbl_project_list.proj_name')
             ->join('tbl_project_list', 'tbl_project_type_list.id', '=', 'tbl_project_list.proj_type_id')
             ->where('tbl_project_type_list.id', $projectType)
-            ->whereIn('tbl_project_list.status', ['On Going', 'Completed']) 
+            ->where(function ($query) {
+                $query->whereIn('tbl_project_list.status', ['On Going', 'Completed']) // Include 'On Going' and 'Completed'
+                      ->orWhereNull('tbl_project_list.status'); // Include NULL status
+            })
             ->orderBy('tbl_project_list.proj_name', 'ASC')   // Added ORDER BY clause for proj_name
             ->orderBy('tbl_project_list.status', 'ASC')      // Added ORDER BY clause for status
             ->get();
