@@ -12,24 +12,88 @@ class Activity_Competion_Acceptance extends Model
     protected $table = 'tbl_activityReport';
     protected $primaryKey = 'ar_id';
 
+    private function getNameMappings()
+    {
+        return [
+            'Jon Oliquino' => ['Jon Oliquino', 'Jonel Oliquino']
+        ];
+    }
     public static function searchCompletionAcceptanceReport($startDate = null, $endDate = null, $engineerName = null)
     {
         $query = self::baseQuery();
-
+    
+        // Apply date range filter if provided
         if (!empty($startDate) && !empty($endDate)) {
             $query->whereBetween('tbl_activityReport.ar_activityDate', [$startDate, $endDate]);
         }
-
+    
+        // Apply engineer name filter if provided
         if (!empty($engineerName)) {
+            $nameMappings = self::getNameMappings();  // Use the name mapping function
+    
+            // Handle cases where $engineerName is an array
             if (is_array($engineerName)) {
-                $query->whereIn('tbl_engineers.engr_name', $engineerName);
+                $allNamesToSearch = [];
+                foreach ($engineerName as $name) {
+                    // Add both the original and mapped names
+                    $allNamesToSearch[] = $name;
+                    if (isset($nameMappings[$name])) {
+                        $allNamesToSearch = array_merge($allNamesToSearch, $nameMappings[$name]);
+                    }
+                }
+    
+                // Remove duplicates and search for names
+                $query->whereIn('tbl_engineers.engr_name', array_unique($allNamesToSearch));
             } else {
-                $query->where('tbl_engineers.engr_name', 'like', '%' . $engineerName . '%');
+                // Handle single name search
+                $allNamesToSearch = [$engineerName];
+                if (isset($nameMappings[$engineerName])) {
+                    $allNamesToSearch = array_merge($allNamesToSearch, $nameMappings[$engineerName]);
+                }
+    
+                // Apply LIKE search for flexible matching
+                $query->where(function ($subquery) use ($allNamesToSearch) {
+                    foreach (array_unique($allNamesToSearch) as $name) {
+                        // Normalize the name to account for variations (e.g., diacritics, spelling)
+                        $normalizedEngineerName = self::removeDiacritics(strtolower($name));
+    
+                        // Flexible LIKE search (case-insensitive)
+                        $subquery->orWhere('tbl_engineers.engr_name', 'LIKE', '%' . $name . '%');
+                        
+                        // Exact match search
+                        $subquery->orWhereRaw("LOWER(tbl_engineers.engr_name) = ?", [$normalizedEngineerName]);
+    
+                        // Handle variations (like ñ) by adding strict checks
+                        if (stripos($normalizedEngineerName, 'n') !== false) {
+                            $variationWithTilde = str_replace('n', 'ñ', $normalizedEngineerName);
+                            $subquery->orWhereRaw("LOWER(tbl_engineers.engr_name) = ?", [$variationWithTilde]);
+                        }
+                    }
+                });
             }
         }
-
+    
         return $query->get();
     }
+    
+      
+     /**
+      * Remove diacritics from a string.
+      *
+      * @param string $str
+      * @return string
+      */
+      private function removeDiacritics($str)
+      {
+          $diacritics = [
+              'á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ñ' => 'n',
+              'Á' => 'A', 'É' => 'E', 'Í' => 'I', 'Ó' => 'O', 'Ú' => 'U', 'Ñ' => 'N',
+              'ü' => 'u', 'ö' => 'o', 'ä' => 'a', 'ß' => 'ss'
+          ];
+      
+          return strtr($str, $diacritics);
+      }
+ 
 
     public static function getLimitedCompletionAcceptanceReport()
     {
