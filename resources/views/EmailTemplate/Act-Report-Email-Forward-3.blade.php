@@ -10,15 +10,40 @@
     <link rel="stylesheet" type="text/css"
         href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
 
-           <!-- Include Bootstrap CSS -->
-<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+    <!-- Include Bootstrap CSS -->
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
 
 </head>
 
 <body>
 
-    <p>{{ $data['sendMessage'] }}</p> 
+    <p>{{ $data['sendMessage'] }}</p>
 
+    <div class="row">
+        <center>
+            <table style="width: 90%; max-width: 90%;" id="ReportDetails">
+                <thead>
+                    <tr style="padding: 8px">
+                        <td style="width: 33%;">
+                            <img src="{{ asset('assets/img/official-logo.png') }}" width="200" height="auto">
+                            <h5>ASA Ref. No. :<span>{{ $data['reference_num'] }}</h5>
+                            <input type="hidden" name="quick_ref_input" id="hidden_reference_no1">
+                        </td>
+                        <td style="width: 33%;">
+
+                        </td>
+                        <td style="width: 30%; ">
+                            <b>Report:</b> <span name="report_name" id="report_name">{{ $data['report'] }}</span>
+                            <br>
+                            <b>Status:</b> <span name="status_name" id="status_name">{{ $data['status'] }}</span><br>
+                            <b>Project:</b> <span name="proj_type_name">{{ $data['projname'] }}</span>
+                        </td>
+                    </tr>
+                </thead>
+            </table>
+        </center>
+    </div>
     <div class="row">
         <center>
             <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0">
@@ -134,7 +159,7 @@
                         </td>
                         <td style="padding: 8px; border: 1px solid #010058;">
                             <div class="form-group input-prepend input-group">
-                                <b>Time Expected by Client:</b>  <span>{{ $data['Time_expected1'] }}</span>
+                                <b>Time Expected by Client:</b> <span>{{ $data['Time_expected1'] }}</span>
                             </div>
                             <div class="input-prepend input-group">
                                 <b>Venue:</b>
@@ -147,7 +172,7 @@
                                 <span>{{ $data['engineer_name'] }}</span>
                             </div>
                         </td>
-                        
+
                     </tr>
                     <tr style="padding: 8px; border: 1px solid #010058;">
                         <td style="padding: 8px; border: 1px solid #010058;">
@@ -164,7 +189,23 @@
                         </td>
                         <td colspan="2" style="padding: 8px; border: 1px solid #010058;">
                             <div id="vacant">
-
+                                @if ($data['Program'] === 'sTraCert')
+                                    <div id="newTypes">
+                                        <div class="form-group input-prepend input-group">
+                                            <b>Topic:</b>
+                                            <span>{{ $data['straCert_TopicName'] }}</span>
+                                        </div>
+                                        <div class="form-group input-prepend input-group">
+                                            <b>Date Start:</b>
+                                            <span>{{ $data['straCert_DateStart'] }}</span>
+                                        </div>
+                                        <div class="form-group input-prepend input-group">
+                                            <b>Date End:</b>
+                                            <span>{{ $data['straCert_DateEnd'] }}</span>
+                                        </div>
+                                    </div>
+                                @else
+                                @endif
                             </div>
                         </td>
                     </tr>

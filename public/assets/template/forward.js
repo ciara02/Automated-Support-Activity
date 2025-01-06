@@ -16,7 +16,7 @@ $(document).ready(function () {
 //     $("#sendactivity").off("click").on("click", function () {
 //         $("#loading-overlay").show();
 
-        
+
 //         function validateEmail(email) {
 //             var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 //             return re.test(email);
@@ -105,7 +105,7 @@ $(document).ready(function () {
 //         .get()
 //         .join(', ');
 
-   
+
 
 //         var engineer_name = $('#engineers_modal_two option:selected')
 //         .map(function () {
@@ -162,7 +162,7 @@ $(document).ready(function () {
 //           enduser_name,enduser_contact,enduser_email,enduser_location, Act_date, Activity_type, Program,Product_line,
 //           Time_expected1, Time_reported1, Time_exited1, engineer_name,Venue,Send_copy_to, customer_req,Activity_Done,Agreements,formData,
 //           ActionPlanRecommendation,attachments,sendTo,sendCC,sendBCC,sendSubject,sendMessage
-          
+
 //         };
 
 //         $.ajax({
@@ -294,7 +294,7 @@ $(document).ready(function () {
             console.log("Fallback fetching reference_num:", reference_num);
 
             if (!reference_num) {
-                Swal.fire({ text: "Reference number is not set yet", icon: "warning"});
+                Swal.fire({ text: "Reference number is not set yet", icon: "warning" });
                 $("#loading-overlay").hide();
                 return;
             }
@@ -346,6 +346,10 @@ $(document).ready(function () {
         var Activity_Done = $('#activity_donefield').val();
         var Agreements = $('#Agreementsfield').val();
 
+        var straCert_TopicName = $('#stra_topicName').val();
+        var straCert_DateStart = $('#stra_dateStart').val();
+        var straCert_DateEnd = $('#stra_dateEnd').val();
+
         var formData = [];
         $(".participantposition").each(function () {
             var participant = $(this).find(".participant").val();
@@ -381,7 +385,7 @@ $(document).ready(function () {
             act_details_activity, copy_to, date_needed, special_instr, reseller, reseller_contact, reseller_phone_email,
             enduser_name, enduser_contact, enduser_email, enduser_location, Act_date, Activity_type, Program, Product_line, Product_Code,
             Time_expected1, Time_reported1, Time_exited1, engineer_name, Venue, Send_copy_to, customer_req, Activity_Done, Agreements, formData,
-            ActionPlanRecommendation, attachments, sendTo, sendCC, sendBCC, sendSubject, sendMessage
+            straCert_TopicName, straCert_DateStart, straCert_DateEnd, ActionPlanRecommendation, attachments, sendTo, sendCC, sendBCC, sendSubject, sendMessage
         };
 
         $.ajax({
@@ -393,17 +397,17 @@ $(document).ready(function () {
             },
             success: function (response) {
                 if (response.success) {
-                    Swal.fire({ text: "Email Sent Successfully", icon: "success"});
+                    Swal.fire({ text: "Email Sent Successfully", icon: "success" });
                     $("#loading-overlay").hide();
                     $('#forwardmodal').modal('hide');
                 } else {
                     console.log('Server response error:', response);
-                    Swal.fire({ text: "Failed to Send Email", icon: "error"});
+                    Swal.fire({ text: "Failed to Send Email", icon: "error" });
                     $("#loading-overlay").hide();
                 }
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                Swal.fire({ text: "Error Occurred", icon: "error"});
+                Swal.fire({ text: "Error Occurred", icon: "error" });
                 console.error('AJAX error:', textStatus, errorThrown);
                 console.log('Response text:', jqXHR.responseText);
 
@@ -428,6 +432,6 @@ function clearModalFields() {
 // Clear the modal fields when the modal is hidden
 $('#forwardmodal').on('hidden.bs.modal', function () {
     clearModalFields();
-    $('#exampleModal').focus(); 
+    $('#exampleModal').focus();
 });
 

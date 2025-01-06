@@ -188,7 +188,24 @@
                         </td>
                         <td colspan="2" style="padding: 8px; border: 1px solid #010058;">
                             <div id="vacant">
+                                @if ($data['Program'] === 'sTraCert')
+                                <div id="newTypes" >
+                                    <div class="form-group input-prepend input-group">
+                                        <b>Topic:</b>
+                                        <span>{{ $data['straCert_TopicName'] }}</span>
+                                    </div>
+                                    <div class="form-group input-prepend input-group">
+                                        <b>Date Start:</b>
+                                        <span>{{ $data['straCert_DateStart'] }}</span>
+                                    </div>
+                                    <div class="form-group input-prepend input-group">
+                                        <b>Date End:</b>
+                                        <span>{{ $data['straCert_DateEnd'] }}</span>
+                                    </div>
+                                </div> 
+                                @else
 
+                                @endif
                             </div>
                         </td>
                     </tr>

@@ -648,8 +648,9 @@ $(document).ready(function () {
             var straCert_TopicName = $('#stra_topicName').val();
             var straCert_DateStart = $('#stra_dateStart').val();
             var straCert_DateEnd = $('#stra_dateEnd').val();
-            console.log('Original Date Start:', straCert_DateStart);
-            console.log('Original Date End:', straCert_DateEnd);
+            console.log("Topic Name:", straCert_TopicName);
+            console.log("Date Start:", straCert_DateStart);
+            console.log("Date End:", straCert_DateEnd);
 
             // POC
             var productModel = $('#modal_prodModel').val();
@@ -1015,8 +1016,9 @@ $(document).ready(function () {
             var straCert_TopicName = $('#stra_topicName').val();
             var straCert_DateStart = $('#stra_dateStart').val();
             var straCert_DateEnd = $('#stra_dateEnd').val();
-            console.log('Original Date Start:', straCert_DateStart);
-            console.log('Original Date End:', straCert_DateEnd);
+            console.log("Topic Name:", straCert_TopicName);
+            console.log("Date Start:", straCert_DateStart);
+            console.log("Date End:", straCert_DateEnd);
 
             // POC
             var productModel = $('#modal_prodModel').val();
