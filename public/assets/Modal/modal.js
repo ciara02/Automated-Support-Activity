@@ -376,7 +376,12 @@ $('#exampleModal').on('show.bs.modal', function () {
 $(document).ready(function () {
     // Function to toggle the disabled attribute of input fields
     function toggleInputs(disabled) {
-        $('.modal-body input:not(#act_details_requester), .modal-body textarea, .modal-body select , #ActionPlan_Recommendation button, #participantAndPositionContainer button').prop('disabled', disabled);
+        // Toggle inputs except #act_details_requester and keep #product_code always disabled
+        $('.modal-body input:not(#act_details_requester):not(#product_code), .modal-body textarea, .modal-body select, #ActionPlan_Recommendation button, #participantAndPositionContainer button')
+            .prop('disabled', disabled);
+    
+        // Ensure #product_code stays disabled
+        $('#product_code').prop('disabled', true);
     }
 
     // Function to toggle visibility of buttons

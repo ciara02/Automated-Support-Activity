@@ -578,22 +578,48 @@ $(document).ready(function () {
             type: 'GET',
             data: { refNo: referenceNumber },
             success: function (response) {
-                console.log('Response from server ProductLine: ', response);
-
+                console.log('Response from server Product Data: ', response);
+        
                 var productlineDropdown = $('#product_line');
-                productlineDropdown.empty(); // Clear existing options
-
-                if (response) {
-                    // Parse JSON response
-                    var productlines = response.split(','); // Assuming product lines are comma-separated
-
+                var productcodeInput = $('#product_code');  // Input field for product codes
+        
+                // Clear existing options in the product line dropdown
+                productlineDropdown.empty();
+        
+                // Clear existing value for product codes
+                productcodeInput.val('');
+        
+                // Check if productlines are returned and are not empty
+                if (response.productlines && response.productlines.trim() !== '') {
+                    var productlines = response.productlines.split(','); // Split by commas
+                    console.log('Product Lines: ', productlines);  // Debug
+        
+                    // Append each product line to the product line dropdown
                     productlines.forEach(function (productline) {
-                        // Append each product line as an option to the dropdown
-                        productlineDropdown.append(new Option(productline, productline, true, true));
+                        productlineDropdown.append(new Option(productline, productline, false, false));
                     });
+        
+                    // Re-initialize Select2 with proper width after appending options
+                    productlineDropdown.select2({
+                        width: '100%', // Ensure it takes up the available space
+                        placeholder: 'Select Product Lines' // Optional: Placeholder text
+                    });
+        
+                    // Set all product lines as selected values
+                    productlineDropdown.val(productlines).trigger('change');  // Select all product lines
                 }
-
-                productlineDropdown.trigger('change'); // Update the Select2 dropdown
+        
+                // Check if productcodes are returned and are not empty
+                if (response.productcodes && response.productcodes.trim() !== '') {
+                    var productcodes = response.productcodes.split(','); // Split by commas
+                    console.log('Product Codes: ', productcodes);  // Debug
+        
+                    // Join product codes as a comma-separated string and set it as the value of the input
+                    productcodeInput.val(productcodes.join(', '));
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('AJAX Error:', error);
             },
             complete: trackProgress
         }));

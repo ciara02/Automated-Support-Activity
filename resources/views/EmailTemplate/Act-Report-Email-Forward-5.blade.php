@@ -19,127 +19,134 @@
 
     <p>{{ $data['sendMessage'] }}</p> 
 
-    <div class="container">
 
-        <div style="width: 100%;">
-            <center>      
-            <p id="reference_no1"><b>Reference No: </b><b><span>{{ $data['reference_num'] }}</span></b></p>
-            <input type="hidden" name="quick_ref_input" id="hidden_reference_no1">
-            <center>
-        </div>
+    <div class="row">
+        <center>
+            <table style="width: 90%; max-width: 90%;" id="ReportDetails">
+                <thead>
+                    <tr style="padding: 8px">
+                        <td style="width: 33%;">
+                            <img src="{{ asset('assets/img/official-logo.png') }}" width="200" height="auto">
+                            <h5>ASA Ref. No. :<span>{{ $data['reference_num'] }}</h5>
+                            <input type="hidden" name="quick_ref_input" id="hidden_reference_no1">
+                        </td>
+                        <td style="width: 33%;">
 
-        <div style="width: 100%; margin-top: 15px;" id="ReportDetails">
-            <center>
-                <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0">
-                    <thead>
-                        <tr>
-                            <th colspan="2"
-                                style="color: yellow; padding: 8px; border: 2px solid #010058; text-align: center; background-color: #0400ff;">
-                                Report and Project Information
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr style="padding: 8px; border: 1px solid #010058;">
-                            <td style="padding: 8px; border: 1px solid #010058; width: 50%;">
-                                <b>Report:</b> <span name="report_name" id="report_name" >{{ $data['report'] }}</span>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #010058; width: 50%;">
-                                <b>Project Type:</b> <span name="proj_type_name">{{ $data['projtype'] }}</span>
-                            </td>
-                        </tr>
-                        <tr style="padding: 8px; border: 1px solid #010058;">
-                            <td style="padding: 8px; border: 1px solid #010058; width: 50%;">
-                                <b>Status:</b> <span name="status_name" id="status_name">{{ $data['status'] }}</span>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #010058; width: 50%;">
-                                <b>Project Name:</b> <span name="projname_name">{{ $data['projname'] }}</span>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-                <center>
-        </div>
+                        </td>
+                        <td style="width: 30%; ">
+                            <b>Report:</b> <span name="report_name" id="report_name">{{ $data['report'] }}</span>
+                            <br>
+                            <b>Status:</b> <span name="status_name" id="status_name">{{ $data['status'] }}</span><br>
+                            <b>Project:</b> <span name="proj_type_name">{{ $data['projname'] }}</span>
+                        </td>
+                    </tr>
+                </thead>
+            </table>
+        </center>
+    </div>
+    <div class="row">
+        <center>
+            <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0">
+                <tbody>
+                    <tr style="padding: 8px; border: 1px solid #010058;">
+                        <td style="padding: 8px; border: 1px solid #010058; width: 33%;">
+                            <div class="input-prepend input-group">
+                                <b>Activity:</b>
+                                <span>{{ $data['act_details'] }}</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <br>
+            <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0" id="">
+                <thead cellpadding="0" cellspacing="0" border="0">
+                    <tr cellpadding="0" cellspacing="0" border="0">
+                        <th colspan="3"
+                            style="color: yellow; padding: 8px; border: 2px solid #010058; text-align: center; background-color: #0400ff;">
+                            Activity Summary Report
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="padding: 8px; border: 1px solid #010058;">
+                        <td style="padding: 8px; border: 1px solid #010058; width: 33%;">
+                            <div class="input-prepend input-group">
+                                <b>Activity Date:</b>
+                                <span>{{ $data['Act_date'] }}</span>
+                            </div>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #010058; width: 33%;">
+                            <div class="input-prepend input-group">
+                                <b>Time Reported To Client:</b>
+                                <span>{{ $data['Time_reported1'] }}</span>
+                            </div>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #010058; width: 33%;">
+                            <div class="input-prepend input-group">
+                                <b>Time Exited To Client:</b>
+                                <span>{{ $data['Time_exited1'] }}</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr style="padding: 8px; border: 1px solid #010058;">
+                        <td style="padding: 8px; border: 1px solid #010058;">
+                            <div class="form-group input-prepend input-group">
+                                <b>Product Line:</b>
+                                <span>{{ $data['Product_line'] }}</span>
+                            </div>
+                            <div class="input-prepend input-group">
+                                <b>Product Code:</b>
+                                <span>{{ $data['Product_Code'] }}</span>
+                            </div>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #010058;">
+                            <div class="form-group input-prepend input-group">
+                                <b>Time Expected by Client:</b>  <span>{{ $data['Time_expected1'] }}</span>
+                            </div>
+                            <div class="input-prepend input-group">
+                                <b>Venue:</b>
+                                <span>{{ $data['Venue'] }}</span>
+                            </div>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #010058;">
+                            <div class="input-prepend input-group">
+                                <b>Engineer:</b>
+                                <span>{{ $data['engineer_name'] }}</span>
+                            </div>
+                        </td>
+                        
+                    </tr>
+                    <tr style="padding: 8px; border: 1px solid #010058;">
+                        <td style="padding: 8px; border: 1px solid #010058;">
+                            <div id="divActivityType">
+                                <div class="form-group input-prepend input-group">
+                                    <b>Activity Type:</b>
+                                    <span>{{ $data['Activity_type'] }}</span>
+                                </div>
+                            </div>
+                            <div class="input-prepend input-group">
+                                <b>Program:</b>
+                                <span>{{ $data['Program'] }}</span>
+                            </div>
+                        </td>
+                        <td colspan="2" style="padding: 8px; border: 1px solid #010058;">
+                            <div id="vacant">
 
-
-        <div style="width: 100%; margin-top: 15px;"  id="Activity"  class="section">
-            <center>
-                <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0">
-                    <thead>
-                        <tr>
-                            <th colspan="3"
-                                style="color: yellow; padding: 8px; border: 2px solid #010058; text-align: center; background-color: #0400ff;">
-                                Activity
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr style="padding: 8px; border: 1px solid #010058;">
-                            <td colspan="3" style="padding: 8px; border: 1px solid #010058;">
-                                <b>Activity:</b> <span>{{ $data['act_details'] }}</span>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-                <center>
-        </div>
-
-
-        <div style="width: 100%; text-align: center; margin-top: 20px;"  id="Activity_Summary_Report"  class="section">
-            <center>
-                <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0">
-                    <thead>
-                        <tr>
-                            <th colspan="3"
-                                style="color: yellow; padding: 8px; border: 2px solid #010058; text-align: center; background-color: #0400ff;">
-                                Activity Summary Report
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr style="padding: 8px; border: 1px solid #010058;">
-                            <td style="padding: 8px; border: 1px solid #010058;">
-                                <b>Activity Date:</b> <span>{{ $data['Act_date'] }}</span>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #010058;">
-                                <b>Activity Type:</b> <span>{{ $data['Activity_type'] }}</span>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #010058;">
-                                <b>Program:</b> <span>{{ $data['Program'] }}</span>
-                            </td>
-                        </tr>
-                        <tr style="padding: 8px; border: 1px solid #010058;">
-                            <td style="padding: 8px; border: 1px solid #010058;">
-                                <b>Product Line:</b> <span>{{ $data['Product_line'] }}</span>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #010058;">
-                                <b>Time Expected From Client:</b> <span>{{ $data['Time_expected1'] }}</span>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #010058;">
-                                <b>Time Reported to Client:</b> <span>{{ $data['Time_reported1'] }}</span>
-                            </td>
-                        </tr>
-                        <tr style="padding: 8px; border: 1px solid #010058;">
-                            <td style="padding: 8px; border: 1px solid #010058;">
-                                <b>Time Exited From Client:</b> <span>{{ $data['Time_exited1'] }}</span>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #010058;">
-                                <b>Engineer:</b> <span>{{ $data['engineer_name'] }}</span>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #010058;">
-                                <b>Venue:</b> <span>{{ $data['Venue'] }}</span>
-                            </td>
-                        </tr>
-                        <tr style="padding: 8px; border: 1px solid #010058;">
-                            <td colspan="3" style="padding: 8px; border: 1px solid #010058;">
-                                <b>Send Copy To:</b> <span>{{ $data['Send_copy_to'] }}</span>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-                <center>
-        </div>
-
+                            </div>
+                        </td>
+                    </tr>
+                    <tr style="padding: 8px; border: 1px solid #010058;">
+                        <td colspan="4" style="padding: 8px; border: 1px solid #010058; width: 33%;">
+                            <div class="input-prepend input-group">
+                                <b>Send Copy To:</b>
+                                <span>{{ $data['Send_copy_to'] }}</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </center>
     </div>
 
 </body>

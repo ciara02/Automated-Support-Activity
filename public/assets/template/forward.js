@@ -329,6 +329,8 @@ $(document).ready(function () {
             return $(this).text().trim();
         }).get().join(', ');
 
+        var Product_Code = $('#product_code').val();
+
         var engineer_name = $('#engineers_modal_two option:selected').map(function () {
             return $(this).text().trim();
         }).get().join(', ');
@@ -377,7 +379,7 @@ $(document).ready(function () {
         var dataToStore = {
             report, status, projtype, projname, reference_num, act_details, act_details_req, product_engr, date_filed,
             act_details_activity, copy_to, date_needed, special_instr, reseller, reseller_contact, reseller_phone_email,
-            enduser_name, enduser_contact, enduser_email, enduser_location, Act_date, Activity_type, Program, Product_line,
+            enduser_name, enduser_contact, enduser_email, enduser_location, Act_date, Activity_type, Program, Product_line, Product_Code,
             Time_expected1, Time_reported1, Time_exited1, engineer_name, Venue, Send_copy_to, customer_req, Activity_Done, Agreements, formData,
             ActionPlanRecommendation, attachments, sendTo, sendCC, sendBCC, sendSubject, sendMessage
         };
