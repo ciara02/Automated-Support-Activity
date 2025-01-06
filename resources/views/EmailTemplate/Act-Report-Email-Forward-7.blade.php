@@ -10,14 +10,15 @@
     <link rel="stylesheet" type="text/css"
         href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
 
-           <!-- Include Bootstrap CSS -->
-<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+    <!-- Include Bootstrap CSS -->
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
 
 </head>
 
 <body>
 
-    <p>{{ $data['sendMessage'] }}</p> 
+    <p>{{ $data['sendMessage'] }}</p>
 
     <div class="row">
         <center>
@@ -59,14 +60,6 @@
             </table>
             <br>
             <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0" id="">
-                <thead cellpadding="0" cellspacing="0" border="0">
-                    <tr cellpadding="0" cellspacing="0" border="0">
-                        <th colspan="3"
-                            style="color: yellow; padding: 8px; border: 2px solid #010058; text-align: center; background-color: #0400ff;">
-                            Activity Summary Report
-                        </th>
-                    </tr>
-                </thead>
                 <tbody>
                     <tr style="padding: 8px; border: 1px solid #010058;">
                         <td style="padding: 8px; border: 1px solid #010058; width: 33%;">
@@ -76,16 +69,10 @@
                             </div>
                         </td>
                         <td style="padding: 8px; border: 1px solid #010058; width: 33%;">
-                            <div class="input-prepend input-group">
-                                <b>Time Reported To Client:</b>
-                                <span>{{ $data['Time_reported1'] }}</span>
-                            </div>
+
                         </td>
                         <td style="padding: 8px; border: 1px solid #010058; width: 33%;">
-                            <div class="input-prepend input-group">
-                                <b>Time Exited To Client:</b>
-                                <span>{{ $data['Time_exited1'] }}</span>
-                            </div>
+
                         </td>
                     </tr>
                     <tr style="padding: 8px; border: 1px solid #010058;">
@@ -99,27 +86,12 @@
                                 <span>{{ $data['Product_Code'] }}</span>
                             </div>
                         </td>
-                        <td style="padding: 8px; border: 1px solid #010058;">
-                            <div class="form-group input-prepend input-group">
-                                <b>Time Expected by Client:</b>  <span>{{ $data['Time_expected1'] }}</span>
-                            </div>
-                            @if ($data['report'] === 'Skills Development')
-    
-                            @else
-                                {{-- Venue is visible for other report values --}}
-                                <div class="input-prepend input-group">
-                                    <b>Venue:</b>
-                                    <span>{{ $data['Venue'] }}</span>
-                                </div>
-                            @endif
-                        </td>
-                        <td style="padding: 8px; border: 1px solid #010058;">
+                        <td style="padding: 8px; border: 1px solid #010058;" colspan="2">
                             <div class="input-prepend input-group">
                                 <b>Engineer:</b>
                                 <span>{{ $data['engineer_name'] }}</span>
                             </div>
                         </td>
-                        
                     </tr>
                     <tr style="padding: 8px; border: 1px solid #010058;">
                         <td style="padding: 8px; border: 1px solid #010058;">
@@ -136,20 +108,142 @@
                         </td>
                         <td colspan="2" style="padding: 8px; border: 1px solid #010058;">
                             <div id="vacant">
+                                @if ($data['Activity_type'] === 'Technical Certification' || $data['Activity_type'] === 'Sales Certification')
+                                    <div id="type1">
+                                        <div class="input-prepend input-group">
+                                            <b>Title:</b>
+                                            <span>{{ $data['tech_Title'] }}</span>
+                                        </div>
+                                        <div class="input-prepend input-group">
+                                            <b>Exam Name:</b>
+                                            <span>{{ $data['tech_examCode'] }}</span>
+                                        </div>
+                                        <div class="input-prepend input-group">
+                                            <b>Take Status:</b>
+                                            <span>
+                                                @if ($data['tech_status'] == 1)
+                                                    Take 1
+                                                @elseif ($data['tech_status'] == 2)
+                                                    Take 2
+                                                @else
+                                                    Nth Take
+                                                @endif
+                                            </span>
+                                        </div>
 
-                            </div>
-                        </td>
-                    </tr>
-                    <tr style="padding: 8px; border: 1px solid #010058;">
-                        <td colspan="4" style="padding: 8px; border: 1px solid #010058; width: 33%;">
-                            <div class="input-prepend input-group">
-                                <b>Send Copy To:</b>
-                                <span>{{ $data['Send_copy_to'] }}</span>
+                                        <div class="input-prepend input-group">
+                                            <b>Score:</b>
+                                            <span>{{ $data['tech_ScoreDropdown'] }}</span>
+                                        </div>
+                                        <div class="input-prepend input-group">
+                                            <b>Exam Type:</b>
+                                            <span>
+                                                @if ($data['tech_examType'] == 1)
+                                                    Prometric Technical Exam
+                                                @elseif ($data['tech_examType'] == 2)
+                                                    Prometric Sales Exam
+                                                @elseif ($data['tech_examType'] == 3)
+                                                    Online Technical Exam
+                                                @elseif ($data['tech_examType'] == 4)
+                                                    Online Sales Exam
+                                                @else
+                                                    N/A
+                                                @endif
+                                            </span>
+                                        </div>
+                                        <div class="input-prepend input-group">
+                                            <b>Incentive Details:</b>
+                                            <span>{{ $data['tect_incDetails'] }}</span>
+                                            <span>
+                                                @if ($data['tect_incDetails'] == 1)
+                                                    Preferred - Complex (1 exam track) => P5000
+                                                @elseif ($data['tect_incDetails'] == 2)
+                                                    Preferred - Complex (2 or more exams track) => P10000
+                                                @elseif ($data['tect_incDetails'] == 3)
+                                                    Preferred - Simple (1 exam track) => P3000
+                                                @elseif ($data['tect_incDetails'] == 4)
+                                                    Preferred - Simple (2 or more exams track) => P5000
+                                                @elseif ($data['tect_incDetails'] == 5)
+                                                    Supplemental - Complex (1 exam track) => P2000
+                                                @elseif ($data['tect_incDetails'] == 6)
+                                                    Supplemental - Complex (2 or more exams track) => P3000
+                                                @elseif ($data['tect_incDetails'] == 7)
+                                                    Supplemental - Simple (1 exam track) => P500
+                                                @elseif ($data['tect_incDetails'] == 8)
+                                                    Supplemental - Simple (2 or more exams track) => P1000
+                                                @else
+                                                    N/A
+                                                @endif
+                                            </span>
+                                        </div>
+                                        <div class="input-prepend input-group">
+                                            <b>Incentive Amount:</b>
+                                            <span>{{ $data['tech_examAmount'] }}</span>
+                                        </div>
+                                        <div class="input-prepend input-group">
+                                            <b>Incentive Status:</b>
+                                            <span>
+                                                @if ($data['tech_incStatus'] == 1)
+                                                    For HR Request
+                                                @elseif ($data['tech_incStatus'] == 2)
+                                                    Collected
+                                                @elseif ($data['tech_incStatus'] == 3)
+                                                    No Incentive
+                                                @else
+                                                    N/A
+                                                @endif
+                                            </span>
+                                        </div>
+                                    </div>
+                                @elseif ($data['Activity_type'] === 'Technology or Product Skills Devt')
+                                    <div id="type2">
+                                        <b>Technology/ Product Learned:</b>
+                                        <span>{{ $data['Tech_ProdLearned'] }}</span>
+                                    </div>
+                                @elseif (
+                                    $data['Activity_type'] === 'Vendor Training' ||
+                                        $data['Activity_type'] === 'Bootcamp Attended' ||
+                                        $data['Activity_type'] === 'TCT (Technology Cross Training) - Attended' ||
+                                        $data['Activity_type'] === 'TPS Led Softskills Training' ||
+                                        $data['Activity_type'] === 'HR-Led Training')
+                                    <div id="type3">
+                                        <div class="form-group input-prepend input-group">
+                                            <b>Training Name:</b>
+                                            <span>{{ $data['skills_trainingName'] }}</span>
+
+                                        </div>
+                                        <div class="form-group input-prepend input-group">
+                                            <b>Location:</b>
+                                            <span>{{ $data['skills_location'] }}</span>
+
+                                        </div>
+                                        <div class="form-group input-prepend input-group">
+                                            <b>Speaker/s:</b>
+                                            <span>{{ $data['skills_speaker'] }}</span>
+
+                                        </div>
+                                        <div class="input-prepend input-group">
+                                            <b>Attendees:</b> &nbsp;
+                                            <input type="checkbox" name="chbBPs" value="1"
+                                                @if ($data['skill_bpcheckBox'] == 1) checked @endif
+                                                onclick="return false;" onkeydown="return false;"> BPs
+                                            <input type="checkbox" name="chbEUs" value="1"
+                                                @if ($data['skills_eucheckbox'] == 1) checked @endif
+                                                onclick="return false;" onkeydown="return false;"> EUs
+                                            <input type="checkbox" name="chbMSI" value="1"
+                                                @if ($data['skill_msicheckbox'] == 1) checked @endif
+                                                onclick="return false;" onkeydown="return false;"> MSI
+                                        </div>
+
+                                    </div>
+                                @else
+                                @endif
                             </div>
                         </td>
                     </tr>
                 </tbody>
             </table>
+            <br>
             <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0">
                 <thead>
                     <tr>

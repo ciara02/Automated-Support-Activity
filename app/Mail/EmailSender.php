@@ -42,8 +42,10 @@ class EmailSender extends Mailable
             $view = 'EmailTemplate.Act-Report-Email-Forward-5';
         } elseif ($report === 'Internal Enablement' && in_array($status, ['Cancelled', 'Activity Report being created', 'For Follow up', 'Completed' ])) {
             $view = 'EmailTemplate.Act-Report-Email-Forward-6';
-        } elseif (in_array($report, ['Skills Development', 'Others']) && in_array($status, ['Pending', 'Cancelled', 'Activity Report being created', 'For Follow up', 'Completed'])) {
+        } elseif ($report === 'Skills Development' && in_array($status, ['Pending', 'Cancelled', 'Activity Report being created', 'For Follow up', 'Completed'])) {
             $view = 'EmailTemplate.Act-Report-Email-Forward-7';
+        } elseif ($report === 'Others' && in_array($status, ['Pending', 'Cancelled', 'Activity Report being created', 'For Follow up', 'Completed'])) {
+            $view = 'EmailTemplate.Act-Report-Email-Forward-8';
         }
 
         return $this->view($view)

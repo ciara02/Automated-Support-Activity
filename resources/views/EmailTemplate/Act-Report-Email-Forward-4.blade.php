@@ -10,14 +10,15 @@
     <link rel="stylesheet" type="text/css"
         href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
 
-           <!-- Include Bootstrap CSS -->
-<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+    <!-- Include Bootstrap CSS -->
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
 
 </head>
 
 <body>
 
-    <p>{{ $data['sendMessage'] }}</p> 
+    <p>{{ $data['sendMessage'] }}</p>
 
     <div class="row">
         <center>
@@ -158,7 +159,7 @@
                         </td>
                         <td style="padding: 8px; border: 1px solid #010058;">
                             <div class="form-group input-prepend input-group">
-                                <b>Time Expected by Client:</b>  <span>{{ $data['Time_expected1'] }}</span>
+                                <b>Time Expected by Client:</b> <span>{{ $data['Time_expected1'] }}</span>
                             </div>
                             <div class="input-prepend input-group">
                                 <b>Venue:</b>
@@ -171,7 +172,7 @@
                                 <span>{{ $data['engineer_name'] }}</span>
                             </div>
                         </td>
-                        
+
                     </tr>
                     <tr style="padding: 8px; border: 1px solid #010058;">
                         <td style="padding: 8px; border: 1px solid #010058;">
@@ -189,22 +190,44 @@
                         <td colspan="2" style="padding: 8px; border: 1px solid #010058;">
                             <div id="vacant">
                                 @if ($data['Program'] === 'sTraCert')
-                                <div id="newTypes" >
-                                    <div class="form-group input-prepend input-group">
-                                        <b>Topic:</b>
-                                        <span>{{ $data['straCert_TopicName'] }}</span>
+                                    <div id="newTypes">
+                                        <div class="form-group input-prepend input-group">
+                                            <b>Topic:</b>
+                                            <span>{{ $data['straCert_TopicName'] }}</span>
+                                        </div>
+                                        <div class="form-group input-prepend input-group">
+                                            <b>Date Start:</b>
+                                            <span>{{ $data['straCert_DateStart'] }}</span>
+                                        </div>
+                                        <div class="form-group input-prepend input-group">
+                                            <b>Date End:</b>
+                                            <span>{{ $data['straCert_DateEnd'] }}</span>
+                                        </div>
                                     </div>
-                                    <div class="form-group input-prepend input-group">
-                                        <b>Date Start:</b>
-                                        <span>{{ $data['straCert_DateStart'] }}</span>
-                                    </div>
-                                    <div class="form-group input-prepend input-group">
-                                        <b>Date End:</b>
-                                        <span>{{ $data['straCert_DateEnd'] }}</span>
-                                    </div>
-                                </div> 
-                                @else
+                                @elseif ($data['Activity_type'] === 'POC (Proof of Concept)')
+                                    <div id="clientCallTypePOC">
+                                        <div class="form-group input-prepend input-group">
+                                            <b>Product Model:</b>
+                                            <span>{{ $data['productModel'] }}</span>
 
+                                        </div>
+                                        <div class="form-group input-prepend input-group">
+                                            <b>Asset or Code:</b>
+                                            <span>{{ $data['assetCode'] }}</span>
+
+                                        </div>
+                                        <div class="form-group input-prepend input-group">
+                                            <b>Date Start:</b>
+                                            <span>{{ $data['poc_dateStart'] }}</span>
+
+                                        </div>
+                                        <div class="form-group input-prepend input-group">
+                                            <b>Date End:</b>
+                                            <span>{{ $data['poc_dateEnd'] }}</span>
+
+                                        </div>
+                                    </div>
+                                @else
                                 @endif
                             </div>
                         </td>
@@ -222,7 +245,8 @@
             <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0" id="">
                 <thead cellpadding="0" cellspacing="0" border="0">
                     <tr style="padding: 8px; border: 1px solid #010058;">
-                        <th style="color: yellow; padding: 8px; border: 2px solid #010058; text-align: center; background-color: #0400ff;">
+                        <th
+                            style="color: yellow; padding: 8px; border: 2px solid #010058; text-align: center; background-color: #0400ff;">
                             Participants & Positions
                         </th>
                     </tr>
@@ -237,7 +261,8 @@
                                     $counter = 1;
                                 @endphp
                                 @foreach ($sortedData as $participantData)
-                                    <span> {{ $counter++ }}. {{ $participantData['participant'] }} - {{ $participantData['position'] }} </span><br>
+                                    <span> {{ $counter++ }}. {{ $participantData['participant'] }} -
+                                        {{ $participantData['position'] }} </span><br>
                                 @endforeach
                             @else
                                 No data available.
@@ -245,10 +270,11 @@
                         </td>
                     </tr>
                 </tbody>
-                
+
             </table>
             <br>
-            <table style="width: 90%; max-width: 90%; table-layout: fixed;" cellpadding="0" cellspacing="0" id="">
+            <table style="width: 90%; max-width: 90%; table-layout: fixed;" cellpadding="0" cellspacing="0"
+                id="">
                 <thead cellpadding="0" cellspacing="0" border="0">
                     <tr style="padding: 8px; border: 1px solid #010058;">
                         <th
@@ -269,7 +295,7 @@
                         <td rowspan="3" style="padding: 8px; border: 1px solid #010058;">
                             <pre style="font-family: 'Segoe UI', sans-serif; font-size: 15px;">{{ $data['Activity_Done'] }}</pre>
                         </td>
-                        
+
                     </tr>
                     <tr style="padding: 8px; border: 1px solid #010058;">
                         <th
@@ -310,13 +336,13 @@
                         @foreach ($data['ActionPlanRecommendation'] as $ActionPlan)
                             <tr style="padding: 8px; border: 1px solid #010058;">
                                 <td style="padding: 8px; border: 1px solid #010058; width: 33%;">
-                                  <span>{{ $ActionPlan['plantarget'] }}</span>
+                                    <span>{{ $ActionPlan['plantarget'] }}</span>
                                 </td>
                                 <td style="padding: 8px; border: 1px solid #010058; width: 33%;">
-                                 <pre style="font-family: 'Segoe UI', sans-serif; font-size: 15px;">{{ $ActionPlan['details'] }}</pre>
+                                    <pre style="font-family: 'Segoe UI', sans-serif; font-size: 15px;">{{ $ActionPlan['details'] }}</pre>
                                 </td>
                                 <td style="padding: 8px; border: 1px solid #010058; width: 33%;">
-                                   <span>{{ $ActionPlan['planowner'] }}</span>
+                                    <span>{{ $ActionPlan['planowner'] }}</span>
                                 </td>
                             </tr>
                         @endforeach
