@@ -414,21 +414,29 @@ class ActivityController extends Controller
     //////////// Get ProductLine /////////////////////////
 
     public function GetProductline(Request $request)
-    {
-        $refNo = $request->refNo;
+{
+    $refNo = $request->refNo;
 
-        $getProdline = tbl_activityReport::leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
-            ->select('ProductLine')
-            ->where('tbl_activityReport.ar_refNo', '=', $refNo)
-            ->get();
+    $getProductData = tbl_activityReport::leftjoin('tbl_productLine', 'tbl_activityReport.ar_id', '=', 'tbl_productLine.ar_id')
+        ->where('tbl_activityReport.ar_refNo', '=', $refNo)
+        ->get(['ProductLine', 'ProductCode']);
 
-        $getProdline = $getProdline->pluck('ProductLine')->toArray();
+    // Convert the result to arrays
+    $productlines = $getProductData->pluck('ProductLine')->toArray();
+    $productcodes = $getProductData->pluck('ProductCode')->toArray();
 
+    // Convert arrays to comma-separated strings
+    $productlineString = implode(',', $productlines);
+    $productcodeString = implode(',', $productcodes);
 
-        $productlineString = implode(',', $getProdline);
+    // Return both productline and productcode as a JSON response
+    return response()->json([
+        'productlines' => $productlineString,
+        'productcodes' => $productcodeString,
+    ]);
+}
 
-        return response()->json($productlineString);
-    }
+    
 
 
     //////////// Activity Report Contract Details Modal /////////////////////////

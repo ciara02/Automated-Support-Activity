@@ -11,27 +11,27 @@ $(document).ready(function () {
     }
     // Call the function initially
     disableDateTo();
-  
+
     // Event listener for changes in StartDate
     $("#Date_Filed").change(function () {
         disableDateTo();
     });
-  
+
     // Event listener for changes in EndDate
     $("#Date_Needed").change(function () {
         // Date Restriction
         var dateFrom = new Date($("#Date_Filed").val());
         var dateTo = new Date($("#Date_Needed").val());
-  
+
         // Check if dateFrom is greater than dateTo
         if (dateFrom > dateTo) {
-            Swal.fire({title:"Date error!", text: "Date needed cannot be less than date filed", icon: "error"});
+            Swal.fire({ title: "Date error!", text: "Date needed cannot be less than date filed", icon: "error" });
             $("#Date_Needed").val("");
         }
     });
-  });
+});
 
-  $(document).ready(function () {
+$(document).ready(function () {
     // Function to disable dateFrom if StartDate is empty
     function disableDateTo() {
         var stra_dateStart = $("#stra_dateStart").val();
@@ -44,27 +44,27 @@ $(document).ready(function () {
     }
     // Call the function initially
     disableDateTo();
-  
+
     // Event listener for changes in StartDate
     $("#stra_dateStart").change(function () {
         disableDateTo();
     });
-  
+
     // Event listener for changes in EndDate
     $("#stra_dateEnd").change(function () {
         // Date Restriction
         var stra_dateStart = new Date($("#stra_dateStart").val());
         var stra_dateEnd = new Date($("#stra_dateEnd").val());
-  
+
         // Check if dateFrom is greater than dateTo
         if (stra_dateStart > stra_dateEnd) {
-            Swal.fire({title:"End Date error!", text: "End date cannot be less than start date", icon: "error"});
+            Swal.fire({ title: "End Date error!", text: "End date cannot be less than start date", icon: "error" });
             $("#stra_dateEnd").val("");
         }
     });
-  });
+});
 
-  $(document).ready(function () {
+$(document).ready(function () {
     // Function to disable dateFrom if StartDate is empty
     function disableDateTo() {
         var modal_poc_dateStart = $("#modal_poc_dateStart").val();
@@ -77,27 +77,27 @@ $(document).ready(function () {
     }
     // Call the function initially
     disableDateTo();
-  
+
     // Event listener for changes in StartDate
     $("#modal_poc_dateStart").change(function () {
         disableDateTo();
     });
-  
+
     // Event listener for changes in EndDate
     $("#modal_poc_dateEnd").change(function () {
         // Date Restriction
         var modal_poc_dateStart = new Date($("#modal_poc_dateStart").val());
         var modal_poc_dateEnd = new Date($("#modal_poc_dateEnd").val());
-  
+
         // Check if dateFrom is greater than dateTo
         if (modal_poc_dateStart > modal_poc_dateEnd) {
-            Swal.fire({title:"End Date error!", text: "End date cannot be less than start date", icon: "error"});
+            Swal.fire({ title: "End Date error!", text: "End date cannot be less than start date", icon: "error" });
             $("#modal_poc_dateEnd").val("");
         }
     });
-  });
+});
 
-  $(document).ready(function () {
+$(document).ready(function () {
     // Function to disable dateFrom if StartDate is empty
     function disableDateTo() {
         var modal_dateStart = $("#modal_dateStart").val();
@@ -110,25 +110,25 @@ $(document).ready(function () {
     }
     // Call the function initially
     disableDateTo();
-  
+
     // Event listener for changes in StartDate
     $("#modal_dateStart").change(function () {
         disableDateTo();
     });
-  
+
     // Event listener for changes in EndDate
     $("#modal_dateEnd").change(function () {
         // Date Restriction
         var modal_dateStart = new Date($("#modal_dateStart").val());
         var modal_dateEnd = new Date($("#modal_dateEnd").val());
-  
+
         // Check if dateFrom is greater than dateTo
         if (modal_dateStart > modal_dateEnd) {
-            Swal.fire({title:"End Date error!", text: "End date cannot be less than start date", icon: "error"});
+            Swal.fire({ title: "End Date error!", text: "End date cannot be less than start date", icon: "error" });
             $("#modal_dateEnd").val("");
         }
     });
-  });
+});
 
 $(document).ready(function () {
 
@@ -464,26 +464,52 @@ $(document).ready(function () {
             type: 'GET',
             data: { refNo: referenceNumber },
             success: function (response) {
-                console.log('Response from server ProductLine: ', response);
-
+                console.log('Response from server Product Data: ', response);
+        
                 var productlineDropdown = $('#product_line');
-                productlineDropdown.empty(); // Clear existing options
-
-                if (response) {
-                    // Parse JSON response
-                    var productlines = response.split(','); // Assuming product lines are comma-separated
-
+                var productcodeInput = $('#product_code');  // Input field for product codes
+        
+                // Clear existing options in the product line dropdown
+                productlineDropdown.empty();
+        
+                // Clear existing value for product codes
+                productcodeInput.val('');
+        
+                // Check if productlines are returned and are not empty
+                if (response.productlines && response.productlines.trim() !== '') {
+                    var productlines = response.productlines.split(','); // Split by commas
+                    console.log('Product Lines: ', productlines);  // Debug
+        
+                    // Append each product line to the product line dropdown
                     productlines.forEach(function (productline) {
-                        // Append each product line as an option to the dropdown
-                        productlineDropdown.append(new Option(productline, productline, true, true));
+                        productlineDropdown.append(new Option(productline, productline, false, false));
                     });
+        
+                    // Re-initialize Select2 with proper width after appending options
+                    productlineDropdown.select2({
+                        width: '100%', // Ensure it takes up the available space
+                        placeholder: 'Select Product Lines' // Optional: Placeholder text
+                    });
+        
+                    // Set all product lines as selected values
+                    productlineDropdown.val(productlines).trigger('change');  // Select all product lines
                 }
-
-                productlineDropdown.trigger('change'); // Update the Select2 dropdown
+        
+                // Check if productcodes are returned and are not empty
+                if (response.productcodes && response.productcodes.trim() !== '') {
+                    var productcodes = response.productcodes.split(','); // Split by commas
+                    console.log('Product Codes: ', productcodes);  // Debug
+        
+                    // Join product codes as a comma-separated string and set it as the value of the input
+                    productcodeInput.val(productcodes.join(', '));
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('AJAX Error:', error);
             },
             complete: trackProgress
         }));
-
+        
 
         ///////////////////////////////////  Action Plan / Recommendation Modal  //////////////////////////////////////////////////////
         ajaxRequests.push($.ajax({
@@ -494,7 +520,7 @@ $(document).ready(function () {
                 console.log('Response from server: ', response);
                 // Empty the container first
                 $("#ActionPlan_Recommendation").empty();
-        
+
                 if (Array.isArray(response)) {
                     // If there is fetched data
                     response.forEach(function (data, index) {
@@ -535,7 +561,7 @@ $(document).ready(function () {
                                 </div>\
                             </div>\
                         </div>';
-        
+
                         // Append it to the container
                         $("#ActionPlan_Recommendation").append(inputHTML);
                     });
@@ -575,7 +601,7 @@ $(document).ready(function () {
                             </div>\
                         </div>\
                     </div>';
-        
+
                     // Append empty fields to the container
                     $("#ActionPlan_Recommendation").append(inputHTML);
                 }
@@ -586,7 +612,7 @@ $(document).ready(function () {
             },
             complete: trackProgress
         }));
-        
+
         ///////////////////////////////////  Participant/Position Modal  //////////////////////////////////////////////////////
         ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getSummaryReport',
@@ -594,10 +620,10 @@ $(document).ready(function () {
             data: { refNo: referenceNumber },
             success: function (response) {
                 console.log('Response from server: ', response);
-        
+
                 // Empty the container first
                 $("#participantAndPositionContainer").empty();
-        
+
                 if (Array.isArray(response)) {
                     // If there is fetched data
                     response.forEach(function (data, index) {
@@ -629,7 +655,7 @@ $(document).ready(function () {
                         </div>\
                     </div>\
                 </div>';
-        
+
                         // Append it to the container
                         $("#participantAndPositionContainer").append(inputHTML);
                     });
@@ -661,7 +687,7 @@ $(document).ready(function () {
                         </div>\
                     </div>\
                 </div>';
-        
+
                     // Append empty fields to the container
                     $("#participantAndPositionContainer").append(inputHTML);
                 }
@@ -672,7 +698,7 @@ $(document).ready(function () {
             },
             complete: trackProgress
         }));
-        
+
         //////////////////////////////////////////////////  Activity Report Get Time Expected //////////////////////////////////////////////////////
         ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getSummaryReport_time',
@@ -705,7 +731,7 @@ $(document).ready(function () {
         $(document).ready(function () {
             let removedFiles = []; // Array to store removed file names
             let originalFilesHTML = ''; // Variable to store original file HTML before edit
-        
+
             // AJAX request to get the files
             $.ajax({
                 url: '/tab-activity/index/getFile',
@@ -713,29 +739,29 @@ $(document).ready(function () {
                 data: { refNo: referenceNumber },
                 success: function (response) {
                     console.log('Response from server: ', response);
-        
+
                     if (response.retrieve_files && response.retrieve_files.length > 0) {
                         // Clear the container before appending new files
                         $('#fileDisplay').empty();
-        
+
                         response.retrieve_files.forEach(function (file) {
                             if (file) {
                                 let filePath = 'uploads/' + file; // Adjust the path as needed
                                 let fileName = file.split('/').pop(); // Extract filename from filePath
-        
+
                                 // Determine MIME type based on filename extension
                                 let mimeType = getMimeType(fileName);
-        
+
                                 // Define icon path based on MIME type
                                 let iconPath = getIconPath(mimeType);
-        
+
                                 // Function to set the display for each file
                                 function setFileDisplay(fileName, filePath, iconPath) {
                                     // Shorten the filename for display if needed
                                     let displayName = fileName.length > 20 ?
                                         fileName.substring(0, 17) + '...' :
                                         fileName;
-        
+
                                     // Append each file display to the container
                                     $('#fileDisplay').append(`
                                         <div class="file-container" style="margin-left: 2%;"> 
@@ -747,31 +773,31 @@ $(document).ready(function () {
                                         </div>
                                     `);
                                 }
-        
+
                                 setFileDisplay(fileName, filePath, iconPath); // Set the file display for each file
                             }
                         });
-        
+
                         originalFilesHTML = $('#fileDisplay').html(); // Store the original HTML
                         $('.remove-button').hide(); // Show remove button on edit
 
-        
+
                         // Handle edit button click to show respective remove button
                         $('#editbutton').click(function () {
                             originalFilesHTML = $('#fileDisplay').html();
                             $('.remove-button').show(); // Show remove button on edit
                         });
-        
+
                         $('#cloneButton').click(function () {
                             $('#fileDisplay').empty();
                             $('#cancelButton').hide();
                         });
-        
+
                         // Handle remove file button click (using event delegation)
                         $(document).on('click', '.general-file-remove-button', function () {
                             let button = $(this);
                             let fileName = button.data('filename');
-        
+
                             // Show confirmation alert
                             Swal.fire({
                                 title: 'Delete',
@@ -786,7 +812,7 @@ $(document).ready(function () {
                                     removedFiles.push(fileName); // Store the removed file name
                                     // Remove the file display container from DOM
                                     button.closest('.file-container').remove();
-        
+
                                     // Handle the file deletion immediately
                                     var ar_id = $("#ar_id").val();
                                     if (ar_id) {
@@ -810,7 +836,7 @@ $(document).ready(function () {
                                     } else {
                                         console.error("Error: ar_id is not available.");
                                     }
-        
+
                                     Swal.fire(
                                         'Deleted!',
                                         'The file has been deleted.',
@@ -822,7 +848,7 @@ $(document).ready(function () {
                                 }
                             });
                         });
-        
+
                     } else {
                         // No files found case
                         $('#fileDisplay').html('<p>No files found.</p>');
@@ -833,47 +859,47 @@ $(document).ready(function () {
                     $('#fileDisplay').html('<p>Error fetching files.</p>');
                 }
             });
-        
+
             // Handle cancel button click to restore original HTML
             $('#cancelButton').click(function () {
-               // Hide remove buttons after cancel
-               $('.remove-button').hide();
+                // Hide remove buttons after cancel
+                $('.remove-button').hide();
             });
         });
-        
-                     
+
+
 
         $(document).ready(function () {
             let removedFiles = []; // Array to store removed file names
             let originalFilesHTML = ''; // Variable to store original file HTML before edit
-        
+
             $.ajax({
                 url: '/tab-activity/index/getDigiknowFile',
                 type: 'GET',
                 data: { refNo: referenceNumber },
                 success: function (response, status, xhr) {
                     console.log('Response from server: ', response);
-        
+
                     if (response.retrieve_digiknowfiles && response.retrieve_digiknowfiles.length > 0) {
                         // Clear the container before appending new files
                         $('#digiknowfileDisplay').empty();
-        
+
                         response.retrieve_digiknowfiles.forEach(function (file) {
                             if (file) {
                                 let filePath = 'uploads/' + file; // Assuming file is the file name or path
                                 let fileName = file.split('/').pop(); // Extract filename from filePath
-        
+
                                 // Determine MIME type based on filename extension
                                 let mimeType = getMimeType(fileName);
-        
+
                                 // Define icon path based on MIME type
                                 let iconPath = getIconPath(mimeType);
-        
+
                                 // Function to set the display for each file
                                 function setFileDisplay(fileName, filePath, iconPath) {
                                     // Shorten the filename for display if needed
                                     let displayName = fileName.length > 20 ? fileName.substring(0, 17) + '...' : fileName;
-        
+
                                     // Append each file display to the container
                                     $('#digiknowfileDisplay').append(`
                                         <div class="file-container" style="margin-left: 2%;"> 
@@ -885,30 +911,30 @@ $(document).ready(function () {
                                         </div>
                                     `);
                                 }
-        
+
                                 setFileDisplay(fileName, filePath, iconPath); // Set the file display for each file
                             }
                         });
-        
+
                         originalFilesHTML = $('#digiknowfileDisplay').html(); // Store the original HTML
                         $('.remove-button').hide(); // Initially hide remove button
-        
+
                         // Handle edit button click to show remove buttons
                         $('#editbutton').click(function () {
                             $('.remove-button').show();
                         });
-        
+
                         // Handle clone button click to empty the display
                         $('#cloneButton').click(function () {
                             $('#digiknowfileDisplay').empty();
                             $('#cancelButton').hide();
                         });
-        
+
                         // Handle remove file button click (using event delegation)
                         $(document).on('click', '.digiknow-file-remove-button', function () {
                             let button = $(this);
                             let fileName = button.data('filename');
-        
+
                             // Show confirmation alert
                             Swal.fire({
                                 title: 'Delete',
@@ -921,7 +947,7 @@ $(document).ready(function () {
                                 if (result.isConfirmed) {
                                     console.log('Remove button clicked');
                                     removedFiles.push(fileName); // Store the removed file name
-        
+
                                     // AJAX call to delete the file
                                     var ar_id = $("#ar_id").val();
                                     if (ar_id) {
@@ -965,7 +991,7 @@ $(document).ready(function () {
                                 }
                             });
                         });
-        
+
                     } else {
                         // No files found case
                         $('#digiknowfileDisplay').html('<p>No files found.</p>');
@@ -976,16 +1002,16 @@ $(document).ready(function () {
                     $('#digiknowfileDisplay').html('<p>Error fetching files.</p>');
                 }
             });
-        
+
             // Handle cancel button click to restore original HTML
             $('#cancelButton').click(function () {
-               // Hide remove buttons after cancel
-               $('.remove-button').hide();
+                // Hide remove buttons after cancel
+                $('.remove-button').hide();
             });
-        });      
-        
-        
-        
+        });
+
+
+
         function getMimeType(fileName) {
             // Implement logic to determine MIME type based on file extension or other criteria
             // Example implementation:
@@ -1009,7 +1035,7 @@ $(document).ready(function () {
                 return 'application/json'; // Default MIME type if none match
             }
         }
-        
+
         function getIconPath(mimeType) {
             // Define icon paths based on MIME type
             const mimeToIcon = {
@@ -1023,17 +1049,17 @@ $(document).ready(function () {
                 'text/csv': '/assets/img/csv.png'
                 // Add more mappings as needed
             };
-        
+
             // Default icon path
             let iconPath = '/assets/img/download.png';
             if (mimeToIcon[mimeType]) {
                 iconPath = mimeToIcon[mimeType];
             }
-        
+
             return iconPath;
         }
-        
-           
+
+
 
         // // $('#exampleModal').modal('show');
         //    $.when.apply($, ajaxRequests).done(function() {
@@ -1046,7 +1072,7 @@ $(document).ready(function () {
             url: '/tab-activity/index/getOthers',
             type: 'GET',
             data: { refNo: referenceNumber },
-               success: function (response) {
+            success: function (response) {
                 console.log('Response from server: ', response);
                 // Set the Others in the modal
                 // Digiknow
@@ -1066,7 +1092,7 @@ $(document).ready(function () {
                 }
                 if (response.recipientEU === '1') {
                     $('#modal_euDigiCheckbox').prop('checked', true);
-                } else{
+                } else {
                     $('#modal_euDigiCheckbox').prop('checked', false);
                 }
 
@@ -1111,8 +1137,8 @@ $(document).ready(function () {
             url: '/tab-activity/index/get_skills_dev',
             type: 'GET',
             data: { refNo: referenceNumber },
-               success: function (response) {
-                console.log('Response from server1: ', response); 
+            success: function (response) {
+                console.log('Response from server1: ', response);
 
                 // Tech or Prod Skills
                 $('#modal_techprodLearned').val(response.prod_learned);
@@ -1128,12 +1154,12 @@ $(document).ready(function () {
                 }
                 if (response.eu_attendees === '1') {
                     $('#euCheckbox').prop('checked', true);
-                } else{
+                } else {
                     $('#euCheckbox').prop('checked', false);
                 }
                 if (response.msi_attendees === '1') {
                     $('#MSICheckbox').prop('checked', true);
-                } else{
+                } else {
                     $('#MSICheckbox').prop('checked', false);
                 }
 
@@ -1370,44 +1396,44 @@ document.addEventListener('DOMContentLoaded', function () {
             attachmentSection.style.display = '';
             $('#editbutton, #cloneButton').click(function () {
                 //Enable the report name and report status dropdown
-                    //   $('#time_expected1').prop('disabled', true);
-                    //   $('#time_reported1').prop('disabled', true);
-                    //   $('#time_exited1').prop('disabled', true);
-                      $('#time_Expected_modal').hide();
-                      $('#time_Reported_modal').hide();
-                      $('#time_Exited_modal').hide();
-               });
-               $('#time_Expected_modal').hide();
-               $('#time_Reported_modal').hide();
-               $('#time_Exited_modal').hide();
+                //   $('#time_expected1').prop('disabled', true);
+                //   $('#time_reported1').prop('disabled', true);
+                //   $('#time_exited1').prop('disabled', true);
+                $('#time_Expected_modal').hide();
+                $('#time_Reported_modal').hide();
+                $('#time_Exited_modal').hide();
+            });
+            $('#time_Expected_modal').hide();
+            $('#time_Reported_modal').hide();
+            $('#time_Exited_modal').hide();
         }
-        else{
+        else {
             $('#editbutton, #cloneButton').click(function () {
                 //Enable the report name and report status dropdown
-                    //   $('#time_expected1').prop('disabled', false);
-                    //   $('#time_reported1').prop('disabled', false);
-                    //   $('#time_exited1').prop('disabled', false);
-                    $('#time_Expected_modal').show();
-                    $('#time_Reported_modal').show();
-                    $('#time_Exited_modal').show();
-               });
-               $('#time_Expected_modal').show();
-               $('#time_Reported_modal').show();
-               $('#time_Exited_modal').show();
+                //   $('#time_expected1').prop('disabled', false);
+                //   $('#time_reported1').prop('disabled', false);
+                //   $('#time_exited1').prop('disabled', false);
+                $('#time_Expected_modal').show();
+                $('#time_Reported_modal').show();
+                $('#time_Exited_modal').show();
+            });
+            $('#time_Expected_modal').show();
+            $('#time_Reported_modal').show();
+            $('#time_Exited_modal').show();
         }
         if ((category === 'Skills Development') && (status === 'Pending' || status === 'Cancelled' || status === "For Follow up" || status === 'Activity Report being created' || status === 'Completed')) {
             document.getElementById('quick_addActivity1').style.display = '';
             document.getElementById('Act_summary_report').style.display = '';
             attachmentSection.style.display = '';
             $('#editbutton, #cloneButton').click(function () {
-                      $('#modal_venueHidden').hide();
-               });
-               $('#modal_venueHidden').hide();
-        } else{
+                $('#modal_venueHidden').hide();
+            });
+            $('#modal_venueHidden').hide();
+        } else {
             $('#editbutton, #cloneButton').click(function () {
-                    $('#modal_venueHidden').show();
-               });
-               $('#modal_venueHidden').show();
+                $('#modal_venueHidden').show();
+            });
+            $('#modal_venueHidden').show();
         }
     }
     // Function to handle change event on dropdowns
@@ -1545,51 +1571,51 @@ $(document).ready(function () {
 
 
             if (source === 'activity_type') {
-                   $('#othersDigiKnow, #otherInternalProject, #otherAttendance, #otherMemo, #otherFeedback, #otherTrainToRetain, #skillsTech, #TechAndSkillsDevt, #POC').hide();
+                $('#othersDigiKnow, #otherInternalProject, #otherAttendance, #otherMemo, #otherFeedback, #otherTrainToRetain, #skillsTech, #TechAndSkillsDevt, #POC').hide();
                 if (category === 'Client Calls' && selectedValue === 'POC (Proof of Concept)') {
                     document.getElementById('POC').style.display = '';
-                     attachmentSection.style.display = '';
+                    attachmentSection.style.display = '';
                 }
-    
+
                 if (category === 'Skills Development' && (selectedValue === 'Technical Certification' || selectedValue === 'Sales Certification')) {
                     document.getElementById('skillsTech').style.display = '';
-                     attachmentSection.style.display = '';
+                    attachmentSection.style.display = '';
                 }
-    
+
                 if (category === 'Skills Development' && selectedValue === 'Technology or Product Skills Devt') {
                     document.getElementById('TechAndSkillsDevt').style.display = '';
-                     attachmentSection.style.display = '';
+                    attachmentSection.style.display = '';
                 }
-    
+
                 if (category === 'Skills Development' && (selectedValue === 'Vendor Training' || selectedValue === 'Bootcamp Attended' || selectedValue === 'TCT (Technology Cross Training)-Attended')) {
                     document.getElementById('SkillsDevOthers').style.display = '';
-                     attachmentSection.style.display = '';
+                    attachmentSection.style.display = '';
                 }
-    
+
                 if (category === 'Others' && selectedValue === 'DIGIKnow') {
                     document.getElementById('othersDigiKnow').style.display = '';
-                     attachmentSection.style.display = 'none';
+                    attachmentSection.style.display = 'none';
 
                 }
                 if (category === 'Others' && selectedValue === 'Internal Project') {
                     document.getElementById('otherInternalProject').style.display = '';
-                     attachmentSection.style.display = '';
+                    attachmentSection.style.display = '';
                 }
                 if (category === 'Others' && selectedValue === 'Perfect Attendance under Merit') {
                     document.getElementById('otherAttendance').style.display = '';
-                     attachmentSection.style.display = '';
+                    attachmentSection.style.display = '';
                 }
                 if (category === 'Others' && selectedValue === 'Memo from HR under Demerit') {
                     document.getElementById('otherMemo').style.display = '';
-                     attachmentSection.style.display = '';
+                    attachmentSection.style.display = '';
                 }
                 if (category === 'Others' && selectedValue === 'Feedback On Engineer') {
                     document.getElementById('otherFeedback').style.display = '';
-                     attachmentSection.style.display = '';
+                    attachmentSection.style.display = '';
                 }
                 if (category === 'Others' && selectedValue === 'Train To Retain (T2R)') {
                     document.getElementById('otherTrainToRetain').style.display = '';
-                     attachmentSection.style.display = '';
+                    attachmentSection.style.display = '';
                 }
             }
 
@@ -1602,7 +1628,7 @@ $(document).ready(function () {
                     $('#sTracert').hide();
                 }
             }
-    }
+        }
 
         // Add the onchange event listener for #Activity_Type
         $('#Activity_Type').on('change', function () {
@@ -1686,22 +1712,22 @@ $(document).ready(function () {
                 if (existingCategory === 'Client Calls' && existingActivityType === 'POC (Proof of Concept)') {
                     matchActivityTypeCondition = true;
                 }
-                if (existingCategory === 'Skills Development' && 
-                    (existingActivityType === 'Technical Certification' || 
-                     existingActivityType === 'Sales Certification' ||
-                     existingActivityType === 'Technology or Product Skills Devt' ||
-                     existingActivityType === 'Vendor Training' ||
-                     existingActivityType === 'Bootcamp Attended' ||
-                     existingActivityType === 'TCT (Technology Cross Training)-Attended')) {
+                if (existingCategory === 'Skills Development' &&
+                    (existingActivityType === 'Technical Certification' ||
+                        existingActivityType === 'Sales Certification' ||
+                        existingActivityType === 'Technology or Product Skills Devt' ||
+                        existingActivityType === 'Vendor Training' ||
+                        existingActivityType === 'Bootcamp Attended' ||
+                        existingActivityType === 'TCT (Technology Cross Training)-Attended')) {
                     matchActivityTypeCondition = true;
                 }
-                if (existingCategory === 'Others' && 
-                    (existingActivityType === 'DIGIKnow' || 
-                     existingActivityType === 'Internal Project' ||
-                     existingActivityType === 'Perfect Attendance under Merit' ||
-                     existingActivityType === 'Memo from HR under Demerit' ||
-                     existingActivityType === 'Feedback On Engineer' ||
-                     existingActivityType === 'Train To Retain (T2R)')) {
+                if (existingCategory === 'Others' &&
+                    (existingActivityType === 'DIGIKnow' ||
+                        existingActivityType === 'Internal Project' ||
+                        existingActivityType === 'Perfect Attendance under Merit' ||
+                        existingActivityType === 'Memo from HR under Demerit' ||
+                        existingActivityType === 'Feedback On Engineer' ||
+                        existingActivityType === 'Train To Retain (T2R)')) {
                     matchActivityTypeCondition = true;
                 }
 

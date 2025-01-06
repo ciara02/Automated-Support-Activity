@@ -268,10 +268,17 @@
                                 </div>
 
                                 <div class="col-md-4 align-items-center gap-2 mt-3">
-                                    <label for="product_line" class="form-label">Product Line:</label>
-                                    <select class="form-control" id="product_line" required> </select>
+                                    <div>
+                                        <label for="product_line" class="form-label">Product Line:</label>
+                                        <select class="form-control" id="product_line" multiple required> </select>
+                                    </div>
+                                    <div>
+                                        <label for="product_code" class="form-label">Product Code:</label>
+                                        <input type="text" class="form-control" id="product_code" required> <!-- Product code input field -->
+                                    </div>
                                     <!-- Options will be dynamically populated -->
-                                </div>
+                                </div>                                
+                                
                                 <input type="hidden" id="product_line_input" name="productLines">
 
                                 <div class="col-md-4 align-items-center gap-2 mt-3" id="time_Expected_modal">

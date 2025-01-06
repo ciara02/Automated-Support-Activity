@@ -16,7 +16,7 @@ $(document).ready(function () {
 //     $("#sendactivity").off("click").on("click", function () {
 //         $("#loading-overlay").show();
 
-        
+
 //         function validateEmail(email) {
 //             var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 //             return re.test(email);
@@ -105,7 +105,7 @@ $(document).ready(function () {
 //         .get()
 //         .join(', ');
 
-   
+
 
 //         var engineer_name = $('#engineers_modal_two option:selected')
 //         .map(function () {
@@ -162,7 +162,7 @@ $(document).ready(function () {
 //           enduser_name,enduser_contact,enduser_email,enduser_location, Act_date, Activity_type, Program,Product_line,
 //           Time_expected1, Time_reported1, Time_exited1, engineer_name,Venue,Send_copy_to, customer_req,Activity_Done,Agreements,formData,
 //           ActionPlanRecommendation,attachments,sendTo,sendCC,sendBCC,sendSubject,sendMessage
-          
+
 //         };
 
 //         $.ajax({
@@ -294,7 +294,7 @@ $(document).ready(function () {
             console.log("Fallback fetching reference_num:", reference_num);
 
             if (!reference_num) {
-                Swal.fire({ text: "Reference number is not set yet", icon: "warning"});
+                Swal.fire({ text: "Reference number is not set yet", icon: "warning" });
                 $("#loading-overlay").hide();
                 return;
             }
@@ -329,6 +329,8 @@ $(document).ready(function () {
             return $(this).text().trim();
         }).get().join(', ');
 
+        var Product_Code = $('#product_code').val();
+
         var engineer_name = $('#engineers_modal_two option:selected').map(function () {
             return $(this).text().trim();
         }).get().join(', ');
@@ -343,6 +345,61 @@ $(document).ready(function () {
         var customer_req = $('#customerReqfield').val();
         var Activity_Done = $('#activity_donefield').val();
         var Agreements = $('#Agreementsfield').val();
+
+        var straCert_TopicName = $('#stra_topicName').val();
+        var straCert_DateStart = $('#stra_dateStart').val();
+        var straCert_DateEnd = $('#stra_dateEnd').val();
+
+        var productModel = $('#modal_prodModel').val();
+        var assetCode = $('#modal_assetCode').val();
+        var poc_dateStart = $('#modal_poc_dateStart').val();
+        var poc_dateEnd = $('#modal_poc_dateEnd').val();
+
+        // Technical Cert
+        var tech_Title = $('#modal_title').val();
+        var tech_examCode = $('#modal_examCode').val();
+        var tech_status = $('#modal_takeStatusDropdown').val();
+        var tech_ScoreDropdown = $('#modal_scoreDropdown').val();
+        var tech_examType = $('#modal_examTypeDropdown').val();
+        var tech_incStatus = $('#modal_incentiveStatusDropdown').val();
+        var tect_incDetails = $('#modal_incentiveDetailsDropdown').val();
+        var tech_examAmount = $('#modal_amount').val();
+
+         // Technology
+         var Tech_ProdLearned = $('#modal_techprodLearned').val();
+
+         // Skills Dev
+         var skills_trainingName = $('#modal_trainingName').val();
+         var skills_speaker = $('#modal_speaker').val();
+         var skills_location = $('#modal_location').val();
+         var skill_bpcheckBox = $('#bpCheckbox').is(':checked') ? 1 : 0;
+         var skills_eucheckbox = $('#euCheckbox').is(':checked') ? 1 : 0;
+         var skill_msicheckbox = $('#MSICheckbox').is(':checked') ? 1 : 0;
+
+
+        var Digi_flyers = [];
+        $("#digiknowfileDisplay a").each(function () {
+            var Digi_flyersattachment = $(this).attr("href");
+            if (Digi_flyersattachment) {
+                Digi_flyers.push(Digi_flyersattachment);
+            }
+        });
+        var bp_digiCheckbox = $('#modal_bpDigiCheckbox').is(':checked') ? 1 : 0;
+        var eu_digiCheckbox = $('#modal_euDigiCheckbox').is(':checked') ? 1 : 0;
+
+        var internal_Msi = $('#modal_MSIProjName').val();
+        var internal_Percent = $('#modal_CompliancePercentage').val();
+        var internal_Attendance = $('#modalperfectAttendance').val();
+
+        var memo_Issued = $('#modal_memoIssued').val();
+        var memo_Details = $('#modal_memoDetails').val();
+
+        var engr_feedback = $('#modal_engrFeedbackInput').val();
+        var engr_rating = $('#modal_other_rating').val();
+
+        var T2R_topic = $('#modal_topicName').val();
+        var T2R_datestart = $('#modal_dateStart').val();
+        var T2R_dateEnd = $('#modal_dateEnd').val();
 
         var formData = [];
         $(".participantposition").each(function () {
@@ -377,8 +434,13 @@ $(document).ready(function () {
         var dataToStore = {
             report, status, projtype, projname, reference_num, act_details, act_details_req, product_engr, date_filed,
             act_details_activity, copy_to, date_needed, special_instr, reseller, reseller_contact, reseller_phone_email,
-            enduser_name, enduser_contact, enduser_email, enduser_location, Act_date, Activity_type, Program, Product_line,
+            enduser_name, enduser_contact, enduser_email, enduser_location, Act_date, Activity_type, Program, Product_line, Product_Code,
             Time_expected1, Time_reported1, Time_exited1, engineer_name, Venue, Send_copy_to, customer_req, Activity_Done, Agreements, formData,
+            straCert_TopicName, straCert_DateStart, straCert_DateEnd, productModel, assetCode, poc_dateStart, poc_dateEnd,
+            Digi_flyers, bp_digiCheckbox, eu_digiCheckbox, internal_Msi, internal_Percent, internal_Attendance, memo_Issued,
+            memo_Details, engr_feedback, engr_rating, T2R_topic, T2R_datestart, T2R_dateEnd, tech_Title, tech_examCode, tech_status,
+            tech_ScoreDropdown, tech_examType, tech_incStatus, tect_incDetails, tech_examAmount, Tech_ProdLearned, skills_trainingName,
+            skills_speaker, skills_location, skill_bpcheckBox, skills_eucheckbox, skill_msicheckbox,
             ActionPlanRecommendation, attachments, sendTo, sendCC, sendBCC, sendSubject, sendMessage
         };
 
@@ -391,17 +453,17 @@ $(document).ready(function () {
             },
             success: function (response) {
                 if (response.success) {
-                    Swal.fire({ text: "Email Sent Successfully", icon: "success"});
+                    Swal.fire({ text: "Email Sent Successfully", icon: "success" });
                     $("#loading-overlay").hide();
                     $('#forwardmodal').modal('hide');
                 } else {
                     console.log('Server response error:', response);
-                    Swal.fire({ text: "Failed to Send Email", icon: "error"});
+                    Swal.fire({ text: "Failed to Send Email", icon: "error" });
                     $("#loading-overlay").hide();
                 }
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                Swal.fire({ text: "Error Occurred", icon: "error"});
+                Swal.fire({ text: "Error Occurred", icon: "error" });
                 console.error('AJAX error:', textStatus, errorThrown);
                 console.log('Response text:', jqXHR.responseText);
 
@@ -426,6 +488,6 @@ function clearModalFields() {
 // Clear the modal fields when the modal is hidden
 $('#forwardmodal').on('hidden.bs.modal', function () {
     clearModalFields();
-    $('#exampleModal').focus(); 
+    $('#exampleModal').focus();
 });
 

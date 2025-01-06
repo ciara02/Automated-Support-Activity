@@ -248,10 +248,10 @@ class EditandCloneController extends Controller
             $activityReport->ar_activityDone = $ActivityDone;
             $activityReport->ar_agreements = $Agreements_modal;
 
-            ////////////////////StraCert //////////////////////////////////
-            $activityReport->ar_topic = $Stra_TopicName;
-            $activityReport->ar_dateStart = $Stra_DateStart;
-            $activityReport->ar_dateEnd = $Stra_DateEnd;
+            ////////////////////StraCert && T2R //////////////////////////////////
+            $activityReport->ar_topic = $Stra_TopicName ?? $T2R_topic;
+            $activityReport->ar_dateStart = $Stra_DateStart ?? $T2R_datestart;
+            $activityReport->ar_dateEnd = $Stra_DateEnd ?? $T2R_dateEnd;
 
             ///////////////////POC/////////////////////////////////////////
             $activityReport->ar_POCproductModel = $POC_ProdModel;
@@ -296,11 +296,6 @@ class EditandCloneController extends Controller
             /////////////////////Engr Feedback/////////////////////////////////////
             $activityReport->ar_feedbackEngr = $Engr_feedback;
             $activityReport->ar_rating = $Engr_rating;
-
-            /////////////////////T2R/////////////////////////////////////
-            $activityReport->ar_topic = $T2R_topic;
-            $activityReport->ar_dateStart = $T2R_datestart;
-            $activityReport->ar_dateEnd = $T2R_dateEnd;
 
 
             /////////////////// Time Expected, Reported, Exited //////////////////
@@ -501,7 +496,7 @@ class EditandCloneController extends Controller
                 }
             } else {
                 Log::error("Error occurred while processing Engineers.");
-            }       
+            }
 
 
 
@@ -831,10 +826,10 @@ class EditandCloneController extends Controller
             $activityReport->ar_activityDone = $ActivityDone;
             $activityReport->ar_agreements = $Agreements_modal;
 
-            ////////////////////StraCert //////////////////////////////////
-            $activityReport->ar_topic = $Stra_TopicName;
-            $activityReport->ar_dateStart = $Stra_DateStart;
-            $activityReport->ar_dateEnd = $Stra_DateEnd;
+            ////////////////////StraCert && T2R //////////////////////////////////
+            $activityReport->ar_topic = $Stra_TopicName ?? $T2R_topic;
+            $activityReport->ar_dateStart = $Stra_DateStart ?? $T2R_datestart;
+            $activityReport->ar_dateEnd = $Stra_DateEnd ?? $T2R_dateEnd;
 
             ///////////////////POC/////////////////////////////////////////
             $activityReport->ar_POCproductModel = $POC_ProdModel;
@@ -880,10 +875,6 @@ class EditandCloneController extends Controller
             $activityReport->ar_feedbackEngr = $Engr_feedback;
             $activityReport->ar_rating = $Engr_rating;
 
-            /////////////////////T2R/////////////////////////////////////
-            $activityReport->ar_topic = $T2R_topic;
-            $activityReport->ar_dateStart = $T2R_datestart;
-            $activityReport->ar_dateEnd = $T2R_dateEnd;
 
             /////////////////// Time Expected, Reported, Exited //////////////////
             $keyId_reported = tbl_time_list::where('key_time', $Time_reportedClone)->value('key_id');

@@ -242,7 +242,56 @@ $(document).ready(function () {
         //         $('#exampleModal').modal('show'); // Show the modal after all requests are complete
         //     }
         // }
+        ajaxRequests.push($.ajax({
+            url: '/tab-activity/index/getProdline',
+            type: 'GET',
+            data: { refNo: refNo },
+            success: function (response) {
+                console.log('Response from server Product Data: ', response);
         
+                var productlineDropdown = $('#product_line');
+                var productcodeInput = $('#product_code');  // Input field for product codes
+        
+                // Clear existing options in the product line dropdown
+                productlineDropdown.empty();
+        
+                // Clear existing value for product codes
+                productcodeInput.val('');
+        
+                // Check if productlines are returned and are not empty
+                if (response.productlines && response.productlines.trim() !== '') {
+                    var productlines = response.productlines.split(','); // Split by commas
+                    console.log('Product Lines: ', productlines);  // Debug
+        
+                    // Append each product line to the product line dropdown
+                    productlines.forEach(function (productline) {
+                        productlineDropdown.append(new Option(productline, productline, false, false));
+                    });
+        
+                    // Re-initialize Select2 with proper width after appending options
+                    productlineDropdown.select2({
+                        width: '100%', // Ensure it takes up the available space
+                        placeholder: 'Select Product Lines' // Optional: Placeholder text
+                    });
+        
+                    // Set all product lines as selected values
+                    productlineDropdown.val(productlines).trigger('change');  // Select all product lines
+                }
+        
+                // Check if productcodes are returned and are not empty
+                if (response.productcodes && response.productcodes.trim() !== '') {
+                    var productcodes = response.productcodes.split(','); // Split by commas
+                    console.log('Product Codes: ', productcodes);  // Debug
+        
+                    // Join product codes as a comma-separated string and set it as the value of the input
+                    productcodeInput.val(productcodes.join(', '));
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('AJAX Error:', error);
+            },
+            // complete: trackProgress
+        }));
         ajaxRequests.push($.ajax({
             url: '/tab-activity/index/getContractDetails_actionplan',  // 
             type: 'GET',
@@ -881,21 +930,21 @@ $(document).ready(function () {
             amount = "NA";
         }
 
-        var productLine = $(this).find('td').eq(8).text();
-        var prodLineDropdown = $('#product_line');
-        // Remove existing options (if any)
-        prodLineDropdown.empty();
-        // Split the fetched value into an array of individual values
-        var prodLineValues = productLine.split(',').map(value => value.trim()).filter(value => value.length > 0);
-        console.log("prodLineValues:", prodLineValues);
-        // Add options for each value
-        prodLineValues.forEach(function(value) {
-            prodLineDropdown.append(new Option(value.trim(), value.trim(), true, true));
-        });
-        // Set the value of the dropdown to the array of values
-        $("#product_line").val(prodLineValues);
-        // Trigger change event to update Select2 dropdown
-        prodLineDropdown.trigger('change');
+        // var productLine = $(this).find('td').eq(8).text();
+        // var prodLineDropdown = $('#product_line');
+        // // Remove existing options (if any)
+        // prodLineDropdown.empty();
+        // // Split the fetched value into an array of individual values
+        // var prodLineValues = productLine.split(',').map(value => value.trim()).filter(value => value.length > 0);
+        // console.log("prodLineValues:", prodLineValues);
+        // // Add options for each value
+        // prodLineValues.forEach(function(value) {
+        //     prodLineDropdown.append(new Option(value.trim(), value.trim(), true, true));
+        // });
+        // // Set the value of the dropdown to the array of values
+        // $("#product_line").val(prodLineValues);
+        // // Trigger change event to update Select2 dropdown
+        // prodLineDropdown.trigger('change');
 
 
         var title = row.find(titleClass).text().trim();
