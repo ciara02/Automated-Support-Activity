@@ -246,8 +246,17 @@ $(document).ready(function () {
         // Listen for changes on the time_reported1 dropdown
         $('#time_reported1').on('change', function () {
             const selectedTime = $('#time_reported1').val();
+            updateTimeExitedDropdown(selectedTime);
+        });
 
-            $('#time_exited1').select2('destroy').empty().select2({
+        // Listen for changes on the time_exited1 dropdown
+        $('#time_exited1').on('change', function () {
+            const selectedTime = $('#time_exited1').val();
+            updateTimeReportedDropdown(selectedTime);
+        });
+
+        function updateTimeExitedDropdown(selectedTime) {
+            $('#time_exited1').select2({
                 width: '100%',
                 dropdownParent: $('#exampleModal .modal-content'),
                 ajax: {
@@ -280,7 +289,43 @@ $(document).ready(function () {
                     }
                 }
             });
-        });
+        }
+
+        function updateTimeReportedDropdown(selectedTime) {
+            $('#time_reported1').select2({
+                width: '100%',
+                dropdownParent: $('#exampleModal .modal-content'),
+                ajax: {
+                    url: '/tab-activity/create-activity/getTime_update',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            term: params.term, // Pass the search term to the server
+                        };
+                    },
+                    processResults: function (response) {
+                        if (Array.isArray(response.data)) {
+                            // Filter and sort times
+                            const filteredData = response.data.filter(time => isAfterOrEqualTo('6:00 AM', time) || isBeforeOrEqualTo('5:30 AM', time));
+                            filteredData.sort((a, b) => sortTimes(a, b)); // Custom sorting
+
+                            // Filter out times after or equal to the selected time
+                            const filteredDataForReported = filteredData.filter(time => !isAfterOrEqualToSelectedTime(time, selectedTime));
+
+                            // Map the filtered array data to Select2 format
+                            return {
+                                results: filteredDataForReported.map(function (getTime) {
+                                    return {
+                                        id: getTime,
+                                        text: getTime
+                                    };
+                                })
+                            };
+                        }
+                    }
+                }
+            });
+        }
 
         function isAfterOrEqualTo(startTime, time) {
             return convertToMinutes(time) >= convertToMinutes(startTime);
@@ -292,6 +337,10 @@ $(document).ready(function () {
 
         function isBeforeOrEqualToSelectedTime(time, selectedTime) {
             return convertToMinutes(time) <= convertToMinutes(selectedTime);
+        }
+
+        function isAfterOrEqualToSelectedTime(time, selectedTime) {
+            return convertToMinutes(time) >= convertToMinutes(selectedTime);
         }
 
         function sortTimes(a, b) {
@@ -325,6 +374,7 @@ $(document).ready(function () {
         }
     });
 });
+
 
 
 ////////////////////////// Select2 Time Expected //////////////////////////////////
