@@ -422,10 +422,10 @@ table.dataTable th {
 }
 
 .truncate {
-    max-width: 150px; /* Adjust to your desired width */
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    max-width: 150px !important; /* Adjust to your desired width */
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
 }
 
 .truncate:hover {
