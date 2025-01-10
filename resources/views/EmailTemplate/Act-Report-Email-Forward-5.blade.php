@@ -17,7 +17,7 @@
 
 <body>
 
-    <p>{{ $data['sendMessage'] }}</p> 
+    <p>{!! nl2br(e($data['sendMessage'])) !!}</p>
 
 
     <div class="row">
