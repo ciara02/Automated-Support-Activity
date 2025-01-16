@@ -318,138 +318,90 @@ $(document).ready(function () {
 
   });
 });
-
 $(document).ready(function () {
-  // Function to convert time string to minutes for comparison
   function convertToMinutes(time) {
       const [timeStr, period] = time.split(' ');
       let [hours, minutes] = timeStr.split(':').map(Number);
-      if (period === 'PM' && hours !== 12) {
-          hours += 12;
-      }
-      if (period === 'AM' && hours === 12) {
-          hours = 0;
-      }
+      if (period === 'PM' && hours !== 12) hours += 12;
+      if (period === 'AM' && hours === 12) hours = 0;
       return hours * 60 + minutes;
   }
 
-  // Function to determine if a time is before or equal to a specific time
   function isBeforeOrEqualTo(time, compareTime) {
       return convertToMinutes(time) <= convertToMinutes(compareTime);
   }
 
-  // Function to determine if a time is after or equal to a specific time
   function isAfterOrEqualTo(time, compareTime) {
       return convertToMinutes(time) >= convertToMinutes(compareTime);
   }
 
-  // Function to determine if a time is in the range 12:00 AM to 5:30 AM
   function isBefore630AM(time) {
       return convertToMinutes(time) <= convertToMinutes('5:30 AM');
   }
 
-  // Function to determine if a time is before or equal to the selected time
-  function isBeforeOrEqualToSelectedTime(time, selectedTime) {
-      return convertToMinutes(time) <= convertToMinutes(selectedTime);
-  }
-
-  // Custom sorting function
   function sortTimes(a, b) {
       const aMinutes = convertToMinutes(a.text);
       const bMinutes = convertToMinutes(b.text);
-      
-      // Move times from 12:00 AM to 5:30 AM to the end of the list
-      if (isBefore630AM(a.text) && !isBefore630AM(b.text)) {
-          return 1; // `a` should come after `b`
-      } else if (!isBefore630AM(a.text) && isBefore630AM(b.text)) {
-          return -1; // `a` should come before `b`
-      }
-      return aMinutes - bMinutes; // Regular sorting
+
+      if (isBefore630AM(a.text) && !isBefore630AM(b.text)) return 1;
+      if (!isBefore630AM(a.text) && isBefore630AM(b.text)) return -1;
+      return aMinutes - bMinutes;
   }
 
-  // Function to update both dropdowns
-  function updateSelectOptions() {
-      const selectedTimeReportedText = $('#time_reported option:selected').text();
-      const selectedTimeExitedText = $('#time_exited option:selected').text();
-
-      // Update time_reported dropdown
-      $('#time_reported').select2({
+  function initializeSelect2(selector, filterFunc, sortFunc) {
+      $(selector).select2({
           width: '100%',
           ajax: {
               url: '/tab-activity/create-activity/getTime',
               dataType: 'json',
               data: function (params) {
-                  return {
-                      term: params.term,
-                  };
+                  return { term: params.term };
               },
               processResults: function (response) {
                   if (Array.isArray(response.data)) {
-                      // Filter out times that are after the selected time_exited
-                      const filteredData = response.data.filter(time => isBeforeOrEqualTo(time.text, selectedTimeExitedText));
-                      filteredData.sort(sortTimes);
-
+                      let filteredData = filterFunc(response.data);
+                      filteredData.sort(sortFunc);
                       return {
                           results: filteredData.map(function (time) {
-                              return {
-                                  id: time.id,
-                                  text: time.text
-                              };
+                              return { id: time.id, text: time.text };
                           })
                       };
-                  }
-              }
-          }
-      });
-
-      // Update time_exited dropdown
-      $('#time_exited').select2({
-          width: '100%',
-          ajax: {
-              url: '/tab-activity/create-activity/getTime',
-              dataType: 'json',
-              data: function (params) {
-                  return {
-                      term: params.term,
-                  };
-              },
-              processResults: function (response) {
-                  if (Array.isArray(response.data)) {
-                      // Ensure times from 12:00 AM to 5:30 AM are included
-                      const allData = response.data.filter(time => isAfterOrEqualTo(time.text, '6:00 AM') || isBeforeOrEqualTo(time.text, '5:30 AM'));
-
-                      // Filter out times before or equal to the selected time, but include 12:00 AM to 5:30 AM
-                      const filteredDataForExited = allData.filter(time => {
-                          return isBefore630AM(time.text) || !isBeforeOrEqualToSelectedTime(time.text, selectedTimeReportedText);
-                      });
-
-                      filteredDataForExited.sort(sortTimes);
-
-                      return {
-                          results: filteredDataForExited.map(function (time) {
-                              return {
-                                  id: time.id,
-                                  text: time.text
-                              };
-                          })
-                      };
+                  } else {
+                      console.error('Invalid response data:', response);
+                      return { results: [] };
                   }
               }
           }
       });
   }
 
-  // Initialize Select2 for the time_reported and time_exited dropdowns
-  updateSelectOptions();
+  function updateTimeReportedDropdown() {
+      const selectedTimeExitedText = $('#time_exited').val() ? $('#time_exited option:selected').text() : '11:59 PM';
+      initializeSelect2('#time_reported', (data) => {
+          return data.filter(time => isBeforeOrEqualTo(time.text, selectedTimeExitedText));
+      }, sortTimes);
+  }
 
-  // Listen for changes on the time_reported dropdown
+  function updateTimeExitedDropdown() {
+      const selectedTimeReportedText = $('#time_reported').val() ? $('#time_reported option:selected').text() : '12:00 AM';
+      initializeSelect2('#time_exited', (data) => {
+          return data.filter(time => {
+              return isAfterOrEqualTo(time.text, selectedTimeReportedText) || isBefore630AM(time.text);
+          });
+      }, sortTimes);
+  }
+
+  // Initialize dropdowns
+  updateTimeReportedDropdown();
+  updateTimeExitedDropdown();
+
+  // Listen for changes
   $('#time_reported').on('change', function () {
-      updateSelectOptions();
+      updateTimeExitedDropdown();
   });
 
-  // Listen for changes on the time_exited dropdown
   $('#time_exited').on('change', function () {
-      updateSelectOptions();
+      updateTimeReportedDropdown();
   });
 });
 
