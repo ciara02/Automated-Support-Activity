@@ -430,8 +430,7 @@
                     <div class="col-md-12 mb-3">
                         <div class="form-group">
                             <label for="txtDeliverables">Deliverables</label>
-                            <textarea class="form-control" id="txtDeliverables" name="txtDeliverables" rows="10" placeholder="Required."
-                                required></textarea>
+                            <textarea class="form-control" id="txtDeliverables" name="txtDeliverables" rows="10"></textarea>
                         </div>
                         <div id="txtDeliverablesError" class="text-danger"></div>
                     </div>
