@@ -130,9 +130,9 @@ class ActivityController extends Controller
     public function getProjectName(Request $request)
     {
         $projectType = $request->input('projecttypenumber');
-
+    
         // Fetch project data based on the project type and join tables
-        $projectData = tbl_project_type_list::select('tbl_project_type_list.id', 'tbl_project_list.proj_name')
+        $projectData = tbl_project_type_list::select('tbl_project_list.id', 'tbl_project_list.proj_name')
             ->join('tbl_project_list', 'tbl_project_type_list.id', '=', 'tbl_project_list.proj_type_id')
             ->where('tbl_project_type_list.id', $projectType)
             ->where(function ($query) {
@@ -144,14 +144,15 @@ class ActivityController extends Controller
             ->orderBy('tbl_project_list.proj_name', 'ASC')   
             ->orderBy('tbl_project_list.status', 'ASC')      
             ->get();
-
+    
         // Check if the projectData is not empty
         if ($projectData->isNotEmpty()) {
+            // Return the project data with the id and proj_name
             return response()->json($projectData);
         } else {
             return response()->json(['error' => 'Project not found'], 404);
         }
-    }
+    }    
 
     public function getEngineers(Request $request)
     {
@@ -1121,7 +1122,8 @@ class ActivityController extends Controller
             $act_copyToManagerEmailArray = explode(',', $act_copyToManagerEmail[0]);
             $act_reportProgram = $request->input('program_Input');
             $act_report_activityType = $request->input('act_type_Input');
-            $act_ProjectName = $request->input('selectedProjectName');
+            $act_ProjectName = $request->input('myDropdown');
+            $act_ProjectNameID = $request->input('selected_project_id');
 
             // dd($act_ProjectName);
 
@@ -1151,7 +1153,6 @@ class ActivityController extends Controller
             $tbl_project_list->proj_name = $act_ProjectName;
             $tbl_project_list->proj_type_id = isset($validatedData['projectType_Dropdown_Input']) ? $validatedData['projectType_Dropdown_Input'] : null;
             $tbl_project_list->save();
-            $ar_project_id = $tbl_project_list->id;
 
             ///////////////////////////////////////////////////////////////////////////////
 
@@ -1160,8 +1161,9 @@ class ActivityController extends Controller
 
             //Header
             $tbl_activityCreate->ar_report = $validatedData['report_Dropdown_Input'];
-       
-            $tbl_activityCreate->ar_project =  $ar_project_id;
+
+            $tbl_activityCreate->ar_project =  $act_ProjectNameID;
+            
             $tbl_activityCreate->ar_status = $validatedData['status_Dropdown_Input'];
        
 

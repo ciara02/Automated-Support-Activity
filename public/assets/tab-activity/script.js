@@ -697,6 +697,8 @@ $(document).ready(function () {
     }
 
     if (projecttypenumber !== 0) {
+      $('#myDropdown').prop('disabled', true).html('<option>Loading...</option>');
+
       $.ajaxSetup({
         headers: {
           'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -712,12 +714,15 @@ $(document).ready(function () {
         success: function (response) {
           // Clear existing options
           $('#myDropdown').empty();
-          // Append the default option
-          // $('#myDropdown').append('<option value="" disabled selected>--Select Project Name--</option>');
-          // Append new options
+          
+          // Append a default option
+          $('#myDropdown').append('<option value="" disabled selected>--Select Project Name--</option>');
+          
+          // Append new options with both id and proj_name
           $.each(response, function (index, value) {
-            $('#myDropdown').append('<option value="' + value.proj_name + '">' + value.proj_name + '</option>');
+            $('#myDropdown').append('<option value="' + value.id + '">' + value.proj_name + '</option>');
           });
+          
           // Enable the dropdown
           $('#myDropdown').prop('disabled', false);
         },
@@ -734,10 +739,12 @@ $(document).ready(function () {
 
   // Update hidden input when a project is selected
   $('#myDropdown').change(function () {
-    var selectedProjectName = $(this).val();
-    $('#selectedProjectName').val(selectedProjectName);
+    var selectedProjectId = $(this).val(); // Get the selected project's ID
+    console.log('Selected Project ID:', selectedProjectId); // Log the selected ID to the console
+    $('#selectedProjectId').val(selectedProjectId); // Set the hidden input value to the selected ID
   });
 });
+
 
 
 ////////////////////////// Participants and Positions Cloning //////////////////////////////////

@@ -79,6 +79,7 @@
 
                             </select>
                         </div>
+                        <input type="hidden" id="selectedProjectId" name="selected_project_id" value="">
                     </div>
 
 

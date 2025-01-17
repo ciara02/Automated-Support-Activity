@@ -75,7 +75,8 @@
 
                         </select>
                     </div>
-                    <input type="hidden" name="selectedProjectName" id="selectedProjectName">
+                    <input type="hidden" id="selectedProjectId" name="selected_project_id" value="">
+
                     <div id="myDropdownError" class="text-danger"></div>
                 </div>
             </div>

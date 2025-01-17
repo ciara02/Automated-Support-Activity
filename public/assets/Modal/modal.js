@@ -86,6 +86,7 @@ document.getElementById('reportDropdown1').addEventListener('change', function (
 });
 
 $(document).ready(function () {
+    // Initialize Select2 inside the modal
     $('#exampleModal').on('shown.bs.modal', function () {
         $('#myDropdown1').select2({
             width: '100%',
@@ -93,46 +94,59 @@ $(document).ready(function () {
         });
     });
 
+    // Handle change event for project type
     $('#projtype_button1').change(function () {
         var projectType = $(this).val();
         console.log("Project Type: ", projectType);
+        
         var projecttypenumber = 0;
-
         if (projectType === "Implementation") {
             projecttypenumber = 1;
         } else if (projectType === "Maintenance Agreement") {
             projecttypenumber = 2;
         }
 
-        if (projecttypenumber !== '') {
+        if (projecttypenumber > 0) {
+            // Disable dropdown and show loader
+            $('#myDropdown1').prop('disabled', true).html('<option>Loading...</option>');
+            
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
 
+            // Make AJAX request
             $.ajax({
                 url: '/tab-activity/create-activity/getProjectName',
                 type: 'GET',
-                data: {
-                    projecttypenumber: projecttypenumber
-                },
+                data: { projecttypenumber: projecttypenumber },
                 success: function (response) {
                     // Clear existing options
                     $('#myDropdown1').empty();
+
                     // Append new options
                     $.each(response, function (index, value) {
                         $('#myDropdown1').append('<option value="' + value.id + '">' + value.proj_name + '</option>');
+                        // $('#myDropdown1').append('<option value="' + value.id + '">' + value.proj_name + ' (ID: ' + value.id + ')</option>'); //for debugging
                     });
+
                     // Enable the dropdown
                     $('#myDropdown1').prop('disabled', false);
                 },
                 error: function (xhr) {
-                    console.log(xhr.responseText);
+                    console.error(xhr.responseText);
+
+                    // Show error message
+                    $('#myDropdown1').html('<option>Error loading projects</option>');
                 }
             });
-
         }
+    });
+    $('#myDropdown1').change(function () {
+        const selectedProjectId = $(this).val(); // Get selected project ID
+        $('#selectedProjectId').val(selectedProjectId); // Update hidden input value
+        console.log('Selected Project ID:', selectedProjectId); // Optional: Debugging
     });
 });
 
@@ -605,6 +619,7 @@ $(document).ready(function () {
             var status = $('#statusDropdown1').val();
             var projtype = $('#projtype_button1').val();
             var projname = $('#myDropdown1  option:selected').text().trim();
+            var projnameID = $('#selectedProjectId').val();
             var reference_num = $('#reference_no .reference_no').text();
 
             ///////////////////// 2nd phase Activity Details //////////////////////////
@@ -767,6 +782,7 @@ $(document).ready(function () {
                     report: report,
                     status: status,
                     projname: projname,
+                    projnameID: projnameID,
                     projtype: projtype,
                     reference_num: reference_num,
 
