@@ -203,7 +203,7 @@ $(document).ready(function () {
             multiple: false,
             tags: true,
             ajax: {
-                url: '/ldapsupervisor',
+                url: '/ldap',
                 dataType: 'json',
                 delay: 50,
                 data: function (params) {

@@ -200,16 +200,15 @@ class ISupportController extends Controller
                 'implementationSupportingDocument' => 'nullable|array',
                 'implementationSupportingDocument.*' => 'file|mimes:jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar|max:10240',
 
-
+                'engineers' => 'required|array',
+                'tm_email' => 'required|array',
+                'created_dateTM' => 'required|array',
             ]);
      
             $cashAdvance = $request->input('cashAdvance');
-            $teamMembers = $request->input('engineers');
-            $teamMembersEmail = $request->input('tm_email');
-            $projectManagerEmail = $request->input('pm_email');
-            $dateAssigned = $request->input('created_dateTM');
-            $teamMembersEmailArray = explode(',', $teamMembersEmail[0]);
-            $teamMembersDateAssigned = explode(',', $dateAssigned[0]);
+            $teamMembers = $request->input('engineers'); // Corrected fetching of team members
+            $teamMembersEmailArray = $request->input('tm_email');
+            $teamMembersDateAssigned = $request->input('created_dateTM');
 
 
             $tbl_project = new tbl_project_list();           
@@ -263,16 +262,13 @@ class ISupportController extends Controller
                 }
             }
 
-            if (
-                is_array($teamMembers) && is_array($teamMembersEmailArray) && is_array($teamMembersDateAssigned) &&
-                count($teamMembers) === count($teamMembersEmailArray) && count($teamMembers) === count($teamMembersDateAssigned)
-            ) {
+            if (is_array($teamMembers) && is_array($teamMembersEmailArray) && is_array($teamMembersDateAssigned)) {
                 for ($i = 0; $i < count($teamMembers); $i++) {
                     $pm_engineer = new tbl_projectMember();
-                    $pm_engineer->project_id = $tbl_project->id; 
-                    $pm_engineer->eng_email = $teamMembersEmailArray[$i]; 
-                    $pm_engineer->eng_name = $teamMembers[$i]; 
-                    $pm_engineer->date_assigned = $teamMembersDateAssigned[$i]; 
+                    $pm_engineer->project_id = $tbl_project->id;
+                    $pm_engineer->eng_email = $teamMembersEmailArray[$i] ?? null;
+                    $pm_engineer->eng_name = $teamMembers[$i] ?? null;
+                    $pm_engineer->date_assigned = $teamMembersDateAssigned[$i] ?? null;
                     $pm_engineer->save();
                 }
             }
