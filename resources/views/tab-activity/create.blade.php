@@ -331,14 +331,21 @@
                     
                        <div class="col align-items-center gap-2 ">
                         <div class="align-items-center mt-2">
-                            <div>
-                                <label for="engineer" class="form-label me-2">Engineer:</label>
-                                <select class="form-select gap-2" id="engineer" name="engineer_Input[]" value="{{ Auth::user()->name }}" aria-describedby="engineer" style="height: 75px;">
-                                    <option value="{{ Auth::user()->name }}" selected>{{ Auth::user()->name }}</option>
-                                </select>
+                            <div class="align-items-center mt-2">
+                                <div class="align-items-center mt-2">
+                                    <div>
+                                        <label for="engineer" class="form-label me-2">Engineer:</label>
+                                        <select class="form-select gap-2" id="engineer" name="engineer_Input[]" multiple style="width: 100%;"></select>
+                                        <div id="engineer_email_container"></div> <!-- Dynamic hidden inputs go here -->
+                                    </div>
+                                    
+                                  
+                                </div>
                             </div>
+                            
                             <div id="engrError" class="text-danger"></div>
                         </div>
+                        
                         
                             <div class="align-items-center mt-3">
                                 <div>

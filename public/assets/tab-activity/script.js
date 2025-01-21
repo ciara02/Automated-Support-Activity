@@ -167,6 +167,7 @@ function generateASAnumber() {
 }
 
 $(document).ready(function () {
+  // Initialize Select2 for the engineer select box
   $('#engineer').select2({
       width: '100%',
       multiple: true,
@@ -184,24 +185,34 @@ $(document).ready(function () {
               return {
                   results: $.map(data, function (item) {
                       return {
-                          id: item.engineer, // Use the engineer's name as the id
-                          text: item.engineer // And display text
+                          id: item.engineer, // Use the engineer's name as the ID
+                          text: item.engineer, // Display the engineer's name
+                          email: item.email // Include email for processing
                       };
                   }).sort(function (a, b) {
-                      // Compare the engineer names (text) to sort them alphabetically
-                      return a.text.localeCompare(b.text);
+                      return a.text.localeCompare(b.text); // Sort alphabetically
                   })
               };
           }
       }
   });
 
-  // Ensure the preselected option is recognized by Select2
-  var userName = '{{ Auth::user()->name }}';
-  if ($('#engineer').find("option[value='" + userName + "']").length) {
-      var newOption = new Option(userName, userName, true, true);
-      $('#engineer').append(newOption).trigger('change');
-  }
+  // Handle changes in selection
+  $('#engineer').on('change', function () {
+      var selectedData = $('#engineer').select2('data'); // Get all selected engineers
+
+      // Clear any existing hidden inputs for engineer_email
+      $('#engineer_email_container').empty();
+
+      // Append hidden inputs for each email
+      selectedData.forEach(function (item) {
+          $('<input>')
+              .attr('type', 'hidden')
+              .attr('name', 'engineer_email[]')
+              .val(item.email)
+              .appendTo('#engineer_email_container');
+      });
+  });
 });
 
 

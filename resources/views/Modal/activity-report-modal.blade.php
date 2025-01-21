@@ -255,32 +255,53 @@
                                         name="activity_date" required>
                                 </div>
 
-                                <div class="col-md-4 align-items-center gap-2 mt-2">
-                                    <label for="Activity_Type" class="form-label">Activity Type:</label>
-                                    <select class="form-control" id="Activity_Type" value="" required> </select>
-                                    <!-- Options will be dynamically populated -->
+                                <div class="col-md-4 align-items-center gap-2 mt-3"  id="time_Reported_modal" >
+                                    <div>
+                                        <label for="time_reported1" class="form-label">Time Reported to Client:</label>
+                                        <select class="form-select get_time" id="time_reported1" disabled
+                                            aria-describedby="time_reported1" required>
+                                        </select>
+                                    </div> 
                                 </div>
+                                <input type="hidden" name="time_reported_id1" id="time_reported_id1">
 
-                                <div class="col-md-4 align-items-center gap-2 mt-2">
-                                    <label for="program" class="form-label">Program:</label>
-                                    <select class="form-control" id="program" required>
-                                        <!-- Options will be dynamically populated -->
-                                    </select>
+                                <div class="col-md-4 align-items-center gap-2  mt-3"  id="time_Exited_modal">
+                                    <div>
+                                        <label for="time_exited" class="form-label">Time Exited From Client:</label>
+                                        <select class="form-select get_time" id="time_exited1" disabled
+                                            aria-describedby="time_exited1" required>
+                                        </select>
+                                    </div>                    
                                 </div>
+                                <input type="hidden" name="time_exited_id1" id="time_exited_id1">
 
                                 <div class="col-md-4 align-items-center gap-2 mt-3">
                                     <div>
                                         <label for="product_line" class="form-label">Product Line:</label>
                                         <select class="form-control" id="product_line" multiple required> </select>
                                     </div>
+                                    <input type="hidden" id="product_line_input" name="productLines">
                                     <div>
                                         <label for="product_code" class="form-label">Product Code:</label>
                                         <input type="text" class="form-control" id="product_code" required> <!-- Product code input field -->
                                     </div>
                                     <!-- Options will be dynamically populated -->
-                                </div>                                
-                                
-                                <input type="hidden" id="product_line_input" name="productLines">
+                                </div>             
+
+                                <div class="col-md-4 align-items-center gap-2  mt-2">
+                                    <div class="col align-items-center gap-2  mt-2">
+                                        <label for="engineers_modal_two" class="form-label">Engineer:</label>
+                                    <select class="form-control" id="engineers_modal_two" name="engineers_modal_two"
+                                        multiple="multiple" required></select>
+                                    </div>
+
+                                    <div class="col align-items-center gap-2  mt-2">
+                                        <label for="sendcopyto" class="form-label"> Send Copy To:</label>
+                                        <textarea class="form-control" id="sendcopyto"
+                                        placeholder="Enter email addresses separated by comma, for internal and external contacts" rows="3"></textarea>
+                            
+                                    </div>   
+                                </div>
 
                                 <div class="col-md-4 align-items-center gap-2 mt-3" id="time_Expected_modal">
                                     <div>
@@ -296,36 +317,19 @@
                                 </div>
                                 <input type="hidden" name="time_expected_id1" id="time_expected_id1">
 
-                                <div class="col-md-4 align-items-center gap-2 mt-3"  id="time_Reported_modal" >
-                                    <div>
-                                        <label for="time_reported1" class="form-label">Time Reported to Client:</label>
-                                        <select class="form-select get_time" id="time_reported1" disabled
-                                            aria-describedby="time_reported1" required>
-                                        </select>
-                                    </div> 
-                                </div>
-                                <input type="hidden" name="time_reported_id1" id="time_reported_id1">
-
-
-
-                                <div class="col-md-4 align-items-center gap-2  mt-3"  id="time_Exited_modal">
-                                    <div>
-                                        <label for="time_exited" class="form-label">Time Exited From Client:</label>
-                                        <select class="form-select get_time" id="time_exited1" disabled
-                                            aria-describedby="time_exited1" required>
-                                        </select>
-                                    </div>                    
-                                </div>
-                                <input type="hidden" name="time_exited_id1" id="time_exited_id1">
-
-                                <div class="col-md-4 align-items-center gap-2  mt-2">
-                                    <div class="col align-items-center gap-2  mt-2">
-                                        <label for="engineers_modal_two" class="form-label">Engineer:</label>
-                                    <select class="form-control" id="engineers_modal_two" name="engineers_modal_two"
-                                        multiple="multiple" required></select>
-                                    </div>
+                                <div class="col-md-4 align-items-center gap-2 mt-2">
+                                    <label for="Activity_Type" class="form-label">Activity Type:</label>
+                                    <select class="form-control" id="Activity_Type" value="" required> </select>
+                                    <!-- Options will be dynamically populated -->
                                 </div>
 
+                                <div class="col-md-4 align-items-center gap-2 mt-2">
+                                    <label for="program" class="form-label">Program:</label>
+                                    <select class="form-control" id="program" required>
+                                        <!-- Options will be dynamically populated -->
+                                    </select>
+                                </div>
+                                   
                                 <div class="col-md-4 align-items-center gap-2  mt-2" id="modal_venueHidden">
                                     <div>
                                         <label for="venue" class="form-label">Venue:</label>
@@ -333,14 +337,7 @@
                                     </div>     
                                 </div>
 
-                                <div class="col-md-12 align-items-center gap-2 mt-2">
-                                    <div class="col align-items-center gap-2  mt-2">
-                                        <label for="sendcopyto" class="form-label"> Send Copy To:</label>
-                                        <textarea class="form-control" id="sendcopyto"
-                                        placeholder="Enter email addresses separated by comma, for internal and external contacts" rows="3"></textarea>
                                
-                                    </div>   
-                                     </div>
 
                             </div>
                         </div>

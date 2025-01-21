@@ -24,6 +24,7 @@ use Carbon\Carbon;
 use Exception;
 use Illuminate\Support\Facades\Auth;
 use App\Models\crud_model;
+use App\Models\tbl_projectMember;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
@@ -468,8 +469,24 @@ class ActivityController extends Controller
             ->first();
 
         return response()->json([
-            'requester' => $getContractDetails->ar_requester ?? '', 'reseller_contact' => $getContractDetails->ar_resellers_contact ?? '', 'reseller_phoneEmail' => $getContractDetails->ar_resellers_phoneEmail ?? '', 'endUser_name' => $getContractDetails->ar_endUser ?? '', 'endUser_contact' => $getContractDetails->ar_endUser_contact ?? '', 'endUser_loc' => $getContractDetails->ar_endUser_loc ?? '', 'endUser_phoneEmail' => $getContractDetails->ar_endUser_phoneEmail ?? '', 'target_date' => $getContractDetails->ar_targetDate ?? '', 'details' => $getContractDetails->ar_details ?? '', 'owner' => $getContractDetails->ar_owner ?? '', 'date_needed' => $getContractDetails->ar_date_needed ?? '', 'send_copy' => $getContractDetails->ar_sendCopyTo ?? '', 'special_instruction' => $getContractDetails->ar_instruction ?? '', 'date_filed' => $getContractDetails->ar_date_filed ?? '', 'cust_requirements' => $getContractDetails->ar_custRequirements ?? '', 'activity_done' => $getContractDetails->ar_activityDone ?? '', 'agreements' => $getContractDetails->ar_agreements ?? ''
-            ,'ar_id' => $getContractDetails->ar_id ?? ''
+            'requester' => $getContractDetails->ar_requester ?? '',
+            'reseller_contact' => $getContractDetails->ar_resellers_contact ?? '',
+            'reseller_phoneEmail' => $getContractDetails->ar_resellers_phoneEmail ?? '',
+            'endUser_name' => $getContractDetails->ar_endUser ?? '',
+            'endUser_contact' => $getContractDetails->ar_endUser_contact ?? '',
+            'endUser_loc' => $getContractDetails->ar_endUser_loc ?? '',
+            'endUser_phoneEmail' => $getContractDetails->ar_endUser_phoneEmail ?? '',
+            'target_date' => $getContractDetails->ar_targetDate ?? '',
+            'details' => $getContractDetails->ar_details ?? '',
+            'owner' => $getContractDetails->ar_owner ?? '',
+            'date_needed' => $getContractDetails->ar_date_needed ?? '',
+            'send_copy' => $getContractDetails->ar_sendCopyTo ?? '',
+            'special_instruction' => $getContractDetails->ar_instruction ?? '',
+            'date_filed' => $getContractDetails->ar_date_filed ?? '',
+            'cust_requirements' => $getContractDetails->ar_custRequirements ?? '',
+            'activity_done' => $getContractDetails->ar_activityDone ?? '',
+            'agreements' => $getContractDetails->ar_agreements ?? '',
+            'ar_id' => $getContractDetails->ar_id ?? ''
         ]);
     }
 
@@ -513,39 +530,39 @@ class ActivityController extends Controller
     public function getFile(Request $request)
     {
         $refNo = $request->refNo;
-    
+
         // Fetch all attachments associated with the given $refNo
         $getfiles = tbl_activityReport::leftJoin('tbl_attachments', 'tbl_activityReport.ar_id', '=', 'tbl_attachments.att_ar_id')
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->select('att_name')
             ->get();
-    
+
         $files = [];
         foreach ($getfiles as $file) {
             $files[] = $file->att_name; // Assuming 'att_name' is the column containing the file name or path
         }
-    
+
         return response()->json(['retrieve_files' => $files]);
     }
 
     public function getDigiknowFile(Request $request)
     {
         $refNo = $request->refNo;
-    
+
         // Fetch all attachments associated with the given $refNo
         $getdigiknowfiles = tbl_activityReport::leftJoin('tbl_digiKnow_flyer', 'tbl_activityReport.ar_id', '=', 'tbl_digiKnow_flyer.ar_id')
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->select('attachment')
             ->get();
-    
+
         $digiknowfiles = [];
         foreach ($getdigiknowfiles as $file) {
             $digiknowfiles[] = $file->attachment; // Assuming 'attachment' is the column containing the file name or path
         }
-    
+
         return response()->json(['retrieve_digiknowfiles' => $digiknowfiles]);
     }
-    
+
 
     public function getOthers(Request $request)
     {
@@ -575,12 +592,25 @@ class ActivityController extends Controller
             ->first();
 
         return response()->json([
-            'msi_proj' => $getOtherInputFields->ar_projName ?? '', 'percentage' => $getOtherInputFields->ar_compPercent ?? '', 'perfect_att' => $getOtherInputFields->ar_perfectAtt ?? '', 'memo_issued' => $getOtherInputFields->ar_memoIssued ?? '', 'memo_details' => $getOtherInputFields->ar_memoDetails ?? '',
-            'engr_feedback' => $getOtherInputFields->ar_feedbackEngr ?? '',  'engr_rating' => $getOtherInputFields->ar_rating ?? '', 'topic' => $getOtherInputFields->ar_topic ?? '', 'dateStart' => $getOtherInputFields->ar_dateStart ?? '', 'dateEnd' => $getOtherInputFields->ar_dateEnd ?? '',
+            'msi_proj' => $getOtherInputFields->ar_projName ?? '',
+            'percentage' => $getOtherInputFields->ar_compPercent ?? '',
+            'perfect_att' => $getOtherInputFields->ar_perfectAtt ?? '',
+            'memo_issued' => $getOtherInputFields->ar_memoIssued ?? '',
+            'memo_details' => $getOtherInputFields->ar_memoDetails ?? '',
+            'engr_feedback' => $getOtherInputFields->ar_feedbackEngr ?? '',
+            'engr_rating' => $getOtherInputFields->ar_rating ?? '',
+            'topic' => $getOtherInputFields->ar_topic ?? '',
+            'dateStart' => $getOtherInputFields->ar_dateStart ?? '',
+            'dateEnd' => $getOtherInputFields->ar_dateEnd ?? '',
             //POC
-            'product_model' => $getOtherInputFields->ar_POCproductModel ?? '', 'asset_code' => $getOtherInputFields->ar_POCassetOrCode ?? '', 'poc_dateStart' => $getOtherInputFields->ar_POCdateStart ?? '', 'poc_dateEnd' => $getOtherInputFields->ar_POCdateEnd ?? '',
+            'product_model' => $getOtherInputFields->ar_POCproductModel ?? '',
+            'asset_code' => $getOtherInputFields->ar_POCassetOrCode ?? '',
+            'poc_dateStart' => $getOtherInputFields->ar_POCdateStart ?? '',
+            'poc_dateEnd' => $getOtherInputFields->ar_POCdateEnd ?? '',
             // Digiknow
-            'digiknow_flyers' => $getOtherInputFields->attachment ?? '', 'receipentBP' => $getOtherInputFields->ar_recipientBPs ?? '', 'recipientEU' => $getOtherInputFields->ar_recipientEUs ?? '',
+            'digiknow_flyers' => $getOtherInputFields->attachment ?? '',
+            'receipentBP' => $getOtherInputFields->ar_recipientBPs ?? '',
+            'recipientEU' => $getOtherInputFields->ar_recipientEUs ?? '',
         ]);
     }
 
@@ -609,9 +639,20 @@ class ActivityController extends Controller
             ->first();
 
         return response()->json([
-            'prod_learned' => $getOtherInputFields->ar_prodLearned ?? '', 'training_name' => $getOtherInputFields->ar_trainingName ?? '', 'training_location' => $getOtherInputFields->ar_location ?? '', 'training_speaker' => $getOtherInputFields->ar_speakers ?? '', 'bp_attendees' => $getOtherInputFields->ar_attendeesBPs ?? '',
-            'eu_attendees' => $getOtherInputFields->ar_attendeesEUs ?? '',  'msi_attendees' => $getOtherInputFields->ar_attendeesMSI ?? '', 'exam_title' => $getOtherInputFields->ar_title ?? '', 'exam_name' => $getOtherInputFields->ar_examName ?? '', 'take_status' => $getOtherInputFields->ar_takeStatus ?? '',
-            'exam_score' => $getOtherInputFields->ar_score ?? '', 'exam_type' => $getOtherInputFields->ar_examType ?? '', 'exam_incStatus' => $getOtherInputFields->ar_incStatus ?? '', 'exam_incdetails' => $getOtherInputFields->ar_incDetails ?? '',
+            'prod_learned' => $getOtherInputFields->ar_prodLearned ?? '',
+            'training_name' => $getOtherInputFields->ar_trainingName ?? '',
+            'training_location' => $getOtherInputFields->ar_location ?? '',
+            'training_speaker' => $getOtherInputFields->ar_speakers ?? '',
+            'bp_attendees' => $getOtherInputFields->ar_attendeesBPs ?? '',
+            'eu_attendees' => $getOtherInputFields->ar_attendeesEUs ?? '',
+            'msi_attendees' => $getOtherInputFields->ar_attendeesMSI ?? '',
+            'exam_title' => $getOtherInputFields->ar_title ?? '',
+            'exam_name' => $getOtherInputFields->ar_examName ?? '',
+            'take_status' => $getOtherInputFields->ar_takeStatus ?? '',
+            'exam_score' => $getOtherInputFields->ar_score ?? '',
+            'exam_type' => $getOtherInputFields->ar_examType ?? '',
+            'exam_incStatus' => $getOtherInputFields->ar_incStatus ?? '',
+            'exam_incdetails' => $getOtherInputFields->ar_incDetails ?? '',
             'exam_incAmount' => $getOtherInputFields->ar_incAmount ?? '',
         ]);
     }
@@ -722,10 +763,10 @@ class ActivityController extends Controller
         $startDate = $request->input('startDate');
         $endDate = $request->input('endDate');
         $engineerName = $request->input('engineerName');
-    
+
         $activityReportModel = new tbl_activityReport();
         $results = $activityReportModel->searchActivityReport($startDate, $endDate, $engineerName);
-    
+
         return response()->json($results);
     }
 
@@ -734,12 +775,12 @@ class ActivityController extends Controller
         $startDate = $request->input('startDate');
         $endDate = $request->input('endDate');
         $engineerName = $request->input('engineerName');
-    
+
         $results = Activity_Competion_Acceptance::searchCompletionAcceptanceReport($startDate, $endDate, $engineerName);
-    
+
         return response()->json($results);
     }
-    
+
     public function storeModal(Request $request)
     {
         try {
@@ -1145,7 +1186,7 @@ class ActivityController extends Controller
                     break;
             }
 
-            
+
 
             /////////////////////Project List/////////////////////////////////////////
 
@@ -1163,9 +1204,9 @@ class ActivityController extends Controller
             $tbl_activityCreate->ar_report = $validatedData['report_Dropdown_Input'];
 
             $tbl_activityCreate->ar_project =  $act_ProjectNameID;
-            
+
             $tbl_activityCreate->ar_status = $validatedData['status_Dropdown_Input'];
-       
+
 
             // activity details    
             // Check if 'activityForm_Input' is set and not null
@@ -1347,25 +1388,61 @@ class ActivityController extends Controller
             }
             //////////////////////////////////////////////////////////////////////////
 
+            $engineerEmails = $request->input('engineer_email');
 
-            // Check if engineer input is provided and is an array
-            if (is_array($engr_input) && count($engr_input)) {
-                // Iterate over the array of engineers' names
-                foreach ($engr_input as $engr_name) {
-                    $engineer = new tbl_engineers();
-                    $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
-                    $engineer->engr_name = $engr_name; // Set the engineer's name
-                    $engineer->save();
+            if (is_array($engr_input) && is_array($engineerEmails) && count($engr_input) === count($engineerEmails)) {
+                foreach ($engr_input as $index => $engr_name) {
+                    $email = trim($engineerEmails[$index]); // Get the corresponding email
+            
+                    try {
+                        // Save the engineer and email
+                        $engineer = new tbl_engineers();
+                        $engineer->engr_ar_id = $tbl_activityCreate->ar_id; 
+                        $engineer->engr_name = $engr_name; 
+                        $engineer->engr_email = $email; 
+                        $engineer->save();
+                    } catch (\Exception $e) {
+                        Log::error('Error saving engineer:', [
+                            'name' => $engr_name,
+                            'email' => $email,
+                            'error' => $e->getMessage(),
+                        ]);
+                    }
                 }
             } else {
-                // If input is not an array, use the authenticated user's name
-                $engr_name = $engr_input ?? Auth::user()->name;
+                Log::warning('Mismatch between engineer names and emails.', [
+                    'names' => $engr_input,
+                    'emails' => $engineerEmails,
+                ]);
+            }
 
-                // Create a single engineer record
-                $engineer = new tbl_engineers();
-                $engineer->engr_ar_id = $tbl_activityCreate->ar_id; // Set the foreign key to the id of the newly created activity report
-                $engineer->engr_name = $engr_name; // Set the engineer's name
-                $engineer->save();
+
+        
+            if (is_array($engr_input) && is_array($engineerEmails) && count($engr_input) === count($engineerEmails)) {
+                foreach ($engr_input as $index => $engr_name) {
+                    $email = trim($engineerEmails[$index]); // Get the corresponding email
+            
+                    try {
+                        // Save the engineer and email
+                        $engineer_proj_mem = new tbl_projectMember();
+                        $engineer_proj_mem->eng_name = $engr_name;
+                        $engineer_proj_mem->eng_email = $email;
+                        $engineer_proj_mem->date_assigned = now();
+                        $engineer_proj_mem->project_id = $act_ProjectNameID;
+                        $engineer_proj_mem->save();
+                    } catch (\Exception $e) {
+                        Log::error('Error saving engineer:', [
+                            'name' => $engr_name,
+                            'email' => $email,
+                            'error' => $e->getMessage(),
+                        ]);
+                    }
+                }
+            } else {
+                Log::warning('Mismatch between engineer names and emails.', [
+                    'names' => $engr_input,
+                    'emails' => $engineerEmails,
+                ]);
             }
 
             if (is_array($prod_engr_name) && count($prod_engr_name)) {
