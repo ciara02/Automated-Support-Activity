@@ -34,7 +34,45 @@ class LDAPEngineer extends Model
      *
      * @return array An array of LDAPUser instances.
      */
-    public static function fetchFromLDAP($filter)
+    public static function fetchFromLDAP()
+    {
+        $ldapServer = '10.105.33.31';
+        $ldapPort = 389;
+        $ldapUsername = 'MSI\Administrator';
+        $ldapPassword = 'msidcm@DMIN2019';
+        $ldapBaseDn = 'dc=msi,dc=com';
+
+        $ldapConn = ldap_connect($ldapServer, $ldapPort);
+        ldap_set_option($ldapConn, LDAP_OPT_PROTOCOL_VERSION, 3);
+        ldap_set_option($ldapConn, LDAP_OPT_REFERRALS, 0);
+
+        ldap_bind($ldapConn, $ldapUsername, $ldapPassword);
+
+        $searchFilter = '(&(objectClass=person)(objectCategory=Person)(sAMAccountName=*)(memberOf=CN=ASA System Engineers,CN=Users,DC=msi,DC=com))';
+
+        $searchResults = ldap_search($ldapConn, $ldapBaseDn, $searchFilter);
+        $entries = ldap_get_entries($ldapConn, $searchResults);
+
+        ldap_close($ldapConn);
+
+        $ldapUsers = [];
+        foreach ($entries as $entry) {
+            if (!empty($entry['samaccountname'][0])) {
+                $email = !empty($entry['mail'][0]) ? strtolower(trim($entry['mail'][0])) : '';
+                $sn = !empty($entry['sn'][0]) ? trim($entry['sn'][0]) : '';
+                $givenName = !empty($entry['givenname'][0]) ? trim($entry['givenname'][0]) : '';
+
+                $fullName = $givenName . ' ' . $sn;
+                $samAccountName = $entry['samaccountname'][0];
+
+                $ldapUsers[] = new self($fullName, $email, $samAccountName);
+            }
+        }
+
+        return $ldapUsers;
+    }
+     
+    public static function tagEngineer($filter)
     {
         $ldapServer = '10.105.33.31';
         $ldapPort = 389;
@@ -116,7 +154,7 @@ class LDAPEngineer extends Model
         $transformedEmail = self::transformEmailToLDAP($email);
     
         $filter = sprintf('(mail=%s)', $transformedEmail);
-        $results = self::fetchFromLDAP($filter);
+        $results = self::tagEngineer($filter);
     
         return $results ?? [];
     }
