@@ -167,6 +167,35 @@ function generateASAnumber() {
 }
 
 $(document).ready(function () {
+  $.ajax({
+    url: '/getLoggedInUser', // Adjust the route based on your Laravel setup
+    method: 'GET',
+    success: function (response) {
+        if (response && response.engineer && response.email) {
+            // Preselect the logged-in user in the Select2 dropdown
+            var loggedInUser = {
+                id: response.engineer,
+                text: response.engineer,
+                email: response.email
+            };
+
+            // Add the logged-in user to the dropdown as a pre-selected option
+            var newOption = new Option(loggedInUser.text, loggedInUser.id, true, true);
+            $('#engineer').append(newOption).trigger('change');
+
+            // Append a hidden input for the logged-in user's email
+            $('<input>')
+                .attr('type', 'hidden')
+                .attr('name', 'engineer_email[]')
+                .val(loggedInUser.email)
+                .appendTo('#engineer_email_container');
+        }
+    },
+    error: function () {
+        console.error('Failed to fetch logged-in user details.');
+    }
+});
+
   // Initialize Select2 for the engineer select box
   $('#engineer').select2({
       width: '100%',
