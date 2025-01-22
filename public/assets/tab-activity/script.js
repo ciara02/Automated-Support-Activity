@@ -167,81 +167,102 @@ function generateASAnumber() {
 }
 
 $(document).ready(function () {
+  // Fetch the logged-in user and preselect in the dropdown
   $.ajax({
     url: '/getLoggedInUser', // Adjust the route based on your Laravel setup
     method: 'GET',
     success: function (response) {
-        if (response && response.engineer && response.email) {
-            // Preselect the logged-in user in the Select2 dropdown
-            var loggedInUser = {
-                id: response.engineer,
-                text: response.engineer,
-                email: response.email
-            };
+      if (response && response.engineer && response.email) {
+        var loggedInUser = {
+          id: response.engineer,
+          text: response.engineer,
+          email: response.email
+        };
 
-            // Add the logged-in user to the dropdown as a pre-selected option
-            var newOption = new Option(loggedInUser.text, loggedInUser.id, true, true);
-            $('#engineer').append(newOption).trigger('change');
+        // Preselect the logged-in user in the Select2 dropdown
+        $('#engineer').select2({
+          width: '100%',
+          multiple: true,
+          tags: true,
+          data: [loggedInUser], // Add the preselected option with email
+          ajax: {
+            url: '/ldap',
+            dataType: 'json',
+            delay: 250,
+            data: function (params) {
+              return { search: params.term };
+            },
+            processResults: function (data) {
+              return {
+                results: data.map(function (item) {
+                  return {
+                    id: item.engineer,
+                    text: item.engineer,
+                    email: item.email || 'No email found'
+                  };
+                })
+              };
+            }
+          },
+          templateResult: function (data) {
+            if (data.loading) return data.text;
+            return `${data.text} `;
+          },
+          templateSelection: function (data) {
+            return `${data.text}`;
+          }
+        });
 
-            // Append a hidden input for the logged-in user's email
-            $('<input>')
-                .attr('type', 'hidden')
-                .attr('name', 'engineer_email[]')
-                .val(loggedInUser.email)
-                .appendTo('#engineer_email_container');
-        }
+        // Manually trigger change to reflect preselection
+        $('#engineer').val([loggedInUser.id]).trigger('change');
+      }
     },
     error: function () {
-        console.error('Failed to fetch logged-in user details.');
+      console.error('Failed to fetch logged-in user details.');
     }
-});
-
-  // Initialize Select2 for the engineer select box
-  $('#engineer').select2({
-      width: '100%',
-      multiple: true,
-      tags: true,
-      ajax: {
-          url: '/ldap',
-          dataType: 'json',
-          delay: 50,
-          data: function (params) {
-              return {
-                  search: params.term // Search term
-              };
-          },
-          processResults: function (data) {
-              return {
-                  results: $.map(data, function (item) {
-                      return {
-                          id: item.engineer, // Use the engineer's name as the ID
-                          text: item.engineer, // Display the engineer's name
-                          email: item.email // Include email for processing
-                      };
-                  }).sort(function (a, b) {
-                      return a.text.localeCompare(b.text); // Sort alphabetically
-                  })
-              };
-          }
-      }
   });
 
-  // Handle changes in selection
+  // Handle selection event
+  $('#engineer').on('select2:select', function (e) {
+    const selectedOption = e.params.data;
+
+    // Retrieve email
+    const email = selectedOption.email || 'No email found';
+    console.log(`Adding email: ${email} for engineer: ${selectedOption.text}`);
+
+    if (email !== 'No email found') {
+      addEmailToContainer(selectedOption.text, email);
+    } else {
+      console.warn(`No email found for engineer: ${selectedOption.text}`);
+    }
+  });
+
+  // Function to add email to container
+  function addEmailToContainer(engineerName, email) {
+    // Prevent duplicates
+    if ($(`#engineer_email_container input[data-engineer="${engineerName}"]`).length === 0) {
+      $('#engineer_email_container').append(
+        `<input type="hidden" name="engineer_email[]" value="${email}" data-engineer="${engineerName}">`
+      );
+    } else {
+      console.warn(`Email already added for engineer: ${engineerName}`);
+    }
+  }
+
+  // Debug all selected options
   $('#engineer').on('change', function () {
-      var selectedData = $('#engineer').select2('data'); // Get all selected engineers
-
-      // Clear any existing hidden inputs for engineer_email
-      $('#engineer_email_container').empty();
-
-      // Append hidden inputs for each email
-      selectedData.forEach(function (item) {
-          $('<input>')
-              .attr('type', 'hidden')
-              .attr('name', 'engineer_email[]')
-              .val(item.email)
-              .appendTo('#engineer_email_container');
-      });
+    const selectedOptions = $('#engineer').select2('data');
+    $('#engineer_email_container').empty(); // Clear previous entries
+  
+    selectedOptions.forEach(option => {
+      if (option.email) {
+        addEmailToContainer(option.text, option.email);
+      } else {
+        console.warn(`No email found for engineer: ${option.text}`);
+      }
+    });
   });
+  
 });
 
 

@@ -27,7 +27,7 @@ class LDAPController extends Controller
         $filter = $searchTerm ? '(fullName=*' . $searchTerm . '*)' : '(mail=*)'; // Adjust the filter based on your needs
     
         // Fetch users from LDAP
-        $adUsers = LDAPEngineer::tagEngineer($filter);
+        $adUsers = LDAPEngineer::fetchFromLDAP($filter);
     
         // Filter the users based on the search term if it is provided
         if (!empty($searchTerm)) {
