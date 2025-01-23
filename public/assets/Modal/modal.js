@@ -106,8 +106,6 @@ $(document).ready(function () {
         console.log("Project Type Number on Modal Open: ", projecttypenumber);
 
         if (projecttypenumber > 0) {
-            // Disable dropdown and show loader
-            $('#myDropdown1').prop('disabled', true).html('<option>Loading...</option>');
 
             $.ajaxSetup({
                 headers: {
@@ -627,9 +625,6 @@ $(document).ready(function () {
     
                 $('#projtype_button1').prop('disabled', true);
                 $('#myDropdown1').prop('disabled', true);
-    
-                $("#projtype_button1").val("");
-                $('#myDropdown1').empty();
     
                 // Revert back to the original reference number
                 $('#reference_no .reference_no').text(originalReferenceNumber);
