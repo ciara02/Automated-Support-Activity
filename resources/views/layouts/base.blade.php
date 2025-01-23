@@ -103,7 +103,11 @@
                 <li>
                     <span class="nav-item-username">
                         <i class="bi bi-person-fill" style="color: #adb5bd"></i>
-                        {{ Auth::user()->name }}
+                        @if($ldapEngineer && $ldapEngineer->fullName)
+                        {{ $ldapEngineer->fullName }}
+                         @else
+                         
+                         @endif
                     </span>
                 </li>
                 <li>

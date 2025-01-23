@@ -109,8 +109,9 @@
                         <div class="col-md-4 align-items-center gap-2">
                             <label for="validationServer10" class="form-label">Requester:</label>
                             <input type="text" class="form-control" id="validationServer10" name="requester_Input"
-                                value="{{ Auth::user()->name }}"  readonly>
+                                value="{{ $ldapEngineer && $ldapEngineer->fullName ? $ldapEngineer->fullName : '' }}" readonly>
                         </div>
+                        
 
 
                         <div class="col-md-4 align-items-center gap-2">

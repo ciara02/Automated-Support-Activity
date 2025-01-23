@@ -12,6 +12,7 @@ use App\Mail\MeritCreatedNotification; // Import your mail class
 use App\Mail\MeritApprovedNotif; // Import your mail class
 use App\Mail\MeritDisapprovedNotif;
 use App\Mail\UpdateSeverityLevel;
+use App\Models\LDAPEngineer;
 use App\Models\tbl_pointsystem_attachment;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
@@ -25,7 +26,18 @@ class PointSystemController extends Controller
             ->orderBy('created_date', 'desc')->get();
         session()->forget(['selectedType', 'selectedApproval']);
 
-        return view('tab-point-system.merit-demerit', compact('records'));
+        $ldapUsername = Auth::user()->email;
+    
+        // Transform the email to match LDAP format (adjust this transformation based on your requirement)
+        $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+    
+        // Log the transformed email to ensure it's correct
+        Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+    
+        // Fetch the LDAP user data for the currently logged-in user
+        $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
+
+        return view('tab-point-system.merit-demerit', compact('records', 'ldapEngineer'));
     }
 
     public function meritdemeritPrint(Request $request)
@@ -50,7 +62,17 @@ class PointSystemController extends Controller
 
     public function create()
     {
-        return view('tab-point-system.create-merit-demerit');
+        $ldapUsername = Auth::user()->email;
+    
+        // Transform the email to match LDAP format (adjust this transformation based on your requirement)
+        $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+    
+        // Log the transformed email to ensure it's correct
+        Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+    
+        // Fetch the LDAP user data for the currently logged-in user
+        $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
+        return view('tab-point-system.create-merit-demerit', compact('ldapEngineer'));
     }
 
     public function store(Request $request)
@@ -228,8 +250,19 @@ class PointSystemController extends Controller
 
             $action = route('tab-point-system.update', ['id' => $record->id]);
 
+            $ldapUsername = Auth::user()->email;
+    
+            // Transform the email to match LDAP format (adjust this transformation based on your requirement)
+            $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+        
+            // Log the transformed email to ensure it's correct
+            Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+        
+            // Fetch the LDAP user data for the currently logged-in user
+            $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
+
             // Pass attachments to the view
-            return view('tab-point-system.edit-merit-demerit', compact('record', 'attachments', 'isAllowedToEdit', 'action'));
+            return view('tab-point-system.edit-merit-demerit', compact('record', 'attachments', 'isAllowedToEdit', 'ldapEngineer','action'));
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'An error occurred while loading the record. Please try again.');
         }
@@ -288,8 +321,19 @@ class PointSystemController extends Controller
             $attachments = tbl_pointSystem::leftJoin('tbl_pointsystem_attachment', 'tbl_pointSystem.id', '=', 'tbl_pointsystem_attachment.ps_att_id')
             ->where('tbl_pointSystem.id', '=', $id)
             ->pluck('ps_att_name'); // Only get the attachment names
+
+            $ldapUsername = Auth::user()->email;
+    
+            // Transform the email to match LDAP format (adjust this transformation based on your requirement)
+            $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+        
+            // Log the transformed email to ensure it's correct
+            Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+        
+            // Fetch the LDAP user data for the currently logged-in user
+            $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
             
-            return view('tab-point-system.edit-merit-demerit', compact('record','attachments', 'isAllowedToEdit', 'action'));
+            return view('tab-point-system.edit-merit-demerit', compact('record','attachments', 'isAllowedToEdit', 'action', 'ldapEngineer'));
         } catch (\Exception $e) {
             dd($e->getMessage());
             return redirect()->back()->with('error', 'An error occurred while approving the record. Please try again.');

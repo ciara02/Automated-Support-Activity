@@ -2,19 +2,33 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LDAPEngineer;
 use Illuminate\Http\Request;
 use App\Models\tbl_activityReport;
 use App\Services\ProductLineQuery;
 use App\Models\tbl_engineers;
 use App\Models\tbl_time_list;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class ExperienceCenterController extends Controller
 {
     public function dashboard()
     {
         $experience = tbl_activityReport::getDashboardData();
-        return view('tab-experience-center.experience-center', compact('experience'));
+        $ldapUsername = Auth::user()->email;
+    
+        // Transform the email to match LDAP format (adjust this transformation based on your requirement)
+        $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+    
+        // Log the transformed email to ensure it's correct
+        Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+    
+        // Fetch the LDAP user data for the currently logged-in user
+        $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
+
+        return view('tab-experience-center.experience-center', compact('experience', 'ldapEngineer'));
     }
 
     public function participantsName(Request $request)

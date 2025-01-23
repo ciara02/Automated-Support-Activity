@@ -37,7 +37,7 @@
                             <div class="col-md-4 d-flex align-items-center gap-2">
                                 <label for="validateAuthour" class="form-label">Author:</label>
                                 <input type="text" class="form-control always-readonly" id="validateAuthour" name="author" readonly
-                                    value="{{ Auth::user()->name }}">
+                                value="{{ $ldapEngineer && $ldapEngineer->fullName ? $ldapEngineer->fullName : '' }}">
                             </div>
 
                             <div class="col-md-4 d-flex align-items-center gap-4">
@@ -218,7 +218,7 @@
                                 <div class="col-md-4 d-flex align-items-center gap-2">
                                     <label for="validateAuthour" class="form-label">Author:</label>
                                     <input type="text" class="form-control always-readonly" id="validateAuthour" name="author" readonly
-                                        value="{{ Auth::user()->name }}">
+                                        value="{{ $ldapEngineer && $ldapEngineer->fullName ? $ldapEngineer->fullName : '' }}">
                                 </div>
     
                                 <div class="col-md-4 d-flex align-items-center gap-4">

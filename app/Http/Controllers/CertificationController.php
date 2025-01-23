@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LDAPEngineer;
 use Illuminate\Http\Request;
 use App\Models\tbl_activityReport;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-
+use Illuminate\Support\Facades\Log;
 
 class CertificationController extends Controller
 {
@@ -68,7 +70,18 @@ class CertificationController extends Controller
 
     public function index() {
         $incentives = $this->fetchIncentives();
-        return view('tab-certifications.certification', compact('incentives'));
+        $ldapUsername = Auth::user()->email;
+    
+        // Transform the email to match LDAP format (adjust this transformation based on your requirement)
+        $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+    
+        // Log the transformed email to ensure it's correct
+        Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+    
+        // Fetch the LDAP user data for the currently logged-in user
+        $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
+
+        return view('tab-certifications.certification', compact('incentives', 'ldapEngineer'));
     }
 
     public function print($columnOrder = null) {

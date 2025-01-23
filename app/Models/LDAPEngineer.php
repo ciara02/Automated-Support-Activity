@@ -71,6 +71,42 @@ class LDAPEngineer extends Model
 
         return $ldapUsers;
     }
+
+    public static function fetchUserFromLDAP($username)
+    {
+        $ldapServer = '10.105.33.31';
+        $ldapPort = 389;
+        $ldapUsername = 'MSI\Administrator';
+        $ldapPassword = 'msidcm@DMIN2019';
+        $ldapBaseDn = 'dc=msi,dc=com';
+    
+        $ldapConn = ldap_connect($ldapServer, $ldapPort);
+        ldap_set_option($ldapConn, LDAP_OPT_PROTOCOL_VERSION, 3);
+        ldap_set_option($ldapConn, LDAP_OPT_REFERRALS, 0);
+    
+        ldap_bind($ldapConn, $ldapUsername, $ldapPassword);
+    
+        $searchFilter = "(&(objectClass=person)(objectCategory=Person)(sAMAccountName=$username))";
+    
+        $searchResults = ldap_search($ldapConn, $ldapBaseDn, $searchFilter);
+        $entries = ldap_get_entries($ldapConn, $searchResults);
+    
+        ldap_close($ldapConn);
+    
+        if (isset($entries[0])) {
+            $entry = $entries[0];
+            $email = !empty($entry['mail'][0]) ? strtolower(trim($entry['mail'][0])) : '';
+            $sn = !empty($entry['sn'][0]) ? trim($entry['sn'][0]) : '';
+            $givenName = !empty($entry['givenname'][0]) ? trim($entry['givenname'][0]) : '';
+    
+            $fullName = $givenName . ' ' . $sn;
+            $samAccountName = $entry['samaccountname'][0];
+    
+            return new self($fullName, $email, $samAccountName);
+        }
+    
+        return null;  // Return null if no users found
+    }
      
     public static function tagEngineer($filter)
     {

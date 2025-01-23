@@ -27,7 +27,7 @@
                         <div class="col-md-4 d-flex align-items-center gap-2">
                             <label for="validateAuthour" class="form-label">Author:</label>
                             <input type="text" class="form-control" id="validateAuthour" name="author"
-                                value="{{ Auth::user()->name }}" required readonly>
+                            value="{{ $ldapEngineer && $ldapEngineer->fullName ? $ldapEngineer->fullName : '' }}" readonly>
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center">

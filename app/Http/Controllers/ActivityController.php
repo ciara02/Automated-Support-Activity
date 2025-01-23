@@ -24,6 +24,7 @@ use Carbon\Carbon;
 use Exception;
 use Illuminate\Support\Facades\Auth;
 use App\Models\crud_model;
+use App\Models\LDAPEngineer;
 use App\Models\tbl_projectMember;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -32,15 +33,27 @@ class ActivityController extends Controller
 {
     public function index()
     {
-        // Get the currently authenticated user's name
+        // Get the currently authenticated user's email
         $engrName = Auth::user()->name;
-        
+        $ldapUsername = Auth::user()->email;
+    
+        // Transform the email to match LDAP format (adjust this transformation based on your requirement)
+        $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+    
+        // Log the transformed email to ensure it's correct
+        Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+    
+        // Fetch the LDAP user data for the currently logged-in user
+        $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
+    
         // Fetch the first 100 activity reports for the authenticated engineer
         $results = crud_model::ActivityReportFirst100($engrName);
-
-        // Pass the user's name and the activity reports to the view
-        return view('tab-activity.index', compact('engrName', 'results'));
+    
+        // Pass the data to the view
+        return view('tab-activity.index', compact('engrName', 'ldapEngineer', 'results'));
     }
+
+    
 
     public function generateASAnumber()
     {
@@ -59,7 +72,17 @@ class ActivityController extends Controller
     public function createActivity()
     {
         $asaNumber = $this->generateASAnumber();
-        return view('tab-activity.create', compact('asaNumber'));
+        $ldapUsername = Auth::user()->email;
+    
+        // Transform the email to match LDAP format (adjust this transformation based on your requirement)
+        $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+    
+        // Log the transformed email to ensure it's correct
+        Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+    
+        // Fetch the LDAP user data for the currently logged-in user
+        $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
+        return view('tab-activity.create', compact('asaNumber', 'ldapEngineer'));
     }
 
     public function backtohomepage()
