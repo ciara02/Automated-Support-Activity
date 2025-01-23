@@ -156,19 +156,19 @@ $(document).ready(function () {
                     }
 
                     // Enable dropdown
-                    $('#myDropdown1').prop('disabled', false);
+                    $('#myDropdown1').prop('disabled', true);
                 },
                 error: function (xhr, status, error) {
                     console.error("AJAX Error:", error);
                     console.error("Response Text:", xhr.responseText);
                     $('#myDropdown1').html('<option>Error loading projects</option>');
-                    $('#myDropdown1').prop('disabled', false);
+                    $('#myDropdown1').prop('disabled', true);
                 }
             });
         } else {
             console.log("No valid project type selected.");
             $('#myDropdown1').empty().append('<option value="">-- Select a Project --</option>');
-            $('#myDropdown1').prop('disabled', false);
+            $('#myDropdown1').prop('disabled', true);
         }
     });
 
