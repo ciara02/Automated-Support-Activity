@@ -14,6 +14,7 @@ use App\Mail\MeritDisapprovedNotif;
 use App\Mail\UpdateSeverityLevel;
 use App\Models\LDAPEngineer;
 use App\Models\tbl_pointsystem_attachment;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Cache;
@@ -299,6 +300,7 @@ class PointSystemController extends Controller
         try {
             $user = Auth::user();
             $allowedEmails = [
+                'ciara_dymosco@msi-ecs.com.ph',
                 'gary_delcastillo@msi-ecs.com.ph',
                 'sonnie_calimutan@msi-ecs.com.ph',
                 'jennie_dionisio@msi-ecs.com.ph',
@@ -353,10 +355,32 @@ class PointSystemController extends Controller
     public function approve(Request $request, int $id)
     {
         try {
+            $ldapUsername = Auth::user()->email;
+
+            // Transform the email to match LDAP format (adjust if needed)
+            $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+            
+            // Log the transformed email for debugging
+            Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+
+            // Fetch the LDAP user data for the currently logged-in user
+            $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
+
+            // Log the response from LDAP
+            Log::info('LDAP Engineer Data: ' . json_encode($ldapEngineer));
+
+            if (!$ldapEngineer || !isset($ldapEngineer->fullName)) {
+                throw new \Exception('LDAP user not found or missing name attribute.');
+            }
+
             $record = tbl_pointSystem::findOrFail($id);
 
             // Update status to 'Approved'
-            $record->update(['status' => 'Approved']);
+            $record->update([
+                'status' => 'Approved',
+                'approver' => $ldapEngineer->fullName, 
+                'approval_date' => Carbon::now()->format('Y-m-d'),
+            ]);
 
             $editUrl = url('/tab-point-system/edit-merit-demerit-approval/editForApproval/' . $record->id);
 
@@ -382,10 +406,32 @@ class PointSystemController extends Controller
     public function disapprove(Request $request, int $id)
     {
         try {
+            $ldapUsername = Auth::user()->email;
+
+            // Transform the email to match LDAP format (adjust if needed)
+            $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+            
+            // Log the transformed email for debugging
+            Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+
+            // Fetch the LDAP user data for the currently logged-in user
+            $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
+
+            // Log the response from LDAP
+            Log::info('LDAP Engineer Data: ' . json_encode($ldapEngineer));
+
+            if (!$ldapEngineer || !isset($ldapEngineer->fullName)) {
+                throw new \Exception('LDAP user not found or missing name attribute.');
+            }
+
             $record = tbl_pointSystem::findOrFail($id);
 
             // Update status to 'Disapproved'
-            $record->update(['status' => 'Disapproved']);
+            $record->update([
+                'status' => 'Disapproved',
+                'approver' => $ldapEngineer->fullName, 
+                'approval_date' => Carbon::now()->format('Y-m-d'),
+            ]);
 
             $editUrl = url('/tab-point-system/edit-merit-demerit-approval/editForApproval/' . $record->id);
 
@@ -396,7 +442,6 @@ class PointSystemController extends Controller
                     'TPSA@msi-ecs.com.ph'])
                 ->send(new MeritDisapprovedNotif($record, $editUrl));
 
-            // Perform other necessary actions...
 
             return redirect()->route('tab-point-system.edit-approval', ['id' => $id])->with('status', 'The record has been disapproved.');
         } catch (\Exception $e) {
