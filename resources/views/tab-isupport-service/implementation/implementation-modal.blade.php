@@ -458,20 +458,20 @@
                         <div class="divApprovers" id="divApprovers">
                             <div class="cloned-fields d-flex align-items-center mb-2">
                                 <input id="txtCompany" type="text" class="form-control me-2" name="txtCompany[]"
-                                    placeholder="Company" required />
+                                    placeholder="Company" />
                                 <input id="txtApprover" type="text" class="form-control me-2" name="txtApprover[]"
-                                    placeholder="Name" required />
+                                    placeholder="Name" />
                                 <input id="txtPositions" type="text" class="form-control me-2" name="txtPositions[]"
-                                    placeholder="Position" required />
+                                    placeholder="Position" />
                                 <input id="txtEmail" type="email" class="form-control me-2" name="txtEmail[]"
-                                    placeholder="Email Address" required />
+                                    placeholder="Email Address" />
                                 <button type="button" class="btn btn-sm btn-danger me-2 remove-field"><i
                                         class="bi bi-dash"></i></button>
                                 <button type="button" class="btn btn-sm btn-success add-field"><i
                                         class="bi bi-plus"></i></button>
                             </div>
                         </div>
-                        <div id="divApproversError" class="text-danger"></div>
+                        {{-- <div id="divApproversError" class="text-danger"></div> --}}
                     </div>
                     <!-- Approvers -->
                 </div>

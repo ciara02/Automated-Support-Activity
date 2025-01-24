@@ -118,7 +118,7 @@
                         <div class="row mb-4">
 
                             <div class="col-12 border p-3">
-                                <textarea class="form-control" id="txtDeliverables" name="txtDeliverables" rows="5" placeholder="Required."
+                                <textarea class="form-control" id="txtDeliverables" name="txtDeliverables" rows="5"
                                     required autocomplete="off" disabled>{{ $Getprojects[0]->deliverables }}</textarea>
                             </div>
 

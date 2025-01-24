@@ -2026,22 +2026,7 @@ $(document).ready(function () {
             // Add the object to the array
             approversArray.push(approverDetails);
 
-        });
-
-            // If approver validation fails, show an alert and stop the process
-            if (!approversValid) {
-                Swal.fire({ text: 'Please ensure all approvers fields are filled.', icon: 'warning'});
-                addIndicator(txtCompanyInput);
-                addIndicator(txtApproverInput);
-                addIndicator(txtPositionsInput);
-                addIndicator(txtEmailInput);
-                divApproversError.innerText = "Please fill in this field";
-                return false;
-            }else if (divApproversError.innerText !== "") { 
-                divApproversError.innerText = ""; // Clear the error message
-            }
-
-         
+        });       
 
         var ProjectCompletion = {
             project_id, Deliverables, Created_By, CreatedDateTime, Project, Reseller, EndUser, approversArray
