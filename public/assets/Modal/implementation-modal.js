@@ -84,14 +84,14 @@ $(document).ready(function () {
             $("#proj_signOffBtn").hide();
             $("#proj_completedBtn").hide();
             $("#edit_button").hide();
-            $("#mandayrefCard").hide();
+            $("#mandayrefCard").show();
             hideSaveBackbutton();
             $("#backBtn").show();
             $("#signOffdocupload").show();
         }else {
             showbutton();
             $("#proj_signOffBtn").hide();
-            $("#mandayrefCard").hide();
+            $("#mandayrefCard").show();
             $("#signOffdocupload").hide();
             hideSaveBackbutton();
         }
