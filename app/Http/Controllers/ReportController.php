@@ -2,20 +2,32 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LDAPEngineer;
 use App\Models\tbl_project_list;
 use App\Models\tbl_activityReport;
 use App\Models\tbl_engineers;
 use App\Models\tbl_productLine;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class ReportController extends Controller
 {
 
     public function index()
     {
-        return view('tab-report.index');
+        $ldapUsername = Auth::user()->email;
+    
+        // Transform the email to match LDAP format (adjust this transformation based on your requirement)
+        $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+    
+        // Log the transformed email to ensure it's correct
+        Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+    
+        // Fetch the LDAP user data for the currently logged-in user
+        $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
+        return view('tab-report.index', compact('ldapEngineer'));
     }
 
     private function convertTakeStatusToWord($takestatus)

@@ -486,26 +486,30 @@ document.addEventListener("DOMContentLoaded", function () {
     // Enable the form on "Update Severity" button click
     var updateeditMeritButton = document.getElementById('severity-merit');
     $('#save-points').hide();
+    
     if (updateeditMeritButton) {
         updateeditMeritButton.addEventListener('click', function () {
             updateformElements.forEach(function (element) {
                 if (!element.classList.contains('always-readonly')) {
                     if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
                         if (element.type === 'radio') {
+                            // Enable radio buttons
                             element.removeAttribute('disabled');
                         } else {
-                            element.removeAttribute('readonly');
+                            // Disable inputs and make textareas readonly
+                            element.setAttribute('readonly', true);
                         }
                     } else if (element.tagName === 'SELECT') {
-                        element.removeAttribute('disabled');
+                        // Optionally handle SELECT elements if needed
+                        element.setAttribute('disabled', true);
                     }
                 }
             });
-             $('#severity-merit').hide();
-             $('#save-points').show();
-
+            $('#severity-merit').hide();
+            $('#save-points').show();
         });
     }
+    
 
 });
 //////////////////////////////////////show engineers////////////////////////////////

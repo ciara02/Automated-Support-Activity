@@ -84,55 +84,102 @@ document.getElementById('reportDropdown1').addEventListener('change', function (
         $('#myDropdown1').empty();
     }
 });
-
 $(document).ready(function () {
+    // Initialize Select2 inside the modal
     $('#exampleModal').on('shown.bs.modal', function () {
         $('#myDropdown1').select2({
             width: '100%',
             dropdownParent: $('#exampleModal .modal-content'),
         });
-    });
 
-    $('#projtype_button1').change(function () {
-        var projectType = $(this).val();
-        console.log("Project Type: ", projectType);
+        // Fetch project names when modal opens
+        var projectType = $('#projtype_button1').val(); // Get project type
+        console.log("Selected Project Type on Modal Open: ", projectType);
+
         var projecttypenumber = 0;
-
         if (projectType === "Implementation") {
             projecttypenumber = 1;
         } else if (projectType === "Maintenance Agreement") {
             projecttypenumber = 2;
         }
 
-        if (projecttypenumber !== '') {
+        console.log("Project Type Number on Modal Open: ", projecttypenumber);
+
+        if (projecttypenumber > 0) {
+
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
 
+            console.log("Making AJAX Request to fetch project names...");
+
+            // Make AJAX request
             $.ajax({
                 url: '/tab-activity/create-activity/getProjectName',
                 type: 'GET',
-                data: {
-                    projecttypenumber: projecttypenumber
-                },
+                data: { projecttypenumber: projecttypenumber },
                 success: function (response) {
-                    // Clear existing options
-                    $('#myDropdown1').empty();
-                    // Append new options
-                    $.each(response, function (index, value) {
-                        $('#myDropdown1').append('<option value="' + value.id + '">' + value.proj_name + '</option>');
-                    });
-                    // Enable the dropdown
-                    $('#myDropdown1').prop('disabled', false);
+                    console.log("AJAX Response:", response);
+
+                    // Clear and populate dropdown
+                    $('#myDropdown1').empty().append('<option value="">-- Select a Project --</option>');
+
+                    if (Array.isArray(response) && response.length > 0) {
+                        let matchedId = null; // To store the ID that matches the saved project name
+                        const savedProjectName = $('#selectedProjectId').val(); // Get saved project name
+                        console.log("Saved Project Name: ", savedProjectName);
+
+                        $.each(response, function (index, value) {
+                            // Append options to dropdown
+                            $('#myDropdown1').append('<option value="' + value.id + '">' + value.proj_name + '</option>');
+
+                            // Check if the current project's name matches the saved name
+                            if (value.proj_name === savedProjectName) {
+                                matchedId = value.id; // Store the matching ID
+                            }
+                        });
+
+                        // Set the matching ID as selected if found
+                        if (matchedId) {
+                            $('#myDropdown1').val(matchedId).trigger('change');
+                            console.log("Matched ID set as selected: ", matchedId);
+                        } else {
+                            console.warn("No match found for the saved project name.");
+                        }
+                    } else {
+                        console.error("No valid projects returned or empty array.");
+                        $('#myDropdown1').html('<option>No projects available</option>');
+                    }
+
+                    // Enable dropdown
+                    $('#myDropdown1').prop('disabled', true);
                 },
-                error: function (xhr) {
-                    console.log(xhr.responseText);
+                error: function (xhr, status, error) {
+                    console.error("AJAX Error:", error);
+                    console.error("Response Text:", xhr.responseText);
+                    $('#myDropdown1').html('<option>Error loading projects</option>');
+                    $('#myDropdown1').prop('disabled', true);
                 }
             });
-
+        } else {
+            console.log("No valid project type selected.");
+            $('#myDropdown1').empty().append('<option value="">-- Select a Project --</option>');
+            $('#myDropdown1').prop('disabled', true);
         }
+    });
+
+    // Handle change event for project type
+    $('#projtype_button1').change(function () {
+        $('#exampleModal').trigger('shown.bs.modal'); // Re-trigger modal logic if project type changes
+    });
+
+    // Handle change event for the project dropdown
+    $('#myDropdown1').change(function () {
+        const selectedProjectId = $(this).val(); // Get the selected project ID
+        $('#selectedProjectId').val(selectedProjectId); // Update hidden input value
+        console.log('Selected Project ID:', selectedProjectId); // Debugging
     });
 });
 
@@ -579,9 +626,6 @@ $(document).ready(function () {
                 $('#projtype_button1').prop('disabled', true);
                 $('#myDropdown1').prop('disabled', true);
     
-                $("#projtype_button1").val("");
-                $('#myDropdown1').empty();
-    
                 // Revert back to the original reference number
                 $('#reference_no .reference_no').text(originalReferenceNumber);
                 $('#Ref_No').val(originalReferenceNumber);
@@ -605,6 +649,7 @@ $(document).ready(function () {
             var status = $('#statusDropdown1').val();
             var projtype = $('#projtype_button1').val();
             var projname = $('#myDropdown1  option:selected').text().trim();
+            var projnameID = $('#selectedProjectId').val();
             var reference_num = $('#reference_no .reference_no').text();
 
             ///////////////////// 2nd phase Activity Details //////////////////////////
@@ -767,6 +812,7 @@ $(document).ready(function () {
                     report: report,
                     status: status,
                     projname: projname,
+                    projnameID: projnameID,
                     projtype: projtype,
                     reference_num: reference_num,
 

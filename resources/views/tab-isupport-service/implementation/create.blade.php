@@ -20,7 +20,7 @@
                 </div>
 
                 <input type="hidden" id="status" name="status" value="On Going">
-                <input type="hidden" id="email" name="email" value="{{ Auth::user()->email }}">
+                <input type="hidden" id="email" name="email" value="{{ $ldapEngineer && $ldapEngineer->email ? $ldapEngineer->email : '' }}">
                 <input type="hidden" id="created_date" name="created_date" value="{{ now()->format('Y-m-d') }}">
 
                 <div class="card-body">
@@ -51,7 +51,7 @@
 
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="createdBy" class="form-label">Created By:</label>
-                            <input type="text" name="createdBy_Input" id="createdBy" class="form-control" value="{{ Auth::user()->name }}" readonly>
+                            <input type="text" name="createdBy_Input" id="createdBy" class="form-control" value="{{ $ldapEngineer && $ldapEngineer->fullName ? $ldapEngineer->fullName : '' }}" readonly>
                         </div>
 
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">

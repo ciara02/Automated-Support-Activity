@@ -45,16 +45,54 @@ class ISupportController extends Controller
 
 
     public function implementationIndex()
-    {
-        $implementationProjects = $this->fetchImplementationProjects(1);
+{
+    // Fetch implementation projects
+    $implementationProjects = $this->fetchImplementationProjects(1);
 
-        return view('tab-isupport-service.implementation.index', compact('implementationProjects'));
+    // Get the authenticated user's email
+    $ldapUsername = Auth::user()->email;
+
+    // Transform the email to match LDAP format (if needed)
+    $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+
+    // Log the transformed email for debugging
+    Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+
+    // Fetch the LDAP user data
+    $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
+
+    // Ensure $ldapEngineer is an object with a default structure
+    if (!$ldapEngineer) {
+        Log::info('Setting default values for LDAP user.');
+        $ldapEngineer = (object) ['email' => ''];
     }
+
+    // Return the view with required data
+    return view('tab-isupport-service.implementation.index', compact('implementationProjects', 'ldapEngineer'));
+}
+
 
 
     public function implementationCreate()
     {
-        return view('tab-isupport-service.implementation.create');
+        $ldapUsername = Auth::user()->email;
+
+        // Transform the email to match LDAP format (if needed)
+        $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+    
+        // Log the transformed email for debugging
+        Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+    
+        // Fetch the LDAP user data
+        $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
+    
+        // Ensure $ldapEngineer is an object with a default structure
+        if (!$ldapEngineer) {
+            Log::info('Setting default values for LDAP user.');
+            $ldapEngineer = (object) ['email' => ''];
+        }
+
+        return view('tab-isupport-service.implementation.create', compact('ldapEngineer'));
     }
 
     public function getEngineers(Request $request)
@@ -74,19 +112,64 @@ class ISupportController extends Controller
     {
         $implementationProjects = $this->fetchImplementationProjects(2);
 
-        return view('tab-isupport-service.maintenance-agreement.index', compact('implementationProjects'));
+        $ldapUsername = Auth::user()->email;
+
+        // Transform the email to match LDAP format (if needed)
+        $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+    
+        // Log the transformed email for debugging
+        Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+    
+        // Fetch the LDAP user data
+        $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
+    
+        // Ensure $ldapEngineer is an object with a default structure
+        if (!$ldapEngineer) {
+            Log::info('Setting default values for LDAP user.');
+            $ldapEngineer = (object) ['email' => ''];
+        }
+
+        return view('tab-isupport-service.maintenance-agreement.index', compact('implementationProjects', 'ldapEngineer'));
     }
 
     public function maintenanceAgreementCreate()
     {
-        return view('tab-isupport-service.maintenance-agreement.create');
+        $ldapUsername = Auth::user()->email;
+
+        // Transform the email to match LDAP format (if needed)
+        $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+    
+        // Log the transformed email for debugging
+        Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+    
+        // Fetch the LDAP user data
+        $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
+    
+        // Ensure $ldapEngineer is an object with a default structure
+        if (!$ldapEngineer) {
+            Log::info('Setting default values for LDAP user.');
+            $ldapEngineer = (object) ['email' => ''];
+        }
+
+        return view('tab-isupport-service.maintenance-agreement.create', compact('ldapEngineer'));
     }
 
 
     // PROJECT SIGN-OFF MENU
     public function projectSignOffIndex()
     {
-        return view('tab-isupport-service.project-sign-off.index');
+        $ldapUsername = Auth::user()->email;
+    
+        // Transform the email to match LDAP format (adjust this transformation based on your requirement)
+        $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+    
+        // Log the transformed email to ensure it's correct
+        Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+    
+        // Fetch the LDAP user data for the currently logged-in user
+        $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
+
+        return view('tab-isupport-service.project-sign-off.index', compact('ldapEngineer'));
     }
 
     public function projectSignOffSearch(Request $request)

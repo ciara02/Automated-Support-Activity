@@ -167,41 +167,102 @@ function generateASAnumber() {
 }
 
 $(document).ready(function () {
-  $('#engineer').select2({
-      width: '100%',
-      multiple: true,
-      tags: true,
-      ajax: {
-          url: '/ldap',
-          dataType: 'json',
-          delay: 50,
-          data: function (params) {
+  // Fetch the logged-in user and preselect in the dropdown
+  $.ajax({
+    url: '/getLoggedInUser', // Adjust the route based on your Laravel setup
+    method: 'GET',
+    success: function (response) {
+      if (response && response.engineer && response.email) {
+        var loggedInUser = {
+          id: response.engineer,
+          text: response.engineer,
+          email: response.email
+        };
+
+        // Preselect the logged-in user in the Select2 dropdown
+        $('#engineer').select2({
+          width: '100%',
+          multiple: true,
+          tags: true,
+          data: [loggedInUser], // Add the preselected option with email
+          ajax: {
+            url: '/ldap',
+            dataType: 'json',
+            delay: 250,
+            data: function (params) {
+              return { search: params.term };
+            },
+            processResults: function (data) {
               return {
-                  search: params.term // Search term
+                results: $.map(data, function (item) {
+                  return {
+                    id: item.engineer,
+                    text: item.engineer,
+                    email: item.email || 'No email found'
+                  };
+                })
               };
+            }
           },
-          processResults: function (data) {
-              return {
-                  results: $.map(data, function (item) {
-                      return {
-                          id: item.engineer, // Use the engineer's name as the id
-                          text: item.engineer // And display text
-                      };
-                  }).sort(function (a, b) {
-                      // Compare the engineer names (text) to sort them alphabetically
-                      return a.text.localeCompare(b.text);
-                  })
-              };
+          templateResult: function (data) {
+            if (data.loading) return data.text;
+            return `${data.text} `;
+          },
+          templateSelection: function (data) {
+            return `${data.text}`;
           }
+        });
+
+        // Manually trigger change to reflect preselection
+        $('#engineer').val([loggedInUser.id]).trigger('change');
       }
+    },
+    error: function () {
+      console.error('Failed to fetch logged-in user details.');
+    }
   });
 
-  // Ensure the preselected option is recognized by Select2
-  var userName = '{{ Auth::user()->name }}';
-  if ($('#engineer').find("option[value='" + userName + "']").length) {
-      var newOption = new Option(userName, userName, true, true);
-      $('#engineer').append(newOption).trigger('change');
+  // Handle selection event
+  $('#engineer').on('select2:select', function (e) {
+    const selectedOption = e.params.data;
+
+    // Retrieve email
+    const email = selectedOption.email || 'No email found';
+    console.log(`Adding email: ${email} for engineer: ${selectedOption.text}`);
+
+    if (email !== 'No email found') {
+      addEmailToContainer(selectedOption.text, email);
+    } else {
+      console.warn(`No email found for engineer: ${selectedOption.text}`);
+    }
+  });
+
+  // Function to add email to container
+  function addEmailToContainer(engineerName, email) {
+    // Prevent duplicates
+    if ($(`#engineer_email_container input[data-engineer="${engineerName}"]`).length === 0) {
+      $('#engineer_email_container').append(
+        `<input type="hidden" name="engineer_email[]" value="${email}" data-engineer="${engineerName}">`
+      );
+    } else {
+      console.warn(`Email already added for engineer: ${engineerName}`);
+    }
   }
+
+  // Debug all selected options
+  $('#engineer').on('change', function () {
+    const selectedOptions = $('#engineer').select2('data');
+    $('#engineer_email_container').empty(); // Clear previous entries
+  
+    selectedOptions.forEach(option => {
+      if (option.email) {
+        addEmailToContainer(option.text, option.email);
+      } else {
+        console.warn(`No email found for engineer: ${option.text}`);
+      }
+    });
+  });
+  
 });
 
 
@@ -697,6 +758,8 @@ $(document).ready(function () {
     }
 
     if (projecttypenumber !== 0) {
+      $('#myDropdown').prop('disabled', true).html('<option>Loading...</option>');
+
       $.ajaxSetup({
         headers: {
           'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -712,12 +775,15 @@ $(document).ready(function () {
         success: function (response) {
           // Clear existing options
           $('#myDropdown').empty();
-          // Append the default option
-          // $('#myDropdown').append('<option value="" disabled selected>--Select Project Name--</option>');
-          // Append new options
+          
+          // Append a default option
+          $('#myDropdown').append('<option value="" disabled selected>--Select Project Name--</option>');
+          
+          // Append new options with both id and proj_name
           $.each(response, function (index, value) {
-            $('#myDropdown').append('<option value="' + value.proj_name + '">' + value.proj_name + '</option>');
+            $('#myDropdown').append('<option value="' + value.id + '">' + value.proj_name + '</option>');
           });
+          
           // Enable the dropdown
           $('#myDropdown').prop('disabled', false);
         },
@@ -734,10 +800,12 @@ $(document).ready(function () {
 
   // Update hidden input when a project is selected
   $('#myDropdown').change(function () {
-    var selectedProjectName = $(this).val();
-    $('#selectedProjectName').val(selectedProjectName);
+    var selectedProjectId = $(this).val(); // Get the selected project's ID
+    console.log('Selected Project ID:', selectedProjectId); // Log the selected ID to the console
+    $('#selectedProjectId').val(selectedProjectId); // Set the hidden input value to the selected ID
   });
 });
+
 
 
 ////////////////////////// Participants and Positions Cloning //////////////////////////////////

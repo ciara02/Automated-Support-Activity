@@ -23,7 +23,9 @@ class tbl_pointSystem extends Model
         'status',
         'type',
         'created_date',
-        'author'
+        'author',
+        'approver',
+        'approval_date'
 
     ];
         public function pointSystemEngr(){

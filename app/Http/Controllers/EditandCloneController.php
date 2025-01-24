@@ -20,6 +20,7 @@ use App\Models\tbl_project_list;
 use App\Models\LDAPEngineer;
 use App\Models\tbl_copyTo;
 use App\Models\tbl_digiKnow_flyer;
+use App\Models\tbl_projectMember;
 use App\Services\ProductLineQuery;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -49,6 +50,8 @@ class EditandCloneController extends Controller
         $ref_no = $request->input('reference_num');
         $projtype = $request->input('projtype');
         $projname = $request->input('projname');
+
+        $projnameID = $request->input('projnameID');
 
         $activity_detailsClone = $request->input('act_details');
         $act_details_requesterClone = $request->input('act_details_req');
@@ -211,7 +214,7 @@ class EditandCloneController extends Controller
             $activityReport->ar_report = $reportconvert;
             $activityReport->ar_status = $statusconvert;
             $activityReport->ar_refNo = $ref_no;
-            $activityReport->ar_project = $project->id; // Use the ID of tbl_project_list
+            $activityReport->ar_project = $projnameID; // Use the ID of tbl_project_list
 
             ///////////// Activity Details /////////
             if (!empty($request->input('act_details'))) {
@@ -498,6 +501,34 @@ class EditandCloneController extends Controller
                 Log::error("Error occurred while processing Engineers.");
             }
 
+            if (is_array($engineer_nameClone)) {
+                foreach ($engineer_nameClone as $engineerNameModal) {
+                    $foundInLDAP = false;
+                    foreach ($ldapEngineers as $ldapEngineer) {
+                        if ($ldapEngineer->fullName === trim($engineerNameModal)) {
+                            $engineer = new tbl_projectMember();
+                            $engineer->eng_name = $ldapEngineer->fullName;
+                            $engineer->eng_email = $ldapEngineer->email;
+                            $engineer->project_id = $projnameID;
+                            $engineer->save();
+                            $foundInLDAP = true;
+                            break;
+                        }
+                    }
+
+                    // If not found in LDAP, use the authenticated user
+                    if (!$foundInLDAP) {
+                        $engineer = new tbl_projectMember();
+                        $engineer->eng_name = Auth::user()->name;
+                        $engineer->eng_email = Auth::user()->email ?? null; // Use null if email is not available
+                        $engineer->project_id = $projnameID;
+                        $engineer->save();
+                    }
+                }
+            } else {
+                Log::error("Error occurred while processing Engineers.");
+            }
+
 
 
             /////////////////// Copy To Engineers //////////////////
@@ -629,6 +660,7 @@ class EditandCloneController extends Controller
         // $ref_no = $request->input('reference_num');
         $projtype = $request->input('projtype');
         $projname = $request->input('projname');
+        $projnameID = $request->input('projnameID');
 
         $activity_detailsClone = $request->input('act_details');
         $act_details_requesterClone = $request->input('act_details_req');
@@ -780,19 +812,26 @@ class EditandCloneController extends Controller
         try {
             ///////////// Header /////////
             // Update the data in tbl_project_list
-            $project = tbl_project_list::find($activityReport->ar_project);
+            $project = tbl_project_list::where('proj_name', $projname)->first();
+
             if (!$project) {
+                // If the project doesn't exist, create a new one
                 $project = new tbl_project_list();
+                $project->proj_type_id = $projtypeconvert;
+                $project->proj_name = $projname;
+                $project->save(); // Save the new project to generate an ID
+            } else {
+                // If the project exists, update its fields
+                $project->proj_type_id = $projtypeconvert;
+                $project->proj_name = $projname;
+                $project->save(); // Save the updated project
             }
-            $project->proj_type_id = $projtypeconvert;
-            $project->proj_name = $projname;
-            $project->save();
 
             // Update the data in tbl_activityReport
             $activityReport->ar_report = $reportconvert;
             $activityReport->ar_status = $statusconvert;
             $activityReport->ar_refNo = $ref_no;
-            $activityReport->ar_project = $project->id; // Use the ID of tbl_project_list
+            $activityReport->ar_project = $projnameID; // Use the ID of tbl_project_list
 
             ///////////// Activity Details /////////
             if ($ActivityDetailsActivityClone !== $activityReport->ar_activity) {
@@ -1018,6 +1057,34 @@ class EditandCloneController extends Controller
                         $engineer->engr_name = Auth::user()->name;
                         $engineer->engr_email = Auth::user()->email ?? null; // Use null if email is not available
                         $engineer->engr_ar_id = $activityReport->ar_id;
+                        $engineer->save();
+                    }
+                }
+            } else {
+                Log::error("Error occurred while processing Engineers.");
+            }
+
+            if (is_array($engineer_nameClone)) {
+                foreach ($engineer_nameClone as $engineerNameModal) {
+                    $foundInLDAP = false;
+                    foreach ($ldapEngineers as $ldapEngineer) {
+                        if ($ldapEngineer->fullName === trim($engineerNameModal)) {
+                            $engineer = new tbl_projectMember();
+                            $engineer->eng_name = $ldapEngineer->fullName;
+                            $engineer->eng_email = $ldapEngineer->email;
+                            $engineer->project_id = $projnameID;
+                            $engineer->save();
+                            $foundInLDAP = true;
+                            break;
+                        }
+                    }
+
+                    // If not found in LDAP, use the authenticated user
+                    if (!$foundInLDAP) {
+                        $engineer = new tbl_projectMember();
+                        $engineer->eng_name = Auth::user()->name;
+                        $engineer->eng_email = Auth::user()->email ?? null; // Use null if email is not available
+                        $engineer->project_id = $projnameID;
                         $engineer->save();
                     }
                 }
