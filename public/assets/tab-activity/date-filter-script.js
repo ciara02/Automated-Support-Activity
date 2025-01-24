@@ -126,10 +126,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     response.forEach(function (item) {
                         if (!groupedData[item.ar_refNo]) {
                             groupedData[item.ar_refNo] = item;
-                        } else {
-                            // Merge Engineer Names and Product Lines for the same ar_refNo
-                            groupedData[item.ar_refNo].EngrNames += ', ' + item.EngrNames;
-                            groupedData[item.ar_refNo].ProductLine += ', ' + item.ProductLine;
                         }
                     });
             
