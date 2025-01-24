@@ -1989,14 +1989,7 @@ $(document).ready(function () {
         var project_id = ($('#Projectlist_id').val());
         var Created_By = ($('#createdBy').val());
         var Deliverables = $('#txtDeliverables').val();
-        if (Deliverables.trim() === "") {
-            Swal.fire({text: 'Deliverables is required.', icon: 'warning'});
-            addIndicator(txtDeliverablesInput);
-            txtDeliverablesError.innerText = "Please fill in this field";
-            return false;
-        }else if (txtDeliverablesError.innerText !== "") { 
-            txtDeliverablesError.innerText = ""; // Clear the error message
-        }
+ 
         // var CreatedDate = ($('#CreatedDate').val());
         var CreatedDateTime = ($('#time').val());
         // var CreatedDateTime = CreatedDate + ' ' + CreatedTime;
