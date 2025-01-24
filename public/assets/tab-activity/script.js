@@ -194,7 +194,7 @@ $(document).ready(function () {
             },
             processResults: function (data) {
               return {
-                results: data.map(function (item) {
+                results: $.map(data, function (item) {
                   return {
                     id: item.engineer,
                     text: item.engineer,
