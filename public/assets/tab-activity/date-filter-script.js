@@ -113,13 +113,31 @@ document.addEventListener('DOMContentLoaded', function () {
                 success: function (response) {
                     console.log('Response from server:', response);
                     restoreInputValues();
-
+            
                     $('#loading').hide();
-
+            
                     $('#datatable1').DataTable().clear().destroy();
                     $('#datatable1 thead').empty();
-
-                    columns = [
+            
+                    // Merge the data with the same ar_refNo
+                    var mergedData = [];
+                    var groupedData = {};
+            
+                    response.forEach(function (item) {
+                        if (!groupedData[item.ar_refNo]) {
+                            groupedData[item.ar_refNo] = item;
+                        } else {
+                            // Merge Engineer Names and Product Lines for the same ar_refNo
+                            groupedData[item.ar_refNo].EngrNames += ', ' + item.EngrNames;
+                            groupedData[item.ar_refNo].ProductLine += ', ' + item.ProductLine;
+                        }
+                    });
+            
+                    // Convert groupedData object to an array
+                    mergedData = Object.values(groupedData);
+            
+                    // Define the columns for DataTable
+                    var columns = [
                         { title: "Date", data: "ar_activityDate" },
                         { title: "Reference #", data: "ar_refNo" },
                         { title: "Engineer Name", data: "EngrNames" },
@@ -131,12 +149,12 @@ document.addEventListener('DOMContentLoaded', function () {
                         { title: "Activity Details", data: "ar_activity" },
                         { title: "Reseller", data: "ar_resellers" },
                         { title: "Venue", data: "ar_venue" },
-                        { title: "Status", data: "status_name" },
+                        { title: "Status", data: "status_name" }
                     ];
-
+            
                     $('#datatable1').DataTable({
                         scrollX: true,
-                        data: response,
+                        data: mergedData,
                         columns: columns,
                         order: [[0, 'ASC']],
                         dom: 'Bfrtip',
