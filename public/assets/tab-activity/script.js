@@ -244,7 +244,7 @@ $(document).ready(function () {
         multiple: true,
         tags: true,
         ajax: {
-            url: '/ldapsupervisor',
+            url: '/ldap',
             dataType: 'json',
             delay: 50,
             data: function (params) {
