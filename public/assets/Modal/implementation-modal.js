@@ -1114,54 +1114,57 @@ $(document).ready(function () {
                         const projType = encodeHTML(sanitizeData(item.projectType));
 
                         // Generate HTML
-                        const inputHTML = `
-                            <div class="col-md-12 d-flex align-items-center gap-2" style="text-align: center;">
-                                <p class="ar_refNo" style="width: 100%;">
-                                    <strong>ASA#: </strong>
-                                    <a href="#" class="ar_ref_link"
-                                        data-ar-ref="${arRefNo}" 
-                                        data-ar-report="${arReport}" 
-                                        data-status-name="${arStatus}"
-                                        data-ar-requester="${arRequester}" 
-                                        data-ar-date-filed="${arDateFiled}" 
-                                        data-ar-date-needed="${arDateNeeded}" 
-                                        data-ar-activity="${arActivity}" 
-                                        data-ar-instruction="${arInstruction}" 
-                                        data-ar-reseller="${arResellers}"
-                                        data-ar-reseller-contact="${arResellersContact}"  
-                                        data-ar-reseller-email="${arResellersEmail}" 
-                                        data-ar-end-user="${arEndUser}" 
-                                        data-ar-end-user-contact="${arEndUserContact}" 
-                                        data-ar-end-user-loc="${arEndUserLoc}" 
-                                        data-ar-end-user-email="${arEndUserEmail}"
-                                        data-ar-act-date="${arActivityDate}" 
-                                        data-ar-time-reported="${arTimeReported}" 
-                                        data-ar-time-exited="${arTimeExited}" 
-                                        data-ar-productline="${arProductLine}"
-                                        data-ar-productcode="${arProductCode}"
-                                        data-ar-time-expected="${arTimeExpected}"
-                                        data-ar-venue="${arVenue}"
-                                        data-ar-act-type="${arActivityType}"
-                                        data-ar-program="${arProgram}"
-                                        data-ar-cust-reqrments="${arCustRequirements}"
-                                        data-ar-act-done="${arActivityDone}"
-                                        data-ar-agreements="${arAgreements}"
-                                        data-ar-sendcopyto="${arSendCopyTo}"                                   
-                                        data-ar-target-date="${arTargetDate}"
-                                        data-ar-details="${arDetails}"
-                                        data-engr-name="${engrName}"
-                                        data-engr-prod-name="${engrProdName}"
-                                        data-proj-name="${projName}"
-                                        data-proj-type="${projType}"
-                                        >
-                                        ${arRefNo}
-                                    </a>
-                                </p>
-                            </div>
-                        `;
-                    $('#implementation-modal').modal('show');
-                        // Append input fields to the container
-                        $("#mandayRefContainer").append(inputHTML);
+                        if (arRefNo !== "N/A") {
+                            // Generate HTML
+                            const inputHTML = `
+                                <div class="col-md-12 d-flex align-items-center gap-2" style="text-align: center;">
+                                    <p class="ar_refNo" style="width: 100%;">
+                                        <strong>ASA#: </strong>
+                                        <a href="#" class="ar_ref_link"
+                                            data-ar-ref="${arRefNo}" 
+                                            data-ar-report="${arReport}" 
+                                            data-status-name="${arStatus}"
+                                            data-ar-requester="${arRequester}" 
+                                            data-ar-date-filed="${arDateFiled}" 
+                                            data-ar-date-needed="${arDateNeeded}" 
+                                            data-ar-activity="${arActivity}" 
+                                            data-ar-instruction="${arInstruction}" 
+                                            data-ar-reseller="${arResellers}"
+                                            data-ar-reseller-contact="${arResellersContact}"  
+                                            data-ar-reseller-email="${arResellersEmail}" 
+                                            data-ar-end-user="${arEndUser}" 
+                                            data-ar-end-user-contact="${arEndUserContact}" 
+                                            data-ar-end-user-loc="${arEndUserLoc}" 
+                                            data-ar-end-user-email="${arEndUserEmail}"
+                                            data-ar-act-date="${arActivityDate}" 
+                                            data-ar-time-reported="${arTimeReported}" 
+                                            data-ar-time-exited="${arTimeExited}" 
+                                            data-ar-productline="${arProductLine}"
+                                            data-ar-productcode="${arProductCode}"
+                                            data-ar-time-expected="${arTimeExpected}"
+                                            data-ar-venue="${arVenue}"
+                                            data-ar-act-type="${arActivityType}"
+                                            data-ar-program="${arProgram}"
+                                            data-ar-cust-reqrments="${arCustRequirements}"
+                                            data-ar-act-done="${arActivityDone}"
+                                            data-ar-agreements="${arAgreements}"
+                                            data-ar-sendcopyto="${arSendCopyTo}"                                   
+                                            data-ar-target-date="${arTargetDate}"
+                                            data-ar-details="${arDetails}"
+                                            data-engr-name="${engrName}"
+                                            data-engr-prod-name="${engrProdName}"
+                                            data-proj-name="${projName}"
+                                            data-proj-type="${projType}"
+                                            >
+                                            ${arRefNo}
+                                        </a>
+                                    </p>
+                                </div>
+                            `;
+                            $('#implementation-modal').modal('show');
+                            // Prepend input fields to the container
+                            $("#mandayRefContainer").prepend(inputHTML);
+                        }
                     });
                     // Attach a click event to the dynamically created links
                   // Attach a click event to the dynamically created links
