@@ -174,6 +174,17 @@ class ISupportController extends Controller
 
     public function projectSignOffSearch(Request $request)
     {
+        $ldapUsername = Auth::user()->email;
+    
+        // Transform the email to match LDAP format (adjust this transformation based on your requirement)
+        $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+    
+        // Log the transformed email to ensure it's correct
+        Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+    
+        // Fetch the LDAP user data for the currently logged-in user
+        $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
+
         $dateFrom = $request->input('dateFrom');
         $dateTo = $request->input('dateTo');
         $engineers = $request->input('engineer');
@@ -182,7 +193,7 @@ class ISupportController extends Controller
 
         $projects = $projectSignOff->projectSignOffSearch($dateFrom, $dateTo, $engineers);
 
-        return view('tab-isupport-service.project-sign-off.index', compact('projects'));
+        return view('tab-isupport-service.project-sign-off.index', compact('projects', 'ldapEngineer'));
     }
 
 
