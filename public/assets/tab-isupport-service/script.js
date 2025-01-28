@@ -47,16 +47,49 @@ $(document).ready(function () {
 });
 
 $(document).ready(function () {
+    // Define the custom sorting function for date
+    $.fn.dataTable.ext.type.order['custom-date-pre'] = function(data) {
+        console.log("Raw data for sorting:", data);  // Log the raw data
+    
+        // If the date is null or empty, we want it to go last
+        if (!data) return 9999;
+    
+        // Parse the date into a full Date object
+        const dateObj = new Date(data);
+    
+        // If the date is invalid or unrealistic (e.g., year is far in the future), push it to the bottom
+        const currentYear = new Date().getFullYear();
+        const invalidYearThreshold = 2100; // You can adjust this threshold as needed
+        if (isNaN(dateObj) || dateObj.getFullYear() > invalidYearThreshold) {
+            return 9999; // Push far future dates to the bottom
+        }
+    
+        // Get the timestamp for sorting (useful for sorting full date values)
+        return dateObj.getTime();
+    };
+    
+
     // IMPLEMENTATION's DATATABLE
     var table = $('#implementation-datatable').DataTable({
         dom: 'Bfrtip',
         responsive: true,
         deferRender: true,
         scrollX: true,
-        order: [[2, 'ASC']],
+        order: [], 
         scrollCollapse: true,
         pageLength: 16,
         fixedColumns: true,
+        columnDefs: [
+            {
+                targets: 2, // Target the 3rd column (index 2) for created_date
+                type: 'custom-date', // Apply the custom sort type
+                render: function(data, type, row) {
+                    if (!data) return ''; // Handle empty or null data
+                    const formattedDate = new Date(data).toISOString().split('T')[0];
+                    return formattedDate; // Return the date in the format, handle null cases
+                }
+            }
+        ],
         createdRow: function(row, data, dataIndex) {
             // Add the highlight-hover class to each row
             $(row).addClass('highlight-hover');
@@ -92,6 +125,12 @@ $(document).ready(function () {
         }
         
         
+    });
+    $('#implementation-datatable').on('order.dt', function(e, settings) {
+        const sortedColumnIndex = settings.aaSorting[0][0]; // Get the column index that was sorted
+        const sortDirection = settings.aaSorting[0][1]; // Get the sort direction (asc/desc)
+        console.log("Column sorted:", sortedColumnIndex);
+        console.log("Sort direction:", sortDirection);
     });
 
 
