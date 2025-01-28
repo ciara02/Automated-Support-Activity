@@ -115,7 +115,8 @@ class PointSystemController extends Controller
                 $engineer->save();
                 
                    // Optional: Send email notification (commented out for now)
-                   $editUrl = url('/tab-point-system/edit-merit-demerit-approval/editForApproval/' . $tbl_pointSystem->id);
+                   $editUrl = route('tab-point-system.edit-approval') . '?id=' . $tbl_pointSystem->id;
+                   Log::info('Requested Point System ID: ' . $tbl_pointSystem->id);
 
                 //    Mail::to(['ciara_dymosco@msi-ecs.com.ph'])
                 //    ->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl));
@@ -154,9 +155,11 @@ class PointSystemController extends Controller
         }
     }
     
-    public function uploadPSFiles(Request $request, $id)
+    public function uploadPSFiles(Request $request)
     {
         try {
+            $id = $request->input('id');
+            Log::info('uploadPSFiles Data ID received: ' . $id);
             $tbl_pointSystem = tbl_pointSystem::findOrFail($id);
     
             // Ensure files are present
@@ -219,9 +222,12 @@ class PointSystemController extends Controller
         }
     }    
 
-        public function edit(int $id)
+        public function edit()
     {
         try {
+            $id = request()->query('id');
+         Log::info('EDIT Data ID received: ' . $id); // Log the ID
+
             $user = Auth::user();
             $allowedEmails = [
                 'ciara_dymosco@msi-ecs.com.ph',
@@ -295,9 +301,12 @@ class PointSystemController extends Controller
 
 
 
-    public function editForApproval(int $id)
+    public function editForApproval(Request $request)
     {
         try {
+            $id = $request->input('id');
+            Log::info('EFA Data ID received: ' . $id);
+
             $user = Auth::user();
             $allowedEmails = [
                 'ciara_dymosco@msi-ecs.com.ph',
@@ -318,7 +327,7 @@ class PointSystemController extends Controller
             $isAllowedToEdit = in_array($user->email, $allowedEmails);
 
             $record = tbl_pointSystem::findOrFail($id);
-            $action = route('tab-point-system.update-approval', ['id' => $record->id]);
+            $action = route('tab-point-system.update-approval');
 
             $attachments = tbl_pointSystem::leftJoin('tbl_pointsystem_attachment', 'tbl_pointSystem.id', '=', 'tbl_pointsystem_attachment.ps_att_id')
             ->where('tbl_pointSystem.id', '=', $id)
@@ -342,19 +351,27 @@ class PointSystemController extends Controller
         }
     }
 
-    public function update(Request $request, int $id)
+    public function update(Request $request)
     {
+        $id = $request->input('pointsystemID');
+        Log::info('Update Data ID received: ' . $id); 
         return $this->processUpdate($request, $id, false);
     }
+    
 
-    public function updateForApproval(Request $request, int $id)
+    public function updateForApproval(Request $request)
     {
+        $id = $request->input('pointsystemID');
+        Log::info('UFA Data ID received: ' . $id);
         return $this->processUpdate($request, $id, true);
     }
 
-    public function approve(Request $request, int $id)
+    public function approve(Request $request)
     {
         try {
+            $id = $request->input('id');
+            Log::info('Approve Data ID received: ' . $id); 
+
             $ldapUsername = Auth::user()->email;
 
             // Transform the email to match LDAP format (adjust if needed)
@@ -382,7 +399,7 @@ class PointSystemController extends Controller
                 'approval_date' => Carbon::now()->format('Y-m-d'),
             ]);
 
-            $editUrl = url('/tab-point-system/edit-merit-demerit-approval/editForApproval/' . $record->id);
+            $editUrl = route('tab-point-system.edit-approval') . '?id=' . $record->id;
 
             Mail::to([
                 'MSITPSHeads@msi-ecs.com.ph'
@@ -403,9 +420,12 @@ class PointSystemController extends Controller
         }
     }
 
-    public function disapprove(Request $request, int $id)
+    public function disapprove(Request $request)
     {
         try {
+            $id = $request->input('id');
+            Log::info('Disapprove Data ID received: ' . $id); 
+
             $ldapUsername = Auth::user()->email;
 
             // Transform the email to match LDAP format (adjust if needed)
@@ -433,7 +453,7 @@ class PointSystemController extends Controller
                 'approval_date' => Carbon::now()->format('Y-m-d'),
             ]);
 
-            $editUrl = url('/tab-point-system/edit-merit-demerit-approval/editForApproval/' . $record->id);
+            $editUrl = route('tab-point-system.edit-approval') . '?id=' . $record->id;
 
             Mail::to([
                 'MSITPSHeads@msi-ecs.com.ph'
@@ -452,8 +472,10 @@ class PointSystemController extends Controller
             return redirect()->back()->with('error', 'An error occurred while disapproving the record. Please try again.');
         }
     }
-    private function processUpdate(Request $request, int $id, bool $isApproval)
+    private function processUpdate(Request $request,$id, bool $isApproval)
     {
+        $id = $request->input('pointsystemID');
+        Log::info('Process Update Data ID received: ' . $id);
         Log::info('Entered processUpdate method');
         try {
             // Find the record to update
@@ -541,7 +563,7 @@ class PointSystemController extends Controller
             // No need to check for changes since the record is being updated directly
             $record = tbl_pointSystem::findOrFail($id);
           
-            $editUrl = url('/tab-point-system/edit-merit-demerit-approval/editForApproval/' . $record->id);
+            $editUrl = route('tab-point-system.edit-approval') . '?id=' . $record->id;
 
                  // Check if the email has been sent recently (within the last 3 seconds)
             $lastEmailSent = Cache::get('last_email_sent_' . $id);
@@ -589,9 +611,13 @@ class PointSystemController extends Controller
         return response()->json(['data' => $engineers]);
     }
 
-    public function severityUpdate(Request $request, $id)
+    public function severityUpdate(Request $request)
     {
         try {
+            
+        $id = $request->input('approval_pointsystemID');
+        Log::info('Severity update Process Update Data ID received: ' . $id); 
+
             $record = tbl_pointSystem::findOrFail($id);
 
             $request->validate([
@@ -603,7 +629,7 @@ class PointSystemController extends Controller
                 'points' => $request->input('points'),
             ]);
 
-            $editUrl = url('/tab-point-system/edit-merit-demerit-approval/editForApproval/' . $record->id);
+            $editUrl = route('tab-point-system.edit-approval') . '?id=' . $record->id;
 
             Mail::to([
                 'MSITPSHeads@msi-ecs.com.ph'

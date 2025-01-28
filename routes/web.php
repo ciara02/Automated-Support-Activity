@@ -135,16 +135,16 @@ Route::get('/tab-point-system/searchSystem', [PointSystemController::class, 'sea
 Route::get('/tab-point-system/create-merit-demerit', [PointSystemController::class, 'create'])->name('tab-point-system.create-merit-demerit');
 Route::post('/tab-point-system/store', [PointSystemController::class, 'store'])->name('tab-point-system.store');
 Route::get('/tab-point-system/create-merit-demerit/getEngineer', [PointSystemController::class, 'getEngineers']);
-Route::get('/tab-point-system/edit-merit-demerit/edit/{id}', [PointSystemController::class, 'edit'])->name('tab-point-system.edit');
-Route::put('/tab-point-system/edit-merit-demerit/update/{id}', [PointSystemController::class, 'update'])->name('tab-point-system.update');
-Route::get('/tab-point-system/edit-merit-demerit-approval/editForApproval/{id}', [PointSystemController::class, 'editForApproval'])->name('tab-point-system.edit-approval');
-Route::put('/tab-point-system/edit-merit-demerit-approval/updateForApproval/{id}', [PointSystemController::class, 'updateForApproval'])->name('tab-point-system.update-approval');
+Route::get('/tab-point-system/edit-merit-demerit/edit', [PointSystemController::class, 'edit'])->name('tab-point-system.edit');
+Route::put('/tab-point-system/edit-merit-demerit/update', [PointSystemController::class, 'update'])->name('tab-point-system.update');
+Route::get('/tab-point-system/edit-merit-demerit-approval/editForApproval', [PointSystemController::class, 'editForApproval'])->name('tab-point-system.edit-approval');
+Route::put('/tab-point-system/edit-merit-demerit-approval/updateForApproval', [PointSystemController::class, 'updateForApproval'])->name('tab-point-system.update-approval');
 Route::get('/tab-point-system/print-merit-demerit/', [PointSystemController::class, 'meritdemeritPrint']);
-Route::post('/tab-point-system/approve/{id}', [PointSystemController::class, 'approve'])->name('tab-point-system.approve');
-Route::post('/tab-point-system/disapprove/{id}', [PointSystemController::class, 'disapprove'])->name('tab-point-system.disapprove');
-Route::put('/tab-point-system/levelUpdate/{id}', [PointSystemController::class, 'severityUpdate'])->name('tab-point-system.updateLevel');
+Route::post('/tab-point-system/approve', [PointSystemController::class, 'approve'])->name('tab-point-system.approve');
+Route::post('/tab-point-system/disapprove', [PointSystemController::class, 'disapprove'])->name('tab-point-system.disapprove');
+Route::put('/tab-point-system/levelUpdate', [PointSystemController::class, 'severityUpdate'])->name('tab-point-system.updateLevel');
 
-Route::post('/tab-point-system/uploadPSFiles/{id}', [PointSystemController::class, 'uploadPSFiles']);
+Route::post('/tab-point-system/uploadPSFiles', [PointSystemController::class, 'uploadPSFiles']);
 Route::post('/tab-point-system/delete-attachment', [PointSystemController::class, 'deleteAttachment'])->name('tab-point-system.delete-attachment');
 
 

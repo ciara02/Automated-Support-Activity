@@ -50,7 +50,7 @@ $(document).ready(function() {
 
                         // Perform the second AJAX request to upload the files
                         $.ajax({
-                            url: '/tab-point-system/uploadPSFiles/' + pointSystemId,
+                            url:'/tab-point-system/uploadPSFiles',
                             type: 'POST',
                             data: fileData,
                             processData: false,

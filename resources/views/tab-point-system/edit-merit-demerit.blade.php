@@ -23,7 +23,7 @@
             </div>
           </div>
 
-        <form id="editform" action="{{ route('tab-point-system.update', ['id' => $record->id]) }}" method="POST" enctype="multipart/form-data" data-id="{{ $record->id }}">
+        <form id="editform" action="{{ route('tab-point-system.update') }}" method="POST" enctype="multipart/form-data" data-id="{{ $record->id }}">
             @method('PUT')
             @csrf
          @if(Route::currentRouteName() == 'tab-point-system.edit')   
@@ -31,7 +31,7 @@
                 <div class="card-header custom-background">
                     MERIT AND DEMERIT EDIT FORM
                 </div>
-
+                        <input type="hidden" id="pointsystemID" name="pointsystemID" value="{{ $record->id }}">
                     <div class="card-body">
                         <div class="row">
                             <div class="col-md-4 d-flex align-items-center gap-2">
@@ -203,7 +203,7 @@
             </div>
         </form>
 
-            <form id="updateLevelForm" action="{{ route('tab-point-system.updateLevel', ['id' => $record->id]) }}" method="POST" class="d-inline" enctype="multipart/form-data" data-id="{{ $record->id }}">
+            <form id="updateLevelForm" action="{{ route('tab-point-system.updateLevel') }}" method="POST" class="d-inline" enctype="multipart/form-data" data-id="{{ $record->id }}">
                 @method('PUT')
                 @csrf
                 @if(Route::currentRouteName() == 'tab-point-system.edit-approval')
@@ -212,7 +212,7 @@
                     <div class="card-header custom-background">
                         MERIT AND DEMERIT EDIT FORM
                     </div>
-    
+                    <input type="hidden" id="approval_pointsystemID" name="approval_pointsystemID" value="{{ $record->id }}">
                         <div class="card-body">
                             <div class="row">
                                 <div class="col-md-4 d-flex align-items-center gap-2">
@@ -325,7 +325,7 @@
 
                                 <div class="mb-5">
                                     <p class="text" style="color: rgb(0, 0, 0);"><b>Attachments:</b></p>
-                                    <div id="pointsystem_att_edit_Display" class="mt-3 ">
+                                    <div id="pointsystem_att_edit_Display" class="mt-3 d-flex flex-wrap gap-3">
                                         @if(count($attachments) === 0 || $attachments->every(fn($attachment) => empty($attachment))) 
                                             <p>No attachments found</p>
                                         @else
@@ -334,25 +334,19 @@
                                                     $fileName = basename($attachment); // Extract the file name
                                                     $fileExtension = pathinfo($attachment, PATHINFO_EXTENSION); // Get the file extension
                                                 @endphp
-                                                <p id="file-{{ $loop->index }}">
-                                                    <!-- Only show the icon if there's a valid file extension -->
-                                                    @if($fileExtension)
-                                                        <span class="file-icon" data-extension="{{ $fileExtension }}"></span>
-                                                    @endif
-                            
-                                                    <!-- Show download link only for allowed users -->
-                                                    @if($isAllowedToEdit)
-                                                        <a href="/uploads/PointSystem-Attachments/{{ $attachment }}" target="_blank" download="{{ $fileName }}">
-                                                            {{ $fileName }}
-                                                        </a>
-                                                    @else
-                                                        <span>You do not have access to download the file.</span>
-                                                    @endif
-                            
-                                                    <button class="delete-file-btn btn btn-danger" data-file="{{ $attachment }}" style="display:none;" type="button">
+                                                <div id="file-{{ $loop->index }}" class="attachment-item d-flex flex-column align-items-center">
+                                                    <span class="file-icon" data-extension="{{ $fileExtension }}"></span>
+                                                    <a href="/uploads/PointSystem-Attachments/{{ $attachment }}" 
+                                                    target="_blank" 
+                                                    download="{{ $fileName }}" 
+                                                    class="mt-2 text-center file-name" 
+                                                    title="{{ $fileName }}"> <!-- Tooltip for full file name -->
+                                                        {{ $fileName }}
+                                                    </a>
+                                                    <button class="delete-file-btn btn btn-danger mt-2" data-file="{{ $attachment }}" style="display:none;" type="button">
                                                         Delete
                                                     </button>
-                                                </p>
+                                                </div>
                                             @endforeach
                                         @endif
                                     </div>
