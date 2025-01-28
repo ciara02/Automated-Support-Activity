@@ -152,7 +152,7 @@ class tbl_project_list extends Model
         )
             ->where('proj_type_id', $projTypeId)
             ->orderBy('order_priority', 'asc') // Custom order priority
-            ->orderByRaw("YEAR(created_date) DESC, created_date ASC") // Ensure chronological order within priority
+            ->orderByRaw("YEAR(created_date) DESC, created_date DESC") // Ensure chronological order within priority
             ->orderBy('status', 'asc')
             ->orderBy('proj_name', 'asc')
             ->get()
