@@ -479,7 +479,7 @@
 
             <div class="modal-footer">
                 <div class="col text-center">
-                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="cancelProjectSignoffDocument" data-bs-dismiss="modal">Cancel</button>
                     <button type="submit" id="ProjectSave" class="btn btn-success">Save</button>
                 </div>
             </div>

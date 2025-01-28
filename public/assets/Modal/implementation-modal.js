@@ -2014,8 +2014,22 @@ $(document).ready(function () {
         var seconds = ('0' + now.getSeconds()).slice(-2); // Add leading zero
 
         return year + '-' + month + '-' + day + ' ' + hours + ':' + minutes + ':' + seconds;
-    }
-    
+    }  
+
+    $("#cancelProjectSignoffDocument").off("click").on("click", function () {
+        const deliverablesInput = document.getElementById('txtDeliverables');
+
+        const txtCompany = document.getElementById('txtCompany');
+        const txtApprover = document.getElementById('txtApprover');
+        const txtPositions = document.getElementById('txtPositions');
+        const txtEmail = document.getElementById('txtEmail');
+
+        deliverablesInput.value = ''; // Clear the value of the input/textarea
+        txtCompany.value = '';
+        txtApprover.value = '';
+        txtPositions.value = '';
+        txtEmail.value = '';
+    });
 
     $("#ProjectSave").off("click").on("click", function () {
         var txtDeliverablesError = document.getElementById('txtDeliverablesError');
@@ -2462,6 +2476,8 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 });
 
+
+
 // Approvers Status
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -2584,5 +2600,12 @@ $(document).ready(function () {
 
 
 
+    });
+});
+
+$(document).ready(function () {
+    document.getElementById('cancelProjectSignoffDocument').addEventListener('click', function() {
+        
+        
     });
 });
