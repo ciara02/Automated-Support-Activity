@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 class tbl_project_list extends Model
 {
@@ -104,46 +105,54 @@ class tbl_project_list extends Model
         return $this->hasMany(tbl_project_signoff_attachment::class, 'project_id', 'id');
     }
 
-   ////////////////////////// Isupport Implementation and Maintenance Agreement Datatable Show Data /////////////////////////////////
+    ////////////////////////// Isupport Implementation and Maintenance Agreement Datatable Show Data /////////////////////////////////
 
     public function fetchImplementationProjects($projTypeId)
     {
-        // return Cache::remember("implementation_projects_{$projTypeId}", 60, function () use ($projTypeId) {
         return $this->with('businessUnit', 'financial_status', 'project_signoff', 'doer_engineers', 'project_type', 'getTeamMember', 'cashAdvance', 'proj_attachments', 'signOff_attachments')
-            ->select(
-                'proj_code',
-                'proj_name',
-                'created_date',
-                'created_by',
-                'business_unit_id',
-                'product_line',
-                'service_category',
-                'original_receipt',
-                'inv',
-                'mbs',
-                'po_number',
-                'so_number',
-                'ft_number',
-                'proj_startDate',
-                'proj_endDate',
-                'proj_amount',
-                'status',
-                'reseller',
-                'endUser',
-                'manday',
-                'id',
-                'special_instruction',
-                'proj_type_id',
-                'PM',
-                'manday_cost',
-                'project_net',
-                'rs_contact',
-                'rs_email',
-                'eu_contact',
-                'eu_email',
-                'eu_location',
-            )
+        ->select(
+            'proj_code',
+            'proj_name',
+            'created_date',
+            'created_by',
+            'business_unit_id',
+            'product_line',
+            'service_category',
+            'original_receipt',
+            'inv',
+            'mbs',
+            'po_number',
+            'so_number',
+            'ft_number',
+            'proj_startDate',
+            'proj_endDate',
+            'proj_amount',
+            'status',
+            'reseller',
+            'endUser',
+            'manday',
+            'id',
+            'special_instruction',
+            'proj_type_id',
+            'PM',
+            'manday_cost',
+            'project_net',
+            'rs_contact',
+            'rs_email',
+            'eu_contact',
+            'eu_email',
+            'eu_location',
+            DB::raw("CASE 
+            WHEN created_date IS NULL THEN 4 -- Null dates last
+            WHEN YEAR(created_date) = YEAR(GETDATE()) THEN 1 -- Current year first
+            WHEN YEAR(created_date) < YEAR(GETDATE()) THEN 2 -- Past years second
+            WHEN YEAR(created_date) > YEAR(GETDATE()) THEN 3 -- Future years third
+            ELSE 5 -- Any other case (unlikely)
+        END AS order_priority")
+        )
             ->where('proj_type_id', $projTypeId)
+            ->orderBy('order_priority', 'asc') // Custom order priority
+            ->orderByRaw("YEAR(created_date) DESC, created_date ASC") // Ensure chronological order within priority
             ->orderBy('status', 'asc')
             ->orderBy('proj_name', 'asc')
             ->get()
@@ -151,7 +160,7 @@ class tbl_project_list extends Model
                 $status = optional($project->project_signoff)->status ?? null;
                 $project->signoff = $this->convertStatusToWord($status);
 
-                // Inserting the new query here
+                // Handle doer engineers
                 $doerEngineers = $project->doer_engineers ?? collect([]);
                 $project->stored_values = $doerEngineers->map(function ($engineer) {
                     return [
@@ -161,8 +170,8 @@ class tbl_project_list extends Model
 
                 return $project;
             });
-        // });
     }
+   
 
 
     private function convertStatusToWord($status)
