@@ -323,34 +323,44 @@
     
                             </div>
 
-                                <div class="mb-5">
-                                    <p class="text" style="color: rgb(0, 0, 0);"><b>Attachments:</b></p>
-                                    <div id="pointsystem_att_edit_Display" class="mt-3 d-flex flex-wrap gap-3">
-                                        @if(count($attachments) === 0 || $attachments->every(fn($attachment) => empty($attachment))) 
-                                            <p>No attachments found</p>
-                                        @else
-                                            @foreach($attachments as $attachment)
-                                                @php
-                                                    $fileName = basename($attachment); // Extract the file name
-                                                    $fileExtension = pathinfo($attachment, PATHINFO_EXTENSION); // Get the file extension
-                                                @endphp
-                                                <div id="file-{{ $loop->index }}" class="attachment-item d-flex flex-column align-items-center">
-                                                    <span class="file-icon" data-extension="{{ $fileExtension }}"></span>
+                            <div class="mb-5">
+                                <p class="text" style="color: rgb(0, 0, 0);"><b>Attachments:</b></p>
+                                <div id="pointsystem_att_edit_Display" class="mt-3 d-flex flex-wrap gap-3">
+                                    @if(count($attachments) === 0 || $attachments->every(fn($attachment) => empty($attachment))) 
+                                        <p>No attachments found</p>
+                                    @else
+                                        @foreach($attachments as $attachment)
+                                            @php
+                                                $fileName = basename($attachment); // Extract the file name
+                                                $fileExtension = pathinfo($attachment, PATHINFO_EXTENSION); // Get the file extension
+                                            @endphp
+                                            <div id="file-{{ $loop->index }}" class="attachment-item d-flex flex-column align-items-center">
+                                                <!-- Only show the icon if there's a valid file extension -->
+                                                @if($fileExtension)
+                                                <span class="file-icon" data-extension="{{ $fileExtension }}"></span>
+                                                @endif
+                        
+                                                <!-- Show download link only for allowed users -->
+                                                @if($isAllowedToEdit)
                                                     <a href="/uploads/PointSystem-Attachments/{{ $attachment }}" 
-                                                    target="_blank" 
-                                                    download="{{ $fileName }}" 
-                                                    class="mt-2 text-center file-name" 
-                                                    title="{{ $fileName }}"> <!-- Tooltip for full file name -->
+                                                      target="_blank" 
+                                                      download="{{ $fileName }}" 
+                                                      class="mt-2 text-center file-name" 
+                                                      title="{{ $fileName }}"> <!-- Tooltip for full file name -->
                                                         {{ $fileName }}
-                                                    </a>
-                                                    <button class="delete-file-btn btn btn-danger mt-2" data-file="{{ $attachment }}" style="display:none;" type="button">
-                                                        Delete
-                                                    </button>
-                                                </div>
-                                            @endforeach
-                                        @endif
-                                    </div>
+                                                    </a> 
+                                                @else
+                                                    <span>You do not have access to download the file.</span>
+                                                @endif
+                        
+                                                <button class="delete-file-btn btn btn-danger mt-2" data-file="{{ $attachment }}" style="display:none;" type="button">
+                                                    Delete
+                                                </button>
+                                            </div>
+                                        @endforeach
+                                    @endif
                                 </div>
+                            </div>
                         
                             <div>
                                 <div class="col-md-4 d-flex align-items-center gap-2"  style="margin-top: 1%;">
