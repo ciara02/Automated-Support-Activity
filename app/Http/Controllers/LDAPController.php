@@ -154,17 +154,26 @@ class LDAPController extends Controller
         }
     
         $parts = explode('@', $email);
-    
-        // Apply transformation: keep first letter before the underscore and then keep the surname
-        $username = preg_replace_callback('/^([a-zA-Z])([^_]+)_([^@]+)$/', function ($matches) {
-            // $matches[1] is the first letter, $matches[2] is the part before the underscore, $matches[3] is the surname
-            return $matches[1] . $matches[3]; // Combine first letter with surname
-        }, $parts[0]);
-    
+        $username = $parts[0];
         $domain = $parts[1];
     
-        return $username . '@' . $domain;
-    }
+        // Check if the username follows the pattern: "first_last"
+        if (preg_match('/^([a-zA-Z]+)_([a-zA-Z]+)$/', $username, $matches)) {
+            $firstName = $matches[1];
+            $lastName = $matches[2];
+    
+            // If the first part has only 2 characters (initials like "mj"), remove the underscore
+            if (strlen($firstName) == 2) {
+                return $firstName . $lastName . '@' . $domain;
+            }
+    
+            // Otherwise, transform normally: Keep first letter + full last name
+            return substr($firstName, 0, 1) . $lastName . '@' . $domain;
+        }
+    
+        // If no underscore is found or other formats, return as-is
+        return $email;
+    }    
     
     
 }
