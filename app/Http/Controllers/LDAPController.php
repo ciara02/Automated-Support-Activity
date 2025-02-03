@@ -156,6 +156,10 @@ class LDAPController extends Controller
         $parts = explode('@', $email);
         $username = $parts[0];
         $domain = $parts[1];
+
+        if ($username === 'divine_delacruz') {
+         return 'dpdelacruz@' . $domain;
+        }
     
         // Check if the username follows the pattern: "first_last"
         if (preg_match('/^([a-zA-Z]+)_([a-zA-Z]+)$/', $username, $matches)) {
