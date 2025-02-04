@@ -161,7 +161,7 @@ class LDAPController extends Controller
         $transformations = [
             'divine_delacruz' => 'dpdelacruz',
             'lj_cruz' => 'ltcruz',
-            'pj_sanjose' => 'psanjose',
+            'mj_reyes'=> 'mjreyes'
         ];
     
         if (isset($transformations[$username])) {
@@ -174,7 +174,7 @@ class LDAPController extends Controller
             $lastName = $matches[2];
     
             // If the first part has only 2 characters (initials like "mj"), remove the underscore
-            if (strlen($firstName) == 2) {
+            if (strlen($firstName) == 1) {
                 return $firstName . $lastName . '@' . $domain;
             }
     
