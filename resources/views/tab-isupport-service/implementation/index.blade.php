@@ -144,12 +144,13 @@
                                     </td> --}}
                                     <td class="doer_eng truncate">
                                         @if ($project->doer_engineers && $project->doer_engineers->isNotEmpty())
-                                            {{-- Convert engineer names into a single string, separated by commas --}}
-                                            {{ $project->doer_engineers->pluck('eng_name')->implode(', ') }}
+                                            {{-- Remove duplicate engineers by name before converting into a single string --}}
+                                            {{ $project->doer_engineers->unique('eng_name')->pluck('eng_name')->implode(', ') }}
                                         @else
                                             No Doers/Engineers
                                         @endif
-                                    </td>                                    
+                                    </td>
+                                                              
                                     <td class="signoff-status">{{ $project->signoff }}</td>
                                     {{-- <td class="special_ins">{!! nl2br($project->special_instruction) !!}</td> --}}
                                     <td class="special_ins truncate">

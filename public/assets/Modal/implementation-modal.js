@@ -176,27 +176,29 @@ $(document).ready(function () {
 
         ////////////////array team members display dropdown
         var proj_members = $(this).data('members');
-        console.log("Project Members: " + proj_members);
-        // Check if proj_members is null or empty and replace with an empty array
+        console.log("Raw Project Members:", proj_members);
+
+        // Ensure proj_members is a valid array and remove any trailing commas/spaces
         proj_members = proj_members ? proj_members.split(',') : [];
-        // Filter out empty or whitespace-only values and remove duplicates
-        proj_members = proj_members.filter(function (member) {
-            return member.trim() !== "";
-        });
-        proj_members = Array.from(new Set(proj_members));
+
+        // Trim whitespace and remove empty entries
+        proj_members = proj_members.map(member => member.trim()).filter(member => member !== "");
+
+        // Remove duplicate names using a Set
+        var uniqueNames = [...new Set(proj_members)];
+
+        console.log("Unique Engineers:", uniqueNames); // Debugging output
+
+        // Populate the Select2 dropdown
         var proj_membersDropdown = $('#engineers');
-        // Remove existing options (if any)
-        proj_membersDropdown.empty();
-        // Add each unique project member as a separate option
-        proj_members.forEach(function (member) {
-            // Trim whitespace from member name
-            var trimmedMember = member.trim();
-            // Add a new option for each project member
-            proj_membersDropdown.append(new Option(trimmedMember, trimmedMember, true, true));
+        proj_membersDropdown.empty(); // Remove existing options
+
+        uniqueNames.forEach(function (name) {
+            proj_membersDropdown.append(new Option(name, name, true, true));
         });
+
         // Trigger change event to update Select2 dropdown
         proj_membersDropdown.trigger('change');
-
 
         var projectName = $(this).find('.proj_name').text().trim();
         $("#projectName").val(projectName);
@@ -1944,7 +1946,11 @@ $(document).ready(function () {
     // Store the data when a row is clicked
     $('#implementation-datatable tbody').on('click', 'tr', function () {
         selectedData = table.row(this).data();
-
+        if (selectedData) {
+            var created_date = selectedData[2];
+            $('#created_date').val(created_date);
+            console.log('DAte for edit', created_date)
+        }
     });
 
     // Show the modal and populate the fields when the button is clicked

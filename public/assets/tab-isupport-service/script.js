@@ -812,6 +812,7 @@ $("#saveBtn").off("click").on("click", function () {
     var projectPeriodFrom = $('#projectPeriodFrom').val();
     var projectPeriodTo = $('#projectPeriodTo').val();
     var createdBy = $('#createdBy').val();
+    var createdDate = $('#created_date').val();
     var projectName = $('#projectName').val();
     var serviceCategory = $('#serviceCategory').val();
     var projectManager = $('#projectManager').val();
@@ -893,6 +894,7 @@ $("#saveBtn").off("click").on("click", function () {
         projectId: projectId,
         projectPeriodFrom: projectPeriodFrom,
         projectPeriodTo: projectPeriodTo,
+        created_date:createdDate,
         createdBy: createdBy,
         projectName: projectName,
         serviceCategory: serviceCategory,
