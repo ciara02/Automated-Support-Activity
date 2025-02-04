@@ -716,7 +716,7 @@ class ISupportController extends Controller
             if (($StoreData['payment_stat'] !== null && $StoreData['payment_stat'] !== '') || $refDate !== null) {
                 $paymentStatus = new tbl_payment();
                 $paymentStatus->payment_status = $StoreData['payment_stat'] ?? null;
-                $paymentStatus->date = $refDate;
+                $paymentStatus->date = $refDate ?? time();
                 $paymentStatus->project_id = $Project_id;
                 $paymentStatus->updated_by = Auth::user()->name;
                 $paymentStatus->save();
