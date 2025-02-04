@@ -710,14 +710,18 @@ class ISupportController extends Controller
             $businessUnit->business_unit = $StoreData['businessUnit'];
             $businessUnit->save();
 
-            $refDate = isset($StoreData['ref_date']) ? strtotime($StoreData['ref_date']) : null;
-  
-            $paymentStatus = new tbl_payment();
-            $paymentStatus->payment_status = $StoreData['payment_stat'];
-            $paymentStatus->date = $refDate;
-            $paymentStatus->project_id = $Project_id;
-            $paymentStatus->updated_by = Auth::user()->name;
-            $paymentStatus->save();            
+            $refDate = isset($StoreData['ref_date']) && strtotime($StoreData['ref_date']) !== false ? strtotime($StoreData['ref_date']) : null;
+
+            // Check if both payment_status and date are null before saving
+            if (($StoreData['payment_stat'] !== null && $StoreData['payment_stat'] !== '') || $refDate !== null) {
+                $paymentStatus = new tbl_payment();
+                $paymentStatus->payment_status = $StoreData['payment_stat'] ?? null;
+                $paymentStatus->date = $refDate;
+                $paymentStatus->project_id = $Project_id;
+                $paymentStatus->updated_by = Auth::user()->name;
+                $paymentStatus->save();
+            }
+                 
 
             $Engineers = $StoreData['engineers'] ?? []; // Default to an empty array if not provided
 

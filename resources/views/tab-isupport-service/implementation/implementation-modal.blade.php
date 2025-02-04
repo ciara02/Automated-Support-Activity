@@ -54,6 +54,7 @@
                                             class="form-control projectPeriodTo">
                                     </div>
                                 </div>
+                                <input type="hidden" id="created_date" name="created_date" >
 
                                 <div class="col-md-4 d-flex align-items-center">
                                     <label for="createdBy" class="form-label col-md-3">Created By:</label>
@@ -220,6 +221,7 @@
                                         <div class="d-flex align-items-center gap-2">
                                             <select name="payment_stat" id="payment_stat" class="form-select"
                                                 placeholder="">
+                                                <option disabled selected>Select Option</option>
                                                 <option>Billing Created-For Collection</option>
                                                 <option>Bundled with Sales SO</option>
                                                 <option>Full Payment Received</option>
