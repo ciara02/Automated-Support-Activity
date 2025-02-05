@@ -267,9 +267,23 @@ class ActivityController extends Controller
 
     public function ActCompletionAcceptanceIndex()
     {
+        $ldapUsername = Auth::user()->email;
+    
+        // Transform the email to match LDAP format (adjust this transformation based on your requirement)
+        $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+    
+        // Log the transformed email to ensure it's correct
+        Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+    
+        // Fetch the LDAP user data for the currently logged-in user
+        $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
+    
+        // Fetch the report data
         $results = Activity_Competion_Acceptance::getLimitedCompletionAcceptanceReport();
-        return view('tab-activity.act-completion-accept', ['results' => $results]);
-    }
+        
+        // Pass the results and ldapEngineer to the view
+        return view('tab-activity.act-completion-accept', ['results' => $results, 'ldapEngineer' => $ldapEngineer]);
+    }    
 
     public function getSearch(Request $request)
     {
