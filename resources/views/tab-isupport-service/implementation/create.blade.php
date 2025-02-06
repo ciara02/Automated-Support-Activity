@@ -75,7 +75,7 @@
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="projectManager" class="form-label">Project Manager:</label>
                             <div>
-                                <select name="projectManager" id="projectManager" class="form-control" required>
+                                <select name="projectManager" id="projectManager" class="form-control">
                                 </select>
                                 <div id="projectManagerError" class="text-danger"></div>
                             </div>

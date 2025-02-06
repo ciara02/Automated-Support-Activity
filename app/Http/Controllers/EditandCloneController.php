@@ -501,34 +501,6 @@ class EditandCloneController extends Controller
                 Log::error("Error occurred while processing Engineers.");
             }
 
-            if (is_array($engineer_nameClone)) {
-                foreach ($engineer_nameClone as $engineerNameModal) {
-                    $foundInLDAP = false;
-                    foreach ($ldapEngineers as $ldapEngineer) {
-                        if ($ldapEngineer->fullName === trim($engineerNameModal)) {
-                            $engineer = new tbl_projectMember();
-                            $engineer->eng_name = $ldapEngineer->fullName;
-                            $engineer->eng_email = $ldapEngineer->email;
-                            $engineer->project_id = $projnameID;
-                            $engineer->save();
-                            $foundInLDAP = true;
-                            break;
-                        }
-                    }
-
-                    // If not found in LDAP, use the authenticated user
-                    if (!$foundInLDAP) {
-                        $engineer = new tbl_projectMember();
-                        $engineer->eng_name = Auth::user()->name;
-                        $engineer->eng_email = Auth::user()->email ?? null; // Use null if email is not available
-                        $engineer->project_id = $projnameID;
-                        $engineer->save();
-                    }
-                }
-            } else {
-                Log::error("Error occurred while processing Engineers.");
-            }
-
 
 
             /////////////////// Copy To Engineers //////////////////
@@ -1064,33 +1036,6 @@ class EditandCloneController extends Controller
                 Log::error("Error occurred while processing Engineers.");
             }
 
-            if (is_array($engineer_nameClone)) {
-                foreach ($engineer_nameClone as $engineerNameModal) {
-                    $foundInLDAP = false;
-                    foreach ($ldapEngineers as $ldapEngineer) {
-                        if ($ldapEngineer->fullName === trim($engineerNameModal)) {
-                            $engineer = new tbl_projectMember();
-                            $engineer->eng_name = $ldapEngineer->fullName;
-                            $engineer->eng_email = $ldapEngineer->email;
-                            $engineer->project_id = $projnameID;
-                            $engineer->save();
-                            $foundInLDAP = true;
-                            break;
-                        }
-                    }
-
-                    // If not found in LDAP, use the authenticated user
-                    if (!$foundInLDAP) {
-                        $engineer = new tbl_projectMember();
-                        $engineer->eng_name = Auth::user()->name;
-                        $engineer->eng_email = Auth::user()->email ?? null; // Use null if email is not available
-                        $engineer->project_id = $projnameID;
-                        $engineer->save();
-                    }
-                }
-            } else {
-                Log::error("Error occurred while processing Engineers.");
-            }
 
 
             // Handle Copy To Engineers
