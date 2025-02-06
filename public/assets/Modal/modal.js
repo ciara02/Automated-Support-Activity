@@ -36,7 +36,9 @@ $(document).ready(function () {
             $('#projectname').show();
             // $('#completion_acceptance').show();
 
-
+            
+            $('#reportDropdown1').prop('disabled', true);
+            $('#statusDropdown1').prop('disabled', true);
             $('#projtype_button1').prop('disabled', true);
             $('#myDropdown1').prop('disabled', true);
         }
@@ -154,7 +156,7 @@ $(document).ready(function () {
                     }
 
                     // Enable dropdown
-                    $('#myDropdown1').prop('disabled', true);
+                    $('#myDropdown1').prop('disabled', false);
                 },
                 error: function (xhr, status, error) {
                     console.error("AJAX Error:", error);
@@ -172,7 +174,60 @@ $(document).ready(function () {
 
     // Handle change event for project type
     $('#projtype_button1').change(function () {
-        $('#exampleModal').trigger('shown.bs.modal'); // Re-trigger modal logic if project type changes
+        let projectType = $(this).val();
+        console.log("Selected Project Type:", projectType);
+    
+        let projecttypenumber = (projectType === "Implementation") ? 1 : 
+                                (projectType === "Maintenance Agreement") ? 2 : 0;
+    
+        if (projecttypenumber > 0) {
+            console.log("Fetching projects for type:", projecttypenumber);
+            
+            $.ajax({
+                url: '/tab-activity/create-activity/getProjectName',
+                type: 'GET',
+                data: { projecttypenumber: projecttypenumber },
+                success: function (response) {
+                    console.log("AJAX Response:", response);
+    
+                    $('#myDropdown1').empty().append('<option value="">-- Select a Project --</option>');
+    
+                    if (Array.isArray(response) && response.length > 0) {
+                        let matchedId = null;
+                        const savedProjectName = $('#selectedProjectId').val().trim().toLowerCase();
+    
+                        $.each(response, function (index, value) {
+                            let projName = value.proj_name.trim().toLowerCase();
+                            $('#myDropdown1').append('<option value="' + value.id + '">' + value.proj_name + '</option>');
+    
+                            if (projName === savedProjectName) {
+                                matchedId = value.id;
+                            }
+                        });
+    
+                        if (matchedId) {
+                            $('#myDropdown1').val(matchedId).trigger('change');
+                            console.log("Matched Project Selected:", matchedId);
+                        } else {
+                            console.warn("No exact match for saved project.");
+                        }
+                    } else {
+                        console.error("No valid projects returned.");
+                        $('#myDropdown1').html('<option>No projects available</option>');
+                    }
+    
+                    $('#myDropdown1').prop('disabled', response.length === 0);
+                },
+                error: function (xhr, status, error) {
+                    console.error("AJAX Error:", error);
+                    console.error("Response Text:", xhr.responseText);
+                    $('#myDropdown1').html('<option>Error loading projects</option>').prop('disabled', true);
+                }
+            });
+        } else {
+            console.log("No valid project type selected.");
+            $('#myDropdown1').empty().append('<option value="">-- Select a Project --</option>').prop('disabled', true);
+        }
     });
 
     // Handle change event for the project dropdown
