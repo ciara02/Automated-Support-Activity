@@ -452,70 +452,97 @@ class ISupportController extends Controller
 
     public function getTotalMandaysUsed(Request $request)
     {
-        $engineers = $request->input('engineers');
-        $projectId = $request->input('projectId');
-
-        $engineerNames = is_array($engineers) ? $engineers : [$engineers];
-        $projectIds = is_array($projectId) ? $projectId : [$projectId];
-
+        $engineers = $request->input('engineers'); // Engineers sent from the frontend
+        $projectId = $request->input('projectId'); // Project IDs sent from the frontend
+        
+        // Initialize total mandays and engineer mandays
         $totalMandaysAll = 0;
         $engineerMandays = [];
-
-        $getTotalManday = tbl_activityReport::with('projectname', 'MandayEngr', 'MandaytimeFrom', 'MandaytimeTo')
-            ->select(
-                'ar_id',
-                'ar_project',
-                'ar_timeExited',
-                'ar_timeReported'
-            )
-
-            ->when(!empty($engineerNames), function ($query) use ($engineerNames) {
-                $query->whereHas('MandayEngr', function ($subquery) use ($engineerNames) {
-                    $subquery->whereIn('engr_name', $engineerNames);
-                });
-            })
-
-            ->when(!empty($projectIds), function ($query) use ($projectIds) {
-                $query->whereIn('ar_project', $projectIds);
-            })
+        
+        // Ensure engineers and projectIds are arrays
+        $engineerNames = is_array($engineers) ? $engineers : [$engineers];
+        $projectIds = is_array($projectId) ? $projectId : [$projectId];
+        
+        // Log for debugging
+        Log::info('Received Engineers:', $engineerNames);
+        Log::info('Received Project IDs:', $projectIds);
+        
+        // Fetch activity reports for the given project IDs
+        $getTotalManday = tbl_activityReport::with('MandayEngr', 'MandaytimeFrom', 'MandaytimeTo')
+            ->select('ar_id', 'ar_project', 'ar_timeExited', 'ar_timeReported')
+            ->whereIn('ar_project', $projectIds) // Filter by project IDs
             ->get();
-
-
+        
+        // Track unique `ar_id` to avoid re-calculating for the same project
+        $processedArIds = [];
+        
         foreach ($getTotalManday as $manday) {
+            // Skip if this ar_id has already been processed
+            if (in_array($manday->ar_id, $processedArIds)) {
+                continue;
+            }
+            
             if (isset($manday->MandaytimeFrom) && isset($manday->MandaytimeTo)) {
-                $MandaytimeFrom = $manday->MandaytimeFrom->key_timestamp;
-                $MandaytimeTo = $manday->MandaytimeTo->key_timestamp;
-
-                $MandaytimeFrom = strval($MandaytimeFrom);
-                $MandaytimeTo = strval($MandaytimeTo);
-
+                // Calculate the duration in hours and convert to days
+                $MandaytimeFrom = strval($manday->MandaytimeFrom->key_timestamp);
+                $MandaytimeTo = strval($manday->MandaytimeTo->key_timestamp);
                 $durationInHours = (strtotime($MandaytimeTo) - strtotime($MandaytimeFrom)) / (60 * 60);
-
-                $manday->durationInDays = $durationInHours / 8;
-
-
-                $engineerName = $manday->MandayEngr->engr_name;
-                if (!isset($engineerMandays[$engineerName])) {
-                    $engineerMandays[$engineerName] = 0;
+                $durationInDays = $durationInHours / 8;
+                
+                // Round duration in days to 2 decimal places before adding it to the total
+                $roundedDurationInDays = round($durationInDays, 2);
+                
+                // Add the project total mandays
+                $totalMandaysAll += $roundedDurationInDays * count($engineerNames); // Multiply by the number of engineers involved
+                
+                // Log the calculated duration for the project
+                Log::info("Duration in Days for ar_id {$manday->ar_id}: {$roundedDurationInDays}");
+                
+                // Loop through all engineers involved with the project
+                if (!empty($manday->MandayEngr) && is_iterable($manday->MandayEngr)) {
+                    foreach ($manday->MandayEngr as $engineer) {
+                        if (isset($engineer->engr_name)) { // Ensure engineer name exists
+                            $engineerName = trim($engineer->engr_name);
+        
+                            // Only process engineers that were requested
+                            if (in_array($engineerName, $engineerNames)) {
+                                if (!isset($engineerMandays[$engineerName])) {
+                                    $engineerMandays[$engineerName] = 0;
+                                }
+        
+                                // Log each engineer's mandays
+                                Log::info("Adding {$roundedDurationInDays} days to {$engineerName}");
+        
+                                // Add mandays for this engineer (same for all engineers with this `ar_id`)
+                                $engineerMandays[$engineerName] += $roundedDurationInDays;
+                            }
+                        }
+                    }
+                } else {
+                    Log::warning("No engineers found for ar_id: " . $manday->ar_id);
                 }
-                $engineerMandays[$engineerName] += $manday->durationInDays;
-
-                $totalMandaysAll += $manday->durationInDays;
+        
+                // Mark this `ar_id` as processed
+                $processedArIds[] = $manday->ar_id;
             }
         }
-
-
-        $getTotalManday->totalMandaysAll = $totalMandaysAll;
-
-        $getTotalManday->engineerMandays = $engineerMandays;
-
-
+        
+        // Log the final result for debugging
+        Log::info('Final Total Mandays All (after calculation): ', ['totalMandaysAll' => $totalMandaysAll]);
+        
+        // Round engineer mandays to 2 decimal places before returning
+        foreach ($engineerMandays as $engineer => $mandays) {
+            $engineerMandays[$engineer] = round($mandays, 2); // Round each engineer's mandays
+        }
+        
+        // Return the total mandays and individual engineer mandays
         return response()->json([
-            'totalMandaysAll' => $totalMandaysAll,
-            'engineerMandays' => $engineerMandays,
+            'totalMandaysAll' => round($totalMandaysAll, 2), // Return rounded total mandays
+            'engineerMandays' => $engineerMandays,           // Individual engineer mandays
         ]);
     }
-
+    
+    
     public function getMandayRefNo(Request $request)
     {
         $projectId = $request->input('projectId');
