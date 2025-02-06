@@ -264,7 +264,7 @@ class ISupportController extends Controller
                 'projectName' => 'required',
                 'serviceCategory' => 'required',
                 'createdBy_Input' => 'nullable',
-                'projectManager' => 'required',
+                'projectManager' => 'nullable',
                 'businessUnit' => 'nullable',
                 'iSupport_product_input' => 'nullable',
                 'projectType' => 'nullable',
@@ -315,7 +315,7 @@ class ISupportController extends Controller
             $tbl_project->proj_name =  $validatedData['projectName'];
             $tbl_project->service_category =  $validatedData['serviceCategory'];
             $tbl_project->created_by = $validatedData['createdBy_Input'];
-            $tbl_project->PM = $validatedData['projectManager'];
+            $tbl_project->PM = $validatedData['projectManager']?? null;
             $tbl_project->business_unit = $validatedData['businessUnit'] ?? null;
             $tbl_project->product_line = $validatedData['iSupport_product_input'] ?? null;
             $tbl_project->proj_type_id = $validatedData['projectType'] ?? null;
