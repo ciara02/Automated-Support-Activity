@@ -155,8 +155,6 @@ $(document).ready(function () {
                         $('#myDropdown1').html('<option>No projects available</option>');
                     }
 
-                    // Enable dropdown
-                    $('#myDropdown1').prop('disabled', false);
                 },
                 error: function (xhr, status, error) {
                     console.error("AJAX Error:", error);
@@ -1068,6 +1066,7 @@ $(document).ready(function () {
             var status = $('#statusDropdown1').val();
             var projtype = $('#projtype_button1').val();
             var projname = $('#myDropdown1  option:selected').text().trim();
+            var projnameID = $('#selectedProjectId').val();
             var reference_num = $('#reference_no .reference_no').text();
 
             ///////////////////// 2nd phase Activity Details //////////////////////////
@@ -1237,6 +1236,7 @@ $(document).ready(function () {
                     report: report,
                     status: status,
                     projname: projname,
+                    projnameID: projnameID,
                     projtype: projtype,
                     reference_num: reference_num,
 

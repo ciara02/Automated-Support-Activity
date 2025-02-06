@@ -29,16 +29,21 @@ $(document).ready(function () {
     $('#exampleModal').on('shown.bs.modal', function () {
         const reportValue = document.querySelector('#reportDropdown1').value.replace(/\//g, '_');
 
+
         if ((reportValue === 'iSupport Services' || reportValue === '2')) {
 
             $('#projecttype').show();
             $('#projectname').show();
             // $('#completion_acceptance').show();
 
-
+            
+            $('#reportDropdown1').prop('disabled', true);
+            $('#statusDropdown1').prop('disabled', true);
             $('#projtype_button1').prop('disabled', true);
             $('#myDropdown1').prop('disabled', true);
         }
+
+       
 
     });
 });
@@ -59,7 +64,7 @@ $(document).ready(function () {
         } else {
             $('#completion_acceptance').hide();
         }
-    });
+});
 });
 
 
@@ -81,55 +86,152 @@ document.getElementById('reportDropdown1').addEventListener('change', function (
         $('#myDropdown1').empty();
     }
 });
-
 $(document).ready(function () {
+    // Initialize Select2 inside the modal
     $('#exampleModal').on('shown.bs.modal', function () {
         $('#myDropdown1').select2({
             width: '100%',
             dropdownParent: $('#exampleModal .modal-content'),
         });
-    });
 
-    $('#projtype_button1').change(function () {
-        var projectType = $(this).val();
-        console.log("Project Type: ", projectType);
+        // Fetch project names when modal opens
+        var projectType = $('#projtype_button1').val(); // Get project type
+        console.log("Selected Project Type on Modal Open: ", projectType);
+
         var projecttypenumber = 0;
-
         if (projectType === "Implementation") {
             projecttypenumber = 1;
         } else if (projectType === "Maintenance Agreement") {
             projecttypenumber = 2;
         }
 
-        if (projecttypenumber !== '') {
+        console.log("Project Type Number on Modal Open: ", projecttypenumber);
+
+        if (projecttypenumber > 0) {
+
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
 
+            console.log("Making AJAX Request to fetch project names...");
+
+            // Make AJAX request
             $.ajax({
                 url: '/tab-activity/create-activity/getProjectName',
                 type: 'GET',
-                data: {
-                    projecttypenumber: projecttypenumber
-                },
+                data: { projecttypenumber: projecttypenumber },
                 success: function (response) {
-                    // Clear existing options
-                    $('#myDropdown1').empty();
-                    // Append new options
-                    $.each(response, function (index, value) {
-                        $('#myDropdown1').append('<option value="' + value.id + '">' + value.proj_name + '</option>');
-                    });
-                    // Enable the dropdown
-                    $('#myDropdown1').prop('disabled', false);
+                    console.log("AJAX Response:", response);
+
+                    // Clear and populate dropdown
+                    $('#myDropdown1').empty().append('<option value="">-- Select a Project --</option>');
+
+                    if (Array.isArray(response) && response.length > 0) {
+                        let matchedId = null; // To store the ID that matches the saved project name
+                        const savedProjectName = $('#selectedProjectId').val(); // Get saved project name
+                        console.log("Saved Project Name: ", savedProjectName);
+
+                        $.each(response, function (index, value) {
+                            // Append options to dropdown
+                            $('#myDropdown1').append('<option value="' + value.id + '">' + value.proj_name + '</option>');
+
+                            // Check if the current project's name matches the saved name
+                            if (value.proj_name === savedProjectName) {
+                                matchedId = value.id; // Store the matching ID
+                            }
+                        });
+
+                        // Set the matching ID as selected if found
+                        if (matchedId) {
+                            $('#myDropdown1').val(matchedId).trigger('change');
+                            console.log("Matched ID set as selected: ", matchedId);
+                        } else {
+                            console.warn("No match found for the saved project name.");
+                        }
+                    } else {
+                        console.error("No valid projects returned or empty array.");
+                        $('#myDropdown1').html('<option>No projects available</option>');
+                    }
                 },
-                error: function (xhr) {
-                    console.log(xhr.responseText);
+                error: function (xhr, status, error) {
+                    console.error("AJAX Error:", error);
+                    console.error("Response Text:", xhr.responseText);
+                    $('#myDropdown1').html('<option>Error loading projects</option>');
+                    $('#myDropdown1').prop('disabled', true);
                 }
             });
-
+        } else {
+            console.log("No valid project type selected.");
+            $('#myDropdown1').empty().append('<option value="">-- Select a Project --</option>');
+            $('#myDropdown1').prop('disabled', true);
         }
+    });
+
+    // Handle change event for project type
+    $('#projtype_button1').change(function () {
+        let projectType = $(this).val();
+        console.log("Selected Project Type:", projectType);
+    
+        let projecttypenumber = (projectType === "Implementation") ? 1 : 
+                                (projectType === "Maintenance Agreement") ? 2 : 0;
+    
+        if (projecttypenumber > 0) {
+            console.log("Fetching projects for type:", projecttypenumber);
+            
+            $.ajax({
+                url: '/tab-activity/create-activity/getProjectName',
+                type: 'GET',
+                data: { projecttypenumber: projecttypenumber },
+                success: function (response) {
+                    console.log("AJAX Response:", response);
+    
+                    $('#myDropdown1').empty().append('<option value="">-- Select a Project --</option>');
+    
+                    if (Array.isArray(response) && response.length > 0) {
+                        let matchedId = null;
+                        const savedProjectName = $('#selectedProjectId').val().trim().toLowerCase();
+    
+                        $.each(response, function (index, value) {
+                            let projName = value.proj_name.trim().toLowerCase();
+                            $('#myDropdown1').append('<option value="' + value.id + '">' + value.proj_name + '</option>');
+    
+                            if (projName === savedProjectName) {
+                                matchedId = value.id;
+                            }
+                        });
+    
+                        if (matchedId) {
+                            $('#myDropdown1').val(matchedId).trigger('change');
+                            console.log("Matched Project Selected:", matchedId);
+                        } else {
+                            console.warn("No exact match for saved project.");
+                        }
+                    } else {
+                        console.error("No valid projects returned.");
+                        $('#myDropdown1').html('<option>No projects available</option>');
+                    }
+    
+                    $('#myDropdown1').prop('disabled', response.length === 0);
+                },
+                error: function (xhr, status, error) {
+                    console.error("AJAX Error:", error);
+                    console.error("Response Text:", xhr.responseText);
+                    $('#myDropdown1').html('<option>Error loading projects</option>').prop('disabled', true);
+                }
+            });
+        } else {
+            console.log("No valid project type selected.");
+            $('#myDropdown1').empty().append('<option value="">-- Select a Project --</option>').prop('disabled', true);
+        }
+    });
+
+    // Handle change event for the project dropdown
+    $('#myDropdown1').change(function () {
+        const selectedProjectId = $(this).val(); // Get the selected project ID
+        $('#selectedProjectId').val(selectedProjectId); // Update hidden input value
+        console.log('Selected Project ID:', selectedProjectId); // Debugging
     });
 });
 
@@ -243,8 +345,17 @@ $(document).ready(function () {
         // Listen for changes on the time_reported1 dropdown
         $('#time_reported1').on('change', function () {
             const selectedTime = $('#time_reported1').val();
+            updateTimeExitedDropdown(selectedTime);
+        });
 
-            $('#time_exited1').select2('destroy').empty().select2({
+        // Listen for changes on the time_exited1 dropdown
+        $('#time_exited1').on('change', function () {
+            const selectedTime = $('#time_exited1').val();
+            updateTimeReportedDropdown(selectedTime);
+        });
+
+        function updateTimeExitedDropdown(selectedTime) {
+            $('#time_exited1').select2({
                 width: '100%',
                 dropdownParent: $('#exampleModal .modal-content'),
                 ajax: {
@@ -277,7 +388,43 @@ $(document).ready(function () {
                     }
                 }
             });
-        });
+        }
+
+        function updateTimeReportedDropdown(selectedTime) {
+            $('#time_reported1').select2({
+                width: '100%',
+                dropdownParent: $('#exampleModal .modal-content'),
+                ajax: {
+                    url: '/tab-activity/create-activity/getTime_update',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            term: params.term, // Pass the search term to the server
+                        };
+                    },
+                    processResults: function (response) {
+                        if (Array.isArray(response.data)) {
+                            // Filter and sort times
+                            const filteredData = response.data.filter(time => isAfterOrEqualTo('6:00 AM', time) || isBeforeOrEqualTo('5:30 AM', time));
+                            filteredData.sort((a, b) => sortTimes(a, b)); // Custom sorting
+
+                            // Filter out times after or equal to the selected time
+                            const filteredDataForReported = filteredData.filter(time => !isAfterOrEqualToSelectedTime(time, selectedTime));
+
+                            // Map the filtered array data to Select2 format
+                            return {
+                                results: filteredDataForReported.map(function (getTime) {
+                                    return {
+                                        id: getTime,
+                                        text: getTime
+                                    };
+                                })
+                            };
+                        }
+                    }
+                }
+            });
+        }
 
         function isAfterOrEqualTo(startTime, time) {
             return convertToMinutes(time) >= convertToMinutes(startTime);
@@ -289,6 +436,10 @@ $(document).ready(function () {
 
         function isBeforeOrEqualToSelectedTime(time, selectedTime) {
             return convertToMinutes(time) <= convertToMinutes(selectedTime);
+        }
+
+        function isAfterOrEqualToSelectedTime(time, selectedTime) {
+            return convertToMinutes(time) >= convertToMinutes(selectedTime);
         }
 
         function sortTimes(a, b) {
@@ -322,6 +473,7 @@ $(document).ready(function () {
         }
     });
 });
+
 
 
 ////////////////////////// Select2 Time Expected //////////////////////////////////
@@ -360,12 +512,25 @@ $(document).ready(function () {
     });
 });
 
-
+$('#exampleModal').on('show.bs.modal', function () {
+    $(this).find('input, select, textarea').each(function () {
+        var $element = $(this);
+        $element.data('original-value', $element.val());
+        if ($element.is(':checkbox, :radio')) {
+            $element.data('original-checked', $element.prop('checked'));
+        }
+    });
+});
 ///////////////////////////// Disable Formfields in Display ///////////////////////////
 $(document).ready(function () {
     // Function to toggle the disabled attribute of input fields
     function toggleInputs(disabled) {
-        $('.modal-body input:not(#act_details_requester), .modal-body textarea, .modal-body select , #ActionPlan_Recommendation button, #participantAndPositionContainer button').prop('disabled', disabled);
+        // Toggle inputs except #act_details_requester and keep #product_code always disabled
+        $('.modal-body input:not(#act_details_requester):not(#product_code), .modal-body textarea, .modal-body select, #ActionPlan_Recommendation button, #participantAndPositionContainer button')
+            .prop('disabled', disabled);
+    
+        // Ensure #product_code stays disabled
+        $('#product_code').prop('disabled', true);
     }
 
     // Function to toggle visibility of buttons
@@ -485,8 +650,39 @@ $(document).ready(function () {
 
     // Cancel button click event
     $('#cancelButton').click(function () {
-
-        $('#exampleModal').modal('hide');
+        Swal.fire({
+            title: "Are you sure you want to cancel?",
+            text: "Unsaved data will be removed.",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No'
+        }).then((result) => {
+            if (result.isConfirmed) { // Check if the confirm button was clicked
+                $('#exampleModal').find('input, select, textarea').each(function () {
+                    var $element = $(this);
+                    if ($element.is(':checkbox, :radio')) {
+                        $element.prop('checked', $element.data('original-checked'));
+                    } else {
+                        $element.val($element.data('original-value'));
+                    }
+                });
+    
+                toggleInputs(true); // Disable inputs
+                toggleButtons(false); // Show forward and clone buttons
+    
+                // Enable the report name and report status dropdown
+                $('#reportDropdown1').prop('disabled', true);
+                $('#statusDropdown1').prop('disabled', true);
+    
+                $('#projtype_button1').prop('disabled', true);
+                $('#myDropdown1').prop('disabled', true);
+    
+                // Revert back to the original reference number
+                $('#reference_no .reference_no').text(originalReferenceNumber);
+                $('#Ref_No').val(originalReferenceNumber);
+            }
+        });
     });
 });
 
@@ -505,6 +701,7 @@ $(document).ready(function () {
             var status = $('#statusDropdown1').val();
             var projtype = $('#projtype_button1').val();
             var projname = $('#myDropdown1  option:selected').text().trim();
+            var projnameID = $('#selectedProjectId').val();
             var reference_num = $('#reference_no .reference_no').text();
 
             ///////////////////// 2nd phase Activity Details //////////////////////////
@@ -598,8 +795,9 @@ $(document).ready(function () {
             var straCert_TopicName = $('#stra_topicName').val();
             var straCert_DateStart = $('#stra_dateStart').val();
             var straCert_DateEnd = $('#stra_dateEnd').val();
-            console.log('Original Date Start:', straCert_DateStart);
-            console.log('Original Date End:', straCert_DateEnd);
+            console.log("Topic Name:", straCert_TopicName);
+            console.log("Date Start:", straCert_DateStart);
+            console.log("Date End:", straCert_DateEnd);
 
             // POC
             var productModel = $('#modal_prodModel').val();
@@ -666,6 +864,7 @@ $(document).ready(function () {
                     report: report,
                     status: status,
                     projname: projname,
+                    projnameID: projnameID,
                     projtype: projtype,
                     reference_num: reference_num,
 
@@ -848,7 +1047,11 @@ $(document).ready(function () {
     });
 });
 
-
+$('#exampleModal').on('shown.bs.modal', function () {
+    // Reset the file inputs
+    $('#upload_file').val('');
+    $('#modal_digiknowFlyersattachment').val('');
+});
 
 $(document).ready(function () {
 
@@ -862,6 +1065,7 @@ $(document).ready(function () {
             var status = $('#statusDropdown1').val();
             var projtype = $('#projtype_button1').val();
             var projname = $('#myDropdown1  option:selected').text().trim();
+            var projnameID = $('#selectedProjectId').val();
             var reference_num = $('#reference_no .reference_no').text();
 
             ///////////////////// 2nd phase Activity Details //////////////////////////
@@ -961,8 +1165,9 @@ $(document).ready(function () {
             var straCert_TopicName = $('#stra_topicName').val();
             var straCert_DateStart = $('#stra_dateStart').val();
             var straCert_DateEnd = $('#stra_dateEnd').val();
-            console.log('Original Date Start:', straCert_DateStart);
-            console.log('Original Date End:', straCert_DateEnd);
+            console.log("Topic Name:", straCert_TopicName);
+            console.log("Date Start:", straCert_DateStart);
+            console.log("Date End:", straCert_DateEnd);
 
             // POC
             var productModel = $('#modal_prodModel').val();
@@ -1030,6 +1235,7 @@ $(document).ready(function () {
                     report: report,
                     status: status,
                     projname: projname,
+                    projnameID: projnameID,
                     projtype: projtype,
                     reference_num: reference_num,
 
@@ -1309,8 +1515,8 @@ function validateFormData() {
             // { element: $('#time_reported1'), name: 'Time Reported From Client' },
             // { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' }
+            { element: $('#venue'), name: 'Venue' }
+            // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
     }
 
@@ -1336,8 +1542,8 @@ function validateFormData() {
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
             { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' }
+            { element: $('#venue'), name: 'Venue' }
+            // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
         if (activityType === "POC (Proof of Concept)") {
             requiredFields.push(
@@ -1376,8 +1582,8 @@ function validateFormData() {
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
             { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' },
+            { element: $('#venue'), name: 'Venue' }
+            // { element: $('#sendcopyto'), name: 'Send Copy To' },
             ////////////////// Customer, Activity Done, Agreements //////////////////////
             // { element: $('#customerReqfield'), name: 'Customer Request' },
             // { element: $('#activity_donefield'), name: 'Activity Done' },
@@ -1406,8 +1612,8 @@ function validateFormData() {
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
             { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' },
+            { element: $('#venue'), name: 'Venue' }
+            // { element: $('#sendcopyto'), name: 'Send Copy To' },
             ////////////////// Customer, Activity Done, Agreements //////////////////////
             // { element: $('#customerReqfield'), name: 'Customer Request' },
             // { element: $('#activity_donefield'), name: 'Activity Done' },
@@ -1437,8 +1643,8 @@ function validateFormData() {
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
             { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' }
+            { element: $('#venue'), name: 'Venue' }
+            // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
         if (activityType === "POC (Proof of Concept)") {
             requiredFields.push(
@@ -1463,8 +1669,8 @@ function validateFormData() {
             { element: $('#time_reported1'), name: 'Time Reported From Client' },
             { element: $('#time_exited1'), name: 'Time Exited From Client' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' },
+            { element: $('#venue'), name: 'Venue' }
+            // { element: $('#sendcopyto'), name: 'Send Copy To' },
             ////////////////// Customer, Activity Done, Agreements //////////////////////
             // { element: $('#customerReqfield'), name: 'Customer Request' },
             // { element: $('#activity_donefield'), name: 'Activity Done' },
@@ -1489,9 +1695,9 @@ function validateFormData() {
             { element: $('#Activity_Type'), name: 'Activity Type' },
             { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
-            { element: $('#engineers_modal_two'), name: 'Engineers' },
+            { element: $('#engineers_modal_two'), name: 'Engineers' }
             // { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' }
+            // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
         if (activityType === "Technical Certification " || activityType === "Sales Certification") {
             requiredFields.push(
@@ -1526,8 +1732,8 @@ function validateFormData() {
             { element: $('#program'), name: 'Program' },
             { element: $('#product_line'), name: 'Product Line' },
             { element: $('#engineers_modal_two'), name: 'Engineers' },
-            { element: $('#venue'), name: 'Venue' },
-            { element: $('#sendcopyto'), name: 'Send Copy To' }
+            { element: $('#venue'), name: 'Venue' }
+            // { element: $('#sendcopyto'), name: 'Send Copy To' }
         );
         if (activityType === "DIGIKnow") {
             requiredFields.push(
@@ -1612,41 +1818,27 @@ function validateFormData() {
     
         if (value !== "") {
             if ((field.name === 'Reseller\'s Contact Number' || field.name === 'End User\'s Contact Number')) {
-                if (!/^\+?\d+$/.test(value)) {
-                    Swal.fire({ text: field.name + " should contain only numbers or start with a '+' sign.", icon: "warning" });
-    
+                if (value.trim() === '') {
+                    Swal.fire({ 
+                        text: field.name + " cannot be empty.", 
+                        icon: "warning" 
+                    });
+                
                     field.element.addClass('error');
-                    field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' should contain only numbers or start with a '+' sign.</div>');
+                    field.element.closest('.col-md-4, .col-md-12, .form-group')
+                        .append('<div class="error-message" style="color: red; display: block;">' + field.name + ' cannot be empty.</div>');
+                    
                     // Set the form validity flag to false
                     isFormValid = false;
-    
+                
                     // Skip the remaining checks for this field
                     continue;
                 }
     
-                if (!/^\+?\d{0,12}$/.test(value)) { // Check if it has more than 12 digits after optional "+"
-                    Swal.fire({ text: field.name + " contains too many numbers.", icon: "warning" });
-                    field.element.addClass('error');
-                    field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' contains too many numbers.</div>');
-                    // Set the form validity flag to false
-                    isFormValid = false;
-    
-                    // Skip the remaining checks for this field
-                    continue;
-                }
+                // No validation restricting the number of digits
             }
-    
-            // Check if the field should only contain valid email addresses
-            if ((field.name === 'Reseller\'s Email Address' || field.name === 'End User\'s Email Address' || field.name === 'Send Copy To') && !/@/.test(value)) {
-                Swal.fire({ text: field.name + " should contain a valid email address.", icon: "warning" });
-                field.element.addClass('error');
-                field.element.closest('.col-md-4, .col-md-12, .form-group').append('<div class="error-message" style="color: red; display: block;">' + field.name + ' should contain a valid email address.</div>');
-                // Set the form validity flag to false
-                isFormValid = false;
-    
-                // Skip the remaining checks for this field
-                continue;
-            }
+            
+            // Remove validation for valid email address to allow "N/A" input
         }
     }
 
@@ -1732,7 +1924,6 @@ $(document).ready(function () {
 
     $("#completion_acceptance").off("click").on("click", function () {
 
-        $('#loadingOverlay').show();
         // var report = $('#reference_no').val();
         var reportnumber = $('#reference_no .reference_no').text();
 
@@ -1760,7 +1951,7 @@ $(document).ready(function () {
                 $('#reseller_input').val(response.ar_resellers).prop('disabled', true);
                 $('#end_user_input').val(response.ar_endUser).prop('disabled', true);
 
-                $('#loadingOverlay').hide();
+
                 // Show the modal
                 $('#CompletionAcceptanceModal').modal('show');
             },
@@ -1839,7 +2030,7 @@ $(document).ready(function () {
                 case '3':
                     return "<div class='alert-success'>APPROVED</div>";
                 default:
-                    return "<div class='alert-danger'>DISAPPROVED</div>";
+                    return "<div class='alert-warning'>DRAFT</div>";
             }
         }
 
@@ -1942,10 +2133,6 @@ $(document).ready(function () {
                 return re.test(email);
             }
     
-            function isValidDomain(email) {
-                return email.endsWith("@msi-ecs.com.ph");
-            }
-    
             function getValidEmails(input) {
                 return input.split(',')
                     .map(email => email.trim())
@@ -2012,7 +2199,7 @@ $(document).ready(function () {
                 if (!email) {
                     showError($(this).find('input[id^="act_email_add"]').attr('id'), "*Please provide an email address.");
                     hasEmptyFields = true;
-                } else if (!validateEmail(email) || !isValidDomain(email)) {
+                } else if (!validateEmail(email)) {
                     invalidDomain = true;
                     invalidEmails.push(email);
                 }

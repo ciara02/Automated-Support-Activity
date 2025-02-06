@@ -389,12 +389,12 @@ class ActivityController extends Controller
 
         $getProject = tbl_activityReport::leftJoin('tbl_project_list', 'tbl_activityReport.ar_project', '=', 'tbl_project_list.id')
             ->leftJoin('tbl_project_type_list', 'tbl_project_list.proj_type_id', '=', 'tbl_project_type_list.id')
-            ->select('proj_name', 'name')
+            ->select('tbl_project_list.id','proj_name', 'name')
 
             ->where('tbl_activityReport.ar_refNo', '=', $refNo)
             ->first();
 
-        return response()->json(['projectName' => $getProject->proj_name ?? '', 'projectTypeName' => $getProject->name ?? '']);
+        return response()->json([ 'projectId' => $getProject->id ?? '','projectName' => $getProject->proj_name ?? '', 'projectTypeName' => $getProject->name ?? '']);
     }
 
     //////////// Get Product Engineer Only /////////////////////////
