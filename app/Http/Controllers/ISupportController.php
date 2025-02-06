@@ -492,7 +492,7 @@ class ISupportController extends Controller
                 // Round duration in days to 2 decimal places before adding it to the total
                 $roundedDurationInDays = round($durationInDays, 2);
                 
-                // Add the project total mandays
+                // Add the project total mandays (multiplied by the number of engineers involved)
                 $totalMandaysAll += $roundedDurationInDays * count($engineerNames); // Multiply by the number of engineers involved
                 
                 // Log the calculated duration for the project
@@ -503,16 +503,16 @@ class ISupportController extends Controller
                     foreach ($manday->MandayEngr as $engineer) {
                         if (isset($engineer->engr_name)) { // Ensure engineer name exists
                             $engineerName = trim($engineer->engr_name);
-        
+            
                             // Only process engineers that were requested
                             if (in_array($engineerName, $engineerNames)) {
                                 if (!isset($engineerMandays[$engineerName])) {
                                     $engineerMandays[$engineerName] = 0;
                                 }
-        
+            
                                 // Log each engineer's mandays
                                 Log::info("Adding {$roundedDurationInDays} days to {$engineerName}");
-        
+            
                                 // Add mandays for this engineer (same for all engineers with this `ar_id`)
                                 $engineerMandays[$engineerName] += $roundedDurationInDays;
                             }
@@ -521,12 +521,28 @@ class ISupportController extends Controller
                 } else {
                     Log::warning("No engineers found for ar_id: " . $manday->ar_id);
                 }
-        
+            
                 // Mark this `ar_id` as processed
                 $processedArIds[] = $manday->ar_id;
             }
         }
         
+        // Handle engineers without saved time (assign 0 mandays to those without time)
+        foreach ($engineerNames as $engineerName) {
+            // If an engineer doesn't have any time, set their mandays to 0
+            if (!isset($engineerMandays[$engineerName])) {
+                $engineerMandays[$engineerName] = 0;
+            }
+        }
+    
+        // Exclude engineers with 0 mandays from the total mandays calculation
+        $validEngineerMandays = array_filter($engineerMandays, function ($mandays) {
+            return $mandays > 0;
+        });
+        
+        // Recalculate total mandays only for engineers with saved time
+        $totalMandaysAll = array_sum($validEngineerMandays);
+    
         // Log the final result for debugging
         Log::info('Final Total Mandays All (after calculation): ', ['totalMandaysAll' => $totalMandaysAll]);
         
@@ -542,7 +558,7 @@ class ISupportController extends Controller
         ]);
     }
     
-    
+       
     public function getMandayRefNo(Request $request)
     {
         $projectId = $request->input('projectId');
