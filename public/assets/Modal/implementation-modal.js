@@ -1114,6 +1114,7 @@ $(document).ready(function () {
                         const engrProdName = encodeHTML(sanitizeData(item.prod_engineers));
                         const projName = encodeHTML(sanitizeData(item.projectName));
                         const projType = encodeHTML(sanitizeData(item.projectType));
+                        const projectId = encodeHTML(sanitizeData(item.ar_project));
 
                         // Generate HTML
                         if (arRefNo !== "N/A") {
@@ -1157,6 +1158,7 @@ $(document).ready(function () {
                                             data-engr-prod-name="${engrProdName}"
                                             data-proj-name="${projName}"
                                             data-proj-type="${projType}"
+                                            data-project-id="${projectId}"
                                             >
                                             ${arRefNo}
                                         </a>
@@ -1290,7 +1292,8 @@ $(document).ready(function () {
                     
                     var projName = $(this).data('proj-name');
                     var projType = $(this).data('proj-type');
-
+                    var projectId = $(this).data('project-id');
+                    console.log('projectId: ',projectId);
                     console.log('projType: ',projType);
                     console.log('projName: ', projName);
                     
@@ -1304,20 +1307,30 @@ $(document).ready(function () {
                         $('#reportDropdown1').val(reportName);  // Assuming 'someReportName' is the value you want to set
                         $(document).trigger('reportNameSet');  // Trigger the event after setting the value
                         var reportValue = $('#reportDropdown1').val(); 
+                      
+                        console.log($('#myDropdown1').length);   
+                        
+                        $('#statusDropdown1').val(statusName);
+                        $(document).trigger('statusNameSet');  // Trigger the event after setting the value
                         if (reportValue === 'iSupport Services') {
                             // Show the required elements
                             $('#projecttype').show();
                             $('#projectname').show();
-                            $('#completion_acceptance').show();
+                            if (statusName === 'Completed' && 
+                                (reportValue !== 'Skills Development' && reportValue !== '7' && 
+                                reportValue !== 'Others' && reportValue !== '8')) {
+                    
+                                $('#completion_acceptance').show();
+                    
+                            } else {
+                                $('#completion_acceptance').hide();
+                            }
                             
                             // Reapply disabled states again here if necessary
                             $('#myDropdown1').prop('disabled', true);
                             $('#projtype_button1').prop('disabled', true);
                         }
-                        console.log($('#myDropdown1').length);   
                         
-                        $('#statusDropdown1').val(statusName);
-                        $(document).trigger('statusNameSet');  // Trigger the event after setting the value
                         $('#act_details_requester').val(arRequester);
                         $('#special_instr').val(instruction);
                         $('#Date_Needed').val(dateNeeded);
@@ -1332,8 +1345,9 @@ $(document).ready(function () {
                         $('#end_user_loc').val(endUserLoc);
                         $('#end_user_email').val(endUserEmail);
                         $('#act_date').val(actDate);
-                        $('#projtype_button1').val(projType);
-
+                        $('#selectedProjectId').val(projectId); 
+                        $('#projtype_button1').val(projType);   
+                        $('#myDropdown1').val(projName);       
 
                         ajaxRequests.push($.ajax({
                             url: '/tab-activity/index/getProjName',  // update this URL as per your route
@@ -1343,14 +1357,17 @@ $(document).ready(function () {
                                 console.log('Response from server: ', response);
                                 $('#project .proj_name').text(response.projectName);
                                 $('#project_type .proj_type').text(response.projectTypeName);
-                
+                            
                                 $('#projtype_button1').val(response.projectTypeName);
-                
+                            
                                 // Display Project Name in Dropdown Button
                                 var project_name_dropdown = $('#myDropdown1');
                                 project_name_dropdown.empty();
                                 project_name_dropdown.append(new Option(response.projectName, response.projectName, true, true));
                                 project_name_dropdown.trigger('change');
+                            
+                                // Use the projectId from the response
+                                $('#selectedProjectId').val(response.projectId);  // Make sure to set the actual project ID
                             },
                             error: function (xhr, status, error) {
                                 console.error('AJAX error:', status, error);
