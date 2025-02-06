@@ -133,7 +133,7 @@ class tbl_activityReport extends Model
 
     public function MandayEngr()
     {
-        return $this->belongsTo(tbl_engineers::class, 'ar_id', 'engr_ar_id');
+        return $this->hasMany(tbl_engineers::class, 'engr_ar_id', 'ar_id');
     }
 
     public function MandaytimeFrom()

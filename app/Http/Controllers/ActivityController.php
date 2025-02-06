@@ -1454,34 +1454,6 @@ class ActivityController extends Controller
             }
 
 
-        
-            if (is_array($engr_input) && is_array($engineerEmails) && count($engr_input) === count($engineerEmails)) {
-                foreach ($engr_input as $index => $engr_name) {
-                    $email = trim($engineerEmails[$index]); // Get the corresponding email
-            
-                    try {
-                        // Save the engineer and email
-                        $engineer_proj_mem = new tbl_projectMember();
-                        $engineer_proj_mem->eng_name = $engr_name;
-                        $engineer_proj_mem->eng_email = $email;
-                        $engineer_proj_mem->date_assigned = now();
-                        $engineer_proj_mem->project_id = $act_ProjectNameID;
-                        $engineer_proj_mem->save();
-                    } catch (\Exception $e) {
-                        Log::error('Error saving engineer:', [
-                            'name' => $engr_name,
-                            'email' => $email,
-                            'error' => $e->getMessage(),
-                        ]);
-                    }
-                }
-            } else {
-                Log::warning('Mismatch between engineer names and emails.', [
-                    'names' => $engr_input,
-                    'emails' => $engineerEmails,
-                ]);
-            }
-
             if (is_array($prod_engr_name) && count($prod_engr_name)) {
                 // Iterate over the array of engineers' names
                 for ($i = 0; $i < count($prod_engr_name); $i++) {

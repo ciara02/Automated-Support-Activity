@@ -940,7 +940,7 @@ $(document).ready(function () {
                     // Handle success response
                     console.log(response);
                     // Round the totalMandaysAll value to the nearest whole number
-                    var roundedMandays = Math.round(response.totalMandaysAll);
+                    var roundedMandays =parseFloat(response.totalMandaysAll).toFixed(2);
                     // Set the rounded value to the mondayUsed input field
                     $('#mondayUsed').val(roundedMandays);
                 },
