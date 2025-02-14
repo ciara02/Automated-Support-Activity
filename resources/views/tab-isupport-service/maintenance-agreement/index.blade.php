@@ -118,14 +118,16 @@
                                     <td class="end_user">{{ $project->endUser }}</td>
                                     <td class="manday">{{ $project->manday }}</td>
                                     <td class="financial_stat">{{ optional($project->financial_status)->payment_status }}</td>
-                                    <td class="doer_eng">
+                                    <td class="doer_eng truncate" 
+                                        data-project-id="{{ $project->id }}" 
+                                        data-engineers="{{ $project->doer_engineers && $project->doer_engineers->isNotEmpty() ? $project->doer_engineers->unique('eng_name')->pluck('eng_name')->implode(',') : '' }}">
+                                    
                                         @if ($project->doer_engineers && $project->doer_engineers->isNotEmpty())
-                                            {{-- Convert engineer names into a single string, separated by commas --}}
-                                            {{ $project->doer_engineers->pluck('eng_name')->implode(', ') }}
+                                            <div class="engineer-list"></div> {{-- Engineers will be displayed here --}}
                                         @else
-                                            No Doers/Engineers
+                                            <span class="no-engineers">No Doers/Engineers</span>
                                         @endif
-                                    </td>  
+                                    </td>
                                     <td class="signoff-status">{{ $project->signoff }}</td>
                                     <td class="special_ins truncate">
                                         {{-- Remove <br /> tags and replace them with a comma --}}

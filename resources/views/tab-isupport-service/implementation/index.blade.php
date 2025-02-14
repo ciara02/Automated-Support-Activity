@@ -142,12 +142,14 @@
                                             No Doers/Engineers
                                         @endif
                                     </td> --}}
-                                    <td class="doer_eng truncate">
+                                    <td class="doer_eng truncate" 
+                                        data-project-id="{{ $project->id }}" 
+                                        data-engineers="{{ $project->doer_engineers && $project->doer_engineers->isNotEmpty() ? $project->doer_engineers->unique('eng_name')->pluck('eng_name')->implode(',') : '' }}">
+                                    
                                         @if ($project->doer_engineers && $project->doer_engineers->isNotEmpty())
-                                            {{-- Remove duplicate engineers by name before converting into a single string --}}
-                                            {{ $project->doer_engineers->unique('eng_name')->pluck('eng_name')->implode(', ') }}
+                                            <div class="engineer-list"></div> {{-- Engineers will be displayed here --}}
                                         @else
-                                            No Doers/Engineers
+                                            <span class="no-engineers">No Doers/Engineers</span>
                                         @endif
                                     </td>
                                                               

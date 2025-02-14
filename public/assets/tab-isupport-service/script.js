@@ -1247,4 +1247,89 @@ $(document).ready(function () {
 });
 
 
+$(document).ready(function () {
+    var mandayCache = {}; // 🔥 Stores previously fetched data
+
+    function loadMandayDataSequentially(index = 0) {
+        var doerElements = $(".doer_eng");
+        if (index >= doerElements.length) return; // Stop when all elements are processed
+
+        var $this = $(doerElements[index]);
+        var projectId = $this.data("project-id");
+        var engineerList = $this.find(".engineer-list");
+        var noEngineersText = $this.find(".no-engineers");
+        var engineerNames = $this.data("engineers");
+
+        if (!engineerNames || !projectId) {
+            engineerList.hide();
+            noEngineersText.show();
+            return loadMandayDataSequentially(index + 1); // Move to next project
+        }
+
+        var engineerNamesArray = engineerNames.split(',').map(name => name.trim()).filter(name => name !== "");
+
+        if (engineerNamesArray.length === 0) {
+            engineerList.hide();
+            noEngineersText.show();
+            return loadMandayDataSequentially(index + 1); // Move to next project
+        }
+
+        // 🚀 Show cached data instantly (if available)
+        if (mandayCache[projectId]) {
+            renderMandayData(engineerList, mandayCache[projectId], engineerNamesArray);
+            return loadMandayDataSequentially(index + 1); // Move to next project
+        }
+
+        // 🚀 Show loading state
+        var initialDisplay = engineerNamesArray.map(name =>
+            name ? `<div class="eng-item">${name} - <span class="manday-count">..</span></div>` : `<div class="eng-item">${name}</div>`
+        ).join('');
+        engineerList.html(initialDisplay).show();
+        noEngineersText.hide();
+
+        // 🟢 AJAX Call (only if not cached)
+        $.ajax({
+            url: '/tab-isupport/totalMandayUsed',
+            type: "POST",
+            data: { engineers: engineerNamesArray, projectId: projectId },
+            headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+            success: function (response) {
+                if (response && response.engineerMandays) {
+                    mandayCache[projectId] = response.engineerMandays; // 🔥 Store in cache
+                    localStorage.setItem("mandayCache", JSON.stringify(mandayCache)); // Save to localStorage
+                    renderMandayData(engineerList, response.engineerMandays, engineerNamesArray);
+                }
+                loadMandayDataSequentially(index + 1); // Move to next project (next request)
+            },
+            error: function () {
+                loadMandayDataSequentially(index + 1); // Move to next project even if there’s an error
+            }
+        });
+    }
+
+    function renderMandayData(engineerList, data, engineerNamesArray) {
+        var updatedDisplay = engineerNamesArray.map(name => {
+            if (!name) return `<div class="eng-item">${name}</div>`;
+            var mandayCount = data[name] !== undefined ? data[name] : 0;
+            return `<div class="eng-item">${name} - <span class="manday-count">${mandayCount}</span></div>`;
+        }).join('');
+        engineerList.html(updatedDisplay);
+    }
+
+    // ✅ Run once on page load
+    loadMandayDataSequentially();
+
+    // ✅ Auto-refresh every 30 seconds (sequentially)
+    setInterval(() => loadMandayDataSequentially(), 30000);
+
+    // ✅ Re-run when DataTable updates (pagination, sorting, etc.)
+    $('#implementation-datatable').on('draw.dt', function () {
+        setTimeout(() => loadMandayDataSequentially(), 300);
+    });
+
+    // ✅ Make sure the modal opens instantly (optional)
+    $('#implementation-modal').on('show.bs.modal', function () {
+        setTimeout(() => loadMandayDataSequentially(), 500);
+    });
+});
 
