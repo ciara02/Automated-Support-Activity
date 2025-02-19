@@ -100,6 +100,27 @@ $(document).ready(function () {
                 extend: 'excel',
                 text: '<i class="bi bi-file-earmark-excel"></i> Excel',
                 className: 'buttons-excel btn btn-success',
+                action: function (e, dt, button, config) {
+                    let warningMessage = allDataLoaded
+                        ? "Are you sure you want to download the data?"
+                        : "The 'Doer & Engineer' column is still loading. Some data may be incomplete. Do you want to proceed?";
+        
+                    Swal.fire({
+                        icon: allDataLoaded ? 'question' : 'warning',
+                        title: 'Confirm Download',
+                        text: warningMessage,
+                        showCancelButton: true,
+                        confirmButtonText: 'Yes, Download',
+                        cancelButtonText: 'Cancel'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            // Proceed with default Excel export
+                            $.fn.dataTable.ext.buttons.excelHtml5.action.call(this, e, dt, button, config);
+                        }
+                    });
+        
+                    e.preventDefault(); // Stop immediate execution of download
+                },
                 filename: function () {
                     var currentDate = new Date();
                     var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
