@@ -75,9 +75,11 @@ $(document).ready(function () {
         responsive: true,
         deferRender: true,
         scrollX: true,
-        order: [], 
+        order: [],
+        scrollY: '60vh',
+        pageLength: -1,
         scrollCollapse: true,
-        pageLength: 16,
+        scroller: true,
         fixedColumns: true,
         columnDefs: [
             {
