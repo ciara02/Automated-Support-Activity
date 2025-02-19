@@ -70,6 +70,14 @@ $(document).ready(function () {
     
 
     // IMPLEMENTATION's DATATABLE
+    //manday spinner beside engineer
+    $(document).ready(function () {
+        $('.manday-count').html(`
+           <div class="spinner-border text-secondary" role="status" style="width: 1rem; height: 1rem;">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        `);
+    }); 
     var table = $('#implementation-datatable').DataTable({
         dom: 'Bfrtip',
         responsive: true,
