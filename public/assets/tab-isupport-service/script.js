@@ -103,11 +103,36 @@ $(document).ready(function () {
                 filename: function () {
                     var currentDate = new Date();
                     var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                    return 'Isupport Services Report  - ' + formattedDate;
+                    return 'Isupport Services Report - ' + formattedDate;
+                },
+                exportOptions: {
+                    modifier: {
+                        search: 'none',
+                        order: 'current',
+                    },
+                    rows: function (data, row, column, node) {
+                        return true; // Include all rows
+                    },
+                    columns: ':visible', // Export visible columns
+                    format: {
+                        body: function (data, row, column, node) {
+                            if (column === 20) {  // Adjust column index as needed
+                                var engineerData = $(node).find('.engineer-list .eng-item')
+                                    .map(function() {
+                                        var name = $(this).text().split('-')[0].trim();
+                                        var manday = $(this).find('.manday-count').text().trim();
+                                        return name ? name + ' - ' + manday : 'No Engineers';
+                                    })
+                                    .get()
+                                    .join('\r\n');
+                                return engineerData.length ? engineerData : 'No Doers/Engineers';
+                            }
+                            return data; // For other columns, just return the normal data
+                        }
+                    }
                 }
             }
-            
-        ],
+        ],        
         initComplete: function() {
             // Move buttons to the container
             $('#printButtonContainer').html($('.dt-buttons'));
