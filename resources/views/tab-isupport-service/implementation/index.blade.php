@@ -142,16 +142,21 @@
                                             No Doers/Engineers
                                         @endif
                                     </td> --}}
-                                    <td class="doer_eng truncate" 
-                                        data-project-id="{{ $project->id }}" 
+                                    <td class="doer_eng truncate" data-project-id="{{ $project->id }}" 
                                         data-engineers="{{ $project->doer_engineers && $project->doer_engineers->isNotEmpty() ? $project->doer_engineers->unique('eng_name')->pluck('eng_name')->implode(',') : '' }}">
-                                    
                                         @if ($project->doer_engineers && $project->doer_engineers->isNotEmpty())
-                                            <div class="engineer-list"></div> {{-- Engineers will be displayed here --}}
+                                            <div class="engineer-list">
+                                                @foreach ($project->doer_engineers->unique('eng_name') as $engineer)                                                  
+                                                    <div class="eng-item">
+                                                        <strong>{{ $engineer->eng_name }}</strong> - 
+                                                        <span class="manday-count badge ">Loading..</span>
+                                                    </div>
+                                                @endforeach
+                                            </div> 
                                         @else
                                             <span class="no-engineers">No Doers/Engineers</span>
                                         @endif
-                                    </td>
+                                    </td>  
                                                               
                                     <td class="signoff-status">{{ $project->signoff }}</td>
                                     {{-- <td class="special_ins">{!! nl2br($project->special_instruction) !!}</td> --}}
