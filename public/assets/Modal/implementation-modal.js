@@ -955,24 +955,30 @@ $(document).ready(function () {
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
         $('#implementation-modal').on('shown.bs.modal', function () {
-        
+            
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
 
-            var projectId = $('#projectID').val().trim(); // Get projectId from your HTML element
-            var projectIdArray = projectId.split(',').filter(function (id) {
-                return id.trim() !== "";
-            });
+            var projectId = $('#projectID').val().trim(); 
+            var projectIdArray = projectId.split(',').filter(id => id.trim() !== "");
 
-            // Get the HTML content of the column containing engineers
             var engineers = $('#engineers').val();
-            console.log("Engineers Before Split:", engineers); // Log engineers
+            console.log("Engineers Before Split:", engineers); 
 
+            // ✅ Show loading spinner inside `#doerContainer`
+            $("#doerContainer").html(`
+                <div class="text-center p-3">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p>Loading Engineer Data...</p>
+                </div>
+            `);
 
-            // Make an AJAX request to fetch the engineer manday values
+            // 🔥 Make AJAX request
             $.ajax({
                 url: '/tab-isupport/totalMandayUsed',
                 type: 'POST',
@@ -982,33 +988,37 @@ $(document).ready(function () {
                 },
                 success: function (response) {
                     console.log('Success', response);
-                    // Log the engineer manday values
                     console.log('Engineer Mandays:', response.engineerMandays);
-                    // Empty the container first
+
+                    // ✅ Remove spinner before updating content
                     $("#doerContainer").empty();
 
-                    // Iterate over each engineer and its corresponding mandays
                     engineers.forEach(function (engineer) {
-                        var mandays = response.engineerMandays[engineer] || 0; // Use 0 if engineer has no mandays
+                        var mandays = response.engineerMandays[engineer] || 0;
                         var roundedMandays = mandays % 1 === 0 ? mandays : parseFloat(mandays).toFixed(2);
-                        // Create input fields for engineer name and mandays
-                        var inputHTML = '<div class="col-md-12 d-flex align-items-center gap-2 mb-2">\
-                            <input type="text" class="form-control engr_name" placeholder="" style="width: 80%;"\
-                                value="' + engineer + '" readonly>\
-                            <input type="text" class="form-control man_day" placeholder="" style="width: 20%;"\
-                                value="' + roundedMandays + '" readonly>\
-                            </div>';
-                        // Append input fields to the container
+
+                        var inputHTML = `
+                            <div class="col-md-12 d-flex align-items-center gap-2 mb-2">
+                                <input type="text" class="form-control engr_name" style="width: 80%;" value="${engineer}" readonly>
+                                <input type="text" class="form-control man_day" style="width: 20%;" value="${roundedMandays}" readonly>
+                            </div>
+                        `;
                         $("#doerContainer").append(inputHTML);
                     });
                 },
                 error: function (xhr, status, error) {
                     console.error(xhr.responseText);
+                    $("#doerContainer").html(`
+                        <div class="text-center p-3 text-danger">
+                            <p>Failed to load data. Please try again.</p>
+                        </div>
+                    `);
                 }
             });
         });
     });
 });
+
 function toggleInputsParticipant(disabled) {
     $('#participantAndPositionContainer input, #participantAndPositionContainer textarea, #participantAndPositionContainer select,  #participantAndPositionContainer button').prop('disabled', disabled);
 }
