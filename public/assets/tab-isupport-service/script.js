@@ -70,6 +70,117 @@ $(document).ready(function () {
     
 
     // IMPLEMENTATION's DATATABLE
+    let mandayCache = {}; 
+    let allDataLoaded = false; 
+    let isFetchingData = false;
+    let isModalOpen = false;
+    const BATCH_SIZE = 10;
+    
+    function loadMandayDataContinuously() {
+        if (isFetchingData || isModalOpen) return;
+        isFetchingData = true;
+        console.log("Starting batch AJAX request...");
+    
+        let projectBatches = [];
+        let currentBatch = [];
+    
+        $(".doer_eng").each(function () {
+            var $this = $(this);
+            var projectId = $this.data("project-id");
+            var engineerList = $this.find(".engineer-list");
+            var engineerNames = $this.data("engineers") || "";
+    
+            if (!projectId) {
+                engineerList.hide();
+                return;
+            }
+    
+            var engineerNamesArray = engineerNames.split(',').map(name => name.trim()).filter(name => name !== "");
+            if (engineerNamesArray.length === 0) {
+                engineerList.hide();
+                return;
+            }
+    
+            if (mandayCache[projectId]) {
+                renderMandayData(engineerList, mandayCache[projectId], engineerNamesArray);
+                return;
+            }
+    
+            currentBatch.push({ projectId, engineerList, engineerNamesArray });
+            if (currentBatch.length >= BATCH_SIZE) {
+                projectBatches.push(currentBatch);
+                currentBatch = [];
+            }
+        });
+        if (currentBatch.length > 0) projectBatches.push(currentBatch);
+    
+        function processBatch(batchIndex) {
+            if (batchIndex >= projectBatches.length || isModalOpen) {
+                isFetchingData = false;
+                allDataLoaded = true;
+                return;
+            }
+            
+            let batch = projectBatches[batchIndex];
+            console.log("Processing batch:", batch);
+            
+            let batchRequests = batch.map(item => {
+                return $.ajax({
+                    url: '/tab-isupport/totalMandayUsed',
+                    type: "POST",
+                    data: { engineers: item.engineerNamesArray, projectId: item.projectId },
+                    headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                    success: function (response) {
+                        if (response && response.engineerMandays) {
+                            mandayCache[item.projectId] = response.engineerMandays;
+                            localStorage.setItem("mandayCache", JSON.stringify(mandayCache));
+                            renderMandayData(item.engineerList, response.engineerMandays, item.engineerNamesArray);
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(`Failed to fetch data for project ${item.projectId}:`, status, error);
+                    }
+                });
+            });
+            
+            Promise.all(batchRequests).then(() => {
+                setTimeout(() => processBatch(batchIndex + 1), 2000);
+            });
+        }
+        
+        processBatch(0);
+    }
+    
+    $(document).ready(() => {
+        loadMandayDataContinuously();
+        setInterval(() => {
+            if (!isModalOpen) loadMandayDataContinuously();
+        }, 60000);
+    });
+    
+    function renderMandayData(engineerList, data, engineerNamesArray) {
+        console.log("Updating UI with manday data:", data);
+        var updatedDisplay = engineerNamesArray.map(name => {
+            if (!name) return `<div class="eng-item">No Engineers</div>`;
+            var mandayCount = data[name] !== undefined ? data[name] : 0;
+            return `<div class="eng-item">${name} - <span class="manday-count">${mandayCount}</span></div>`;
+        }).join('');
+        engineerList.html(updatedDisplay).show();
+    }
+
+    
+    $(document).on('click', '.open-modal', function () {
+        isModalOpen = true;
+        $('#implementation-modal').modal('show');
+    });
+    
+    $('#implementation-modal').on('hidden.bs.modal', function () {
+        isModalOpen = false;
+        console.log("Modal closed. Resuming data fetch...");
+        setTimeout(() => {
+            loadMandayDataContinuously();
+        }, 5000);
+    });
     //manday spinner beside engineer
     $(document).ready(function () {
         $('.manday-count').html(`
