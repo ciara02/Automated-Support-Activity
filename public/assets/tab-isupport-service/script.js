@@ -70,14 +70,135 @@ $(document).ready(function () {
     
 
     // IMPLEMENTATION's DATATABLE
+    let mandayCache = {}; 
+    let allDataLoaded = false; 
+    let isFetchingData = false;
+    let isModalOpen = false;
+    const BATCH_SIZE = 10;
+    
+    function loadMandayDataContinuously() {
+        if (isFetchingData || isModalOpen) return;
+        isFetchingData = true;
+        console.log("Starting batch AJAX request...");
+    
+        let projectBatches = [];
+        let currentBatch = [];
+    
+        $(".doer_eng").each(function () {
+            var $this = $(this);
+            var projectId = $this.data("project-id");
+            var engineerList = $this.find(".engineer-list");
+            var engineerNames = $this.data("engineers") || "";
+    
+            if (!projectId) {
+                engineerList.hide();
+                return;
+            }
+    
+            var engineerNamesArray = engineerNames.split(',').map(name => name.trim()).filter(name => name !== "");
+            if (engineerNamesArray.length === 0) {
+                engineerList.hide();
+                return;
+            }
+    
+            if (mandayCache[projectId]) {
+                renderMandayData(engineerList, mandayCache[projectId], engineerNamesArray);
+                return;
+            }
+    
+            currentBatch.push({ projectId, engineerList, engineerNamesArray });
+            if (currentBatch.length >= BATCH_SIZE) {
+                projectBatches.push(currentBatch);
+                currentBatch = [];
+            }
+        });
+        if (currentBatch.length > 0) projectBatches.push(currentBatch);
+    
+        function processBatch(batchIndex) {
+            if (batchIndex >= projectBatches.length || isModalOpen) {
+                isFetchingData = false;
+                allDataLoaded = true;
+                return;
+            }
+            
+            let batch = projectBatches[batchIndex];
+            console.log("Processing batch:", batch);
+            
+            let batchRequests = batch.map(item => {
+                return $.ajax({
+                    url: '/tab-isupport/totalMandayUsed',
+                    type: "POST",
+                    data: { engineers: item.engineerNamesArray, projectId: item.projectId },
+                    headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
+                    success: function (response) {
+                        if (response && response.engineerMandays) {
+                            mandayCache[item.projectId] = response.engineerMandays;
+                            localStorage.setItem("mandayCache", JSON.stringify(mandayCache));
+                            renderMandayData(item.engineerList, response.engineerMandays, item.engineerNamesArray);
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(`Failed to fetch data for project ${item.projectId}:`, status, error);
+                    }
+                });
+            });
+            
+            Promise.all(batchRequests).then(() => {
+                setTimeout(() => processBatch(batchIndex + 1), 2000);
+            });
+        }
+        
+        processBatch(0);
+    }
+    
+    $(document).ready(() => {
+        loadMandayDataContinuously();
+        setInterval(() => {
+            if (!isModalOpen) loadMandayDataContinuously();
+        }, 60000);
+    });
+    
+    function renderMandayData(engineerList, data, engineerNamesArray) {
+        console.log("Updating UI with manday data:", data);
+        var updatedDisplay = engineerNamesArray.map(name => {
+            if (!name) return `<div class="eng-item">No Engineers</div>`;
+            var mandayCount = data[name] !== undefined ? data[name] : 0;
+            return `<div class="eng-item">${name} - <span class="manday-count">${mandayCount}</span></div>`;
+        }).join('');
+        engineerList.html(updatedDisplay).show();
+    }
+
+    
+    $(document).on('click', '.open-modal', function () {
+        isModalOpen = true;
+        $('#implementation-modal').modal('show');
+    });
+    
+    $('#implementation-modal').on('hidden.bs.modal', function () {
+        isModalOpen = false;
+        console.log("Modal closed. Resuming data fetch...");
+        setTimeout(() => {
+            loadMandayDataContinuously();
+        }, 5000);
+    });
+    //manday spinner beside engineer
+    $(document).ready(function () {
+        $('.manday-count').html(`
+           <div class="spinner-border text-secondary" role="status" style="width: 1rem; height: 1rem;">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        `);
+    }); 
     var table = $('#implementation-datatable').DataTable({
         dom: 'Bfrtip',
         responsive: true,
         deferRender: true,
         scrollX: true,
-        order: [], 
+        order: [],
+        scrollY: '60vh',
+        pageLength: -1,
         scrollCollapse: true,
-        pageLength: 16,
+        scroller: true,
         fixedColumns: true,
         columnDefs: [
             {
@@ -100,14 +221,60 @@ $(document).ready(function () {
                 extend: 'excel',
                 text: '<i class="bi bi-file-earmark-excel"></i> Excel',
                 className: 'buttons-excel btn btn-success',
+                action: function (e, dt, button, config) {
+                    let warningMessage = allDataLoaded
+                        ? "Are you sure you want to download the data?"
+                        : "The 'Doer & Engineer' column is still loading. Some data may be incomplete. Do you want to proceed?";
+        
+                    Swal.fire({
+                        icon: allDataLoaded ? 'question' : 'warning',
+                        title: 'Confirm Download',
+                        text: warningMessage,
+                        showCancelButton: true,
+                        confirmButtonText: 'Yes, Download',
+                        cancelButtonText: 'Cancel'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            // Proceed with default Excel export
+                            $.fn.dataTable.ext.buttons.excelHtml5.action.call(this, e, dt, button, config);
+                        }
+                    });
+        
+                    e.preventDefault(); // Stop immediate execution of download
+                },
                 filename: function () {
                     var currentDate = new Date();
                     var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                    return 'Isupport Services Report  - ' + formattedDate;
+                    return 'Isupport Services Report - ' + formattedDate;
+                },
+                exportOptions: {
+                    modifier: {
+                        search: 'none',
+                        order: 'current',
+                    },
+                    rows: function (data, row, column, node) {
+                        return true; // Include all rows
+                    },
+                    columns: ':visible', // Export visible columns
+                    format: {
+                        body: function (data, row, column, node) {
+                            if (column === 20) {  // Adjust column index as needed
+                                var engineerData = $(node).find('.engineer-list .eng-item')
+                                    .map(function() {
+                                        var name = $(this).text().split('-')[0].trim();
+                                        var manday = $(this).find('.manday-count').text().trim();
+                                        return name ? name + ' - ' + manday : 'No Engineers';
+                                    })
+                                    .get()
+                                    .join('\r\n');
+                                return engineerData.length ? engineerData : 'No Doers/Engineers';
+                            }
+                            return data; // For other columns, just return the normal data
+                        }
+                    }
                 }
             }
-            
-        ],
+        ],        
         initComplete: function() {
             // Move buttons to the container
             $('#printButtonContainer').html($('.dt-buttons'));
@@ -1245,91 +1412,3 @@ $(document).ready(function () {
     });    
        
 });
-
-
-$(document).ready(function () {
-    var mandayCache = {}; // 🔥 Stores previously fetched data
-
-    function loadMandayDataSequentially(index = 0) {
-        var doerElements = $(".doer_eng");
-        if (index >= doerElements.length) return; // Stop when all elements are processed
-
-        var $this = $(doerElements[index]);
-        var projectId = $this.data("project-id");
-        var engineerList = $this.find(".engineer-list");
-        var noEngineersText = $this.find(".no-engineers");
-        var engineerNames = $this.data("engineers");
-
-        if (!engineerNames || !projectId) {
-            engineerList.hide();
-            noEngineersText.show();
-            return loadMandayDataSequentially(index + 1); // Move to next project
-        }
-
-        var engineerNamesArray = engineerNames.split(',').map(name => name.trim()).filter(name => name !== "");
-
-        if (engineerNamesArray.length === 0) {
-            engineerList.hide();
-            noEngineersText.show();
-            return loadMandayDataSequentially(index + 1); // Move to next project
-        }
-
-        // 🚀 Show cached data instantly (if available)
-        if (mandayCache[projectId]) {
-            renderMandayData(engineerList, mandayCache[projectId], engineerNamesArray);
-            return loadMandayDataSequentially(index + 1); // Move to next project
-        }
-
-        // 🚀 Show loading state
-        var initialDisplay = engineerNamesArray.map(name =>
-            name ? `<div class="eng-item">${name} - <span class="manday-count">..</span></div>` : `<div class="eng-item">${name}</div>`
-        ).join('');
-        engineerList.html(initialDisplay).show();
-        noEngineersText.hide();
-
-        // 🟢 AJAX Call (only if not cached)
-        $.ajax({
-            url: '/tab-isupport/totalMandayUsed',
-            type: "POST",
-            data: { engineers: engineerNamesArray, projectId: projectId },
-            headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-            success: function (response) {
-                if (response && response.engineerMandays) {
-                    mandayCache[projectId] = response.engineerMandays; // 🔥 Store in cache
-                    localStorage.setItem("mandayCache", JSON.stringify(mandayCache)); // Save to localStorage
-                    renderMandayData(engineerList, response.engineerMandays, engineerNamesArray);
-                }
-                loadMandayDataSequentially(index + 1); // Move to next project (next request)
-            },
-            error: function () {
-                loadMandayDataSequentially(index + 1); // Move to next project even if there’s an error
-            }
-        });
-    }
-
-    function renderMandayData(engineerList, data, engineerNamesArray) {
-        var updatedDisplay = engineerNamesArray.map(name => {
-            if (!name) return `<div class="eng-item">${name}</div>`;
-            var mandayCount = data[name] !== undefined ? data[name] : 0;
-            return `<div class="eng-item">${name} - <span class="manday-count">${mandayCount}</span></div>`;
-        }).join('');
-        engineerList.html(updatedDisplay);
-    }
-
-    // ✅ Run once on page load
-    loadMandayDataSequentially();
-
-    // ✅ Auto-refresh every 30 seconds (sequentially)
-    setInterval(() => loadMandayDataSequentially(), 30000);
-
-    // ✅ Re-run when DataTable updates (pagination, sorting, etc.)
-    $('#implementation-datatable').on('draw.dt', function () {
-        setTimeout(() => loadMandayDataSequentially(), 300);
-    });
-
-    // ✅ Make sure the modal opens instantly (optional)
-    $('#implementation-modal').on('show.bs.modal', function () {
-        setTimeout(() => loadMandayDataSequentially(), 500);
-    });
-});
-
