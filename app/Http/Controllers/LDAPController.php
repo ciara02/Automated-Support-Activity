@@ -161,7 +161,8 @@ class LDAPController extends Controller
         $transformations = [
             'divine_delacruz' => 'dpdelacruz',
             'lj_cruz' => 'ltcruz',
-            'mj_reyes'=> 'mjreyes'
+            'mj_reyes'=> 'mjreyes',
+            'vee_hernandez'=> 'vmhernandez'
         ];
     
         if (isset($transformations[$username])) {
