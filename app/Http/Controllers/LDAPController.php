@@ -166,6 +166,8 @@ class LDAPController extends Controller
             'liane_delacruz'=> 'ladelacruz',
             'tin_david'=> 'ttdavid',
             'royce_gonzales'=> 'ragonzales',
+            'justine_garcia'=> 'jlgarcia',
+            'jb_bautista'=> 'jbbautista'
         ];
     
         if (isset($transformations[$username])) {
