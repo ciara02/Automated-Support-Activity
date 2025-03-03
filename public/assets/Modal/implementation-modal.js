@@ -589,7 +589,7 @@ attachmentSignoffArray.forEach(function (signoffattachment) {
     }
 
     // Set download link attributes
-    var filePath = '/uploads/Isupport-Attachments/' + signoffattachment; // Update this to match your file path
+    var filePath = '/uploads/Sign-off-Attachments/' + signoffattachment; // Update this to match your file path
     downloadLink.attr({ href: filePath, download: attachmentSignOffName });
     downloadLink.css({ display: 'block', textAlign: 'center', marginBottom: '10px' }); // Apply CSS styles to the download link
 
