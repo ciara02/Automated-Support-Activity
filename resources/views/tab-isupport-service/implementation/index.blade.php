@@ -118,7 +118,7 @@
                                     <td class="proj_code">{{ $project->proj_code }}</td>
                                     <td class="proj_name truncate">{{ $project->proj_name }}</td>
                                     <td class="created_date">{{ $project->created_date }}</td>
-                                    <td class="business_unit">{{ optional($project->businessUnit)->business_unit }}</td>
+                                    <td class="business_unit">{{ $project->business_unit}}</td>
                                     <td class="prod_Line">{{ $project->product_line }}</td>
                                     <td class="service_category">{{ $project->service_category }}</td>
                                     <td class="or">{{ $project->original_receipt }}</td>

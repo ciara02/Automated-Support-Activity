@@ -53,7 +53,7 @@ class ProjectQuery extends Model
         // Convert the search term to lowercase
         $term = strtolower($term);
     
-        $erpBusinessUnit = "SELECT DISTINCT a.flex_value
+        $erpBusinessUnit = "SELECT DISTINCT a.flex_value, a.description
                             FROM fnd_flex_values_vl A, fnd_flex_value_sets b
                             WHERE A.flex_value_set_id = b.flex_value_set_id
                             AND flex_value_set_name = 'MSI_DFF_BUSINESS UNIT'
