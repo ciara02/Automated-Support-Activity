@@ -84,7 +84,7 @@
 
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="addMember" class="form-label ">Team Member/s: <small style="color:rgb(142, 142, 142);"></small></label>
-                            <select class="form-control" id="engineers" name="engineers[]" multiple="multiple" >
+                            <select class="form-control" id="engineers" name="engineers[]" multiple="multiple" required>
                             </select>
                         </div>
                         <input type="hidden" id="tm_email" name="tm_email[]" value="">
@@ -95,7 +95,7 @@
                         <div class="col-md-4 d-flex flex-column gap-2 mb-2">
                             <label for="projectType" class="form-label">Project Types:</label>
                             <div>
-                                <select class="form-select" name="projectType" id="projectType" aria-describedby="projectType">
+                                <select class="form-select" name="projectType" id="projectType" aria-describedby="projectType" required>
                                     <option disabled selected value="">--Select Project Type--</option>
                                     <option value="1">Implementation</option>
                                     <option value="2">Maintenance Agreement</option>

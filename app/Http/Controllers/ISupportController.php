@@ -265,9 +265,10 @@ class ISupportController extends Controller
                 'serviceCategory' => 'required',
                 'createdBy_Input' => 'nullable',
                 'projectManager' => 'nullable',
+                'engineers' => 'required|array',
                 'businessUnit' => 'nullable',
                 'iSupport_product_input' => 'nullable',
-                'projectType' => 'nullable',
+                'projectType' => 'required',
                 'or' => 'nullable',
                 'inv' => 'nullable',
                 'mbs' => 'nullable',
@@ -294,7 +295,7 @@ class ISupportController extends Controller
                 'implementationSupportingDocument' => 'nullable|array',
                 'implementationSupportingDocument.*' => 'file|mimes:jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar|max:10240',
 
-                'engineers' => 'required|array',
+               
                 'tm_email' => 'required|array',
                 'created_dateTM' => 'required|array',
             ]);
