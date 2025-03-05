@@ -116,6 +116,7 @@ class tbl_project_list extends Model
             'created_date',
             'created_by',
             'business_unit_id',
+            'business_unit',
             'product_line',
             'service_category',
             'original_receipt',

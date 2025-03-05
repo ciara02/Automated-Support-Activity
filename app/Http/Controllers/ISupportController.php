@@ -398,7 +398,7 @@ class ISupportController extends Controller
 
             return redirect()->route('tab-isupport-service.implementation.index')->with('success', 'New Project created successfully');
         } catch (ValidationException $e) {
-            dd($e->getMessage());
+            dd($e->errors());
         }
     }
 

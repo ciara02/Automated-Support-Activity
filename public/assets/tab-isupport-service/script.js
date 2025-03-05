@@ -506,8 +506,8 @@ $(document).ready(function () {
                         return {
                             results: response.data.map(function (businessUnit) {
                                 return {
-                                    id: businessUnit.flex_value,
-                                    text: businessUnit.flex_value
+                                    id: businessUnit.description,
+                                    text: businessUnit.description
                                 };
                             })
                         };
