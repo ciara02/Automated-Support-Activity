@@ -87,6 +87,7 @@
                             <th>End User</th>
                             <th>Project Manday</th>
                             <th>Finance Status</th>
+                            <th>Manday Used</th>
                             <th>Doer & Engineers</th>
                             <th>Sign-off Status</th>
                             <th>Special Instruction</th>
@@ -118,6 +119,15 @@
                                     <td class="end_user">{{ $project->endUser }}</td>
                                     <td class="manday">{{ $project->manday }}</td>
                                     <td class="financial_stat">{{ optional($project->financial_status)->payment_status }}</td>
+                                    <td class="totalManday">
+                                        @if ($project->doer_engineers && $project->doer_engineers->isNotEmpty())
+                                        <div class="totalMandayUsed">
+                                            <span class="totalmanday-count badge " style="color: black;">Loading..</span>
+                                        </div>
+                                         @else
+                                            <span class="no-engineers">0</span>
+                                        @endif
+                                    </td>
                                     <td class="doer_eng truncate" data-project-id="{{ $project->id }}" 
                                         data-engineers="{{ $project->doer_engineers && $project->doer_engineers->isNotEmpty() 
                                         ? $project->doer_engineers->unique('eng_name')
