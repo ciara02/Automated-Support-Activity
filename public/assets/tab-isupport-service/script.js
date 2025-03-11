@@ -181,17 +181,42 @@ $(document).ready(function () {
     });
     //manday spinner beside engineer
     $(document).ready(function () {
-        $('.manday-count').html(`
-           <div class="spinner-border text-secondary" role="status" style="width: 1rem; height: 1rem;">
+        // Show loading spinner inside the manday count and total manday cells before data is fetched
+        $(".manday-count, .totalMandayUsed").html(`
+            <div class="spinner-border text-secondary" role="status" style="width: 1rem; height: 1rem;">
                 <span class="visually-hidden">Loading...</span>
             </div>
         `);
-        $('.totalmanday-count').html(`
-            <div class="spinner-border text-secondary" role="status" style="width: 1rem; height: 1rem;">
-                 <span class="visually-hidden">Loading...</span>
-             </div>
-         `);
-    }); 
+    });
+    function allDataLoaded() {
+        let allLoaded = true;
+    
+        $(".doer_eng").each(function () {
+            let $this = $(this);
+            let projectId = $this.data("project-id");
+            let engineerList = $this.find(".engineer-list");
+            let totalMandayCell = $this.closest("tr").find(".totalMandayUsed");
+    
+            // Ensure totalMandayCell exists before accessing its content
+            if (!totalMandayCell || totalMandayCell.length === 0) {
+                allLoaded = false;
+                return false; // Break loop
+            }
+    
+            // Check if engineerList or totalMandayCell is empty or still showing a spinner
+            if (projectId && (
+                !engineerList.html().trim() || 
+                !totalMandayCell.text().trim() || 
+                totalMandayCell.find(".spinner-border").length > 0
+            )) {
+                allLoaded = false;
+                return false; // Break loop
+            }
+        });
+    
+        return allLoaded;
+    }
+    
     var table = $('#implementation-datatable').DataTable({
         dom: 'Bfrtip',
         responsive: true,
@@ -225,12 +250,12 @@ $(document).ready(function () {
                 text: '<i class="bi bi-file-earmark-excel"></i> Excel',
                 className: 'buttons-excel btn btn-success',
                 action: function (e, dt, button, config) {
-                    let warningMessage = allDataLoaded
+                    let warningMessage = allDataLoaded()
                         ? "Are you sure you want to download the data?"
                         : "The 'Doer & Engineer' column is still loading. Some data may be incomplete. Do you want to proceed?";
         
                     Swal.fire({
-                        icon: allDataLoaded ? 'question' : 'warning',
+                        icon: allDataLoaded() ? 'question' : 'warning',
                         title: 'Confirm Download',
                         text: warningMessage,
                         showCancelButton: true,
@@ -272,6 +297,13 @@ $(document).ready(function () {
                                     .join('\r\n');
                                 return engineerData.length ? engineerData : 'No Doers/Engineers';
                             }
+                    
+                            if (column === 20) {  // Adjust column index as needed
+                                var mandayUsed = $(node).find('.totalMandayUsed').text().trim();
+                                console.log("Manday Used Found:", mandayUsed); // Debugging
+                                return mandayUsed && mandayUsed !== 'Loading..' ? mandayUsed : 'N/A';
+                            }
+                    
                             return data; // For other columns, just return the normal data
                         }
                     }                    
