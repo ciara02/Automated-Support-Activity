@@ -193,29 +193,22 @@ $(document).ready(function () {
     
         $(".doer_eng").each(function () {
             let $this = $(this);
-            let projectId = $this.data("project-id");
-            let engineerList = $this.find(".engineer-list");
             let totalMandayCell = $this.closest("tr").find(".totalMandayUsed");
+            let mandaySpinner = totalMandayCell.find(".spinner-border");
     
-            // Ensure totalMandayCell exists before accessing its content
-            if (!totalMandayCell || totalMandayCell.length === 0) {
-                allLoaded = false;
-                return false; // Break loop
-            }
+            // Debugging output
+            console.log("Checking row...");
+            console.log("Spinner Exists?", mandaySpinner.length > 0);
     
-            // Check if engineerList or totalMandayCell is empty or still showing a spinner
-            if (projectId && (
-                !engineerList.html().trim() || 
-                !totalMandayCell.text().trim() || 
-                totalMandayCell.find(".spinner-border").length > 0
-            )) {
+            // If the spinner still exists, data is not fully loaded
+            if (mandaySpinner.length > 0) {
                 allLoaded = false;
                 return false; // Break loop
             }
         });
     
         return allLoaded;
-    }
+    }    
     
     var table = $('#implementation-datatable').DataTable({
         dom: 'Bfrtip',
@@ -250,25 +243,27 @@ $(document).ready(function () {
                 text: '<i class="bi bi-file-earmark-excel"></i> Excel',
                 className: 'buttons-excel btn btn-success',
                 action: function (e, dt, button, config) {
-                    let warningMessage = allDataLoaded()
-                        ? "Are you sure you want to download the data?"
-                        : "The 'Doer & Engineer' column is still loading. Some data may be incomplete. Do you want to proceed?";
+                    if (allDataLoaded()) {
+                        // Directly proceed with the Excel download
+                        $.fn.dataTable.ext.buttons.excelHtml5.action.call(this, e, dt, button, config);
+                    } else {
+                        // Show warning only if data is still loading
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Confirm Download',
+                            text: "The 'Doer & Engineer' column is still loading. Some data may be incomplete. Do you want to proceed?",
+                            showCancelButton: true,
+                            confirmButtonText: 'Yes, Download',
+                            cancelButtonText: 'Cancel'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                // Proceed with default Excel export
+                                $.fn.dataTable.ext.buttons.excelHtml5.action.call(this, e, dt, button, config);
+                            }
+                        });
         
-                    Swal.fire({
-                        icon: allDataLoaded() ? 'question' : 'warning',
-                        title: 'Confirm Download',
-                        text: warningMessage,
-                        showCancelButton: true,
-                        confirmButtonText: 'Yes, Download',
-                        cancelButtonText: 'Cancel'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            // Proceed with default Excel export
-                            $.fn.dataTable.ext.buttons.excelHtml5.action.call(this, e, dt, button, config);
-                        }
-                    });
-        
-                    e.preventDefault(); // Stop immediate execution of download
+                        e.preventDefault(); // Stop immediate execution of download
+                    }
                 },
                 filename: function () {
                     var currentDate = new Date();
