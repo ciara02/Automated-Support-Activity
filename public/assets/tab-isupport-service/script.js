@@ -70,54 +70,50 @@ $(document).ready(function () {
     
 
     // IMPLEMENTATION's DATATABLE
-    let mandayCache = {}; 
-    let allDataLoaded = false; 
+    let mandayCache = {};
     let isFetchingData = false;
     let isModalOpen = false;
     const BATCH_SIZE = 10;
+    const FETCH_INTERVAL = 60000;
     
     function loadMandayDataContinuously() {
         if (isFetchingData || isModalOpen) return;
         isFetchingData = true;
         console.log("Starting batch AJAX request...");
-    
+        
         let projectBatches = [];
         let currentBatch = [];
-    
-        $(".doer_eng").each(function () {
-            var $this = $(this);
-            var projectId = $this.data("project-id");
-            var engineerList = $this.find(".engineer-list");
-            var engineerNames = $this.data("engineers") || "";
-    
-            if (!projectId) {
+        let projectElements = $(".doer_eng").toArray();
+        
+        projectElements.forEach(el => {
+            let $el = $(el);
+            let projectId = $el.data("project-id");
+            let engineerList = $el.find(".engineer-list");
+            let engineerNames = $el.data("engineers") || "";
+            let totalMandayCell = $el.closest("tr").find(".totalMandayUsed");
+            
+            if (!projectId || !engineerNames.trim()) {
                 engineerList.hide();
                 return;
             }
-    
-            var engineerNamesArray = engineerNames.split(',').map(name => name.trim()).filter(name => name !== "");
-            if (engineerNamesArray.length === 0) {
-                engineerList.hide();
-                return;
-            }
-    
+            
+            let engineerNamesArray = engineerNames.split(',').map(name => name.trim()).filter(Boolean);
             if (mandayCache[projectId]) {
-                renderMandayData(engineerList, mandayCache[projectId], engineerNamesArray);
+                renderMandayData(engineerList, totalMandayCell, mandayCache[projectId], engineerNamesArray);
                 return;
             }
-    
-            currentBatch.push({ projectId, engineerList, engineerNamesArray });
+            
+            currentBatch.push({ projectId, engineerList, totalMandayCell, engineerNamesArray });
             if (currentBatch.length >= BATCH_SIZE) {
                 projectBatches.push(currentBatch);
                 currentBatch = [];
             }
         });
         if (currentBatch.length > 0) projectBatches.push(currentBatch);
-    
-        function processBatch(batchIndex) {
+        
+        async function processBatch(batchIndex) {
             if (batchIndex >= projectBatches.length || isModalOpen) {
                 isFetchingData = false;
-                allDataLoaded = true;
                 return;
             }
             
@@ -125,27 +121,28 @@ $(document).ready(function () {
             console.log("Processing batch:", batch);
             
             let batchRequests = batch.map(item => {
+                let startTime = performance.now();
                 return $.ajax({
                     url: '/tab-isupport/totalMandayUsed',
                     type: "POST",
                     data: { engineers: item.engineerNamesArray, projectId: item.projectId },
                     headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') },
-                    success: function (response) {
-                        if (response && response.engineerMandays) {
-                            mandayCache[item.projectId] = response.engineerMandays;
-                            localStorage.setItem("mandayCache", JSON.stringify(mandayCache));
-                            renderMandayData(item.engineerList, response.engineerMandays, item.engineerNamesArray);
-                        }
-                    },
-                    error: function (xhr, status, error) {
-                        console.error(`Failed to fetch data for project ${item.projectId}:`, status, error);
+                }).then(response => {
+                    let endTime = performance.now();
+                    let timeTaken = ((endTime - startTime) / 1000).toFixed(2);
+                    console.log(`AJAX request for project ${item.projectId} took ${timeTaken} seconds.`);
+                    
+                    if (response && response.engineerMandays) {
+                        mandayCache[item.projectId] = response;
+                        renderMandayData(item.engineerList, item.totalMandayCell, response, item.engineerNamesArray);
                     }
+                }).catch(error => {
+                    console.error(`Failed to fetch data for project ${item.projectId}:`, error);
                 });
             });
             
-            Promise.all(batchRequests).then(() => {
-                setTimeout(() => processBatch(batchIndex + 1), 2000);
-            });
+            await Promise.allSettled(batchRequests);
+            setTimeout(() => processBatch(batchIndex + 1), 500);
         }
         
         processBatch(0);
@@ -155,19 +152,22 @@ $(document).ready(function () {
         loadMandayDataContinuously();
         setInterval(() => {
             if (!isModalOpen) loadMandayDataContinuously();
-        }, 60000);
+        }, FETCH_INTERVAL);
     });
     
-    function renderMandayData(engineerList, data, engineerNamesArray) {
+    function renderMandayData(engineerList, totalMandayCell, data, engineerNamesArray) {
         console.log("Updating UI with manday data:", data);
-        var updatedDisplay = engineerNamesArray.map(name => {
-            if (!name) return `<div class="eng-item">No Engineers</div>`;
-            var mandayCount = data[name] !== undefined ? data[name] : 0;
+        
+        let totalMandays = data.totalMandaysAll || 0;
+        totalMandayCell.text(totalMandays.toFixed(2));
+        
+        let updatedDisplay = engineerNamesArray.map(name => {
+            let mandayCount = data.engineerMandays?.[name] || 0;
             return `<div class="eng-item">${name} - <span class="manday-count">${mandayCount}</span></div>`;
         }).join('');
+        
         engineerList.html(updatedDisplay).show();
     }
-
     
     $(document).on('click', '.open-modal', function () {
         isModalOpen = true;
@@ -177,18 +177,39 @@ $(document).ready(function () {
     $('#implementation-modal').on('hidden.bs.modal', function () {
         isModalOpen = false;
         console.log("Modal closed. Resuming data fetch...");
-        setTimeout(() => {
-            loadMandayDataContinuously();
-        }, 5000);
+        setTimeout(loadMandayDataContinuously, 5000);
     });
     //manday spinner beside engineer
     $(document).ready(function () {
-        $('.manday-count').html(`
-           <div class="spinner-border text-secondary" role="status" style="width: 1rem; height: 1rem;">
+        // Show loading spinner inside the manday count and total manday cells before data is fetched
+        $(".manday-count, .totalMandayUsed").html(`
+            <div class="spinner-border text-secondary" role="status" style="width: 1rem; height: 1rem;">
                 <span class="visually-hidden">Loading...</span>
             </div>
         `);
-    }); 
+    });
+    function allDataLoaded() {
+        let allLoaded = true;
+    
+        $(".doer_eng").each(function () {
+            let $this = $(this);
+            let totalMandayCell = $this.closest("tr").find(".totalMandayUsed");
+            let mandaySpinner = totalMandayCell.find(".spinner-border");
+    
+            // Debugging output
+            console.log("Checking row...");
+            console.log("Spinner Exists?", mandaySpinner.length > 0);
+    
+            // If the spinner still exists, data is not fully loaded
+            if (mandaySpinner.length > 0) {
+                allLoaded = false;
+                return false; // Break loop
+            }
+        });
+    
+        return allLoaded;
+    }    
+    
     var table = $('#implementation-datatable').DataTable({
         dom: 'Bfrtip',
         responsive: true,
@@ -222,25 +243,27 @@ $(document).ready(function () {
                 text: '<i class="bi bi-file-earmark-excel"></i> Excel',
                 className: 'buttons-excel btn btn-success',
                 action: function (e, dt, button, config) {
-                    let warningMessage = allDataLoaded
-                        ? "Are you sure you want to download the data?"
-                        : "The 'Doer & Engineer' column is still loading. Some data may be incomplete. Do you want to proceed?";
+                    if (allDataLoaded()) {
+                        // Directly proceed with the Excel download
+                        $.fn.dataTable.ext.buttons.excelHtml5.action.call(this, e, dt, button, config);
+                    } else {
+                        // Show warning only if data is still loading
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Confirm Download',
+                            text: "The 'Doer & Engineer' column is still loading. Some data may be incomplete. Do you want to proceed?",
+                            showCancelButton: true,
+                            confirmButtonText: 'Yes, Download',
+                            cancelButtonText: 'Cancel'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                // Proceed with default Excel export
+                                $.fn.dataTable.ext.buttons.excelHtml5.action.call(this, e, dt, button, config);
+                            }
+                        });
         
-                    Swal.fire({
-                        icon: allDataLoaded ? 'question' : 'warning',
-                        title: 'Confirm Download',
-                        text: warningMessage,
-                        showCancelButton: true,
-                        confirmButtonText: 'Yes, Download',
-                        cancelButtonText: 'Cancel'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            // Proceed with default Excel export
-                            $.fn.dataTable.ext.buttons.excelHtml5.action.call(this, e, dt, button, config);
-                        }
-                    });
-        
-                    e.preventDefault(); // Stop immediate execution of download
+                        e.preventDefault(); // Stop immediate execution of download
+                    }
                 },
                 filename: function () {
                     var currentDate = new Date();
@@ -258,7 +281,7 @@ $(document).ready(function () {
                     columns: ':visible', // Export visible columns
                     format: {
                         body: function (data, row, column, node) {
-                            if (column === 20) {  // Adjust column index as needed
+                            if (column === 21) {  // Adjust column index as needed
                                 var engineerData = $(node).find('.engineer-list .eng-item')
                                     .map(function() {
                                         var name = $(this).text().split('-')[0].trim();
@@ -269,9 +292,16 @@ $(document).ready(function () {
                                     .join('\r\n');
                                 return engineerData.length ? engineerData : 'No Doers/Engineers';
                             }
+                    
+                            if (column === 20) {  // Adjust column index as needed
+                                var mandayUsed = $(node).find('.totalMandayUsed').text().trim();
+                                console.log("Manday Used Found:", mandayUsed); // Debugging
+                                return mandayUsed && mandayUsed !== 'Loading..' ? mandayUsed : 'N/A';
+                            }
+                    
                             return data; // For other columns, just return the normal data
                         }
-                    }
+                    }                    
                 }
             }
         ],        
