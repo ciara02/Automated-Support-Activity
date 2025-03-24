@@ -997,7 +997,7 @@ $("#saveBtn").off("click").on("click", function () {
 
     $("#loading-overlay").show();
 
-    var projectListId = selectedData[23];
+    var projectListId = selectedData[24];
     var projectListStatus = selectedData[15];
 
     
