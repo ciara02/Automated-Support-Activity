@@ -1178,7 +1178,7 @@ $(document).ready(function () {
 
 
     $("#UploadFileIsupport").off("click").on("click", function () {
-        var projectListId = selectedData[23];
+        var projectListId = selectedData[24];
         $('#projectsignoff_id').val(projectListId);
     
         // Get selected files
@@ -1352,7 +1352,7 @@ $(document).ready(function () {
     });
       
     $("#uploadSignOffDocButton").off("click").on("click", function () {
-        var projectListId = selectedData[23];
+        var projectListId = selectedData[24];
         var proj_completed = selectedData[15];
         $('#projectsignoff_id').val(projectListId);
     
