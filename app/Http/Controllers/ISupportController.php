@@ -154,6 +154,16 @@ class ISupportController extends Controller
         return view('tab-isupport-service.maintenance-agreement.create', compact('ldapEngineer'));
     }
 
+    
+    public function hide(Request $request)
+{
+    $ids = $request->input('ids');
+
+    tbl_project_list::whereIn('id', $ids)->update(['is_hidden' => 1]);
+
+    return response()->json(['message' => 'Projects hidden successfully.']);
+}
+
 
     // PROJECT SIGN-OFF MENU
     public function projectSignOffIndex()

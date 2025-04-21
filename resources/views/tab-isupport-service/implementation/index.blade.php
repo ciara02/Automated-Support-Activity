@@ -123,7 +123,7 @@
                                         data-attachments="@foreach ($project->proj_attachments as $projAttachments){{ $projAttachments->attachment }}, @endforeach"
                                         data-signoffattachments="@foreach ($project->signOff_attachments as $signOffAttachments){{ $signOffAttachments->attachment }}, @endforeach">
                                         
-                                        <td><input type="checkbox" class="row-checkbox"></td>
+                                        <td><input type="checkbox" class="row-checkbox" data-id="{{ $project->id }}"></td>
                                         <td class="proj_code">{{ $project->proj_code }}</td>
                                         <td class="proj_name truncate">{{ $project->proj_name }}</td>
                                         <td class="created_date">{{ $project->created_date }}</td>

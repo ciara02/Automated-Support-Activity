@@ -47,7 +47,8 @@ class tbl_project_list extends Model
         'eu_location',
         'status',
         'creator_email',
-        'pm_email'
+        'pm_email',
+        'is_hidden'
 
     ];
     
@@ -152,6 +153,7 @@ class tbl_project_list extends Model
         END AS order_priority")
         )
             ->where('proj_type_id', $projTypeId)
+            ->where('is_hidden', 0)
             ->orderBy('order_priority', 'asc') // Custom order priority
             ->orderByRaw("YEAR(created_date) DESC, created_date DESC") // Ensure chronological order within priority
             ->orderBy('status', 'asc')

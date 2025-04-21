@@ -149,6 +149,10 @@ Route::post('/tab-point-system/delete-attachment', [PointSystemController::class
 
 
 // ISUPPORT SERVICES
+
+
+Route::post('/tab-isupport-service/hide', [ISupportController::class, 'hide'])->name('implementation.hide');
+
 // Implementation menu
 Route::get('/tab-isupport-service/implementation', [ISupportController::class, 'implementationIndex'])->name('tab-isupport-service.implementation.index');
 Route::get('/tab-isupport-service/implementation/create', [ISupportController::class, 'implementationCreate'])->name('tab-isupport-service.implementation.create');
