@@ -18,6 +18,50 @@ $(document).ready(function () {
         const isDisabled = $('.softdelete-button').prop('disabled');
         console.log('Remove button state:', isDisabled ? 'disabled' : 'enabled');
     });
+
+    $('.softdelete-button').on('click', function () {
+        const selectedIds = $('.row-checkbox:checked').map(function () {
+            return $(this).data('id');
+        }).get();
+    
+        if (selectedIds.length === 0) return;
+    
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "The selected row(s) will be removed from the table.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, remove them!',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: '/tab-isupport-service/hide',
+                    method: 'POST',
+                    data: {
+                        ids: selectedIds,
+                        _token: $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function () {
+                        selectedIds.forEach(id => {
+                            $(`tr[data-id="${id}"]`).fadeOut();
+                        });
+        
+                        Swal.fire({
+                            title: 'Removed!',
+                            text: 'Selected row(s) have been successfully removed.',
+                            icon: 'success',
+                            timer: 1500,
+                            showConfirmButton: false
+                        }).then(() => location.reload());
+                    },
+                    error: function () {
+                        Swal.fire('Oops!', 'Something went wrong while removing the row(s).', 'error');
+                    }
+                });
+            }
+        });        
+    });    
     
 });
 
@@ -1008,8 +1052,8 @@ $("#saveBtn").off("click").on("click", function () {
 
     $("#loading-overlay").show();
 
-    var projectListId = selectedData[24];
-    var projectListStatus = selectedData[15];
+    var projectListId = selectedData[25];
+    var projectListStatus = selectedData[16];
 
     
 
@@ -1189,7 +1233,7 @@ $(document).ready(function () {
 
 
     $("#UploadFileIsupport").off("click").on("click", function () {
-        var projectListId = selectedData[24];
+        var projectListId = selectedData[25];
         $('#projectsignoff_id').val(projectListId);
     
         // Get selected files
@@ -1363,8 +1407,8 @@ $(document).ready(function () {
     });
       
     $("#uploadSignOffDocButton").off("click").on("click", function () {
-        var projectListId = selectedData[24];
-        var proj_completed = selectedData[15];
+        var projectListId = selectedData[25];
+        var proj_completed = selectedData[16];
         $('#projectsignoff_id').val(projectListId);
     
         // Get selected files
