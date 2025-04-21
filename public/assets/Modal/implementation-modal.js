@@ -1028,7 +1028,10 @@ function toggleInputsActionPlan(disabled) {
 }
 $(document).ready(function () {
     // Event delegation for table row clicks
-    $('#implementation-datatable tbody').on('click', 'tr', function () {
+    $('#implementation-datatable tbody').on('click', 'tr', function (e) {
+        if ($(e.target).is('input[type="checkbox"]')) {
+            return;
+        }
         $('#loadingOverlay').show();
 
         // When the modal is shown, perform AJAX request      
@@ -1974,7 +1977,7 @@ $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
         selectedData = table.row(this).data();
         if (selectedData) {
-            var created_date = selectedData[2];
+            var created_date = selectedData[3];
             $('#created_date').val(created_date);
             console.log('DAte for edit', created_date)
         }
@@ -1984,11 +1987,11 @@ $(document).ready(function () {
     $('#create_button').on('click', function () {
         if (selectedData) {
             // Assuming data[1] is Project, data[16] is Reseller, and data[17] is End User
-            var project = selectedData[1];
-            var created_date = selectedData[2];
-            var reseller = selectedData[16];
-            var endUser = selectedData[17];
-            var projectListId = selectedData[23];
+            var project = selectedData[2];
+            var created_date = selectedData[3];
+            var reseller = selectedData[17];
+            var endUser = selectedData[18];
+            var projectListId = selectedData[25];
 
             // Set the values to the input fields
             $('#completion_proj').val(project);
@@ -2611,7 +2614,7 @@ $(document).ready(function () {
     $("#proj_signOffBtn").off("click").on("click", function () {
 
         if (selectedData) {
-            var projectListId = selectedData[23];
+            var projectListId = selectedData[25];
 
             $('#projectsignoff_id').val(projectListId);
 
