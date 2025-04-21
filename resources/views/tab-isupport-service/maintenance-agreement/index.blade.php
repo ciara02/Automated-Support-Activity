@@ -62,6 +62,13 @@
                     {{-- <a class="btn btn-success" href="{{ route('tab-isupport-service.maintenance-agreement.print') }}" role="button" target="_blank">Print</a> --}}
                     <a class="main-btn" href="{{ route('tab-isupport-service.maintenance-agreement.create') }}" role="button"><i class="bi bi-plus-lg"></i> New
                         Project/Opportunity</a>
+
+                              
+                    <div class="vr"></div>
+
+                    <button type="button" class="btn btn-danger softdelete-button" disabled><i
+                        class="bi bi-trash"></i> Remove</button>
+
                 </div>
                     <table id="implementation-datatable" class="basic-border" >
                         <thead>

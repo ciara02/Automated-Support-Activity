@@ -247,6 +247,15 @@ main {
     transition: 300ms;
 }
 
+.softdelete-button {
+    background-color: #dc3545; /* Bootstrap's danger color */
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
 .find-btn {
     background-color: var(--accent-color);
     border-radius: 1.5rem;
