@@ -42,7 +42,26 @@ class ISupportController extends Controller
 
         return $projectList->fetchImplementationProjects($projTypeId);
     }
-
+    private function getAllowedEmails()
+    {
+        return [
+            'ciara_dymosco@msi-ecs.com.ph',
+            'gary_delcastillo@msi-ecs.com.ph',
+            'sonnie_calimutan@msi-ecs.com.ph',
+            'jennie_dionisio@msi-ecs.com.ph',
+            'justin_rivera@msi-ecs.com.ph',
+            'louie_ladio@msi-ecs.com.ph',
+            'maybel_estipular@msi-ecs.com.ph',
+            'melvin_manzanares@msi-ecs.com.ph',
+            'chux_lunar@msi-ecs.com.ph',
+            'rey_fuyonan@msi-ecs.com.ph',
+            'ed_recinto@msi-ecs.com.ph',
+            'reeree_delosreyes@msi-ecs.com.ph',
+            'el_linugo@msi-ecs.com.ph',
+            'jay_ballesteros@msi-ecs.com.ph'
+        ];
+    }
+    
 
     public function implementationIndex()
 {
@@ -51,6 +70,11 @@ class ISupportController extends Controller
 
     // Get the authenticated user's email
     $ldapUsername = Auth::user()->email;
+
+    $user = Auth::user();
+    $allowedEmails = $this->getAllowedEmails();
+
+    $isAllowedToEdit = in_array(strtolower($user->email), $allowedEmails);
 
     // Transform the email to match LDAP format (if needed)
     $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
@@ -68,7 +92,7 @@ class ISupportController extends Controller
     }
 
     // Return the view with required data
-    return view('tab-isupport-service.implementation.index', compact('implementationProjects', 'ldapEngineer'));
+    return view('tab-isupport-service.implementation.index', compact('implementationProjects', 'ldapEngineer', 'isAllowedToEdit'));
 }
 
 

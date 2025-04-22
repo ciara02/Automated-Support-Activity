@@ -73,16 +73,21 @@
                         Project/Opportunity
                     </a> 
                         
+                    @if(Route::currentRouteName() === 'tab-isupport-service.implementation.index' && $isAllowedToEdit)
                     <div class="vr"></div>
-
-                    <button type="button" class="btn btn-danger softdelete-button" disabled><i
-                        class="bi bi-trash"></i> Remove</button>
+                    <button type="button" class="btn btn-danger softdelete-button" disabled>
+                        <i class="bi bi-trash"></i> Remove
+                    </button>
+                    @endif
+                
         
                 </div>
                     <table id="implementation-datatable" class="basic-border nowrap" style="width: 100%;">
                         <thead>
                             <tr>
+                                @if(Route::currentRouteName() === 'tab-isupport-service.implementation.index' && $isAllowedToEdit)
                                 <th><input type="checkbox" class="row-checkbox" id="selectAll"></th>
+                                @endif
                                 <th>Project Code</th>
                                 <th>Project Name</th>
                                 <th>Date Filed</th>
@@ -123,7 +128,10 @@
                                         data-attachments="@foreach ($project->proj_attachments as $projAttachments){{ $projAttachments->attachment }}, @endforeach"
                                         data-signoffattachments="@foreach ($project->signOff_attachments as $signOffAttachments){{ $signOffAttachments->attachment }}, @endforeach">
                                         
+                                        @if(Route::currentRouteName() === 'tab-isupport-service.implementation.index' && $isAllowedToEdit)
                                         <td><input type="checkbox" class="row-checkbox" data-id="{{ $project->id }}"></td>
+                                        @endif
+                                        
                                         <td class="proj_code">{{ $project->proj_code }}</td>
                                         <td class="proj_name truncate">{{ $project->proj_name }}</td>
                                         <td class="created_date">{{ $project->created_date }}</td>

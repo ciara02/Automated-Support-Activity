@@ -63,17 +63,19 @@
                     <a class="main-btn" href="{{ route('tab-isupport-service.maintenance-agreement.create') }}" role="button"><i class="bi bi-plus-lg"></i> New
                         Project/Opportunity</a>
 
-                              
+                    @if(Route::currentRouteName() === 'tab-isupport-service.implementation.index' && $isAllowedToEdit)     
                     <div class="vr"></div>
 
                     <button type="button" class="btn btn-danger softdelete-button" disabled><i
                         class="bi bi-trash"></i> Remove</button>
-
+                    @endif
                 </div>
                     <table id="implementation-datatable" class="basic-border" >
                         <thead>
                             <tr>
+                                @if(Route::currentRouteName() === 'tab-isupport-service.implementation.index' && $isAllowedToEdit)
                                 <th><input type="checkbox" id="selectAll"></th>
+                                @endif
                                 <th>Project Code</th>
                                 <th>Project Name</th>
                                 <th>Date Filed</th>
@@ -106,7 +108,9 @@
                             @if (isset($implementationProjects))
                                 @foreach ($implementationProjects as $project)
                                     <tr data-createdby="{{$project->created_by}}" data-proj="{{$project->proj_code}}" data-id="@foreach($project->getTeamMember as $teamMemberID){{ $teamMemberID->project_id }}, @endforeach" data-type="{{optional($project->project_type)->name}}" data-manager="{{$project->PM}}" data-members="@foreach($project->getTeamMember as $teamMember){{ $teamMember->eng_name }}, @endforeach" data-value="{{optional($project->cashAdvance)->cash_advance .'|'. $project->rs_contact . '|' . $project->rs_email . '|' . $project->endUser . '|' . $project->eu_contact . '|' . $project->eu_email . '|' . $project->project_net . '|' . $project->manday_cost}}" data-euloc="{{$project->eu_location}}" data-attachments="@foreach($project->proj_attachments as $projAttachments){{ $projAttachments->attachment }}, @endforeach" data-signoffattachments="@foreach ($project->signOff_attachments as $signOffAttachments){{ $signOffAttachments->attachment }}, @endforeach">
+                                        @if(Route::currentRouteName() === 'tab-isupport-service.implementation.index' && $isAllowedToEdit)
                                         <td><input type="checkbox" class="row-checkbox" data-id="{{ $project->id }}"></td>
+                                        @endif
                                         <td class="proj_code">{{ $project->proj_code }}</td>
                                         <td class="proj_name truncate">{{ $project->proj_name }}</td>
                                         <td class="created_date">{{ $project->created_date }}</td>
