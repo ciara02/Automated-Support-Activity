@@ -36,6 +36,9 @@ $('#projectAmountGross').on('input', function() {
     $(this).val(inputVal);
 });
 
+document.getElementById('cashAdvanceReqBtn').addEventListener('click', function () {
+    window.open('/cash-advance-request', '_blank'); // replace with your actual URL
+  });
 
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {

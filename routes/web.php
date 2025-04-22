@@ -15,6 +15,7 @@ use App\Http\Controllers\LDAPController;
 use App\Http\Controllers\EditandCloneController;
 use App\Http\Controllers\EmailSending;
 use App\Http\Controllers\EmailSendingController;
+use App\Http\Controllers\CashAdvanceController;
 
 //Log Out
 Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout');
@@ -149,6 +150,10 @@ Route::post('/tab-point-system/delete-attachment', [PointSystemController::class
 
 
 // ISUPPORT SERVICES
+
+//Cash Advance
+Route::get('/cash-advance-request', [CashAdvanceController::class, 'showRequestForm'])->name('cash-advance.request');
+
 // Implementation menu
 Route::get('/tab-isupport-service/implementation', [ISupportController::class, 'implementationIndex'])->name('tab-isupport-service.implementation.index');
 Route::get('/tab-isupport-service/implementation/create', [ISupportController::class, 'implementationCreate'])->name('tab-isupport-service.implementation.create');
