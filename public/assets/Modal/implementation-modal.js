@@ -36,9 +36,23 @@ $('#projectAmountGross').on('input', function() {
     $(this).val(inputVal);
 });
 
-document.getElementById('cashAdvanceReqBtn').addEventListener('click', function () {
-    window.open('/cash-advance-request', '_blank'); // replace with your actual URL
-  });
+$('#implementation-datatable tbody').on('click', 'tr', function () {
+    var projectID = $(this).find('td').eq(24).text();;
+    console.log("Clicked Project ID:", projectID);
+
+    $('#cashAdvanceReqBtn')
+        .data('project-id', projectID) // this sets data-project-id correctly
+        .prop('disabled', false);      // enable the button
+});
+
+$('#cashAdvanceReqBtn').on('click', function () {
+    var projectID = $(this).data('project-id'); // fetch only the latest one
+    console.log("Final Project ID used:", projectID);
+
+    if (projectID) {
+        window.open('/cash-advance-request?projectID=' + projectID, '_blank');
+    }
+});
 
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {

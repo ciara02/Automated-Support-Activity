@@ -1,3 +1,16 @@
+document.addEventListener('DOMContentLoaded', function () {
+  const input = document.getElementById('fileddate_approval');
+  const originalDate = input.value; // format: YYYY-MM-DD
+
+  if (originalDate) {
+      const [year, month, day] = originalDate.split('-');
+      const date = new Date(year, month - 1, day);
+      const options = { year: 'numeric', month: 'short', day: 'numeric' };
+      const formatted = date.toLocaleDateString('en-US', options);
+
+      input.value = formatted; // e.g., "Apr 25, 2025"
+  }
+});
 
 const perDiemItems = [
   {
@@ -90,7 +103,7 @@ perDiemItems.forEach(item => {
   particulars.forEach((item, index) => {
     const row = document.createElement("tr");
     row.innerHTML = `
-      <td><input type="text" class="form-control no-border" name="particulars[]" value="${item}"></td>
+      <td><input type="text" class="form-control no-border" name="particulars[]" value="${item}" ></td>
       <td><input type="text" class="form-control no-border" name="miscPax[]"></td>
       <td><input type="text" class="form-control no-border" name="miscAmount[]"></td>
       ${index === 0 ? `<td rowspan="${particulars.length}" >
@@ -100,3 +113,16 @@ perDiemItems.forEach(item => {
     tbody.appendChild(row);
   });
   
+  document.addEventListener('DOMContentLoaded', function () {
+    const division1 = document.getElementById('division1');
+    const division2 = document.getElementById('division2');
+
+    division1.addEventListener('change', function () {
+        if (this.value === 'TPSA') {
+            division2.value = 'TPSA2';
+        } else if (this.value === 'TPSB') {
+            division2.value = 'TPSB2';
+        }
+    });
+});
+

@@ -37,7 +37,7 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Requested by:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="requestedby_approval" name="txtrequestedBy"
-                                        value="" readonly />
+                                        value="{{ $ldapEngineer && $ldapEngineer->fullName ? $ldapEngineer->fullName : '' }}" readonly />
                                 </div>
 
                             </div>
@@ -47,7 +47,7 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Date Filed:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="fileddate_approval" name="txtDateFiled"
-                                        value=""  />
+                                        value="{{ now()->format('Y-m-d') }}"  readonly/>
                                 </div>
 
                             </div>
@@ -60,7 +60,7 @@
                                                 :</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="PersonImplement_approval" name="txtPersonImplement" 
-                                        value="" />
+                                        value="{{ $ldapEngineer && $ldapEngineer->fullName ? $ldapEngineer->fullName : '' }}" />
                                 </div>
 
                             </div>
@@ -77,7 +77,7 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Reseller:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="Reseller_approval" name="txtReseller"
-                                        value=""  />
+                                        value="{{ $projectInfo->reseller }}"  />
                                 </div>
 
                             </div>
@@ -87,7 +87,7 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Project:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="Project_approval" name="txtProject"
-                                        value=""  />
+                                        value="{{ $projectInfo->proj_name }}"  />
                                 </div>
 
                             </div>
@@ -99,7 +99,7 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Contact person:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="Contact_approval" name="txtContact "
-                                        value=""  />
+                                        value="{{ $projectInfo->rs_contact }}"  />
                                 </div>
 
                             </div>
@@ -121,7 +121,7 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Email address:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="Emailaddress_approval" name="txtEmailaddress "
-                                        value=""  />
+                                        value="{{ $projectInfo->rs_email }}"  />
                                 </div>
 
                             </div>
@@ -131,7 +131,7 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Date start:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="Datestart_approval" name="txtDatestart"
-                                        value=""  />
+                                        value="{{ \Carbon\Carbon::parse($projectInfo->proj_startDate)->format('F d, Y') }}" />
                                 </div>
 
                             </div>
@@ -143,7 +143,7 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Enduser:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="Enduser_approval" name="txtEnduser "
-                                        value=""  />
+                                        value="{{ $projectInfo->endUser }}"  />
                                 </div>
 
                             </div>
@@ -153,8 +153,8 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Date end:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="Dateend_approval" name="txtDateend"
-                                        value=""  />
-                                </div>
+                                        value="{{ \Carbon\Carbon::parse($projectInfo->proj_endDate)->format('F d, Y') }}"  />
+                                </div>                                
 
                             </div>
                         </div>
@@ -165,7 +165,7 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Contact Person:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="ContactPerson_approval" name="txtContactPerson "
-                                        value=""  />
+                                        value="{{ $projectInfo->eu_contact }}"  />
                                 </div>
 
                             </div>
@@ -175,9 +175,9 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Man-days:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="Mandays_approval" name="txtMandays"
-                                        value=" "  />
+                                        value="{{ $projectInfo->manday }} "  />
                                      <input type="text" autocomplete="off" class="form-control"
-                                        id="" value="Days"  readonly/>
+                                        id="" value="Day/s"  readonly/>
                                 </div>
 
                             </div>
@@ -189,7 +189,7 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Email address:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="Emailaddress2_approval" name="txtEmailaddress2 "
-                                        value=""  />
+                                        value="{{ $projectInfo->eu_email }}"  />
                                 </div>
 
                             </div>
@@ -200,7 +200,7 @@
                                     <span class="input-group-text">PHP</span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="Costmanday_approval" name="txtCostmanday"
-                                        value=""  />
+                                        value="{{ $projectInfo->manday_cost }}"  />
                                 </div>
 
                             </div>
@@ -212,7 +212,7 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Address:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="Address_approval" name="txtAddress "
-                                        value=""  />
+                                        value="{{ $projectInfo->eu_location }}"  />
                                 </div>
 
                             </div>
@@ -223,7 +223,7 @@
                                     <span class="input-group-text">PHP</span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="ProjectCost_approval" name="txtProjectCost"
-                                        value=""  />
+                                        value="{{ $projectInfo->project_net }}"  />
                                 </div>
 
                             </div>
@@ -235,11 +235,11 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>PO Number:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="PONumber_approval" name="txtPONumber "
-                                        value=""  />
+                                        value="{{ $projectInfo->ft_number }}"  />
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>SO Number:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="SONumber_approval" name="txtSONumber "
-                                        value=""  />
+                                        value="{{ $projectInfo->so_number }}"  />
                                 </div>
 
                             </div>
@@ -262,7 +262,7 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Payment Status:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="PaymentStatus_approval" name="txtPaymentStatus "
-                                        value=""  />
+                                        value="{{ $projectInfo->financial_status->payment_status ?? '' }}"  />
                                 </div>
 
                             </div>
@@ -311,16 +311,22 @@
                         </div>
                         
                         <div class="input-group mb-2">
-                            <span class="input-group-text" style="font-size: 14px;"><b><i>Divison:</i></b></span>
-                            <input type="text" autocomplete="off" class="form-control"
-                                id="Divison_approval" name="txtDivison "
-                                value=""  />
+                            <span class="input-group-text " style="font-size: 14px;"><b><i>Divison:</i></b></span>
+                            <select class="form-control" id="division1" name="yourSelectName">
+                                <option value="TPSA" >TPS A (Technology & Product Solutions Group A) </option>
+                                <option value="TPSB">TPS B (Technology & Product Solutions Group B) </option>
+                            </select>
+                           
                         </div>
                         <div class="input-group mb-2">
                             <span class="input-group-text" style="font-size: 14px;"><b><i>Product Line:</i></b></span>
+                            <select class="form-control" id="division2" name="yourSelectName">
+                                <option value="TPSA2" >TPS A</option>
+                                <option value="TPSB2">TPS B</option>
+                            </select>
                             <input type="text" autocomplete="off" class="form-control"
-                                id="prodLine_approval" name="txtprodLine "
-                                value=""  />
+                                id="prodLine_approval" name="txtprodLine " style="width: 1000px;"
+                                value="{{ $projectInfo->product_line ?? '' }}"  />
                         </div>
                         <div class="row mb-3 mt-2">
                             <h6><u>Expenses should be posted as:</u></h6>
@@ -482,6 +488,7 @@
                 <!-- Buttons -->
                 <div class="row mb-4">
                     <div class="col text-center">
+                        <button type="button" class="btn btn-success me-1" id="save">Save</button>
                         <button type="button" class="btn btn-warning me-1" id="confirmBtn">For Approval</button>
                     </div>
                 </div>
