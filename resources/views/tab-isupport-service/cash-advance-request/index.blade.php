@@ -472,7 +472,7 @@
                             <tfoot>
                               <tr>
                                 <td colspan="3" class="text-end"><b>Grand Total:</b></td>
-                                <td><input type="number" class="form-control no-border" id="grandTotal" readonly></td>
+                                <td><input type="text" class="form-control no-border" id="grandTotal" readonly></td>
                               </tr>
                             </tfoot>
                           </table>
