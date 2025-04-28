@@ -329,8 +329,11 @@ function updateGrandTotal() {
   }
 }
 
+$('#confirmBtn').hide();
+
 $(document).ready(function() {
   $('#saveRequest').on('click', function() {
+    $('#projstatus').html("<div class='alert alert-warning'>DRAFT</div>");
     let projectID = $('#projectID').val();
 
     let perdiemItems = [];
@@ -488,7 +491,8 @@ $(document).ready(function() {
                 reverseButtons: true
             }).then((result) => {
                 if (result.isConfirmed) {
-                    // Proceed with the AJAX call if confirmed
+                $('#confirmBtn').show();
+                $('#saveRequest').hide();
                     $.ajax({
                         url: '/save-cash-advance',
                         type: 'POST',
