@@ -470,26 +470,59 @@ $(document).ready(function() {
       };
 
       $.ajax({
-          url: '/save-cash-advance', // your endpoint URL
-          type: 'POST',
-          data: formData,
-          headers: {
-              'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') // if you're using Laravel
-          },
-          success: function(response) {
-              alert('Saved successfully!');
-              console.log(response);
-          },
-          error: function(xhr, status, error) {
-            alert('Saving failed!');
+        url: '/save-cash-advance', // your endpoint URL
+        type: 'POST',
+        data: formData,
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') // if you're using Laravel
+        },
+        beforeSend: function() {
+            // Confirmation dialog before saving
+            Swal.fire({
+                title: 'Are you sure you want to save?',
+                text: 'Once saved, the data will not be editable.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, Save it!',
+                cancelButtonText: 'No, Cancel',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Proceed with the AJAX call if confirmed
+                    $.ajax({
+                        url: '/save-cash-advance',
+                        type: 'POST',
+                        data: formData,
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') // if you're using Laravel
+                        },
+                        success: function(response) {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Saved successfully!',
+                                text: 'Your data has been saved and is not editable.',
+                            });
+                            console.log(response);
+                        },
+                        error: function(xhr, status, error) {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Saving failed!',
+                                text: 'There was an error saving your data. Please try again.',
+                            });
     
-            // Optionally, log the JSON response if available
-            if (xhr.responseJSON) {
-                console.error('Response JSON:', xhr.responseJSON); // If the server returns JSON error message
-            }
+                            // Optionally, log the JSON response if available
+                            if (xhr.responseJSON) {
+                                console.error('Response JSON:', xhr.responseJSON); // If the server returns JSON error message
+                            }
+                        }
+                    });
+                } else {
+                    // If the user cancels, show a message or do nothing
+                    Swal.fire('Cancelled', 'Your data was not saved.', 'info');
+                }
+            });
         }
-      });
-
-      
+    });      
   });
 });
