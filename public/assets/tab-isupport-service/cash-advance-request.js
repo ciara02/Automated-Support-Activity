@@ -51,7 +51,7 @@ perDiemItems.forEach(item => {
     <td><input type="text" class="form-control no-border rate" name="Rate[]" value="${item.rate}"></td>
     <td><input type="text" class="form-control no-border days" name="days[]" value="${item.days}"></td>
     <td><input type="text" class="form-control no-border pax" name="pax[]" value="${item.pax}"></td>
-    <td><input type="text" class="form-control no-border total" name="perdiemTotal[]" value="${item.total}" readonly></td>
+    <td><input type="text" class="form-control no-border total" name="perdiemTotal[]" value="${item.total}" readonly placeholder="0.00"></td>
   `;
 
   // Append the row to the table body
@@ -118,9 +118,9 @@ transpoItems.forEach((item, index) => {
     <td><input type="text" class="form-control no-border" name="itemDesc[]" value="${item.itemDesc}"></td>
     <td><input type="text" class="form-control no-border" name="From[]"></td>
     <td><input type="text" class="form-control no-border" name="To[]"></td>
-    <td><input type="text" class="form-control no-border transAmount" name="transAmount[]"></td>
+    <td><input type="text" class="form-control no-border transAmount" name="transAmount[]" placeholder="0.00"></td>
     ${index === 0 ? `<td rowspan="${transpoItems.length}">
-      <input type="text" class="form-control no-border" name="transpoTotal[]" readonly >
+      <input type="text" class="form-control no-border" name="transpoTotal[]" readonly placeholder="0.00">
     </td>` : ''}
   `;
 
@@ -165,26 +165,56 @@ function calculateAccTotal() {
 accItems.forEach((item, index) => {
   const row = document.createElement("tr");
   row.innerHTML = `
-    <td><input type="text" class="form-control no-border" name="Hotel[]" value="${item.hotel}"></td>
-    <td><input type="text" class="form-control no-border" name="DailyRate[]" value="${item.rate}"></td>
-    <td><input type="text" class="form-control no-border" name="rooms[]" value="${item.rooms}"></td>
-    <td><input type="text" class="form-control no-border" name="nights[]" value="${item.nights}"></td>
-    <td><input type="text" class="form-control no-border accAmount" name="accAmount[]" value="${item.amount}"></td>
-    ${index === 0 ? `<td rowspan="${accItems.length}"> 
+    <td><input type="text" class="form-control no-border hotel" name="Hotel[]" value="${item.hotel}"></td>
+    <td><input type="text" class="form-control no-border dailyRate" name="DailyRate[]" value="${item.rate}"></td>
+    <td><input type="text" class="form-control no-border rooms" name="rooms[]" value="${item.rooms}"></td>
+    <td><input type="text" class="form-control no-border nights" name="nights[]" value="${item.nights}"></td>
+    <td><input type="text" class="form-control no-border accAmount" name="accAmount[]" readonly></td>
+    ${index === 0 ? `<td rowspan="${accItems.length}">
       <input type="text" class="form-control no-border" name="accTotal[]" readonly>
     </td>` : ''}
   `;
   accBody.appendChild(row);
 
-  // Save the total field reference on first row
   if (index === 0) {
     accTotalInput = row.querySelector('input[name="accTotal[]"]');
   }
 
-  // Add input event for real-time total calculation
-  const amountInput = row.querySelector('input[name="accAmount[]"]');
-  amountInput.addEventListener("input", calculateAccTotal);
+  const dailyRateInput = row.querySelector('.dailyRate');
+  const roomsInput = row.querySelector('.rooms');
+  const nightsInput = row.querySelector('.nights');
+  const amountInput = row.querySelector('.accAmount');
+
+  function updateAmount() {
+    const dailyRate = parseFloat(dailyRateInput.value) || 0;
+    const rooms = parseFloat(roomsInput.value) || 0;
+    const nights = parseFloat(nightsInput.value) || 0;
+    const amount = dailyRate * rooms * nights;
+    amountInput.value = amount.toFixed(2);
+    calculateAccTotal(); // Update total after changing amount
+  }
+
+  dailyRateInput.addEventListener('input', updateAmount);
+  roomsInput.addEventListener('input', updateAmount);
+  nightsInput.addEventListener('input', updateAmount);
+
+  // Initial calculation
+  updateAmount();
 });
+
+// Function to calculate total
+function calculateAccTotal() {
+  const amountInputs = document.querySelectorAll('.accAmount');
+  let total = 0;
+  amountInputs.forEach(input => {
+    total += parseFloat(input.value) || 0;
+  });
+  if (accTotalInput) {
+    accTotalInput.value = total.toFixed(2);
+  }
+  updateGrandTotal();
+
+}
 
   
   
@@ -205,25 +235,36 @@ function formatNumber(num) {
 
 function calculateMiscTotal() {
   let total = 0;
-  document.querySelectorAll('input[name="miscAmount[]"]').forEach(input => {
-    const val = parseFloat(input.value.replace(/,/g, '')) || 0;
-    total += val;
+  const rows = tbody.querySelectorAll("tr");
+
+  rows.forEach(row => {
+    const paxInput = row.querySelector('input[name="miscPax[]"]');
+    const amountInput = row.querySelector('input[name="miscAmount[]"]');
+
+    if (paxInput && amountInput) {
+      const pax = parseFloat(paxInput.value.replace(/,/g, '')) || 0;
+      const amount = parseFloat(amountInput.value.replace(/,/g, '')) || 0;
+      const subtotal = pax * amount;
+      total += subtotal;
+    }
   });
+
   if (miscTotalInput) {
-    miscTotalInput.value = formatNumber(total);
+    miscTotalInput.value = formatNumber(total); // show the total
   }
 
-  updateGrandTotal();
+  updateGrandTotal(); // assuming you have this function
 }
 
+// Create rows dynamically
 particulars.forEach((item, index) => {
   const row = document.createElement("tr");
   row.innerHTML = `
-    <td><input type="text" class="form-control no-border" name="particulars[]" value="${item}" ></td>
+    <td><input type="text" class="form-control no-border" name="particulars[]" value="${item}"></td>
     <td><input type="text" class="form-control no-border" name="miscPax[]"></td>
-    <td><input type="text" class="form-control no-border" name="miscAmount[]"></td>
+    <td><input type="text" class="form-control no-border" name="miscAmount[]" placeholder="0.00"></td>
     ${index === 0 ? `<td rowspan="${particulars.length}">
-      <input type="text" class="form-control no-border miscTotal" name="miscTotal[]" readonly>
+      <input type="text" class="form-control no-border miscTotal" name="miscTotal[]" readonly placeholder="0.00">
     </td>` : ''}
   `;
   tbody.appendChild(row);
@@ -233,9 +274,12 @@ particulars.forEach((item, index) => {
     miscTotalInput = row.querySelector('input[name="miscTotal[]"]');
   }
 
-  // Add listener for amount input
+  // Add listeners to both pax and amount input for real-time calculation
+  const paxInput = row.querySelector('input[name="miscPax[]"]');
   const amountInput = row.querySelector('input[name="miscAmount[]"]');
-  amountInput.addEventListener("input", calculateMiscTotal);
+
+  if (paxInput) paxInput.addEventListener("input", calculateMiscTotal);
+  if (amountInput) amountInput.addEventListener("input", calculateMiscTotal);
 });
 
   
