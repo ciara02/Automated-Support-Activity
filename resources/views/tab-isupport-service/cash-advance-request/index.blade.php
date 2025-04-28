@@ -25,6 +25,7 @@
                 <div class="mt-2 ps-2">
                     <p class="reportstatus" id="completionstatus" style="display: flex; align-items: center;">
                         Status: <span class="status" id="projstatus" name="status"></span>
+                        <input type="hidden" id="projectID" name="projectID" value="{{ $projectInfo->id }}">
                     </p>
                 </div>
 
@@ -305,14 +306,14 @@
                                         <label class="form-check-label" for="margin3">Others</label>
                                     </div>
                         
-                                    <input type="text" autocomplete="off" class="form-control ms-2" id="SONumber_approval" name="txtSONumber" value=""  style="max-width: 500px;" />
+                                    <input type="text" autocomplete="off" class="form-control ms-2" id="charged_others" name="txtSONumber" value=""  style="max-width: 500px;" />
                                 </div>
                             </div>
                         </div>
                         
                         <div class="input-group mb-2">
                             <span class="input-group-text " style="font-size: 14px;"><b><i>Divison:</i></b></span>
-                            <select class="form-control" id="division1" name="yourSelectName">
+                            <select class="form-control" id="division1" name="division1">
                                 <option value="TPSA" >TPS A (Technology & Product Solutions Group A) </option>
                                 <option value="TPSB">TPS B (Technology & Product Solutions Group B) </option>
                             </select>
@@ -320,7 +321,7 @@
                         </div>
                         <div class="input-group mb-2">
                             <span class="input-group-text" style="font-size: 14px;"><b><i>Product Line:</i></b></span>
-                            <select class="form-control" id="division2" name="yourSelectName">
+                            <select class="form-control" id="division2" name="division2">
                                 <option value="TPSA2" >TPS A</option>
                                 <option value="TPSB2">TPS B</option>
                             </select>
@@ -367,12 +368,12 @@
                                 </div>
                                 <div class="d-flex align-items-center mt-2 " style="gap: 10px; border: none;">
                                     <div class="form-check form-check-inline m-0">
-                                        <input class="form-check-input" type="checkbox" name="Others" id="Others" value="Others">
+                                        <input class="form-check-input" type="checkbox" name="Others" id="expenses_Others" value="expenses_Others">
                                         <label class="form-check-label" for="Others">Others</label>
                                     </div>
                                     <div class="col-md-6">
                                         <input type="text" autocomplete="off" class="form-control"
-                                        id="SONumber_approval" name="txtSONumber "
+                                        id="expenses_others_input" name="expenses_others_input "
                                         value=""  />     
                                     </div>  
                                 </div>
@@ -497,11 +498,13 @@
         </div>
     </div>
     <!-- Your form or other content will go here -->
-    <script src="{{ asset('assets/tab-isupport-service/cash-advance-request.js') }}"></script>
+   
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <!-- (Optional) Bootstrap JS if needed -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.7/umd/popper.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.min.js"></script>
-    
+
+    <script src="{{ asset('assets/tab-isupport-service/cash-advance-request.js') }}"></script>
 </body>
 </html>

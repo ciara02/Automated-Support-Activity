@@ -250,7 +250,7 @@ function calculateMiscTotal() {
   });
 
   if (miscTotalInput) {
-    miscTotalInput.value = formatNumber(total); // show the total
+    miscTotalInput.value = formatNumber(total).replace(/,/g, '');
   }
 
   updateGrandTotal(); // assuming you have this function
@@ -325,10 +325,171 @@ function updateGrandTotal() {
   // Update grand total field
   const grandTotalField = document.getElementById('grandTotal');
   if (grandTotalField) {
-    grandTotalField.value = grandTotal.toLocaleString(undefined, {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    });
+    grandTotalField.value = formatNumber(grandTotal).replace(/,/g, '');
   }
 }
 
+$(document).ready(function() {
+  $('#saveRequest').on('click', function() {
+    let projectID = $('#projectID').val();
+
+    let perdiemItems = [];
+    let transpoItems = [];
+    let accData = [];
+    let miscData = [];
+
+    console.log('Fetching rows from perDiemBody...');
+    
+    $('#perDiemBody tr').each(function() {
+        // Find input values in the current row
+        var currency = $(this).find('input[name="Currency[]"]').val();
+        var rate = $(this).find('input[name="Rate[]"]').val();
+        var days = $(this).find('input[name="days[]"]').val();
+        var pax = $(this).find('input[name="pax[]"]').val();
+        var total = $(this).find('input[name="perdiemTotal[]"]').val();
+      
+        // Only push if there's actual data in any of the fields
+        if (currency || rate || days || pax || total) {
+            perdiemItems.push({
+                currency: currency,
+                rate: rate,
+                days: days,
+                pax: pax,
+                total: total
+            });
+        }
+    });
+
+    $('#transpoBody tr').each(function() {
+      var date = $(this).find('input[name="Date[]"]').val();
+      var itemDesc = $(this).find('input[name="itemDesc[]"]').val();
+      var from = $(this).find('input[name="From[]"]').val();
+      var to = $(this).find('input[name="To[]"]').val();
+      var amount = $(this).find('input[name="transAmount[]"]').val();
+      var total = $(this).find('input[name="transpoTotal[]"]').val();
+    
+      // Only push if there's actual data
+      if (date || itemDesc || from || to || amount || total) {
+        transpoItems.push({
+          date: date,
+          itemDesc: itemDesc,
+          from: from,
+          to: to,
+          amount: amount,
+          total: total
+        });
+      }
+    });
+    
+    $('#accBody tr').each(function() {
+      var hotel = $(this).find('input[name="Hotel[]"]').val();
+      var dailyRate = $(this).find('input[name="DailyRate[]"]').val();
+      var rooms = $(this).find('input[name="rooms[]"]').val();
+      var nights = $(this).find('input[name="nights[]"]').val();
+      var amount = $(this).find('input[name="accAmount[]"]').val();
+      var total = $(this).find('input[name="accTotal[]"]').val();
+  
+      if (hotel || dailyRate || rooms || nights || amount || total) {
+        accData.push({
+          hotel: hotel,
+          rate: dailyRate,
+          rooms: rooms,
+          nights: nights,
+          amount: amount,
+          total: total
+        });
+      }
+    });
+
+    $('#miscBody tr').each(function() {
+      var particular = $(this).find('input[name="particulars[]"]').val();
+      var pax = $(this).find('input[name="miscPax[]"]').val();
+      var amount = $(this).find('input[name="miscAmount[]"]').val();
+      var total = $(this).find('input[name="miscTotal[]"]').val();
+  
+      if (particular || pax || amount || total) {
+        miscData.push({
+          particular: particular,
+          pax: pax,
+          amount: amount,
+          total: total
+        });
+      }
+    });
+
+
+      var formData = {
+          projectID: projectID,
+          status: $('#projstatus').val(), 
+          requestedby_approval: $('#requestedby_approval').val(),
+          fileddate_approval: $('#fileddate_approval').val(),
+          PersonImplement_approval: $('#PersonImplement_approval').val(),
+          Reseller_approval: $('#Reseller_approval').val(),
+          Project_approval: $('#Project_approval').val(),
+          Contact_approval: $('#Contact_approval').val(),
+          Location_approval: $('#Location_approval').val(),
+          Emailaddress_approval: $('#Emailaddress_approval').val(),
+          Datestart_approval: $('#Datestart_approval').val(),
+          Enduser_approval: $('#Enduser_approval').val(),
+          Dateend_approval: $('#Dateend_approval').val(),
+          ContactPerson_approval: $('#ContactPerson_approval').val(),
+          Mandays_approval: $('#Mandays_approval').val(),
+          Emailaddress2_approval: $('#Emailaddress2_approval').val(),
+          Costmanday_approval: $('#Costmanday_approval').val(),
+          Address_approval: $('#Address_approval').val(),
+          ProjectCost_approval: $('#ProjectCost_approval').val(),
+          PONumber_approval: $('#PONumber_approval').val(),
+          SONumber_approval: $('#SONumber_approval').val(),
+          Expenses_approval: $('#Expenses_approval').val(),
+          PaymentStatus_approval: $('#PaymentStatus_approval').val(),
+          Margin_approval: $('#Margin_approval').val(),
+          margin: $('#margin1').is(':checked') ? 1 : 0,  
+          parkedFunds: $('#parkedFunds').is(':checked') ? 1 : 0,  
+          others: $('#others').is(':checked') ? 1 : 0,          
+          charged_others: $('#charged_others').val(),
+          division1: $('#division1').val(),
+          division2: $('#division2').val(),
+          prodLine_approval: $('#prodLine_approval').val(),
+          DigiOne: $('#DigiOne').is(':checked') ? 1 : 0,
+          MarketingEvent: $('#MarketingEvent').is(':checked') ? 1 : 0,
+          Travel: $('#Travel').is(':checked') ? 1 : 0,
+          Training: $('#Training').is(':checked') ? 1 : 0,
+          Promos: $('#Promos').is(':checked') ? 1 : 0,
+          Advertising: $('#Advertising').is(':checked') ? 1 : 0,
+          Freight: $('#Freight').is(':checked') ? 1 : 0,
+          Representation: $('#Representation').is(':checked') ? 1 : 0,
+          expenses_Others: $('#expenses_Others').is(':checked') ? 1 : 0,
+          expenses_others_input: $('#expenses_others_input').val(),
+          grandTotal: $('#grandTotal').val(),
+
+          perdiem: perdiemItems,
+          transpo: transpoItems,
+          accommodation: accData,
+          miscFee: miscData,
+
+      };
+
+      $.ajax({
+          url: '/save-cash-advance', // your endpoint URL
+          type: 'POST',
+          data: formData,
+          headers: {
+              'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') // if you're using Laravel
+          },
+          success: function(response) {
+              alert('Saved successfully!');
+              console.log(response);
+          },
+          error: function(xhr, status, error) {
+            alert('Saving failed!');
+    
+            // Optionally, log the JSON response if available
+            if (xhr.responseJSON) {
+                console.error('Response JSON:', xhr.responseJSON); // If the server returns JSON error message
+            }
+        }
+      });
+
+      
+  });
+});

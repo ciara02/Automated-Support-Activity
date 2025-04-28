@@ -151,8 +151,9 @@ Route::post('/tab-point-system/delete-attachment', [PointSystemController::class
 
 // ISUPPORT SERVICES
 
-//Cash Advance
+//Cash Advance Request
 Route::get('/cash-advance-request', [CashAdvanceController::class, 'showRequestForm'])->name('cash-advance.request');
+Route::post('/save-cash-advance', [CashAdvanceController::class, 'saveData'])->name('save.data');
 
 // Implementation menu
 Route::get('/tab-isupport-service/implementation', [ISupportController::class, 'implementationIndex'])->name('tab-isupport-service.implementation.index');

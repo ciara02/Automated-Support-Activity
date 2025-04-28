@@ -33,12 +33,17 @@ class CreateTblCashAdvanceRequest extends Migration
             $table->integer('mandays')->nullable();
             $table->decimal('cost_manday', 10, 2)->nullable();
             $table->decimal('proj_cost', 10, 2)->nullable();
+            $table->string('po_number')->nullable();
+            $table->string('so_number')->nullable();
+            $table->string('payment_status')->nullable();
             $table->decimal('expenses', 10, 2)->nullable();
             $table->decimal('margin', 10, 2)->nullable();   
             $table->boolean('charged_to_margin')->default(false);
             $table->boolean('charged_to_parked_funds')->default(false);
             $table->boolean('charged_to_others')->default(false);
+            $table->string('charged_others_input')->nullable();
             $table->string('division')->nullable();
+            $table->string('division2')->nullable();
             $table->string('prod_line')->nullable();
             $table->boolean('expense_DigiOne')->default(false);
             $table->boolean('expense_marketingEvent')->default(false);
@@ -49,6 +54,7 @@ class CreateTblCashAdvanceRequest extends Migration
             $table->boolean('expense_freight')->default(false);
             $table->boolean('expense_representation')->default(false);
             $table->boolean('expense_others')->default(false);
+            $table->string('expense_others_input')->nullable();
             $table->decimal('grand_total', 10, 2)->nullable();
 
         });

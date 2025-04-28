@@ -30,12 +30,17 @@ class tbl_cash_advance_request extends Model
         'mandays', 
         'cost_manday', 
         'proj_cost', 
+        'po_number',
+        'so_number',
+        'payment_status',
         'expenses', 
         'margin' , 
         'charged_to_margin' , 
         'charged_to_parked_funds' , 
         'charged_to_others' ,  
+        'charged_others_input' ,  
         'division' ,  
+        'division2' ,  
         'prod_line' ,  
         'expense_DigiOne' ,  
         'expense_marketingEvent' ,  
@@ -46,6 +51,7 @@ class tbl_cash_advance_request extends Model
         'expense_freight' ,  
         'expense_representation' ,  
         'expense_others' ,  
+        'expense_others_input' ,  
         'grand_total'];
     use HasFactory;
 
