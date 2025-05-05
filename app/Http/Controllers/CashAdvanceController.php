@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\CashAdvanceRequestEmail;
 use App\Models\LDAPEngineer;
 use App\Models\tbl_accomodation;
 use App\Models\tbl_cash_advance_request;
@@ -11,8 +12,10 @@ use App\Models\tbl_project_list;
 use App\Models\tbl_transportation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 
 class CashAdvanceController extends Controller
 {
@@ -20,10 +23,13 @@ class CashAdvanceController extends Controller
     {
         $projectID = $request->query('projectID');
 
-        $projectInfo = tbl_project_list::with('cashAdvance', 'financial_status')
+        $projectInfo = tbl_project_list::with('cashAdvance', 'financial_status', 'cashRequest_status')
             ->where('id', $projectID)
             ->first(); // since you're expecting only one project
         
+         if (!$projectInfo) {
+                abort(404, 'Project not found');
+            }
 
     $ldapUsername = Auth::user()->email;
 
