@@ -42,8 +42,33 @@ const perDiemItems = [
 ];
 
 const perdiemtbody = document.querySelector("#perDiemBody");
+let perDiemTotalInput;
+let perDiemTotalCell;
 
-perDiemItems.forEach(item => {
+function formatNumber(num) {
+  return num.toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+}
+
+function calculatePerDiemTotal() {
+  let total = 0;
+  document.querySelectorAll('input[name="perdiemTotal[]"]').forEach((input) => {
+    const value = parseFloat(input.value.replace(/,/g, "")) || 0;
+    total += value;
+  });
+
+  if (perDiemTotalInput) {
+    perDiemTotalInput.value = formatNumber(total);
+  }
+
+  if (typeof updateGrandTotal === "function") {
+    updateGrandTotal();
+  }
+}
+
+function addPerDiemRow(item = { currency: 'Domestic - PESO', rate: '', days: '', pax: '', total: '' }, includeTotalCell = false) {
   const row = document.createElement("tr");
 
   row.innerHTML = `
@@ -51,13 +76,20 @@ perDiemItems.forEach(item => {
     <td><input type="text" class="form-control no-border rate" name="Rate[]" value="${item.rate}"></td>
     <td><input type="text" class="form-control no-border days" name="days[]" value="${item.days}"></td>
     <td><input type="text" class="form-control no-border pax" name="pax[]" value="${item.pax}"></td>
-    <td><input type="text" class="form-control no-border total" name="perdiemTotal[]" readonly value="0.00"></td>
   `;
 
-  // Append the row to the table body
+  if (includeTotalCell) {
+    perDiemTotalCell = document.createElement("td");
+    perDiemTotalCell.setAttribute("rowspan", "1");
+    perDiemTotalCell.innerHTML = `
+      <input type="text" class="form-control no-border total" name="perdiemTotal[]" readonly value="0.00">
+    `;
+    perDiemTotalInput = perDiemTotalCell.querySelector("input");
+    row.appendChild(perDiemTotalCell);
+  }
+
   perdiemtbody.appendChild(row);
 
-  // Get the inputs
   const rateInput = row.querySelector('.rate');
   const daysInput = row.querySelector('.days');
   const paxInput = row.querySelector('.pax');
@@ -68,79 +100,146 @@ perDiemItems.forEach(item => {
     const days = parseFloat(daysInput.value.replace(/,/g, '')) || 0;
     const pax = parseFloat(paxInput.value.replace(/,/g, '')) || 0;
     const total = rate * days * pax;
-  
-    totalInput.value = total.toFixed(2); // No commas, just plain number
-  
-    updateGrandTotal();
+    totalInput.value = total.toFixed(2);
+    calculatePerDiemTotal(); // Update total
   }
-  // Attach the input listeners
+
   [rateInput, daysInput, paxInput].forEach(input => {
     input.addEventListener('input', calculateTotal);
   });
+}
+
+// Initially add the first row with total row static in the first cell
+perDiemItems.forEach((item, index) => {
+  addPerDiemRow(item, index === 0);
+});
+
+// Set the rowspan for the total cell
+if (perDiemTotalCell) {
+  perDiemTotalCell.setAttribute("rowspan", perDiemItems.length.toString());
+}
+
+// Add button functionality
+document.querySelector("#addPerDiemRow").addEventListener("click", () => {
+  addPerDiemRow(); // Adds a blank/default row
+  const rowCount = perdiemtbody.querySelectorAll("tr").length;
+  perDiemTotalCell.setAttribute("rowspan", rowCount.toString());
+});
+
+document.getElementById("removePerDiemRow").addEventListener("click", () => {
+  const rows = perdiemtbody.querySelectorAll("tr");
+  if (rows.length <= 1) return;
+
+  const lastRow = rows[rows.length - 1];
+  lastRow.remove();
+
+  const updatedRowCount = perdiemtbody.querySelectorAll("tr").length;
+  transpoTotalCell.setAttribute("rowspan", updatedRowCount.toString());
+
+  calculateTranspoTotal();
 });
 
 
 const transpoItems = [
-  { date: "", itemDesc: "", from: "", to: "", amount: "", total: "" },
-  { date: "", itemDesc: "", from: "", to: "", amount: "", total: "" },
-  { date: "", itemDesc: "", from: "", to: "", amount: "", total: "" },
-  { date: "", itemDesc: "", from: "", to: "", amount: "", total: "" },
+  { date: "", itemDesc: "", from: "", to: "", amount: "" },
+  { date: "", itemDesc: "", from: "", to: "", amount: "" },
+  { date: "", itemDesc: "", from: "", to: "", amount: "" },
+  { date: "", itemDesc: "", from: "", to: "", amount: "" },
 ];
 
 const transpoBody = document.getElementById("transpoBody");
-let transpoTotalInput; // To store the total input element
+let transpoTotalInput;
+let transpoTotalCell;
 
 function formatNumber(num) {
-  return num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return num.toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 }
 
 function calculateTranspoTotal() {
   let total = 0;
-  document.querySelectorAll('input[name="transAmount[]"]').forEach(input => {
-    const value = parseFloat(input.value.replace(/,/g, '')) || 0;
+  document.querySelectorAll('input[name="transAmount[]"]').forEach((input) => {
+    const value = parseFloat(input.value.replace(/,/g, "")) || 0;
     total += value;
   });
+
   if (transpoTotalInput) {
     transpoTotalInput.value = formatNumber(total);
   }
 
-  updateGrandTotal();
+  if (typeof updateGrandTotal === "function") {
+    updateGrandTotal();
+  }
 }
 
-transpoItems.forEach((item, index) => {
+function createTranspoRow(item = {}, includeTotalCell = false) {
   const row = document.createElement("tr");
+
   row.innerHTML = `
-    <td><input type="date" class="form-control no-border" name="Date[]"></td>
-    <td><input type="text" class="form-control no-border" name="itemDesc[]" value="${item.itemDesc}"></td>
-    <td><input type="text" class="form-control no-border" name="From[]"></td>
-    <td><input type="text" class="form-control no-border" name="To[]"></td>
-    <td><input type="text" class="form-control no-border transAmount" name="transAmount[]" placeholder="0.00"></td>
-    ${index === 0 ? `<td rowspan="${transpoItems.length}">
-      <input type="text" class="form-control no-border" name="transpoTotal[]" readonly value="0.00">
-    </td>` : ''}
+    <td><input type="date" class="form-control no-border" name="Date[]" value="${item.date || ""}"></td>
+    <td><input type="text" class="form-control no-border" name="itemDesc[]" value="${item.itemDesc || ""}"></td>
+    <td><input type="text" class="form-control no-border" name="From[]" value="${item.from || ""}"></td>
+    <td><input type="text" class="form-control no-border" name="To[]" value="${item.to || ""}"></td>
+    <td><input type="text" class="form-control no-border transAmount" name="transAmount[]" placeholder="0.00" value="${item.amount || ""}"></td>
   `;
+
+  if (includeTotalCell) {
+    transpoTotalCell = document.createElement("td");
+    transpoTotalCell.setAttribute("rowspan", "1");
+    transpoTotalCell.innerHTML = `
+      <input type="text" class="form-control no-border" name="transpoTotal[]" readonly value="0.00">
+    `;
+    transpoTotalInput = transpoTotalCell.querySelector("input");
+    row.appendChild(transpoTotalCell);
+  }
 
   transpoBody.appendChild(row);
 
-  // Store the reference to the total input field
-  if (index === 0) {
-    transpoTotalInput = row.querySelector('input[name="transpoTotal[]"]');
-  }
-
-  // Attach event listener to amount field
   const amountInput = row.querySelector('input[name="transAmount[]"]');
-  amountInput.addEventListener('input', calculateTranspoTotal);
+  amountInput.addEventListener("input", calculateTranspoTotal);
+
+  return row;
+}
+
+// Initialize table
+transpoItems.forEach((item, index) => {
+  createTranspoRow(item, index === 0);
+});
+transpoTotalCell.setAttribute("rowspan", transpoItems.length.toString());
+
+// Add row button handler
+document.getElementById("addTranspoRow").addEventListener("click", () => {
+  createTranspoRow();
+  const rowCount = transpoBody.querySelectorAll("tr").length;
+  transpoTotalCell.setAttribute("rowspan", rowCount.toString());
+});
+
+// Optional: Remove row button
+document.getElementById("removeTranspoRow").addEventListener("click", () => {
+  const rows = transpoBody.querySelectorAll("tr");
+  if (rows.length <= 1) return;
+
+  const lastRow = rows[rows.length - 1];
+  lastRow.remove();
+
+  const updatedRowCount = transpoBody.querySelectorAll("tr").length;
+  transpoTotalCell.setAttribute("rowspan", updatedRowCount.toString());
+
+  calculateTranspoTotal();
 });
 
   
 const accItems = [
-  { hotel: "", rate: "", rooms: "", nights: "", amount: "", total: "" },
-  { hotel: "", rate: "", rooms: "", nights: "", amount: "", total: "" },
-  { hotel: "", rate: "", rooms: "", nights: "", amount: "", total: "" }
+  { hotel: "", rate: "", rooms: "", nights: "", amount: "" },
+  { hotel: "", rate: "", rooms: "", nights: "", amount: "" },
+  { hotel: "", rate: "", rooms: "", nights: "", amount: "" }
 ];
 
 const accBody = document.getElementById("accBody");
-let accTotalInput; // For storing total field reference
+let accTotalInput;
+let accTotalCell;
 
 function formatNumber(num) {
   return num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -155,26 +254,33 @@ function calculateAccTotal() {
   if (accTotalInput) {
     accTotalInput.value = formatNumber(total);
   }
-  updateGrandTotal();
+
+  if (typeof updateGrandTotal === "function") {
+    updateGrandTotal();
+  }
 }
 
-accItems.forEach((item, index) => {
+function createAccRow(item = {}, includeTotalCell = false) {
   const row = document.createElement("tr");
-  row.innerHTML = `
-    <td><input type="text" class="form-control no-border hotel" name="Hotel[]" value="${item.hotel}"></td>
-    <td><input type="text" class="form-control no-border dailyRate" name="DailyRate[]" value="${item.rate}"></td>
-    <td><input type="text" class="form-control no-border rooms" name="rooms[]" value="${item.rooms}"></td>
-    <td><input type="text" class="form-control no-border nights" name="nights[]" value="${item.nights}"></td>
-    <td><input type="text" class="form-control no-border accAmount" name="accAmount[]" readonly></td>
-    ${index === 0 ? `<td rowspan="${accItems.length}">
-      <input type="text" class="form-control no-border" name="accTotal[]" readonly>
-    </td>` : ''}
-  `;
-  accBody.appendChild(row);
 
-  if (index === 0) {
-    accTotalInput = row.querySelector('input[name="accTotal[]"]');
+  row.innerHTML = `
+    <td><input type="text" class="form-control no-border hotel" name="Hotel[]" value="${item.hotel || ''}"></td>
+    <td><input type="text" class="form-control no-border dailyRate" name="DailyRate[]" value="${item.rate || ''}"></td>
+    <td><input type="text" class="form-control no-border rooms" name="rooms[]" value="${item.rooms || ''}"></td>
+    <td><input type="text" class="form-control no-border nights" name="nights[]" value="${item.nights || ''}"></td>
+    <td><input type="text" class="form-control no-border accAmount" name="accAmount[]" readonly></td>
+  `;
+
+  // Only add the total cell to the first row
+  if (includeTotalCell) {
+    accTotalCell = document.createElement("td");
+    accTotalCell.setAttribute("rowspan", "1");
+    accTotalCell.innerHTML = `<input type="text" class="form-control no-border" name="accTotal[]" readonly value="0.00">`;
+    accTotalInput = accTotalCell.querySelector("input");
+    row.appendChild(accTotalCell);
   }
+
+  accBody.appendChild(row);
 
   const dailyRateInput = row.querySelector('.dailyRate');
   const roomsInput = row.querySelector('.rooms');
@@ -186,16 +292,45 @@ accItems.forEach((item, index) => {
     const rooms = parseFloat(roomsInput.value) || 0;
     const nights = parseFloat(nightsInput.value) || 0;
     const amount = dailyRate * rooms * nights;
-    amountInput.value = amount > 0 ? amount.toFixed(2) : "";
-    calculateAccTotal(); // Update total after changing amount
+    amountInput.value = amount > 0 ? formatNumber(amount) : "";
+    calculateAccTotal();
   }
 
   dailyRateInput.addEventListener('input', updateAmount);
   roomsInput.addEventListener('input', updateAmount);
   nightsInput.addEventListener('input', updateAmount);
 
-  // Initial calculation
   updateAmount();
+}
+
+// Initialize rows
+accItems.forEach((item, index) => {
+  createAccRow(item, index === 0); // only first row gets total cell
+});
+accTotalCell.setAttribute("rowspan", accItems.length.toString());
+
+// Add row
+document.getElementById("addAccRow").addEventListener("click", () => {
+  createAccRow();
+
+  // Update rowspan of total cell
+  const rowCount = accBody.querySelectorAll("tr").length;
+  accTotalCell.setAttribute("rowspan", rowCount.toString());
+});
+
+// Remove last row
+document.getElementById("removeAccRow").addEventListener("click", () => {
+  const rows = accBody.querySelectorAll("tr");
+  if (rows.length <= 1) return; // Don't remove the first row
+
+  const lastRow = rows[rows.length - 1];
+  lastRow.remove();
+
+  // Update rowspan
+  const updatedRowCount = accBody.querySelectorAll("tr").length;
+  accTotalCell.setAttribute("rowspan", updatedRowCount.toString());
+
+  calculateAccTotal();
 });
 
 // Function to calculate total

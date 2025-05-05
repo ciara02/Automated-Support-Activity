@@ -405,25 +405,30 @@
                     </div>
                     <div class="card-body">
                         <div class="container">
-                            <h5><u>Per Diem</u></h5>
-                            <table class="table table-bordered" id="inputTable">
-                              <thead class="table-light">
-                                <tr>
-                                  <th>Currency</th>
-                                  <th>Rate</th>
-                                  <th>No. of Days</th>
-                                  <th>No. of Pax </th>
-                                  <th>Total </th>
-                                </tr>
-                              </thead>
-                              <tbody id="perDiemBody">
-
-                              </tbody>
-                            </table>
-                          </div>
+                          <h5><u>Per Diem</u></h5>
                           
+                          <table class="table table-bordered" id="inputTable">
+                            <thead class="table-light">
+                              <tr>
+                                <th>Currency</th>
+                                <th>Rate</th>
+                                <th>No. of Days</th>
+                                <th>No. of Pax</th>
+                                <th>Total</th>
+                              </tr>
+                            </thead>
+                            <tbody id="perDiemBody">
+                            </tbody>
+                          </table>
+                      
+                          <div class="text-end mt-2">
+                            <button type="button" id="addPerDiemRow" class="btn btn-primary">Add Row</button>
+                            <button type="button" id="removePerDiemRow" class="btn btn-danger">Remove Row</button>
 
-                    </div>
+                          </div>
+                        </div>
+                      </div>
+                      
                     <div class="card-body">
                         <div class="container">
                             <h5><u>Transportation</u></h5>
@@ -443,7 +448,10 @@
                                 </tbody>
                             </table>
                         </div>
-                          
+                        <div class="text-end mt-2">
+                            <button type="button" id="addTranspoRow" class="btn btn-primary">Add Row</button>
+                            <button type="button" id="removeTranspoRow" class="btn btn-danger">Remove Row</button>
+                        </div>
 
                     </div>
                     <div class="card-body">
@@ -464,7 +472,10 @@
  
                                 </tbody>
                             </table>
-                          
+                            <div class="text-end mt-2">
+                                <button type="button" id="addAccRow" class="btn btn-primary">Add Row</button>
+                                <button type="button" id="removeAccRow" class="btn btn-danger">Remove row</button>
+                              </div>
                           </div>
                           
 
