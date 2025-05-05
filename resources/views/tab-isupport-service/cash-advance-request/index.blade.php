@@ -490,7 +490,7 @@
                 <div class="row mb-4">
                     <div class="col text-center">
                         <button type="button" class="btn btn-success me-1" id="saveRequest">Save</button>
-                        <button type="button" class="btn btn-warning me-1" id="confirmBtn">For Approval</button>
+                        <button type="button" class="btn btn-warning me-1" id="saveRequest">Submit for Approval</button>
                     </div>
                 </div>
                 <!-- End Buttons -->

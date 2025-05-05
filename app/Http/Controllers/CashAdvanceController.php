@@ -198,8 +198,12 @@ public function saveData(Request $request)
                 $misc->misc_total = $item['total'] ?? null;
                 $misc->save();
             }
-        }
-
+        $record = tbl_cash_advance_request::with([
+            'per_diem',
+            'transportation',
+            'accommodation',
+            'miscFee'
+        ])->findOrFail($projectID);
         // Respond with success message
         return response()->json(['message' => 'Saved successfully!'], 200);
     } catch (\Exception $e) {
