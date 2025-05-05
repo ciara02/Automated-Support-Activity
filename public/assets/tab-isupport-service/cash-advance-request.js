@@ -521,3 +521,17 @@ $(document).ready(function() {
     });
   });
 });
+document.getElementById('back').addEventListener('click', function () {
+  window.close(); // Try to close the tab
+
+  // Fallback: If tab doesn't close, go back or redirect
+  setTimeout(() => {
+      if (!window.closed) {
+          if (document.referrer && document.referrer !== window.location.href) {
+              history.back();
+          } else {
+              window.location.href = '/tab-isupport-service/implementation'; // fallback URL
+          }
+      }
+  }, 200);
+});

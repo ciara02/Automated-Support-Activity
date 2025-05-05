@@ -500,7 +500,7 @@
                 <!-- Buttons -->
                 <div class="row mb-4">
                     <div class="col text-center">
-                        <button type="button" class="btn btn-success me-1" id="saveRequest">Save</button>
+                        <button type="button" class="btn btn-danger me-1" id="back">Back</button>
                         <button type="button" class="btn btn-warning me-1" id="saveRequest">Submit for Approval</button>
                     </div>
                 </div>
@@ -508,6 +508,11 @@
             </div>
         </div>
     </div>
+    <footer>
+        <div style="margin-top: 20px; text-align: center;">
+            <p>© 2025 Copyright VST ECS Phils., Inc. All rights reserved..</p>
+        </div>
+    </footer>
     <!-- Your form or other content will go here -->
    
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
