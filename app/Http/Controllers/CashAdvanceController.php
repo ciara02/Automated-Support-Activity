@@ -12,6 +12,7 @@ use App\Models\tbl_transportation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class CashAdvanceController extends Controller
 {
@@ -204,6 +205,17 @@ public function saveData(Request $request)
             'accommodation',
             'miscFee'
         ])->findOrFail($projectID);
+        $lastEmailSent = Cache::get('last_email_sent_' . $record->id);
+        
+        if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
+            Mail::to('ciara_dymosco@msi-ecs.com.ph')
+                ->send(new CashAdvanceRequestEmail($record, $requestUrl));
+        
+            Cache::put('last_email_sent_' . $record->id, now(), 3);
+        } else {
+            Log::info("Email throttled — recently sent.");
+        }        
+        
         // Respond with success message
         return response()->json(['message' => 'Saved successfully!'], 200);
     } catch (\Exception $e) {
