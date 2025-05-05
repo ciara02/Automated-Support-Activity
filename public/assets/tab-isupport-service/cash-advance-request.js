@@ -421,112 +421,103 @@ $(document).ready(function() {
     });
 
 
-      var formData = {
-          projectID: projectID,
-          status: $('#projstatus').val(), 
-          requestedby_approval: $('#requestedby_approval').val(),
-          fileddate_approval: $('#fileddate_approval').val(),
-          PersonImplement_approval: $('#PersonImplement_approval').val(),
-          Reseller_approval: $('#Reseller_approval').val(),
-          Project_approval: $('#Project_approval').val(),
-          Contact_approval: $('#Contact_approval').val(),
-          Location_approval: $('#Location_approval').val(),
-          Emailaddress_approval: $('#Emailaddress_approval').val(),
-          Datestart_approval: $('#Datestart_approval').val(),
-          Enduser_approval: $('#Enduser_approval').val(),
-          Dateend_approval: $('#Dateend_approval').val(),
-          ContactPerson_approval: $('#ContactPerson_approval').val(),
-          Mandays_approval: $('#Mandays_approval').val(),
-          Emailaddress2_approval: $('#Emailaddress2_approval').val(),
-          Costmanday_approval: $('#Costmanday_approval').val(),
-          Address_approval: $('#Address_approval').val(),
-          ProjectCost_approval: $('#ProjectCost_approval').val(),
-          PONumber_approval: $('#PONumber_approval').val(),
-          SONumber_approval: $('#SONumber_approval').val(),
-          Expenses_approval: $('#Expenses_approval').val(),
-          PaymentStatus_approval: $('#PaymentStatus_approval').val(),
-          Margin_approval: $('#Margin_approval').val(),
-          margin: $('#margin1').is(':checked') ? 1 : 0,  
-          parkedFunds: $('#parkedFunds').is(':checked') ? 1 : 0,  
-          others: $('#others').is(':checked') ? 1 : 0,          
-          charged_others: $('#charged_others').val(),
-          division1: $('#division1').val(),
-          division2: $('#division2').val(),
-          prodLine_approval: $('#prodLine_approval').val(),
-          DigiOne: $('#DigiOne').is(':checked') ? 1 : 0,
-          MarketingEvent: $('#MarketingEvent').is(':checked') ? 1 : 0,
-          Travel: $('#Travel').is(':checked') ? 1 : 0,
-          Training: $('#Training').is(':checked') ? 1 : 0,
-          Promos: $('#Promos').is(':checked') ? 1 : 0,
-          Advertising: $('#Advertising').is(':checked') ? 1 : 0,
-          Freight: $('#Freight').is(':checked') ? 1 : 0,
-          Representation: $('#Representation').is(':checked') ? 1 : 0,
-          expenses_Others: $('#expenses_Others').is(':checked') ? 1 : 0,
-          expenses_others_input: $('#expenses_others_input').val(),
-          grandTotal: $('#grandTotal').val(),
+    let formData = {
+      projectID,
+      projectName,
+      status: $('#projstatus').val(),
+      requestedby_approval: $('#requestedby_approval').val(),
+      requestedby_email: $('#requestedByEmail').val(),
+      fileddate_approval: $('#fileddate_approval').val(),
+      PersonImplement_approval: $('#PersonImplement_approval').val(),
+      Reseller_approval: $('#Reseller_approval').val(),
+      Project_approval: $('#Project_approval').val(),
+      Contact_approval: $('#Contact_approval').val(),
+      Location_approval: $('#Location_approval').val(),
+      Emailaddress_approval: $('#Emailaddress_approval').val(),
+      Datestart_approval: $('#Datestart_approval').val(),
+      Enduser_approval: $('#Enduser_approval').val(),
+      Dateend_approval: $('#Dateend_approval').val(),
+      ContactPerson_approval: $('#ContactPerson_approval').val(),
+      Mandays_approval: $('#Mandays_approval').val(),
+      Emailaddress2_approval: $('#Emailaddress2_approval').val(),
+      Costmanday_approval: $('#Costmanday_approval').val(),
+      Address_approval: $('#Address_approval').val(),
+      ProjectCost_approval: $('#ProjectCost_approval').val(),
+      PONumber_approval: $('#PONumber_approval').val(),
+      SONumber_approval: $('#SONumber_approval').val(),
+      Expenses_approval: $('#Expenses_approval').val(),
+      PaymentStatus_approval: $('#PaymentStatus_approval').val(),
+      Margin_approval: $('#Margin_approval').val(),
+      margin: $('#margin1').is(':checked') ? 1 : 0,
+      parkedFunds: $('#parkedFunds').is(':checked') ? 1 : 0,
+      others: $('#others').is(':checked') ? 1 : 0,
+      charged_others: $('#charged_others').val(),
+      division1: $('#division1').val(),
+      division2: $('#division2').val(),
+      prodLine_approval: $('#prodLine_approval').val(),
+      DigiOne: $('#DigiOne').is(':checked') ? 1 : 0,
+      MarketingEvent: $('#MarketingEvent').is(':checked') ? 1 : 0,
+      Travel: $('#Travel').is(':checked') ? 1 : 0,
+      Training: $('#Training').is(':checked') ? 1 : 0,
+      Promos: $('#Promos').is(':checked') ? 1 : 0,
+      Advertising: $('#Advertising').is(':checked') ? 1 : 0,
+      Freight: $('#Freight').is(':checked') ? 1 : 0,
+      Representation: $('#Representation').is(':checked') ? 1 : 0,
+      expenses_Others: $('#expenses_Others').is(':checked') ? 1 : 0,
+      expenses_others_input: $('#expenses_others_input').val(),
+      grandTotal: $('#grandTotal').val(),
 
-          perdiem: perdiemItems,
-          transpo: transpoItems,
-          accommodation: accData,
-          miscFee: miscData,
+      perdiem: perdiemItems,
+      transpo: transpoItems,
+      accommodation: accData,
+      miscFee: miscData
+    };
 
-      };
+    Swal.fire({
+      title: 'Submit for Approval?',
+      text: 'Once submitted, the request will be sent for approval and will no longer be editable.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes, Submit',
+      cancelButtonText: 'No, Cancel',
+      reverseButtons: true
+    }).then((result) => {
+      if (result.isConfirmed) {
+        $('#saveRequest').hide();
+        $('#projstatus').html("<div class='alert alert-warning'>For Approval</div>");
+        $('#loading-spinner').show();
 
-      $.ajax({
-        url: '/save-cash-advance', // your endpoint URL
-        type: 'POST',
-        data: formData,
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') // if you're using Laravel
-        },
-        beforeSend: function() {
-            // Confirmation dialog before saving
+        $.ajax({
+          url: '/save-cash-advance',
+          type: 'POST',
+          data: formData,
+          headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+          },
+          success: function (response) {
+            $('#loading-spinner').hide();
             Swal.fire({
-                title: 'Are you sure you want to save?',
-                text: 'Once saved, the data will not be editable.',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Yes, Save it!',
-                cancelButtonText: 'No, Cancel',
-                reverseButtons: true
-            }).then((result) => {
-                if (result.isConfirmed) {
-                $('#confirmBtn').show();
-                $('#saveRequest').hide();
-                    $.ajax({
-                        url: '/save-cash-advance',
-                        type: 'POST',
-                        data: formData,
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') // if you're using Laravel
-                        },
-                        success: function(response) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Saved successfully!',
-                                text: 'Your data has been saved and is not editable.',
-                            });
-                            console.log(response);
-                        },
-                        error: function(xhr, status, error) {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Saving failed!',
-                                text: 'There was an error saving your data. Please try again.',
-                            });
-    
-                            // Optionally, log the JSON response if available
-                            if (xhr.responseJSON) {
-                                console.error('Response JSON:', xhr.responseJSON); // If the server returns JSON error message
-                            }
-                        }
-                    });
-                } else {
-                    // If the user cancels, show a message or do nothing
-                    Swal.fire('Cancelled', 'Your data was not saved.', 'info');
-                }
+              icon: 'success',
+              title: 'Request Submitted!',
+              text: 'Please wait for the manager/supervisor to approve your request',
             });
-        }
-    });      
+            console.log(response);
+          },
+          error: function (xhr, status, error) {
+            $('#loading-spinner').hide();
+            Swal.fire({
+              icon: 'error',
+              title: 'Submission Failed!',
+              text: 'There was an error submitting your request. Please try again.',
+            });
+            if (xhr.responseJSON) {
+              console.error('Response JSON:', xhr.responseJSON);
+            }
+          }
+        });
+      } else {
+        Swal.fire('Cancelled', 'Your approval request was not submitted.', 'info');
+      }
+    });
   });
 });

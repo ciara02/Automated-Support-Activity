@@ -18,6 +18,17 @@
     
 </head>
 <body class="">
+
+    <div id="loading-spinner" style="display: none;">
+        <div class="loading-overlay"></div>
+        <div class="loading-content">
+            <div class="progress" style="width: 500px; height: 10px;">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-info" 
+                     role="progressbar" style="width: 100%"></div>
+            </div>
+            <p class="text-light mt-2">Sending your request...</p>
+        </div>
+    </div>   
     <div class=" mt-4">
         <div class="row justify-content-center">
             <div class="col-md-10">
