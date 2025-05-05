@@ -12,8 +12,12 @@ class tbl_cash_advance_request extends Model
 
     protected $primaryKey = 'proj_id';
     protected $fillable = [
+        'project_type',
         'status' , 
         'requested_by', 
+        'requester_email', 
+        'approver_email', 
+        'approver_name', 
         'person_implementing', 
         'date_filed', 
         'reseller_name', 
@@ -57,20 +61,20 @@ class tbl_cash_advance_request extends Model
 
     public function per_diem()
     {
-        return $this->hasMany(tbl_per_diem::class, 'proj_id', 'perDiem_id');
+        return $this->hasMany(tbl_per_diem::class, 'perDiem_id', 'proj_id');
     }
     public function transportation()
     {
-        return $this->hasMany(tbl_transportation::class, 'proj_id', 'transpo_id');
+        return $this->hasMany(tbl_transportation::class, 'transpo_id', 'proj_id');
     }
     
     public function accommodation()
     {
-        return $this->hasMany(tbl_accomodation::class, 'proj_id', 'accomodation_id');
+        return $this->hasMany(tbl_accomodation::class, 'accomodation_id', 'proj_id');
     }
 
     public function miscFee()
     {
-        return $this->hasMany(tbl_misc_fee::class, 'proj_id', 'misc_id');
+        return $this->hasMany(tbl_misc_fee::class, 'misc_id', 'proj_id');
     }
 }

@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function () {
       let expenses = parseFloat(expensesInput.value.replace(/,/g, '')) || 0;
       let margin = projectCost - expenses;
 
-      marginInput.value = margin.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      marginInput.value = margin.toFixed(2); 
   }
 
   // Run calculation on input
@@ -51,7 +51,7 @@ perDiemItems.forEach(item => {
     <td><input type="text" class="form-control no-border rate" name="Rate[]" value="${item.rate}"></td>
     <td><input type="text" class="form-control no-border days" name="days[]" value="${item.days}"></td>
     <td><input type="text" class="form-control no-border pax" name="pax[]" value="${item.pax}"></td>
-    <td><input type="text" class="form-control no-border total" name="perdiemTotal[]" value="${item.total}" readonly placeholder="0.00"></td>
+    <td><input type="text" class="form-control no-border total" name="perdiemTotal[]" readonly value="0.00"></td>
   `;
 
   // Append the row to the table body
@@ -68,15 +68,11 @@ perDiemItems.forEach(item => {
     const days = parseFloat(daysInput.value.replace(/,/g, '')) || 0;
     const pax = parseFloat(paxInput.value.replace(/,/g, '')) || 0;
     const total = rate * days * pax;
-
-    totalInput.value = total.toLocaleString(undefined, {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    });
-
+  
+    totalInput.value = total.toFixed(2); // No commas, just plain number
+  
     updateGrandTotal();
   }
-
   // Attach the input listeners
   [rateInput, daysInput, paxInput].forEach(input => {
     input.addEventListener('input', calculateTotal);
@@ -120,7 +116,7 @@ transpoItems.forEach((item, index) => {
     <td><input type="text" class="form-control no-border" name="To[]"></td>
     <td><input type="text" class="form-control no-border transAmount" name="transAmount[]" placeholder="0.00"></td>
     ${index === 0 ? `<td rowspan="${transpoItems.length}">
-      <input type="text" class="form-control no-border" name="transpoTotal[]" readonly placeholder="0.00">
+      <input type="text" class="form-control no-border" name="transpoTotal[]" readonly value="0.00">
     </td>` : ''}
   `;
 
@@ -190,7 +186,7 @@ accItems.forEach((item, index) => {
     const rooms = parseFloat(roomsInput.value) || 0;
     const nights = parseFloat(nightsInput.value) || 0;
     const amount = dailyRate * rooms * nights;
-    amountInput.value = amount.toFixed(2);
+    amountInput.value = amount > 0 ? amount.toFixed(2) : "";
     calculateAccTotal(); // Update total after changing amount
   }
 
@@ -289,9 +285,9 @@ particulars.forEach((item, index) => {
 
     division1.addEventListener('change', function () {
         if (this.value === 'TPSA') {
-            division2.value = 'TPSA2';
+            division2.value = 'TPS A';
         } else if (this.value === 'TPSB') {
-            division2.value = 'TPSB2';
+            division2.value = 'TPS B';
         }
     });
 });
@@ -329,97 +325,65 @@ function updateGrandTotal() {
   }
 }
 
-$('#confirmBtn').hide();
 
 $(document).ready(function() {
   $('#saveRequest').on('click', function() {
-    $('#projstatus').html("<div class='alert alert-warning'>DRAFT</div>");
     let projectID = $('#projectID').val();
+    let projectName = $('#projectTypeName').val();
 
     let perdiemItems = [];
     let transpoItems = [];
     let accData = [];
     let miscData = [];
 
-    console.log('Fetching rows from perDiemBody...');
-    
-    $('#perDiemBody tr').each(function() {
-        // Find input values in the current row
-        var currency = $(this).find('input[name="Currency[]"]').val();
-        var rate = $(this).find('input[name="Rate[]"]').val();
-        var days = $(this).find('input[name="days[]"]').val();
-        var pax = $(this).find('input[name="pax[]"]').val();
-        var total = $(this).find('input[name="perdiemTotal[]"]').val();
-      
-        // Only push if there's actual data in any of the fields
-        if (currency || rate || days || pax || total) {
-            perdiemItems.push({
-                currency: currency,
-                rate: rate,
-                days: days,
-                pax: pax,
-                total: total
-            });
-        }
+    $('#perDiemBody tr').each(function () {
+      let currency = $(this).find('input[name="Currency[]"]').val();
+      let rate = $(this).find('input[name="Rate[]"]').val();
+      let days = $(this).find('input[name="days[]"]').val();
+      let pax = $(this).find('input[name="pax[]"]').val();
+      let total = $(this).find('input[name="perdiemTotal[]"]').val();
+
+      if (currency || rate || days || pax || total) {
+        perdiemItems.push({ currency, rate, days, pax, total });
+      }
     });
 
-    $('#transpoBody tr').each(function() {
-      var date = $(this).find('input[name="Date[]"]').val();
-      var itemDesc = $(this).find('input[name="itemDesc[]"]').val();
-      var from = $(this).find('input[name="From[]"]').val();
-      var to = $(this).find('input[name="To[]"]').val();
-      var amount = $(this).find('input[name="transAmount[]"]').val();
-      var total = $(this).find('input[name="transpoTotal[]"]').val();
-    
-      // Only push if there's actual data
+    $('#transpoBody tr').each(function () {
+      let date = $(this).find('input[name="Date[]"]').val();
+      let itemDesc = $(this).find('input[name="itemDesc[]"]').val();
+      let from = $(this).find('input[name="From[]"]').val();
+      let to = $(this).find('input[name="To[]"]').val();
+      let amount = $(this).find('input[name="transAmount[]"]').val();
+      let total = $(this).find('input[name="transpoTotal[]"]').val();
+
       if (date || itemDesc || from || to || amount || total) {
-        transpoItems.push({
-          date: date,
-          itemDesc: itemDesc,
-          from: from,
-          to: to,
-          amount: amount,
-          total: total
-        });
+        transpoItems.push({ date, itemDesc, from, to, amount, total });
       }
     });
-    
-    $('#accBody tr').each(function() {
-      var hotel = $(this).find('input[name="Hotel[]"]').val();
-      var dailyRate = $(this).find('input[name="DailyRate[]"]').val();
-      var rooms = $(this).find('input[name="rooms[]"]').val();
-      var nights = $(this).find('input[name="nights[]"]').val();
-      var amount = $(this).find('input[name="accAmount[]"]').val();
-      var total = $(this).find('input[name="accTotal[]"]').val();
-  
+
+    $('#accBody tr').each(function () {
+      let hotel = $(this).find('input[name="Hotel[]"]').val();
+      let dailyRate = $(this).find('input[name="DailyRate[]"]').val();
+      let rooms = $(this).find('input[name="rooms[]"]').val();
+      let nights = $(this).find('input[name="nights[]"]').val();
+      let amount = $(this).find('input[name="accAmount[]"]').val();
+      let total = $(this).find('input[name="accTotal[]"]').val();
+
       if (hotel || dailyRate || rooms || nights || amount || total) {
-        accData.push({
-          hotel: hotel,
-          rate: dailyRate,
-          rooms: rooms,
-          nights: nights,
-          amount: amount,
-          total: total
-        });
+        accData.push({ hotel, rate: dailyRate, rooms, nights, amount, total });
       }
     });
 
-    $('#miscBody tr').each(function() {
-      var particular = $(this).find('input[name="particulars[]"]').val();
-      var pax = $(this).find('input[name="miscPax[]"]').val();
-      var amount = $(this).find('input[name="miscAmount[]"]').val();
-      var total = $(this).find('input[name="miscTotal[]"]').val();
-  
+    $('#miscBody tr').each(function () {
+      let particular = $(this).find('input[name="particulars[]"]').val();
+      let pax = $(this).find('input[name="miscPax[]"]').val();
+      let amount = $(this).find('input[name="miscAmount[]"]').val();
+      let total = $(this).find('input[name="miscTotal[]"]').val();
+
       if (particular || pax || amount || total) {
-        miscData.push({
-          particular: particular,
-          pax: pax,
-          amount: amount,
-          total: total
-        });
+        miscData.push({ particular, pax, amount, total });
       }
     });
-
 
     let formData = {
       projectID,

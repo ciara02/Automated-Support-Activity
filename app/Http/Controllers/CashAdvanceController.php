@@ -150,8 +150,10 @@ public function saveData(Request $request)
 {
     $projectID = $request->input('projectID');
     $validated = $request->validate([
+        'projectName' => 'nullable|string',
         'status' => 'nullable|string|max:255',
-        'requestedby_approval' => 'nullable|string|max:255',
+        'requestedby_approval' => 'nullable|string|max:255',   
+        'requestedby_email' => 'nullable|string|max:255',
         'fileddate_approval' => 'nullable|date|max:255',
         'PersonImplement_approval' => 'nullable|string|max:255',
         'Reseller_approval' => 'nullable|string|max:255',
@@ -202,8 +204,10 @@ public function saveData(Request $request)
     try {
         $data = new tbl_cash_advance_request();
         $data->proj_id = $projectID;
-        $data->status = 'Draft';
+        $data->status = 'For Approval';
+        $data->project_type = $validated['projectName'] ?? null;
         $data->requested_by = $validated['requestedby_approval'] ?? null;
+        $data->requester_email = $validated['requestedby_email'] ?? null;
         $data->date_filed = $validated['fileddate_approval'] ?? null;
         $data->person_implementing = $validated['PersonImplement_approval'] ?? null;
         $data->reseller_name = $validated['Reseller_approval'] ?? null;
