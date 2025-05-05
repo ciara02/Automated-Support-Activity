@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\CashAdvanceRequestApproved;
+use App\Mail\CashAdvanceRequestDisapproved;
 use App\Mail\CashAdvanceRequestEmail;
 use App\Models\LDAPEngineer;
 use App\Models\tbl_accomodation;
@@ -43,6 +45,105 @@ class CashAdvanceController extends Controller
     }
 
     return view('tab-isupport-service.cash-advance-request.index' , compact('projectInfo','ldapEngineer')); // assumes you have resources/views/cashadvance/request.blade.php
+}
+
+public function approvalRequestView($hash)
+{
+    $record = tbl_cash_advance_request::with([
+        'per_diem',
+        'transportation',
+        'accommodation',
+        'miscFee'
+    ])->where('hash', $hash)->firstOrFail();
+    
+    $approvalRequestViewUrl = route('cash-advance.request.view', ['hash' => $record->hash]);
+    $approveUrl = route('cash-advance.request.approve', ['hash' => $record->hash]);
+    $disapproveUrl = route('cash-advance.request.disapprove', ['hash' => $record->hash]);
+
+    // Return view with individual variables
+    return view('tab-isupport-service.cash-advance-request.approvalRequest', compact('record', 'approvalRequestViewUrl', 'approveUrl', 'disapproveUrl'));
+}
+
+public function approve(Request $request, $hash)
+{
+    $record = tbl_cash_advance_request::with([
+        'per_diem',
+        'transportation',
+        'accommodation',
+        'miscFee'
+    ])->where('hash', $hash)->first();
+
+    if (!$record) {
+        abort(404, 'Cash advance request not found');
+    }
+
+    $approvalRequestViewUrl = route('cash-advance.request.view', ['hash' => $record->hash]);
+    $approveUrl = route('cash-advance.request.approve', ['hash' => $record->hash]);
+    $disapproveUrl = route('cash-advance.request.disapprove', ['hash' => $record->hash]);
+
+    $requestUrl = [
+        'approvalRequestView'=> route('cash-advance.request.view', ['hash' => $record->hash]),
+        'approve' => route('cash-advance.request.approve', ['hash' => $record->hash]),
+        'disapprove' => route('cash-advance.request.disapprove', ['hash' => $record->hash]),
+    ];     
+
+
+    $record->status = 'Approved';
+    $record->approver_email = Auth::user()->email ?? 'Unknown User';
+    $record->approver_name = Auth::user()->name ?? 'Unknown User';
+    $record->save();
+
+    $lastEmailSent = Cache::get('last_email_sent_' . $record->id);
+        
+    if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
+        Mail::to( $record->requester_email)
+            ->send(new CashAdvanceRequestApproved($record, $requestUrl));
+    
+        Cache::put('last_email_sent_' . $record->id, now(), 3);
+    } else {
+        Log::info("Email throttled — recently sent.");
+    }    
+
+
+    return view('tab-isupport-service.cash-advance-request.approvalRequest', compact('record', 'approvalRequestViewUrl', 'approveUrl', 'disapproveUrl'));
+}
+
+public function disapprove(Request $request, $hash)
+{
+    $record = tbl_cash_advance_request::with([
+        'per_diem',
+        'transportation',
+        'accommodation',
+        'miscFee'
+    ])->where('hash', $hash)->first();
+
+    if (!$record) {
+        abort(404, 'Cash advance request not found');
+    }
+
+    $approvalRequestViewUrl = route('cash-advance.request.view', ['hash' => $record->hash]);
+    $approveUrl = route('cash-advance.request.approve', ['hash' => $record->hash]);
+    $disapproveUrl = route('cash-advance.request.disapprove', ['hash' => $record->hash]);
+
+    $record->status = 'Disapproved';
+    $record->approver_email = Auth::user()->email ?? 'Unknown User';
+    $record->approver_name = Auth::user()->name ?? 'Unknown User';
+    $record->save();
+
+    $lastEmailSent = Cache::get('last_email_sent_' . $record->id);
+        
+    if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
+        Mail::to($record->requester_email)
+            ->send(new CashAdvanceRequestDisapproved($record));
+    
+        Cache::put('last_email_sent_' . $record->id, now(), 3);
+    } else {
+        Log::info("Email throttled — recently sent.");
+    }    
+
+
+
+    return view('tab-isupport-service.cash-advance-request.approvalRequest', compact('record', 'approvalRequestViewUrl', 'approveUrl', 'disapproveUrl'));
 }
 
 public function saveData(Request $request)

@@ -154,6 +154,8 @@ Route::post('/tab-point-system/delete-attachment', [PointSystemController::class
 //Cash Advance Request
 Route::get('/cash-advance-request', [CashAdvanceController::class, 'showRequestForm'])->name('cash-advance.request');
 Route::get('/cash-advance/approvalRequest/{hash}', [CashAdvanceController::class, 'approvalRequestView'])->name('cash-advance.request.view');
+Route::get('/cash-advance/approve/{hash}', [CashAdvanceController::class, 'approve'])->name('cash-advance.request.approve');
+Route::get('/cash-advance/disapprove/{hash}', [CashAdvanceController::class, 'disapprove'])->name('cash-advance.request.disapprove');
 Route::post('/save-cash-advance', [CashAdvanceController::class, 'saveData'])->name('save.data');
 
 // Implementation menu
