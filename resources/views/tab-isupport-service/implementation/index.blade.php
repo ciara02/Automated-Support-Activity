@@ -108,7 +108,7 @@
                         {{-- table rows loops here --}}
                         @if (isset($implementationProjects))
                             @foreach ($implementationProjects as $project)
-                                <tr data-createdby="{{ $project->created_by }}" data-proj="{{ $project->proj_code }}"
+                                <tr data-cashreqstatus="{{optional($project->cashRequest_status)->status}}" data-createdby="{{ $project->created_by }}" data-proj="{{ $project->proj_code }}"
                                     data-id="@foreach ($project->getTeamMember as $teamMemberID){{ $teamMemberID->project_id }}, @endforeach"
                                     data-type="{{ optional($project->project_type)->name }}" data-manager="{{ $project->PM }}"
                                     data-members="@foreach ($project->getTeamMember as $teamMember){{ $teamMember->eng_name }}, @endforeach"
@@ -218,6 +218,7 @@
     <script src="{{ asset('assets/tab-isupport-service/act-report-form-script.js') }}"></script>
     <script src="{{ asset('assets/tab-isupport-service/act-report-modal.js') }}"></script>
     <script src="{{ asset('assets/template/forward.js') }}"></script>
+    <script src="{{ asset('assets/tab-isupport-service/cash-request-fetch-status.js') }}"></script>
 
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>

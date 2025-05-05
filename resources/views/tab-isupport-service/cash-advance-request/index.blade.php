@@ -29,14 +29,17 @@
             <p class="text-light mt-2">Sending your request...</p>
         </div>
     </div>   
+    
     <div class=" mt-4">
         <div class="row justify-content-center">
             <div class="col-md-10">
-                <p class="title mt-4 mb-4">Implementation Budget Request</p>
+                <p class="title mt-4 mb-4">{{ $projectInfo->project_type->name}} Budget Request</p>
                 <div class="mt-2 ps-2">
                     <p class="reportstatus" id="completionstatus" style="display: flex; align-items: center;">
                         Status: <span class="status" id="projstatus" name="status"></span>
                         <input type="hidden" id="projectID" name="projectID" value="{{ $projectInfo->id }}">
+                        <input type="hidden" id="projectTypeName" name="projectTypeName" value="{{ $projectInfo->project_type->name ?? ''  }}">
+                        <input type="hidden" id="requestedByEmail" name="requestedByEmail" value="{{ Auth::user()->email }}">
                     </p>
                 </div>
 
@@ -332,9 +335,9 @@
                         </div>
                         <div class="input-group mb-2">
                             <span class="input-group-text" style="font-size: 14px;"><b><i>Product Line:</i></b></span>
-                            <select class="form-control" id="division2" name="division2">
-                                <option value="TPSA2" >TPS A</option>
-                                <option value="TPSB2">TPS B</option>
+                            <select class="form-control" id="division2" name="division2" disabled>
+                                <option value="TPS A" >TPS A</option>
+                                <option value="TPS B">TPS B</option>
                             </select>
                             <input type="text" autocomplete="off" class="form-control"
                                 id="prodLine_approval" name="txtprodLine " style="width: 1000px;"
