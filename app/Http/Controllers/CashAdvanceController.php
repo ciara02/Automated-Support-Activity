@@ -143,6 +143,7 @@ public function saveData(Request $request)
         $data->expense_others_input = $validated['expenses_others_input'] ?? null;
         $data->grand_total = $validated['grandTotal'] ?? null;
       
+        $data->hash = Str::uuid();
         $data->save();
 
 
@@ -205,12 +206,21 @@ public function saveData(Request $request)
                 $misc->misc_total = $item['total'] ?? null;
                 $misc->save();
             }
+        }
+
         $record = tbl_cash_advance_request::with([
             'per_diem',
             'transportation',
             'accommodation',
             'miscFee'
         ])->findOrFail($projectID);
+        
+        $requestUrl = [
+            'approvalRequestView'=> route('cash-advance.request.view', ['hash' => $record->hash]),
+            'approve' => route('cash-advance.request.approve', ['hash' => $record->hash]),
+            'disapprove' => route('cash-advance.request.disapprove', ['hash' => $record->hash]),
+        ];        
+
         $lastEmailSent = Cache::get('last_email_sent_' . $record->id);
         
         if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
