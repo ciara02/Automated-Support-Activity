@@ -32,35 +32,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 const perDiemItems = [
-  {
-    currency: 'Domestic - PESO',
-    rate: '',
-    days: '',
-    pax: '',
-    total: ''
-  }
+  { currency: 'Domestic - PESO', rate: '', days: '', pax: '', total: '' }
 ];
 
 const perdiemtbody = document.querySelector("#perDiemBody");
 let perDiemTotalInput;
 let perDiemTotalCell;
 
-function formatNumber(num) {
-  return num.toLocaleString(undefined, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-}
-
 function calculatePerDiemTotal() {
   let total = 0;
-  document.querySelectorAll('input[name="perdiemTotal[]"]').forEach((input) => {
+  document.querySelectorAll('input[name="perdiemTotal[]"]').forEach(input => {
     const value = parseFloat(input.value.replace(/,/g, "")) || 0;
     total += value;
   });
 
   if (perDiemTotalInput) {
-    perDiemTotalInput.value =  total.toFixed(2);
+    perDiemTotalInput.value = total.toFixed(2);
   }
 
   if (typeof updateGrandTotal === "function") {
@@ -68,7 +55,7 @@ function calculatePerDiemTotal() {
   }
 }
 
-function addPerDiemRow(item = { currency: 'Domestic - PESO', rate: '', days: '', pax: '', total: '' }, includeTotalCell = false) {
+function addPerDiemRow(item = { currency: 'Domestic - PESO', rate: '', days: '', pax: '', total: '' }, isFirstRow = false) {
   const row = document.createElement("tr");
 
   row.innerHTML = `
@@ -78,11 +65,12 @@ function addPerDiemRow(item = { currency: 'Domestic - PESO', rate: '', days: '',
     <td><input type="number" class="form-control no-border pax" name="pax[]" value="${item.pax}" placeholder="0"></td>
   `;
 
-  if (includeTotalCell) {
+  // Only add total cell in the first row
+  if (isFirstRow) {
     perDiemTotalCell = document.createElement("td");
     perDiemTotalCell.setAttribute("rowspan", "1");
     perDiemTotalCell.innerHTML = `
-      <input type="text" class="form-control no-border total" name="perdiemTotal[]" readonly value="0.00">
+      <input type="text" class="form-control no-border total" name="grandPerdiemTotal" readonly value="0.00">
     `;
     perDiemTotalInput = perDiemTotalCell.querySelector("input");
     row.appendChild(perDiemTotalCell);
@@ -93,39 +81,38 @@ function addPerDiemRow(item = { currency: 'Domestic - PESO', rate: '', days: '',
   const rateInput = row.querySelector('.rate');
   const daysInput = row.querySelector('.days');
   const paxInput = row.querySelector('.pax');
-  const totalInput = row.querySelector('.total');
 
-  function calculateTotal() {
-    const rate = parseFloat(rateInput.value.replace(/,/g, '')) || 0;
-    const days = parseFloat(daysInput.value.replace(/,/g, '')) || 0;
-    const pax = parseFloat(paxInput.value.replace(/,/g, '')) || 0;
+  const hiddenTotal = document.createElement("input");
+  hiddenTotal.type = "hidden";
+  hiddenTotal.name = "perdiemTotal[]";
+  hiddenTotal.value = "0.00";
+  row.appendChild(hiddenTotal);
+
+  function calculateRowTotal() {
+    const rate = parseFloat(rateInput.value) || 0;
+    const days = parseFloat(daysInput.value) || 0;
+    const pax = parseFloat(paxInput.value) || 0;
     const total = rate * days * pax;
-    totalInput.value = total.toFixed(2);
-    calculatePerDiemTotal(); // Update total
+    hiddenTotal.value = total.toFixed(2);
+    calculatePerDiemTotal();
   }
 
   [rateInput, daysInput, paxInput].forEach(input => {
-    input.addEventListener('input', calculateTotal);
+    input.addEventListener('input', calculateRowTotal);
   });
 }
 
-// Initially add the first row with total row static in the first cell
-perDiemItems.forEach((item, index) => {
-  addPerDiemRow(item, index === 0);
-});
+// Initial row
+addPerDiemRow(perDiemItems[0], true);
 
-// Set the rowspan for the total cell
-if (perDiemTotalCell) {
-  perDiemTotalCell.setAttribute("rowspan", perDiemItems.length.toString());
-}
-
-// Add button functionality
-document.querySelector("#addPerDiemRow").addEventListener("click", () => {
-  addPerDiemRow(); // Adds a blank/default row
+// Add row
+document.getElementById("addPerDiemRow").addEventListener("click", () => {
+  addPerDiemRow();
   const rowCount = perdiemtbody.querySelectorAll("tr").length;
   perDiemTotalCell.setAttribute("rowspan", rowCount.toString());
 });
 
+// Remove row
 document.getElementById("removePerDiemRow").addEventListener("click", () => {
   const rows = perdiemtbody.querySelectorAll("tr");
   if (rows.length <= 1) return;
@@ -133,11 +120,11 @@ document.getElementById("removePerDiemRow").addEventListener("click", () => {
   const lastRow = rows[rows.length - 1];
   lastRow.remove();
 
-  const updatedRowCount = perdiemtbody.querySelectorAll("tr").length;
-  transpoTotalCell.setAttribute("rowspan", updatedRowCount.toString());
-
-  calculateTranspoTotal();
+  const rowCount = perdiemtbody.querySelectorAll("tr").length;
+  perDiemTotalCell.setAttribute("rowspan", rowCount.toString());
+  calculatePerDiemTotal();
 });
+
 
 
 const transpoItems = [

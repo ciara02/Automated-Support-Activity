@@ -17,6 +17,7 @@ class tbl_accomodation extends Model
         'accom_rooms',
         'accom_nights',
         'accom_amount',
+        'number',
         'accom_total'];
         
     use HasFactory;

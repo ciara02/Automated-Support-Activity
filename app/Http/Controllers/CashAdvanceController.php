@@ -12,6 +12,7 @@ use App\Models\tbl_misc_fee;
 use App\Models\tbl_per_diem;
 use App\Models\tbl_project_list;
 use App\Models\tbl_transportation;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -56,29 +57,75 @@ class CashAdvanceController extends Controller
 
 public function approvalRequestView($hash)
 {
-    $record = tbl_cash_advance_request::with([
-        'per_diem',
-        'transportation',
-        'accommodation',
-        'miscFee'
-    ])->where('hash', $hash)->firstOrFail();
-    
+    $record = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
+    $projectId = $record->proj_id;
+
+    // Get the latest number for each related table
+    $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $projectId)->max('number');
+    $latestTranspoNumber = tbl_transportation::where('transpo_id', $projectId)->max('number');
+    $latestAccomNumber = tbl_accomodation::where('accomodation_id', $projectId)->max('number');
+    $latestMiscNumber = tbl_misc_fee::where('misc_id', $projectId)->max('number');
+
+    // Re-fetch with the filtered relationships
+    $record->load([
+        'per_diem' => function ($query) use ($projectId, $latestPerDiemNumber) {
+            $query->where('perDiem_id', $projectId)
+                  ->where('number', $latestPerDiemNumber);
+        },
+        'transportation' => function ($query) use ($projectId, $latestTranspoNumber) {
+            $query->where('transpo_id', $projectId)
+                  ->where('number', $latestTranspoNumber);
+        },
+        'accommodation' => function ($query) use ($projectId, $latestAccomNumber) {
+            $query->where('accomodation_id', $projectId)
+                  ->where('number', $latestAccomNumber);
+        },
+        'miscFee' => function ($query) use ($projectId, $latestMiscNumber) {
+            $query->where('misc_id', $projectId)
+                  ->where('number', $latestMiscNumber);
+        },
+    ]);
+
     $approvalRequestViewUrl = route('cash-advance.request.view', ['hash' => $record->hash]);
     $approveUrl = route('cash-advance.request.approve', ['hash' => $record->hash]);
     $disapproveUrl = route('cash-advance.request.disapprove', ['hash' => $record->hash]);
 
-    // Return view with individual variables
-    return view('tab-isupport-service.cash-advance-request.approvalRequest', compact('record', 'approvalRequestViewUrl', 'approveUrl', 'disapproveUrl'));
+    return view('tab-isupport-service.cash-advance-request.approvalRequest', compact(
+        'record', 'approvalRequestViewUrl', 'approveUrl', 'disapproveUrl'
+    ));
 }
+
 
 public function approve(Request $request, $hash)
 {
-    $record = tbl_cash_advance_request::with([
-        'per_diem',
-        'transportation',
-        'accommodation',
-        'miscFee'
-    ])->where('hash', $hash)->first();
+    $record = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
+    $projectId = $record->proj_id;
+
+    // Get the latest number for each related table
+    $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $projectId)->max('number');
+    $latestTranspoNumber = tbl_transportation::where('transpo_id', $projectId)->max('number');
+    $latestAccomNumber = tbl_accomodation::where('accomodation_id', $projectId)->max('number');
+    $latestMiscNumber = tbl_misc_fee::where('misc_id', $projectId)->max('number');
+
+    // Re-fetch with the filtered relationships
+    $record->load([
+        'per_diem' => function ($query) use ($projectId, $latestPerDiemNumber) {
+            $query->where('perDiem_id', $projectId)
+                  ->where('number', $latestPerDiemNumber);
+        },
+        'transportation' => function ($query) use ($projectId, $latestTranspoNumber) {
+            $query->where('transpo_id', $projectId)
+                  ->where('number', $latestTranspoNumber);
+        },
+        'accommodation' => function ($query) use ($projectId, $latestAccomNumber) {
+            $query->where('accomodation_id', $projectId)
+                  ->where('number', $latestAccomNumber);
+        },
+        'miscFee' => function ($query) use ($projectId, $latestMiscNumber) {
+            $query->where('misc_id', $projectId)
+                  ->where('number', $latestMiscNumber);
+        },
+    ]);
 
     if (!$record) {
         abort(404, 'Cash advance request not found');
@@ -117,12 +164,34 @@ public function approve(Request $request, $hash)
 
 public function disapprove(Request $request, $hash)
 {
-    $record = tbl_cash_advance_request::with([
-        'per_diem',
-        'transportation',
-        'accommodation',
-        'miscFee'
-    ])->where('hash', $hash)->first();
+    $record = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
+    $projectId = $record->proj_id;
+
+    // Get the latest number for each related table
+    $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $projectId)->max('number');
+    $latestTranspoNumber = tbl_transportation::where('transpo_id', $projectId)->max('number');
+    $latestAccomNumber = tbl_accomodation::where('accomodation_id', $projectId)->max('number');
+    $latestMiscNumber = tbl_misc_fee::where('misc_id', $projectId)->max('number');
+
+    // Re-fetch with the filtered relationships
+    $record->load([
+        'per_diem' => function ($query) use ($projectId, $latestPerDiemNumber) {
+            $query->where('perDiem_id', $projectId)
+                  ->where('number', $latestPerDiemNumber);
+        },
+        'transportation' => function ($query) use ($projectId, $latestTranspoNumber) {
+            $query->where('transpo_id', $projectId)
+                  ->where('number', $latestTranspoNumber);
+        },
+        'accommodation' => function ($query) use ($projectId, $latestAccomNumber) {
+            $query->where('accomodation_id', $projectId)
+                  ->where('number', $latestAccomNumber);
+        },
+        'miscFee' => function ($query) use ($projectId, $latestMiscNumber) {
+            $query->where('misc_id', $projectId)
+                  ->where('number', $latestMiscNumber);
+        },
+    ]);
 
     if (!$record) {
         abort(404, 'Cash advance request not found');
@@ -260,6 +329,8 @@ public function saveData(Request $request)
 
 
         if ($request->has('perdiem')) {
+            $newPerDiemNumber = (tbl_per_diem::where('perDiem_id', $projectID)->max('number') ?? 0) + 1;
+        
             foreach ($request->input('perdiem') as $item) {
                 Log::info('Saving perdiem item', [
                     'item' => $item,
@@ -273,59 +344,88 @@ public function saveData(Request $request)
                 $perdiem->perDiem_days = $item['days'] ?? null;
                 $perdiem->perDiem_pax = $item['pax'] ?? null;
                 $perdiem->perDiem_total = $item['total'] ?? null;
+                $perdiem->number = $newPerDiemNumber;
                 $perdiem->save();
             }
         }
 
-        if ($request->has('transpo')) {
-            foreach ($request->input('transpo') as $item) {
-                $transpo = new tbl_transportation(); 
-    
-                $transpo->transpo_id = $projectID; 
-                $transpo->transpo_date = $item['date'] ?? null;
-                $transpo->transpo_description = $item['itemDesc'] ?? null;
-                $transpo->transpo_from = $item['from'] ?? null;
-                $transpo->transpo_to = $item['to'] ?? null;
-                $transpo->transpo_amount = $item['amount'] ?? null;
-                $transpo->transpo_total = $item['total'] ?? null;
+            // For Transportation
+            if ($request->has('transpo')) {
+                // Get the latest number ONCE for the whole batch
+                $newNumber = (tbl_transportation::where('transpo_id', $projectID)->max('number') ?? 0) + 1;
+            
+                foreach ($request->input('transpo') as $item) {
+                    $transpo = new tbl_transportation(); 
+                    $transpo->transpo_id = $projectID; 
+                    $transpo->transpo_date = $item['date'] ?? null;
+                    $transpo->transpo_description = $item['itemDesc'] ?? null;
+                    $transpo->transpo_from = $item['from'] ?? null;
+                    $transpo->transpo_to = $item['to'] ?? null;
+                    $transpo->transpo_amount = $item['amount'] ?? null;
+                    $transpo->transpo_total = $item['total'] ?? null;
+                    $transpo->number = $newNumber; // Same number for all in this batch
+                    $transpo->save();
+                }
+            }
+            
+
+            // For Accommodation
+            if ($request->has('accommodation')) {
+                $newAccNumber = (tbl_accomodation::where('accomodation_id', $projectID)->max('number') ?? 0) + 1;
+            
+                foreach ($request->input('accommodation') as $item) {
+                    $acc = new tbl_accomodation();
+                    $acc->accomodation_id = $projectID; 
+                    $acc->accom_hotel = $item['hotel'] ?? null;
+                    $acc->accom_rate = $item['rate'] ?? null;
+                    $acc->accom_rooms = $item['rooms'] ?? null;
+                    $acc->accom_nights = $item['nights'] ?? null;
+                    $acc->accom_amount = $item['amount'] ?? null;
+                    $acc->accom_total = $item['total'] ?? null;
+                    $acc->number = $newAccNumber;
+                    $acc->save();
+                }
+            }
+
+            // For Misc Fee
+            if ($request->has('miscFee')) {
+                $newMiscNumber = (tbl_misc_fee::where('misc_id', $projectID)->max('number') ?? 0) + 1;
+            
+                foreach ($request->input('miscFee') as $item) {
+                    $misc = new tbl_misc_fee();
+                    $misc->misc_id = $projectID; 
+                    $misc->misc_particulars = $item['particular'] ?? null;
+                    $misc->misc_pax = $item['pax'] ?? null;
+                    $misc->misc_amount = $item['amount'] ?? null;
+                    $misc->misc_total = $item['total'] ?? null;
+                    $misc->number = $newMiscNumber;
+                    $misc->save();
+                }
+            }
+            
+            $now = now();
+            $startTime = $now->copy()->subSeconds(1)->format('Y-m-d H:i:s');
+            $endTime = $now->copy()->addSeconds(1)->format('Y-m-d H:i:s');
+            
+            $relations = ['per_diem', 'transportation', 'accommodation', 'miscFee'];
+            
+            $record = tbl_cash_advance_request::with(array_map(function ($relation) use ($startTime, $endTime) {
+                return function ($query) use ($startTime, $endTime, $relation) {
+                    // Apply date range filter and order by the 'created_at' column
+                    $query->whereBetween('created_at', [$startTime, $endTime])
+                          ->orderBy('created_at');
+                    
+                    // Adding a custom 'number' field, that tracks the latest entry based on the 'number' column
+                    $query->orderByDesc('number');  // Ensure to order by the highest number (latest entry) for each relation
+                };
+            }, array_combine($relations, $relations)))
+            ->where('proj_id', $projectID)
+            ->latest() // Get the latest cash advance request
+            ->first();
+            
         
-                // Save the model instance
-                $transpo->save();
-            }
-        }
-
-        if ($request->has('accommodation')) {
-            foreach ($request->input('accommodation') as $item) {
-                $acc = new tbl_accomodation();
-                $acc->accomodation_id = $projectID; 
-                $acc->accom_hotel = $item['hotel'] ?? null;
-                $acc->accom_rate = $item['rate'] ?? null;
-                $acc->accom_rooms = $item['rooms'] ?? null;
-                $acc->accom_nights = $item['nights'] ?? null;
-                $acc->accom_amount = $item['amount'] ?? null;
-                $acc->accom_total = $item['total'] ?? null;
-                $acc->save();
-            }
-        }
-
-        if ($request->has('miscFee')) {
-            foreach ($request->input('miscFee') as $item) {
-                $misc = new tbl_misc_fee();
-                $misc->misc_id = $projectID; 
-                $misc->misc_particulars = $item['particular'] ?? null;
-                $misc->misc_pax = $item['pax'] ?? null;
-                $misc->misc_amount = $item['amount'] ?? null;
-                $misc->misc_total = $item['total'] ?? null;
-                $misc->save();
-            }
-        }
-
-        $record = tbl_cash_advance_request::with([
-            'per_diem',
-            'transportation',
-            'accommodation',
-            'miscFee'
-        ])->findOrFail($projectID);
+        
+        
         
         $requestUrl = [
             'approvalRequestView'=> route('cash-advance.request.view', ['hash' => $record->hash]),
