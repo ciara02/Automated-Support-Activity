@@ -62,6 +62,7 @@ class CreateTblCashAdvanceRequest extends Migration
             $table->string('requester_email')->nullable();
 
             $table->uuid('hash')->unique()->nullable();
+            $table->timestamps();
         });
     }
 

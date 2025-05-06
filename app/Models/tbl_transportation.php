@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class tbl_transportation extends Model
 {
-    public $timestamps = false;
+    // public $timestamps = false;
     protected $table = 'tbl_transportation';
 
     protected $primaryKey = 'transpo_id';

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class tbl_per_diem extends Model
 {
-    public $timestamps = false;
+    // public $timestamps = false;
     protected $table = 'tbl_per_diem';
 
     protected $primaryKey = 'perDiem_id';

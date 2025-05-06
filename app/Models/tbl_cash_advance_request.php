@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class tbl_cash_advance_request extends Model
 {
-    public $timestamps = false;
+    // public $timestamps = false;
     protected $table = 'tbl_cash_advance_request';
 
     protected $primaryKey = 'proj_id';
@@ -61,20 +61,24 @@ class tbl_cash_advance_request extends Model
 
     public function per_diem()
     {
-        return $this->hasMany(tbl_per_diem::class, 'perDiem_id', 'proj_id');
+        return $this->hasMany(tbl_per_diem::class, 'perDiem_id', 'proj_id')
+        ->orderBy('created_at', 'desc');
     }
     public function transportation()
     {
-        return $this->hasMany(tbl_transportation::class, 'transpo_id', 'proj_id');
+        return $this->hasMany(tbl_transportation::class, 'transpo_id', 'proj_id')
+        ->orderBy('created_at', 'desc');
     }
     
     public function accommodation()
     {
-        return $this->hasMany(tbl_accomodation::class, 'accomodation_id', 'proj_id');
+        return $this->hasMany(tbl_accomodation::class, 'accomodation_id', 'proj_id')
+        ->orderBy('created_at', 'desc');
     }
 
     public function miscFee()
     {
-        return $this->hasMany(tbl_misc_fee::class, 'misc_id', 'proj_id');
+        return $this->hasMany(tbl_misc_fee::class, 'misc_id', 'proj_id')
+        ->orderBy('created_at', 'desc');
     }
 }
