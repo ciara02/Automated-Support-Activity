@@ -60,7 +60,7 @@ function calculatePerDiemTotal() {
   });
 
   if (perDiemTotalInput) {
-    perDiemTotalInput.value = formatNumber(total);
+    perDiemTotalInput.value =  total.toFixed(2);
   }
 
   if (typeof updateGrandTotal === "function") {
@@ -73,9 +73,9 @@ function addPerDiemRow(item = { currency: 'Domestic - PESO', rate: '', days: '',
 
   row.innerHTML = `
     <td><input type="text" class="form-control no-border" name="Currency[]" value="${item.currency}"></td>
-    <td><input type="text" class="form-control no-border rate" name="Rate[]" value="${item.rate}"></td>
-    <td><input type="text" class="form-control no-border days" name="days[]" value="${item.days}"></td>
-    <td><input type="text" class="form-control no-border pax" name="pax[]" value="${item.pax}"></td>
+    <td><input type="number" class="form-control no-border rate" name="Rate[]" value="${item.rate}" placeholder="0"></td>
+    <td><input type="number" class="form-control no-border days" name="days[]" value="${item.days}" placeholder="0"></td>
+    <td><input type="number" class="form-control no-border pax" name="pax[]" value="${item.pax}" placeholder="0"></td>
   `;
 
   if (includeTotalCell) {
@@ -141,10 +141,7 @@ document.getElementById("removePerDiemRow").addEventListener("click", () => {
 
 
 const transpoItems = [
-  { date: "", itemDesc: "", from: "", to: "", amount: "" },
-  { date: "", itemDesc: "", from: "", to: "", amount: "" },
-  { date: "", itemDesc: "", from: "", to: "", amount: "" },
-  { date: "", itemDesc: "", from: "", to: "", amount: "" },
+  { date: "", itemDesc: "", from: "", to: "", amount: "" }
 ];
 
 const transpoBody = document.getElementById("transpoBody");
@@ -166,7 +163,7 @@ function calculateTranspoTotal() {
   });
 
   if (transpoTotalInput) {
-    transpoTotalInput.value = formatNumber(total);
+    transpoTotalInput.value =  total.toFixed(2);
   }
 
   if (typeof updateGrandTotal === "function") {
@@ -182,7 +179,7 @@ function createTranspoRow(item = {}, includeTotalCell = false) {
     <td><input type="text" class="form-control no-border" name="itemDesc[]" value="${item.itemDesc || ""}"></td>
     <td><input type="text" class="form-control no-border" name="From[]" value="${item.from || ""}"></td>
     <td><input type="text" class="form-control no-border" name="To[]" value="${item.to || ""}"></td>
-    <td><input type="text" class="form-control no-border transAmount" name="transAmount[]" placeholder="0.00" value="${item.amount || ""}"></td>
+    <td><input type="number" class="form-control no-border transAmount" name="transAmount[]" placeholder="0.00" value="${item.amount || ""}"></td>
   `;
 
   if (includeTotalCell) {
@@ -232,18 +229,12 @@ document.getElementById("removeTranspoRow").addEventListener("click", () => {
 
   
 const accItems = [
-  { hotel: "", rate: "", rooms: "", nights: "", amount: "" },
-  { hotel: "", rate: "", rooms: "", nights: "", amount: "" },
   { hotel: "", rate: "", rooms: "", nights: "", amount: "" }
 ];
 
 const accBody = document.getElementById("accBody");
 let accTotalInput;
 let accTotalCell;
-
-function formatNumber(num) {
-  return num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
 
 function calculateAccTotal() {
   let total = 0;
@@ -252,7 +243,7 @@ function calculateAccTotal() {
     total += val;
   });
   if (accTotalInput) {
-    accTotalInput.value = formatNumber(total);
+    accTotalInput.value = total.toFixed(2); // No commas
   }
 
   if (typeof updateGrandTotal === "function") {
@@ -265,10 +256,10 @@ function createAccRow(item = {}, includeTotalCell = false) {
 
   row.innerHTML = `
     <td><input type="text" class="form-control no-border hotel" name="Hotel[]" value="${item.hotel || ''}"></td>
-    <td><input type="text" class="form-control no-border dailyRate" name="DailyRate[]" value="${item.rate || ''}"></td>
-    <td><input type="text" class="form-control no-border rooms" name="rooms[]" value="${item.rooms || ''}"></td>
-    <td><input type="text" class="form-control no-border nights" name="nights[]" value="${item.nights || ''}"></td>
-    <td><input type="text" class="form-control no-border accAmount" name="accAmount[]" readonly></td>
+    <td><input type="number" class="form-control no-border dailyRate" name="DailyRate[]" value="${item.rate || ''}" placeholder="0"></td>
+    <td><input type="number" class="form-control no-border rooms" name="rooms[]" value="${item.rooms || ''}" placeholder="0"></td>
+    <td><input type="number" class="form-control no-border nights" name="nights[]" value="${item.nights || ''}" placeholder="0"></td>
+    <td><input type="number" class="form-control no-border accAmount" name="accAmount[]" readonly></td>
   `;
 
   // Only add the total cell to the first row
@@ -288,11 +279,11 @@ function createAccRow(item = {}, includeTotalCell = false) {
   const amountInput = row.querySelector('.accAmount');
 
   function updateAmount() {
-    const dailyRate = parseFloat(dailyRateInput.value) || 0;
-    const rooms = parseFloat(roomsInput.value) || 0;
-    const nights = parseFloat(nightsInput.value) || 0;
+    const dailyRate = parseFloat(dailyRateInput.value.replace(/,/g, '')) || 0;
+    const rooms = parseFloat(roomsInput.value.replace(/,/g, '')) || 0;
+    const nights = parseFloat(nightsInput.value.replace(/,/g, '')) || 0;
     const amount = dailyRate * rooms * nights;
-    amountInput.value = amount > 0 ? formatNumber(amount) : "";
+    amountInput.value = amount > 0 ? amount.toFixed(2) : "";
     calculateAccTotal();
   }
 
@@ -392,8 +383,8 @@ particulars.forEach((item, index) => {
   const row = document.createElement("tr");
   row.innerHTML = `
     <td><input type="text" class="form-control no-border" name="particulars[]" value="${item}"></td>
-    <td><input type="text" class="form-control no-border" name="miscPax[]"></td>
-    <td><input type="text" class="form-control no-border" name="miscAmount[]" placeholder="0.00"></td>
+    <td><input type="number" class="form-control no-border" name="miscPax[]" placeholder="0"></td>
+    <td><input type="number" class="form-control no-border" name="miscAmount[]" placeholder="0.00"></td>
     ${index === 0 ? `<td rowspan="${particulars.length}">
       <input type="text" class="form-control no-border miscTotal" name="miscTotal[]" readonly placeholder="0.00">
     </td>` : ''}

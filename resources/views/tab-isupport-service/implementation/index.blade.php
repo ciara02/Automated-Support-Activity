@@ -218,7 +218,6 @@
     <script src="{{ asset('assets/tab-isupport-service/act-report-form-script.js') }}"></script>
     <script src="{{ asset('assets/tab-isupport-service/act-report-modal.js') }}"></script>
     <script src="{{ asset('assets/template/forward.js') }}"></script>
-    <script src="{{ asset('assets/tab-isupport-service/cash-request-fetch-status.js') }}"></script>
 
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>

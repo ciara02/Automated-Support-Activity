@@ -52,14 +52,26 @@ $('#implementation-datatable tbody').on('click', 'tr', function () {
 $('#cashAdvanceReqBtn').on('click', function () {
     var projectID = $(this).data('project-id');
     var cashRequestStatus = $(this).data('cashreqstatus');
-
+    
     if (!projectID) return; // Ensure projectID is defined
-
+    
     console.log("Final Project ID used:", projectID);
-
+    
     // Handle different cash request statuses
+    if (cashRequestStatus === 'For Approval') {
+    Swal.fire({
+        icon: 'info',
+        title: 'Already Requested',
+        text: 'A request is already pending approval. Please wait for the current project to be approved before submitting a new one.',
+    });
+    return;
+    }
+    
+    else{
+    // Open the cash advance request window if no issues
     window.open('/cash-advance-request?projectID=' + projectID, '_blank');
-});
+    }
+    });
 
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
