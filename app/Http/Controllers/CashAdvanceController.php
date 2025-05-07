@@ -464,6 +464,16 @@ public function saveData(Request $request)
     }
     }
 
+        public function getApprovedCashReq($projectId)
+    {
+        $approvedAmount = tbl_cash_advance_request::where('proj_id', $projectId)
+            ->where('status', 'Approved')
+            ->sum('expenses');
+
+        return response()->json(['approved_total' => $approvedAmount]);
+    }
+
+
     public function print($id)
     {
         $record = tbl_cash_advance_request::findOrFail($id);
