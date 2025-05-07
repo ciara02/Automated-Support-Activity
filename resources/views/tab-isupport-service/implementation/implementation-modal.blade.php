@@ -191,7 +191,11 @@
                                 <div class="col-md-4 d-flex align-items-center gap-2">
                                     <label for="cashAdvance" class="form-label">Cash Advance:</label>
                                     <input type="number" name="cashAdvance" id="cashAdvance" value="0"
-                                        class="form-control">
+                                        class="form-control col">
+                                        <button type="button" id="cashAdvanceReqBtn" class="btn btn-warning" data-project-id="" disabled>
+                                            <i class="bi bi-file-earmark-text"></i> Request 
+                                          </button>
+                                          
                                 </div>
                                 <div class="col-md-4 d-flex align-items-center gap-2">
                                     <label for="ftNumber" class="form-label">FT #:</label>
