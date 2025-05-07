@@ -9,7 +9,7 @@
                 margin: 1cm;
             }
     
-            body {
+            html, body {
                 font-family: Arial, sans-serif;
                 color: #000;
                 margin: 0;
@@ -41,7 +41,6 @@
     
             table td, table th {
                 padding: 6px;
-                border: 1px solid #000;
                 vertical-align: top;
             }
     

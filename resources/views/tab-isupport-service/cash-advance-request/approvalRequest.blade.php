@@ -740,7 +740,7 @@
                 <div style="text-align: center; margin-top: 20px; padding-bottom: 2rem">
                     @if($record->status === 'Approved')
                     <button id="printButton"
-                        style="background-color: #2b6b2d; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px;">
+                        style="background-color: #0056b3; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px;">
                         Print
                     </button>            
                     @endif
