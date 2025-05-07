@@ -13,6 +13,9 @@ class CashAdvanceTracking extends Migration
      */
     public function up()
 {
+    Schema::table('tbl_cash_advance_request', function (Blueprint $table) {
+        $table->integer('number')->default(0);
+    });
     Schema::table('tbl_per_diem', function (Blueprint $table) {
         $table->integer('number')->default(0);
     });
@@ -32,6 +35,9 @@ class CashAdvanceTracking extends Migration
 
 public function down()
 {
+    Schema::table('tbl_cash_advance_request', function (Blueprint $table) {
+        $table->dropColumn('number');
+    });
     Schema::table('tbl_per_diem', function (Blueprint $table) {
         $table->dropColumn('number');
     });

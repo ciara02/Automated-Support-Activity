@@ -56,6 +56,7 @@ class tbl_cash_advance_request extends Model
         'expense_representation' ,  
         'expense_others' ,  
         'expense_others_input' ,  
+        'number' ,  
         'grand_total'];
     use HasFactory;
 

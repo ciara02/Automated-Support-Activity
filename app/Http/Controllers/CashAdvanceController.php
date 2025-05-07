@@ -278,6 +278,8 @@ public function saveData(Request $request)
     ]);
 
     try {
+        $maxCashAdvanceNumber = tbl_cash_advance_request::where('proj_id', $projectID)->max('number');
+        $newCashAdvanceNumber = $maxCashAdvanceNumber ? $maxCashAdvanceNumber + 1 : 1;
         $data = new tbl_cash_advance_request();
         $data->proj_id = $projectID;
         $data->status = 'For Approval';
@@ -323,7 +325,8 @@ public function saveData(Request $request)
         $data->expense_others = $validated['expenses_Others'] ?? null;
         $data->expense_others_input = $validated['expenses_others_input'] ?? null;
         $data->grand_total = $validated['grandTotal'] ?? null;
-      
+        $data->number = $newCashAdvanceNumber;
+        
         $data->hash = Str::uuid();
         $data->save();
 
@@ -461,4 +464,11 @@ public function saveData(Request $request)
     }
     }
 
+    public function print($id)
+    {
+        $record = tbl_cash_advance_request::findOrFail($id);
+        return view('tab-isupport-service.cash-advance-request.print', compact('record'));
+    } 
+    
 }
+
