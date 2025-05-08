@@ -61,28 +61,28 @@ public function approvalRequestView($hash)
     $projectId = $record->proj_id;
 
     // Get the latest number for each related table
-    $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $projectId)->max('number');
-    $latestTranspoNumber = tbl_transportation::where('transpo_id', $projectId)->max('number');
-    $latestAccomNumber = tbl_accomodation::where('accomodation_id', $projectId)->max('number');
-    $latestMiscNumber = tbl_misc_fee::where('misc_id', $projectId)->max('number');
+    $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $projectId)->max('group');
+    $latestTranspoNumber = tbl_transportation::where('transpo_id', $projectId)->max('group');
+    $latestAccomNumber = tbl_accomodation::where('accomodation_id', $projectId)->max('group');
+    $latestMiscNumber = tbl_misc_fee::where('misc_id', $projectId)->max('group');
 
     // Re-fetch with the filtered relationships
     $record->load([
         'per_diem' => function ($query) use ($projectId, $latestPerDiemNumber) {
             $query->where('perDiem_id', $projectId)
-                  ->where('number', $latestPerDiemNumber);
+                  ->where('group', $latestPerDiemNumber);
         },
         'transportation' => function ($query) use ($projectId, $latestTranspoNumber) {
             $query->where('transpo_id', $projectId)
-                  ->where('number', $latestTranspoNumber);
+                  ->where('group', $latestTranspoNumber);
         },
         'accommodation' => function ($query) use ($projectId, $latestAccomNumber) {
             $query->where('accomodation_id', $projectId)
-                  ->where('number', $latestAccomNumber);
+                  ->where('group', $latestAccomNumber);
         },
         'miscFee' => function ($query) use ($projectId, $latestMiscNumber) {
             $query->where('misc_id', $projectId)
-                  ->where('number', $latestMiscNumber);
+                  ->where('group', $latestMiscNumber);
         },
     ]);
 
@@ -102,28 +102,28 @@ public function approve(Request $request, $hash)
     $projectId = $record->proj_id;
 
     // Get the latest number for each related table
-    $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $projectId)->max('number');
-    $latestTranspoNumber = tbl_transportation::where('transpo_id', $projectId)->max('number');
-    $latestAccomNumber = tbl_accomodation::where('accomodation_id', $projectId)->max('number');
-    $latestMiscNumber = tbl_misc_fee::where('misc_id', $projectId)->max('number');
+    $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $projectId)->max('group');
+    $latestTranspoNumber = tbl_transportation::where('transpo_id', $projectId)->max('group');
+    $latestAccomNumber = tbl_accomodation::where('accomodation_id', $projectId)->max('group');
+    $latestMiscNumber = tbl_misc_fee::where('misc_id', $projectId)->max('group');
 
     // Re-fetch with the filtered relationships
     $record->load([
         'per_diem' => function ($query) use ($projectId, $latestPerDiemNumber) {
             $query->where('perDiem_id', $projectId)
-                  ->where('number', $latestPerDiemNumber);
+                  ->where('group', $latestPerDiemNumber);
         },
         'transportation' => function ($query) use ($projectId, $latestTranspoNumber) {
             $query->where('transpo_id', $projectId)
-                  ->where('number', $latestTranspoNumber);
+                  ->where('group', $latestTranspoNumber);
         },
         'accommodation' => function ($query) use ($projectId, $latestAccomNumber) {
             $query->where('accomodation_id', $projectId)
-                  ->where('number', $latestAccomNumber);
+                  ->where('group', $latestAccomNumber);
         },
         'miscFee' => function ($query) use ($projectId, $latestMiscNumber) {
             $query->where('misc_id', $projectId)
-                  ->where('number', $latestMiscNumber);
+                  ->where('group', $latestMiscNumber);
         },
     ]);
 
@@ -168,28 +168,28 @@ public function disapprove(Request $request, $hash)
     $projectId = $record->proj_id;
 
     // Get the latest number for each related table
-    $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $projectId)->max('number');
-    $latestTranspoNumber = tbl_transportation::where('transpo_id', $projectId)->max('number');
-    $latestAccomNumber = tbl_accomodation::where('accomodation_id', $projectId)->max('number');
-    $latestMiscNumber = tbl_misc_fee::where('misc_id', $projectId)->max('number');
+    $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $projectId)->max('group');
+    $latestTranspoNumber = tbl_transportation::where('transpo_id', $projectId)->max('group');
+    $latestAccomNumber = tbl_accomodation::where('accomodation_id', $projectId)->max('group');
+    $latestMiscNumber = tbl_misc_fee::where('misc_id', $projectId)->max('group');
 
     // Re-fetch with the filtered relationships
     $record->load([
         'per_diem' => function ($query) use ($projectId, $latestPerDiemNumber) {
             $query->where('perDiem_id', $projectId)
-                  ->where('number', $latestPerDiemNumber);
+                  ->where('group', $latestPerDiemNumber);
         },
         'transportation' => function ($query) use ($projectId, $latestTranspoNumber) {
             $query->where('transpo_id', $projectId)
-                  ->where('number', $latestTranspoNumber);
+                  ->where('group', $latestTranspoNumber);
         },
         'accommodation' => function ($query) use ($projectId, $latestAccomNumber) {
             $query->where('accomodation_id', $projectId)
-                  ->where('number', $latestAccomNumber);
+                  ->where('group', $latestAccomNumber);
         },
         'miscFee' => function ($query) use ($projectId, $latestMiscNumber) {
             $query->where('misc_id', $projectId)
-                  ->where('number', $latestMiscNumber);
+                  ->where('group', $latestMiscNumber);
         },
     ]);
 
@@ -278,7 +278,7 @@ public function saveData(Request $request)
     ]);
 
     try {
-        $maxCashAdvanceNumber = tbl_cash_advance_request::where('proj_id', $projectID)->max('number');
+        $maxCashAdvanceNumber = tbl_cash_advance_request::where('proj_id', $projectID)->max('group');
         $newCashAdvanceNumber = $maxCashAdvanceNumber ? $maxCashAdvanceNumber + 1 : 1;
         $data = new tbl_cash_advance_request();
         $data->proj_id = $projectID;
@@ -325,14 +325,14 @@ public function saveData(Request $request)
         $data->expense_others = $validated['expenses_Others'] ?? null;
         $data->expense_others_input = $validated['expenses_others_input'] ?? null;
         $data->grand_total = $validated['grandTotal'] ?? null;
-        $data->number = $newCashAdvanceNumber;
+        $data->group = $newCashAdvanceNumber;
         
         $data->hash = Str::uuid();
         $data->save();
 
 
         if ($request->has('perdiem')) {
-            $newPerDiemNumber = (tbl_per_diem::where('perDiem_id', $projectID)->max('number') ?? 0) + 1;
+            $newPerDiemNumber = (tbl_per_diem::where('perDiem_id', $projectID)->max('group') ?? 0) + 1;
         
             foreach ($request->input('perdiem') as $item) {
                 Log::info('Saving perdiem item', [
@@ -347,7 +347,7 @@ public function saveData(Request $request)
                 $perdiem->perDiem_days = $item['days'] ?? null;
                 $perdiem->perDiem_pax = $item['pax'] ?? null;
                 $perdiem->perDiem_total = $item['total'] ?? null;
-                $perdiem->number = $newPerDiemNumber;
+                $perdiem->group = $newPerDiemNumber;
                 $perdiem->save();
             }
         }
@@ -355,7 +355,7 @@ public function saveData(Request $request)
             // For Transportation
             if ($request->has('transpo')) {
                 // Get the latest number ONCE for the whole batch
-                $newNumber = (tbl_transportation::where('transpo_id', $projectID)->max('number') ?? 0) + 1;
+                $newNumber = (tbl_transportation::where('transpo_id', $projectID)->max('group') ?? 0) + 1;
             
                 foreach ($request->input('transpo') as $item) {
                     $transpo = new tbl_transportation(); 
@@ -366,7 +366,7 @@ public function saveData(Request $request)
                     $transpo->transpo_to = $item['to'] ?? null;
                     $transpo->transpo_amount = $item['amount'] ?? null;
                     $transpo->transpo_total = $item['total'] ?? null;
-                    $transpo->number = $newNumber; // Same number for all in this batch
+                    $transpo->group = $newNumber; // Same number for all in this batch
                     $transpo->save();
                 }
             }
@@ -374,7 +374,7 @@ public function saveData(Request $request)
 
             // For Accommodation
             if ($request->has('accommodation')) {
-                $newAccNumber = (tbl_accomodation::where('accomodation_id', $projectID)->max('number') ?? 0) + 1;
+                $newAccNumber = (tbl_accomodation::where('accomodation_id', $projectID)->max('group') ?? 0) + 1;
             
                 foreach ($request->input('accommodation') as $item) {
                     $acc = new tbl_accomodation();
@@ -385,14 +385,14 @@ public function saveData(Request $request)
                     $acc->accom_nights = $item['nights'] ?? null;
                     $acc->accom_amount = $item['amount'] ?? null;
                     $acc->accom_total = $item['total'] ?? null;
-                    $acc->number = $newAccNumber;
+                    $acc->group = $newAccNumber;
                     $acc->save();
                 }
             }
 
             // For Misc Fee
             if ($request->has('miscFee')) {
-                $newMiscNumber = (tbl_misc_fee::where('misc_id', $projectID)->max('number') ?? 0) + 1;
+                $newMiscNumber = (tbl_misc_fee::where('misc_id', $projectID)->max('group') ?? 0) + 1;
             
                 foreach ($request->input('miscFee') as $item) {
                     $misc = new tbl_misc_fee();
@@ -401,7 +401,7 @@ public function saveData(Request $request)
                     $misc->misc_pax = $item['pax'] ?? null;
                     $misc->misc_amount = $item['amount'] ?? null;
                     $misc->misc_total = $item['total'] ?? null;
-                    $misc->number = $newMiscNumber;
+                    $misc->group = $newMiscNumber;
                     $misc->save();
                 }
             }
@@ -419,7 +419,7 @@ public function saveData(Request $request)
                           ->orderBy('created_at');
                     
                     // Adding a custom 'number' field, that tracks the latest entry based on the 'number' column
-                    $query->orderByDesc('number');  // Ensure to order by the highest number (latest entry) for each relation
+                    $query->orderByDesc('group');  // Ensure to order by the highest number (latest entry) for each relation
                 };
             }, array_combine($relations, $relations)))
             ->where('proj_id', $projectID)

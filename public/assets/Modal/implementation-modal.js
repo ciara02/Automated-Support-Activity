@@ -38,7 +38,7 @@ $('#projectAmountGross').on('input', function() {
 
 // When a row is clicked, store data in the button
 $('#implementation-datatable tbody').on('click', 'tr', function () {
-    var projectID = $(this).find('td').eq(24).text();
+    var projectID = $(this).find('td').eq(25).text();
     var cashRequestStatus = $(this).data('cashreqstatus');
     console.log("Clicked Project ID:", projectID);
 
@@ -51,25 +51,30 @@ $('#implementation-datatable tbody').on('click', 'tr', function () {
         .prop('disabled', false);
 });
 $('#implementation-modal').on('show.bs.modal', function (event) {
-    var projectId = $(this).data('project-id'); // Extract info from data-* attributes
+    var projectId = $(this).data('project-id');
 
     if (!projectId) return;
-    console.log("CA Project ID used:", projectID);
+    console.log("CA Project ID used:", projectId); // Fixed typo: projectID → projectId
 
     $.ajax({
         url: '/get-cash-advance-request/' + projectId,
         method: 'GET',
         success: function (response) {
-            var approvedAmount = parseFloat(response.approved_total) || 0;
-            $('#cashAdvance').val(approvedAmount.toFixed(2)).trigger('input');
-            console.log("Expenses:", projectID);
-
+            if (response && response.approved_total) {
+                var approvedAmount = parseFloat(response.approved_total);
+                $('#cashAdvance').val(approvedAmount.toFixed(2)).trigger('input');
+                console.log("Expenses:", projectId);
+            } else {
+                // No cash request found – do nothing (no alert)
+                console.log("No approved cash request for project:", projectId);
+            }
         },
         error: function () {
-            alert('Could not fetch approved cash requests.');
+            alert('Could not fetch approved cash requests.'); // AJAX error only
         }
     });
 });
+
 
 // Bind the button click handler **once**
 $('#cashAdvanceReqBtn').on('click', function () {

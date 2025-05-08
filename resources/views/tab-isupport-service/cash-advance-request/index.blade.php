@@ -447,10 +447,10 @@
 
                                 </tbody>
                             </table>
-                        </div>
-                        <div class="text-end mt-2">
-                            <button type="button" id="addTranspoRow" class="btn btn-primary">Add Row</button>
-                            <button type="button" id="removeTranspoRow" class="btn btn-danger">Remove Row</button>
+                            <div class="text-end mt-2">
+                                <button type="button" id="addTranspoRow" class="btn btn-primary">Add Row</button>
+                                <button type="button" id="removeTranspoRow" class="btn btn-danger">Remove Row</button>
+                            </div>
                         </div>
 
                     </div>
