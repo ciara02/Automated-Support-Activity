@@ -1,17 +1,70 @@
-// $(document).ready(function () {
-//     var today = new Date();
-//     $("#dateFrom, #dateTo, .projectPeriodFrom, .projectPeriodTo").datepicker({
-//       format: 'mm/dd/yyyy',
-//       autoclose: true,
-//       todayHighlight: true,
-//       startView: 1,     // Start with year view
-//       // minViewMode: 2,   // Allow navigating to day view
-//       startDate: new Date('12/31/2020'),   // Allow navigating to day view
-//       endDate: today   // Allow navigating to day view
-//     }).on('changeDate', function (e) {
-//         // You can add additional validation or formatting here if needed
-//     });
-//   });
+$(document).ready(function () {
+    // Toggle "Remove" button when checkboxes change
+    function toggleRemoveButton() {
+        const isAnyChecked = $('.row-checkbox:checked').length > 0;
+        $('.softdelete-button').prop('disabled', !isAnyChecked);
+    }
+
+    $('#selectAll').on('change', function () {
+        $('.row-checkbox').prop('checked', this.checked);
+        toggleRemoveButton();
+    });
+
+    $(document).on('change', '.row-checkbox', function () {
+        toggleRemoveButton();
+    });
+
+    $('.row-checkbox').on('change', function () {
+        const isDisabled = $('.softdelete-button').prop('disabled');
+        console.log('Remove button state:', isDisabled ? 'disabled' : 'enabled');
+    });
+
+    $('.softdelete-button').on('click', function () {
+        const selectedIds = $('.row-checkbox:checked').map(function () {
+            return $(this).data('id');
+        }).get();
+    
+        if (selectedIds.length === 0) return;
+    
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "The selected row(s) will be removed from the table.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, remove them!',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: '/tab-isupport-service/hide',
+                    method: 'POST',
+                    data: {
+                        ids: selectedIds,
+                        _token: $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function () {
+                        selectedIds.forEach(id => {
+                            $(`tr[data-id="${id}"]`).fadeOut();
+                        });
+        
+                        Swal.fire({
+                            title: 'Removed!',
+                            text: 'Selected row(s) have been successfully removed.',
+                            icon: 'success',
+                            timer: 1500,
+                            showConfirmButton: false
+                        }).then(() => location.reload());
+                    },
+                    error: function () {
+                        Swal.fire('Oops!', 'Something went wrong while removing the row(s).', 'error');
+                    }
+                });
+            }
+        });        
+    });    
+    
+});
+
 
 $(document).ready(function () {
     // Function to disable dateFrom if StartDate is empty
@@ -212,24 +265,21 @@ $(document).ready(function () {
     
     var table = $('#implementation-datatable').DataTable({
         dom: 'Bfrtip',
-        responsive: true,
+        responsive: false,
         deferRender: true,
-        scrollX: true,
-        order: [],
-        scrollY: '60vh',
-        pageLength: -1,
+        scrollX: true,         // Enable horizontal scrolling
+        scrollY: '60vh',       // Enable vertical scrolling
         scrollCollapse: true,
         scroller: true,
-        fixedColumns: true,
+        paging: false,         // Disable paging
+        order: [],
+        fixedColumns: {
+            leftColumns: 1      // Keep the first column fixed
+        },
         columnDefs: [
             {
-                targets: 2, // Target the 3rd column (index 2) for created_date
-                type: 'custom-date', // Apply the custom sort type
-                render: function(data, type, row) {
-                    if (!data) return ''; // Handle empty or null data
-                    const formattedDate = new Date(data).toISOString().split('T')[0];
-                    return formattedDate; // Return the date in the format, handle null cases
-                }
+                targets: [0],     // Adjust for the first column (checkbox)
+                orderable: false  // Make the checkbox column unorderable
             }
         ],
         createdRow: function(row, data, dataIndex) {
@@ -715,25 +765,30 @@ $(document).ready(function () {
 });
 
 document.addEventListener('DOMContentLoaded', function () {
-    // Attach an event listener to the Filter button
-    document.getElementById('filter_button').addEventListener('click', function () {
-        // Retrieve the values of startDate, endDate, and engineername
-        var startDate = document.getElementById('dateFrom').value;
-        var endDate = document.getElementById('dateTo').value;
-        var engineerName = document.getElementById('engineers').value;
+    var filterButton = document.getElementById('filter_button');
 
-        if (startDate === '' && endDate === '' && engineerName === '') {
-            Swal.fire({ text: "Please provide Start Date, End Date", icon: "warning"});
-            event.preventDefault();
-        } else if (startDate !== '' && endDate === '') {
-            Swal.fire({ text: "Please provide End Date", icon: "warning"});
-            event.preventDefault();
-        } else if (startDate === '' && endDate !== '') {
-            Swal.fire({ text: "Please provide Start Date", icon: "warning"});
-            event.preventDefault();
-        }
-    });
+    if (filterButton) {
+        filterButton.addEventListener('click', function (event) {
+            var startDate = document.getElementById('dateFrom')?.value || '';
+            var endDate = document.getElementById('dateTo')?.value || '';
+            var engineerName = document.getElementById('engineers')?.value || '';
+
+            if (startDate === '' && endDate === '' && engineerName === '') {
+                Swal.fire({ text: "Please provide Start Date, End Date", icon: "warning"});
+                event.preventDefault();
+            } else if (startDate !== '' && endDate === '') {
+                Swal.fire({ text: "Please provide End Date", icon: "warning"});
+                event.preventDefault();
+            } else if (startDate === '' && endDate !== '') {
+                Swal.fire({ text: "Please provide Start Date", icon: "warning"});
+                event.preventDefault();
+            }
+        });
+    } else {
+        console.warn('Element with ID "filter_button" not found.');
+    }
 });
+
 document.addEventListener('DOMContentLoaded', function () {
     var submitBtn = document.getElementById('saveBtn');
 
@@ -997,8 +1052,8 @@ $("#saveBtn").off("click").on("click", function () {
 
     $("#loading-overlay").show();
 
-    var projectListId = selectedData[24];
-    var projectListStatus = selectedData[15];
+    var projectListId = selectedData[25];
+    var projectListStatus = selectedData[16];
 
     
 
@@ -1178,7 +1233,7 @@ $(document).ready(function () {
 
 
     $("#UploadFileIsupport").off("click").on("click", function () {
-        var projectListId = selectedData[24];
+        var projectListId = selectedData[25];
         $('#projectsignoff_id').val(projectListId);
     
         // Get selected files
@@ -1352,8 +1407,8 @@ $(document).ready(function () {
     });
       
     $("#uploadSignOffDocButton").off("click").on("click", function () {
-        var projectListId = selectedData[24];
-        var proj_completed = selectedData[15];
+        var projectListId = selectedData[25];
+        var proj_completed = selectedData[16];
         $('#projectsignoff_id').val(projectListId);
     
         // Get selected files

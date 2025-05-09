@@ -38,7 +38,7 @@ $('#projectAmountGross').on('input', function() {
 
 // When a row is clicked, store data in the button
 $('#implementation-datatable tbody').on('click', 'tr', function () {
-    var projectID = $(this).find('td').eq(24).text();
+    var projectID = $(this).find('td').eq(25).text();
     var cashRequestStatus = $(this).data('cashreqstatus');
     console.log("Clicked Project ID:", projectID);
 
@@ -51,25 +51,30 @@ $('#implementation-datatable tbody').on('click', 'tr', function () {
         .prop('disabled', false);
 });
 $('#implementation-modal').on('show.bs.modal', function (event) {
-    var projectId = $(this).data('project-id'); // Extract info from data-* attributes
+    var projectId = $(this).data('project-id');
 
     if (!projectId) return;
-    console.log("CA Project ID used:", projectID);
+    console.log("CA Project ID used:", projectId); // Fixed typo: projectID → projectId
 
     $.ajax({
         url: '/get-cash-advance-request/' + projectId,
         method: 'GET',
         success: function (response) {
-            var approvedAmount = parseFloat(response.approved_total) || 0;
-            $('#cashAdvance').val(approvedAmount.toFixed(2)).trigger('input');
-            console.log("Expenses:", projectID);
-
+            if (response && response.approved_total) {
+                var approvedAmount = parseFloat(response.approved_total);
+                $('#cashAdvance').val(approvedAmount.toFixed(2)).trigger('input');
+                console.log("Expenses:", projectId);
+            } else {
+                // No cash request found – do nothing (no alert)
+                console.log("No approved cash request for project:", projectId);
+            }
         },
         error: function () {
-            alert('Could not fetch approved cash requests.');
+            alert('Could not fetch approved cash requests.'); // AJAX error only
         }
     });
 });
+
 
 // Bind the button click handler **once**
 $('#cashAdvanceReqBtn').on('click', function () {
@@ -1087,7 +1092,10 @@ function toggleInputsActionPlan(disabled) {
 }
 $(document).ready(function () {
     // Event delegation for table row clicks
-    $('#implementation-datatable tbody').on('click', 'tr', function () {
+    $('#implementation-datatable tbody').on('click', 'tr', function (e) {
+        if ($(e.target).is('input[type="checkbox"]')) {
+            return;
+        }
         $('#loadingOverlay').show();
 
         // When the modal is shown, perform AJAX request      
@@ -2033,7 +2041,7 @@ $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
         selectedData = table.row(this).data();
         if (selectedData) {
-            var created_date = selectedData[2];
+            var created_date = selectedData[3];
             $('#created_date').val(created_date);
             console.log('DAte for edit', created_date)
         }
@@ -2043,11 +2051,11 @@ $(document).ready(function () {
     $('#create_button').on('click', function () {
         if (selectedData) {
             // Assuming data[1] is Project, data[16] is Reseller, and data[17] is End User
-            var project = selectedData[1];
-            var created_date = selectedData[2];
-            var reseller = selectedData[16];
-            var endUser = selectedData[17];
-            var projectListId = selectedData[23];
+            var project = selectedData[2];
+            var created_date = selectedData[3];
+            var reseller = selectedData[17];
+            var endUser = selectedData[18];
+            var projectListId = selectedData[25];
 
             // Set the values to the input fields
             $('#completion_proj').val(project);
@@ -2670,7 +2678,7 @@ $(document).ready(function () {
     $("#proj_signOffBtn").off("click").on("click", function () {
 
         if (selectedData) {
-            var projectListId = selectedData[23];
+            var projectListId = selectedData[25];
 
             $('#projectsignoff_id').val(projectListId);
 

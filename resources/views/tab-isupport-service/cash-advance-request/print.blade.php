@@ -14,7 +14,7 @@
                 color: #000;
                 margin: 0;
                 padding: 0;
-                zoom: 80%;
+                zoom: 85%;
             }
     
             .no-print {
@@ -226,12 +226,12 @@
                                         <span>Contact Person</span>
                                     </div>
                                 </td>
-                                <td style="padding: 8px; border: 1px solid #000000; width: 37.07%;">
+                                <td style="padding: 8px; border: 1px solid #000000; width: 37%;">
                                     <div class="input-prepend input-group">
                                         <span>{{ $record->enduser_contact }}</span>
                                     </div>
                                 </td>
-                                <td style="padding: 8px; border: 1px solid #000000;  width: 9.39%;">
+                                <td style="padding: 8px; border: 1px solid #000000;  width:9.5%;">
                                     <div class="input-prepend input-group">
                                         <span>Man-days</span>
                                     </div>
@@ -258,12 +258,12 @@
                                             <span>Email address</span>
                                         </div>
                                     </td>
-                                    <td style="padding: 8px; border: 1px solid #000000; width: 37.07%;">
+                                    <td style="padding: 8px; border: 1px solid #000000; width: 37%;">
                                         <div class="input-prepend input-group">
                                             <span>{{ $record->enduser_email }}</span>
                                         </div>
                                     </td>
-                                    <td style="padding: 8px; border: 1px solid #000000; width: 9.39%;">
+                                    <td style="padding: 8px; border: 1px solid #000000; width: 9.5%;">
                                         <div class="input-prepend input-group">
                                             <span>Cost/manday</span>
                                         </div>
@@ -283,12 +283,12 @@
                                             <span>Address</span>
                                         </div>
                                     </td>
-                                    <td style="padding: 8px; border: 1px solid #000000; width: 37.07%;">
+                                    <td style="padding: 8px; border: 1px solid #000000; width: 37%;">
                                         <div class="input-prepend input-group">
                                             <span>{{ $record->enduser_location }}</span>
                                         </div>
                                     </td>
-                                    <td style="padding: 8px; border: 1px solid #000000; width: 9.39%;">
+                                    <td style="padding: 8px; border: 1px solid #000000; width: 9.5%;">
                                         <div class="input-prepend input-group">
                                             <span>Project Cost(Vatex)</span>
                                         </div>
@@ -306,7 +306,7 @@
                     <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0" id="">
                         <tbody>
                             <tr style="padding: 8px; border: 1px solid #000000;">
-                                <td style="padding: 8px; border: 1px solid #000000; width: 13.55%;">
+                                <td style="padding: 8px; border: 1px solid #000000; width: 13.5%;">
                                     <div class="input-prepend input-group">
                                         <span>PO Number</span>
                                     </div>
@@ -326,7 +326,7 @@
                                         <span>{{ $record->so_number }}</span>
                                     </div>
                                 </td>
-                                <td style="padding: 8px; border: 1px solid #000000; width: 9.39%;">
+                                <td style="padding: 8px; border: 1px solid #000000; width: 9.5%;">
                                     <div class="input-prepend input-group">
                                         <span>Expenses</span>
                                     </div>
@@ -350,12 +350,12 @@
                                             <span>Payment Status</span>
                                         </div>
                                     </td>
-                                    <td style="padding: 8px; border: 1px solid #000000; width: 37.07%;">
+                                    <td style="padding: 8px; border: 1px solid #000000; width: 37.09%;">
                                         <div class="input-prepend input-group">
                                             <span>{{ $record->payment_status }}</span>
                                         </div>
                                     </td>
-                                    <td style="padding: 8px; border: 1px solid #000000; width: 9.39%; background-color: #eeeeee;">
+                                    <td style="padding: 8px; border: 1px solid #000000; width: 9.5%; background-color: #eeeeee;">
                                         <div class="input-prepend input-group">
                                             <b>Margin</b>
                                         </div>
