@@ -46,6 +46,7 @@ class ISupportController extends Controller
     {
         return [
             'ciara_dymosco@msi-ecs.com.ph',
+            'keem_eslera@msi-ecs.com.ph',
             'gary_delcastillo@msi-ecs.com.ph',
             'sonnie_calimutan@msi-ecs.com.ph',
             'jennie_dionisio@msi-ecs.com.ph',
