@@ -331,9 +331,9 @@ class tbl_activityReport extends Model
                  DB::raw("(
                      SELECT STUFF(
                          (SELECT ', ' + eng.engr_name 
-                         FROM tbl_engineers eng 
-                         WHERE eng.engr_ar_id = tbl_activityReport.ar_id 
-                         FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 
+                          FROM tbl_engineers eng 
+                          WHERE eng.engr_ar_id = tbl_activityReport.ar_id 
+                          FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 
                      1, 1, '') 
                  ) as EngrNames"),
                  'tr.key_time as time_reported',
@@ -355,52 +355,56 @@ class tbl_activityReport extends Model
              ->orderByRaw('DAY(ar_activityDate) DESC')
              ->orderBy('ar_activity', 'ASC');
      
-         // Filter by date range if specified
          if (!empty($startDate) && !empty($endDate)) {
              $query->whereBetween('ar_activityDate', [$startDate, $endDate]);
          }
      
-         // Filter by engineer names if specified
          if (!empty($engineerNames)) {
-             $engineerNames = is_array($engineerNames) ? $engineerNames : explode(' ', $engineerNames);
-             $nameMappings = $this->getNameMappings();
-     
-             // Generate a list of names to search, including both the original names and their mappings
-             $allNamesToSearch = [];
-             foreach ($engineerNames as $name) {
-                 // Include the original name
-                 $allNamesToSearch[] = $name;
-     
-                 // Add mapped names if any
-                 if (isset($nameMappings[$name])) {
-                     $allNamesToSearch = array_merge($allNamesToSearch, $nameMappings[$name]);
-                 }
-             }
-     
-             // Normalize the names and perform the search
-             $query->where(function ($subquery) use ($allNamesToSearch) {
-                 foreach (array_unique($allNamesToSearch) as $name) {
-                     // Normalize the name (lowercase and remove diacritics)
-                     $normalizedName = $this->removeDiacritics(strtolower($name));
-     
-                     // Apply LIKE for flexible matching (case-insensitive)
-                     $subquery->orWhereRaw("LOWER(tbl_engineers.engr_name) LIKE ?", ['%' . strtolower($name) . '%']);
-                     $subquery->orWhereRaw("LOWER(tbl_engineers.engr_name) = ?", [$normalizedName]);
-     
-                     // Handle variations (like ñ) by adding strict checks
-                     if (stripos($normalizedName, 'n') !== false) {
-                         $variationWithTilde = str_replace('n', 'ñ', $normalizedName);
-                         $subquery->orWhereRaw("LOWER(tbl_engineers.engr_name) = ?", [$variationWithTilde]);
-                     }
-                 }
-             });
-
-             Log::info('Names to search: ' . implode(', ', $allNamesToSearch));  // Add this for debugging
-
-         }
+            $engineerNames = is_array($engineerNames) ? $engineerNames : explode(',', $engineerNames);
+            $nameMappings = $this->getNameMappings();
+        
+            $allNamesToSearch = [];
+            foreach ($engineerNames as $name) {
+                $name = trim($name);
+                $name = mb_convert_encoding($name, 'UTF-8', 'UTF-8');
+                $allNamesToSearch[] = $name;
+        
+                if (isset($nameMappings[$name])) {
+                    foreach ($nameMappings[$name] as $mapped) {
+                        $mapped = mb_convert_encoding($mapped, 'UTF-8', 'UTF-8');
+                        $allNamesToSearch[] = $mapped;
+                    }
+                }
+            }
+        
+            $query->where(function ($subquery) use ($allNamesToSearch) {
+                foreach ($allNamesToSearch as $name) {
+                    $variants = [];
+                    $normalized = $this->removeDiacritics($name);
+        
+                    $variants[] = $name;
+                    $variants[] = $normalized;
+        
+                    if (str_contains($name, 'n') || str_contains($name, 'ñ')) {
+                        $variants[] = str_replace('n', 'ñ', $name);
+                        $variants[] = str_replace('ñ', 'n', $name);
+                    }
+        
+                    foreach (array_unique($variants) as $v) {
+                        $v = mb_convert_encoding($v, 'UTF-8', 'UTF-8');
+        
+                        $subquery->orWhereRaw("LOWER(tbl_engineers.engr_name) LIKE ?", ['%' . mb_strtolower($v, 'UTF-8') . '%']);
+                        $subquery->orWhereRaw("tbl_engineers.engr_name COLLATE Latin1_General_BIN2 LIKE ?", ['%' . $v . '%']);
+                    }
+                }
+            });
+        
+            Log::info('Names to search: ' . implode(', ', $allNamesToSearch));
+        }
+        
      
          return $query->get();
-     }
+     }     
      
      
      
