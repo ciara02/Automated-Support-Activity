@@ -42,10 +42,33 @@ $('#implementation-datatable tbody').on('click', 'tr', function () {
     var cashRequestStatus = $(this).data('cashreqstatus');
     console.log("Clicked Project ID:", projectID);
 
+    $('#implementation-modal')
+        .data('project-id', projectID);
+
     $('#cashAdvanceReqBtn')
         .data('project-id', projectID)
         .data('cashreqstatus', cashRequestStatus) // store status
         .prop('disabled', false);
+});
+$('#implementation-modal').on('show.bs.modal', function (event) {
+    var projectId = $(this).data('project-id'); // Extract info from data-* attributes
+
+    if (!projectId) return;
+    console.log("CA Project ID used:", projectID);
+
+    $.ajax({
+        url: '/get-cash-advance-request/' + projectId,
+        method: 'GET',
+        success: function (response) {
+            var approvedAmount = parseFloat(response.approved_total) || 0;
+            $('#cashAdvance').val(approvedAmount.toFixed(2)).trigger('input');
+            console.log("Expenses:", projectID);
+
+        },
+        error: function () {
+            alert('Could not fetch approved cash requests.');
+        }
+    });
 });
 
 // Bind the button click handler **once**

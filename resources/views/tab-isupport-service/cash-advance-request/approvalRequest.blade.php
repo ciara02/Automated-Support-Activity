@@ -739,10 +739,14 @@
 
                 <div style="text-align: center; margin-top: 20px; padding-bottom: 2rem">
                     @if($record->status === 'Approved')
+                    <button id="printButton"
+                        style="background-color: #0056b3; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px;">
+                        Print
+                    </button>            
                     @endif
                     @if($record->status === 'For Approval')
-                    <a href="{{ $approveUrl }}" style="background-color: #2b6b2d; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px;">Approve</a>
-                    <a href="{{ $disapproveUrl }}" style="background-color: #b84d4d; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px;">Disapprove</a>
+                    <a href="{{ $approveUrl }}" style="background-color: #2b6b2d; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px; text-decoration: none">Approve</a>
+                    <a href="{{ $disapproveUrl }}" style="background-color: #b84d4d; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px; text-decoration: none">Disapprove</a>
                     @endif
                    
                 </div>       
@@ -755,6 +759,27 @@
     </div>
 
     <script src="{{ asset('assets/tab-isupport-service/approval-request.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+
+   <script>
+    document.getElementById('printButton').addEventListener('click', function () {
+        fetch('{{ route('cash-advance.request.print', ['id' => $record->proj_id]) }}')
+            .then(response => response.text())
+            .then(html => {
+                const printWindow = window.open('', '', 'height=600,width=800');
+                printWindow.document.write(html);
+                printWindow.document.close();
+                printWindow.focus();
+
+                // Store the print window object for later reference
+                window.printWindowObj = printWindow;
+            });
+    });
+</script>
+
+    
+        
 </body>
 
 </html>

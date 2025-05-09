@@ -13,7 +13,7 @@
         }
         .alert-danger{
             background-color: red;   /* Custom yellow background */
-            color: black;                /* Text color */
+            color: white;                /* Text color */
             font-weight: bold;           /* Bold text */
             padding: 5px 10px;           /* Padding */
             border-radius: 5px;          /* Rounded corners */
