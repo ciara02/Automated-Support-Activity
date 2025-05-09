@@ -153,7 +153,7 @@ public function approve(Request $request, $hash)
         Mail::to( $record->requester_email)
             ->send(new CashAdvanceRequestApproved($record, $requestUrl));
     
-        Cache::put('last_email_sent_' . $record->id, now(), 3);
+        Cache::put('last_email_sent_' . $record->id, now(), now()->addSeconds(3));
     } else {
         Log::info("Email throttled — recently sent.");
     }    
