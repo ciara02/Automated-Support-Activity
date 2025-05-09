@@ -50,14 +50,15 @@ $(document).ready(function () {
 
 document.addEventListener('DOMContentLoaded', function () {
     // Attach an event listener to the Filter button
-    document.getElementById('filterContainer').addEventListener('click', function () {
+    document.querySelector('.find-btn').addEventListener('click', function (e) {
+        e.preventDefault()
         // Retrieve the values of startDate, endDate, and engineername
         var startDate = document.getElementById('startDate').value;
         var endDate = document.getElementById('endDate').value;
         var engineerName = Array.from(document.getElementById('engineername').selectedOptions).map(option => option.value);
 
 
-        if (startDate === '' && endDate === '' && engineerName === '') {
+        if (startDate === '' && endDate === '' && engineerName.length === 0) {
             Swal.fire({ text: "Please provide Start Date, End Date, or Engineer Name", icon: "warning"});
             return; // Stop further execution
         } else if (startDate !== '' && endDate === '') {
