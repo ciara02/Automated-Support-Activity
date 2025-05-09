@@ -288,7 +288,7 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Margin:</i></b></span>
                                     <span class="input-group-text">PHP</span>
                                     <input type="text" autocomplete="off" class="form-control"
-                                        id="Margin_approval" name="txtMargin"
+                                        id="Margin_approval" name="txtMargin" readonly
                                         value=""  />
                                 </div>
 
@@ -474,7 +474,7 @@
                             </table>
                             <div class="text-end mt-2">
                                 <button type="button" id="addAccRow" class="btn btn-primary">Add Row</button>
-                                <button type="button" id="removeAccRow" class="btn btn-danger">Remove row</button>
+                                <button type="button" id="removeAccRow" class="btn btn-danger">Remove Row</button>
                               </div>
                           </div>
                           

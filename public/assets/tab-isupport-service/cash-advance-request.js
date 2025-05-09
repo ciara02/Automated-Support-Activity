@@ -30,6 +30,19 @@ document.addEventListener('DOMContentLoaded', function () {
   expensesInput.addEventListener('input', calculateMargin);
 });
 
+document.addEventListener('DOMContentLoaded', function () {
+  const expenseInput = document.getElementById('Expenses_approval');
+
+  expenseInput.addEventListener('blur', function () {
+    let raw = expenseInput.value.replace(/,/g, '');
+    let value = parseFloat(raw);
+    if (!isNaN(value)) {
+      expenseInput.value = value.toFixed(2);
+    }
+    
+  });
+});
+
 
 const perDiemItems = [
   { currency: 'Domestic - PESO', rate: '', days: '', pax: '', total: '' }
