@@ -36,23 +36,42 @@ $('#projectAmountGross').on('input', function() {
     $(this).val(inputVal);
 });
 
+// When a row is clicked, store data in the button
 $('#implementation-datatable tbody').on('click', 'tr', function () {
-    var projectID = $(this).find('td').eq(24).text();;
+    var projectID = $(this).find('td').eq(24).text();
+    var cashRequestStatus = $(this).data('cashreqstatus');
     console.log("Clicked Project ID:", projectID);
 
     $('#cashAdvanceReqBtn')
-        .data('project-id', projectID) // this sets data-project-id correctly
-        .prop('disabled', false);      // enable the button
+        .data('project-id', projectID)
+        .data('cashreqstatus', cashRequestStatus) // store status
+        .prop('disabled', false);
 });
 
+// Bind the button click handler **once**
 $('#cashAdvanceReqBtn').on('click', function () {
-    var projectID = $(this).data('project-id'); // fetch only the latest one
+    var projectID = $(this).data('project-id');
+    var cashRequestStatus = $(this).data('cashreqstatus');
+    
+    if (!projectID) return; // Ensure projectID is defined
+    
     console.log("Final Project ID used:", projectID);
-
-    if (projectID) {
-        window.open('/cash-advance-request?projectID=' + projectID, '_blank');
+    
+    // Handle different cash request statuses
+    if (cashRequestStatus === 'For Approval') {
+    Swal.fire({
+        icon: 'info',
+        title: 'Already Requested',
+        text: 'A request is already pending approval. Please wait for the current project to be approved before submitting a new one.',
+    });
+    return;
     }
-});
+    
+    else{
+    // Open the cash advance request window if no issues
+    window.open('/cash-advance-request?projectID=' + projectID, '_blank');
+    }
+    });
 
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {

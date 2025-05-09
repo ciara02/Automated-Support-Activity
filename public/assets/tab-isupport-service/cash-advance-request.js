@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function () {
       let expenses = parseFloat(expensesInput.value.replace(/,/g, '')) || 0;
       let margin = projectCost - expenses;
 
-      marginInput.value = margin.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      marginInput.value = margin.toFixed(2); 
   }
 
   // Run calculation on input
@@ -32,123 +32,196 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 const perDiemItems = [
-  {
-    currency: 'Domestic - PESO',
-    rate: '',
-    days: '',
-    pax: '',
-    total: ''
-  }
+  { currency: 'Domestic - PESO', rate: '', days: '', pax: '', total: '' }
 ];
 
 const perdiemtbody = document.querySelector("#perDiemBody");
+let perDiemTotalInput;
+let perDiemTotalCell;
 
-perDiemItems.forEach(item => {
+function calculatePerDiemTotal() {
+  let total = 0;
+  document.querySelectorAll('input[name="perdiemTotal[]"]').forEach(input => {
+    const value = parseFloat(input.value.replace(/,/g, "")) || 0;
+    total += value;
+  });
+
+  if (perDiemTotalInput) {
+    perDiemTotalInput.value = total.toFixed(2);
+  }
+
+  if (typeof updateGrandTotal === "function") {
+    updateGrandTotal();
+  }
+}
+
+function addPerDiemRow(item = { currency: 'Domestic - PESO', rate: '', days: '', pax: '', total: '' }, isFirstRow = false) {
   const row = document.createElement("tr");
 
   row.innerHTML = `
     <td><input type="text" class="form-control no-border" name="Currency[]" value="${item.currency}"></td>
-    <td><input type="text" class="form-control no-border rate" name="Rate[]" value="${item.rate}"></td>
-    <td><input type="text" class="form-control no-border days" name="days[]" value="${item.days}"></td>
-    <td><input type="text" class="form-control no-border pax" name="pax[]" value="${item.pax}"></td>
-    <td><input type="text" class="form-control no-border total" name="perdiemTotal[]" value="${item.total}" readonly placeholder="0.00"></td>
+    <td><input type="number" class="form-control no-border rate" name="Rate[]" value="${item.rate}" placeholder="0"></td>
+    <td><input type="number" class="form-control no-border days" name="days[]" value="${item.days}" placeholder="0"></td>
+    <td><input type="number" class="form-control no-border pax" name="pax[]" value="${item.pax}" placeholder="0"></td>
   `;
 
-  // Append the row to the table body
+  // Only add total cell in the first row
+  if (isFirstRow) {
+    perDiemTotalCell = document.createElement("td");
+    perDiemTotalCell.setAttribute("rowspan", "1");
+    perDiemTotalCell.innerHTML = `
+      <input type="text" class="form-control no-border total" name="grandPerdiemTotal" readonly value="0.00">
+    `;
+    perDiemTotalInput = perDiemTotalCell.querySelector("input");
+    row.appendChild(perDiemTotalCell);
+  }
+
   perdiemtbody.appendChild(row);
 
-  // Get the inputs
   const rateInput = row.querySelector('.rate');
   const daysInput = row.querySelector('.days');
   const paxInput = row.querySelector('.pax');
-  const totalInput = row.querySelector('.total');
 
-  function calculateTotal() {
-    const rate = parseFloat(rateInput.value.replace(/,/g, '')) || 0;
-    const days = parseFloat(daysInput.value.replace(/,/g, '')) || 0;
-    const pax = parseFloat(paxInput.value.replace(/,/g, '')) || 0;
+  const hiddenTotal = document.createElement("input");
+  hiddenTotal.type = "hidden";
+  hiddenTotal.name = "perdiemTotal[]";
+  hiddenTotal.value = "0.00";
+  row.appendChild(hiddenTotal);
+
+  function calculateRowTotal() {
+    const rate = parseFloat(rateInput.value) || 0;
+    const days = parseFloat(daysInput.value) || 0;
+    const pax = parseFloat(paxInput.value) || 0;
     const total = rate * days * pax;
-
-    totalInput.value = total.toLocaleString(undefined, {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    });
-
-    updateGrandTotal();
+    hiddenTotal.value = total.toFixed(2);
+    calculatePerDiemTotal();
   }
 
-  // Attach the input listeners
   [rateInput, daysInput, paxInput].forEach(input => {
-    input.addEventListener('input', calculateTotal);
+    input.addEventListener('input', calculateRowTotal);
   });
+}
+
+// Initial row
+addPerDiemRow(perDiemItems[0], true);
+
+// Add row
+document.getElementById("addPerDiemRow").addEventListener("click", () => {
+  addPerDiemRow();
+  const rowCount = perdiemtbody.querySelectorAll("tr").length;
+  perDiemTotalCell.setAttribute("rowspan", rowCount.toString());
+});
+
+// Remove row
+document.getElementById("removePerDiemRow").addEventListener("click", () => {
+  const rows = perdiemtbody.querySelectorAll("tr");
+  if (rows.length <= 1) return;
+
+  const lastRow = rows[rows.length - 1];
+  lastRow.remove();
+
+  const rowCount = perdiemtbody.querySelectorAll("tr").length;
+  perDiemTotalCell.setAttribute("rowspan", rowCount.toString());
+  calculatePerDiemTotal();
 });
 
 
+
 const transpoItems = [
-  { date: "", itemDesc: "", from: "", to: "", amount: "", total: "" },
-  { date: "", itemDesc: "", from: "", to: "", amount: "", total: "" },
-  { date: "", itemDesc: "", from: "", to: "", amount: "", total: "" },
-  { date: "", itemDesc: "", from: "", to: "", amount: "", total: "" },
+  { date: "", itemDesc: "", from: "", to: "", amount: "" }
 ];
 
 const transpoBody = document.getElementById("transpoBody");
-let transpoTotalInput; // To store the total input element
+let transpoTotalInput;
+let transpoTotalCell;
 
 function formatNumber(num) {
-  return num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return num.toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 }
 
 function calculateTranspoTotal() {
   let total = 0;
-  document.querySelectorAll('input[name="transAmount[]"]').forEach(input => {
-    const value = parseFloat(input.value.replace(/,/g, '')) || 0;
+  document.querySelectorAll('input[name="transAmount[]"]').forEach((input) => {
+    const value = parseFloat(input.value.replace(/,/g, "")) || 0;
     total += value;
   });
+
   if (transpoTotalInput) {
-    transpoTotalInput.value = formatNumber(total);
+    transpoTotalInput.value =  total.toFixed(2);
   }
 
-  updateGrandTotal();
+  if (typeof updateGrandTotal === "function") {
+    updateGrandTotal();
+  }
 }
 
-transpoItems.forEach((item, index) => {
+function createTranspoRow(item = {}, includeTotalCell = false) {
   const row = document.createElement("tr");
+
   row.innerHTML = `
-    <td><input type="date" class="form-control no-border" name="Date[]"></td>
-    <td><input type="text" class="form-control no-border" name="itemDesc[]" value="${item.itemDesc}"></td>
-    <td><input type="text" class="form-control no-border" name="From[]"></td>
-    <td><input type="text" class="form-control no-border" name="To[]"></td>
-    <td><input type="text" class="form-control no-border transAmount" name="transAmount[]" placeholder="0.00"></td>
-    ${index === 0 ? `<td rowspan="${transpoItems.length}">
-      <input type="text" class="form-control no-border" name="transpoTotal[]" readonly placeholder="0.00">
-    </td>` : ''}
+    <td><input type="date" class="form-control no-border" name="Date[]" value="${item.date || ""}"></td>
+    <td><input type="text" class="form-control no-border" name="itemDesc[]" value="${item.itemDesc || ""}"></td>
+    <td><input type="text" class="form-control no-border" name="From[]" value="${item.from || ""}"></td>
+    <td><input type="text" class="form-control no-border" name="To[]" value="${item.to || ""}"></td>
+    <td><input type="number" class="form-control no-border transAmount" name="transAmount[]" placeholder="0.00" value="${item.amount || ""}"></td>
   `;
+
+  if (includeTotalCell) {
+    transpoTotalCell = document.createElement("td");
+    transpoTotalCell.setAttribute("rowspan", "1");
+    transpoTotalCell.innerHTML = `
+      <input type="text" class="form-control no-border" name="transpoTotal[]" readonly value="0.00">
+    `;
+    transpoTotalInput = transpoTotalCell.querySelector("input");
+    row.appendChild(transpoTotalCell);
+  }
 
   transpoBody.appendChild(row);
 
-  // Store the reference to the total input field
-  if (index === 0) {
-    transpoTotalInput = row.querySelector('input[name="transpoTotal[]"]');
-  }
-
-  // Attach event listener to amount field
   const amountInput = row.querySelector('input[name="transAmount[]"]');
-  amountInput.addEventListener('input', calculateTranspoTotal);
+  amountInput.addEventListener("input", calculateTranspoTotal);
+
+  return row;
+}
+
+// Initialize table
+transpoItems.forEach((item, index) => {
+  createTranspoRow(item, index === 0);
+});
+transpoTotalCell.setAttribute("rowspan", transpoItems.length.toString());
+
+// Add row button handler
+document.getElementById("addTranspoRow").addEventListener("click", () => {
+  createTranspoRow();
+  const rowCount = transpoBody.querySelectorAll("tr").length;
+  transpoTotalCell.setAttribute("rowspan", rowCount.toString());
+});
+
+// Optional: Remove row button
+document.getElementById("removeTranspoRow").addEventListener("click", () => {
+  const rows = transpoBody.querySelectorAll("tr");
+  if (rows.length <= 1) return;
+
+  const lastRow = rows[rows.length - 1];
+  lastRow.remove();
+
+  const updatedRowCount = transpoBody.querySelectorAll("tr").length;
+  transpoTotalCell.setAttribute("rowspan", updatedRowCount.toString());
+
+  calculateTranspoTotal();
 });
 
   
 const accItems = [
-  { hotel: "", rate: "", rooms: "", nights: "", amount: "", total: "" },
-  { hotel: "", rate: "", rooms: "", nights: "", amount: "", total: "" },
-  { hotel: "", rate: "", rooms: "", nights: "", amount: "", total: "" }
+  { hotel: "", rate: "", rooms: "", nights: "", amount: "" }
 ];
 
 const accBody = document.getElementById("accBody");
-let accTotalInput; // For storing total field reference
-
-function formatNumber(num) {
-  return num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
+let accTotalInput;
+let accTotalCell;
 
 function calculateAccTotal() {
   let total = 0;
@@ -157,28 +230,35 @@ function calculateAccTotal() {
     total += val;
   });
   if (accTotalInput) {
-    accTotalInput.value = formatNumber(total);
+    accTotalInput.value = total.toFixed(2); // No commas
   }
-  updateGrandTotal();
+
+  if (typeof updateGrandTotal === "function") {
+    updateGrandTotal();
+  }
 }
 
-accItems.forEach((item, index) => {
+function createAccRow(item = {}, includeTotalCell = false) {
   const row = document.createElement("tr");
-  row.innerHTML = `
-    <td><input type="text" class="form-control no-border hotel" name="Hotel[]" value="${item.hotel}"></td>
-    <td><input type="text" class="form-control no-border dailyRate" name="DailyRate[]" value="${item.rate}"></td>
-    <td><input type="text" class="form-control no-border rooms" name="rooms[]" value="${item.rooms}"></td>
-    <td><input type="text" class="form-control no-border nights" name="nights[]" value="${item.nights}"></td>
-    <td><input type="text" class="form-control no-border accAmount" name="accAmount[]" readonly></td>
-    ${index === 0 ? `<td rowspan="${accItems.length}">
-      <input type="text" class="form-control no-border" name="accTotal[]" readonly>
-    </td>` : ''}
-  `;
-  accBody.appendChild(row);
 
-  if (index === 0) {
-    accTotalInput = row.querySelector('input[name="accTotal[]"]');
+  row.innerHTML = `
+    <td><input type="text" class="form-control no-border hotel" name="Hotel[]" value="${item.hotel || ''}"></td>
+    <td><input type="number" class="form-control no-border dailyRate" name="DailyRate[]" value="${item.rate || ''}" placeholder="0"></td>
+    <td><input type="number" class="form-control no-border rooms" name="rooms[]" value="${item.rooms || ''}" placeholder="0"></td>
+    <td><input type="number" class="form-control no-border nights" name="nights[]" value="${item.nights || ''}" placeholder="0"></td>
+    <td><input type="number" class="form-control no-border accAmount" name="accAmount[]" readonly></td>
+  `;
+
+  // Only add the total cell to the first row
+  if (includeTotalCell) {
+    accTotalCell = document.createElement("td");
+    accTotalCell.setAttribute("rowspan", "1");
+    accTotalCell.innerHTML = `<input type="text" class="form-control no-border" name="accTotal[]" readonly value="0.00">`;
+    accTotalInput = accTotalCell.querySelector("input");
+    row.appendChild(accTotalCell);
   }
+
+  accBody.appendChild(row);
 
   const dailyRateInput = row.querySelector('.dailyRate');
   const roomsInput = row.querySelector('.rooms');
@@ -186,20 +266,49 @@ accItems.forEach((item, index) => {
   const amountInput = row.querySelector('.accAmount');
 
   function updateAmount() {
-    const dailyRate = parseFloat(dailyRateInput.value) || 0;
-    const rooms = parseFloat(roomsInput.value) || 0;
-    const nights = parseFloat(nightsInput.value) || 0;
+    const dailyRate = parseFloat(dailyRateInput.value.replace(/,/g, '')) || 0;
+    const rooms = parseFloat(roomsInput.value.replace(/,/g, '')) || 0;
+    const nights = parseFloat(nightsInput.value.replace(/,/g, '')) || 0;
     const amount = dailyRate * rooms * nights;
-    amountInput.value = amount.toFixed(2);
-    calculateAccTotal(); // Update total after changing amount
+    amountInput.value = amount > 0 ? amount.toFixed(2) : "";
+    calculateAccTotal();
   }
 
   dailyRateInput.addEventListener('input', updateAmount);
   roomsInput.addEventListener('input', updateAmount);
   nightsInput.addEventListener('input', updateAmount);
 
-  // Initial calculation
   updateAmount();
+}
+
+// Initialize rows
+accItems.forEach((item, index) => {
+  createAccRow(item, index === 0); // only first row gets total cell
+});
+accTotalCell.setAttribute("rowspan", accItems.length.toString());
+
+// Add row
+document.getElementById("addAccRow").addEventListener("click", () => {
+  createAccRow();
+
+  // Update rowspan of total cell
+  const rowCount = accBody.querySelectorAll("tr").length;
+  accTotalCell.setAttribute("rowspan", rowCount.toString());
+});
+
+// Remove last row
+document.getElementById("removeAccRow").addEventListener("click", () => {
+  const rows = accBody.querySelectorAll("tr");
+  if (rows.length <= 1) return; // Don't remove the first row
+
+  const lastRow = rows[rows.length - 1];
+  lastRow.remove();
+
+  // Update rowspan
+  const updatedRowCount = accBody.querySelectorAll("tr").length;
+  accTotalCell.setAttribute("rowspan", updatedRowCount.toString());
+
+  calculateAccTotal();
 });
 
 // Function to calculate total
@@ -261,8 +370,8 @@ particulars.forEach((item, index) => {
   const row = document.createElement("tr");
   row.innerHTML = `
     <td><input type="text" class="form-control no-border" name="particulars[]" value="${item}"></td>
-    <td><input type="text" class="form-control no-border" name="miscPax[]"></td>
-    <td><input type="text" class="form-control no-border" name="miscAmount[]" placeholder="0.00"></td>
+    <td><input type="number" class="form-control no-border" name="miscPax[]" placeholder="0"></td>
+    <td><input type="number" class="form-control no-border" name="miscAmount[]" placeholder="0.00"></td>
     ${index === 0 ? `<td rowspan="${particulars.length}">
       <input type="text" class="form-control no-border miscTotal" name="miscTotal[]" readonly placeholder="0.00">
     </td>` : ''}
@@ -289,9 +398,9 @@ particulars.forEach((item, index) => {
 
     division1.addEventListener('change', function () {
         if (this.value === 'TPSA') {
-            division2.value = 'TPSA2';
+            division2.value = 'TPS A';
         } else if (this.value === 'TPSB') {
-            division2.value = 'TPSB2';
+            division2.value = 'TPS B';
         }
     });
 });
@@ -329,204 +438,177 @@ function updateGrandTotal() {
   }
 }
 
-$('#confirmBtn').hide();
 
 $(document).ready(function() {
   $('#saveRequest').on('click', function() {
-    $('#projstatus').html("<div class='alert alert-warning'>DRAFT</div>");
     let projectID = $('#projectID').val();
+    let projectName = $('#projectTypeName').val();
 
     let perdiemItems = [];
     let transpoItems = [];
     let accData = [];
     let miscData = [];
 
-    console.log('Fetching rows from perDiemBody...');
-    
-    $('#perDiemBody tr').each(function() {
-        // Find input values in the current row
-        var currency = $(this).find('input[name="Currency[]"]').val();
-        var rate = $(this).find('input[name="Rate[]"]').val();
-        var days = $(this).find('input[name="days[]"]').val();
-        var pax = $(this).find('input[name="pax[]"]').val();
-        var total = $(this).find('input[name="perdiemTotal[]"]').val();
-      
-        // Only push if there's actual data in any of the fields
-        if (currency || rate || days || pax || total) {
-            perdiemItems.push({
-                currency: currency,
-                rate: rate,
-                days: days,
-                pax: pax,
-                total: total
-            });
-        }
+    $('#perDiemBody tr').each(function () {
+      let currency = $(this).find('input[name="Currency[]"]').val();
+      let rate = $(this).find('input[name="Rate[]"]').val();
+      let days = $(this).find('input[name="days[]"]').val();
+      let pax = $(this).find('input[name="pax[]"]').val();
+      let total = $(this).find('input[name="perdiemTotal[]"]').val();
+
+      if (currency || rate || days || pax || total) {
+        perdiemItems.push({ currency, rate, days, pax, total });
+      }
     });
 
-    $('#transpoBody tr').each(function() {
-      var date = $(this).find('input[name="Date[]"]').val();
-      var itemDesc = $(this).find('input[name="itemDesc[]"]').val();
-      var from = $(this).find('input[name="From[]"]').val();
-      var to = $(this).find('input[name="To[]"]').val();
-      var amount = $(this).find('input[name="transAmount[]"]').val();
-      var total = $(this).find('input[name="transpoTotal[]"]').val();
-    
-      // Only push if there's actual data
+    $('#transpoBody tr').each(function () {
+      let date = $(this).find('input[name="Date[]"]').val();
+      let itemDesc = $(this).find('input[name="itemDesc[]"]').val();
+      let from = $(this).find('input[name="From[]"]').val();
+      let to = $(this).find('input[name="To[]"]').val();
+      let amount = $(this).find('input[name="transAmount[]"]').val();
+      let total = $(this).find('input[name="transpoTotal[]"]').val();
+
       if (date || itemDesc || from || to || amount || total) {
-        transpoItems.push({
-          date: date,
-          itemDesc: itemDesc,
-          from: from,
-          to: to,
-          amount: amount,
-          total: total
-        });
+        transpoItems.push({ date, itemDesc, from, to, amount, total });
       }
     });
-    
-    $('#accBody tr').each(function() {
-      var hotel = $(this).find('input[name="Hotel[]"]').val();
-      var dailyRate = $(this).find('input[name="DailyRate[]"]').val();
-      var rooms = $(this).find('input[name="rooms[]"]').val();
-      var nights = $(this).find('input[name="nights[]"]').val();
-      var amount = $(this).find('input[name="accAmount[]"]').val();
-      var total = $(this).find('input[name="accTotal[]"]').val();
-  
+
+    $('#accBody tr').each(function () {
+      let hotel = $(this).find('input[name="Hotel[]"]').val();
+      let dailyRate = $(this).find('input[name="DailyRate[]"]').val();
+      let rooms = $(this).find('input[name="rooms[]"]').val();
+      let nights = $(this).find('input[name="nights[]"]').val();
+      let amount = $(this).find('input[name="accAmount[]"]').val();
+      let total = $(this).find('input[name="accTotal[]"]').val();
+
       if (hotel || dailyRate || rooms || nights || amount || total) {
-        accData.push({
-          hotel: hotel,
-          rate: dailyRate,
-          rooms: rooms,
-          nights: nights,
-          amount: amount,
-          total: total
-        });
+        accData.push({ hotel, rate: dailyRate, rooms, nights, amount, total });
       }
     });
 
-    $('#miscBody tr').each(function() {
-      var particular = $(this).find('input[name="particulars[]"]').val();
-      var pax = $(this).find('input[name="miscPax[]"]').val();
-      var amount = $(this).find('input[name="miscAmount[]"]').val();
-      var total = $(this).find('input[name="miscTotal[]"]').val();
-  
+    $('#miscBody tr').each(function () {
+      let particular = $(this).find('input[name="particulars[]"]').val();
+      let pax = $(this).find('input[name="miscPax[]"]').val();
+      let amount = $(this).find('input[name="miscAmount[]"]').val();
+      let total = $(this).find('input[name="miscTotal[]"]').val();
+
       if (particular || pax || amount || total) {
-        miscData.push({
-          particular: particular,
-          pax: pax,
-          amount: amount,
-          total: total
-        });
+        miscData.push({ particular, pax, amount, total });
       }
     });
 
+    let formData = {
+      projectID,
+      projectName,
+      status: $('#projstatus').val(),
+      requestedby_approval: $('#requestedby_approval').val(),
+      requestedby_email: $('#requestedByEmail').val(),
+      fileddate_approval: $('#fileddate_approval').val(),
+      PersonImplement_approval: $('#PersonImplement_approval').val(),
+      Reseller_approval: $('#Reseller_approval').val(),
+      Project_approval: $('#Project_approval').val(),
+      Contact_approval: $('#Contact_approval').val(),
+      Location_approval: $('#Location_approval').val(),
+      Emailaddress_approval: $('#Emailaddress_approval').val(),
+      Datestart_approval: $('#Datestart_approval').val(),
+      Enduser_approval: $('#Enduser_approval').val(),
+      Dateend_approval: $('#Dateend_approval').val(),
+      ContactPerson_approval: $('#ContactPerson_approval').val(),
+      Mandays_approval: $('#Mandays_approval').val(),
+      Emailaddress2_approval: $('#Emailaddress2_approval').val(),
+      Costmanday_approval: $('#Costmanday_approval').val(),
+      Address_approval: $('#Address_approval').val(),
+      ProjectCost_approval: $('#ProjectCost_approval').val(),
+      PONumber_approval: $('#PONumber_approval').val(),
+      SONumber_approval: $('#SONumber_approval').val(),
+      Expenses_approval: $('#Expenses_approval').val(),
+      PaymentStatus_approval: $('#PaymentStatus_approval').val(),
+      Margin_approval: $('#Margin_approval').val(),
+      margin: $('#margin1').is(':checked') ? 1 : 0,
+      parkedFunds: $('#parkedFunds').is(':checked') ? 1 : 0,
+      others: $('#others').is(':checked') ? 1 : 0,
+      charged_others: $('#charged_others').val(),
+      division1: $('#division1').val(),
+      division2: $('#division2').val(),
+      prodLine_approval: $('#prodLine_approval').val(),
+      DigiOne: $('#DigiOne').is(':checked') ? 1 : 0,
+      MarketingEvent: $('#MarketingEvent').is(':checked') ? 1 : 0,
+      Travel: $('#Travel').is(':checked') ? 1 : 0,
+      Training: $('#Training').is(':checked') ? 1 : 0,
+      Promos: $('#Promos').is(':checked') ? 1 : 0,
+      Advertising: $('#Advertising').is(':checked') ? 1 : 0,
+      Freight: $('#Freight').is(':checked') ? 1 : 0,
+      Representation: $('#Representation').is(':checked') ? 1 : 0,
+      expenses_Others: $('#expenses_Others').is(':checked') ? 1 : 0,
+      expenses_others_input: $('#expenses_others_input').val(),
+      grandTotal: $('#grandTotal').val(),
 
-      var formData = {
-          projectID: projectID,
-          status: $('#projstatus').val(), 
-          requestedby_approval: $('#requestedby_approval').val(),
-          fileddate_approval: $('#fileddate_approval').val(),
-          PersonImplement_approval: $('#PersonImplement_approval').val(),
-          Reseller_approval: $('#Reseller_approval').val(),
-          Project_approval: $('#Project_approval').val(),
-          Contact_approval: $('#Contact_approval').val(),
-          Location_approval: $('#Location_approval').val(),
-          Emailaddress_approval: $('#Emailaddress_approval').val(),
-          Datestart_approval: $('#Datestart_approval').val(),
-          Enduser_approval: $('#Enduser_approval').val(),
-          Dateend_approval: $('#Dateend_approval').val(),
-          ContactPerson_approval: $('#ContactPerson_approval').val(),
-          Mandays_approval: $('#Mandays_approval').val(),
-          Emailaddress2_approval: $('#Emailaddress2_approval').val(),
-          Costmanday_approval: $('#Costmanday_approval').val(),
-          Address_approval: $('#Address_approval').val(),
-          ProjectCost_approval: $('#ProjectCost_approval').val(),
-          PONumber_approval: $('#PONumber_approval').val(),
-          SONumber_approval: $('#SONumber_approval').val(),
-          Expenses_approval: $('#Expenses_approval').val(),
-          PaymentStatus_approval: $('#PaymentStatus_approval').val(),
-          Margin_approval: $('#Margin_approval').val(),
-          margin: $('#margin1').is(':checked') ? 1 : 0,  
-          parkedFunds: $('#parkedFunds').is(':checked') ? 1 : 0,  
-          others: $('#others').is(':checked') ? 1 : 0,          
-          charged_others: $('#charged_others').val(),
-          division1: $('#division1').val(),
-          division2: $('#division2').val(),
-          prodLine_approval: $('#prodLine_approval').val(),
-          DigiOne: $('#DigiOne').is(':checked') ? 1 : 0,
-          MarketingEvent: $('#MarketingEvent').is(':checked') ? 1 : 0,
-          Travel: $('#Travel').is(':checked') ? 1 : 0,
-          Training: $('#Training').is(':checked') ? 1 : 0,
-          Promos: $('#Promos').is(':checked') ? 1 : 0,
-          Advertising: $('#Advertising').is(':checked') ? 1 : 0,
-          Freight: $('#Freight').is(':checked') ? 1 : 0,
-          Representation: $('#Representation').is(':checked') ? 1 : 0,
-          expenses_Others: $('#expenses_Others').is(':checked') ? 1 : 0,
-          expenses_others_input: $('#expenses_others_input').val(),
-          grandTotal: $('#grandTotal').val(),
+      perdiem: perdiemItems,
+      transpo: transpoItems,
+      accommodation: accData,
+      miscFee: miscData
+    };
 
-          perdiem: perdiemItems,
-          transpo: transpoItems,
-          accommodation: accData,
-          miscFee: miscData,
+    Swal.fire({
+      title: 'Submit for Approval?',
+      text: 'Once submitted, the request will be sent for approval and will no longer be editable.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes, Submit',
+      cancelButtonText: 'No, Cancel',
+      reverseButtons: true
+    }).then((result) => {
+      if (result.isConfirmed) {
+        $('#saveRequest').hide();
+        $('#projstatus').html("<div class='alert alert-warning'>For Approval</div>");
+        $('#loading-spinner').show();
 
-      };
-
-      $.ajax({
-        url: '/save-cash-advance', // your endpoint URL
-        type: 'POST',
-        data: formData,
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') // if you're using Laravel
-        },
-        beforeSend: function() {
-            // Confirmation dialog before saving
+        $.ajax({
+          url: '/save-cash-advance',
+          type: 'POST',
+          data: formData,
+          headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+          },
+          success: function (response) {
+            $('#loading-spinner').hide();
             Swal.fire({
-                title: 'Are you sure you want to save?',
-                text: 'Once saved, the data will not be editable.',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Yes, Save it!',
-                cancelButtonText: 'No, Cancel',
-                reverseButtons: true
-            }).then((result) => {
-                if (result.isConfirmed) {
-                $('#confirmBtn').show();
-                $('#saveRequest').hide();
-                    $.ajax({
-                        url: '/save-cash-advance',
-                        type: 'POST',
-                        data: formData,
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') // if you're using Laravel
-                        },
-                        success: function(response) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Saved successfully!',
-                                text: 'Your data has been saved and is not editable.',
-                            });
-                            console.log(response);
-                        },
-                        error: function(xhr, status, error) {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Saving failed!',
-                                text: 'There was an error saving your data. Please try again.',
-                            });
-    
-                            // Optionally, log the JSON response if available
-                            if (xhr.responseJSON) {
-                                console.error('Response JSON:', xhr.responseJSON); // If the server returns JSON error message
-                            }
-                        }
-                    });
-                } else {
-                    // If the user cancels, show a message or do nothing
-                    Swal.fire('Cancelled', 'Your data was not saved.', 'info');
-                }
+              icon: 'success',
+              title: 'Request Submitted!',
+              text: 'Please wait for the manager/supervisor to approve your request',
             });
-        }
-    });      
+            console.log(response);
+          },
+          error: function (xhr, status, error) {
+            $('#loading-spinner').hide();
+            Swal.fire({
+              icon: 'error',
+              title: 'Submission Failed!',
+              text: 'There was an error submitting your request. Please try again.',
+            });
+            if (xhr.responseJSON) {
+              console.error('Response JSON:', xhr.responseJSON);
+            }
+          }
+        });
+      } else {
+        Swal.fire('Cancelled', 'Your approval request was not submitted.', 'info');
+      }
+    });
   });
+});
+document.getElementById('back').addEventListener('click', function () {
+  window.close(); // Try to close the tab
+
+  // Fallback: If tab doesn't close, go back or redirect
+  setTimeout(() => {
+      if (!window.closed) {
+          if (document.referrer && document.referrer !== window.location.href) {
+              history.back();
+          } else {
+              window.location.href = '/tab-isupport-service/implementation'; // fallback URL
+          }
+      }
+  }, 200);
 });

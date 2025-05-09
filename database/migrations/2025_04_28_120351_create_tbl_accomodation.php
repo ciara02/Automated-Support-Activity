@@ -21,6 +21,8 @@ class CreateTblAccomodation extends Migration
             $table->integer('accom_nights')->nullable();
             $table->decimal('accom_amount', 10, 2)->nullable();
             $table->decimal('accom_total', 10, 2)->nullable();
+
+            $table->timestamps();
         });
     }
 

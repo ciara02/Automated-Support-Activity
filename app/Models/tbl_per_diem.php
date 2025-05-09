@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class tbl_per_diem extends Model
 {
-    public $timestamps = false;
+    // public $timestamps = false;
     protected $table = 'tbl_per_diem';
 
     protected $primaryKey = 'perDiem_id';
@@ -16,6 +16,7 @@ class tbl_per_diem extends Model
         'perDiem_rate',
         'perDiem_days',
         'perDiem_pax',
+        'number',
         'perDiem_total'];
         
     use HasFactory;

@@ -20,6 +20,8 @@ class CreateTblPerDiem extends Migration
             $table->integer('perDiem_days')->nullable();
             $table->integer('perDiem_pax')->nullable();
             $table->decimal('perDiem_total', 10, 2)->nullable();
+
+            $table->timestamps();
         });
     }
 

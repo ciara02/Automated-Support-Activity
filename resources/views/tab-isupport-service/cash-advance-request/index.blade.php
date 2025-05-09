@@ -18,14 +18,28 @@
     
 </head>
 <body class="">
+
+    <div id="loading-spinner" style="display: none;">
+        <div class="loading-overlay"></div>
+        <div class="loading-content">
+            <div class="progress" style="width: 500px; height: 10px;">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-info" 
+                     role="progressbar" style="width: 100%"></div>
+            </div>
+            <p class="text-light mt-2">Sending your request...</p>
+        </div>
+    </div>   
+    
     <div class=" mt-4">
         <div class="row justify-content-center">
             <div class="col-md-10">
-                <p class="title mt-4 mb-4">Implementation Budget Request</p>
+                <p class="title mt-4 mb-4">{{ $projectInfo->project_type->name}} Budget Request</p>
                 <div class="mt-2 ps-2">
                     <p class="reportstatus" id="completionstatus" style="display: flex; align-items: center;">
                         Status: <span class="status" id="projstatus" name="status"></span>
                         <input type="hidden" id="projectID" name="projectID" value="{{ $projectInfo->id }}">
+                        <input type="hidden" id="projectTypeName" name="projectTypeName" value="{{ $projectInfo->project_type->name ?? ''  }}">
+                        <input type="hidden" id="requestedByEmail" name="requestedByEmail" value="{{ Auth::user()->email }}">
                     </p>
                 </div>
 
@@ -321,9 +335,9 @@
                         </div>
                         <div class="input-group mb-2">
                             <span class="input-group-text" style="font-size: 14px;"><b><i>Product Line:</i></b></span>
-                            <select class="form-control" id="division2" name="division2">
-                                <option value="TPSA2" >TPS A</option>
-                                <option value="TPSB2">TPS B</option>
+                            <select class="form-control" id="division2" name="division2" disabled>
+                                <option value="TPS A" >TPS A</option>
+                                <option value="TPS B">TPS B</option>
                             </select>
                             <input type="text" autocomplete="off" class="form-control"
                                 id="prodLine_approval" name="txtprodLine " style="width: 1000px;"
@@ -391,25 +405,30 @@
                     </div>
                     <div class="card-body">
                         <div class="container">
-                            <h5><u>Per Diem</u></h5>
-                            <table class="table table-bordered" id="inputTable">
-                              <thead class="table-light">
-                                <tr>
-                                  <th>Currency</th>
-                                  <th>Rate</th>
-                                  <th>No. of Days</th>
-                                  <th>No. of Pax </th>
-                                  <th>Total </th>
-                                </tr>
-                              </thead>
-                              <tbody id="perDiemBody">
-
-                              </tbody>
-                            </table>
-                          </div>
+                          <h5><u>Per Diem</u></h5>
                           
+                          <table class="table table-bordered" id="inputTable">
+                            <thead class="table-light">
+                              <tr>
+                                <th>Currency</th>
+                                <th>Rate</th>
+                                <th>No. of Days</th>
+                                <th>No. of Pax</th>
+                                <th>Total</th>
+                              </tr>
+                            </thead>
+                            <tbody id="perDiemBody">
+                            </tbody>
+                          </table>
+                      
+                          <div class="text-end mt-2">
+                            <button type="button" id="addPerDiemRow" class="btn btn-primary">Add Row</button>
+                            <button type="button" id="removePerDiemRow" class="btn btn-danger">Remove Row</button>
 
-                    </div>
+                          </div>
+                        </div>
+                      </div>
+                      
                     <div class="card-body">
                         <div class="container">
                             <h5><u>Transportation</u></h5>
@@ -429,7 +448,10 @@
                                 </tbody>
                             </table>
                         </div>
-                          
+                        <div class="text-end mt-2">
+                            <button type="button" id="addTranspoRow" class="btn btn-primary">Add Row</button>
+                            <button type="button" id="removeTranspoRow" class="btn btn-danger">Remove Row</button>
+                        </div>
 
                     </div>
                     <div class="card-body">
@@ -450,7 +472,10 @@
  
                                 </tbody>
                             </table>
-                          
+                            <div class="text-end mt-2">
+                                <button type="button" id="addAccRow" class="btn btn-primary">Add Row</button>
+                                <button type="button" id="removeAccRow" class="btn btn-danger">Remove row</button>
+                              </div>
                           </div>
                           
 
@@ -489,14 +514,19 @@
                 <!-- Buttons -->
                 <div class="row mb-4">
                     <div class="col text-center">
-                        <button type="button" class="btn btn-success me-1" id="saveRequest">Save</button>
-                        <button type="button" class="btn btn-warning me-1" id="confirmBtn">For Approval</button>
+                        <button type="button" class="btn btn-danger me-1" id="back">Back</button>
+                        <button type="button" class="btn btn-warning me-1" id="saveRequest">Submit for Approval</button>
                     </div>
                 </div>
                 <!-- End Buttons -->
             </div>
         </div>
     </div>
+    <footer>
+        <div style="margin-top: 20px; text-align: center;">
+            <p>© 2025 Copyright VST ECS Phils., Inc. All rights reserved..</p>
+        </div>
+    </footer>
     <!-- Your form or other content will go here -->
    
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>

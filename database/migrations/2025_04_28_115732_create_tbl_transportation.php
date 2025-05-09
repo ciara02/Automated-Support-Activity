@@ -21,6 +21,8 @@ class CreateTblTransportation extends Migration
             $table->string('transpo_to')->nullable();
             $table->decimal('transpo_amount', 10 , 2)->nullable();
             $table->decimal('transpo_total', 10, 2)->nullable();
+
+            $table->timestamps();
         });
     }
 

@@ -15,7 +15,6 @@ class CreateTblCashAdvanceRequest extends Migration
     {
         Schema::create('tbl_cash_advance_request', function (Blueprint $table) {
             $table->integer('proj_id');
-            $table->string('status')->nullable();
             $table->string('requested_by')->nullable();
             $table->string('person_implementing')->nullable();
             $table->date('date_filed')->nullable();
@@ -56,7 +55,14 @@ class CreateTblCashAdvanceRequest extends Migration
             $table->boolean('expense_others')->default(false);
             $table->string('expense_others_input')->nullable();
             $table->decimal('grand_total', 10, 2)->nullable();
+            $table->string('project_type')->nullable();
+            $table->string('status')->nullable();
+            $table->string('approver_email')->nullable();
+            $table->string('approver_name')->nullable();
+            $table->string('requester_email')->nullable();
 
+            $table->uuid('hash')->unique()->nullable();
+            $table->timestamps();
         });
     }
 

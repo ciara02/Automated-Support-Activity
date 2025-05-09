@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class tbl_accomodation extends Model
 {
-    public $timestamps = false;
+    // public $timestamps = false;
     protected $table = 'tbl_accomodation';
 
     protected $primaryKey = 'accomodation_id';
@@ -17,6 +17,7 @@ class tbl_accomodation extends Model
         'accom_rooms',
         'accom_nights',
         'accom_amount',
+        'number',
         'accom_total'];
         
     use HasFactory;

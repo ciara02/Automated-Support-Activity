@@ -19,6 +19,8 @@ class CreateTblMiscFee extends Migration
             $table->integer('misc_pax')->nullable();
             $table->decimal('misc_amount', 10, 2)->nullable();
             $table->decimal('misc_total', 10, 2)->nullable();
+
+            $table->timestamps();
         });
     }
 
