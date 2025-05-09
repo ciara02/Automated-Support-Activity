@@ -3,7 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\LDAPEngineer;
+use App\Models\tbl_accomodation;
+use App\Models\tbl_cash_advance_request;
+use App\Models\tbl_misc_fee;
+use App\Models\tbl_per_diem;
 use App\Models\tbl_project_list;
+use App\Models\tbl_transportation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -32,5 +37,184 @@ class CashAdvanceController extends Controller
 
     return view('tab-isupport-service.cash-advance-request.index' , compact('projectInfo','ldapEngineer')); // assumes you have resources/views/cashadvance/request.blade.php
 }
+
+public function saveData(Request $request)
+{
+    $projectID = $request->input('projectID');
+    $validated = $request->validate([
+        'status' => 'nullable|string|max:255',
+        'requestedby_approval' => 'nullable|string|max:255',
+        'fileddate_approval' => 'nullable|date|max:255',
+        'PersonImplement_approval' => 'nullable|string|max:255',
+        'Reseller_approval' => 'nullable|string|max:255',
+        'Project_approval' => 'nullable|string|max:255',
+        'Contact_approval' => 'nullable|string|max:255',
+        'Location_approval' => 'nullable|string|max:255',
+        'Emailaddress_approval' => 'nullable|string|max:255',
+        'Datestart_approval' => 'nullable|date|max:255',
+        'Enduser_approval' => 'nullable|string|max:255',
+        'Dateend_approval' => 'nullable|date|max:255',
+        'ContactPerson_approval' => 'nullable|string|max:255',
+        'Mandays_approval' => 'nullable|string|max:255',
+        'Emailaddress2_approval' => 'nullable|string|max:255',
+        'Costmanday_approval' => 'nullable|string|max:255',
+        'Address_approval' => 'nullable|string|max:255',
+        'ProjectCost_approval' => 'nullable|string|max:255',
+        'PONumber_approval' => 'nullable|string|max:255',
+        'SONumber_approval' => 'nullable|string|max:255',
+        'Expenses_approval' => 'nullable|numeric',
+        'PaymentStatus_approval' => 'nullable|string|max:255',
+        'Margin_approval' => 'nullable|numeric',
+        'margin' => 'nullable|boolean',
+        'parkedFunds' => 'nullable|boolean',
+        'others' => 'nullable|boolean',
+        'charged_others' => 'nullable|string|max:255',
+        'division1' => 'nullable|string|max:255',
+        'division2' => 'nullable|string|max:255',
+        'prodLine_approval' => 'nullable|string|max:255',
+        'DigiOne' => 'nullable|boolean',
+        'MarketingEvent' => 'nullable|boolean',
+        'Travel' => 'nullable|boolean',
+        'Training' => 'nullable|boolean',
+        'Promos' => 'nullable|boolean',
+        'Advertising' => 'nullable|boolean',
+        'Freight' => 'nullable|boolean',
+        'Representation' => 'nullable|boolean',
+        'expenses_Others' => 'nullable|boolean',
+        'expenses_others_input' => 'nullable|string|max:255',
+        'grandTotal' => 'nullable|numeric',
+
+        'perdiem' => 'nullable',
+        'transpo' => 'nullable',
+        'accommodation' => 'nullable',
+        'miscFee' => 'nullable',
+        
+    ]);
+
+    try {
+        $data = new tbl_cash_advance_request();
+        $data->proj_id = $projectID;
+        $data->status = 'Draft';
+        $data->requested_by = $validated['requestedby_approval'] ?? null;
+        $data->date_filed = $validated['fileddate_approval'] ?? null;
+        $data->person_implementing = $validated['PersonImplement_approval'] ?? null;
+        $data->reseller_name = $validated['Reseller_approval'] ?? null;
+        $data->proj_name = $validated['Project_approval'] ?? null;
+        $data->reseller_contact = $validated['Contact_approval'] ?? null;
+        $data->reseller_location = $validated['Location_approval'] ?? null;
+        $data->reseller_email = $validated['Emailaddress_approval'] ?? null;
+        $data->date_start = $validated['Datestart_approval'] ?? null;
+        $data->enduser_name = $validated['Enduser_approval'] ?? null;
+        $data->date_end = $validated['Dateend_approval'] ?? null;
+        $data->enduser_contact = $validated['ContactPerson_approval'] ?? null;
+        $data->enduser_location = $validated['Address_approval'] ?? null;
+        $data->mandays = $validated['Mandays_approval'] ?? null;
+        $data->enduser_email = $validated['Emailaddress2_approval'] ?? null;
+        $data->cost_manday = $validated['Costmanday_approval'] ?? null;
+        $data->proj_cost = $validated['ProjectCost_approval'] ?? null;
+        $data->po_number = $validated['PONumber_approval'] ?? null;
+        $data->so_number = $validated['SONumber_approval'] ?? null;
+        $data->expenses = $validated['Expenses_approval'] ?? null;
+        $data->payment_status = $validated['PaymentStatus_approval'] ?? null;
+        $data->margin = $validated['Margin_approval'] ?? null;
+        $data->charged_to_margin = $validated['margin'] ?? null;
+        $data->charged_to_parked_funds = $validated['parkedFunds'] ?? null;
+        $data->charged_to_others = $validated['others'] ?? null;
+        $data->charged_others_input = $validated['charged_others'] ?? null;
+        $data->division = $validated['division1'] ?? null;
+        $data->division2 = $validated['division2'] ?? null;
+        $data->prod_line = $validated['prodLine_approval'] ?? null;
+        $data->expense_DigiOne = $validated['DigiOne'] ?? null;
+        $data->expense_marketingEvent = $validated['MarketingEvent'] ?? null;
+        $data->expense_travel = $validated['Travel'] ?? null;
+        $data->expense_training = $validated['Training'] ?? null;
+        $data->expense_promos = $validated['Promos'] ?? null;
+        $data->expense_advertising = $validated['Advertising'] ?? null;
+        $data->expense_freight = $validated['Freight'] ?? null;
+        $data->expense_representation = $validated['Representation'] ?? null;
+        $data->expense_others = $validated['expenses_Others'] ?? null;
+        $data->expense_others_input = $validated['expenses_others_input'] ?? null;
+        $data->grand_total = $validated['grandTotal'] ?? null;
+      
+        $data->save();
+
+
+        if ($request->has('perdiem')) {
+            foreach ($request->input('perdiem') as $item) {
+                Log::info('Saving perdiem item', [
+                    'item' => $item,
+                    'projectID' => $projectID
+                ]);
+        
+                $perdiem = new tbl_per_diem(); 
+                $perdiem->perDiem_id = $projectID; 
+                $perdiem->perDiem_currency = $item['currency'] ?? null;
+                $perdiem->perDiem_rate = $item['rate'] ?? null;
+                $perdiem->perDiem_days = $item['days'] ?? null;
+                $perdiem->perDiem_pax = $item['pax'] ?? null;
+                $perdiem->perDiem_total = $item['total'] ?? null;
+                $perdiem->save();
+            }
+        }
+
+        if ($request->has('transpo')) {
+            foreach ($request->input('transpo') as $item) {
+                $transpo = new tbl_transportation(); 
+    
+                $transpo->transpo_id = $projectID; 
+                $transpo->transpo_date = $item['date'] ?? null;
+                $transpo->transpo_description = $item['itemDesc'] ?? null;
+                $transpo->transpo_from = $item['from'] ?? null;
+                $transpo->transpo_to = $item['to'] ?? null;
+                $transpo->transpo_amount = $item['amount'] ?? null;
+                $transpo->transpo_total = $item['total'] ?? null;
+        
+                // Save the model instance
+                $transpo->save();
+            }
+        }
+
+        if ($request->has('accommodation')) {
+            foreach ($request->input('accommodation') as $item) {
+                $acc = new tbl_accomodation();
+                $acc->accomodation_id = $projectID; 
+                $acc->accom_hotel = $item['hotel'] ?? null;
+                $acc->accom_rate = $item['rate'] ?? null;
+                $acc->accom_rooms = $item['rooms'] ?? null;
+                $acc->accom_nights = $item['nights'] ?? null;
+                $acc->accom_amount = $item['amount'] ?? null;
+                $acc->accom_total = $item['total'] ?? null;
+                $acc->save();
+            }
+        }
+
+        if ($request->has('miscFee')) {
+            foreach ($request->input('miscFee') as $item) {
+                $misc = new tbl_misc_fee();
+                $misc->misc_id = $projectID; 
+                $misc->misc_particulars = $item['particular'] ?? null;
+                $misc->misc_pax = $item['pax'] ?? null;
+                $misc->misc_amount = $item['amount'] ?? null;
+                $misc->misc_total = $item['total'] ?? null;
+                $misc->save();
+            }
+        }
+
+        // Respond with success message
+        return response()->json(['message' => 'Saved successfully!'], 200);
+    } catch (\Exception $e) {
+        // Log the detailed error for debugging purposes
+        Log::error('Error saving cash advance: ' . $e->getMessage(), [
+            'exception' => $e,
+            'trace' => $e->getTraceAsString()
+        ]);
+        
+        // Send a failure response with the error message (you can include the message in development, but keep it generic in production)
+        return response()->json([
+            'message' => 'Failed to save data',
+            'error' => env('APP_DEBUG') ? $e->getMessage() : 'Something went wrong, please try again later.'
+        ], 500);
+    }
+    }
 
 }

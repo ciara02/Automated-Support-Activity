@@ -2,3 +2,13 @@
     border: none !important;
     box-shadow: none !important;
   }
+
+  .alert-warning {
+    background-color: yellow;   /* Custom yellow background */
+    color: black;                /* Text color */
+    font-weight: bold;           /* Bold text */
+    padding: 5px 10px;           /* Padding */
+    border-radius: 5px;          /* Rounded corners */
+    margin-top: 11px;
+    margin-left: 5px;
+}
