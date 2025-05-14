@@ -33,13 +33,24 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', function () {
   const expenseInput = document.getElementById('Expenses_approval');
 
+  // Restrict input to numbers and one decimal point
+  expenseInput.addEventListener('input', function () {
+    // Allow only digits and a single decimal point
+    let cleaned = expenseInput.value.replace(/[^0-9.]/g, '');
+    const parts = cleaned.split('.');
+    if (parts.length > 2) {
+      cleaned = parts[0] + '.' + parts.slice(1).join('');
+    }
+    expenseInput.value = cleaned;
+  });
+
+  // Format on blur
   expenseInput.addEventListener('blur', function () {
     let raw = expenseInput.value.replace(/,/g, '');
     let value = parseFloat(raw);
     if (!isNaN(value)) {
       expenseInput.value = value.toFixed(2);
     }
-    
   });
 });
 
@@ -72,7 +83,7 @@ function addPerDiemRow(item = { currency: 'Domestic - PESO', rate: '', days: '',
   const row = document.createElement("tr");
 
   row.innerHTML = `
-    <td><input type="text" class="form-control no-border" name="Currency[]" value="${item.currency}"></td>
+    <td><input type="text" class="form-control no-border" name="Currency[]" value="${item.currency}" readonly></td>
     <td><input type="number" class="form-control no-border rate" name="Rate[]" value="${item.rate}" placeholder="0"></td>
     <td><input type="number" class="form-control no-border days" name="days[]" value="${item.days}" placeholder="0"></td>
     <td><input type="number" class="form-control no-border pax" name="pax[]" value="${item.pax}" placeholder="0"></td>
@@ -259,7 +270,7 @@ function createAccRow(item = {}, includeTotalCell = false) {
     <td><input type="number" class="form-control no-border dailyRate" name="DailyRate[]" value="${item.rate || ''}" placeholder="0"></td>
     <td><input type="number" class="form-control no-border rooms" name="rooms[]" value="${item.rooms || ''}" placeholder="0"></td>
     <td><input type="number" class="form-control no-border nights" name="nights[]" value="${item.nights || ''}" placeholder="0"></td>
-    <td><input type="number" class="form-control no-border accAmount" name="accAmount[]" readonly></td>
+    <td><input type="number" class="form-control no-border accAmount" name="accAmount[]" readonly placeholder="0.00"></td>
   `;
 
   // Only add the total cell to the first row
