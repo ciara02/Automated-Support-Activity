@@ -213,7 +213,7 @@
                                 <div class="input-group">
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Cost/manday:</i></b></span>
                                     <span class="input-group-text">PHP</span>
-                                    <input type="text" autocomplete="off" class="form-control"
+                                    <input type="number" autocomplete="off" class="form-control"
                                         id="Costmanday_approval" name="txtCostmanday"
                                         value="{{ $projectInfo->manday_cost }}"  />
                                 </div>
@@ -236,7 +236,7 @@
                                 <div class="input-group">
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Project Cost(Vatex):</i></b></span>
                                     <span class="input-group-text">PHP</span>
-                                    <input type="text" autocomplete="off" class="form-control"
+                                    <input type="number" autocomplete="off" class="form-control"
                                         id="ProjectCost_approval" name="txtProjectCost"
                                         value="{{ $projectInfo->project_net }}"  />
                                 </div>
@@ -264,7 +264,7 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Expenses:</i></b></span>
                                     <span class="input-group-text">PHP</span>
                                     <input type="text" autocomplete="off" class="form-control"
-                                        id="Expenses_approval" name="txtExpenses"
+                                        id="Expenses_approval" name="txtExpenses" placeholder="0.00"
                                         value=""  />
                                 </div>
 
@@ -288,7 +288,7 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>Margin:</i></b></span>
                                     <span class="input-group-text">PHP</span>
                                     <input type="text" autocomplete="off" class="form-control"
-                                        id="Margin_approval" name="txtMargin" readonly
+                                        id="Margin_approval" name="txtMargin" readonly placeholder="0.00"
                                         value=""  />
                                 </div>
 
