@@ -12,8 +12,47 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
- flatpickr("#Datestart_approval, #Dateend_approval", {
-    dateFormat: "F d, Y"
+const startInput = document.getElementById("Datestart_approval");
+const endInput = document.getElementById("Dateend_approval");
+
+let startPicker, endPicker;
+let lastValidStartDate = null;
+let lastValidEndDate = null;
+
+startPicker = flatpickr(startInput, {
+  dateFormat: "F d, Y",
+  onChange: function(selectedDates) {
+    const startDate = selectedDates[0];
+    const endDate = endPicker.selectedDates[0];
+    if (endDate && startDate > endDate) {
+      Swal.fire({
+        icon: "warning",
+        title: "Invalid Start Date",
+        text: "Start date cannot be later than the end date.",
+      });
+      startPicker.setDate(lastValidStartDate || null, false);
+    } else {
+      lastValidStartDate = startDate;
+    }
+  }
+});
+
+endPicker = flatpickr(endInput, {
+  dateFormat: "F d, Y",
+  onChange: function(selectedDates) {
+    const endDate = selectedDates[0];
+    const startDate = startPicker.selectedDates[0];
+    if (startDate && endDate < startDate) {
+      Swal.fire({
+        icon: "warning",
+        title: "Invalid End Date",
+        text: "End date cannot be earlier than the start date.",
+      });
+      endPicker.setDate(lastValidEndDate || null, false);
+    } else {
+      lastValidEndDate = endDate;
+    }
+  }
 });
 
 document.getElementById('Mandays_approval').addEventListener('input', function (e) {
