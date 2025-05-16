@@ -10,6 +10,7 @@
     <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
 
     {{-- <title>@yield('title')</title> --}}
+    <link rel="icon" href="{{ asset('assets/img/official-logo-cropped.png') }}" type="image/png">
     <title>Automated Support Activity</title>
 
     <link
