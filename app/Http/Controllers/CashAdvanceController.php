@@ -34,12 +34,14 @@ class CashAdvanceController extends Controller
                 abort(404, 'Project not found');
             }
 
-        $cashStatus = optional($projectInfo->cashRequest_status)->status;
+        $latestCashStatus = $projectInfo->cashRequest_status
+        ? $projectInfo->cashRequest_status->sortByDesc('group')->first()
+        : null;
 
-        
-        if ($cashStatus === 'For Approval') {
-             return view('tab-isupport-service.cash-advance-request.already_requested', compact('projectInfo'));
-        }
+    if (optional($latestCashStatus)->status === 'For Approval') {
+        return view('tab-isupport-service.cash-advance-request.already_requested', compact('projectInfo'));
+    }
+
            
     $ldapUsername = Auth::user()->email;
 

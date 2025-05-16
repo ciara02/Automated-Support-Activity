@@ -107,7 +107,12 @@ class tbl_project_list extends Model
     }
 
     public function cashRequest_status(){
-        return $this->hasOne(tbl_cash_advance_request::class, 'proj_id', 'id');
+        return $this->hasMany(tbl_cash_advance_request::class, 'proj_id', 'id');
+    }
+
+    public function getLatestCashRequestStatusAttribute()
+    {
+        return $this->cashRequest_status->sortByDesc('group')->first();
     }
     ////////////////////////// Isupport Implementation and Maintenance Agreement Datatable Show Data /////////////////////////////////
 
