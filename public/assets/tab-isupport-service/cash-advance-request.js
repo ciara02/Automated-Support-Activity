@@ -142,19 +142,50 @@ document.getElementById("addPerDiemRow").addEventListener("click", () => {
   addPerDiemRow();
   const rowCount = perdiemtbody.querySelectorAll("tr").length;
   perDiemTotalCell.setAttribute("rowspan", rowCount.toString());
+  updateRemoveButtonVisibility();
 });
 
 // Remove row
-document.getElementById("removePerDiemRow").addEventListener("click", () => {
+const removeBtn = document.getElementById("removePerDiemRow");
+
+function updateRemoveButtonVisibility() {
+  const rows = perdiemtbody.querySelectorAll("tr");
+  removeBtn.style.display = rows.length <= 1 ? "none" : "inline-block";
+}
+
+updateRemoveButtonVisibility();
+
+removeBtn.addEventListener("click", () => {
   const rows = perdiemtbody.querySelectorAll("tr");
   if (rows.length <= 1) return;
 
-  const lastRow = rows[rows.length - 1];
-  lastRow.remove();
+  Swal.fire({
+    title: "Are you sure?",
+    text: "This will remove the last row.",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Yes, remove it",
+    cancelButtonText: "Cancel"
+  }).then((result) => {
+    if (result.isConfirmed) {
+      const lastRow = rows[rows.length - 1];
+      lastRow.remove();
 
-  const rowCount = perdiemtbody.querySelectorAll("tr").length;
-  perDiemTotalCell.setAttribute("rowspan", rowCount.toString());
-  calculatePerDiemTotal();
+      const rowCount = perdiemtbody.querySelectorAll("tr").length;
+      perDiemTotalCell.setAttribute("rowspan", rowCount.toString());
+      calculatePerDiemTotal();
+
+      updateRemoveButtonVisibility(); 
+
+      Swal.fire({
+        title: "Removed!",
+        text: "The last row has been deleted.",
+        icon: "success",
+        timer: 1500,
+        showConfirmButton: false
+      });
+    }
+  });
 });
 
 
@@ -230,20 +261,51 @@ document.getElementById("addTranspoRow").addEventListener("click", () => {
   createTranspoRow();
   const rowCount = transpoBody.querySelectorAll("tr").length;
   transpoTotalCell.setAttribute("rowspan", rowCount.toString());
+  updateRemoveTranspoButtonVisibility();
 });
 
 // Optional: Remove row button
-document.getElementById("removeTranspoRow").addEventListener("click", () => {
+const removeTranspoBtn = document.getElementById("removeTranspoRow");
+
+function updateRemoveTranspoButtonVisibility() {
+  const rows = transpoBody.querySelectorAll("tr");
+  removeTranspoBtn.style.display = rows.length <= 1 ? "none" : "inline-block";
+}
+
+updateRemoveTranspoButtonVisibility();
+
+removeTranspoBtn.addEventListener("click", () => {
   const rows = transpoBody.querySelectorAll("tr");
   if (rows.length <= 1) return;
 
-  const lastRow = rows[rows.length - 1];
-  lastRow.remove();
+  Swal.fire({
+    title: "Are you sure?",
+    text: "This will remove the last row.",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Yes, remove it",
+    cancelButtonText: "Cancel"
+  }).then((result) => {
+    if (result.isConfirmed) {
+      const lastRow = rows[rows.length - 1];
+      lastRow.remove();
 
-  const updatedRowCount = transpoBody.querySelectorAll("tr").length;
-  transpoTotalCell.setAttribute("rowspan", updatedRowCount.toString());
+      const updatedRowCount = transpoBody.querySelectorAll("tr").length;
+      transpoTotalCell.setAttribute("rowspan", updatedRowCount.toString());
 
-  calculateTranspoTotal();
+      calculateTranspoTotal();
+
+      updateRemoveTranspoButtonVisibility(); 
+
+      Swal.fire({
+        title: "Removed!",
+        text: "The last row has been deleted.",
+        icon: "success",
+        timer: 1500,
+        showConfirmButton: false
+      });
+    }
+  });
 });
 
   
@@ -326,21 +388,52 @@ document.getElementById("addAccRow").addEventListener("click", () => {
   // Update rowspan of total cell
   const rowCount = accBody.querySelectorAll("tr").length;
   accTotalCell.setAttribute("rowspan", rowCount.toString());
+  updateRemoveAccButtonVisibility();
 });
 
 // Remove last row
-document.getElementById("removeAccRow").addEventListener("click", () => {
+const removeAccBtn = document.getElementById("removeAccRow");
+
+function updateRemoveAccButtonVisibility() {
   const rows = accBody.querySelectorAll("tr");
-  if (rows.length <= 1) return; // Don't remove the first row
+  removeAccBtn.style.display = rows.length <= 1 ? "none" : "inline-block";
+}
 
-  const lastRow = rows[rows.length - 1];
-  lastRow.remove();
+updateRemoveAccButtonVisibility();
 
-  // Update rowspan
-  const updatedRowCount = accBody.querySelectorAll("tr").length;
-  accTotalCell.setAttribute("rowspan", updatedRowCount.toString());
+removeAccBtn.addEventListener("click", () => {
+  const rows = accBody.querySelectorAll("tr");
+  if (rows.length <= 1) return; 
 
-  calculateAccTotal();
+  Swal.fire({
+    title: "Are you sure?",
+    text: "This will remove the last row.",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Yes, remove it",
+    cancelButtonText: "Cancel"
+  }).then((result) => {
+    if (result.isConfirmed) {
+      const lastRow = rows[rows.length - 1];
+      lastRow.remove();
+
+      // Update rowspan
+      const updatedRowCount = accBody.querySelectorAll("tr").length;
+      accTotalCell.setAttribute("rowspan", updatedRowCount.toString());
+
+      calculateAccTotal();
+
+      updateRemoveAccButtonVisibility();
+
+      Swal.fire({
+        title: "Removed!",
+        text: "The last row has been deleted.",
+        icon: "success",
+        timer: 1500,
+        showConfirmButton: false
+      });
+    }
+  });
 });
 
 // Function to calculate total
