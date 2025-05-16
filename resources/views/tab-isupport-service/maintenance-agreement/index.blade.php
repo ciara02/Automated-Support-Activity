@@ -74,7 +74,8 @@
                         <thead>
                             <tr>
                                 @if(Route::currentRouteName() === 'tab-isupport-service.maintenance-agreement.index' && $isAllowedToEdit)
-                                <th><input type="checkbox" id="selectAll"></th>
+                               <th style="text-align: center; vertical-align: middle;">
+                                <input type="checkbox" id="selectAll"></th>
                                 @endif
                                 <th>Project Code</th>
                                 <th>Project Name</th>
@@ -109,7 +110,7 @@
                                 @foreach ($implementationProjects as $project)
                                     <tr data-cashreqstatus="{{ optional($project->latest_cash_request_status)->status }}" data-createdby="{{$project->created_by}}" data-proj="{{$project->proj_code}}" data-id="@foreach($project->getTeamMember as $teamMemberID){{ $teamMemberID->project_id }}, @endforeach" data-type="{{optional($project->project_type)->name}}" data-manager="{{$project->PM}}" data-members="@foreach($project->getTeamMember as $teamMember){{ $teamMember->eng_name }}, @endforeach" data-value="{{optional($project->cashAdvance)->cash_advance .'|'. $project->rs_contact . '|' . $project->rs_email . '|' . $project->endUser . '|' . $project->eu_contact . '|' . $project->eu_email . '|' . $project->project_net . '|' . $project->manday_cost}}" data-euloc="{{$project->eu_location}}" data-attachments="@foreach($project->proj_attachments as $projAttachments){{ $projAttachments->attachment }}, @endforeach" data-signoffattachments="@foreach ($project->signOff_attachments as $signOffAttachments){{ $signOffAttachments->attachment }}, @endforeach">
                                         @if(Route::currentRouteName() === 'tab-isupport-service.maintenance-agreement.index' && $isAllowedToEdit)
-                                        <td><input type="checkbox" class="row-checkbox" data-id="{{ $project->id }}"></td>
+                                       <td style="text-align: center; vertical-align: middle;"><input type="checkbox" class="row-checkbox" data-id="{{ $project->id }}"></td>
                                         @endif
                                         <td class="proj_code">{{ $project->proj_code }}</td>
                                         <td class="proj_name truncate">{{ $project->proj_name }}</td>

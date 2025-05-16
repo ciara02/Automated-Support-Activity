@@ -86,7 +86,7 @@
                         <thead>
                             <tr>
                                 @if(Route::currentRouteName() === 'tab-isupport-service.implementation.index' && $isAllowedToEdit)
-                                <th><input type="checkbox" class="row-checkbox" id="selectAll"></th>
+                                <th style="text-align: center; vertical-align: middle;"><input type="checkbox" class="row-checkbox" id="selectAll"></th>
                                 @endif
                                 <th>Project Code</th>
                                 <th>Project Name</th>
@@ -129,7 +129,7 @@
                                         data-signoffattachments="@foreach ($project->signOff_attachments as $signOffAttachments){{ $signOffAttachments->attachment }}, @endforeach">
                                         
                                         @if(Route::currentRouteName() === 'tab-isupport-service.implementation.index' && $isAllowedToEdit)
-                                        <td><input type="checkbox" class="row-checkbox" data-id="{{ $project->id }}"></td>
+                                         <td style="text-align: center; vertical-align: middle;"><input type="checkbox" class="row-checkbox" data-id="{{ $project->id }}"></td>
                                         @endif
                                         
                                         <td class="proj_code">{{ $project->proj_code }}</td>
