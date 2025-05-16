@@ -12,6 +12,14 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
+ flatpickr("#Datestart_approval, #Dateend_approval", {
+    dateFormat: "F d, Y"
+});
+
+document.getElementById('Mandays_approval').addEventListener('input', function (e) {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
+
 document.addEventListener('DOMContentLoaded', function () {
   const projectCostInput = document.getElementById('ProjectCost_approval');
   const expensesInput = document.getElementById('Expenses_approval');
