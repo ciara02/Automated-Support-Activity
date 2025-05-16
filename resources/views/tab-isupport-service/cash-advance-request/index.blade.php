@@ -166,7 +166,7 @@
                             <div class="col-md-6">
 
                                 <div class="input-group">
-                                    <span class="input-group-text" style="font-size: 14px;"><b><i>Date end:</i></b></span>
+                                    <span class="input-group-text" style="font-size: 14px;"><b><i>Date End:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="Dateend_approval" name="txtDateend"
                                         value="{{ \Carbon\Carbon::parse($projectInfo->proj_endDate)->format('F d, Y') }}"  />
