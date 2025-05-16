@@ -14,6 +14,7 @@
 
     <link href="{{ asset('assets/tab-isupport-service/cash-advance-request.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 
     
 </head>
@@ -111,7 +112,7 @@
                             <div class="col-md-6">
 
                                 <div class="input-group">
-                                    <span class="input-group-text" style="font-size: 14px;"><b><i>Contact person:</i></b></span>
+                                    <span class="input-group-text" style="font-size: 14px;"><b><i>Contact Person:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="Contact_approval" name="txtContact "
                                         value="{{ $projectInfo->rs_contact }}"  />
@@ -133,7 +134,7 @@
                             <div class="col-md-6">
 
                                 <div class="input-group">
-                                    <span class="input-group-text" style="font-size: 14px;"><b><i>Email address:</i></b></span>
+                                    <span class="input-group-text" style="font-size: 14px;"><b><i>Email Address:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="Emailaddress_approval" name="txtEmailaddress "
                                         value="{{ $projectInfo->rs_email }}"  />
@@ -143,7 +144,7 @@
                             <div class="col-md-6">
 
                                 <div class="input-group">
-                                    <span class="input-group-text" style="font-size: 14px;"><b><i>Date start:</i></b></span>
+                                    <span class="input-group-text" style="font-size: 14px;"><b><i>Date Start:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="Datestart_approval" name="txtDatestart"
                                         value="{{ \Carbon\Carbon::parse($projectInfo->proj_startDate)->format('F d, Y') }}" />
@@ -155,7 +156,7 @@
                             <div class="col-md-6">
 
                                 <div class="input-group">
-                                    <span class="input-group-text" style="font-size: 14px;"><b><i>Enduser:</i></b></span>
+                                    <span class="input-group-text" style="font-size: 14px;"><b><i>End User:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="Enduser_approval" name="txtEnduser "
                                         value="{{ $projectInfo->endUser }}"  />
@@ -201,9 +202,9 @@
                             <div class="col-md-6">
 
                                 <div class="input-group">
-                                    <span class="input-group-text" style="font-size: 14px;"><b><i>Email address:</i></b></span>
-                                    <input type="text" autocomplete="off" class="form-control"
-                                        id="Emailaddress2_approval" name="txtEmailaddress2 "
+                                    <span class="input-group-text" style="font-size: 14px;"><b><i>Email Address:</i></b></span>
+                                    <input type="email" autocomplete="off" class="form-control"
+                                        id="Emailaddress2_approval" name="txtEmailaddress2"
                                         value="{{ $projectInfo->eu_email }}"  />
                                 </div>
 
@@ -211,7 +212,7 @@
                             <div class="col-md-6">
 
                                 <div class="input-group">
-                                    <span class="input-group-text" style="font-size: 14px;"><b><i>Cost/manday:</i></b></span>
+                                    <span class="input-group-text" style="font-size: 14px;"><b><i>Cost/Manday:</i></b></span>
                                     <span class="input-group-text">PHP</span>
                                     <input type="number" autocomplete="off" class="form-control"
                                         id="Costmanday_approval" name="txtCostmanday"
@@ -534,6 +535,7 @@
     <!-- (Optional) Bootstrap JS if needed -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.7/umd/popper.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
     <script src="{{ asset('assets/tab-isupport-service/cash-advance-request.js') }}"></script>
 </body>
