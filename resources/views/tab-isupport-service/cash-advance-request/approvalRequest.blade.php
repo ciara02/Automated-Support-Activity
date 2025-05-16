@@ -2,6 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" href="{{ asset('assets/img/official-logo-cropped.png') }}" type="image/png">
     <title>Approval Request</title>
     <style>
         .title {
@@ -11,9 +12,26 @@
             font-size: 18px;
             text-transform: uppercase;
         }
+        .swal2-small-popup {
+        width: 400px !important;
+        padding: 1.25em !important;
+        font-size: 0.8rem !important;
+        }
+        .swal2-small-title {
+            font-size: 1.1rem !important;
+        }
+        .swal2-small-content {
+            font-size: 0.9rem !important;
+        }
+        .swal2-small-confirm-button,
+        .swal2-small-cancel-button {
+            font-size: 0.8rem !important;
+            padding: 0.3em 1em !important;
+        }
     </style>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     
 </head>
@@ -742,12 +760,27 @@
                     <button id="printButton"
                         style="background-color: #0056b3; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px;">
                         Print
-                    </button>            
+                    </button>  
+                    @else     
+                    <button id="printButton"
+                        class="{{ $record->status !== 'Approved' ? 'd-none' : '' }}"
+                        style="background-color: #0056b3; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px;">
+                        Print
+                    </button> 
                     @endif
-                    @if($record->status === 'For Approval')
-                    <a href="{{ $approveUrl }}" style="background-color: #2b6b2d; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px; text-decoration: none">Approve</a>
-                    <a href="{{ $disapproveUrl }}" style="background-color: #b84d4d; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px; text-decoration: none">Disapprove</a>
-                    @endif
+                 @if($record->status === 'For Approval')
+                    <a href="#"
+                    onclick="handleAction('{{ $approveUrl }}', 'Are you sure you want to approve this?', 'Approved successfully!')"
+                    style="background-color: #2b6b2d; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px; text-decoration: none">
+                    Approve
+                    </a>
+
+                    <a href="#"
+                    onclick="handleAction('{{ $disapproveUrl }}', 'Are you sure you want to disapprove this?', 'Disapproved successfully!')"
+                    style="background-color: #b84d4d; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px; text-decoration: none">
+                    Disapprove
+                    </a>
+                @endif
                    
                 </div>       
                 <footer>
@@ -776,6 +809,52 @@
                 window.printWindowObj = printWindow;
             });
     });
+
+    function handleAction(url, confirmText, successMessage) {
+        Swal.fire({
+            title: 'Confirm',
+            text: confirmText,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, proceed',
+            customClass: {
+                popup: 'swal2-small-popup',
+                title: 'swal2-small-title',
+                content: 'swal2-small-content',
+                confirmButton: 'swal2-small-confirm-button',
+                cancelButton: 'swal2-small-cancel-button',
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                sessionStorage.setItem('successMessage', successMessage);
+                setTimeout(() => {
+                    window.location.href = url;
+                }, 100); 
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const message = sessionStorage.getItem('successMessage');
+        if (message) {
+            Swal.fire({
+                icon: 'success',
+                title: 'Success!',
+                text: message,
+                timer: 2000,
+                showConfirmButton: false,
+                customClass: {
+                    popup: 'swal2-small-popup',
+                    title: 'swal2-small-title',
+                    content: 'swal2-small-content',
+                }
+            });
+            sessionStorage.removeItem('successMessage');
+        }
+    });
+
 </script>
 
     
