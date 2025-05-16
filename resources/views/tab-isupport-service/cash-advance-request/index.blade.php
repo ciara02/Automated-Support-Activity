@@ -465,8 +465,8 @@
                                     <tr>
                                         <th>Hotel</th>
                                         <th>Daily Rate</th>
-                                        <th>No of Room/s</th>
-                                        <th>No of Nights</th>
+                                        <th>No. of Room/s</th>
+                                        <th>No. of Nights</th>
                                         <th>Amount</th>
                                         <th>Total</th>
                                     </tr>
