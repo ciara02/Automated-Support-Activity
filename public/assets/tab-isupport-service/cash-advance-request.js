@@ -149,12 +149,31 @@ document.getElementById("removePerDiemRow").addEventListener("click", () => {
   const rows = perdiemtbody.querySelectorAll("tr");
   if (rows.length <= 1) return;
 
-  const lastRow = rows[rows.length - 1];
-  lastRow.remove();
+   Swal.fire({
+    title: "Are you sure?",
+    text: "This will remove the last row.",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Yes, remove it",
+    cancelButtonText: "Cancel"
+  }).then((result) => {
+    if (result.isConfirmed) {
+      const lastRow = rows[rows.length - 1];
+      lastRow.remove();
 
-  const rowCount = perdiemtbody.querySelectorAll("tr").length;
-  perDiemTotalCell.setAttribute("rowspan", rowCount.toString());
-  calculatePerDiemTotal();
+      const rowCount = perdiemtbody.querySelectorAll("tr").length;
+      perDiemTotalCell.setAttribute("rowspan", rowCount.toString());
+      calculatePerDiemTotal();
+
+      Swal.fire({
+        title: "Removed!",
+        text: "The last row has been deleted.",
+        icon: "success",
+        timer: 1500,
+        showConfirmButton: false
+      });
+    }
+  });
 });
 
 
@@ -237,6 +256,15 @@ document.getElementById("removeTranspoRow").addEventListener("click", () => {
   const rows = transpoBody.querySelectorAll("tr");
   if (rows.length <= 1) return;
 
+  Swal.fire({
+    title: "Are you sure?",
+    text: "This will remove the last row.",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Yes, remove it",
+    cancelButtonText: "Cancel"
+  }).then((result) => {
+    if (result.isConfirmed) {
   const lastRow = rows[rows.length - 1];
   lastRow.remove();
 
@@ -244,6 +272,15 @@ document.getElementById("removeTranspoRow").addEventListener("click", () => {
   transpoTotalCell.setAttribute("rowspan", updatedRowCount.toString());
 
   calculateTranspoTotal();
+   Swal.fire({
+        title: "Removed!",
+        text: "The last row has been deleted.",
+        icon: "success",
+        timer: 1500,
+        showConfirmButton: false
+      });
+    }
+  });
 });
 
   
@@ -333,6 +370,15 @@ document.getElementById("removeAccRow").addEventListener("click", () => {
   const rows = accBody.querySelectorAll("tr");
   if (rows.length <= 1) return; // Don't remove the first row
 
+  Swal.fire({
+    title: "Are you sure?",
+    text: "This will remove the last row.",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Yes, remove it",
+    cancelButtonText: "Cancel"
+  }).then((result) => {
+    if (result.isConfirmed) {
   const lastRow = rows[rows.length - 1];
   lastRow.remove();
 
@@ -341,6 +387,15 @@ document.getElementById("removeAccRow").addEventListener("click", () => {
   accTotalCell.setAttribute("rowspan", updatedRowCount.toString());
 
   calculateAccTotal();
+   Swal.fire({
+        title: "Removed!",
+        text: "The last row has been deleted.",
+        icon: "success",
+        timer: 1500,
+        showConfirmButton: false
+      });
+    }
+  });
 });
 
 // Function to calculate total
