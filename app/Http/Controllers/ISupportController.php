@@ -141,6 +141,11 @@ class ISupportController extends Controller
 
         // Transform the email to match LDAP format (if needed)
         $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+
+         $user = Auth::user();
+        $allowedEmails = $this->getAllowedEmails();
+
+        $isAllowedToEdit = in_array(strtolower($user->email), $allowedEmails);
     
         // Log the transformed email for debugging
         Log::info('Transformed email for LDAP search: ' . $ldapUsername);
@@ -154,7 +159,7 @@ class ISupportController extends Controller
             $ldapEngineer = (object) ['email' => ''];
         }
 
-        return view('tab-isupport-service.maintenance-agreement.index', compact('implementationProjects', 'ldapEngineer'));
+        return view('tab-isupport-service.maintenance-agreement.index', compact('implementationProjects', 'ldapEngineer', 'isAllowedToEdit'));
     }
 
     public function maintenanceAgreementCreate()
