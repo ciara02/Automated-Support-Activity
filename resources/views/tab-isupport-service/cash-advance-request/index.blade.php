@@ -52,7 +52,7 @@
                             <div class="col-md-6">
 
                                 <div class="input-group mb-3">
-                                    <span class="input-group-text" style="font-size: 14px;"><b><i>Requested by:</i></b></span>
+                                    <span class="input-group-text" style="font-size: 14px;"><b><i>Requested By:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="requestedby_approval" name="txtrequestedBy"
                                         value="{{ $ldapEngineer && $ldapEngineer->fullName ? $ldapEngineer->fullName : '' }}" readonly />

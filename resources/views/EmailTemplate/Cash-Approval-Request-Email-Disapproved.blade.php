@@ -44,7 +44,7 @@
                         <tr style="padding: 8px; border: 1px solid #000000;">
                             <td style="padding: 8px; border: 1px solid #000000;">
                                 <div class="input-prepend input-group">
-                                    <span>Requested by</span>
+                                    <span>Requested By</span>
                                 </div>
                             </td>
                             <td style="padding: 8px; border: 1px solid #000000; width: 37%;">
@@ -121,7 +121,7 @@
                         <tr style="padding: 8px; border: 1px solid #000000;">
                             <td style="padding: 8px; border: 1px solid #000000;">
                                 <div class="input-prepend input-group">
-                                    <span>Contact person</span>
+                                    <span>Contact Person</span>
                                 </div>
                             </td>
                             <td style="padding: 8px; border: 1px solid #000000; width: 37%;">
@@ -143,7 +143,7 @@
                         <tr style="padding: 8px; border: 1px solid #000000;">
                             <td style="padding: 8px; border: 1px solid #000000;">
                                 <div class="input-prepend input-group">
-                                    <span>Email address</span>
+                                    <span>Email Address</span>
                                 </div>
                             </td>
                             <td style="padding: 8px; border: 1px solid #000000; width: 37%;">
@@ -153,7 +153,7 @@
                             </td>
                             <td style="padding: 8px; border: 1px solid #000000;">
                                 <div class="input-prepend input-group">
-                                    <span>Date start</span>
+                                    <span>Date Start</span>
                                 </div>
                             </td>
                             <td style="padding: 8px; border: 1px solid #000000; width: 40%;">
@@ -165,7 +165,7 @@
                         <tr style="padding: 8px; border: 1px solid #000000;">
                             <td style="padding: 8px; border: 1px solid #000000;">
                                 <div class="input-prepend input-group">
-                                    <span>Enduser</span>
+                                    <span>End User</span>
                                 </div>
                             </td>
                             <td style="padding: 8px; border: 1px solid #000000; width: 37.1%;">
@@ -175,7 +175,7 @@
                             </td>
                             <td style="padding: 8px; border: 1px solid #000000;">
                                 <div class="input-prepend input-group">
-                                    <span>Date end</span>
+                                    <span>Date End</span>
                                 </div>
                             </td>
                             <td style="padding: 8px; border: 1px solid #000000; width: 40%;">
@@ -223,7 +223,7 @@
                             <tr style="padding: 8px; border: 1px solid #000000;">
                                 <td style="padding: 8px; border: 1px solid #000000;">
                                     <div class="input-prepend input-group">
-                                        <span>Email address</span>
+                                        <span>Email Address</span>
                                     </div>
                                 </td>
                                 <td style="padding: 8px; border: 1px solid #000000; width: 37.07%;">
@@ -233,7 +233,7 @@
                                 </td>
                                 <td style="padding: 8px; border: 1px solid #000000; width: 9.39%;">
                                     <div class="input-prepend input-group">
-                                        <span>Cost/manday</span>
+                                        <span>Cost/Manday</span>
                                     </div>
                                 </td>
                                 <td style="padding: 8px; border: 1px solid #000000; width: 40%;">
@@ -343,7 +343,7 @@
                         <tr cellpadding="0" cellspacing="0" border="0">
                             <th colspan="3"
                                 style="color: rgb(0, 0, 0); padding: 8px; border: 2px solid #000000; text-align: center; background-color: #eeeeee;">
-                                Charge to
+                                Charged To
                             </th>
                         </tr>
                     </thead>
@@ -356,9 +356,9 @@
                                     </div>
                                     <div class="input-prepend input-group" style="display: flex; align-items: center; gap: 20px; margin-top: 10px;">
                                         <span  style="margin-right: 20px; ">Charged to:</span>
-                                        <label style="margin-right: 20px; "><input type="checkbox" {{ $record->charged_to_margin == 1 ? 'checked' : '' }} disabled> margin</label>
-                                        <label style="margin-right: 20px; "><input type="checkbox" {{ $record->charged_to_parked_funds == 1 ? 'checked' : '' }} disabled> parked funds</label>
-                                        <label style="margin-right: 20px; "><input type="checkbox" {{ $record->charged_to_others == 1 ? 'checked' : '' }} disabled> others</label>
+                                        <label style="margin-right: 20px; "><input type="checkbox" {{ $record->charged_to_margin == 1 ? 'checked' : '' }} disabled> Margin</label>
+                                        <label style="margin-right: 20px; "><input type="checkbox" {{ $record->charged_to_parked_funds == 1 ? 'checked' : '' }} disabled> Parked Funds</label>
+                                        <label style="margin-right: 20px; "><input type="checkbox" {{ $record->charged_to_others == 1 ? 'checked' : '' }} disabled> Others</label>
                                         <span  style="margin-right: 20px; "><u>{{ $record->charged_others_input }}</u></span>
 
                                     </div>
@@ -605,12 +605,12 @@
                                 </td>
                                 <td style="padding: 8px; border: 1px solid #000000; width: 15%; text-align: center;" >
                                     <div class="input-prepend input-group">
-                                        <span>No of Room/s</span>
+                                        <span>No. of Room/s</span>
                                     </div>
                                 </td>
                                 <td style="padding: 8px; border: 1px solid #000000; width: 15%; text-align: center;" >
                                     <div class="input-prepend input-group">
-                                        <span>No of Nights</span>
+                                        <span>No. of Nights</span>
                                     </div>
                                 </td>
                                 <td style="padding: 8px; border: 1px solid #000000; width: 15%; text-align: center;">
