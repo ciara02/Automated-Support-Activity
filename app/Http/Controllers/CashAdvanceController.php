@@ -59,16 +59,18 @@ class CashAdvanceController extends Controller
 
 public function approvalRequestView($hash)
 {
-    $record = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
-    $projectId = $record->proj_id;
+    $fetchHash = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
+    $projectId = $fetchHash->proj_id;
 
-    // Get the latest number for each related table
+    $record = tbl_cash_advance_request::where('proj_id', $projectId)
+        ->orderByRaw('CAST([group] AS INT) DESC')
+        ->first();
+
     $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $projectId)->max('group');
     $latestTranspoNumber = tbl_transportation::where('transpo_id', $projectId)->max('group');
     $latestAccomNumber = tbl_accomodation::where('accomodation_id', $projectId)->max('group');
     $latestMiscNumber = tbl_misc_fee::where('misc_id', $projectId)->max('group');
 
-    // Re-fetch with the filtered relationships
     $record->load([
         'per_diem' => function ($query) use ($projectId, $latestPerDiemNumber) {
             $query->where('perDiem_id', $projectId)
@@ -97,11 +99,14 @@ public function approvalRequestView($hash)
     ));
 }
 
-
 public function approve(Request $request, $hash)
 {
-    $record = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
-    $projectId = $record->proj_id;
+    $fetchHash = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
+    $projectId = $fetchHash->proj_id;
+
+    $record = tbl_cash_advance_request::where('proj_id', $projectId)
+        ->orderByRaw('CAST([group] AS INT) DESC')
+        ->first();
 
     // Get the latest number for each related table
     $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $projectId)->max('group');
@@ -151,14 +156,25 @@ public function approve(Request $request, $hash)
 
     $lastEmailSent = Cache::get('last_email_sent_' . $record->id);
         
-    if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
-        Mail::to( $record->requester_email)
-            ->send(new CashAdvanceRequestApproved($record, $requestUrl));
-    
-        Cache::put('last_email_sent_' . $record->id, now(), now()->addSeconds(3));
-    } else {
-        Log::info("Email throttled — recently sent.");
-    }    
+    $recipients = [
+    'requester' => $record->requester_email,
+    'approver' => $record->approver_email,
+    ];
+
+    foreach ($recipients as $role => $email) {
+        if ($email) {
+            $cacheKey = "last_email_sent_{$role}_" . $record->id;
+            $lastEmailSent = Cache::get($cacheKey);
+
+            if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
+                Mail::to($email)->send(new CashAdvanceRequestApproved($record, $requestUrl, $role));
+
+                Cache::put($cacheKey, now(), now()->addSeconds(3));
+            } else {
+                Log::info("Email throttled — recently sent to {$role}.");
+            }
+        }
+    }
 
 
     return view('tab-isupport-service.cash-advance-request.approvalRequest', compact('record', 'approvalRequestViewUrl', 'approveUrl', 'disapproveUrl'));
@@ -166,8 +182,12 @@ public function approve(Request $request, $hash)
 
 public function disapprove(Request $request, $hash)
 {
-    $record = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
-    $projectId = $record->proj_id;
+    $fetchHash = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
+    $projectId = $fetchHash->proj_id;
+
+    $record = tbl_cash_advance_request::where('proj_id', $projectId)
+        ->orderByRaw('CAST([group] AS INT) DESC')
+        ->first();
 
     // Get the latest number for each related table
     $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $projectId)->max('group');
@@ -210,14 +230,26 @@ public function disapprove(Request $request, $hash)
 
     $lastEmailSent = Cache::get('last_email_sent_' . $record->id);
         
-    if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
-        Mail::to($record->requester_email)
-            ->send(new CashAdvanceRequestDisapproved($record));
-    
-        Cache::put('last_email_sent_' . $record->id, now(), 3);
-    } else {
-        Log::info("Email throttled — recently sent.");
-    }    
+    $recipients = [
+        'requester' => $record->requester_email,
+        'approver' => $record->approver_email,
+    ];
+
+    foreach ($recipients as $role => $email) {
+        if ($email) {
+            $cacheKey = "last_email_sent_disapproved_{$role}_" . $record->id;
+            $lastEmailSent = Cache::get($cacheKey);
+
+            if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
+                Mail::to($email)->send(new CashAdvanceRequestDisapproved($record, $role));
+
+                Cache::put($cacheKey, now(), now()->addSeconds(3));
+            } else {
+                Log::info("Disapproval email throttled — recently sent to {$role}.");
+            }
+        }
+    }
+
 
 
 
