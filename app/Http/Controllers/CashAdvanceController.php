@@ -156,14 +156,25 @@ public function approve(Request $request, $hash)
 
     $lastEmailSent = Cache::get('last_email_sent_' . $record->id);
         
-    if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
-        Mail::to( $record->requester_email)
-            ->send(new CashAdvanceRequestApproved($record, $requestUrl));
-    
-        Cache::put('last_email_sent_' . $record->id, now(), now()->addSeconds(3));
-    } else {
-        Log::info("Email throttled — recently sent.");
-    }    
+    $recipients = [
+    'requester' => $record->requester_email,
+    'approver' => $record->approver_email,
+    ];
+
+    foreach ($recipients as $role => $email) {
+        if ($email) {
+            $cacheKey = "last_email_sent_{$role}_" . $record->id;
+            $lastEmailSent = Cache::get($cacheKey);
+
+            if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
+                Mail::to($email)->send(new CashAdvanceRequestApproved($record, $requestUrl, $role));
+
+                Cache::put($cacheKey, now(), now()->addSeconds(3));
+            } else {
+                Log::info("Email throttled — recently sent to {$role}.");
+            }
+        }
+    }
 
 
     return view('tab-isupport-service.cash-advance-request.approvalRequest', compact('record', 'approvalRequestViewUrl', 'approveUrl', 'disapproveUrl'));
@@ -219,14 +230,26 @@ public function disapprove(Request $request, $hash)
 
     $lastEmailSent = Cache::get('last_email_sent_' . $record->id);
         
-    if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
-        Mail::to($record->requester_email)
-            ->send(new CashAdvanceRequestDisapproved($record));
-    
-        Cache::put('last_email_sent_' . $record->id, now(), 3);
-    } else {
-        Log::info("Email throttled — recently sent.");
-    }    
+    $recipients = [
+        'requester' => $record->requester_email,
+        'approver' => $record->approver_email,
+    ];
+
+    foreach ($recipients as $role => $email) {
+        if ($email) {
+            $cacheKey = "last_email_sent_disapproved_{$role}_" . $record->id;
+            $lastEmailSent = Cache::get($cacheKey);
+
+            if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
+                Mail::to($email)->send(new CashAdvanceRequestDisapproved($record, $role));
+
+                Cache::put($cacheKey, now(), now()->addSeconds(3));
+            } else {
+                Log::info("Disapproval email throttled — recently sent to {$role}.");
+            }
+        }
+    }
+
 
 
 

@@ -19,9 +19,12 @@ class CashAdvanceRequestDisapproved extends Mailable
      */
 
      public $record;
-    public function __construct(tbl_cash_advance_request $record)
+     public $role;
+
+    public function __construct(tbl_cash_advance_request $record, $role)
     {
         $this->record = $record;
+        $this->role = $role;
     }
 
     /**
@@ -29,9 +32,14 @@ class CashAdvanceRequestDisapproved extends Mailable
      *
      * @return $this
      */
-    public function build()
+   public function build()
     {
         return $this->subject('Cash Advance Request Disapproved')
-        ->view('EmailTemplate.Cash-Approval-Request-Email-Disapproved');
+            ->view('EmailTemplate.Cash-Approval-Request-Email-Disapproved')
+            ->with([
+                'record' => $this->record,
+                'role' => $this->role
+            ]);
     }
+
 }

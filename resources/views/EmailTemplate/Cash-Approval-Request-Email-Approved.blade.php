@@ -24,13 +24,25 @@
     </style>
 </head>
 <body>
-    <p>Hi {{ $record->requested_by }},</p>
+        @if($role === 'requester')
+        <p>Hi {{ $record->requested_by }},</p>
 
-    <p>Good day!</p>
-    
-    <p>
-        We are pleased to inform you that your cash advance request for the project <b>{{ $record->proj_name }}</b> has been <b>approved</b> by <b>{{ $record->approver_name }}</b>. The request has been successfully recorded in the system.
-    </p>
+        <p>Good day!</p>
+
+        <p>
+            We are pleased to inform you that your cash advance request for the project
+            <b>{{ $record->proj_name }}</b> has been <b>approved</b> by
+            <b>{{ $record->approver_name }}</b>. The request has been successfully recorded in the system.
+        </p>
+        @elseif($role === 'approver')
+            <p>Good day!</p>
+
+            <p>
+                You approved the cash advance request for the project
+                <b>{{ $record->proj_name }}</b> submitted by
+                <b>{{ $record->requested_by }}</b>. The request has been successfully recorded in the system.
+            </p>
+        @endif
     
     <p>
         <a href="{{ $viewUrl }}" class="button">Click here to view and print the approved request.</a>

@@ -19,10 +19,12 @@ class CashAdvanceRequestApproved extends Mailable
      */
     public $record;
     public $requestUrl;
-    public function __construct(tbl_cash_advance_request $record, $requestUrl)
+    public $role;
+    public function __construct(tbl_cash_advance_request $record, $requestUrl, $role)
     {
         $this->record = $record;
         $this->requestUrl = $requestUrl;
+        $this->role = $role;
     }
 
     /**
@@ -38,7 +40,8 @@ class CashAdvanceRequestApproved extends Mailable
             'record' => $this->record,
             'approveUrl' => $this->requestUrl['approve'],
             'disapproveUrl' => $this->requestUrl['disapprove'],
-            'viewUrl' => $this->requestUrl['approvalRequestView']
+            'viewUrl' => $this->requestUrl['approvalRequestView'],
+            'role' => $this->role
         ]);
     }
 }

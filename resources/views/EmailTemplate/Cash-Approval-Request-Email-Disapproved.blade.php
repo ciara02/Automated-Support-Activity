@@ -23,14 +23,24 @@
     </style>
 </head>
 <body>
-    <p>Hi {{ $record->requested_by }},</p>
+    @if($role === 'requester')
+        <p>Hi {{ $record->requested_by }},</p>
 
-    <p>Good day!</p>
-    
-    <p>
-        We regret to inform you that your cash advance request for the project <b>{{ $record->proj_name }}</b> has been <b>disapproved</b> by <b>{{ $record->approver_name }}</b>. As a result, the request was not recorded in the system.
-    </p>
-    
+        <p>Good day!</p>
+
+        <p>
+            We regret to inform you that your cash advance request for the project <b>{{ $record->proj_name }}</b>
+            has been <b>disapproved</b> by <b>{{ $record->approver_name }}</b>. As a result, the request was not recorded in the system.
+        </p>
+    @elseif($role === 'approver')
+        <p>Good day!</p>
+
+        <p>
+            You disapproved the cash advance request for the project <b>{{ $record->proj_name }}</b> submitted by
+            <b>{{ $record->requested_by }}</b>. As a result, the request was not recorded in the system.
+        </p>
+    @endif
+
     <p>Thank you.</p>
     
     <div class="row">
