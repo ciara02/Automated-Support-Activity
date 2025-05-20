@@ -59,16 +59,18 @@ class CashAdvanceController extends Controller
 
 public function approvalRequestView($hash)
 {
-    $record = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
-    $projectId = $record->proj_id;
+    $fetchHash = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
+    $projectId = $fetchHash->proj_id;
 
-    // Get the latest number for each related table
+    $record = tbl_cash_advance_request::where('proj_id', $projectId)
+        ->orderByRaw('CAST([group] AS INT) DESC')
+        ->first();
+
     $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $projectId)->max('group');
     $latestTranspoNumber = tbl_transportation::where('transpo_id', $projectId)->max('group');
     $latestAccomNumber = tbl_accomodation::where('accomodation_id', $projectId)->max('group');
     $latestMiscNumber = tbl_misc_fee::where('misc_id', $projectId)->max('group');
 
-    // Re-fetch with the filtered relationships
     $record->load([
         'per_diem' => function ($query) use ($projectId, $latestPerDiemNumber) {
             $query->where('perDiem_id', $projectId)
@@ -97,11 +99,14 @@ public function approvalRequestView($hash)
     ));
 }
 
-
 public function approve(Request $request, $hash)
 {
-    $record = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
-    $projectId = $record->proj_id;
+    $fetchHash = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
+    $projectId = $fetchHash->proj_id;
+
+    $record = tbl_cash_advance_request::where('proj_id', $projectId)
+        ->orderByRaw('CAST([group] AS INT) DESC')
+        ->first();
 
     // Get the latest number for each related table
     $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $projectId)->max('group');
@@ -166,8 +171,12 @@ public function approve(Request $request, $hash)
 
 public function disapprove(Request $request, $hash)
 {
-    $record = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
-    $projectId = $record->proj_id;
+    $fetchHash = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
+    $projectId = $fetchHash->proj_id;
+
+    $record = tbl_cash_advance_request::where('proj_id', $projectId)
+        ->orderByRaw('CAST([group] AS INT) DESC')
+        ->first();
 
     // Get the latest number for each related table
     $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $projectId)->max('group');
