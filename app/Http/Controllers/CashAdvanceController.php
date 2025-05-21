@@ -473,7 +473,8 @@ public function saveData(Request $request)
         $lastEmailSent = Cache::get('last_email_sent_' . $record->id);
         
         if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
-            Mail::to(['ciara_dymosco@msi-ecs.com.ph', 'keem_eslera@msi-ecs.com.ph'])
+            // Mail::to(['ciara_dymosco@msi-ecs.com.ph', 'keem_eslera@msi-ecs.com.ph'])
+            Mail::to('ciara_dymosco@msi-ecs.com.ph')
                 ->send(new CashAdvanceRequestEmail($record, $requestUrl));
         
             Cache::put('last_email_sent_' . $record->id, now(), 3);
@@ -510,7 +511,33 @@ public function saveData(Request $request)
 
     public function print($id)
     {
-        $record = tbl_cash_advance_request::findOrFail($id);
+        $record = tbl_cash_advance_request::where('proj_id', $id)
+        ->orderByRaw('CAST([group] AS INT) DESC')
+        ->first();
+
+        $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $id)->max('group');
+        $latestTranspoNumber = tbl_transportation::where('transpo_id', $id)->max('group');
+        $latestAccomNumber = tbl_accomodation::where('accomodation_id', $id)->max('group');
+        $latestMiscNumber = tbl_misc_fee::where('misc_id', $id)->max('group');
+
+        $record->load([
+            'per_diem' => function ($query) use ($id, $latestPerDiemNumber) {
+                $query->where('perDiem_id', $id)
+                    ->where('group', $latestPerDiemNumber);
+            },
+            'transportation' => function ($query) use ($id, $latestTranspoNumber) {
+                $query->where('transpo_id', $id)
+                    ->where('group', $latestTranspoNumber);
+            },
+            'accommodation' => function ($query) use ($id, $latestAccomNumber) {
+                $query->where('accomodation_id', $id)
+                    ->where('group', $latestAccomNumber);
+            },
+            'miscFee' => function ($query) use ($id, $latestMiscNumber) {
+                $query->where('misc_id', $id)
+                    ->where('group', $latestMiscNumber);
+            },
+        ]);
         return view('tab-isupport-service.cash-advance-request.print', compact('record'));
     } 
     
