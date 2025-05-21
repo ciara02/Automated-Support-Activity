@@ -473,7 +473,8 @@ public function saveData(Request $request)
         $lastEmailSent = Cache::get('last_email_sent_' . $record->id);
         
         if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
-            Mail::to(['ciara_dymosco@msi-ecs.com.ph', 'keem_eslera@msi-ecs.com.ph'])
+            // Mail::to(['ciara_dymosco@msi-ecs.com.ph', 'keem_eslera@msi-ecs.com.ph'])
+            Mail::to('ciara_dymosco@msi-ecs.com.ph')
                 ->send(new CashAdvanceRequestEmail($record, $requestUrl));
         
             Cache::put('last_email_sent_' . $record->id, now(), 3);
