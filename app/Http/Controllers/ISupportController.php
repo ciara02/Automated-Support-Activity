@@ -26,6 +26,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Models\LDAPEngineer;
 use App\Models\tbl_activityType_list;
+use App\Models\tbl_cash_advance_attachments;
 use App\Models\tbl_prodEngineers;
 use App\Models\tbl_program_list;
 use App\Services\ProductLineQuery;
@@ -973,6 +974,73 @@ class ISupportController extends Controller
     
         return response()->json(['message' => 'Project status updated successfully']);
     }
+
+     public function CashRequestAttachment(Request $request)
+    {
+        $files = $request->file('files');
+        $project_id = $request->input('project_id');
+    
+        if ($files && count($files) > 0) {
+            foreach ($files as $file) {
+                // Generate a unique filename
+                $filename = uniqid() . '_' . $file->getClientOriginalName();
+    
+                // Specify the destination path
+                $destinationPath = public_path('uploads/Cash-Advance-Request-Attachment');
+    
+                // Move the uploaded file to the destination path
+                $file->move($destinationPath, $filename);
+    
+                // Save the file path to the database
+                $imageModel = new tbl_cash_advance_attachments();
+                $imageModel->proj_id = $project_id;
+                $imageModel->attachment_file = $filename;
+                $imageModel->save();
+            }
+    
+            // Retrieve all files associated with the project from the database
+            $allFiles = tbl_cash_advance_attachments::where('proj_id', $project_id)
+                ->pluck('attachment_file')
+                ->toArray();
+    
+            // Return success message with all files
+            return response()->json([
+                'message' => 'Files saved successfully',
+                'files' => $allFiles
+            ], 200);
+        } else {
+            Log::error("Error in Saving Files");
+            return response()->json(['error' => 'Error while uploading files'], 400);
+        }
+    }
+
+    public function deleteCashAdvanceAttachment(Request $request)
+    {
+        $fileName = $request->input('file_name');
+        $filePath = public_path('uploads/Cash-Advance-Request-Attachment/' . $fileName);
+    
+        try {
+            // Delete the record from the database
+            $deleted = DB::table('tbl_cash_advance_attachments')
+                ->where('attachment_file', $fileName)
+                ->delete();
+    
+            // Attempt to delete the file, but don't fail if it doesn't exist
+            if (file_exists($filePath)) {
+                unlink($filePath); // Delete the file from the filesystem
+            }
+    
+            // Respond with success regardless of file existence
+            if ($deleted) {
+                return response()->json(['message' => 'File deleted successfully'], 200);
+            } else {
+                return response()->json(['message' => 'Database record not found, but file check completed'], 200);
+            }
+        } catch (\Exception $e) {
+            // Catch any unexpected errors
+            return response()->json(['error' => 'An error occurred: ' . $e->getMessage()], 500);
+        }
+    }       
     
     
 }

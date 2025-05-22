@@ -342,8 +342,8 @@
                                 Select Import Type
                                 </button>
                                 <ul class="dropdown-menu" aria-labelledby="importDropdown">
-                                <li><a class="dropdown-item" id="UploadFileIsupport">Supporting Document</a></li>
-                                <li><a class="dropdown-item" id="CashAdvanceAttachment">Cash Advance Request</a></li>
+                                <li><a class="dropdown-item" href="#" id="UploadFileIsupport">Supporting Document</a></li>
+                                <li><a class="dropdown-item" href="#" id="CashAdvanceAttachment">Cash Advance Request</a></li>
                                 </ul>
                             </div>
 
