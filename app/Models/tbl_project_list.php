@@ -114,11 +114,15 @@ class tbl_project_list extends Model
     {
         return $this->cashRequest_status->sortByDesc('group')->first();
     }
+
+     public function cashAdvance_attachments(){
+        return $this->hasMany(tbl_cash_advance_attachments::class, 'proj_id', 'id');
+    }
     ////////////////////////// Isupport Implementation and Maintenance Agreement Datatable Show Data /////////////////////////////////
 
     public function fetchImplementationProjects($projTypeId)
     {
-        return $this->with('businessUnit', 'financial_status', 'project_signoff', 'doer_engineers', 'project_type', 'getTeamMember', 'cashAdvance', 'proj_attachments', 'signOff_attachments', 'cashRequest_status')
+        return $this->with('businessUnit', 'financial_status', 'project_signoff', 'doer_engineers', 'project_type', 'getTeamMember', 'cashAdvance', 'proj_attachments', 'signOff_attachments', 'cashRequest_status', 'cashAdvance_attachments')
         ->select(
             'proj_code',
             'proj_name',

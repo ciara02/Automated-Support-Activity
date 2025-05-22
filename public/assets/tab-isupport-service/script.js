@@ -1337,7 +1337,7 @@ $(document).ready(function () {
                                     .append(imageElement);
             
                                 // Delete button
-                                var removeButton = $('<button>Delete</button>').css({
+                                var removeButton = $('<button type="button">Delete</button>').css({
                                     backgroundColor: '#f44336',
                                     color: '#fff',
                                     border: 'none',
@@ -1392,7 +1392,8 @@ $(document).ready(function () {
                         }
             
                         // Optional: Reset the form if needed
-                        $('#implementationSupportingDocument').closest('form')[0].reset();
+                         $("#implementationSupportingDocument").val('');
+
                     });
                 },
                 error: function (err) {
