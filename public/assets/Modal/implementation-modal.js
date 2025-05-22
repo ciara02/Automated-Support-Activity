@@ -683,7 +683,162 @@ attachmentSignoffArray.forEach(function (signoffattachment) {
 // Append the attachments wrapper to #implementAttachment
 $('#signOffSupportingDocument').append(attachmentsSignOffWrapper);
 
+// ////////////////////Cash Advance attachments/////////////////////
 
+$("#cashRequestUploadDocument").empty();
+
+var attachmentCashAdvance = $(this).data('cashadvanceattachments');
+var cashAdvanceattachmentArray = attachmentCashAdvance
+    .split(',')
+    .map(function (item) {
+        return item.trim(); // Remove any leading or trailing whitespace from each item
+    })
+    .filter(function (item) {
+        return item !== ''; // Exclude empty strings
+    });
+
+// Create a container div for all attachments
+var cashAdvanceattachmentsWrapper = $('<div class="attachments-wrapper"></div>');
+cashAdvanceattachmentsWrapper.css({ display: 'flex' }); // Display all attachments in a single row
+
+// Iterate over each attachment in the array
+cashAdvanceattachmentArray.forEach(function (attachment) {
+    var attachmentParts = attachment.split('.');
+    var attachmentName = attachmentParts.slice(0, -1).join('.'); // Join all parts except the last one
+    var fileType = attachmentParts.slice(-1)[0];
+
+    // Map file types to their corresponding image paths
+    var imagePaths = {
+        'pdf': '/assets/img/pdf.png',
+        'png': '/assets/img/png.png',
+        'jpg': '/assets/img/jpg.png',
+        'jpeg': '/assets/img/jpeg.png',
+        'xlsx': '/assets/img/excel.png',
+        'xls': '/assets/img/excel.png',
+        'doc': '/assets/img/doc.png',
+        'docx': '/assets/img/doc.png',
+        'txt': '/assets/img/txt.png'
+        // Add more file types and image paths as needed
+    };
+
+    // Create a container div for the attachment with box styles
+    var cashAdvanceAttachmentContainer = $('<div class="attachment-container"></div>');
+    cashAdvanceAttachmentContainer.css({
+        textAlign: "center",
+        marginBottom: "10px",
+        fontSize: "12px",
+        marginRight: "20px",
+        display: 'flex',
+        flexDirection: 'column',  // Stack the elements vertically (image + delete button)
+        alignItems: 'center',  // Center items horizontally
+        justifyContent: 'center',
+        width: '150px',  // Set width for the container
+        border: '1px solid #ddd',  // Add a border to create the box effect
+        borderRadius: '8px',  // Rounded corners for the box
+        padding: '10px',  // Padding inside the box
+        backgroundColor: '#f9f9f9'  // Light background color
+    });
+
+    // Create a download link
+    var downloadLink = $('<a></a>');
+
+    if (fileType in imagePaths) {
+        // Create an image element
+        var imageElement = $('<img>');
+
+        // Set the source (URL) of the image based on the file type
+        imageElement.attr('src', imagePaths[fileType]); // Set the image source based on file type
+
+        // Set the width and height of the image
+        imageElement.css({ width: '55px', height: '55px', transition: "transform 0.2s ease-in-out" }); // Adjust the width and height as needed
+        imageElement.hover(
+            function () {
+                $(this).css("transform", "scale(1.2)"); // Increase size on hover
+            },
+            function () {
+                $(this).css("transform", "scale(1)"); // Reset size when not hovered
+            }
+        );
+        // Append the image element to the download link
+        downloadLink.append(imageElement);
+    }
+
+    // Set download link attributes
+    var filePath = '/uploads/Cash-Advance-Request-Attachment/' + attachment; // Update this to match your file path
+    downloadLink.attr({ href: filePath, download: attachmentName });
+    downloadLink.css({ display: 'block', textAlign: 'center', marginBottom: '10px' }); // Apply CSS styles to the download link
+
+    // Append the download link to the container div
+    cashAdvanceAttachmentContainer.append(downloadLink);
+
+    // Create a span element for the attachment name
+    var attachmentSpan = $('<span></span>').text(attachmentName);
+    attachmentSpan.css('word-break', 'break-all');
+    attachmentSpan.css('max-width', '100px'); // Adjust the width as needed
+    attachmentSpan.css('font-weight', 'bold');
+    attachmentSpan.css('font-size', '10px');
+    // Shorten attachment name if necessary
+    if (attachmentName.length > 25) {
+        attachmentSpan.text(attachmentName.substring(0, 25) + "...");
+    }
+
+    // Set display property to inline-block to allow for width adjustments
+    attachmentSpan.css('display', 'inline-block');
+    // Append the attachment span to the container div
+    cashAdvanceAttachmentContainer.append(attachmentSpan);
+
+    var deleteButton = $('<button type="button">Delete</button>'); // Prevent form submission
+    deleteButton.css({
+        backgroundColor: '#f44336',
+        color: '#fff',
+        border: 'none',
+        padding: '5px',
+        cursor: 'pointer',
+        fontSize: '10px',
+        borderRadius: '4px',
+        marginTop: '5px',
+        display: 'none' // Initially hide the button
+    }).on('click', function (event) {
+        event.preventDefault(); // Prevent form submission if inside a form
+        Swal.fire({
+            text: `Are you sure you want to delete the file: "${attachmentName}"?`,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!',
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: '/tab-isupport-service/CashRequestDeleteAttachment', // Update URL as necessary
+                    type: 'post',
+                    data: { file_name: attachment },
+                    success: function (response) {
+                        Swal.fire("Deleted!", "Your file has been deleted.", "success");
+                        cashAdvanceAttachmentContainer.remove(); // Remove the UI element
+                    },
+                    error: function () {
+                        Swal.fire("Error!", "Failed to delete the file.", "error");
+                    }
+                });
+            }
+        });
+    });
+// Append the delete button to the attachment container
+cashAdvanceAttachmentContainer.append(deleteButton);
+
+// Trigger to show the delete button
+$('#edit_button').click(function () {
+    $('.attachment-container button').css('display', 'block'); // Show all delete buttons
+});
+
+
+    // Append the container div to the attachments wrapper
+    cashAdvanceattachmentsWrapper.append(cashAdvanceAttachmentContainer);
+});
+
+// Append the attachments wrapper to #implementAttachment
+$('#cashRequestUploadDocument').append(cashAdvanceattachmentsWrapper);
 ///////////////////////////////////////////////////////////////////////////////////////////////////
     });
     $('#edit_button').click(function () {

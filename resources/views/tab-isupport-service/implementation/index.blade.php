@@ -126,7 +126,8 @@
                                         data-value="{{ optional($project->cashAdvance)->cash_advance . '|' . $project->rs_contact . '|' . $project->rs_email . '|' . $project->endUser . '|' . $project->eu_contact . '|' . $project->eu_email . '|' . $project->project_net . '|' . $project->manday_cost }}"
                                         data-euloc="{{ $project->eu_location }}"
                                         data-attachments="@foreach ($project->proj_attachments as $projAttachments){{ $projAttachments->attachment }}, @endforeach"
-                                        data-signoffattachments="@foreach ($project->signOff_attachments as $signOffAttachments){{ $signOffAttachments->attachment }}, @endforeach">
+                                        data-signoffattachments="@foreach ($project->signOff_attachments as $signOffAttachments){{ $signOffAttachments->attachment }}, @endforeach"
+                                        data-cashadvanceattachments="@foreach ($project->cashAdvance_attachments as $cashAttachments){{ $cashAttachments->attachment_file }}, @endforeach">
                                         
                                         @if(Route::currentRouteName() === 'tab-isupport-service.implementation.index' && $isAllowedToEdit)
                                          <td style="text-align: center; vertical-align: middle;"><input type="checkbox" class="row-checkbox" data-id="{{ $project->id }}"></td>

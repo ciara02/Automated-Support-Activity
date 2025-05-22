@@ -189,6 +189,9 @@ Route::post('/tab-isupport-service/signOfftAttachment', [ISupportController::cla
 Route::post('/EmailTemplate/Act-Report-Email-Forward/IsupportAttachment', [ISupportController::class, 'IsupportAttachment']);
 Route::post('/EmailTemplate/Act-Report-Email-Forward/deleteAttachment', [ISupportController::class, 'deleteAttachment']);
 
+Route::post('/tab-isupport-service/CashRequestAttachment', [ISupportController::class, 'CashRequestAttachment']);
+Route::post('/tab-isupport-service/CashRequestDeleteAttachment', [ISupportController::class, 'deleteCashAdvanceAttachment']);
+
 Route::post('/tab-isupport-service/updateProjectStatus', [ISupportController::class, 'updateProjectStatus']);
 
 // Get Attachment
