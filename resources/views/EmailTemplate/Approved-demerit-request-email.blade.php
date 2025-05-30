@@ -48,7 +48,7 @@
             <thead>
                 <tr>
                     <th style="width: 50%; font-size: 25px;">MERIT / DEMERIT FORM</th>
-                    <td style="width: 50%;">Author: <b>{{ Auth::user()->name }}</b></td>
+                    <td style="width: 50%;">Author: <b>{{ $record->author }}</b></td>
                 </tr>
                 <tr>
                     <td>Type:
