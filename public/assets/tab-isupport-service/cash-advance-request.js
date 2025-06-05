@@ -707,6 +707,7 @@ $(document).ready(function() {
       expenses_Others: $('#expenses_Others').is(':checked') ? 1 : 0,
       expenses_others_input: $('#expenses_others_input').val(),
       grandTotal: $('#grandTotal').val(),
+      projRefID: $('#cashRequestIDValue').val(),
 
       perdiem: perdiemItems,
       transpo: transpoItems,
@@ -778,12 +779,11 @@ document.getElementById('back').addEventListener('click', function () {
 });
 
 document.addEventListener('DOMContentLoaded', function () {
-    const cashRequestIDSpan = document.getElementById('cashRequestIDValue');
+    const cashRequestInput = document.getElementById('cashRequestIDValue');
 
-    // Only generate if empty
-    if (cashRequestIDSpan && cashRequestIDSpan.textContent.trim() === '') {
-        const reference = Math.floor(100000 + Math.random() * 900000); // Generates a 6-digit number from 100000–999999
-        cashRequestIDSpan.textContent = reference;
+    if (cashRequestInput && !cashRequestInput.value) {
+        const reference = Math.floor(100000 + Math.random() * 900000); // 6-digit number
+        cashRequestInput.value = reference;
     }
-    console.log('Cash Request ID:', cashRequestIDSpan.textContent);
+    console.log('Cash Request ID:', cashRequestInput.value);
 });

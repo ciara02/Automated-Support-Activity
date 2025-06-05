@@ -303,6 +303,7 @@ public function saveData(Request $request)
         'expenses_Others' => 'nullable|boolean',
         'expenses_others_input' => 'nullable|string|max:255',
         'grandTotal' => 'nullable|numeric',
+        'projRefID' => 'nullable|numeric',
 
         'perdiem' => 'nullable',
         'transpo' => 'nullable',
@@ -310,6 +311,7 @@ public function saveData(Request $request)
         'miscFee' => 'nullable',
         
     ]);
+    $projectRefID = $validated['projRefID'] ?? null;
 
     try {
         $maxCashAdvanceNumber = tbl_cash_advance_request::where('proj_id', $projectID)->max('group');
@@ -359,6 +361,7 @@ public function saveData(Request $request)
         $data->expense_others = $validated['expenses_Others'] ?? null;
         $data->expense_others_input = $validated['expenses_others_input'] ?? null;
         $data->grand_total = $validated['grandTotal'] ?? null;
+        $data->proj_ref_id = $validated['projRefID'] ?? null;
         $data->group = $newCashAdvanceNumber;
         
         $data->hash = Str::uuid();
@@ -382,6 +385,7 @@ public function saveData(Request $request)
                 $perdiem->perDiem_pax = $item['pax'] ?? null;
                 $perdiem->perDiem_total = $item['total'] ?? null;
                 $perdiem->group = $newPerDiemNumber;
+                $perdiem->proj_ref_id = $projectID;
                 $perdiem->save();
             }
         }
@@ -400,6 +404,7 @@ public function saveData(Request $request)
                     $transpo->transpo_to = $item['to'] ?? null;
                     $transpo->transpo_amount = $item['amount'] ?? null;
                     $transpo->transpo_total = $item['total'] ?? null;
+                    $transpo->proj_ref_id = $projectID;
                     $transpo->group = $newNumber; // Same number for all in this batch
                     $transpo->save();
                 }
@@ -419,6 +424,7 @@ public function saveData(Request $request)
                     $acc->accom_nights = $item['nights'] ?? null;
                     $acc->accom_amount = $item['amount'] ?? null;
                     $acc->accom_total = $item['total'] ?? null;
+                    $acc->proj_ref_id = $projectID;
                     $acc->group = $newAccNumber;
                     $acc->save();
                 }
@@ -435,6 +441,7 @@ public function saveData(Request $request)
                     $misc->misc_pax = $item['pax'] ?? null;
                     $misc->misc_amount = $item['amount'] ?? null;
                     $misc->misc_total = $item['total'] ?? null;
+                    $misc->proj_ref_id = $projectID;
                     $misc->group = $newMiscNumber;
                     $misc->save();
                 }
