@@ -60,34 +60,20 @@ class CashAdvanceController extends Controller
 
 public function approvalRequestView($hash)
 {
-    $fetchHash = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
-    $projectId = $fetchHash->proj_id;
-
-    $record = tbl_cash_advance_request::where('proj_id', $projectId)
-        ->orderByRaw('CAST([group] AS INT) DESC')
-        ->first();
-
-    $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $projectId)->max('group');
-    $latestTranspoNumber = tbl_transportation::where('transpo_id', $projectId)->max('group');
-    $latestAccomNumber = tbl_accomodation::where('accomodation_id', $projectId)->max('group');
-    $latestMiscNumber = tbl_misc_fee::where('misc_id', $projectId)->max('group');
+    $record = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
 
     $record->load([
-        'per_diem' => function ($query) use ($projectId, $latestPerDiemNumber) {
-            $query->where('perDiem_id', $projectId)
-                  ->where('group', $latestPerDiemNumber);
+        'per_diem' => function ($query) use ($hash) {
+            $query->where('hash', $hash);
         },
-        'transportation' => function ($query) use ($projectId, $latestTranspoNumber) {
-            $query->where('transpo_id', $projectId)
-                  ->where('group', $latestTranspoNumber);
+        'transportation' => function ($query) use ($hash) {
+            $query->where('hash', $hash);
         },
-        'accommodation' => function ($query) use ($projectId, $latestAccomNumber) {
-            $query->where('accomodation_id', $projectId)
-                  ->where('group', $latestAccomNumber);
+        'accommodation' => function ($query) use ($hash) {
+            $query->where('hash', $hash);
         },
-        'miscFee' => function ($query) use ($projectId, $latestMiscNumber) {
-            $query->where('misc_id', $projectId)
-                  ->where('group', $latestMiscNumber);
+        'miscFee' => function ($query) use ($hash) {
+            $query->where('hash', $hash);
         },
     ]);
 
@@ -102,36 +88,20 @@ public function approvalRequestView($hash)
 
 public function approve(Request $request, $hash)
 {
-    $fetchHash = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
-    $projectId = $fetchHash->proj_id;
+    $record = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
 
-    $record = tbl_cash_advance_request::where('proj_id', $projectId)
-        ->orderByRaw('CAST([group] AS INT) DESC')
-        ->first();
-
-    // Get the latest number for each related table
-    $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $projectId)->max('group');
-    $latestTranspoNumber = tbl_transportation::where('transpo_id', $projectId)->max('group');
-    $latestAccomNumber = tbl_accomodation::where('accomodation_id', $projectId)->max('group');
-    $latestMiscNumber = tbl_misc_fee::where('misc_id', $projectId)->max('group');
-
-    // Re-fetch with the filtered relationships
     $record->load([
-        'per_diem' => function ($query) use ($projectId, $latestPerDiemNumber) {
-            $query->where('perDiem_id', $projectId)
-                  ->where('group', $latestPerDiemNumber);
+        'per_diem' => function ($query) use ($hash) {
+            $query->where('hash', $hash);
         },
-        'transportation' => function ($query) use ($projectId, $latestTranspoNumber) {
-            $query->where('transpo_id', $projectId)
-                  ->where('group', $latestTranspoNumber);
+        'transportation' => function ($query) use ($hash) {
+            $query->where('hash', $hash);
         },
-        'accommodation' => function ($query) use ($projectId, $latestAccomNumber) {
-            $query->where('accomodation_id', $projectId)
-                  ->where('group', $latestAccomNumber);
+        'accommodation' => function ($query) use ($hash) {
+            $query->where('hash', $hash);
         },
-        'miscFee' => function ($query) use ($projectId, $latestMiscNumber) {
-            $query->where('misc_id', $projectId)
-                  ->where('group', $latestMiscNumber);
+        'miscFee' => function ($query) use ($hash) {
+            $query->where('hash', $hash);
         },
     ]);
 
@@ -183,38 +153,23 @@ public function approve(Request $request, $hash)
 
 public function disapprove(Request $request, $hash)
 {
-    $fetchHash = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
-    $projectId = $fetchHash->proj_id;
+    $record = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
 
-    $record = tbl_cash_advance_request::where('proj_id', $projectId)
-        ->orderByRaw('CAST([group] AS INT) DESC')
-        ->first();
-
-    // Get the latest number for each related table
-    $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $projectId)->max('group');
-    $latestTranspoNumber = tbl_transportation::where('transpo_id', $projectId)->max('group');
-    $latestAccomNumber = tbl_accomodation::where('accomodation_id', $projectId)->max('group');
-    $latestMiscNumber = tbl_misc_fee::where('misc_id', $projectId)->max('group');
-
-    // Re-fetch with the filtered relationships
     $record->load([
-        'per_diem' => function ($query) use ($projectId, $latestPerDiemNumber) {
-            $query->where('perDiem_id', $projectId)
-                  ->where('group', $latestPerDiemNumber);
+        'per_diem' => function ($query) use ($hash) {
+            $query->where('hash', $hash);
         },
-        'transportation' => function ($query) use ($projectId, $latestTranspoNumber) {
-            $query->where('transpo_id', $projectId)
-                  ->where('group', $latestTranspoNumber);
+        'transportation' => function ($query) use ($hash) {
+            $query->where('hash', $hash);
         },
-        'accommodation' => function ($query) use ($projectId, $latestAccomNumber) {
-            $query->where('accomodation_id', $projectId)
-                  ->where('group', $latestAccomNumber);
+        'accommodation' => function ($query) use ($hash) {
+            $query->where('hash', $hash);
         },
-        'miscFee' => function ($query) use ($projectId, $latestMiscNumber) {
-            $query->where('misc_id', $projectId)
-                  ->where('group', $latestMiscNumber);
+        'miscFee' => function ($query) use ($hash) {
+            $query->where('hash', $hash);
         },
     ]);
+
 
     if (!$record) {
         abort(404, 'Cash advance request not found');
@@ -260,6 +215,8 @@ public function disapprove(Request $request, $hash)
 public function saveData(Request $request)
 {
     $projectID = $request->input('projectID');
+    $sharedHash = Str::uuid(); 
+
     $validated = $request->validate([
         'projectName' => 'nullable|string',
         'status' => 'nullable|string|max:255',
@@ -365,7 +322,7 @@ public function saveData(Request $request)
         $data->proj_ref_id = $validated['projRefID'] ?? null;
         $data->group = $newCashAdvanceNumber;
         
-        $data->hash = Str::uuid();
+        $data->hash = $sharedHash;
         $data->save();
 
 
@@ -387,6 +344,7 @@ public function saveData(Request $request)
                 $perdiem->perDiem_total = $item['total'] ?? null;
                 $perdiem->group = $newPerDiemNumber;
                 $perdiem->proj_ref_id = $projectID;
+                $perdiem->hash = $sharedHash;
                 $perdiem->save();
             }
         }
@@ -407,6 +365,7 @@ public function saveData(Request $request)
                     $transpo->transpo_total = $item['total'] ?? null;
                     $transpo->proj_ref_id = $projectID;
                     $transpo->group = $newNumber; // Same number for all in this batch
+                    $transpo->hash = $sharedHash;
                     $transpo->save();
                 }
             }
@@ -427,6 +386,7 @@ public function saveData(Request $request)
                     $acc->accom_total = $item['total'] ?? null;
                     $acc->proj_ref_id = $projectID;
                     $acc->group = $newAccNumber;
+                    $acc->hash = $sharedHash;
                     $acc->save();
                 }
             }
@@ -444,6 +404,7 @@ public function saveData(Request $request)
                     $misc->misc_total = $item['total'] ?? null;
                     $misc->proj_ref_id = $projectID;
                     $misc->group = $newMiscNumber;
+                    $misc->hash = $sharedHash;
                     $misc->save();
                 }
             }
@@ -467,16 +428,11 @@ public function saveData(Request $request)
             ->where('proj_id', $projectID)
             ->latest() // Get the latest cash advance request
             ->first();
-            
-        
-        
-        
-        
         $requestUrl = [
             'approvalRequestView'=> route('cash-advance.request.view', ['hash' => $record->hash]),
             'approve' => route('cash-advance.request.approve', ['hash' => $record->hash]),
             'disapprove' => route('cash-advance.request.disapprove', ['hash' => $record->hash]),
-        ];        
+        ];
 
         $lastEmailSent = Cache::get('last_email_sent_' . $record->id);
         
@@ -517,37 +473,19 @@ public function saveData(Request $request)
     }
 
 
-    public function print($id)
+        public function print($hash)
     {
-        $record = tbl_cash_advance_request::where('proj_id', $id)
-        ->orderByRaw('CAST([group] AS INT) DESC')
-        ->first();
-
-        $latestPerDiemNumber = tbl_per_diem::where('perDiem_id', $id)->max('group');
-        $latestTranspoNumber = tbl_transportation::where('transpo_id', $id)->max('group');
-        $latestAccomNumber = tbl_accomodation::where('accomodation_id', $id)->max('group');
-        $latestMiscNumber = tbl_misc_fee::where('misc_id', $id)->max('group');
+        $record = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
 
         $record->load([
-            'per_diem' => function ($query) use ($id, $latestPerDiemNumber) {
-                $query->where('perDiem_id', $id)
-                    ->where('group', $latestPerDiemNumber);
-            },
-            'transportation' => function ($query) use ($id, $latestTranspoNumber) {
-                $query->where('transpo_id', $id)
-                    ->where('group', $latestTranspoNumber);
-            },
-            'accommodation' => function ($query) use ($id, $latestAccomNumber) {
-                $query->where('accomodation_id', $id)
-                    ->where('group', $latestAccomNumber);
-            },
-            'miscFee' => function ($query) use ($id, $latestMiscNumber) {
-                $query->where('misc_id', $id)
-                    ->where('group', $latestMiscNumber);
-            },
+            'per_diem' => fn($query) => $query->where('hash', $hash),
+            'transportation' => fn($query) => $query->where('hash', $hash),
+            'accommodation' => fn($query) => $query->where('hash', $hash),
+            'miscFee' => fn($query) => $query->where('hash', $hash),
         ]);
+
         return view('tab-isupport-service.cash-advance-request.print', compact('record'));
-    } 
+    }  
     
 }
 

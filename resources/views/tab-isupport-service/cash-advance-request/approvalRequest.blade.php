@@ -797,7 +797,7 @@
 
    <script>
     document.getElementById('printButton').addEventListener('click', function () {
-        fetch('{{ route('cash-advance.request.print', ['id' => $record->proj_id]) }}')
+        fetch('{{ route('cash-advance.request.print', ['hash' => $record->hash]) }}')
             .then(response => response.text())
             .then(html => {
                 const printWindow = window.open('', '', 'height=600,width=800');
