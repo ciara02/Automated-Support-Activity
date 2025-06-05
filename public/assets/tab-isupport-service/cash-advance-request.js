@@ -776,3 +776,14 @@ document.getElementById('back').addEventListener('click', function () {
       }
   }, 200);
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+    const cashRequestIDSpan = document.getElementById('cashRequestIDValue');
+
+    // Only generate if empty
+    if (cashRequestIDSpan && cashRequestIDSpan.textContent.trim() === '') {
+        const reference = Math.floor(100000 + Math.random() * 900000); // Generates a 6-digit number from 100000–999999
+        cashRequestIDSpan.textContent = reference;
+    }
+    console.log('Cash Request ID:', cashRequestIDSpan.textContent);
+});
