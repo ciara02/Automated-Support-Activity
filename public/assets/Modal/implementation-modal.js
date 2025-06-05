@@ -95,9 +95,12 @@ $('#cashAdvanceReqBtn').on('click', function () {
     return;
     }
     
-    else{
-    // Open the cash advance request window if no issues
-    window.open('/cash-advance-request?projectID=' + projectID, '_blank');
+   else {
+        // Encode projectID with base64 before sending in URL
+        var encodedProjectID = btoa(projectID.toString());
+        
+        // Open the cash advance request window with encoded ID
+        window.open('/cash-advance-request?projectID=' + encodedProjectID, '_blank');
     }
     });
 

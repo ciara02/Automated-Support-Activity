@@ -24,7 +24,8 @@ class CashAdvanceController extends Controller
 {
     public function showRequestForm(Request $request)
     {
-        $projectID = $request->query('projectID');
+        $encoded = $request->query('projectID'); // or 'id'
+        $projectID = base64_decode($encoded);
 
         $projectInfo = tbl_project_list::with('cashAdvance', 'financial_status', 'cashRequest_status')
             ->where('id', $projectID)
