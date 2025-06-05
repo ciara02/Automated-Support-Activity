@@ -16,7 +16,9 @@ class tbl_per_diem extends Model
         'perDiem_rate',
         'perDiem_days',
         'perDiem_pax',
-        'number',
+        'group',
+        'proj_ref_id',
+        'hash',
         'perDiem_total'];
         
     use HasFactory;

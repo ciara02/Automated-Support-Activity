@@ -15,7 +15,9 @@ class tbl_misc_fee extends Model
         'misc_particulars',
         'misc_pax',
         'misc_amount',
-        'number',
+        'group',
+        'proj_ref_id',
+        'hash',
         'misc_total'];
         
     use HasFactory;
