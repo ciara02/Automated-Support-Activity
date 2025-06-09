@@ -394,7 +394,7 @@
                                             <span  style="margin-right: 20px; "><u>{{ $record->charged_others_input }}</u></span>
     
                                         </div>
-                                        <div class="input-prepend input-group" style="margin-top: 10px; ">
+                                        <div class="input-prepend input-group" style="display: flex; align-items: center; gap: 20px;  margin-top: 10px; ">
                                             <span  style="margin-right: 80px; " >Division: </span>
                                             <span> <u>
                                                 @if($record->division == 'TPSA')
@@ -406,11 +406,11 @@
                                                 @endif
                                             </u></span>
                                         </div>
-                                        <div class="input-prepend input-group" style="margin-top: 10px; ">
+                                        <div class="input-prepend input-group" style="display: flex; align-items: center; gap: 20px;  margin-top: 10px; ">
                                             <span style="margin-right: 50px; " >Product Line: </span>
                                             <span><u>{{ $record->division2 }} | {{ $record->prod_line }}</u></span>
                                         </div>
-                                        <div class="input-prepend input-group" style="margin-top: 10px; ">
+                                        <div class="input-prepend input-group" style="display: flex; align-items: center; gap: 20px;  margin-top: 10px; ">
                                             <span>Expenses should be posted as: </span>
                                         </div>
                                         <div class="input-prepend input-group" style="display: flex; align-items: center; gap: 20px; margin-top: 10px;">
