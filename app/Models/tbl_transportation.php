@@ -17,7 +17,9 @@ class tbl_transportation extends Model
         'transpo_from',
         'transpo_to',
         'transpo_amount',
-        'number',
+        'group',
+        'proj_ref_id',
+        'hash',
         'transpo_total'];
         
     use HasFactory;

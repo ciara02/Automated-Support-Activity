@@ -707,6 +707,7 @@ $(document).ready(function() {
       expenses_Others: $('#expenses_Others').is(':checked') ? 1 : 0,
       expenses_others_input: $('#expenses_others_input').val(),
       grandTotal: $('#grandTotal').val(),
+      projRefID: $('#cashRequestIDValue').val(),
 
       perdiem: perdiemItems,
       transpo: transpoItems,
@@ -775,4 +776,14 @@ document.getElementById('back').addEventListener('click', function () {
           }
       }
   }, 200);
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+    const cashRequestInput = document.getElementById('cashRequestIDValue');
+
+    if (cashRequestInput && !cashRequestInput.value) {
+        const reference = Math.floor(100000 + Math.random() * 900000); // 6-digit number
+        cashRequestInput.value = reference;
+    }
+    console.log('Cash Request ID:', cashRequestInput.value);
 });

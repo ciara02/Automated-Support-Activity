@@ -43,6 +43,7 @@
                         <input type="hidden" id="projectID" name="projectID" value="{{ $projectInfo->id }}">
                         <input type="hidden" id="projectTypeName" name="projectTypeName" value="{{ $projectInfo->project_type->name ?? ''  }}">
                         <input type="hidden" id="requestedByEmail" name="requestedByEmail" value="{{ Auth::user()->email }}">
+                        <input type="hidden" id="cashRequestIDValue" name="cashRequestID" value="">
                     </p>
                 </div>
 
