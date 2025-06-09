@@ -789,11 +789,19 @@
                                         <span style="font-size: 11px;">{{$record->requested_by }}</span><br>
                                         <span style="font-size: 11px;">Signature</span>
                                     </td>
-                                    <td style="width: 33%; text-align: center; border: none;">
+                                   <td style="width: 33%; text-align: center; border: none;">
                                         Noted By:<br><br>
                                         __________________________<br>
-                                        <span style="font-size: 11px;">Justin Rivera</span><br>
-                                        <span style="font-size: 11px;">Manager - TPS-B</span>
+                                        @if($record->division == 'TPSA')
+                                            <span style="font-size: 11px;">Maybel Estipular</span><br>
+                                            <span style="font-size: 11px;">Manager - TPS-A</span>
+                                        @elseif($record->division == 'TPSB')
+                                            <span style="font-size: 11px;">Justin Rivera</span><br>
+                                            <span style="font-size: 11px;">Manager - TPS-B</span>
+                                        @else
+                                            <span style="font-size: 11px;">[Default Name]</span><br>
+                                            <span style="font-size: 11px;">[Default Position]</span>
+                                        @endif
                                     </td>
                                     <td style="width: 33%; text-align: center; border: none;">
                                         Approved By:<br><br>
