@@ -70,7 +70,16 @@
     <div class="print-container">
         <div class="row">
             <center>
-                <p class="title mt-4 mb-4">{{ $record->project_type}} Budget Request</p>
+               <div style="width: 90%; max-width: 90%; position: relative; text-align: center; margin-top: 3em; margin-bottom: 3em;">
+                    <img src="{{ asset('assets/img/official-logo.png') }}" 
+                        alt="Logo" 
+                        style="height: 6em; position: absolute; left: 0; top: 50%; transform: translateY(-50%);">
+                    
+                    <p class="title" style="margin: 0;">{{ $record->project_type }} Budget Request</p>
+                </div>
+            </center>
+
+            <center>
                     <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0">
                         <tbody>
                             <tr style="padding: 8px; border: 1px solid #000000;">
