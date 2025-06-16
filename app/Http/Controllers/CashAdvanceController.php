@@ -88,48 +88,33 @@ public function approvalRequestView($hash)
 
 public function approve(Request $request, $hash)
 {
-    $record = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
-
-    $record->load([
-        'per_diem' => function ($query) use ($hash) {
-            $query->where('hash', $hash);
-        },
-        'transportation' => function ($query) use ($hash) {
-            $query->where('hash', $hash);
-        },
-        'accommodation' => function ($query) use ($hash) {
-            $query->where('hash', $hash);
-        },
-        'miscFee' => function ($query) use ($hash) {
-            $query->where('hash', $hash);
-        },
+    // Update record in DB
+    tbl_cash_advance_request::where('hash', $hash)->update([
+        'status' => 'Approved',
+        'approver_email' => Auth::user()->email ?? 'Unknown User',
+        'approver_name' => Auth::user()->name ?? 'Unknown User',
     ]);
 
-    if (!$record) {
-        abort(404, 'Cash advance request not found');
-    }
+    // Reload updated record
+    $record = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
 
-    $approvalRequestViewUrl = route('cash-advance.request.view', ['hash' => $record->hash]);
-    $approveUrl = route('cash-advance.request.approve', ['hash' => $record->hash]);
-    $disapproveUrl = route('cash-advance.request.disapprove', ['hash' => $record->hash]);
+    // Load relations
+    $record->load([
+        'per_diem' => fn ($query) => $query->where('hash', $hash),
+        'transportation' => fn ($query) => $query->where('hash', $hash),
+        'accommodation' => fn ($query) => $query->where('hash', $hash),
+        'miscFee' => fn ($query) => $query->where('hash', $hash),
+    ]);
 
     $requestUrl = [
         'approvalRequestView'=> route('cash-advance.request.view', ['hash' => $record->hash]),
         'approve' => route('cash-advance.request.approve', ['hash' => $record->hash]),
         'disapprove' => route('cash-advance.request.disapprove', ['hash' => $record->hash]),
-    ];     
+    ];
 
-
-    $record->status = 'Approved';
-    $record->approver_email = Auth::user()->email ?? 'Unknown User';
-    $record->approver_name = Auth::user()->name ?? 'Unknown User';
-    $record->save();
-
-    $lastEmailSent = Cache::get('last_email_sent_' . $record->id);
-        
     $recipients = [
-    'requester' => $record->requester_email,
-    'approver' => $record->approver_email,
+        'requester' => $record->requester_email,
+        'approver' => $record->approver_email,
     ];
 
     foreach ($recipients as $role => $email) {
@@ -139,7 +124,6 @@ public function approve(Request $request, $hash)
 
             if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
                 Mail::to($email)->send(new CashAdvanceRequestApproved($record, $requestUrl, $role));
-
                 Cache::put($cacheKey, now(), now()->addSeconds(3));
             } else {
                 Log::info("Email throttled — recently sent to {$role}.");
@@ -147,12 +131,22 @@ public function approve(Request $request, $hash)
         }
     }
 
-
-    return view('tab-isupport-service.cash-advance-request.approvalRequest', compact('record', 'approvalRequestViewUrl', 'approveUrl', 'disapproveUrl'));
+    return view('tab-isupport-service.cash-advance-request.approvalRequest', [
+        'record' => $record,
+        'approvalRequestViewUrl' => $requestUrl['approvalRequestView'],
+        'approveUrl' => $requestUrl['approve'],
+        'disapproveUrl' => $requestUrl['disapprove'],
+    ]);
 }
 
 public function disapprove(Request $request, $hash)
 {
+    tbl_cash_advance_request::where('hash', $hash)->update([
+        'status' => 'Disapproved',
+        'approver_email' => Auth::user()->email ?? 'Unknown User',
+        'approver_name' => Auth::user()->name ?? 'Unknown User',
+    ]);
+
     $record = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
 
     $record->load([
@@ -175,14 +169,12 @@ public function disapprove(Request $request, $hash)
         abort(404, 'Cash advance request not found');
     }
 
-    $approvalRequestViewUrl = route('cash-advance.request.view', ['hash' => $record->hash]);
-    $approveUrl = route('cash-advance.request.approve', ['hash' => $record->hash]);
-    $disapproveUrl = route('cash-advance.request.disapprove', ['hash' => $record->hash]);
 
-    $record->status = 'Disapproved';
-    $record->approver_email = Auth::user()->email ?? 'Unknown User';
-    $record->approver_name = Auth::user()->name ?? 'Unknown User';
-    $record->save();
+    $requestUrl = [
+        'approvalRequestView' => route('cash-advance.request.view', ['hash' => $record->hash]),
+        'approve' => route('cash-advance.request.approve', ['hash' => $record->hash]),
+        'disapprove' => route('cash-advance.request.disapprove', ['hash' => $record->hash]),
+    ];
 
     $lastEmailSent = Cache::get('last_email_sent_' . $record->id);
         
@@ -206,11 +198,13 @@ public function disapprove(Request $request, $hash)
         }
     }
 
-
-
-
-    return view('tab-isupport-service.cash-advance-request.approvalRequest', compact('record', 'approvalRequestViewUrl', 'approveUrl', 'disapproveUrl'));
-}
+    return view('tab-isupport-service.cash-advance-request.approvalRequest', [
+            'record' => $record,
+            'approvalRequestViewUrl' => $requestUrl['approvalRequestView'],
+            'approveUrl' => $requestUrl['approve'],
+            'disapproveUrl' => $requestUrl['disapprove'],
+        ]);
+    }
 
 public function saveData(Request $request)
 {
@@ -327,7 +321,6 @@ public function saveData(Request $request)
 
 
         if ($request->has('perdiem')) {
-            $newPerDiemNumber = (tbl_per_diem::where('perDiem_id', $projectID)->max('group') ?? 0) + 1;
         
             foreach ($request->input('perdiem') as $item) {
                 Log::info('Saving perdiem item', [
@@ -342,7 +335,7 @@ public function saveData(Request $request)
                 $perdiem->perDiem_days = $item['days'] ?? null;
                 $perdiem->perDiem_pax = $item['pax'] ?? null;
                 $perdiem->perDiem_total = $item['total'] ?? null;
-                $perdiem->group = $newPerDiemNumber;
+                $perdiem->group = $newCashAdvanceNumber;
                 $perdiem->proj_ref_id = $projectID;
                 $perdiem->hash = $sharedHash;
                 $perdiem->save();
@@ -352,7 +345,6 @@ public function saveData(Request $request)
             // For Transportation
             if ($request->has('transpo')) {
                 // Get the latest number ONCE for the whole batch
-                $newNumber = (tbl_transportation::where('transpo_id', $projectID)->max('group') ?? 0) + 1;
             
                 foreach ($request->input('transpo') as $item) {
                     $transpo = new tbl_transportation(); 
@@ -364,7 +356,7 @@ public function saveData(Request $request)
                     $transpo->transpo_amount = $item['amount'] ?? null;
                     $transpo->transpo_total = $item['total'] ?? null;
                     $transpo->proj_ref_id = $projectID;
-                    $transpo->group = $newNumber; // Same number for all in this batch
+                    $transpo->group = $newCashAdvanceNumber; // Same number for all in this batch
                     $transpo->hash = $sharedHash;
                     $transpo->save();
                 }
@@ -373,7 +365,6 @@ public function saveData(Request $request)
 
             // For Accommodation
             if ($request->has('accommodation')) {
-                $newAccNumber = (tbl_accomodation::where('accomodation_id', $projectID)->max('group') ?? 0) + 1;
             
                 foreach ($request->input('accommodation') as $item) {
                     $acc = new tbl_accomodation();
@@ -385,7 +376,7 @@ public function saveData(Request $request)
                     $acc->accom_amount = $item['amount'] ?? null;
                     $acc->accom_total = $item['total'] ?? null;
                     $acc->proj_ref_id = $projectID;
-                    $acc->group = $newAccNumber;
+                    $acc->group = $newCashAdvanceNumber;
                     $acc->hash = $sharedHash;
                     $acc->save();
                 }
@@ -393,7 +384,6 @@ public function saveData(Request $request)
 
             // For Misc Fee
             if ($request->has('miscFee')) {
-                $newMiscNumber = (tbl_misc_fee::where('misc_id', $projectID)->max('group') ?? 0) + 1;
             
                 foreach ($request->input('miscFee') as $item) {
                     $misc = new tbl_misc_fee();
@@ -403,30 +393,26 @@ public function saveData(Request $request)
                     $misc->misc_amount = $item['amount'] ?? null;
                     $misc->misc_total = $item['total'] ?? null;
                     $misc->proj_ref_id = $projectID;
-                    $misc->group = $newMiscNumber;
+                    $misc->group = $newCashAdvanceNumber;
                     $misc->hash = $sharedHash;
                     $misc->save();
                 }
             }
             
-            $now = now();
-            $startTime = $now->copy()->subSeconds(1)->format('Y-m-d H:i:s');
-            $endTime = $now->copy()->addSeconds(1)->format('Y-m-d H:i:s');
-            
+           $latestGroup = tbl_cash_advance_request::where('proj_id', $projectID)
+                ->orderByDesc('group')
+                ->value('group');
+
             $relations = ['per_diem', 'transportation', 'accommodation', 'miscFee'];
-            
-            $record = tbl_cash_advance_request::with(array_map(function ($relation) use ($startTime, $endTime) {
-                return function ($query) use ($startTime, $endTime, $relation) {
-                    // Apply date range filter and order by the 'created_at' column
-                    $query->whereBetween('created_at', [$startTime, $endTime])
-                          ->orderBy('created_at');
-                    
-                    // Adding a custom 'number' field, that tracks the latest entry based on the 'number' column
-                    $query->orderByDesc('group');  // Ensure to order by the highest number (latest entry) for each relation
+
+            $record = tbl_cash_advance_request::with(array_map(function ($relation) use ($latestGroup) {
+                return function ($query) use ($latestGroup) {
+                    $query->where('group', $latestGroup)
+                        ->orderBy('created_at'); // or any other ordering you want within the group
                 };
             }, array_combine($relations, $relations)))
             ->where('proj_id', $projectID)
-            ->latest() // Get the latest cash advance request
+            ->where('group', $latestGroup)
             ->first();
         $requestUrl = [
             'approvalRequestView'=> route('cash-advance.request.view', ['hash' => $record->hash]),
