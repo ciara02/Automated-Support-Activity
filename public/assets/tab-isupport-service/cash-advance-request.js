@@ -130,7 +130,7 @@ function addPerDiemRow(item = { currency: 'Domestic - PESO', rate: '', days: '',
   const row = document.createElement("tr");
 
   row.innerHTML = `
-    <td><input type="text" class="form-control no-border" name="Currency[]" value="${item.currency}" readonly></td>
+    <td><input type="text" class="form-control no-border" name="Currency[]" value="${item.currency}"></td>
     <td><input type="number" class="form-control no-border rate" name="Rate[]" value="${item.rate}" placeholder="0"></td>
     <td><input type="number" class="form-control no-border days" name="days[]" value="${item.days}" placeholder="0"></td>
     <td><input type="number" class="form-control no-border pax" name="pax[]" value="${item.pax}" placeholder="0"></td>
