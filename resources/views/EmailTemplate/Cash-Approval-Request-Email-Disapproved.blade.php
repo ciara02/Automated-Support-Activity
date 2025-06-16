@@ -49,305 +49,123 @@
             <p class="mt-4 mb-4" style="text-align: left; margin-left: 5%;">
                 Status: <span id="statusText" class="alert alert-danger px-2 py-1 m-0" style="background-color: #ff5050;">{{ $record->status }}</span>
             </p>
-                <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0">
-                    <tbody>
-                        <tr style="padding: 8px; border: 1px solid #000000;">
-                            <td style="padding: 8px; border: 1px solid #000000;">
-                                <div class="input-prepend input-group">
-                                    <span>Requested By</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 37%;">
-                                <div class="input-prepend input-group">
-                                    <span>{{ $record->requested_by }}</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 9.5%;">
-                                <div class="input-prepend input-group">
-                                    <span>Date Filed</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 40%;">
-                                <div class="input-prepend input-group">
-                                    <span>{{ $record->date_filed }}</span>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                <table cellpadding="0" cellspacing="0" border="1" width="90%" style="border-collapse: collapse; border: 1px solid #000; margin: 0 auto;">
+                <!-- Row 1: Requested By & Date Filed -->
+                <tr>
+                    <td style="padding: 8px; border: 1px solid #000; background-color: #f8f8f8;"><strong>Requested By</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000; width: 37%;">{{ $record->requested_by }}</td>
+                    <td style="padding: 8px; border: 1px solid #000; background-color: #f8f8f8;"><strong>Date Filed</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000; width: 40%;">{{ $record->date_filed }}</td>
+                </tr>
 
-                <!-- Second row: Person(s) Implementing (independent width) -->
-                <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0">
-                    <tbody>
-                        <tr style="padding: 8px; border: 1px solid #000000;">
-                            <td style="padding: 8px; border: 1px solid #000000;">
-                                <div class="input-prepend input-group">
-                                    <span>Person(s) Implementing</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 86.5%;">
-                                <div class="input-prepend input-group">
-                                    <span>{{ $record->person_implementing }}</span>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                <!-- Row 2: Person(s) Implementing -->
+                <tr>
+                    <td style="padding: 8px; border: 1px solid #000; background-color: #f8f8f8;"><strong>Person(s) Implementing</strong></td>
+                    <td colspan="3" style="padding: 8px; border: 1px solid #000;">{{ $record->person_implementing }}</td>
+                </tr>
 
-                <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0" id="">
-                    <thead cellpadding="0" cellspacing="0" border="0">
-                        <tr cellpadding="0" cellspacing="0" border="0">
-                            <th colspan="3"
-                                style="color: rgb(0, 0, 0); padding: 8px; border: 2px solid #000000; text-align: center; background-color: #eeeeee;">
-                                Project Details
-                            </th>
-                        </tr>
-                    </thead>
-                </table>
-                <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0" id="">
-                    <tbody>
-                        <tr style="padding: 8px; border: 1px solid #000000;">
-                            <td style="padding: 8px; border: 1px solid #000000;">
-                                <div class="input-prepend input-group">
-                                    <span>Reseller</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 37%;">
-                                <div class="input-prepend input-group">
-                                    <span>{{ $record->reseller_name }}</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000;">
-                                <div class="input-prepend input-group">
-                                    <span>Project</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 40%;">
-                                <div class="input-prepend input-group">
-                                    <span>{{ $record->proj_name }}</span>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr style="padding: 8px; border: 1px solid #000000;">
-                            <td style="padding: 8px; border: 1px solid #000000;">
-                                <div class="input-prepend input-group">
-                                    <span>Contact Person</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 37%;">
-                                <div class="input-prepend input-group">
-                                    <span>{{ $record->reseller_contact }}</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000;">
-                                <div class="input-prepend input-group">
-                                    <span>Location</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 40%;">
-                                <div class="input-prepend input-group">
-                                    <span>{{ $record->reseller_location }}</span>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr style="padding: 8px; border: 1px solid #000000;">
-                            <td style="padding: 8px; border: 1px solid #000000;">
-                                <div class="input-prepend input-group">
-                                    <span>Email Address</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 37%;">
-                                <div class="input-prepend input-group">
-                                    <span>{{ $record->reseller_email }}</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000;">
-                                <div class="input-prepend input-group">
-                                    <span>Date Start</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 40%;">
-                                <div class="input-prepend input-group">
-                                    <span>{{ $record->date_start }}</span>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr style="padding: 8px; border: 1px solid #000000;">
-                            <td style="padding: 8px; border: 1px solid #000000;">
-                                <div class="input-prepend input-group">
-                                    <span>End User</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 37.1%;">
-                                <div class="input-prepend input-group">
-                                    <span>{{ $record->enduser_name }}</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000;">
-                                <div class="input-prepend input-group">
-                                    <span>Date End</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 40%;">
-                                <div class="input-prepend input-group">
-                                    <span>{{ $record->date_end }}</span>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-                <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0" id="">
-                    <tbody>
-                        <tr style="padding: 8px; border: 1px solid #000000;">
-                            <td style="padding: 8px; border: 1px solid #000000;">
-                                <div class="input-prepend input-group">
-                                    <span>Contact Person</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 37.07%;">
-                                <div class="input-prepend input-group">
-                                    <span>{{ $record->enduser_contact }}</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000;  width: 9.39%;">
-                                <div class="input-prepend input-group">
-                                    <span>Man-days</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 20%;">
-                                <div class="input-prepend input-group">
-                                    <span>{{ $record->mandays }}</span>  <!-- Adjust as needed -->
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 20%;">
-                                <div class="input-prepend input-group">
-                                    <span>Days</span>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-                <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0" id="">
-                    <tbody>
-                        <tr style="padding: 8px; border: 1px solid #000000;">
-                            <tr style="padding: 8px; border: 1px solid #000000;">
-                                <td style="padding: 8px; border: 1px solid #000000;">
-                                    <div class="input-prepend input-group">
-                                        <span>Email Address</span>
-                                    </div>
-                                </td>
-                                <td style="padding: 8px; border: 1px solid #000000; width: 37.07%;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $record->enduser_email }}</span>
-                                    </div>
-                                </td>
-                                <td style="padding: 8px; border: 1px solid #000000; width: 9.39%;">
-                                    <div class="input-prepend input-group">
-                                        <span>Cost/Manday</span>
-                                    </div>
-                                </td>
-                                <td style="padding: 8px; border: 1px solid #000000; width: 40%;">
-                                    <div style="display: flex; justify-content: space-between; width: 100%;">
-                                        <span>PHP</span>
-                                        <span>{{ $record->cost_manday }}</span>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tr>
-                        <tr style="padding: 8px; border: 1px solid #000000;">
-                            <tr style="padding: 8px; border: 1px solid #000000;">
-                                <td style="padding: 8px; border: 1px solid #000000;">
-                                    <div class="input-prepend input-group">
-                                        <span>Address</span>
-                                    </div>
-                                </td>
-                                <td style="padding: 8px; border: 1px solid #000000; width: 37.07%;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $record->enduser_location }}</span>
-                                    </div>
-                                </td>
-                                <td style="padding: 8px; border: 1px solid #000000; width: 9.39%;">
-                                    <div class="input-prepend input-group">
-                                        <span>Project Cost(Vatex)</span>
-                                    </div>
-                                </td>
-                                <td style="padding: 8px; border: 1px solid #000000; width: 40%;">
-                                    <div style="display: flex; justify-content: space-between; width: 100%;">
-                                        <span>PHP</span>
-                                        <span>{{ $record->proj_cost }}</span>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tr>
-                    </tbody>
-                </table>
-                <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0" id="">
-                    <tbody>
-                        <tr style="padding: 8px; border: 1px solid #000000;">
-                            <td style="padding: 8px; border: 1px solid #000000; width: 13.55%;">
-                                <div class="input-prepend input-group">
-                                    <span>PO Number</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 17%;">
-                                <div class="input-prepend input-group">
-                                    <span>{{ $record->po_number }}</span> 
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; ">
-                                <div class="input-prepend input-group">
-                                    <span>SO Number</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 14%;">
-                                <div class="input-prepend input-group">
-                                    <span>{{ $record->so_number }}</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 9.39%;">
-                                <div class="input-prepend input-group">
-                                    <span>Expenses</span>
-                                </div>
-                            </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 40%;">
-                                <div style="display: flex; justify-content: space-between; width: 100%;">
-                                    <span>PHP</span>
-                                    <span>{{ $record->expenses }}</span>
-                                </div>
-                            </td>
-                        </tr>
-                        
-                    </tbody>
-                </table>
-                <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0" id="">
-                    <tbody>
-                        <tr style="padding: 8px; border: 1px solid #000000;">
-                            <tr style="padding: 8px; border: 1px solid #000000;">
-                                <td style="padding: 8px; border: 1px solid #000000;">
-                                    <div class="input-prepend input-group">
-                                        <span>Payment Status</span>
-                                    </div>
-                                </td>
-                                <td style="padding: 8px; border: 1px solid #000000; width: 37.07%;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $record->payment_status }}</span>
-                                    </div>
-                                </td>
-                                <td style="padding: 8px; border: 1px solid #000000; width: 9.39%; background-color: #eeeeee;">
-                                    <div class="input-prepend input-group">
-                                        <b>Margin</b>
-                                    </div>
-                                </td>
-                                <td style="padding: 8px; border: 1px solid #000000; width: 40%; background-color: #eeeeee;">
-                                    <div style="display: flex; justify-content: space-between; width: 100%; ">
-                                        <span>PHP</span>
-                                        <span>{{ $record->margin }}</span>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tr>
-                    </tbody>
-                </table>
+                <!-- Row 3: Project Details Header -->
+                <tr>
+                    <td colspan="4" style="padding: 8px; border: 2px solid #000; background-color: #eeeeee; text-align: center; font-weight: bold;">
+                        Project Details
+                    </td>
+                </tr>
+
+                <!-- Row 4: Reseller & Project -->
+                <tr>
+                    <td style="padding: 8px; border: 1px solid #000;"><strong>Reseller</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000;">{{ $record->reseller_name }}</td>
+                    <td style="padding: 8px; border: 1px solid #000;"><strong>Project</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000;">{{ $record->proj_name }}</td>
+                </tr>
+
+                <!-- Row 5: Contact Person & Location -->
+                <tr>
+                    <td style="padding: 8px; border: 1px solid #000;"><strong>Contact Person</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000;">{{ $record->reseller_contact }}</td>
+                    <td style="padding: 8px; border: 1px solid #000;"><strong>Location</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000;">{{ $record->reseller_location }}</td>
+                </tr>
+
+                <!-- Row 6: Email & Date Start -->
+                <tr>
+                    <td style="padding: 8px; border: 1px solid #000;"><strong>Email Address</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000;">{{ $record->reseller_email }}</td>
+                    <td style="padding: 8px; border: 1px solid #000;"><strong>Date Start</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000;">{{ $record->date_start }}</td>
+                </tr>
+
+                <!-- Row 7: End User & Date End -->
+                <tr>
+                    <td style="padding: 8px; border: 1px solid #000;"><strong>End User</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000;">{{ $record->enduser_name }}</td>
+                    <td style="padding: 8px; border: 1px solid #000;"><strong>Date End</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000;">{{ $record->date_end }}</td>
+                </tr>
+                <!-- Row 8: Contact Person & Mandays -->
+
+                 <tr>
+                    <td style="padding: 8px; border: 1px solid #000;"><strong>Contact Person</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000;">{{ $record->enduser_contact }}</td>
+                    <td style="padding: 8px; border: 1px solid #000;"><strong>Man-days</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000;">{{ $record->mandays }} Days</td>
+                </tr>
+                
+                <!-- Row 9: Email Address & Cost/Manday -->
+                 <tr>
+                    <td style="padding: 8px; border: 1px solid #000;"><strong>Email Address</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000;">{{ $record->enduser_email }}</td>
+                    <td style="padding: 8px; border: 1px solid #000;"><strong>Cost/Manday</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>PHP</span>
+                            <span>{{ $record->cost_manday }}</span>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Row 10: Address & Project Cost -->
+                <tr>
+                    <td style="padding: 8px; border: 1px solid #000;"><strong>Address</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000;">{{ $record->enduser_location }}</td>
+                    <td style="padding: 8px; border: 1px solid #000;"><strong>Project Cost (Vatex)</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>PHP</span>
+                            <span>{{ $record->proj_cost }}</span>
+                        </div>
+                    </td>
+                </tr>
+                 <!-- ✅ Row 11: PO Number, SO Number, Expenses -->
+                <tr>
+                    <td style="padding: 8px; border: 1px solid #000;"><strong>PO Number</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000;">{{ $record->po_number }}</td>
+                    <td style="padding: 8px; border: 1px solid #000;"><strong>Expenses</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>PHP</span>
+                            <span>{{ $record->expenses }}</span>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px; border: 1px solid #000;"><strong>SO Number</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000;">{{ $record->so_number }}</td>
+                     <td style="background-color: #eeeeee; padding: 8px; border: 1px solid #000;"><strong>Margin</strong></td>
+                    <td style="background-color: #eeeeee; padding: 8px; border: 1px solid #000;">
+                        <div style="display: flex; justify-content: space-between; width: 100%;">
+                            <span>PHP</span>
+                            <span>{{ $record->margin }}</span>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding: 8px; border: 1px solid #000;"><strong>Payment Status</strong></td>
+                    <td colspan="3" style="padding: 8px; border: 1px solid #000;">{{ $record->payment_status }}</td>
+                </tr>
+
+            </table>
                 <table style="width: 90%; max-width: 90%;" cellpadding="0" cellspacing="0" id="">
                     <thead cellpadding="0" cellspacing="0" border="0">
                         <tr cellpadding="0" cellspacing="0" border="0">
