@@ -38,7 +38,7 @@ $('#projectAmountGross').on('input', function() {
 
 // When a row is clicked, store data in the button
 $('#implementation-datatable tbody').on('click', 'tr', function () {
-    var projectID = $(this).find('td').eq(25).text();
+    var projectID = $(this).find('.proj_id').text().trim();
     var cashRequestStatus = $(this).data('cashreqstatus');
     console.log("Clicked Project ID:", projectID);
 

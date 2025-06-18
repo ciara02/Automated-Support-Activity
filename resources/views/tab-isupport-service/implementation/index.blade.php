@@ -198,7 +198,7 @@
                                             {{-- Remove <br /> tags and replace them with a comma --}}
                                             {{ str_replace(['<br>', '<br/>', '<br />'], ', ', $project->special_instruction) }}
                                         </td>                                    
-                                        <td class="d-none">{{ $project->id }}</td> <!-- Hidden column value -->
+                                        <td class="d-none proj_id">{{ $project->id }}</td> <!-- Hidden column value -->
                                     </tr>
                                 @endforeach
                             @endif
