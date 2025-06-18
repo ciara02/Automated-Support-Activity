@@ -711,7 +711,7 @@ $(document).ready(function () {
             
             // Send the calculated values to the controller
             $.ajax({
-                url: '/tab-isupport-service/store',  // Replace with your actual route
+                url: '/tab-isupport-service/implementation/saveEditProject',  // Replace with your actual route
                 type: 'POST',
                 data: {
                     _token: $('meta[name="csrf-token"]').attr('content'),  // Include CSRF token
