@@ -242,7 +242,7 @@
                                     <span class="input-group-text">PHP</span>
                                     <input type="number" autocomplete="off" class="form-control"
                                         id="ProjectCost_approval" name="txtProjectCost"
-                                        value="{{ $projectInfo->project_net }}"  />
+                                        value="{{ $projectInfo->proj_amount }}"  />
                                 </div>
 
                             </div>
@@ -408,7 +408,6 @@
                         <h8><b>Budget Breakdown:</b></h8>
                     </div>
                     <div class="card-body">
-                        <div class="container">
                           <h5><u>Per Diem</u></h5>
                           
                           <table class="table table-bordered" id="inputTable">
@@ -430,11 +429,9 @@
                             <button type="button" id="removePerDiemRow" class="btn btn-danger">Remove Row</button>
 
                           </div>
-                        </div>
                       </div>
                       
                     <div class="card-body">
-                        <div class="container">
                             <h5><u>Transportation</u></h5>
                             <table class="table table-bordered" id="transpoTable">
                                 <thead class="table-light">
@@ -455,11 +452,9 @@
                                 <button type="button" id="addTranspoRow" class="btn btn-primary">Add Row</button>
                                 <button type="button" id="removeTranspoRow" class="btn btn-danger">Remove Row</button>
                             </div>
-                        </div>
 
                     </div>
                     <div class="card-body">
-                        <div class="container">
                             <h5><u>Accommodation</u></h5>
                             <table class="table table-bordered" id="accTable">
                                 <thead class="table-light">
@@ -479,13 +474,9 @@
                             <div class="text-end mt-2">
                                 <button type="button" id="addAccRow" class="btn btn-primary">Add Row</button>
                                 <button type="button" id="removeAccRow" class="btn btn-danger">Remove Row</button>
-                              </div>
-                          </div>
-                          
-
+                            </div>
                     </div>
                     <div class="card-body">
-                        <div class="container">
                           <h5><u>Miscellaneous Fees</u></h5>
                           <table class="table table-bordered" id="inputTable">
                             <thead class="table-light">
@@ -506,7 +497,6 @@
                               </tr>
                             </tfoot>
                           </table>
-                        </div>
                     </div>
                     
                         
