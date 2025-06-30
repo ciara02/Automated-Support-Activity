@@ -306,23 +306,25 @@
                         </div>
                     </div>
                     <div class="row mt-3" style="margin-left:5%;">
-                        <div class="col-md-4">
+                        <div class="col-md-5">
                             <label for="implementationSupportingDocument" class="form-label"><strong>Supporting
                                     Documents: </strong></label>
                             <div id="implementAttachment"></div>
                         </div>
-                    </div>
-                    <div class="row" style="margin-left:5%;" id="signOffdocupload">
-                        <div class="col-md-4">
-                            <label for="signOffSupportingDocument" class="form-label"><strong>Sign-off Attachment:</strong></label>
-                            <div id="signOffSupportingDocument"></div>
-                        </div>
-                    </div>
 
-                     <div class="row" style="margin-left:5%;" id="cashRequestUpload">
-                        <div class="col-md-4 mt-3">
+                         <div class="col-md-1 d-flex justify-content-center">
+                            <div style="border-left: 1px solid #ccc; height: 100%;"></div>
+                        </div>
+
+                        <div class="col-md-5">
                             <label for="cashRequestUploadDocument" class="form-label"><strong>Cash Advance Request Attachment:</strong></label>
                             <div id="cashRequestUploadDocument"></div>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-left:5%;" id="signOffdocupload">
+                        <div class="col-md-4 mt-3">
+                            <label for="signOffSupportingDocument" class="form-label"><strong>Sign-off Attachment:</strong></label>
+                            <div id="signOffSupportingDocument"></div>
                         </div>
                     </div>
             

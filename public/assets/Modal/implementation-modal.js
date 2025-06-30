@@ -599,9 +599,13 @@ $('#implementAttachment').append(attachmentsWrapper);
 $("#signOffSupportingDocument").empty();
 
 var attachmentSignOff = $(this).data('signoffattachments');
-var attachmentSignoffArray = attachmentSignOff.split(',').map(function (item) {
-    return item.trim(); // Remove any leading or trailing whitespace from each item
-});
+var attachmentSignoffArray = attachmentSignOff .split(',')
+    .map(function (item) {
+        return item.trim(); // Remove any leading or trailing whitespace from each item
+    })
+    .filter(function (item) {
+        return item !== ''; // Exclude empty strings
+    });
 
 // Create a container div for all attachments
 var attachmentsSignOffWrapper = $('<div class="attachments-wrapper"></div>');
@@ -629,7 +633,21 @@ attachmentSignoffArray.forEach(function (signoffattachment) {
 
     // Create a container div for the attachment
     var attachmentContainerSignOff = $('<div class="attachment-container"></div>');
-    attachmentContainerSignOff.css({ textAlign: "center", marginBottom: "10px", fontSize: "12px", marginRight: "20px" }); // Apply CSS styles to the container
+    attachmentContainerSignOff.css({
+        textAlign: "center",
+        marginBottom: "10px",
+        fontSize: "12px",
+        marginRight: "20px",
+        display: 'flex',
+        flexDirection: 'column',  // Stack the elements vertically (image + delete button)
+        alignItems: 'center',  // Center items horizontally
+        justifyContent: 'center',
+        width: '150px',  // Set width for the container
+        border: '1px solid #ddd',  // Add a border to create the box effect
+        borderRadius: '8px',  // Rounded corners for the box
+        padding: '10px',  // Padding inside the box
+        backgroundColor: '#f9f9f9'  // Light background color
+        }); // Apply CSS styles to the container
 
     // Create a download link
     var downloadLink = $('<a></a>');
