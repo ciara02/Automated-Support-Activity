@@ -485,6 +485,25 @@ public function saveData(Request $request)
 
         return view('tab-isupport-service.cash-advance-request.print', compact('record'));
     }  
+      public function getCashRefNo(Request $request)
+    {
+            $projectId = $request->input('projectId');
+        
+            $projectIds = is_array($projectId) ? $projectId : [$projectId];
+        
+           $getCashRefNo = tbl_cash_advance_request::whereIn('proj_id', $projectIds)
+                ->get(['proj_ref_id', 'hash']);
+
+            // Build response with generated URL
+            $data = $getCashRefNo->map(function ($record) {
+                return [
+                    'proj_ref_id' => $record->proj_ref_id,
+                    'hash_link' => route('cash-advance.request.view', ['hash' => $record->hash]),
+                ];
+            });
+
+            return response()->json($data);
+    }
     
 }
 
