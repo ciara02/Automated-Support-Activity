@@ -399,21 +399,15 @@ public function saveData(Request $request)
                 }
             }
             
-           $latestGroup = tbl_cash_advance_request::where('proj_id', $projectID)
-                ->orderByDesc('group')
-                ->value('group');
+          $record = tbl_cash_advance_request::where('hash', $sharedHash)
+            ->with([
+                'per_diem' => fn ($query) => $query->where('hash', $sharedHash)->orderBy('created_at'),
+                'transportation' => fn ($query) => $query->where('hash', $sharedHash)->orderBy('created_at'),
+                'accommodation' => fn ($query) => $query->where('hash', $sharedHash)->orderBy('created_at'),
+                'miscFee' => fn ($query) => $query->where('hash', $sharedHash)->orderBy('created_at'),
+            ])
+            ->firstOrFail();
 
-            $relations = ['per_diem', 'transportation', 'accommodation', 'miscFee'];
-
-            $record = tbl_cash_advance_request::with(array_map(function ($relation) use ($latestGroup) {
-                return function ($query) use ($latestGroup) {
-                    $query->where('group', $latestGroup)
-                        ->orderBy('created_at'); // or any other ordering you want within the group
-                };
-            }, array_combine($relations, $relations)))
-            ->where('proj_id', $projectID)
-            ->where('group', $latestGroup)
-            ->first();
         $requestUrl = [
             'approvalRequestView'=> route('cash-advance.request.view', ['hash' => $record->hash]),
             'approve' => route('cash-advance.request.approve', ['hash' => $record->hash]),
@@ -423,21 +417,21 @@ public function saveData(Request $request)
         $lastEmailSent = Cache::get('last_email_sent_' . $record->id);
         
         if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
-            Mail::to('ciara_dymosco@msi-ecs.com.ph')
-            //   Mail::to([
-            //     'gary_delcastillo@msi-ecs.com.ph',
-            //     'sonnie_calimutan@msi-ecs.com.ph',
-            //     'jennie_dionisio@msi-ecs.com.ph',
-            //     'justin_rivera@msi-ecs.com.ph',
-            //     'louie_ladio@msi-ecs.com.ph',
-            //     'maybel_estipular@msi-ecs.com.ph',
-            //     'melvin_manzanares@msi-ecs.com.ph',
-            //     'chux_lunar@msi-ecs.com.ph',
-            //     'rey_fuyonan@msi-ecs.com.ph',
-            //     'ed_recinto@msi-ecs.com.ph',
-            //     'reeree_delosreyes@msi-ecs.com.ph',
-            //     'el_linugo@msi-ecs.com.ph',
-            //     'jay_ballesteros@msi-ecs.com.ph'])
+            // Mail::to('ciara_dymosco@msi-ecs.com.ph')
+              Mail::to([
+                'gary_delcastillo@msi-ecs.com.ph',
+                'sonnie_calimutan@msi-ecs.com.ph',
+                'jennie_dionisio@msi-ecs.com.ph',
+                'justin_rivera@msi-ecs.com.ph',
+                'louie_ladio@msi-ecs.com.ph',
+                'maybel_estipular@msi-ecs.com.ph',
+                'melvin_manzanares@msi-ecs.com.ph',
+                'chux_lunar@msi-ecs.com.ph',
+                'rey_fuyonan@msi-ecs.com.ph',
+                'ed_recinto@msi-ecs.com.ph',
+                'reeree_delosreyes@msi-ecs.com.ph',
+                'el_linugo@msi-ecs.com.ph',
+                'jay_ballesteros@msi-ecs.com.ph'])
                 ->send(new CashAdvanceRequestEmail($record, $requestUrl));
         
             Cache::put('last_email_sent_' . $record->id, now(), 3);
