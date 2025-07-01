@@ -34,7 +34,7 @@ class CashAdvanceRequestApproved extends Mailable
      */
     public function build()
     {
-        return $this->subject('Cash Advance Request Approved')
+        return $this->subject('Cash Advance Request Approved - ' . $this->record->proj_ref_id)
         ->view('EmailTemplate.Cash-Approval-Request-Email-Approved')
         ->with([
             'record' => $this->record,

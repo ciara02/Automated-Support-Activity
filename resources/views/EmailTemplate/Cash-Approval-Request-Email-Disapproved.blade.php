@@ -37,7 +37,7 @@
         <p>Good day!</p>
 
         <p>
-            You disapproved the cash advance request for the project <b>{{ $record->proj_name }}</b> submitted by
+            You disapproved the cash advance request for the project <b>{{ $record->proj_name }}</b> (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) submitted by
             <b>{{ $record->requested_by }}</b>. As a result, the request was not recorded in the system.
         </p>
     @endif
