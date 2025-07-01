@@ -1318,7 +1318,7 @@ $(document).ready(function () {
 
                         const linkHTML = `
                             <div class="mb-2">
-                                <label class="form-label"><strong>Cash Ref #:</strong>
+                                <label class="form-label"><strong>Cash Ref#:</strong>
                                     <a href="${hashLink}" target="_blank">
                                         ${projRefId}
                                     </a>
