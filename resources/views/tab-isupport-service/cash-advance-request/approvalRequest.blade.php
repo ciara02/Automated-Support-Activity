@@ -272,7 +272,7 @@
                                 <td style="padding: 8px; border: 1px solid #000000; width: 40%;">
                                     <div style="display: flex; justify-content: space-between; width: 100%;">
                                         <span>PHP</span>
-                                        <span>{{ $record->proj_amount }}</span>
+                                        <span>{{ $record->proj_cost }}</span>
                                     </div>
                                 </td>
                             </tr>
