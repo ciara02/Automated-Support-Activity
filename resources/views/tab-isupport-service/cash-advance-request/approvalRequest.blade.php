@@ -83,9 +83,20 @@
                                     <span>Person(s) Implementing</span>
                                 </div>
                             </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 86.5%;">
+                            <td style="padding: 8px; border: 1px solid #000000; width: 37%;">
                                 <div class="input-prepend input-group">
                                     <span>{{ $record->person_implementing }}</span>
+                                </div>
+                            </td>
+
+                            <td style="padding: 8px; border: 1px solid #000000; width: 9.5%;">
+                                <div class="input-prepend input-group">
+                                    <span>Project Code</span>
+                                </div>
+                            </td>
+                            <td style="padding: 8px; border: 1px solid #000000; width: 40%;">
+                                <div class="input-prepend input-group">
+                                   <span>{{ $record->project_code->proj_code ?? 'N/A' }}</span>
                                 </div>
                             </td>
                         </tr>
