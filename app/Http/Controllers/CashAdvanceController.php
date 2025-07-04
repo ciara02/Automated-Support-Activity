@@ -8,6 +8,7 @@ use App\Mail\CashAdvanceRequestEmail;
 use App\Models\LDAPEngineer;
 use App\Models\tbl_accomodation;
 use App\Models\tbl_cash_advance_request;
+use App\Models\tbl_cash_request_histories;
 use App\Models\tbl_misc_fee;
 use App\Models\tbl_per_diem;
 use App\Models\tbl_project_list;
@@ -102,6 +103,14 @@ public function approve(Request $request, $hash)
     ->where('hash', $hash)
     ->firstOrFail();
 
+    tbl_cash_request_histories::create([
+        'proj_ref_id' => $record->proj_ref_id, 
+        'action' => 'Approved',
+        'comments' => 'Cash request approved by ' . (Auth::user()->name ?? 'Unknown User'),
+        'performed_by' => Auth::user()->email ?? 'Unknown User',
+        'performed_at' => now(),
+    ]);
+
     // Load relations
     $record->load([
         'per_diem' => fn ($query) => $query->where('hash', $hash),
@@ -154,6 +163,14 @@ public function disapprove(Request $request, $hash)
     $record = tbl_cash_advance_request::with('project_code')
     ->where('hash', $hash)
     ->firstOrFail();
+
+     tbl_cash_request_histories::create([
+        'proj_ref_id' => $record->proj_ref_id, 
+        'action' => 'Disapproved',
+        'comments' => 'Cash request disapproved by ' . (Auth::user()->name ?? 'Unknown User'),
+        'performed_by' => Auth::user()->email ?? 'Unknown User',
+        'performed_at' => now(),
+        ]);
 
     $record->load([
         'per_diem' => function ($query) use ($hash) {
@@ -414,6 +431,13 @@ public function saveData(Request $request)
             ])
             ->firstOrFail();
 
+             tbl_cash_request_histories::create([
+                'proj_ref_id' => $record->proj_ref_id, 
+                'action' => 'For Approval',
+                'comments' => 'Cash request created by ' . (Auth::user()->name ?? 'Unknown User'),
+                'performed_by' => Auth::user()->email ?? 'Unknown User',
+                'performed_at' => now(),
+            ]);
         $requestUrl = [
             'approvalRequestView'=> route('cash-advance.request.view', ['hash' => $record->hash]),
             'approve' => route('cash-advance.request.approve', ['hash' => $record->hash]),
@@ -423,21 +447,21 @@ public function saveData(Request $request)
         $lastEmailSent = Cache::get('last_email_sent_' . $record->id);
         
         if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
-            Mail::to('ciara_dymosco@msi-ecs.com.ph')
-            //   Mail::to([
-            //     'gary_delcastillo@msi-ecs.com.ph',
-            //     'sonnie_calimutan@msi-ecs.com.ph',
-            //     'jennie_dionisio@msi-ecs.com.ph',
-            //     'justin_rivera@msi-ecs.com.ph',
-            //     'louie_ladio@msi-ecs.com.ph',
-            //     'maybel_estipular@msi-ecs.com.ph',
-            //     'melvin_manzanares@msi-ecs.com.ph',
-            //     'chux_lunar@msi-ecs.com.ph',
-            //     'rey_fuyonan@msi-ecs.com.ph',
-            //     'ed_recinto@msi-ecs.com.ph',
-            //     'reeree_delosreyes@msi-ecs.com.ph',
-            //     'el_linugo@msi-ecs.com.ph',
-            //     'jay_ballesteros@msi-ecs.com.ph'])
+            // Mail::to('ciara_dymosco@msi-ecs.com.ph')
+              Mail::to([
+                'gary_delcastillo@msi-ecs.com.ph',
+                'sonnie_calimutan@msi-ecs.com.ph',
+                'jennie_dionisio@msi-ecs.com.ph',
+                'justin_rivera@msi-ecs.com.ph',
+                'louie_ladio@msi-ecs.com.ph',
+                'maybel_estipular@msi-ecs.com.ph',
+                'melvin_manzanares@msi-ecs.com.ph',
+                'chux_lunar@msi-ecs.com.ph',
+                'rey_fuyonan@msi-ecs.com.ph',
+                'ed_recinto@msi-ecs.com.ph',
+                'reeree_delosreyes@msi-ecs.com.ph',
+                'el_linugo@msi-ecs.com.ph',
+                'jay_ballesteros@msi-ecs.com.ph'])
                 ->send(new CashAdvanceRequestEmail($record, $requestUrl));
         
             Cache::put('last_email_sent_' . $record->id, now(), 3);
