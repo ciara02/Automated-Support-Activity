@@ -5,6 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="{{ asset('assets/img/official-logo-cropped.png') }}" type="image/png">
     <title>Login Page</title>
     <link rel="stylesheet" href="{{ asset('assets/tab-login/login-style.css') }}">
 

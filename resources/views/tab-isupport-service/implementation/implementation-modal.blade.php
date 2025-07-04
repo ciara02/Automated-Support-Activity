@@ -191,7 +191,11 @@
                                 <div class="col-md-4 d-flex align-items-center gap-2">
                                     <label for="cashAdvance" class="form-label">Cash Advance:</label>
                                     <input type="number" name="cashAdvance" id="cashAdvance" value="0"
-                                        class="form-control">
+                                        class="form-control col">
+                                        <button type="button" id="cashAdvanceReqBtn" class="btn btn-warning" disabled>
+                                            <i class="bi bi-file-earmark-text"></i> Request 
+                                          </button>
+                                          
                                 </div>
                                 <div class="col-md-4 d-flex align-items-center gap-2">
                                     <label for="ftNumber" class="form-label">FT #:</label>
@@ -302,27 +306,51 @@
                         </div>
                     </div>
                     <div class="row mt-3" style="margin-left:5%;">
-                        <div class="col-md-4">
+                        <div class="col-md-5">
                             <label for="implementationSupportingDocument" class="form-label"><strong>Supporting
-                                    documents: </strong></label>
+                                    Documents: </strong></label>
                             <div id="implementAttachment"></div>
+                        </div>
+
+                         <div class="col-md-1 d-flex justify-content-center">
+                            <div style="border-left: 1px solid #ccc; height: 100%;"></div>
+                        </div>
+
+                        <div class="col-md-5">
+                            <label for="cashRequestUploadDocument" class="form-label"><strong>Cash Advance Request Attachment:</strong></label>
+                            <div id="cashRequestUploadDocument"></div>
                         </div>
                     </div>
                     <div class="row" style="margin-left:5%;" id="signOffdocupload">
-                        <div class="col-md-4">
-                            <label for="signOffSupportingDocument" class="form-label"><strong>Sign-off document 
-                                attachment:</strong></label>
+                        <div class="col-md-4 mt-3">
+                            <label for="signOffSupportingDocument" class="form-label"><strong>Sign-off Attachment:</strong></label>
                             <div id="signOffSupportingDocument"></div>
                         </div>
                     </div>
             
                     <div class="row mt-3 justify-content-center mb-4">
                         <div class="col-md-6 text-center">
-                            <label for="implementationSupportingDocument" class="form-label"><strong>Attach Supporting Documents Here:</strong></label>
+                            <label for="implementationSupportingDocument" class="form-label">
+                            <strong>Attach Supporting Documents Here:</strong>
+                            </label>
+
                             <div class="d-flex align-items-center justify-content-center">
-                                <input class="form-control me-2" type="file" name="implementationSupportingDocument" id="implementationSupportingDocument" multiple>
-                                <button type="button" id="UploadFileIsupport" class="btn btn-info">Import</button>
-                                <span id="spinner" class="spinner-border spinner-border-sm text-dark ms-2" style="display:none;"></span>
+                            <!-- File Input -->
+                            <input class="form-control me-2" type="file" name="implementationSupportingDocument" id="implementationSupportingDocument" multiple>
+
+                            <!-- Import Dropdown Button -->
+                            <div class="dropdown">
+                                <button class="btn btn-info dropdown-toggle" type="button" id="importDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                Select Import Type
+                                </button>
+                                <ul class="dropdown-menu" aria-labelledby="importDropdown">
+                                <li><a class="dropdown-item" href="#" id="UploadFileIsupport">Supporting Document</a></li>
+                                <li><a class="dropdown-item" href="#" id="CashAdvanceAttachment">Cash Advance Request</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- Spinner -->
+                            <span id="spinner" class="spinner-border spinner-border-sm text-dark ms-2" style="display:none;"></span>
                             </div>
                         </div>
                     </div>

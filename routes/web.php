@@ -15,6 +15,7 @@ use App\Http\Controllers\LDAPController;
 use App\Http\Controllers\EditandCloneController;
 use App\Http\Controllers\EmailSending;
 use App\Http\Controllers\EmailSendingController;
+use App\Http\Controllers\CashAdvanceController;
 
 //Log Out
 Route::get('/getlogout', [AzureController::class, 'logout'])->name('get_logout');
@@ -149,6 +150,21 @@ Route::post('/tab-point-system/delete-attachment', [PointSystemController::class
 
 
 // ISUPPORT SERVICES
+
+
+Route::post('/tab-isupport-service/hide', [ISupportController::class, 'hide'])->name('implementation.hide');
+
+
+//Cash Advance Request
+Route::get('/cash-advance-request', [CashAdvanceController::class, 'showRequestForm'])->name('cash-advance.request');
+Route::get('/cash-advance/approvalRequest/{hash}', [CashAdvanceController::class, 'approvalRequestView'])->name('cash-advance.request.view');
+Route::get('/cash-advance/approve/{hash}', [CashAdvanceController::class, 'approve'])->name('cash-advance.request.approve');
+Route::get('/cash-advance/disapprove/{hash}', [CashAdvanceController::class, 'disapprove'])->name('cash-advance.request.disapprove');
+Route::post('/save-cash-advance', [CashAdvanceController::class, 'saveData'])->name('save.data');
+Route::get('/get-cash-advance-request/{projectId}', [CashAdvanceController::class, 'getApprovedCashReq'])->name('get-cash-advance.request');
+
+//Print Download Cash Advance Request
+Route::get('/cash-advance-request/print/{hash}', [CashAdvanceController::class, 'print'])->name('cash-advance.request.print');   
 // Implementation menu
 Route::get('/tab-isupport-service/implementation', [ISupportController::class, 'implementationIndex'])->name('tab-isupport-service.implementation.index');
 Route::get('/tab-isupport-service/implementation/create', [ISupportController::class, 'implementationCreate'])->name('tab-isupport-service.implementation.create');
@@ -172,6 +188,9 @@ Route::post('/tab-isupport-service/signOfftAttachment', [ISupportController::cla
 // Save Attachment/s for Isupport Files
 Route::post('/EmailTemplate/Act-Report-Email-Forward/IsupportAttachment', [ISupportController::class, 'IsupportAttachment']);
 Route::post('/EmailTemplate/Act-Report-Email-Forward/deleteAttachment', [ISupportController::class, 'deleteAttachment']);
+
+Route::post('/tab-isupport-service/CashRequestAttachment', [ISupportController::class, 'CashRequestAttachment']);
+Route::post('/tab-isupport-service/CashRequestDeleteAttachment', [ISupportController::class, 'deleteCashAdvanceAttachment']);
 
 Route::post('/tab-isupport-service/updateProjectStatus', [ISupportController::class, 'updateProjectStatus']);
 

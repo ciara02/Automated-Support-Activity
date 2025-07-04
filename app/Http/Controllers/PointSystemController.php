@@ -222,6 +222,26 @@ class PointSystemController extends Controller
         }
     }    
 
+    private function getAllowedEmails()
+    {
+        return [
+            'ciara_dymosco@msi-ecs.com.ph',
+            'gary_delcastillo@msi-ecs.com.ph',
+            'sonnie_calimutan@msi-ecs.com.ph',
+            'jennie_dionisio@msi-ecs.com.ph',
+            'justin_rivera@msi-ecs.com.ph',
+            'louie_ladio@msi-ecs.com.ph',
+            'maybel_estipular@msi-ecs.com.ph',
+            'melvin_manzanares@msi-ecs.com.ph',
+            'chux_lunar@msi-ecs.com.ph',
+            'rey_fuyonan@msi-ecs.com.ph',
+            'ed_recinto@msi-ecs.com.ph',
+            'reeree_delosreyes@msi-ecs.com.ph',
+            'el_linugo@msi-ecs.com.ph',
+            'jay_ballesteros@msi-ecs.com.ph'
+        ];
+    }
+
         public function edit()
     {
         try {
@@ -229,22 +249,7 @@ class PointSystemController extends Controller
          Log::info('EDIT Data ID received: ' . $id); // Log the ID
 
             $user = Auth::user();
-            $allowedEmails = [
-                'ciara_dymosco@msi-ecs.com.ph',
-                'gary_delcastillo@msi-ecs.com.ph',
-                'sonnie_calimutan@msi-ecs.com.ph',
-                'jennie_dionisio@msi-ecs.com.ph',
-                'justin_rivera@msi-ecs.com.ph',
-                'louie_ladio@msi-ecs.com.ph',
-                'maybel_estipular@msi-ecs.com.ph',
-                'melvin_manzanares@msi-ecs.com.ph',
-                'chux_lunar@msi-ecs.com.ph',
-                'rey_fuyonan@msi-ecs.com.ph',
-                'ed_recinto@msi-ecs.com.ph',
-                'reeree_delosreyes@msi-ecs.com.ph',
-                'el_linugo@msi-ecs.com.ph',
-                'jay_ballesteros@msi-ecs.com.ph'
-            ]; // Assistant Manager Emails
+            $allowedEmails = $this->getAllowedEmails();
             $isAllowedToEdit = in_array($user->email, $allowedEmails);
 
             // Fetch record
@@ -308,22 +313,7 @@ class PointSystemController extends Controller
             Log::info('EFA Data ID received: ' . $id);
 
             $user = Auth::user();
-            $allowedEmails = [
-                'ciara_dymosco@msi-ecs.com.ph',
-                'gary_delcastillo@msi-ecs.com.ph',
-                'sonnie_calimutan@msi-ecs.com.ph',
-                'jennie_dionisio@msi-ecs.com.ph',
-                'justin_rivera@msi-ecs.com.ph',
-                'louie_ladio@msi-ecs.com.ph',
-                'maybel_estipular@msi-ecs.com.ph',
-                'melvin_manzanares@msi-ecs.com.ph',
-                'chux_lunar@msi-ecs.com.ph',
-                'rey_fuyonan@msi-ecs.com.ph',
-                'ed_recinto@msi-ecs.com.ph',
-                'reeree_delosreyes@msi-ecs.com.ph',
-                'el_linugo@msi-ecs.com.ph',
-                'jay_ballesteros@msi-ecs.com.ph'
-            ];
+            $allowedEmails = $this->getAllowedEmails();
             $isAllowedToEdit = in_array($user->email, $allowedEmails);
 
             $record = tbl_pointSystem::findOrFail($id);

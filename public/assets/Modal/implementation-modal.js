@@ -16,12 +16,12 @@ function showbutton() {
 
 function disableform() {
     // Disable text fields and dropdowns in modal body
-    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="number"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select, #UploadFileIsupport').prop('disabled', true);
+    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="number"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select, #importDropdown').prop('disabled', true);
 }
 
 function enableform() {
     // Disable text fields and dropdowns in modal body
-    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="number"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select, #UploadFileIsupport').not('#mondayUsed, #perMondayCost, #projectAmountNet, #projectMandays').prop('disabled', false);
+    $('#implementation-modal .modal-body input[type="text"], #implementation-modal .modal-body input[type="number"], #implementation-modal .modal-body input[type="button"], #implementation-modal .modal-body textarea, #implementation-modal .modal-body input[type="file"], #implementation-modal .modal-body input[type="date"], #implementation-modal .modal-body select, #importDropdown, #cashAdvanceReqBtn').not('#mondayUsed, #perMondayCost, #projectAmountNet, #projectMandays').prop('disabled', false);
 }
 $('#projectAmountGross').on('input', function() {
     // Allow numbers and one decimal point
@@ -36,6 +36,73 @@ $('#projectAmountGross').on('input', function() {
     $(this).val(inputVal);
 });
 
+// When a row is clicked, store data in the button
+$('#implementation-datatable tbody').on('click', 'tr', function () {
+    var projectID = $(this).find('.proj_id').text().trim();
+    var cashRequestStatus = $(this).data('cashreqstatus');
+    console.log("Clicked Project ID:", projectID);
+
+    $('#implementation-modal')
+        .data('project-id', projectID);
+
+    $('#cashAdvanceReqBtn')
+        .data('project-id', projectID)
+        .data('cashreqstatus', cashRequestStatus) // store status
+        .prop('disabled', false);
+});
+$('#implementation-modal').on('show.bs.modal', function (event) {
+    var projectId = $(this).data('project-id');
+
+    if (!projectId) return;
+    console.log("CA Project ID used:", projectId); // Fixed typo: projectID → projectId
+
+    $.ajax({
+        url: '/get-cash-advance-request/' + projectId,
+        method: 'GET',
+        success: function (response) {
+            if (response && response.approved_total) {
+                var approvedAmount = parseFloat(response.approved_total);
+                $('#cashAdvance').val(approvedAmount.toFixed(2)).trigger('input');
+                console.log("Expenses:", projectId);
+            } else {
+                // No cash request found – do nothing (no alert)
+                console.log("No approved cash request for project:", projectId);
+            }
+        },
+        error: function () {
+            alert('Could not fetch approved cash requests.'); // AJAX error only
+        }
+    });
+});
+
+
+// Bind the button click handler **once**
+$('#cashAdvanceReqBtn').on('click', function () {
+    var projectID = $(this).data('project-id');
+    var cashRequestStatus = $(this).data('cashreqstatus');
+    
+    if (!projectID) return; // Ensure projectID is defined
+    
+    console.log("Final Project ID used:", projectID);
+    
+    // Handle different cash request statuses
+    if (cashRequestStatus === 'For Approval') {
+    Swal.fire({
+        icon: 'info',
+        title: 'Already Requested',
+        text: 'A request is already pending approval. Please wait for the current project to be approved before submitting a new one.',
+    });
+    return;
+    }
+    
+   else {
+        // Encode projectID with base64 before sending in URL
+        var encodedProjectID = btoa(projectID.toString());
+        
+        // Open the cash advance request window with encoded ID
+        window.open('/cash-advance-request?projectID=' + encodedProjectID, '_blank');
+    }
+    });
 
 $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
@@ -532,9 +599,13 @@ $('#implementAttachment').append(attachmentsWrapper);
 $("#signOffSupportingDocument").empty();
 
 var attachmentSignOff = $(this).data('signoffattachments');
-var attachmentSignoffArray = attachmentSignOff.split(',').map(function (item) {
-    return item.trim(); // Remove any leading or trailing whitespace from each item
-});
+var attachmentSignoffArray = attachmentSignOff .split(',')
+    .map(function (item) {
+        return item.trim(); // Remove any leading or trailing whitespace from each item
+    })
+    .filter(function (item) {
+        return item !== ''; // Exclude empty strings
+    });
 
 // Create a container div for all attachments
 var attachmentsSignOffWrapper = $('<div class="attachments-wrapper"></div>');
@@ -562,7 +633,21 @@ attachmentSignoffArray.forEach(function (signoffattachment) {
 
     // Create a container div for the attachment
     var attachmentContainerSignOff = $('<div class="attachment-container"></div>');
-    attachmentContainerSignOff.css({ textAlign: "center", marginBottom: "10px", fontSize: "12px", marginRight: "20px" }); // Apply CSS styles to the container
+    attachmentContainerSignOff.css({
+        textAlign: "center",
+        marginBottom: "10px",
+        fontSize: "12px",
+        marginRight: "20px",
+        display: 'flex',
+        flexDirection: 'column',  // Stack the elements vertically (image + delete button)
+        alignItems: 'center',  // Center items horizontally
+        justifyContent: 'center',
+        width: '150px',  // Set width for the container
+        border: '1px solid #ddd',  // Add a border to create the box effect
+        borderRadius: '8px',  // Rounded corners for the box
+        padding: '10px',  // Padding inside the box
+        backgroundColor: '#f9f9f9'  // Light background color
+        }); // Apply CSS styles to the container
 
     // Create a download link
     var downloadLink = $('<a></a>');
@@ -619,7 +704,162 @@ attachmentSignoffArray.forEach(function (signoffattachment) {
 // Append the attachments wrapper to #implementAttachment
 $('#signOffSupportingDocument').append(attachmentsSignOffWrapper);
 
+// ////////////////////Cash Advance attachments/////////////////////
 
+$("#cashRequestUploadDocument").empty();
+
+var attachmentCashAdvance = $(this).data('cashadvanceattachments');
+var cashAdvanceattachmentArray = attachmentCashAdvance
+    .split(',')
+    .map(function (item) {
+        return item.trim(); // Remove any leading or trailing whitespace from each item
+    })
+    .filter(function (item) {
+        return item !== ''; // Exclude empty strings
+    });
+
+// Create a container div for all attachments
+var cashAdvanceattachmentsWrapper = $('<div class="attachments-wrapper"></div>');
+cashAdvanceattachmentsWrapper.css({ display: 'flex' }); // Display all attachments in a single row
+
+// Iterate over each attachment in the array
+cashAdvanceattachmentArray.forEach(function (attachment) {
+    var attachmentParts = attachment.split('.');
+    var attachmentName = attachmentParts.slice(0, -1).join('.'); // Join all parts except the last one
+    var fileType = attachmentParts.slice(-1)[0];
+
+    // Map file types to their corresponding image paths
+    var imagePaths = {
+        'pdf': '/assets/img/pdf.png',
+        'png': '/assets/img/png.png',
+        'jpg': '/assets/img/jpg.png',
+        'jpeg': '/assets/img/jpeg.png',
+        'xlsx': '/assets/img/excel.png',
+        'xls': '/assets/img/excel.png',
+        'doc': '/assets/img/doc.png',
+        'docx': '/assets/img/doc.png',
+        'txt': '/assets/img/txt.png'
+        // Add more file types and image paths as needed
+    };
+
+    // Create a container div for the attachment with box styles
+    var cashAdvanceAttachmentContainer = $('<div class="attachment-container"></div>');
+    cashAdvanceAttachmentContainer.css({
+        textAlign: "center",
+        marginBottom: "10px",
+        fontSize: "12px",
+        marginRight: "20px",
+        display: 'flex',
+        flexDirection: 'column',  // Stack the elements vertically (image + delete button)
+        alignItems: 'center',  // Center items horizontally
+        justifyContent: 'center',
+        width: '150px',  // Set width for the container
+        border: '1px solid #ddd',  // Add a border to create the box effect
+        borderRadius: '8px',  // Rounded corners for the box
+        padding: '10px',  // Padding inside the box
+        backgroundColor: '#f9f9f9'  // Light background color
+    });
+
+    // Create a download link
+    var downloadLink = $('<a></a>');
+
+    if (fileType in imagePaths) {
+        // Create an image element
+        var imageElement = $('<img>');
+
+        // Set the source (URL) of the image based on the file type
+        imageElement.attr('src', imagePaths[fileType]); // Set the image source based on file type
+
+        // Set the width and height of the image
+        imageElement.css({ width: '55px', height: '55px', transition: "transform 0.2s ease-in-out" }); // Adjust the width and height as needed
+        imageElement.hover(
+            function () {
+                $(this).css("transform", "scale(1.2)"); // Increase size on hover
+            },
+            function () {
+                $(this).css("transform", "scale(1)"); // Reset size when not hovered
+            }
+        );
+        // Append the image element to the download link
+        downloadLink.append(imageElement);
+    }
+
+    // Set download link attributes
+    var filePath = '/uploads/Cash-Advance-Request-Attachment/' + attachment; // Update this to match your file path
+    downloadLink.attr({ href: filePath, download: attachmentName });
+    downloadLink.css({ display: 'block', textAlign: 'center', marginBottom: '10px' }); // Apply CSS styles to the download link
+
+    // Append the download link to the container div
+    cashAdvanceAttachmentContainer.append(downloadLink);
+
+    // Create a span element for the attachment name
+    var attachmentSpan = $('<span></span>').text(attachmentName);
+    attachmentSpan.css('word-break', 'break-all');
+    attachmentSpan.css('max-width', '100px'); // Adjust the width as needed
+    attachmentSpan.css('font-weight', 'bold');
+    attachmentSpan.css('font-size', '10px');
+    // Shorten attachment name if necessary
+    if (attachmentName.length > 25) {
+        attachmentSpan.text(attachmentName.substring(0, 25) + "...");
+    }
+
+    // Set display property to inline-block to allow for width adjustments
+    attachmentSpan.css('display', 'inline-block');
+    // Append the attachment span to the container div
+    cashAdvanceAttachmentContainer.append(attachmentSpan);
+
+    var deleteButton = $('<button type="button">Delete</button>'); // Prevent form submission
+    deleteButton.css({
+        backgroundColor: '#f44336',
+        color: '#fff',
+        border: 'none',
+        padding: '5px',
+        cursor: 'pointer',
+        fontSize: '10px',
+        borderRadius: '4px',
+        marginTop: '5px',
+        display: 'none' // Initially hide the button
+    }).on('click', function (event) {
+        event.preventDefault(); // Prevent form submission if inside a form
+        Swal.fire({
+            text: `Are you sure you want to delete the file: "${attachmentName}"?`,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!',
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: '/tab-isupport-service/CashRequestDeleteAttachment', // Update URL as necessary
+                    type: 'post',
+                    data: { file_name: attachment },
+                    success: function (response) {
+                        Swal.fire("Deleted!", "Your file has been deleted.", "success");
+                        cashAdvanceAttachmentContainer.remove(); // Remove the UI element
+                    },
+                    error: function () {
+                        Swal.fire("Error!", "Failed to delete the file.", "error");
+                    }
+                });
+            }
+        });
+    });
+// Append the delete button to the attachment container
+cashAdvanceAttachmentContainer.append(deleteButton);
+
+// Trigger to show the delete button
+$('#edit_button').click(function () {
+    $('.attachment-container button').css('display', 'block'); // Show all delete buttons
+});
+
+
+    // Append the container div to the attachments wrapper
+    cashAdvanceattachmentsWrapper.append(cashAdvanceAttachmentContainer);
+});
+
+// Append the attachments wrapper to #implementAttachment
+$('#cashRequestUploadDocument').append(cashAdvanceattachmentsWrapper);
 ///////////////////////////////////////////////////////////////////////////////////////////////////
     });
     $('#edit_button').click(function () {
@@ -1028,7 +1268,10 @@ function toggleInputsActionPlan(disabled) {
 }
 $(document).ready(function () {
     // Event delegation for table row clicks
-    $('#implementation-datatable tbody').on('click', 'tr', function () {
+    $('#implementation-datatable tbody').on('click', 'tr', function (e) {
+        if ($(e.target).is('input[type="checkbox"]')) {
+            return;
+        }
         $('#loadingOverlay').show();
 
         // When the modal is shown, perform AJAX request      
@@ -1974,7 +2217,7 @@ $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
         selectedData = table.row(this).data();
         if (selectedData) {
-            var created_date = selectedData[2];
+            var created_date = selectedData[3];
             $('#created_date').val(created_date);
             console.log('DAte for edit', created_date)
         }
@@ -1984,11 +2227,11 @@ $(document).ready(function () {
     $('#create_button').on('click', function () {
         if (selectedData) {
             // Assuming data[1] is Project, data[16] is Reseller, and data[17] is End User
-            var project = selectedData[1];
-            var created_date = selectedData[2];
-            var reseller = selectedData[16];
-            var endUser = selectedData[17];
-            var projectListId = selectedData[23];
+            var project = selectedData[2];
+            var created_date = selectedData[3];
+            var reseller = selectedData[17];
+            var endUser = selectedData[18];
+            var projectListId = selectedData[25];
 
             // Set the values to the input fields
             $('#completion_proj').val(project);
@@ -2611,7 +2854,7 @@ $(document).ready(function () {
     $("#proj_signOffBtn").off("click").on("click", function () {
 
         if (selectedData) {
-            var projectListId = selectedData[23];
+            var projectListId = selectedData[25];
 
             $('#projectsignoff_id').val(projectListId);
 

@@ -26,6 +26,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Models\LDAPEngineer;
 use App\Models\tbl_activityType_list;
+use App\Models\tbl_cash_advance_attachments;
 use App\Models\tbl_prodEngineers;
 use App\Models\tbl_program_list;
 use App\Services\ProductLineQuery;
@@ -42,7 +43,27 @@ class ISupportController extends Controller
 
         return $projectList->fetchImplementationProjects($projTypeId);
     }
-
+    private function getAllowedEmails()
+    {
+        return [
+            'ciara_dymosco@msi-ecs.com.ph',
+            'keem_eslera@msi-ecs.com.ph',
+            'gary_delcastillo@msi-ecs.com.ph',
+            'sonnie_calimutan@msi-ecs.com.ph',
+            'jennie_dionisio@msi-ecs.com.ph',
+            'justin_rivera@msi-ecs.com.ph',
+            'louie_ladio@msi-ecs.com.ph',
+            'maybel_estipular@msi-ecs.com.ph',
+            'melvin_manzanares@msi-ecs.com.ph',
+            'chux_lunar@msi-ecs.com.ph',
+            'rey_fuyonan@msi-ecs.com.ph',
+            'ed_recinto@msi-ecs.com.ph',
+            'reeree_delosreyes@msi-ecs.com.ph',
+            'el_linugo@msi-ecs.com.ph',
+            'jay_ballesteros@msi-ecs.com.ph'
+        ];
+    }
+    
 
     public function implementationIndex()
 {
@@ -51,6 +72,11 @@ class ISupportController extends Controller
 
     // Get the authenticated user's email
     $ldapUsername = Auth::user()->email;
+
+    $user = Auth::user();
+    $allowedEmails = $this->getAllowedEmails();
+
+    $isAllowedToEdit = in_array(strtolower($user->email), $allowedEmails);
 
     // Transform the email to match LDAP format (if needed)
     $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
@@ -68,7 +94,7 @@ class ISupportController extends Controller
     }
 
     // Return the view with required data
-    return view('tab-isupport-service.implementation.index', compact('implementationProjects', 'ldapEngineer'));
+    return view('tab-isupport-service.implementation.index', compact('implementationProjects', 'ldapEngineer', 'isAllowedToEdit'));
 }
 
 
@@ -116,6 +142,11 @@ class ISupportController extends Controller
 
         // Transform the email to match LDAP format (if needed)
         $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+
+         $user = Auth::user();
+        $allowedEmails = $this->getAllowedEmails();
+
+        $isAllowedToEdit = in_array(strtolower($user->email), $allowedEmails);
     
         // Log the transformed email for debugging
         Log::info('Transformed email for LDAP search: ' . $ldapUsername);
@@ -129,7 +160,7 @@ class ISupportController extends Controller
             $ldapEngineer = (object) ['email' => ''];
         }
 
-        return view('tab-isupport-service.maintenance-agreement.index', compact('implementationProjects', 'ldapEngineer'));
+        return view('tab-isupport-service.maintenance-agreement.index', compact('implementationProjects', 'ldapEngineer', 'isAllowedToEdit'));
     }
 
     public function maintenanceAgreementCreate()
@@ -153,6 +184,16 @@ class ISupportController extends Controller
 
         return view('tab-isupport-service.maintenance-agreement.create', compact('ldapEngineer'));
     }
+
+    
+    public function hide(Request $request)
+{
+    $ids = $request->input('ids');
+
+    tbl_project_list::whereIn('id', $ids)->update(['is_hidden' => 1]);
+
+    return response()->json(['message' => 'Projects hidden successfully.']);
+}
 
 
     // PROJECT SIGN-OFF MENU
@@ -933,6 +974,73 @@ class ISupportController extends Controller
     
         return response()->json(['message' => 'Project status updated successfully']);
     }
+
+     public function CashRequestAttachment(Request $request)
+    {
+        $files = $request->file('files');
+        $project_id = $request->input('project_id');
+    
+        if ($files && count($files) > 0) {
+            foreach ($files as $file) {
+                // Generate a unique filename
+                $filename = uniqid() . '_' . $file->getClientOriginalName();
+    
+                // Specify the destination path
+                $destinationPath = public_path('uploads/Cash-Advance-Request-Attachment');
+    
+                // Move the uploaded file to the destination path
+                $file->move($destinationPath, $filename);
+    
+                // Save the file path to the database
+                $imageModel = new tbl_cash_advance_attachments();
+                $imageModel->proj_id = $project_id;
+                $imageModel->attachment_file = $filename;
+                $imageModel->save();
+            }
+    
+            // Retrieve all files associated with the project from the database
+            $allFiles = tbl_cash_advance_attachments::where('proj_id', $project_id)
+                ->pluck('attachment_file')
+                ->toArray();
+    
+            // Return success message with all files
+            return response()->json([
+                'message' => 'Files saved successfully',
+                'files' => $allFiles
+            ], 200);
+        } else {
+            Log::error("Error in Saving Files");
+            return response()->json(['error' => 'Error while uploading files'], 400);
+        }
+    }
+
+    public function deleteCashAdvanceAttachment(Request $request)
+    {
+        $fileName = $request->input('file_name');
+        $filePath = public_path('uploads/Cash-Advance-Request-Attachment/' . $fileName);
+    
+        try {
+            // Delete the record from the database
+            $deleted = DB::table('tbl_cash_advance_attachments')
+                ->where('attachment_file', $fileName)
+                ->delete();
+    
+            // Attempt to delete the file, but don't fail if it doesn't exist
+            if (file_exists($filePath)) {
+                unlink($filePath); // Delete the file from the filesystem
+            }
+    
+            // Respond with success regardless of file existence
+            if ($deleted) {
+                return response()->json(['message' => 'File deleted successfully'], 200);
+            } else {
+                return response()->json(['message' => 'Database record not found, but file check completed'], 200);
+            }
+        } catch (\Exception $e) {
+            // Catch any unexpected errors
+            return response()->json(['error' => 'An error occurred: ' . $e->getMessage()], 500);
+        }
+    }       
     
     
 }

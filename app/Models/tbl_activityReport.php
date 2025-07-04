@@ -331,9 +331,9 @@ class tbl_activityReport extends Model
                  DB::raw("(
                      SELECT STUFF(
                          (SELECT ', ' + eng.engr_name 
-                         FROM tbl_engineers eng 
-                         WHERE eng.engr_ar_id = tbl_activityReport.ar_id 
-                         FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 
+                          FROM tbl_engineers eng 
+                          WHERE eng.engr_ar_id = tbl_activityReport.ar_id 
+                          FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 
                      1, 1, '') 
                  ) as EngrNames"),
                  'tr.key_time as time_reported',
@@ -355,12 +355,10 @@ class tbl_activityReport extends Model
              ->orderByRaw('DAY(ar_activityDate) DESC')
              ->orderBy('ar_activity', 'ASC');
      
-         // Filter by date range if specified
          if (!empty($startDate) && !empty($endDate)) {
              $query->whereBetween('ar_activityDate', [$startDate, $endDate]);
          }
      
-         // Filter by engineer names if specified
          if (!empty($engineerNames)) {
             $engineerNames = is_array($engineerNames) ? $engineerNames : explode(',', $engineerNames);
             $nameMappings = $this->getNameMappings();

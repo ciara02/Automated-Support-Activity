@@ -47,7 +47,8 @@ class tbl_project_list extends Model
         'eu_location',
         'status',
         'creator_email',
-        'pm_email'
+        'pm_email',
+        'is_hidden'
 
     ];
     
@@ -105,11 +106,23 @@ class tbl_project_list extends Model
         return $this->hasMany(tbl_project_signoff_attachment::class, 'project_id', 'id');
     }
 
+    public function cashRequest_status(){
+        return $this->hasMany(tbl_cash_advance_request::class, 'proj_id', 'id');
+    }
+
+    public function getLatestCashRequestStatusAttribute()
+    {
+        return $this->cashRequest_status->sortByDesc('group')->first();
+    }
+
+     public function cashAdvance_attachments(){
+        return $this->hasMany(tbl_cash_advance_attachments::class, 'proj_id', 'id');
+    }
     ////////////////////////// Isupport Implementation and Maintenance Agreement Datatable Show Data /////////////////////////////////
 
     public function fetchImplementationProjects($projTypeId)
     {
-        return $this->with('businessUnit', 'financial_status', 'project_signoff', 'doer_engineers', 'project_type', 'getTeamMember', 'cashAdvance', 'proj_attachments', 'signOff_attachments')
+        return $this->with('businessUnit', 'financial_status', 'project_signoff', 'doer_engineers', 'project_type', 'getTeamMember', 'cashAdvance', 'proj_attachments', 'signOff_attachments', 'cashRequest_status', 'cashAdvance_attachments')
         ->select(
             'proj_code',
             'proj_name',
@@ -152,6 +165,7 @@ class tbl_project_list extends Model
         END AS order_priority")
         )
             ->where('proj_type_id', $projTypeId)
+            ->where('is_hidden', 0)
             ->orderBy('order_priority', 'asc') // Custom order priority
             ->orderByRaw("YEAR(created_date) DESC, created_date DESC") // Ensure chronological order within priority
             ->orderBy('status', 'asc')

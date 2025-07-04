@@ -64,4 +64,6 @@ class crud_model extends Model
             ->get();
     }
     
+    
+    
 }    

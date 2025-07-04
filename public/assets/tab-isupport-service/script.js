@@ -1,17 +1,70 @@
-// $(document).ready(function () {
-//     var today = new Date();
-//     $("#dateFrom, #dateTo, .projectPeriodFrom, .projectPeriodTo").datepicker({
-//       format: 'mm/dd/yyyy',
-//       autoclose: true,
-//       todayHighlight: true,
-//       startView: 1,     // Start with year view
-//       // minViewMode: 2,   // Allow navigating to day view
-//       startDate: new Date('12/31/2020'),   // Allow navigating to day view
-//       endDate: today   // Allow navigating to day view
-//     }).on('changeDate', function (e) {
-//         // You can add additional validation or formatting here if needed
-//     });
-//   });
+$(document).ready(function () {
+    // Toggle "Remove" button when checkboxes change
+    function toggleRemoveButton() {
+        const isAnyChecked = $('.row-checkbox:checked').length > 0;
+        $('.softdelete-button').prop('disabled', !isAnyChecked);
+    }
+
+    $('#selectAll').on('change', function () {
+        $('.row-checkbox').prop('checked', this.checked);
+        toggleRemoveButton();
+    });
+
+    $(document).on('change', '.row-checkbox', function () {
+        toggleRemoveButton();
+    });
+
+    $('.row-checkbox').on('change', function () {
+        const isDisabled = $('.softdelete-button').prop('disabled');
+        console.log('Remove button state:', isDisabled ? 'disabled' : 'enabled');
+    });
+
+    $('.softdelete-button').on('click', function () {
+        const selectedIds = $('.row-checkbox:checked').map(function () {
+            return $(this).data('id');
+        }).get();
+    
+        if (selectedIds.length === 0) return;
+    
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "The selected row(s) will be removed from the table.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, remove them!',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: '/tab-isupport-service/hide',
+                    method: 'POST',
+                    data: {
+                        ids: selectedIds,
+                        _token: $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function () {
+                        selectedIds.forEach(id => {
+                            $(`tr[data-id="${id}"]`).fadeOut();
+                        });
+        
+                        Swal.fire({
+                            title: 'Removed!',
+                            text: 'Selected row(s) have been successfully removed.',
+                            icon: 'success',
+                            timer: 1500,
+                            showConfirmButton: false
+                        }).then(() => location.reload());
+                    },
+                    error: function () {
+                        Swal.fire('Oops!', 'Something went wrong while removing the row(s).', 'error');
+                    }
+                });
+            }
+        });        
+    });    
+    
+});
+
 
 $(document).ready(function () {
     // Function to disable dateFrom if StartDate is empty
@@ -212,24 +265,21 @@ $(document).ready(function () {
     
     var table = $('#implementation-datatable').DataTable({
         dom: 'Bfrtip',
-        responsive: true,
+        responsive: false,
         deferRender: true,
-        scrollX: true,
-        order: [],
-        scrollY: '60vh',
-        pageLength: -1,
+        scrollX: true,         // Enable horizontal scrolling
+        scrollY: '60vh',       // Enable vertical scrolling
         scrollCollapse: true,
         scroller: true,
-        fixedColumns: true,
+        paging: false,         // Disable paging
+        order: [],
+        fixedColumns: {
+            leftColumns: 1      // Keep the first column fixed
+        },
         columnDefs: [
             {
-                targets: 2, // Target the 3rd column (index 2) for created_date
-                type: 'custom-date', // Apply the custom sort type
-                render: function(data, type, row) {
-                    if (!data) return ''; // Handle empty or null data
-                    const formattedDate = new Date(data).toISOString().split('T')[0];
-                    return formattedDate; // Return the date in the format, handle null cases
-                }
+                targets: [0],     // Adjust for the first column (checkbox)
+                orderable: false  // Make the checkbox column unorderable
             }
         ],
         createdRow: function(row, data, dataIndex) {
@@ -661,7 +711,7 @@ $(document).ready(function () {
             
             // Send the calculated values to the controller
             $.ajax({
-                url: '/tab-isupport-service/store',  // Replace with your actual route
+                url: '/tab-isupport-service/implementation/saveEditProject',  // Replace with your actual route
                 type: 'POST',
                 data: {
                     _token: $('meta[name="csrf-token"]').attr('content'),  // Include CSRF token
@@ -715,25 +765,30 @@ $(document).ready(function () {
 });
 
 document.addEventListener('DOMContentLoaded', function () {
-    // Attach an event listener to the Filter button
-    document.getElementById('filter_button').addEventListener('click', function () {
-        // Retrieve the values of startDate, endDate, and engineername
-        var startDate = document.getElementById('dateFrom').value;
-        var endDate = document.getElementById('dateTo').value;
-        var engineerName = document.getElementById('engineers').value;
+    var filterButton = document.getElementById('filter_button');
 
-        if (startDate === '' && endDate === '' && engineerName === '') {
-            Swal.fire({ text: "Please provide Start Date, End Date", icon: "warning"});
-            event.preventDefault();
-        } else if (startDate !== '' && endDate === '') {
-            Swal.fire({ text: "Please provide End Date", icon: "warning"});
-            event.preventDefault();
-        } else if (startDate === '' && endDate !== '') {
-            Swal.fire({ text: "Please provide Start Date", icon: "warning"});
-            event.preventDefault();
-        }
-    });
+    if (filterButton) {
+        filterButton.addEventListener('click', function (event) {
+            var startDate = document.getElementById('dateFrom')?.value || '';
+            var endDate = document.getElementById('dateTo')?.value || '';
+            var engineerName = document.getElementById('engineers')?.value || '';
+
+            if (startDate === '' && endDate === '' && engineerName === '') {
+                Swal.fire({ text: "Please provide Start Date, End Date", icon: "warning"});
+                event.preventDefault();
+            } else if (startDate !== '' && endDate === '') {
+                Swal.fire({ text: "Please provide End Date", icon: "warning"});
+                event.preventDefault();
+            } else if (startDate === '' && endDate !== '') {
+                Swal.fire({ text: "Please provide Start Date", icon: "warning"});
+                event.preventDefault();
+            }
+        });
+    } else {
+        console.warn('Element with ID "filter_button" not found.');
+    }
 });
+
 document.addEventListener('DOMContentLoaded', function () {
     var submitBtn = document.getElementById('saveBtn');
 
@@ -997,8 +1052,8 @@ $("#saveBtn").off("click").on("click", function () {
 
     $("#loading-overlay").show();
 
-    var projectListId = selectedData[24];
-    var projectListStatus = selectedData[15];
+    var projectListId = selectedData[25];
+    var projectListStatus = selectedData[16];
 
     
 
@@ -1178,7 +1233,7 @@ $(document).ready(function () {
 
 
     $("#UploadFileIsupport").off("click").on("click", function () {
-        var projectListId = selectedData[24];
+        var projectListId = selectedData[25];
         $('#projectsignoff_id').val(projectListId);
     
         // Get selected files
@@ -1282,7 +1337,7 @@ $(document).ready(function () {
                                     .append(imageElement);
             
                                 // Delete button
-                                var removeButton = $('<button>Delete</button>').css({
+                                var removeButton = $('<button type="button">Delete</button>').css({
                                     backgroundColor: '#f44336',
                                     color: '#fff',
                                     border: 'none',
@@ -1337,7 +1392,8 @@ $(document).ready(function () {
                         }
             
                         // Optional: Reset the form if needed
-                        $('#implementationSupportingDocument').closest('form')[0].reset();
+                         $("#implementationSupportingDocument").val('');
+
                     });
                 },
                 error: function (err) {
@@ -1352,8 +1408,8 @@ $(document).ready(function () {
     });
       
     $("#uploadSignOffDocButton").off("click").on("click", function () {
-        var projectListId = selectedData[24];
-        var proj_completed = selectedData[15];
+        var projectListId = selectedData[25];
+        var proj_completed = selectedData[16];
         $('#projectsignoff_id').val(projectListId);
     
         // Get selected files
@@ -1440,5 +1496,187 @@ $(document).ready(function () {
             $("#spinner").hide();
         }
     });    
+    
+    $("#CashAdvanceAttachment").off("click").on("click", function () {
+        var projectListId = selectedData[25];
+        $('#projectsignoff_id').val(projectListId);
+    
+        // Get selected files
+        var fileInput = $('#implementationSupportingDocument')[0].files;
+        var project_id = $('#projectsignoff_id').val();
+    
+        console.log("Attachment: ", project_id);
+    
+        // Show the spinner
+        $("#spinner").show();
+    
+        if (fileInput.length > 0) {
+            var form_data = new FormData();
+            for (var i = 0; i < fileInput.length; i++) {
+                form_data.append('files[]', fileInput[i]);
+            }
+            form_data.append('project_id', project_id);
+    
+            // Log FormData entries
+            form_data.forEach(function (value, key) {
+                console.log(key, value);
+            });
+    
+            $.ajax({
+                url: '/tab-isupport-service/CashRequestAttachment',
+                dataType: 'json',
+                cache: false,
+                contentType: false,
+                processData: false,
+                data: form_data,
+                type: 'post',
+                success: function (output) {
+                    console.log('Response from server:', output);
+                    Swal.fire({ text: "File Saved successfully!", icon: "success" }).then(() => {
+                        // Hide the spinner
+                        $("#spinner").hide();
+            
+                        // Clear the file input
+                        $("#implementationSupportingDocument").val('');
+            
+                        // Enhanced file display with delete option
+                        $("#cashRequestUploadDocument").empty();
+            
+                        if (output.files && output.files.length > 0) {
+                            var attachmentsWrapper = $('<div class="attachments-wrapper"></div>').css({
+                                display: 'flex',
+                                gap: '10px',
+                            });
+            
+                            var imagePaths = {
+                                pdf: '/assets/img/pdf.png',
+                                png: '/assets/img/png.png',
+                                jpg: '/assets/img/jpg.png',
+                                jpeg: '/assets/img/jpeg.png',
+                                xlsx: '/assets/img/excel.png',
+                                xls: '/assets/img/excel.png',
+                                doc: '/assets/img/doc.png',
+                                docx: '/assets/img/doc.png',
+                                txt: '/assets/img/txt.png',
+                                // Extend as needed
+                            };
+            
+                            output.files.forEach(function (file) {
+                                var filePath = '/uploads/Cash-Advance-Request-Attachment/' + file;
+                                var parts = file.split('.');
+                                var attachmentName = parts.slice(0, -1).join('.');
+                                var fileType = parts.slice(-1)[0].toLowerCase();
+                                var imageSrc = imagePaths[fileType] || '/assets/img/default.png';
+            
+                                // Create container for each file
+                                var attachmentContainer = $('<div class="attachment-container"></div>').css({
+                                    textAlign: 'center',
+                                    fontSize: '12px',
+                                    marginBottom: '10px',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    width: '150px',
+                                    border: '1px solid #ddd',
+                                    borderRadius: '8px',
+                                    padding: '10px',
+                                    backgroundColor: '#f9f9f9',
+                                });
+            
+                                // Image for the attachment
+                                var imageElement = $('<img>').attr('src', imageSrc).css({
+                                    width: '55px',
+                                    height: '55px',
+                                    marginBottom: '5px',
+                                    cursor: 'pointer',
+                                    transition: 'transform 0.2s',
+                                }).hover(
+                                    function () { $(this).css('transform', 'scale(1.2)'); },
+                                    function () { $(this).css('transform', 'scale(1)'); }
+                                );
+            
+                                // Download link
+                                var downloadLink = $('<a></a>')
+                                    .attr({ href: filePath, download: attachmentName, target: '_blank' })
+                                    .append(imageElement);
+            
+                                // Delete button
+                                var removeButton = $('<button type="button">Delete</button>').css({
+                                    backgroundColor: '#f44336',
+                                    color: '#fff',
+                                    border: 'none',
+                                    padding: '5px',
+                                    cursor: 'pointer',
+                                    fontSize: '10px',
+                                    borderRadius: '4px',
+                                    marginTop: '5px',
+                                }).on('click', function () {
+                                    Swal.fire({
+                                        text: `Are you sure you want to delete the file: "${attachmentName}"?`,
+                                        icon: "warning",
+                                        showCancelButton: true,
+                                        confirmButtonColor: '#d33',
+                                        cancelButtonColor: '#3085d6',
+                                        confirmButtonText: 'Yes, delete it!',
+                                        heightAuto: false,
+                                    }).then((result) => {
+                                        if (result.isConfirmed) {
+                                            console.log('User confirmed deletion of file:', attachmentName);
+
+                                            $.ajax({
+                                                url: '/tab-isupport-service/CashRequestDeleteAttachment',
+                                                type: 'post',
+                                                data: { file_name: file,
+                                                    _token: $('meta[name="csrf-token"]').attr('content')
+                                                 },
+                                                success: function (response) {
+                                                    console.log('Delete success response:', response);
+                                                    Swal.fire("Deleted!", "Your file has been deleted.", "success");
+                                                    attachmentContainer.remove(); // Remove the UI element
+                                                },
+                                                error: function (xhr, status, error) {
+                                                    console.error('Delete failed:', status, error, xhr.responseText);
+                                                    Swal.fire("Error!", "Failed to delete the file.", "error");
+                                                }
+                                            });
+                                        } else {
+                                            console.log('User canceled deletion');
+                                        }
+                                    });
+                                });
+            
+                                // Append elements to the container
+                                attachmentContainer.append(downloadLink);
+                                attachmentContainer.append(
+                                    $('<span></span>')
+                                        .text(attachmentName.length > 25 ? attachmentName.slice(0, 25) + '...' : attachmentName)
+                                        .css({ fontWeight: 'bold', wordBreak: 'break-word', textAlign: 'center', fontSize: '10px' })
+                                );
+                                attachmentContainer.append(removeButton);
+            
+                                // Append the attachment container to the wrapper
+                                attachmentsWrapper.append(attachmentContainer);
+                            });
+            
+                            $("#cashRequestUploadDocument").append(attachmentsWrapper);
+                        } else {
+                            $("#cashRequestUploadDocument").html('<p>No files uploaded yet.</p>');
+                        }
+            
+                        // Optional: Reset the form if needed
+                       $("#implementationSupportingDocument").val('');
+                    });
+                },
+                error: function (err) {
+                    console.error("Error savingfile:", err);
+                    Swal.fire({ text: "File saving failed!", icon: "error" });
+                }
+            });            
+        } else {
+            Swal.fire({ text: "Please select at least one file to upload", icon: "warning" });
+            $("#spinner").hide();
+        }
+    });
        
 });
