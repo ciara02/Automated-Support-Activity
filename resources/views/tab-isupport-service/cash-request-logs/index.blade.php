@@ -31,7 +31,7 @@
                         </div>
                     </div>
 
-                    <p class="title-text"><i class="bi bi-inboxes-fill" style="color: #dc3545"></i> Cash Request History</p>
+                    <p class="title-text"><i class="bi bi-inboxes-fill" style="color: #dc3545"></i> Cash Advance Request History</p>
 
                     <p>Filter by Type & Status:</p>
                     <div class="d-flex align-items-center" style="gap: 1rem; margin-bottom: 1rem;">
