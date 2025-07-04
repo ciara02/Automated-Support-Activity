@@ -107,7 +107,7 @@ public function approve(Request $request, $hash)
         'proj_ref_id' => $record->proj_ref_id, 
         'action' => 'Approved',
         'comments' => 'Cash request approved by ' . (Auth::user()->name ?? 'Unknown User'),
-        'performed_by' => Auth::user()->email ?? 'Unknown User',
+        'performed_by' => Auth::user()->name ?? 'Unknown User',
         'performed_at' => now(),
     ]);
 
@@ -168,7 +168,7 @@ public function disapprove(Request $request, $hash)
         'proj_ref_id' => $record->proj_ref_id, 
         'action' => 'Disapproved',
         'comments' => 'Cash request disapproved by ' . (Auth::user()->name ?? 'Unknown User'),
-        'performed_by' => Auth::user()->email ?? 'Unknown User',
+        'performed_by' => Auth::user()->name ?? 'Unknown User',
         'performed_at' => now(),
         ]);
 
@@ -435,7 +435,7 @@ public function saveData(Request $request)
                 'proj_ref_id' => $record->proj_ref_id, 
                 'action' => 'For Approval',
                 'comments' => 'Cash request created by ' . (Auth::user()->name ?? 'Unknown User'),
-                'performed_by' => Auth::user()->email ?? 'Unknown User',
+                'performed_by' => Auth::user()->name ?? 'Unknown User',
                 'performed_at' => now(),
             ]);
         $requestUrl = [
@@ -563,45 +563,52 @@ public function saveData(Request $request)
     }
 
         public function cashRequestLogsIndex()
-        {
-            $ldapUsername = Auth::user()->email;
+    {
+        $ldapUsername = Auth::user()->email;
+        $user = Auth::user();
 
-            $user = Auth::user();
+        // Transform the email for LDAP
+        $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+        Log::info('Transformed email for LDAP search: ' . $ldapUsername);
 
-            // Transform the email to match LDAP format (if needed)
-            $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+        // Fetch LDAP info
+        $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
 
-            // Log the transformed email for debugging
-            Log::info('Transformed email for LDAP search: ' . $ldapUsername);
-
-            // Fetch the LDAP user data
-            $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
-
-            // Ensure $ldapEngineer is an object with a default structure
-            if (!$ldapEngineer) {
-                Log::info('Setting default values for LDAP user.');
-                $ldapEngineer = (object) ['email' => ''];
-            }
-            $cashRequests = tbl_cash_advance_request::select(
-                'proj_id',
-                'hash',
-                'project_type',
-                'date_filed',
-                'status',
-                'proj_name',
-                'requested_by',
-                'approver_name',
-                'created_at',
-                'proj_ref_id'
-            )
-            ->orderByRaw("created_at DESC")
-            ->get();
-
-            foreach ($cashRequests as $request) {
-                $request->hash_link = route('cash-advance.request.view', ['hash' => $request->hash]);
-            }
-
-            return view('tab-isupport-service.cash-request-logs.index', compact('cashRequests', 'ldapEngineer'));
+        if (!$ldapEngineer) {
+            Log::info('Setting default values for LDAP user.');
+            $ldapEngineer = (object) ['email' => ''];
         }
+
+        // Determine allowed emails logic
+        $allowedEmails = $this->getAllowedEmails();
+        $currentUserEmail = Auth::user()->email;
+
+        $query = tbl_cash_advance_request::select(
+            'proj_id',
+            'hash',
+            'project_type',
+            'date_filed',
+            'status',
+            'proj_name',
+            'requested_by',
+            'approver_name',
+            'created_at',
+            'proj_ref_id'
+        );
+
+        // ✅ If NOT allowed, filter by requested_by == current user's name
+        if (!in_array(strtolower($currentUserEmail), array_map('strtolower', $allowedEmails))) {
+            $query->where('requested_by', Auth::user()->name);
+        }
+
+        $cashRequests = $query->orderByRaw("created_at DESC")->get();
+
+        // Build hash links
+        foreach ($cashRequests as $request) {
+            $request->hash_link = route('cash-advance.request.view', ['hash' => $request->hash]);
+        }
+
+        return view('tab-isupport-service.cash-request-logs.index', compact('cashRequests', 'ldapEngineer'));
+    }
 }
 
