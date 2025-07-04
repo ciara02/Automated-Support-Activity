@@ -166,6 +166,8 @@ Route::post('/cash-advance/getCashRefNo', [CashAdvanceController::class, 'getCas
 
 //Print Download Cash Advance Request
 Route::get('/cash-advance-request/print/{hash}', [CashAdvanceController::class, 'print'])->name('cash-advance.request.print');   
+Route::get('/tab-isupport-service/cashRequestLogs', [CashAdvanceController::class, 'cashRequestLogsIndex'])->name('tab-isupport-service.cashRequest.index');
+
 // Implementation menu
 Route::get('/tab-isupport-service/implementation', [ISupportController::class, 'implementationIndex'])->name('tab-isupport-service.implementation.index');
 Route::get('/tab-isupport-service/implementation/create', [ISupportController::class, 'implementationCreate'])->name('tab-isupport-service.implementation.create');
