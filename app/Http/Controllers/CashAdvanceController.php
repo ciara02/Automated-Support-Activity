@@ -537,5 +537,47 @@ public function saveData(Request $request)
             'jay_ballesteros@msi-ecs.com.ph'
         ];
     }
+
+        public function cashRequestLogsIndex()
+        {
+            $ldapUsername = Auth::user()->email;
+
+            $user = Auth::user();
+
+            // Transform the email to match LDAP format (if needed)
+            $ldapUsername = strtolower(substr($ldapUsername, 0, strpos($ldapUsername, '@')));
+
+            // Log the transformed email for debugging
+            Log::info('Transformed email for LDAP search: ' . $ldapUsername);
+
+            // Fetch the LDAP user data
+            $ldapEngineer = LDAPEngineer::fetchUserFromLDAP($ldapUsername);
+
+            // Ensure $ldapEngineer is an object with a default structure
+            if (!$ldapEngineer) {
+                Log::info('Setting default values for LDAP user.');
+                $ldapEngineer = (object) ['email' => ''];
+            }
+            $cashRequests = tbl_cash_advance_request::select(
+                'proj_id',
+                'hash',
+                'project_type',
+                'date_filed',
+                'status',
+                'proj_name',
+                'requested_by',
+                'approver_name',
+                'created_at',
+                'proj_ref_id'
+            )
+            ->orderByRaw("created_at DESC")
+            ->get();
+
+            foreach ($cashRequests as $request) {
+                $request->hash_link = route('cash-advance.request.view', ['hash' => $request->hash]);
+            }
+
+            return view('tab-isupport-service.cash-request-logs.index', compact('cashRequests', 'ldapEngineer'));
+        }
 }
 
