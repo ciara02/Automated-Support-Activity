@@ -69,3 +69,9 @@ $(document).ready(function() {
     }
   });
 });
+
+document.querySelectorAll('.proj_ref_link').forEach(link => {
+  link.addEventListener('click', function (e) {
+    e.stopPropagation(); 
+  });
+});
