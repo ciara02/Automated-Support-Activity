@@ -80,13 +80,15 @@ public function approvalRequestView($hash)
             $query->where('hash', $hash);
         },
     ]);
+    
+    $allowedEmails = $this->getAllowedEmails(); 
 
     $approvalRequestViewUrl = route('cash-advance.request.view', ['hash' => $record->hash]);
     $approveUrl = route('cash-advance.request.approve', ['hash' => $record->hash]);
     $disapproveUrl = route('cash-advance.request.disapprove', ['hash' => $record->hash]);
 
     return view('tab-isupport-service.cash-advance-request.approvalRequest', compact(
-        'record', 'approvalRequestViewUrl', 'approveUrl', 'disapproveUrl'
+        'record', 'approvalRequestViewUrl', 'approveUrl', 'disapproveUrl',  'allowedEmails'
     ));
 }
 
