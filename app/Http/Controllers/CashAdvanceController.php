@@ -263,6 +263,18 @@ public function disapprove(Request $request, $hash)
         'miscFee' => fn($query) => $query->where('hash', $hash),
     ]);
 
+     $rejectionHistory = tbl_cash_request_histories::where('proj_ref_id', $record->proj_ref_id)
+    ->where('action', 'Rejected')
+    ->latest('performed_at')
+    ->first();
+
+    $rejectionReason = null;
+
+    if ($rejectionHistory && str_contains($rejectionHistory->comments, '— Reason:')) {
+        // Extract just the reason text
+        $rejectionReason = trim(Str::after($rejectionHistory->comments, '— Reason:'));
+    }
+
     $requestUrl = [
             'approvalRequestView' => route('cash-advance.request.view', ['hash' => $record->hash]),
             'approve' => route('cash-advance.request.approve', ['hash' => $record->hash]),
