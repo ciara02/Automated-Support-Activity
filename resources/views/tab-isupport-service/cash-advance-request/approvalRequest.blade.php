@@ -2,6 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" href="{{ asset('assets/img/official-logo-cropped.png') }}" type="image/png">
     <title>Approval Request</title>
     <style>
@@ -779,7 +780,7 @@
                         Print
                     </button> 
                     @endif
-                 @if($record->status === 'For Approval')
+                 @if($record->status === 'For Approval' && in_array(Auth::user()->email, $allowedEmails))
                     <a href="#"
                     onclick="handleAction('{{ $approveUrl }}', 'Are you sure you want to approve this?', 'Approved successfully!')"
                     style="background-color: #2b6b2d; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px; text-decoration: none">
@@ -791,6 +792,13 @@
                     style="background-color: #b84d4d; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px; text-decoration: none">
                     Disapprove
                     </a>
+
+                   <a href="#"
+                    onclick="handleRejectWithComment('{{ route('cash-advance.request.reject', ['hash' => $record->hash]) }}')"
+                    style="background-color: #e67e22; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px; text-decoration: none">
+                    Reject
+                    </a>
+
                 @endif
                    
                 </div>       
@@ -800,6 +808,23 @@
                     </div>
                 </footer>         
         <center>
+    </div>
+
+    <div id="rejectModal" style="display:none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%;
+     background-color: rgba(0,0,0,0.5); align-items: center; justify-content: center;">
+        <div style="background: white; padding: 20px; border-radius: 8px; width: 400px; text-align: center; margin: auto;">
+            <h3>Reject Request</h3>
+            <p>Please enter a reason for rejection:</p>
+            <textarea id="rejectReason" rows="4" style="width: 100%; margin-bottom: 15px;"></textarea>
+            <div>
+                <button onclick="submitReject()" style="background-color: #e74c3c; color: white; padding: 8px 15px; border: none; margin-right: 10px; cursor: pointer;">
+                    Submit Rejection
+                </button>
+                <button onclick="closeRejectModal()" style="padding: 8px 15px; border: none; background-color: #ccc; cursor: pointer;">
+                    Cancel
+                </button>
+            </div>
+        </div>
     </div>
 
     <script src="{{ asset('assets/tab-isupport-service/approval-request.js') }}"></script>
@@ -821,55 +846,8 @@
             });
     });
 
-    function handleAction(url, confirmText, successMessage) {
-        Swal.fire({
-            title: 'Confirm',
-            text: confirmText,
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Yes, proceed',
-            customClass: {
-                popup: 'swal2-small-popup',
-                title: 'swal2-small-title',
-                content: 'swal2-small-content',
-                confirmButton: 'swal2-small-confirm-button',
-                cancelButton: 'swal2-small-cancel-button',
-            }
-        }).then((result) => {
-            if (result.isConfirmed) {
-                sessionStorage.setItem('successMessage', successMessage);
-                setTimeout(() => {
-                    window.location.href = url;
-                }, 100); 
-            }
-        });
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-        const message = sessionStorage.getItem('successMessage');
-        if (message) {
-            Swal.fire({
-                icon: 'success',
-                title: 'Success!',
-                text: message,
-                timer: 2000,
-                showConfirmButton: false,
-                customClass: {
-                    popup: 'swal2-small-popup',
-                    title: 'swal2-small-title',
-                    content: 'swal2-small-content',
-                }
-            });
-            sessionStorage.removeItem('successMessage');
-        }
-    });
-
 </script>
 
-    
-        
 </body>
 
 </html>
