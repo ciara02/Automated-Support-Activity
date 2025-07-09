@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Mail\CashAdvanceRequestApproved;
 use App\Mail\CashAdvanceRequestDisapproved;
 use App\Mail\CashAdvanceRequestEmail;
+use App\Mail\CashAdvanceRequestRejected;
 use App\Models\LDAPEngineer;
 use App\Models\tbl_accomodation;
 use App\Models\tbl_cash_advance_request;
@@ -226,8 +227,82 @@ public function disapprove(Request $request, $hash)
             'approvalRequestViewUrl' => $requestUrl['approvalRequestView'],
             'approveUrl' => $requestUrl['approve'],
             'disapproveUrl' => $requestUrl['disapprove'],
+            'rejectUrl' => $requestUrl['reject'],
+
         ]);
+ }
+
+ public function reject(Request $request, $hash)
+{
+    $reason = $request->input('comment');
+
+    tbl_cash_advance_request::where('hash', $hash)->update([
+        'status' => 'Rejected',
+        'approver_email' => Auth::user()->email ?? 'Unknown User',
+        'approver_name' => Auth::user()->name ?? 'Unknown User',
+    ]);
+
+    $record = tbl_cash_advance_request::with('project_code')
+        ->where('hash', $hash)
+        ->firstOrFail();
+
+    tbl_cash_request_histories::create([
+        'proj_ref_id' => $record->proj_ref_id,
+        'action' => 'Rejected',
+        'comments' => 'Cash request rejected by ' . (Auth::user()->name ?? 'Unknown User') . ($reason ? " — Reason: {$reason}" : ''),
+        'performed_by' => Auth::user()->name ?? 'Unknown User',
+        'performed_at' => now(),
+    ]);
+
+    $record->load([
+        'per_diem' => fn($query) => $query->where('hash', $hash),
+        'transportation' => fn($query) => $query->where('hash', $hash),
+        'accommodation' => fn($query) => $query->where('hash', $hash),
+        'miscFee' => fn($query) => $query->where('hash', $hash),
+    ]);
+
+    $requestUrl = [
+            'approvalRequestView' => route('cash-advance.request.view', ['hash' => $record->hash]),
+            'approve' => route('cash-advance.request.approve', ['hash' => $record->hash]),
+            'disapprove' => route('cash-advance.request.disapprove', ['hash' => $record->hash]),
+            'reject' => route('cash-advance.request.reject', ['hash' => $record->hash]),
+        ];
+
+
+     $recipients = [
+        'requester' => $record->requester_email,
+        'approver' => $record->approver_email,
+    ];
+
+     foreach ($recipients as $role => $email) {
+        if ($email) {
+            $cacheKey = "last_email_sent_{$role}_" . $record->id;
+            $lastEmailSent = Cache::get($cacheKey);
+
+            if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
+                Mail::to($email)->send(new CashAdvanceRequestRejected($record, $requestUrl, $role));
+                Cache::put($cacheKey, now(), now()->addSeconds(3));
+            } else {
+                Log::info("Email throttled — recently sent to {$role}.");
+            }
+        }
     }
+
+    if ($request->ajax()) {
+    return response()->json([
+        'status' => 'Rejected',
+        'message' => 'Cash advance request rejected successfully.',
+    ]);
+    }
+
+
+    return view('tab-isupport-service.cash-advance-request.approvalRequest', [
+        'approvalRequestViewUrl' => $requestUrl['approvalRequestView'],
+        'approveUrl' => $requestUrl['approve'],
+        'disapproveUrl' => $requestUrl['disapprove'],
+        'rejectUrl' => $requestUrl['reject'],
+    ]);
+}
 
 public function saveData(Request $request)
 {
