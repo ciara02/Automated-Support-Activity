@@ -38,70 +38,97 @@
         $statusClass = 'alert-success';
     } elseif ($record->status === 'Rejected') {
         $statusClass = 'alert-warning';
+    } elseif ($record->status === 'Cancelled') {
+        $statusClass = 'alert-danger';
     } else {
         $statusClass = 'alert-secondary';
     }
 @endphp
 <body>
-       @if($role === 'requester')
-    <p>Hi {{ $record->requested_by }},</p>
+            @if($role === 'requester')
+            <p>Hi {{ $record->requested_by }},</p>
 
-    <p>Good day!</p>
+            <p>Good day!</p>
 
-    @if($record->status === 'Approved')
-        <p>
-            We are pleased to inform you that your cash advance request for the project <b>{{ $record->proj_name }}</b> 
-            (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) has been <b>approved</b> by <b>{{ $record->approver_name }}</b>. 
-            The request has been successfully recorded in the system.
-        </p>
-    @elseif($record->status === 'Rejected')
-        <p>
-            We regret to inform you that your cash advance request for the project <b>{{ $record->proj_name }}</b> 
-            (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) has been <b>rejected</b> by <b>{{ $record->approver_name }}</b>. 
-            The request has not been recorded in the system. However, you may edit the request and resubmit it for approval.
-        </p>
-
-        @if(!empty($rejectionReason))
-        <p>
-            <strong>Reason for Rejection:</strong><br>
-            {{ $rejectionReason }}
-        </p>
-        @endif
-    @endif
-    @elseif($role === 'approver')
-        <p>Good day!</p>
-
-        @if($record->status === 'Approved')
-            <p>
-                You approved the cash advance request for the project
-                <b>{{ $record->proj_name }}</b> (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) submitted by
-                <b>{{ $record->requested_by }}</b>. The request has been successfully recorded in the system.
-            </p>
-        @elseif($record->status === 'Rejected')
-            <p>
-                You rejected the cash advance request for the project
-                <b>{{ $record->proj_name }}</b> (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) submitted by
-                <b>{{ $record->requested_by }}</b>. The request has not been recorded in the system and remains editable for resubmission.
-            </p>
-
-             @if(!empty($rejectionReason))
+            @if($record->status === 'Approved')
                 <p>
-                    <strong>Reason for Rejection:</strong><br>
-                    {{ $rejectionReason }}
+                    We are pleased to inform you that your cash advance request for the project <b>{{ $record->proj_name }}</b> 
+                    (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) has been <b>approved</b> by <b>{{ $record->approver_name }}</b>. 
+                    The request has been successfully recorded in the system.
                 </p>
+            @elseif($record->status === 'Rejected')
+                <p>
+                    We regret to inform you that your cash advance request for the project <b>{{ $record->proj_name }}</b> 
+                    (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) has been <b>rejected</b> by <b>{{ $record->approver_name }}</b>. 
+                    The request has not been recorded in the system. However, you may edit the request and resubmit it for approval.
+                </p>
+
+                @if(!empty($rejectionReason))
+                    <p>
+                        <strong>Reason for Rejection:</strong><br>
+                        {{ $rejectionReason }}
+                    </p>
+                @endif
+            @elseif($record->status === 'Cancelled')
+                <p>
+                    Please be advised that your cash advance request for the project <b>{{ $record->proj_name }}</b> 
+                    (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) has been <b>cancelled</b> by <b>{{ $record->approver_name }}</b>.
+                </p>
+
+                @if(!empty($cancelReason))
+                    <p>
+                        <strong>Reason for Cancellation:</strong><br>
+                        {{ $cancelReason }}
+                    </p>
+                @endif
+            @endif
+
+        @elseif($role === 'approver')
+            <p>Good day!</p>
+
+            @if($record->status === 'Approved')
+                <p>
+                    You approved the cash advance request for the project
+                    <b>{{ $record->proj_name }}</b> (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) submitted by
+                    <b>{{ $record->requested_by }}</b>. The request has been successfully recorded in the system.
+                </p>
+            @elseif($record->status === 'Rejected')
+                <p>
+                    You rejected the cash advance request for the project
+                    <b>{{ $record->proj_name }}</b> (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) submitted by
+                    <b>{{ $record->requested_by }}</b>. The request has not been recorded in the system and remains editable for resubmission.
+                </p>
+
+                @if(!empty($rejectionReason))
+                    <p>
+                        <strong>Reason for Rejection:</strong><br>
+                        {{ $rejectionReason }}
+                    </p>
+                @endif
+            @elseif($record->status === 'Cancelled')
+                <p>
+                    You cancelled the cash advance request for the project
+                    <b>{{ $record->proj_name }}</b> (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) submitted by
+                    <b>{{ $record->requested_by }}</b>.
+                </p>
+
+                @if(!empty($cancelReason))
+                    <p>
+                        <strong>Reason for Cancellation:</strong><br>
+                        {{ $cancelReason }}
+                    </p>
+                @endif
             @endif
         @endif
-    @endif
 
-    @if($record->status === 'Approved')
-        <p>
-            <a href="{{ $viewUrl }}" class="button">Click here to view and print the approved request.</a>
-        </p>
-    @elseif($record->status === 'Rejected')
-    <p>
-        <a href="{{ $viewUrl }}" class="button">Click here to view and edit the rejected request.</a>
-    </p>
-    @endif
+        {{-- Action Button --}}
+        @if($record->status === 'Approved')
+            <p><a href="{{ $viewUrl }}" class="button">Click here to view and print the approved request.</a></p>
+        @elseif($record->status === 'Rejected')
+            <p><a href="{{ $viewUrl }}" class="button">Click here to view and edit the rejected request.</a></p>
+        @elseif($record->status === 'Cancelled')
+            <p><a href="{{ $viewUrl }}" class="button">Click here to view and edit the cancelled request.</a></p>
+        @endif
 
     <p>Thank you.</p>
     <div class="row">
