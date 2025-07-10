@@ -161,6 +161,7 @@ Route::get('/cash-advance/approvalRequest/{hash}', [CashAdvanceController::class
 Route::get('/cash-advance/approve/{hash}', [CashAdvanceController::class, 'approve'])->name('cash-advance.request.approve');
 Route::get('/cash-advance/disapprove/{hash}', [CashAdvanceController::class, 'disapprove'])->name('cash-advance.request.disapprove');
 Route::post('/cash-advance/request/reject/{hash}', [CashAdvanceController::class, 'reject'])->name('cash-advance.request.reject');
+Route::post('/cash-advance/request/cancel/{hash}', [CashAdvanceController::class, 'cancel'])->name('cash-advance.request.cancel');
 Route::post('/save-cash-advance', [CashAdvanceController::class, 'saveData'])->name('save.data');
 Route::get('/get-cash-advance-request/{projectId}', [CashAdvanceController::class, 'getApprovedCashReq'])->name('get-cash-advance.request');
 Route::post('/cash-advance/getCashRefNo', [CashAdvanceController::class, 'getCashRefNo'])->name('getCashRefNo.get');
