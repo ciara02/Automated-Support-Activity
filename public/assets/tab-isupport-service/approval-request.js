@@ -14,6 +14,8 @@ document.addEventListener('DOMContentLoaded', function () {
         statusEl.classList.add('alert-success');
     }  else if (status === 'Rejected') {
         statusEl.classList.add('alert-danger');
+    } else if (status === 'Cancelled') {
+        statusEl.classList.add('alert-danger');
     } else {
         statusEl.classList.add('alert-secondary');
     }
@@ -58,7 +60,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     Swal.fire({
         title: 'Reject Request',
-        text: 'Please provide a reason for rejection:',
         input: 'textarea',
         inputAttributes: {
             'aria-label': 'Type your reason here',
@@ -124,3 +125,53 @@ document.addEventListener('DOMContentLoaded', function () {
             sessionStorage.removeItem('successMessage');
         }
 });
+
+function handleCancelWithComment(url) {
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+    Swal.fire({
+        title: 'Cancel Request',
+        input: 'textarea',
+        inputAttributes: {
+            'aria-label': 'Type your reason here',
+            'style': 'height: 150px;',
+        },
+        inputPlaceholder: 'Enter your reason...',
+        showCancelButton: true,
+        confirmButtonText: 'Submit Cancellation',
+        cancelButtonText: 'Cancel',
+        icon: 'warning',
+        customClass: {
+            popup: 'swal2-small-popup',
+            title: 'swal2-small-title',
+            content: 'swal2-small-content',
+            confirmButton: 'swal2-small-confirm-button',
+            cancelButton: 'swal2-small-cancel-button',
+        },
+        preConfirm: (comment) => {
+            if (!comment.trim()) {
+                Swal.showValidationMessage('Cancellation reason is required.');
+                return false;
+            }
+
+            return fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                },
+                body: JSON.stringify({ comment })
+            })
+            .then(response => response.json())
+            .catch(error => {
+                Swal.showValidationMessage('Failed to cancel: ' + error.message);
+                return false;
+            });
+        }
+    }).then((result) => {
+        if (result.isConfirmed && result.value?.status === 'success') {
+            sessionStorage.setItem('successMessage', result.value.message);
+            location.reload();
+        }
+    });
+}

@@ -773,29 +773,35 @@
                         style="background-color: #0056b3; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px;">
                         Print
                     </button>  
+                     <a href="#"
+                        onclick="handleCancelWithComment('{{ route('cash-advance.request.cancel', ['hash' => $record->hash]) }}')"
+                        style="background-color: #c0392b; color: white; padding: 12px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px; text-decoration: none">
+                        Cancel
+                    </a>
                     @else     
                     <button id="printButton"
                         class="{{ $record->status !== 'Approved' ? 'd-none' : '' }}"
                         style="background-color: #0056b3; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px;">
                         Print
                     </button> 
+                   
                     @endif
                  @if($record->status === 'For Approval' && in_array(Auth::user()->email, $allowedEmails))
                     <a href="#"
                     onclick="handleAction('{{ $approveUrl }}', 'Are you sure you want to approve this?', 'Approved successfully!')"
-                    style="background-color: #2b6b2d; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px; text-decoration: none">
+                    style="background-color: #2b6b2d; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px; text-decoration: none">
                     Approve
                     </a>
 
                     <a href="#"
                     onclick="handleAction('{{ $disapproveUrl }}', 'Are you sure you want to disapprove this?', 'Disapproved successfully!')"
-                    style="background-color: #b84d4d; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px; text-decoration: none">
+                    style="background-color: #b84d4d; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px; text-decoration: none">
                     Disapprove
                     </a>
 
                    <a href="#"
                     onclick="handleRejectWithComment('{{ route('cash-advance.request.reject', ['hash' => $record->hash]) }}')"
-                    style="background-color: #e67e22; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px; text-decoration: none">
+                    style="background-color: #e67e22; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px; text-decoration: none">
                     Reject
                     </a>
 
@@ -810,22 +816,6 @@
         <center>
     </div>
 
-    <div id="rejectModal" style="display:none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%;
-     background-color: rgba(0,0,0,0.5); align-items: center; justify-content: center;">
-        <div style="background: white; padding: 20px; border-radius: 8px; width: 400px; text-align: center; margin: auto;">
-            <h3>Reject Request</h3>
-            <p>Please enter a reason for rejection:</p>
-            <textarea id="rejectReason" rows="4" style="width: 100%; margin-bottom: 15px;"></textarea>
-            <div>
-                <button onclick="submitReject()" style="background-color: #e74c3c; color: white; padding: 8px 15px; border: none; margin-right: 10px; cursor: pointer;">
-                    Submit Rejection
-                </button>
-                <button onclick="closeRejectModal()" style="padding: 8px 15px; border: none; background-color: #ccc; cursor: pointer;">
-                    Cancel
-                </button>
-            </div>
-        </div>
-    </div>
 
     <script src="{{ asset('assets/tab-isupport-service/approval-request.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
