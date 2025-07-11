@@ -37,7 +37,7 @@ class CashAdvanceRequestRejected extends Mailable
     public function build()
     {
          return $this->subject('Cash Advance Request Rejected - ' . $this->record->proj_ref_id)
-        ->view('EmailTemplate.Cash-Approval-Request-Email-Approved')
+        ->view('EmailTemplate.Cash-Approval-Request-Email-Rejected')
         ->with([
             'record' => $this->record,
             'approveUrl' => $this->requestUrl['approve'],
