@@ -773,11 +773,6 @@
                         style="background-color: #0056b3; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px;">
                         Print
                     </button>  
-                     <a href="#"
-                        onclick="handleCancelWithComment('{{ route('cash-advance.request.cancel', ['hash' => $record->hash]) }}')"
-                        style="background-color: #c0392b; color: white; padding: 12px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px; text-decoration: none">
-                        Cancel
-                    </a>
                     @else     
                     <button id="printButton"
                         class="{{ $record->status !== 'Approved' ? 'd-none' : '' }}"
@@ -788,13 +783,13 @@
                     @endif
                  @if($record->status === 'For Approval' && in_array(Auth::user()->email, $allowedEmails))
                     <a href="#"
-                    onclick="handleAction('{{ $approveUrl }}', 'Are you sure you want to approve this?', 'Approved successfully!')"
+                    onclick="handleApprove('{{ route('cash-advance.request.approve', ['hash' => $record->hash]) }}')"
                     style="background-color: #2b6b2d; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px; text-decoration: none">
                     Approve
                     </a>
 
                     <a href="#"
-                    onclick="handleAction('{{ $disapproveUrl }}', 'Are you sure you want to disapprove this?', 'Disapproved successfully!')"
+                     onclick="handleDisapprove('{{ route('cash-advance.request.disapprove', ['hash' => $record->hash]) }}')"
                     style="background-color: #b84d4d; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px; text-decoration: none">
                     Disapprove
                     </a>
@@ -806,7 +801,15 @@
                     </a>
 
                 @endif
-                   
+                @if (in_array(Auth::user()->email, $allowedEmails))
+                    <a href="#"
+                    id="cancelBtn"
+                    data-hash="{{ $record->hash }}"
+                    onclick="handleCancelWithComment('{{ route('cash-advance.request.cancel', ['hash' => $record->hash]) }}')"
+                    style="background-color: #c0392b; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px; text-decoration: none; display: none;">
+                    Cancel
+                    </a>
+                @endif           
                 </div>       
                 <footer>
                     <div style="margin-top: 20px; text-align: center;">

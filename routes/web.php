@@ -171,6 +171,8 @@ Route::get('/cash-advance-request/print/{hash}', [CashAdvanceController::class, 
 Route::get('/tab-isupport-service/cashRequestLogs', [CashAdvanceController::class, 'cashRequestLogsIndex'])->name('tab-isupport-service.cashRequest.index');
 Route::get('/cash-requests/{projRefId}/histories', [CashAdvanceController::class, 'cashRequestLogsData'])->name('cash-requests.histories');
 
+Route::get('/cash-advance/request/status/{hash}', [CashAdvanceController::class, 'getStatus'])->name('cash-advance.request.status');
+
 
 // Implementation menu
 Route::get('/tab-isupport-service/implementation', [ISupportController::class, 'implementationIndex'])->name('tab-isupport-service.implementation.index');

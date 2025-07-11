@@ -1,59 +1,126 @@
  const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
 document.addEventListener('DOMContentLoaded', function () {
+    // 1. Status color logic
     const statusEl = document.getElementById('statusText');
-    const status = statusEl.textContent.trim();
+    const status = statusEl?.textContent.trim();
+    if (statusEl) {
+        console.log("Status Text:", status);
+        if (status === 'For Approval') statusEl.classList.add('alert-warning');
+        else if (['Disapproved', 'Rejected', 'Cancelled'].includes(status)) statusEl.classList.add('alert-danger');
+        else if (status === 'Approved') statusEl.classList.add('alert-success');
+        else statusEl.classList.add('alert-secondary');
+    }
 
-    console.log("Status Text:", status);
+    // 2. Cancel button visibility
+    const cancelBtn = document.getElementById('cancelBtn');
+    const hash = cancelBtn?.dataset.hash;
+    if (cancelBtn && hash) {
+        fetch(`/cash-advance/request/status/${hash}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'Approved') {
+                    cancelBtn.style.display = 'inline-block';
+                } else {
+                    cancelBtn.style.display = 'none';
+                }
+            })
+            .catch(error => console.error('Failed to fetch status:', error));
+    }
 
-    if (status === 'For Approval') {
-        statusEl.classList.add('alert-warning');
-    } else if (status === 'Disapproved') {
-        statusEl.classList.add('alert-danger');
-    } else if (status === 'Approved') {
-        statusEl.classList.add('alert-success');
-    }  else if (status === 'Rejected') {
-        statusEl.classList.add('alert-danger');
-    } else if (status === 'Cancelled') {
-        statusEl.classList.add('alert-danger');
-    } else {
-        statusEl.classList.add('alert-secondary');
+    // 3. Show success message
+    const message = sessionStorage.getItem('successMessage');
+    if (message) {
+        Swal.fire({
+            icon: 'success',
+            title: 'Success!',
+            text: message,
+            timer: 2000,
+            showConfirmButton: false
+        });
+        sessionStorage.removeItem('successMessage');
     }
 });
 
-  function handleAction(url, confirmText, successMessage) {
-        Swal.fire({
-            title: 'Confirm',
-            text: confirmText,
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Yes, proceed',
-            customClass: {
-                popup: 'swal2-small-popup',
-                title: 'swal2-small-title',
-                content: 'swal2-small-content',
-                confirmButton: 'swal2-small-confirm-button',
-                cancelButton: 'swal2-small-cancel-button',
-            }
-        }).then((result) => {
-            if (result.isConfirmed) {
-                sessionStorage.setItem('successMessage', successMessage);
-                setTimeout(() => {
-                    window.location.href = url;
-                }, 100); 
-            }
-        });
-    }
 
-     function openRejectModal() {
-        document.getElementById('rejectModal').style.display = 'flex';
-    }
+function handleApprove(url) {
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
-    function closeRejectModal() {
-        document.getElementById('rejectModal').style.display = 'none';
-    }
+    Swal.fire({
+        title: 'Approve Request',
+        text: 'Are you sure you want to approve this?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, approve',
+        cancelButtonText: 'Cancel',
+        customClass: {
+            popup: 'swal2-small-popup',
+            title: 'swal2-small-title',
+            content: 'swal2-small-content',
+            confirmButton: 'swal2-small-confirm-button',
+            cancelButton: 'swal2-small-cancel-button',
+        },
+        preConfirm: () => {
+            return fetch(url, {
+                method: 'GET',
+                headers: {
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                }
+            })
+            .then(res => res.json())
+            .catch(error => {
+                Swal.showValidationMessage('Failed to approve: ' + error.message);
+                return false;
+            });
+        }
+    }).then(result => {
+        if (result.isConfirmed && result.value?.status === 'Approved') {
+            sessionStorage.setItem('successMessage', result.value.message);
+            location.reload(); // or update DOM directly if you prefer
+        }
+    });
+}
+function handleDisapprove(url) {
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+    Swal.fire({
+        title: 'Disapprove Request',
+        text: 'Are you sure you want to disapprove this?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, disapprove',
+        cancelButtonText: 'Cancel',
+        customClass: {
+            popup: 'swal2-small-popup',
+            title: 'swal2-small-title',
+            content: 'swal2-small-content',
+            confirmButton: 'swal2-small-confirm-button',
+            cancelButton: 'swal2-small-cancel-button',
+        },
+        preConfirm: () => {
+            return fetch(url, {
+                method: 'GET',
+                headers: {
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                }
+            })
+            .then(res => res.json())
+            .catch(error => {
+                Swal.showValidationMessage('Failed to approve: ' + error.message);
+                return false;
+            });
+        }
+    }).then(result => {
+        if (result.isConfirmed && result.value?.status === 'Approved') {
+            sessionStorage.setItem('successMessage', result.value.message);
+            location.reload(); 
+        }
+    });
+}
 
    function handleRejectWithComment(url) {
     const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
