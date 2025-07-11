@@ -115,6 +115,8 @@ public function approve(Request $request, $hash)
         'approver_email' => Auth::user()->email ?? 'Unknown User',
         'approver_name' => Auth::user()->name ?? 'Unknown User',
     ]);
+// Load the record again to ensure we have the latest data  //DONT CHANGE OR REMOVE THIS IN ALL APPROVE, DISAPPROVE, REJECT, CANCEL METHODS
+    $record = tbl_cash_advance_request::with('project_code')->where('hash', $hash)->firstOrFail();
 
     tbl_cash_request_histories::create([
         'proj_ref_id' => $record->proj_ref_id, 
@@ -150,12 +152,20 @@ public function approve(Request $request, $hash)
             $lastEmailSent = Cache::get($cacheKey);
 
             if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
+                Log::info("Sending email to {$role} ({$email}) with status: " . $record->status);
                 Mail::to($email)->send(new CashAdvanceRequestApproved($record, $requestUrl, $role));
                 Cache::put($cacheKey, now(), now()->addSeconds(3));
             } else {
                 Log::info("Email throttled — recently sent to {$role}.");
             }
         }
+    }
+
+    if ($request->ajax()) {
+        return response()->json([
+            'status' => 'Approved',
+            'message' => 'Cash advance request approved successfully.',
+        ]);
     }
 
     return view('tab-isupport-service.cash-advance-request.approvalRequest', [
@@ -183,6 +193,9 @@ public function disapprove(Request $request, $hash)
         'approver_email' => Auth::user()->email ?? 'Unknown User',
         'approver_name' => Auth::user()->name ?? 'Unknown User',
     ]);
+
+    $record = tbl_cash_advance_request::with('project_code')->where('hash', $hash)->firstOrFail();
+
 
     tbl_cash_request_histories::create([
         'proj_ref_id' => $record->proj_ref_id,
@@ -255,6 +268,9 @@ public function reject(Request $request, $hash)
         'approver_email' => Auth::user()->email ?? 'Unknown User',
         'approver_name' => Auth::user()->name ?? 'Unknown User',
     ]);
+
+    $record = tbl_cash_advance_request::with('project_code')->where('hash', $hash)->firstOrFail();
+
 
     tbl_cash_request_histories::create([
         'proj_ref_id' => $record->proj_ref_id,
@@ -343,6 +359,9 @@ public function cancel(Request $request, $hash)
         'approver_email' => Auth::user()->email ?? 'Unknown User',
         'approver_name' => Auth::user()->name ?? 'Unknown User',
     ]);
+
+    $record = tbl_cash_advance_request::with('project_code')->where('hash', $hash)->firstOrFail();
+
 
     tbl_cash_request_histories::create([
         'proj_ref_id' => $record->proj_ref_id,
@@ -813,6 +832,15 @@ public function saveData(Request $request)
             Log::info("Histories fetched:", $cashRequests->toArray());
 
             return response()->json($cashRequests);
+        }
+
+                public function getStatus($hash)
+        {
+            $record = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
+
+            return response()->json([
+                'status' => $record->status,
+            ]);
         }
 
 }
