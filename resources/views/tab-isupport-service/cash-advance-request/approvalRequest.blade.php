@@ -809,7 +809,13 @@
                     style="background-color: #c0392b; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px; text-decoration: none; display: none;">
                     Cancel
                     </a>
-                @endif           
+                    <a href="#"
+                    id="editBtn"
+                    data-hash="{{ $record->hash }}"
+                    onclick="handleEdit('{{ route('cash-advance.request.edit', ['hash' => $record->hash]) }}')" 
+                    style="background-color: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px; text-decoration: none; display: none;">
+                    Edit
+                    </a>
                 </div>       
                 <footer>
                     <div style="margin-top: 20px; text-align: center;">

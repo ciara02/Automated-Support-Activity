@@ -27,6 +27,22 @@ document.addEventListener('DOMContentLoaded', function () {
             })
             .catch(error => console.error('Failed to fetch status:', error));
     }
+     const editBtn = document.getElementById('editBtn');
+    const editHash = editBtn?.dataset.hash;
+
+    if (editBtn && editHash) {
+        fetch(`/cash-advance/request/status/${editHash}`)
+            .then(response => response.json())
+            .then(data => {
+                // Show edit only if status is Rejected or Cancelled
+                if (data.status === 'Rejected' || data.status === 'Cancelled') {
+                    editBtn.style.display = 'inline-block';
+                } else {
+                    editBtn.style.display = 'none';
+                }
+            })
+            .catch(error => console.error('Failed to fetch status:', error));
+    }
 
     // 3. Show success message
     const message = sessionStorage.getItem('successMessage');
