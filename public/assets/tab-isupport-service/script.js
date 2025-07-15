@@ -1230,12 +1230,16 @@ $(document).ready(function () {
 
     var table = $('#implementation-datatable').DataTable();
     var selectedData = null;
+    var projectListId = null;
+    var proj_completed = null;
 
     // Store the data when a row is clicked
      $('#implementation-datatable tbody').on('click', 'tr', function () {
         selectedData = table.row(this).data();
         projectListId = $(this).find('.proj_id').text().trim();
+        proj_completed = $(this).find('.status').text().trim();
         $('#projectsignoff_id').val(projectListId);
+        console.log("✅ Clicked Proj Status:", proj_completed);
     });
 
     $("#UploadFileIsupport").off("click").on("click", function () {
@@ -1416,7 +1420,7 @@ $(document).ready(function () {
         }
     });
       
-    $("#uploadSignOffDocButton").off("click").on("click", function () {
+    $("#uploadSignOffDocButton").off("click").on("click", function () {        
         var fileInput = $('#signoffFile')[0].files;
         var project_id = $('#projectsignoff_id').val();
     
