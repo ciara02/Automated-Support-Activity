@@ -442,18 +442,30 @@ $(document).ready(function () {
 $("#implementAttachment").empty();
 
 var attachmentImplement = $(this).data('attachments');
-var attachmentArray = attachmentImplement
-    .split(',')
+
+if (typeof attachmentImplement === 'string') {
+    attachmentImplement = attachmentImplement.split(',');
+}
+
+var attachmentArray = (attachmentImplement || [])
     .map(function (item) {
-        return item.trim(); // Remove any leading or trailing whitespace from each item
+        return item.trim(); // Remove leading/trailing whitespace
     })
     .filter(function (item) {
         return item !== ''; // Exclude empty strings
     });
 
+
 // Create a container div for all attachments
 var attachmentsWrapper = $('<div class="attachments-wrapper"></div>');
-attachmentsWrapper.css({ display: 'flex' }); // Display all attachments in a single row
+    attachmentsWrapper.css({
+        display: 'flex',
+        flexDirection: 'row',    
+        gap: '10px',             
+        overflowX: 'auto',       
+        paddingBottom: '10px',   
+        width: '100%'            
+    }); 
 
 // Iterate over each attachment in the array
 attachmentArray.forEach(function (attachment) {
@@ -465,6 +477,8 @@ attachmentArray.forEach(function (attachment) {
     var imagePaths = {
         'pdf': '/assets/img/pdf.png',
         'png': '/assets/img/png.png',
+        'pptx': '/assets/img/ppt.png',
+        'ppt': '/assets/img/ppt.png',
         'jpg': '/assets/img/jpg.png',
         'jpeg': '/assets/img/jpeg.png',
         'xlsx': '/assets/img/excel.png',
@@ -609,7 +623,14 @@ var attachmentSignoffArray = attachmentSignOff .split(',')
 
 // Create a container div for all attachments
 var attachmentsSignOffWrapper = $('<div class="attachments-wrapper"></div>');
-attachmentsSignOffWrapper.css({ display: 'flex' }); // Display all attachments in a single row
+attachmentsSignOffWrapper.css({ 
+        display: 'flex',
+        flexDirection: 'row',    
+        gap: '10px',             
+        overflowX: 'auto',       
+        paddingBottom: '10px',   
+        width: '100%'            
+}); // Display all attachments in a single row
 
 // Iterate over each attachment in the array
 attachmentSignoffArray.forEach(function (signoffattachment) {
@@ -621,6 +642,8 @@ attachmentSignoffArray.forEach(function (signoffattachment) {
     var imagePaths = {
         'pdf': '/assets/img/pdf.png',
         'png': '/assets/img/png.png',
+         'pptx': '/assets/img/ppt.png',
+        'ppt': '/assets/img/ppt.png',
         'jpg': '/assets/img/jpg.png',
         'jpeg': '/assets/img/jpeg.png',
         'xlsx': '/assets/img/excel.png',
@@ -720,7 +743,14 @@ var cashAdvanceattachmentArray = attachmentCashAdvance
 
 // Create a container div for all attachments
 var cashAdvanceattachmentsWrapper = $('<div class="attachments-wrapper"></div>');
-cashAdvanceattachmentsWrapper.css({ display: 'flex' }); // Display all attachments in a single row
+cashAdvanceattachmentsWrapper.css({  
+        display: 'flex',
+        flexDirection: 'row',    
+        gap: '10px',             
+        overflowX: 'auto',       
+        paddingBottom: '10px',   
+        width: '100%'             
+    }); // Display all attachments in a single row
 
 // Iterate over each attachment in the array
 cashAdvanceattachmentArray.forEach(function (attachment) {
@@ -732,6 +762,8 @@ cashAdvanceattachmentArray.forEach(function (attachment) {
     var imagePaths = {
         'pdf': '/assets/img/pdf.png',
         'png': '/assets/img/png.png',
+        'pptx': '/assets/img/ppt.png',
+        'ppt': '/assets/img/ppt.png',
         'jpg': '/assets/img/jpg.png',
         'jpeg': '/assets/img/jpeg.png',
         'xlsx': '/assets/img/excel.png',
@@ -2213,38 +2245,35 @@ $(document).ready(function () {
     var table = $('#implementation-datatable').DataTable();
     var selectedData = null;
 
+    var currentCreatedDate = '';
+    var project = '', reseller = '', endUser = '', projectListId = '';
+
     // Store the data when a row is clicked
     $('#implementation-datatable tbody').on('click', 'tr', function () {
         selectedData = table.row(this).data();
+
         if (selectedData) {
-            var created_date = selectedData[3];
-            $('#created_date').val(created_date);
-            console.log('DAte for edit', created_date)
+            currentCreatedDate = $(this).find('.created_date').text().trim();
+            project = $(this).find('.proj_name').text().trim();
+            reseller = $(this).find('.reseller').text().trim();
+            endUser = $(this).find('.end_user').text().trim();
+            projectListId = $(this).find('.proj_id').text().trim();
+
+            $('#created_date').val(currentCreatedDate);
+            console.log('Date for edit:', currentCreatedDate);
         }
     });
 
     // Show the modal and populate the fields when the button is clicked
     $('#create_button').on('click', function () {
         if (selectedData) {
-            // Assuming data[1] is Project, data[16] is Reseller, and data[17] is End User
-            var project = selectedData[2];
-            var created_date = selectedData[3];
-            var reseller = selectedData[17];
-            var endUser = selectedData[18];
-            var projectListId = selectedData[25];
-
-            // Set the values to the input fields
             $('#completion_proj').val(project);
             $('#completion_reseller').val(reseller);
             $('#completion_enduser').val(endUser);
 
             $('#Projectlist_id').val(projectListId);
-            $('#CreatedDate').val(created_date);
+            $('#CreatedDate').val(currentCreatedDate);
 
-            // Display the project list id in the console
-            // console.log('Project List ID:', projectListId);
-
-            // Show the modal
             $('#signoffForm').modal('show');
         } else {
             Swal.fire('Table error!', 'Please select a row from the table first.', 'warning');
@@ -2844,37 +2873,35 @@ $(document).ready(function () {
 
     var table = $('#implementation-datatable').DataTable();
     var selectedData = null;
+    var projectListId = null; // Make this accessible in both functions
 
     // Store the data when a row is clicked
     $('#implementation-datatable tbody').on('click', 'tr', function () {
         selectedData = table.row(this).data();
-
+        projectListId = $(this).find('.proj_id').text().trim();
     });
 
     $("#proj_signOffBtn").off("click").on("click", function () {
 
-        if (selectedData) {
-            var projectListId = selectedData[25];
+        if (selectedData && projectListId) {
 
             $('#projectsignoff_id').val(projectListId);
 
             var projectId = $('#projectsignoff_id').val();
             console.log('Project Id: ' + projectId);
 
-            // Define the URL you want to redirect to
             var routeUrl = '/EmailTemplate/Act-Report-Email-Forward/ProjectSign-Off-View';
-
-            // Construct the URL with query parameter
-            var redirectUrl = routeUrl + '?Projectlist_id=' + projectId;
+            var redirectUrl = routeUrl + '?Projectlist_id=' + encodeURIComponent(projectId);
 
             // Open the URL in a new tab
             window.open(redirectUrl, '_blank');
 
         } else {
-            Swal.fire({ text: "Please select a row from the table first", icon: "warning"});
+            Swal.fire({
+                text: "Please select a row from the table first",
+                icon: "warning"
+            });
         }
-
-
 
     });
 });
