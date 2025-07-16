@@ -258,3 +258,20 @@ function handleCancelWithComment(url) {
         }
     });
 }
+
+  function handleEdit(url) {
+        Swal.fire({
+            title: 'Edit Request?',
+            text: "Are you sure you want to edit this request?",
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#aaa',
+            confirmButtonText: 'Yes, edit it',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = url;
+            }
+        });
+    }
