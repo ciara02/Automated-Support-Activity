@@ -68,7 +68,9 @@
                 <!-- Row 2: Person(s) Implementing -->
                 <tr>
                     <td style="padding: 8px; border: 1px solid #000; background-color: #f8f8f8;"><strong>Person(s) Implementing</strong></td>
-                    <td colspan="3" style="padding: 8px; border: 1px solid #000;">{{ $record->person_implementing }}</td>
+                    <td style="padding: 8px; border: 1px solid #000; width: 37%">{{ $record->person_implementing }}</td>
+                    <td style="padding: 8px; border: 1px solid #000; background-color: #f8f8f8;"><strong>Project Code</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000; width: 40%;">{{ $record->project_code->proj_code ?? 'N/A' }}</td>
                 </tr>
 
                 <!-- Row 3: Project Details Header -->

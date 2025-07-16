@@ -79,4 +79,8 @@ class tbl_cash_advance_request extends Model
     {
         return $this->hasMany(tbl_misc_fee::class, 'misc_id', 'proj_id');
     }
+    public function project_code()
+    {
+        return $this->belongsTo(tbl_project_list::class, 'proj_id', 'id');
+    }
 }
