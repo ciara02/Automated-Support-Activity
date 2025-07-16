@@ -25,7 +25,7 @@
 <body>
     <p>Hi MSI TPS Heads,</p>
     <p>Good day!</p>
-    <p>This is to inform you that a cash advance request under <b>{{ $record->proj_name }}</b>  has been created by <b>{{ $record->requested_by }}</b> and is now pending your approval. With project id of {{ $record->proj_id }}.
+    <p>This is to inform you that a cash advance request for <b>{{ $record->proj_name }}</b> has been created by <b>{{ $record->requested_by }}</b> and is now pending your approval. The project reference number is <b>{{ $record->proj_ref_id }}</b>.
     <p>Kindly review and validate the details before proceeding with the approval.</p>
     <p><a href="{{ $viewUrl }}" class="button">Click here to open the request.</a></p>  
     <br>
@@ -48,7 +48,9 @@
                 <!-- Row 2: Person(s) Implementing -->
                 <tr>
                     <td style="padding: 8px; border: 1px solid #000; background-color: #f8f8f8;"><strong>Person(s) Implementing</strong></td>
-                    <td colspan="3" style="padding: 8px; border: 1px solid #000;">{{ $record->person_implementing }}</td>
+                    <td style="padding: 8px; border: 1px solid #000; width: 37%">{{ $record->person_implementing }}</td>
+                    <td style="padding: 8px; border: 1px solid #000; background-color: #f8f8f8;"><strong>Project Code</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000; width: 40%;">{{ $record->project_code->proj_code ?? 'N/A' }}</td>
                 </tr>
 
                 <!-- Row 3: Project Details Header -->
