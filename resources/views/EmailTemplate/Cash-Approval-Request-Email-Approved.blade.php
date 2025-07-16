@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Approval Request</title>
+    <title>Approved Request</title>
     <style>
         .title {
             margin-top: 2rem;
@@ -30,16 +30,16 @@
         <p>Good day!</p>
 
         <p>
-            We are pleased to inform you that your cash advance request for the project
-            <b>{{ $record->proj_name }}</b> has been <b>approved</b> by
-            <b>{{ $record->approver_name }}</b>. The request has been successfully recorded in the system.
+            We are pleased to inform you that your cash advance request for the project <b>{{ $record->proj_name }}</b> 
+            (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) has been <b>approved</b> by <b>{{ $record->approver_name }}</b>. 
+            The request has been successfully recorded in the system.
         </p>
         @elseif($role === 'approver')
             <p>Good day!</p>
 
             <p>
                 You approved the cash advance request for the project
-                <b>{{ $record->proj_name }}</b> submitted by
+                <b>{{ $record->proj_name }}</b> (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) submitted by
                 <b>{{ $record->requested_by }}</b>. The request has been successfully recorded in the system.
             </p>
         @endif

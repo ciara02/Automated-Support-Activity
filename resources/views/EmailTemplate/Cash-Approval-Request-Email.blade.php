@@ -25,7 +25,7 @@
 <body>
     <p>Hi MSI TPS Heads,</p>
     <p>Good day!</p>
-    <p>This is to inform you that a cash advance request under <b>{{ $record->proj_name }}</b>  has been created by <b>{{ $record->requested_by }}</b> and is now pending your approval. With project id of {{ $record->proj_id }}.
+    <p>This is to inform you that a cash advance request for <b>{{ $record->proj_name }}</b> has been created by <b>{{ $record->requested_by }}</b> and is now pending your approval. The project reference number is <b>{{ $record->proj_ref_id }}</b>.
     <p>Kindly review and validate the details before proceeding with the approval.</p>
     <p><a href="{{ $viewUrl }}" class="button">Click here to open the request.</a></p>  
     <br>

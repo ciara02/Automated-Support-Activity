@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Approval Request</title>
+    <title>Disapproved Request</title>
     <style>
         .title {
             margin-top: 2rem;
@@ -29,14 +29,15 @@
         <p>Good day!</p>
 
         <p>
-            We regret to inform you that your cash advance request for the project <b>{{ $record->proj_name }}</b>
-            has been <b>disapproved</b> by <b>{{ $record->approver_name }}</b>. As a result, the request was not recorded in the system.
+        We regret to inform you that your cash advance request for the project 
+        <b>{{ $record->proj_name }}</b> (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) 
+        has been <b>disapproved</b> by <b>{{ $record->approver_name }}</b>. As a result, the request was not recorded in the system.
         </p>
     @elseif($role === 'approver')
         <p>Good day!</p>
 
         <p>
-            You disapproved the cash advance request for the project <b>{{ $record->proj_name }}</b> submitted by
+            You disapproved the cash advance request for the project <b>{{ $record->proj_name }}</b> (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) submitted by
             <b>{{ $record->requested_by }}</b>. As a result, the request was not recorded in the system.
         </p>
     @endif
