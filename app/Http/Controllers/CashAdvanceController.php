@@ -843,5 +843,40 @@ public function saveData(Request $request)
             ]);
         }
 
+        public function edit(string $hash)
+        {
+            $projectInfo = tbl_cash_advance_request::with([
+                'per_diem', 'transportation', 'accommodation', 'miscFee'
+            ])->where('hash', $hash)->firstOrFail();
+
+            if (in_array($projectInfo->status, ['Approved', 'Disapproved'])) {
+                return redirect()->back()->with('error', 'Cannot edit approved or disapproved request.');
+            }
+
+            return view('tab-isupport-service.cash-advance-request.editRequest', compact('projectInfo'));
+        }
+
+                public function getCashAdvanceData($hash)
+        {
+            
+            $record = tbl_cash_advance_request::with([
+                'filtered_per_diem',
+                'filtered_transportation',
+                'filtered_accommodation',
+                'filtered_misc_fee'
+            ])->where('hash', $hash)->first();
+
+            if (!$record) {
+                return response()->json(['message' => 'Record not found'], 404);
+            }
+            Log::info('Loaded perdiem rows:', [$record->per_diem]);
+            return response()->json([
+                'projectInfo'     => $record,
+                'perdiem'         => $record->filtered_per_diem ?? [],
+                'transportation'  => $record->filtered_transportation ?? [],
+                'accommodation'   => $record->filtered_accommodation ?? [],
+                'miscFee'         => $record->filtered_misc_fee ?? [],
+            ]);
+        }
 }
 
