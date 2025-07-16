@@ -162,9 +162,14 @@ Route::get('/cash-advance/approve/{hash}', [CashAdvanceController::class, 'appro
 Route::get('/cash-advance/disapprove/{hash}', [CashAdvanceController::class, 'disapprove'])->name('cash-advance.request.disapprove');
 Route::post('/save-cash-advance', [CashAdvanceController::class, 'saveData'])->name('save.data');
 Route::get('/get-cash-advance-request/{projectId}', [CashAdvanceController::class, 'getApprovedCashReq'])->name('get-cash-advance.request');
+Route::post('/cash-advance/getCashRefNo', [CashAdvanceController::class, 'getCashRefNo'])->name('getCashRefNo.get');
 
 //Print Download Cash Advance Request
 Route::get('/cash-advance-request/print/{hash}', [CashAdvanceController::class, 'print'])->name('cash-advance.request.print');   
+Route::get('/tab-isupport-service/cashRequestLogs', [CashAdvanceController::class, 'cashRequestLogsIndex'])->name('tab-isupport-service.cashRequest.index');
+Route::get('/cash-requests/{projRefId}/histories', [CashAdvanceController::class, 'cashRequestLogsData'])->name('cash-requests.histories');
+
+
 // Implementation menu
 Route::get('/tab-isupport-service/implementation', [ISupportController::class, 'implementationIndex'])->name('tab-isupport-service.implementation.index');
 Route::get('/tab-isupport-service/implementation/create', [ISupportController::class, 'implementationCreate'])->name('tab-isupport-service.implementation.create');

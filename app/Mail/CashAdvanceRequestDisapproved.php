@@ -34,7 +34,7 @@ class CashAdvanceRequestDisapproved extends Mailable
      */
    public function build()
     {
-        return $this->subject('Cash Advance Request Disapproved')
+        return $this->subject('Cash Advance Request Disapproved - ' . $this->record->proj_ref_id)
             ->view('EmailTemplate.Cash-Approval-Request-Email-Disapproved')
             ->with([
                 'record' => $this->record,

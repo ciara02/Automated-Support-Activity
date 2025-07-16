@@ -207,16 +207,24 @@
                             <div id="mandayrefCard">
                                 <div class="row"
                                     style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc; text-align: center;">
-                                    <div class="col-md-4 align-items-center gap-2">
+                                    <div class="col-md-2 align-items-center gap-2">
+                                        <label for="CashReqContainer" class="form-label">Cash Request/s Ref:</label>
+                                        <div id="CashReqContainer" class="row"></div>
+                                    </div>
+                                    <div class="d-flex justify-content-center align-items-stretch" style="width: 1px; padding: 0;">
+                                        <div style="border-left: 1px solid #ccc; height: 100%;"></div>
+                                    </div>
+
+                                     <div class="col-md-2 align-items-center gap-2">
                                         <label for="businessUnit" class="form-label">Manday/s Ref:</label>
                                         <div id="mandayRefContainer" class="row"></div>
                                     </div>
-                                    <div class="col-md-4 align-items-center gap-2" style="text-align: center;">
+                                    <div class="col align-items-center gap-2" style="text-align: center;">
                                         <label for="doer" class="form-label">Doer:</label>
                                         <div id="doerContainer" class="row"></div>
                                     </div>
 
-                                    <div class="col-md-4 align-items-center gap-2">
+                                    <div class="col align-items-center gap-2">
                                         <div class=" d-flex align-items-center gap-4">
                                             <label for="payment_stat" class="form-label col-md-5">Payment
                                                 Status:</label>

@@ -24,7 +24,7 @@ class CashAdvanceRequestEmail extends Mailable
 
     public function build()
     {
-        return $this->subject('Cash Advance Approval Request')
+        return $this->subject('Cash Advance Approval Request - ' . $this->record->proj_ref_id)
             ->view('EmailTemplate.Cash-Approval-Request-Email')
             ->with([
                 'record' => $this->record,
