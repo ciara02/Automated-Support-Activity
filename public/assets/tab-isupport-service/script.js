@@ -1029,6 +1029,12 @@ $(document).ready(function () {
     $('#implementation-datatable tbody').on('click', 'tr', function () {
         selectedData = table.row(this).data();
 
+    currentProjectId = $(this).find('.proj_id').text().trim();
+    currentProjectstatus = $(this).find('.status').text().trim();
+    currentCreatedDate = $(this).find('.created_date').text().trim();
+
+    console.log("✅ Clicked Project ID:", currentProjectId);
+
     });
 
     $('#backBtn').on('click', function() {
@@ -1043,7 +1049,10 @@ $(document).ready(function () {
 
     // Save Data to Database
 $("#saveBtn").off("click").on("click", function () {
-
+if (!currentProjectId) {
+        Swal.fire({ text: "Project ID is missing", icon: "error" });
+        return;
+    }
     
     if ($('#implementationSupportingDocument')[0].files.length > 0) {
         Swal.fire({ text: "Please Click Import if you want to attach file.", icon: "warning"});
@@ -1052,19 +1061,16 @@ $("#saveBtn").off("click").on("click", function () {
 
     $("#loading-overlay").show();
 
-    var projectListId = selectedData[25];
-    var projectListStatus = selectedData[16];
+    let projectId = currentProjectId;
+    let projectListStatus = currentProjectstatus
 
-    
-
-    $('#projectsignoff_id').val(projectListId);
 
     var projectCode = $('#projectCode').val();
-    var projectId = $('#projectsignoff_id').val();
+    // var projectId = $('#projectsignoff_id').val();
     var projectPeriodFrom = $('#projectPeriodFrom').val();
     var projectPeriodTo = $('#projectPeriodTo').val();
     var createdBy = $('#createdBy').val();
-    var createdDate = $('#created_date').val();
+    // var createdDate = $('#created_date').val();
     var projectName = $('#projectName').val();
     var serviceCategory = $('#serviceCategory').val();
     var projectManager = $('#projectManager').val();
@@ -1146,7 +1152,7 @@ $("#saveBtn").off("click").on("click", function () {
         projectId: projectId,
         projectPeriodFrom: projectPeriodFrom,
         projectPeriodTo: projectPeriodTo,
-        created_date:createdDate,
+        created_date:currentCreatedDate,
         createdBy: createdBy,
         projectName: projectName,
         serviceCategory: serviceCategory,
@@ -1224,23 +1230,24 @@ $(document).ready(function () {
 
     var table = $('#implementation-datatable').DataTable();
     var selectedData = null;
+    var projectListId = null;
+    var proj_completed = null;
 
     // Store the data when a row is clicked
-    $('#implementation-datatable tbody').on('click', 'tr', function () {
+     $('#implementation-datatable tbody').on('click', 'tr', function () {
         selectedData = table.row(this).data();
+        projectListId = $(this).find('.proj_id').text().trim();
+        proj_completed = $(this).find('.status').text().trim();
+        $('#projectsignoff_id').val(projectListId);
+        console.log("✅ Clicked Proj Status:", proj_completed);
     });
-    
-
 
     $("#UploadFileIsupport").off("click").on("click", function () {
-        var projectListId = selectedData[25];
-        $('#projectsignoff_id').val(projectListId);
-    
         // Get selected files
         var fileInput = $('#implementationSupportingDocument')[0].files;
         var project_id = $('#projectsignoff_id').val();
     
-        console.log("Attachment: ", project_id);
+        console.log("Attachment Supporting Doc: ", project_id);
     
         // Show the spinner
         $("#spinner").show();
@@ -1280,12 +1287,18 @@ $(document).ready(function () {
                         if (output.files && output.files.length > 0) {
                             var attachmentsWrapper = $('<div class="attachments-wrapper"></div>').css({
                                 display: 'flex',
-                                gap: '10px',
+                                flexDirection: 'row',    
+                                gap: '10px',             
+                                overflowX: 'auto',       
+                                paddingBottom: '10px',   
+                                width: '100%'          
                             });
             
                             var imagePaths = {
                                 pdf: '/assets/img/pdf.png',
                                 png: '/assets/img/png.png',
+                                pptx: '/assets/img/ppt.png',
+                                ppt: '/assets/img/ppt.png',
                                 jpg: '/assets/img/jpg.png',
                                 jpeg: '/assets/img/jpeg.png',
                                 xlsx: '/assets/img/excel.png',
@@ -1407,12 +1420,7 @@ $(document).ready(function () {
         }
     });
       
-    $("#uploadSignOffDocButton").off("click").on("click", function () {
-        var projectListId = selectedData[25];
-        var proj_completed = selectedData[16];
-        $('#projectsignoff_id').val(projectListId);
-    
-        // Get selected files
+    $("#uploadSignOffDocButton").off("click").on("click", function () {        
         var fileInput = $('#signoffFile')[0].files;
         var project_id = $('#projectsignoff_id').val();
     
@@ -1498,9 +1506,6 @@ $(document).ready(function () {
     });    
     
     $("#CashAdvanceAttachment").off("click").on("click", function () {
-        var projectListId = selectedData[25];
-        $('#projectsignoff_id').val(projectListId);
-    
         // Get selected files
         var fileInput = $('#implementationSupportingDocument')[0].files;
         var project_id = $('#projectsignoff_id').val();
@@ -1545,12 +1550,18 @@ $(document).ready(function () {
                         if (output.files && output.files.length > 0) {
                             var attachmentsWrapper = $('<div class="attachments-wrapper"></div>').css({
                                 display: 'flex',
-                                gap: '10px',
+                                flexDirection: 'row',    
+                                gap: '10px',             
+                                overflowX: 'auto',       
+                                paddingBottom: '10px',   
+                                width: '100%'   
                             });
             
                             var imagePaths = {
                                 pdf: '/assets/img/pdf.png',
                                 png: '/assets/img/png.png',
+                                pptx: '/assets/img/ppt.png',
+                                ppt: '/assets/img/ppt.png',
                                 jpg: '/assets/img/jpg.png',
                                 jpeg: '/assets/img/jpeg.png',
                                 xlsx: '/assets/img/excel.png',
