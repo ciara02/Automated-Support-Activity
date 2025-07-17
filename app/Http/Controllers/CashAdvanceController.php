@@ -7,6 +7,7 @@ use App\Mail\CashAdvanceRequestCancelled;
 use App\Mail\CashAdvanceRequestDisapproved;
 use App\Mail\CashAdvanceRequestEmail;
 use App\Mail\CashAdvanceRequestRejected;
+use App\Mail\CashAdvanceRequestUpdatedEmail;
 use App\Models\LDAPEngineer;
 use App\Models\tbl_accomodation;
 use App\Models\tbl_cash_advance_request;
@@ -846,10 +847,19 @@ public function saveData(Request $request)
         public function edit(string $hash)
         {
             $projectInfo = tbl_cash_advance_request::with([
-                'per_diem', 'transportation', 'accommodation', 'miscFee'
-            ])->where('hash', $hash)->firstOrFail();
+            'per_diem', 'transportation', 'accommodation', 'miscFee'
+            ])
+            ->where('hash', $hash)
+            ->orderByDesc('group')
+            ->firstOrFail();
 
-            if (in_array($projectInfo->status, ['Approved', 'Disapproved'])) {
+            $latestCashStatus = $projectInfo->status;
+
+            if ($latestCashStatus === 'For Approval') {
+                return view('tab-isupport-service.cash-advance-request.already_requested', compact('projectInfo'));
+            }
+
+            if (in_array($latestCashStatus, ['Approved', 'Disapproved'])) {
                 return redirect()->back()->with('error', 'Cannot edit approved or disapproved request.');
             }
 
@@ -1025,6 +1035,49 @@ public function saveData(Request $request)
                 'performed_by' => Auth::user()->name ?? 'Unknown User',
                 'performed_at' => now(),
             ]);
+
+              $cashAdvance = tbl_cash_advance_request::where('hash', $hash)
+                ->with([
+                'per_diem' => fn ($query) => $query->where('hash', $hash)->orderBy('created_at'),
+                'transportation' => fn ($query) => $query->where('hash', $hash)->orderBy('created_at'),
+                'accommodation' => fn ($query) => $query->where('hash', $hash)->orderBy('created_at'),
+                'miscFee' => fn ($query) => $query->where('hash', $hash)->orderBy('created_at'),
+                ])
+             ->firstOrFail();
+
+         $requestUrl = [
+            'approvalRequestView'=> route('cash-advance.request.view', ['hash' => $cashAdvance->hash]),
+            'approve' => route('cash-advance.request.approve', ['hash' => $cashAdvance->hash]),
+            'disapprove' => route('cash-advance.request.disapprove', ['hash' => $cashAdvance->hash]),
+        ];
+
+        $lastEmailSent = Cache::get('last_email_sent_' . $cashAdvance->id);
+
+        if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
+            // Mail::to('ciara_dymosco@msi-ecs.com.ph')
+              Mail::to([
+                'keem_eslera@msi-ecs.com.ph',
+                'ciara_dymosco@msi-ecs.com.ph',
+                'gary_delcastillo@msi-ecs.com.ph',
+                'sonnie_calimutan@msi-ecs.com.ph',
+                'jennie_dionisio@msi-ecs.com.ph',
+                'justin_rivera@msi-ecs.com.ph',
+                'louie_ladio@msi-ecs.com.ph',
+                'maybel_estipular@msi-ecs.com.ph',
+                'melvin_manzanares@msi-ecs.com.ph',
+                'chux_lunar@msi-ecs.com.ph',
+                'rey_fuyonan@msi-ecs.com.ph',
+                'ed_recinto@msi-ecs.com.ph',
+                'reeree_delosreyes@msi-ecs.com.ph',
+                'el_linugo@msi-ecs.com.ph',
+                'jay_ballesteros@msi-ecs.com.ph'])
+                ->send(new CashAdvanceRequestUpdatedEmail($cashAdvance, $requestUrl));
+
+            Cache::put('last_email_sent_' . $cashAdvance->id, now(), 3);
+        } else {
+            Log::info("Email throttled — recently sent.");
+        }        
+
 
         return response()->json(['message' => 'Cash advance request updated successfully.']);
     }
