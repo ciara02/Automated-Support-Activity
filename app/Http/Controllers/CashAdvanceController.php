@@ -180,6 +180,8 @@ public function approve(Request $request, $hash)
 
 public function disapprove(Request $request, $hash)
 {
+    $reason = $request->input('comment');
+
     $record = tbl_cash_advance_request::with('project_code')
         ->where('hash', $hash)
         ->firstOrFail();
@@ -201,7 +203,7 @@ public function disapprove(Request $request, $hash)
     tbl_cash_request_histories::create([
         'proj_ref_id' => $record->proj_ref_id,
         'action' => 'Disapproved',
-        'comments' => 'Cash request disapproved by ' . (Auth::user()->name ?? 'Unknown User'),
+        'comments' => 'Cash request disapproved — Reason:' . ($reason ?? 'No reason provided'),
         'performed_by' => Auth::user()->name ?? 'Unknown User',
         'performed_at' => now(),
     ]);
@@ -212,6 +214,16 @@ public function disapprove(Request $request, $hash)
         'accommodation' => fn($query) => $query->where('hash', $hash),
         'miscFee' => fn($query) => $query->where('hash', $hash),
     ]);
+
+    $disapproveHistory = tbl_cash_request_histories::where('proj_ref_id', $record->proj_ref_id)
+        ->where('action', 'Disapproved')
+        ->latest('performed_at')
+        ->first();
+
+    $disapproveReason = null;
+    if ($disapproveHistory && str_contains($disapproveHistory->comments, '— Reason:')) {
+        $disapproveReason = trim(Str::after($disapproveHistory->comments, '— Reason:'));
+    }
 
     $requestUrl = [
         'approvalRequestView' => route('cash-advance.request.view', ['hash' => $hash]),
@@ -233,12 +245,19 @@ public function disapprove(Request $request, $hash)
             $lastEmailSent = Cache::get($cacheKey);
 
             if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
-                Mail::to($email)->send(new CashAdvanceRequestDisapproved($record, $role));
+                Mail::to($email)->send(new CashAdvanceRequestDisapproved($record, $role, $disapproveReason, $requestUrl));
                 Cache::put($cacheKey, now(), now()->addSeconds(3));
             } else {
                 Log::info("Disapproval email throttled — recently sent to {$role}.");
             }
         }
+    }
+
+    if ($request->ajax()) {
+       return response()->json([
+        'status' => 'Disapproved',
+        'message' => 'Request has been disapproved successfully.',
+    ]);
     }
 
     return view('tab-isupport-service.cash-advance-request.approvalRequest', [
@@ -915,7 +934,6 @@ public function saveData(Request $request)
             'proj_name'              => $request->input('projectName'),
             'grand_total'            => $request->input('grandTotal'),
             'requested_by'           => $request->input('requestedby_approval'),
-            'requester_email'        => $request->input('requestedby_email'),
             'date_filed'             => $request->input('fileddate_approval'),
             'person_implementing'    => $request->input('PersonImplement_approval'),
             'reseller_name'          => $request->input('Reseller_approval'),
