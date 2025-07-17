@@ -7,6 +7,7 @@ use App\Mail\CashAdvanceRequestCancelled;
 use App\Mail\CashAdvanceRequestDisapproved;
 use App\Mail\CashAdvanceRequestEmail;
 use App\Mail\CashAdvanceRequestRejected;
+use App\Mail\CashAdvanceRequestUpdatedEmail;
 use App\Models\LDAPEngineer;
 use App\Models\tbl_accomodation;
 use App\Models\tbl_cash_advance_request;
@@ -843,5 +844,242 @@ public function saveData(Request $request)
             ]);
         }
 
+        public function edit(string $hash)
+        {
+            $projectInfo = tbl_cash_advance_request::with([
+            'per_diem', 'transportation', 'accommodation', 'miscFee'
+            ])
+            ->where('hash', $hash)
+            ->orderByDesc('group')
+            ->firstOrFail();
+
+            $latestCashStatus = $projectInfo->status;
+
+            if ($latestCashStatus === 'For Approval') {
+                return view('tab-isupport-service.cash-advance-request.already_requested', compact('projectInfo'));
+            }
+
+            if (in_array($latestCashStatus, ['Approved', 'Disapproved'])) {
+                return redirect()->back()->with('error', 'Cannot edit approved or disapproved request.');
+            }
+
+            return view('tab-isupport-service.cash-advance-request.editRequest', compact('projectInfo'));
+        }
+
+                public function getCashAdvanceData($hash)
+        {
+            
+            $record = tbl_cash_advance_request::with([
+                'filtered_per_diem',
+                'filtered_transportation',
+                'filtered_accommodation',
+                'filtered_misc_fee'
+            ])->where('hash', $hash)->first();
+
+            if (!$record) {
+                return response()->json(['message' => 'Record not found'], 404);
+            }
+            Log::info('Loaded perdiem rows:', [$record->per_diem]);
+            return response()->json([
+                'projectInfo'     => $record,
+                'perdiem'         => $record->filtered_per_diem ?? [],
+                'transportation'  => $record->filtered_transportation ?? [],
+                'accommodation'   => $record->filtered_accommodation ?? [],
+                'miscFee'         => $record->filtered_misc_fee ?? [],
+            ]);
+        }
+
+        public function updateCashRequest(Request $request, $hash)
+    {
+        $cashAdvance = tbl_cash_advance_request::where('hash', $hash)->firstOrFail();
+
+        $proj_ref_id = $request->input('projRefID');
+        if (!$proj_ref_id) {
+            return response()->json(['message' => 'Project reference ID is required'], 400);
+        }
+        $hash = $request->input('hash');
+        if (!$hash) {
+            return response()->json(['message' => 'Hash is required'], 400);
+        }
+        tbl_cash_advance_request::where('hash', $hash)
+        ->where('group', $cashAdvance->group)
+        ->where('proj_ref_id', $proj_ref_id)
+        ->increment('tries');
+
+        logger("Updating tries for hash: " . $hash);
+        logger("group value: " . $cashAdvance->group);
+        logger("New tries value: " . $cashAdvance->tries);
+    
+       tbl_cash_advance_request::where('hash', $hash)->update([
+            'status'                 => $request->input('status'),
+            'proj_name'              => $request->input('projectName'),
+            'grand_total'            => $request->input('grandTotal'),
+            'requested_by'           => $request->input('requestedby_approval'),
+            'requester_email'        => $request->input('requestedby_email'),
+            'date_filed'             => $request->input('fileddate_approval'),
+            'person_implementing'    => $request->input('PersonImplement_approval'),
+            'reseller_name'          => $request->input('Reseller_approval'),
+            'reseller_contact'       => $request->input('Contact_approval'),
+            'reseller_location'      => $request->input('Location_approval'),
+            'reseller_email'         => $request->input('Emailaddress_approval'),
+            'date_start'             => $request->input('Datestart_approval'),
+            'enduser_name'           => $request->input('Enduser_approval'),
+            'date_end'               => $request->input('Dateend_approval'),
+            'enduser_contact'        => $request->input('ContactPerson_approval'),
+            'mandays'                => $request->input('Mandays_approval'),
+            'enduser_email'          => $request->input('Emailaddress2_approval'),
+            'cost_manday'            => $request->input('Costmanday_approval'),
+            'enduser_location'       => $request->input('Address_approval'),
+            'proj_cost'              => $request->input('ProjectCost_approval'),
+            'po_number'              => $request->input('PONumber_approval'),
+            'so_number'              => $request->input('SONumber_approval'),
+            'expenses'               => $request->input('Expenses_approval'),
+            'payment_status'         => $request->input('PaymentStatus_approval'),
+            'margin'                 => $request->input('Margin_approval'),
+            'charged_to_margin'      => $request->input('margin') ?? 0,
+            'charged_to_parked_funds'=> $request->input('parkedFunds') ?? 0,
+            'charged_to_others'      => $request->input('others') ?? 0,
+            'charged_others_input'   => $request->input('charged_others'),
+            'division'               => $request->input('division1'),
+            'division2'              => $request->input('division2'),
+            'prod_line'              => $request->input('prodLine_approval'),
+            'expense_DigiOne'        => $request->input('DigiOne') ?? 0,
+            'expense_marketingEvent' => $request->input('MarketingEvent') ?? 0,
+            'expense_travel'         => $request->input('Travel') ?? 0,
+            'expense_training'       => $request->input('Training') ?? 0,
+            'expense_promos'         => $request->input('Promos') ?? 0,
+            'expense_advertising'    => $request->input('Advertising') ?? 0,
+            'expense_freight'        => $request->input('Freight') ?? 0,
+            'expense_representation' => $request->input('Representation') ?? 0,
+            'expense_others'         => $request->input('expenses_Others') ?? 0,
+            'expense_others_input'   => $request->input('expenses_others_input'),
+        ]);
+
+        $cashAdvance->per_diem()
+        ->where('hash', $request->input('hash'))
+        ->where('group', $cashAdvance->group)
+        ->delete();
+
+        foreach ($request->input('perdiem', []) as $item) {
+            $cashAdvance->per_diem()->create([
+                'perDiem_currency' => $item['currency'],
+                'perDiem_rate'     => $item['rate'],
+                'perDiem_days'     => $item['days'],
+                'perDiem_pax'      => $item['pax'],
+                'perDiem_total'    => $item['total'],
+                'proj_ref_id'      => $cashAdvance->proj_ref_id, // or $request->projRefID
+                'hash'             => $request->input('hash'),
+                'group'            => $cashAdvance->group, 
+            ]);
+        }
+
+        $cashAdvance->transportation()
+        ->where('hash', $request->input('hash'))
+        ->where('group', $cashAdvance->group)
+        ->delete();
+
+        foreach ($request->input('transpo', []) as $item) {
+            $cashAdvance->transportation()->create([
+                'transpo_date'     => $item['date'] ?? '',
+                'transpo_description' => $item['itemDesc'] ?? '',
+                'transpo_from'     => $item['from'] ?? '',
+                'transpo_to'       => $item['to'] ?? '',
+                'transpo_amount'   => $item['amount'] ?? 0,
+                'transpo_total'    => $item['total'] ?? 0,
+                'proj_ref_id'      => $cashAdvance->proj_ref_id, // or $request->projRefID
+                'hash'             => $request->input('hash'),
+                'group'            => $cashAdvance->group, 
+            ]);
+        }
+
+        $cashAdvance->accommodation()
+        ->where('hash', $request->input('hash'))
+        ->where('group', $cashAdvance->group)
+        ->delete();
+
+        foreach ($request->input('accommodation', []) as $item) {
+            $cashAdvance->accommodation()->create([
+                'accom_hotel'  => $item['hotel'] ?? '',
+                'accom_rate'   => $item['rate'] ?? 0,
+                'accom_rooms'  => $item['rooms'] ?? 0,
+                'accom_nights' => $item['nights'] ?? 0,
+                'accom_amount' => $item['amount'] ?? 0,
+                'accom_total'  => $item['total'] ?? 0,
+                'proj_ref_id'      => $cashAdvance->proj_ref_id, // or $request->projRefID
+                'hash'             => $request->input('hash'),
+                'group'            => $cashAdvance->group, 
+            ]);
+        }
+
+        $cashAdvance->miscFee()
+        ->where('hash', $request->input('hash'))
+        ->where('group', $cashAdvance->group)
+        ->delete();
+
+        foreach ($request->input('miscFee', []) as $item) {
+            $cashAdvance->miscFee()->create([
+                'misc_particulars' => $item['particular'] ?? '',
+                'misc_pax'        => $item['pax'] ?? 0,
+                'misc_amount'     => $item['amount'] ?? 0,
+                'misc_total'      => $item['total'] ?? 0,
+                'proj_ref_id'      => $cashAdvance->proj_ref_id, // or $request->projRefID
+                'hash'             => $request->input('hash'),
+                'group'            => $cashAdvance->group, 
+            ]);
+        }
+
+          tbl_cash_request_histories::create([
+                'proj_ref_id' => $cashAdvance->proj_ref_id, 
+                'action' => 'For Approval',
+                'comments' => 'Cash request created by ' . (Auth::user()->name ?? 'Unknown User'),
+                'performed_by' => Auth::user()->name ?? 'Unknown User',
+                'performed_at' => now(),
+            ]);
+
+              $cashAdvance = tbl_cash_advance_request::where('hash', $hash)
+                ->with([
+                'per_diem' => fn ($query) => $query->where('hash', $hash)->orderBy('created_at'),
+                'transportation' => fn ($query) => $query->where('hash', $hash)->orderBy('created_at'),
+                'accommodation' => fn ($query) => $query->where('hash', $hash)->orderBy('created_at'),
+                'miscFee' => fn ($query) => $query->where('hash', $hash)->orderBy('created_at'),
+                ])
+             ->firstOrFail();
+
+         $requestUrl = [
+            'approvalRequestView'=> route('cash-advance.request.view', ['hash' => $cashAdvance->hash]),
+            'approve' => route('cash-advance.request.approve', ['hash' => $cashAdvance->hash]),
+            'disapprove' => route('cash-advance.request.disapprove', ['hash' => $cashAdvance->hash]),
+        ];
+
+        $lastEmailSent = Cache::get('last_email_sent_' . $cashAdvance->id);
+
+        if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
+            // Mail::to('ciara_dymosco@msi-ecs.com.ph')
+              Mail::to([
+                'keem_eslera@msi-ecs.com.ph',
+                'ciara_dymosco@msi-ecs.com.ph',
+                'gary_delcastillo@msi-ecs.com.ph',
+                'sonnie_calimutan@msi-ecs.com.ph',
+                'jennie_dionisio@msi-ecs.com.ph',
+                'justin_rivera@msi-ecs.com.ph',
+                'louie_ladio@msi-ecs.com.ph',
+                'maybel_estipular@msi-ecs.com.ph',
+                'melvin_manzanares@msi-ecs.com.ph',
+                'chux_lunar@msi-ecs.com.ph',
+                'rey_fuyonan@msi-ecs.com.ph',
+                'ed_recinto@msi-ecs.com.ph',
+                'reeree_delosreyes@msi-ecs.com.ph',
+                'el_linugo@msi-ecs.com.ph',
+                'jay_ballesteros@msi-ecs.com.ph'])
+                ->send(new CashAdvanceRequestUpdatedEmail($cashAdvance, $requestUrl));
+
+            Cache::put('last_email_sent_' . $cashAdvance->id, now(), 3);
+        } else {
+            Log::info("Email throttled — recently sent.");
+        }        
+
+
+        return response()->json(['message' => 'Cash advance request updated successfully.']);
+    }
 }
 

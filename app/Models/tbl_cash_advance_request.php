@@ -58,6 +58,8 @@ class tbl_cash_advance_request extends Model
         'expense_others_input' ,  
         'group' ,  
         'proj_ref_id',
+        'tries',
+        'hash',
         'grand_total'];
     use HasFactory;
 
@@ -82,5 +84,25 @@ class tbl_cash_advance_request extends Model
     public function project_code()
     {
         return $this->belongsTo(tbl_project_list::class, 'proj_id', 'id');
+    }
+
+        public function filtered_per_diem()
+    {
+        return $this->hasMany(tbl_per_diem::class, 'hash', 'hash');
+    }
+
+    public function filtered_transportation()
+    {
+        return $this->hasMany(tbl_transportation::class, 'hash', 'hash');
+    }
+
+    public function filtered_accommodation()
+    {
+        return $this->hasMany(tbl_accomodation::class, 'hash', 'hash');
+    }
+
+    public function filtered_misc_fee()
+    {
+        return $this->hasMany(tbl_misc_fee::class, 'hash', 'hash');
     }
 }
