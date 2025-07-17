@@ -58,6 +58,8 @@ class tbl_cash_advance_request extends Model
         'expense_others_input' ,  
         'group' ,  
         'proj_ref_id',
+        'tries',
+        'hash',
         'grand_total'];
     use HasFactory;
 
