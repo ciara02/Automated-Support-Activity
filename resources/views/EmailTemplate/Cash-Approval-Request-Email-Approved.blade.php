@@ -21,39 +21,56 @@
             margin-top: 11px;
             margin-left: 5px;
         }
+
+        .alert-warning{
+            background-color: #e74c3c;   /* Custom red background */
+            color: white;                /* Text color */
+            font-weight: bold;           /* Bold text */
+            padding: 5px 10px;           /* Padding */
+            border-radius: 5px;          /* Rounded corners */
+            margin-top: 11px;
+            margin-left: 5px;
+        }
     </style>
 </head>
+@php
+    if ($record->status === 'Approved') {
+        $statusClass = 'alert-success';
+    } elseif ($record->status === 'Rejected') {
+        $statusClass = 'alert-warning';
+    } elseif ($record->status === 'Cancelled') {
+        $statusClass = 'alert-danger';
+    } else {
+        $statusClass = 'alert-secondary';
+    }
+@endphp
 <body>
-        @if($role === 'requester')
-        <p>Hi {{ $record->requested_by }},</p>
+            @if($role === 'requester')
+            <p>Hi {{ $record->requested_by }},</p>
 
-        <p>Good day!</p>
+            <p>Good day!</p>
+                <p>
+                    We are pleased to inform you that your cash advance request for the project <b>{{ $record->proj_name }}</b> 
+                    (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) has been <b>approved</b> by <b>{{ $record->approver_name }}</b>. 
+                    The request has been successfully recorded in the system.
+                </p>
 
-        <p>
-            We are pleased to inform you that your cash advance request for the project <b>{{ $record->proj_name }}</b> 
-            (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) has been <b>approved</b> by <b>{{ $record->approver_name }}</b>. 
-            The request has been successfully recorded in the system.
-        </p>
         @elseif($role === 'approver')
             <p>Good day!</p>
-
-            <p>
-                You approved the cash advance request for the project
-                <b>{{ $record->proj_name }}</b> (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) submitted by
-                <b>{{ $record->requested_by }}</b>. The request has been successfully recorded in the system.
-            </p>
+                <p>
+                    You approved the cash advance request for the project
+                    <b>{{ $record->proj_name }}</b> (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) submitted by
+                    <b>{{ $record->requested_by }}</b>. The request has been successfully recorded in the system.
+                </p>
         @endif
-    
-    <p>
-        <a href="{{ $viewUrl }}" class="button">Click here to view and print the approved request.</a>
-    </p>
-    
+            <p><a href="{{ $viewUrl }}" class="button">Click here to view and print the approved request.</a></p>
+
     <p>Thank you.</p>
     <div class="row">
         <center>
             <p class="title mt-4 mb-4">{{ $record->project_type}} Budget Request</p>
             <p class="mt-4 mb-4" style="text-align: left; margin-left: 5%;">
-                Status: <span id="statusText" class="alert alert-success px-2 py-1 m-0">{{ $record->status }}</span>
+                Status: <span id="statusText" class="alert {{ $statusClass }} px-2 py-1 m-0">{{ $record->status }}</span>
             </p>
             
                 <table cellpadding="0" cellspacing="0" border="1" width="90%" style="border-collapse: collapse; border: 1px solid #000; margin: 0 auto;">

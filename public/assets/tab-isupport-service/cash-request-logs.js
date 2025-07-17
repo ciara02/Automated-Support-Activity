@@ -12,52 +12,50 @@ $(document).ready(function() {
   const showLoading = () => document.getElementById('loadingOverlay').style.display = 'block';
   const hideLoading = () => document.getElementById('loadingOverlay').style.display = 'none';
 
-  document.querySelectorAll('#cash-request-table tbody tr').forEach(row => {
-    row.addEventListener('click', function () {
-      const cells = this.getElementsByTagName('td');
-      const projRefId = cells[5]?.innerText.trim();
-      const modalBody = document.getElementById('modalHistoryBody');
-      const loadingView = document.getElementById('modalLoading');
+$('#cash-request-table tbody').on('click', 'tr', function () {
+  const cells = this.getElementsByTagName('td');
+  const projRefId = cells[5]?.innerText.trim();
+  const modalBody = document.getElementById('modalHistoryBody');
+  const loadingView = document.getElementById('modalLoading');
 
-      showLoading();
-      loadingView.style.display = 'none';
+  document.getElementById('loadingOverlay').style.display = 'block';
+  loadingView.style.display = 'none';
 
-      fetch(`/cash-requests/${projRefId}/histories`)
-        .then(response => {
-          if (!response.ok) throw new Error('Failed to fetch histories');
-          return response.json();
-        })
-        .then(histories => {
-          hideLoading();
-          modalBody.innerHTML = '';
-          if (histories.length === 0) {
-            modalBody.innerHTML = '<tr><td colspan="4">No history found.</td></tr>';
-          } else {
-            histories.forEach(history => {
-              const tr = document.createElement('tr');
-              tr.innerHTML = `
-                <td>${history.action}</td>
-                <td>${history.performed_by || ''}</td>
-                <td>${history.performed_at_formatted || ''}</td>
-                <td>${history.comments || ''}</td>
-              `;
-              modalBody.appendChild(tr);
-            });
-          }
-
-          const modalEl = document.getElementById('cashRequestModal');
-          if (modalEl) {
-            const modal = new bootstrap.Modal(modalEl);
-            modal.show();
-          }
-        })
-        .catch(error => {
-          console.error('Error fetching histories:', error);
-          hideLoading();
-          modalBody.innerHTML = '<tr><td colspan="4">Error loading histories.</td></tr>';
+  fetch(`/cash-requests/${projRefId}/histories`)
+    .then(response => {
+      if (!response.ok) throw new Error('Failed to fetch histories');
+      return response.json();
+    })
+    .then(histories => {
+      document.getElementById('loadingOverlay').style.display = 'none';
+      modalBody.innerHTML = '';
+      if (histories.length === 0) {
+        modalBody.innerHTML = '<tr><td colspan="4">No history found.</td></tr>';
+      } else {
+        histories.forEach(history => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${history.action}</td>
+            <td>${history.performed_by || ''}</td>
+            <td>${history.performed_at_formatted || ''}</td>
+            <td>${history.comments || ''}</td>
+          `;
+          modalBody.appendChild(tr);
         });
+      }
+
+      const modalEl = document.getElementById('cashRequestModal');
+      if (modalEl) {
+        const modal = new bootstrap.Modal(modalEl);
+        modal.show();
+      }
+    })
+    .catch(error => {
+      console.error('Error fetching histories:', error);
+      document.getElementById('loadingOverlay').style.display = 'none';
+      modalBody.innerHTML = '<tr><td colspan="4">Error loading histories.</td></tr>';
     });
-  });
+});
 
   // Filter using DataTables API
   document.getElementById('status').addEventListener('change', function () {

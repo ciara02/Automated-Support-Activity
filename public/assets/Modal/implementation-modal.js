@@ -2154,7 +2154,11 @@ $(document).ready(function () {
                     $('#loadingOverlay').hide();
                 }
             });
-       
+    });
+    $('#implementation-modal').on('hidden.bs.modal', function () {
+            $('#mandayRefContainer').empty();
+            $('#CashReqContainer').empty();
+            $('#paymentStatusContainer').empty();
     });
 });
 
