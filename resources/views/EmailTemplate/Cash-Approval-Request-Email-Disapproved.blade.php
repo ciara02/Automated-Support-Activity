@@ -33,6 +33,13 @@
         <b>{{ $record->proj_name }}</b> (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) 
         has been <b>disapproved</b> by <b>{{ $record->approver_name }}</b>. As a result, the request was not recorded in the system.
         </p>
+
+          @if(!empty($disapproveReason))
+                    <p>
+                        <strong>Reason for Disapproval:</strong><br>
+                        {{ $disapproveReason }}
+                    </p>
+                @endif
     @elseif($role === 'approver')
         <p>Good day!</p>
 
@@ -40,6 +47,13 @@
             You disapproved the cash advance request for the project <b>{{ $record->proj_name }}</b> (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) submitted by
             <b>{{ $record->requested_by }}</b>. As a result, the request was not recorded in the system.
         </p>
+
+          @if(!empty($disapproveReason))
+                    <p>
+                        <strong>Reason for Disapproval:</strong><br>
+                        {{ $disapproveReason }}
+                    </p>
+                @endif
     @endif
 
     <p>Thank you.</p>

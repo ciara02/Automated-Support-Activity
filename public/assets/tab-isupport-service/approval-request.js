@@ -103,11 +103,16 @@ function handleDisapprove(url) {
 
     Swal.fire({
         title: 'Disapprove Request',
-        text: 'Are you sure you want to disapprove this?',
-        icon: 'warning',
+        input: 'textarea',
+        inputAttributes: {
+            'aria-label': 'Type your reason here',
+            'style': 'height: 150px;',
+        },
+        inputPlaceholder: 'Enter your reason...',
         showCancelButton: true,
-        confirmButtonText: 'Yes, disapprove',
+        confirmButtonText: 'Submit Disapproval',
         cancelButtonText: 'Cancel',
+        icon: 'warning',
         customClass: {
             popup: 'swal2-small-popup',
             title: 'swal2-small-title',
@@ -115,25 +120,31 @@ function handleDisapprove(url) {
             confirmButton: 'swal2-small-confirm-button',
             cancelButton: 'swal2-small-cancel-button',
         },
-        preConfirm: () => {
+        preConfirm: (comment) => {
+            if (!comment.trim()) {
+                Swal.showValidationMessage('Disapproval reason is required.');
+                return false;
+            }
+
             return fetch(url, {
-                method: 'GET',
+                method: 'POST',
                 headers: {
                     'X-CSRF-TOKEN': csrfToken,
                     'Content-Type': 'application/json',
                     'X-Requested-With': 'XMLHttpRequest',
-                }
+                },
+                body: JSON.stringify({ comment }),
             })
-            .then(res => res.json())
+            .then(response => response.json())
             .catch(error => {
-                Swal.showValidationMessage('Failed to approve: ' + error.message);
+                Swal.showValidationMessage('Failed to disapprove: ' + error.message);
                 return false;
             });
         }
-    }).then(result => {
-        if (result.isConfirmed && result.value?.status === 'Approved') {
+    }).then((result) => {
+        if (result.isConfirmed && result.value?.status === 'Disapproved') {
             sessionStorage.setItem('successMessage', result.value.message);
-            location.reload(); 
+            location.reload();
         }
     });
 }
