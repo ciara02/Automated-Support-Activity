@@ -482,42 +482,45 @@ $('#perDiemBody tr').each(function () {
 
 const transpoItems = [];
  $('#transpoBody tr').each(function () {
+      let grandTotal = $('#grandTranspoTotal').val();
       let date = $(this).find('input[name="transpo[][date]"]').val();
       let itemDesc = $(this).find('input[name="transpo[][description]"]').val();
       let from = $(this).find('input[name="transpo[][from]"]').val();
       let to = $(this).find('input[name="transpo[][to]"]').val();
       let amount = $(this).find('input[name="transpo[][amount]"]').val();
-      let total = $(this).find('input[name="transpo[][total]"]').val();
+      let total = (transpoItems.length === 0) ? grandTotal : null;
 
-      if (date || itemDesc || from || to || amount || total) {
-        transpoItems.push({ date, itemDesc, from, to, amount, total });
-      }
+      if (date || itemDesc || from || to || amount) {
+      transpoItems.push({ date, itemDesc, from, to, amount, total });
+    }
     });
 
 const accData = [];
 $('#accBody tr').each(function () {
+      let grandAccTotal = $('#grandAccTotal').val();
       let hotel = $(this).find('input[name="accommodation[][hotel]"]').val();
       let dailyRate = $(this).find('input[name="accommodation[][rate]"]').val();
       let rooms = $(this).find('input[name="accommodation[][rooms]"]').val();
       let nights = $(this).find('input[name="accommodation[][nights]"]').val();
       let amount = $(this).find('input[name="accommodation[][amount]"]').val();
-      let total = $(this).find('input[name="accommodation[][total]"]').val();
+      let total = (accData.length === 0) ? grandAccTotal : null;
 
-      if (hotel || dailyRate || rooms || nights || amount || total) {
-        accData.push({ hotel, rate: dailyRate, rooms, nights, amount, total });
-      }
+      if (hotel || dailyRate || rooms || nights || amount) {
+      accData.push({ hotel, rate: dailyRate, rooms, nights, amount, total });
+    }
     });
 
 const miscData = [];
 $('#miscBody tr').each(function () {
+       let grandMiscTotal = $('#grandMiscTotal').val();
       let particular = $(this).find('input[name="particulars[]"]').val();
       let pax = $(this).find('input[name="miscPax[]"]').val();
       let amount = $(this).find('input[name="miscAmount[]"]').val();
-      let total = $(this).find('input[name="miscTotal[]"]').val();
+      let total = (miscData.length === 0) ? grandMiscTotal : null;
 
-      if (particular || pax || amount || total) {
-        miscData.push({ particular, pax, amount, total });
-      }
+      if (particular || pax || amount) {
+      miscData.push({ particular, pax, amount, total });
+    }
     });
 
     const formData = {

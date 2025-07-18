@@ -1002,8 +1002,8 @@ public function saveData(Request $request)
                 'transpo_description' => $item['itemDesc'] ?? '',
                 'transpo_from'     => $item['from'] ?? '',
                 'transpo_to'       => $item['to'] ?? '',
-                'transpo_amount'   => $item['amount'] ?? 0,
-                'transpo_total'    => $item['total'] ?? 0,
+                'transpo_amount'   => $item['amount'] ?? null,
+                'transpo_total'    => $item['total'] ?? null,
                 'proj_ref_id'      => $cashAdvance->proj_ref_id, // or $request->projRefID
                 'hash'             => $request->input('hash'),
                 'group'            => $cashAdvance->group, 
@@ -1018,11 +1018,11 @@ public function saveData(Request $request)
         foreach ($request->input('accommodation', []) as $item) {
             $cashAdvance->accommodation()->create([
                 'accom_hotel'  => $item['hotel'] ?? '',
-                'accom_rate'   => $item['rate'] ?? 0,
-                'accom_rooms'  => $item['rooms'] ?? 0,
-                'accom_nights' => $item['nights'] ?? 0,
-                'accom_amount' => $item['amount'] ?? 0,
-                'accom_total'  => $item['total'] ?? 0,
+                'accom_rate'   => $item['rate'] ?? null,
+                'accom_rooms'  => $item['rooms'] ?? null,
+                'accom_nights' => $item['nights'] ?? null,
+                'accom_amount' => $item['amount'] ?? null,
+                'accom_total'  => $item['total'] ?? null,
                 'proj_ref_id'      => $cashAdvance->proj_ref_id, // or $request->projRefID
                 'hash'             => $request->input('hash'),
                 'group'            => $cashAdvance->group, 
@@ -1037,9 +1037,9 @@ public function saveData(Request $request)
         foreach ($request->input('miscFee', []) as $item) {
             $cashAdvance->miscFee()->create([
                 'misc_particulars' => $item['particular'] ?? '',
-                'misc_pax'        => $item['pax'] ?? 0,
-                'misc_amount'     => $item['amount'] ?? 0,
-                'misc_total'      => $item['total'] ?? 0,
+                'misc_pax'        => $item['pax'] ?? null,
+                'misc_amount'     => $item['amount'] ?? null,
+                'misc_total'      => $item['total'] ?? null,
                 'proj_ref_id'      => $cashAdvance->proj_ref_id, // or $request->projRefID
                 'hash'             => $request->input('hash'),
                 'group'            => $cashAdvance->group, 
