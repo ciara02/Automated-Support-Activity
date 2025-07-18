@@ -1049,7 +1049,7 @@ public function saveData(Request $request)
           tbl_cash_request_histories::create([
                 'proj_ref_id' => $cashAdvance->proj_ref_id, 
                 'action' => 'For Approval',
-                'comments' => 'Cash request created by ' . (Auth::user()->name ?? 'Unknown User'),
+                'comments' => 'Cash request updated by ' . (Auth::user()->name ?? 'Unknown User'),
                 'performed_by' => Auth::user()->name ?? 'Unknown User',
                 'performed_at' => now(),
             ]);
