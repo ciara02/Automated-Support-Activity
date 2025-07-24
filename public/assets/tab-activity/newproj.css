@@ -145,3 +145,18 @@ input[type=number] {
     font-weight: bold;
   }
 
+
+  .spinner-border2 {
+  display: inline-block;
+  width: 3rem;
+  height: 3rem;
+  vertical-align: text-bottom;
+  border: 0.4em solid #33333353;
+  border-right-color: #fff; 
+  border-radius: 50%;
+  animation: spinner-border2 0.75s linear infinite;
+}
+
+@keyframes spinner-border2 {
+  to { transform: rotate(360deg); }
+}

@@ -339,6 +339,16 @@
         </form>
     </div>
 
+<div id="loadingOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.5); z-index:9999;">
+    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); text-align:center; color: #fff;">
+        <div class="spinner-border2" role="status"></div>
+        <div style="margin-top: 15px; font-size: 18px; font-weight: bold;">
+            Saving, please wait...
+        </div>
+    </div>
+</div>
+
+
     <!-- Include jQuery before other scripts -->
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
 
