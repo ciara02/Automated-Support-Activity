@@ -14,7 +14,7 @@
                 color: #000;
                 margin: 0;
                 padding: 0;
-                zoom: 85%;
+                zoom: 82%;
             }
     
             .no-print {
