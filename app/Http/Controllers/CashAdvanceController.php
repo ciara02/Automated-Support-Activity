@@ -732,20 +732,9 @@ public function saveData(Request $request)
         $projectId = $request->input('projectId');
         $projectIds = is_array($projectId) ? $projectId : [$projectId];
 
-        $userEmail = Auth::user()->email;
-
-        $allowedEmails = $this->getAllowedEmails();
-
-        if (in_array($userEmail, $allowedEmails)) {
-            $getCashRefNo = tbl_cash_advance_request::whereIn('proj_id', $projectIds)
-                ->orderBy('group', 'desc')
-                ->get(['proj_ref_id', 'hash']);
-        } else {
-            $getCashRefNo = tbl_cash_advance_request::whereIn('proj_id', $projectIds)
-                ->where('requester_email', $userEmail)
-                ->orderBy('group', 'desc')
-                ->get(['proj_ref_id', 'hash']);
-        }
+        $getCashRefNo = tbl_cash_advance_request::whereIn('proj_id', $projectIds)
+        ->orderBy('group', 'desc')
+        ->get(['proj_ref_id', 'hash']);
 
         $data = $getCashRefNo->map(function ($record) {
             return [
@@ -795,10 +784,6 @@ public function saveData(Request $request)
             $ldapEngineer = (object) ['email' => ''];
         }
 
-        // Determine allowed emails logic
-        $allowedEmails = $this->getAllowedEmails();
-        $currentUserEmail = Auth::user()->email;
-
         $query = tbl_cash_advance_request::select(
             'proj_id',
             'hash',
@@ -811,11 +796,6 @@ public function saveData(Request $request)
             'created_at',
             'proj_ref_id'
         );
-
-        // ✅ If NOT allowed, filter by requested_by == current user's name
-        if (!in_array(strtolower($currentUserEmail), array_map('strtolower', $allowedEmails))) {
-            $query->where('requested_by', Auth::user()->name);
-        }
 
         $cashRequests = $query->orderByRaw("created_at DESC")->get();
 

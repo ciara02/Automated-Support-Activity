@@ -810,6 +810,7 @@
                     Cancel
                     </a>
                 @endif
+                @if (in_array(Auth::user()->email === $record->requester_email, $allowedEmails))
                     <a href="#"
                     id="editBtn"
                     data-hash="{{ $record->hash }}"
@@ -817,6 +818,7 @@
                     style="background-color: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px; text-decoration: none; display: none;">
                     Edit
                     </a>
+                @endif
 
                 </div>       
                 <footer>
