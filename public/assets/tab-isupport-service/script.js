@@ -360,13 +360,13 @@ $(document).ready(function () {
                                 return ''; // or return null
                             }
 
-                            // 🎯 For the engineer list cell
                             if ($node.hasClass('doer_eng')) {
                                 var engineerData = $node.find('.engineer-list .eng-item')
                                     .map(function () {
                                         var name = $(this).contents().filter(function () {
                                             return this.nodeType === 3; // text node (engineer name)
-                                        }).text().trim();
+                                        }).text().replace(/-\s*$/, '').trim(); // remove trailing dash if any
+
                                         var manday = $(this).find('.manday-count').text().trim();
                                         return name ? name + ' - ' + manday : null;
                                     })
