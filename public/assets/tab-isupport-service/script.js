@@ -234,12 +234,20 @@ $(document).ready(function () {
     });
     //manday spinner beside engineer
     $(document).ready(function () {
-        // Show loading spinner inside the manday count and total manday cells before data is fetched
-        $(".manday-count, .totalMandayUsed").html(`
-            <div class="spinner-border text-secondary" role="status" style="width: 1rem; height: 1rem;">
-                <span class="visually-hidden">Loading...</span>
-            </div>
-        `);
+        $(".doer_eng").each(function () {
+            let $row = $(this).closest("tr");
+
+            if ($row.find(".doer_eng").text().trim() === "No Doers/Engineers") {
+                $row.find(".manday-count, .totalMandayUsed").text("0.00");
+                return; 
+            }
+
+            $row.find(".manday-count, .totalMandayUsed").html(`
+                <div class="spinner-border text-secondary" role="status" style="width: 1rem; height: 1rem;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            `);
+        });
     });
     function allDataLoaded() {
         let allLoaded = true;
