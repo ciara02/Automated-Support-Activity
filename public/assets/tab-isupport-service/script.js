@@ -330,8 +330,17 @@ $(document).ready(function () {
                 },
                 filename: function () {
                     var currentDate = new Date();
-                    var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                    return 'Isupport Services Report - ' + formattedDate;
+                    var formattedDate = currentDate.toISOString().split('T')[0]; // YYYY-MM-DD
+
+                    // Get the active submenu link text (Implementation / Maintenance Agreement / Project Sign-off)
+                    var activeTabName = $('.submenu .active-submenu').text().trim();
+
+                    // Fallback if nothing is active
+                    if (!activeTabName) {
+                        activeTabName = 'General';
+                    }
+
+                    return 'Isupport Services Report - ' + activeTabName + ' - ' + formattedDate;
                 },
                 exportOptions: {
                     modifier: {
