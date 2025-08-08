@@ -309,10 +309,15 @@ $(document).ready(function () {
                         Swal.fire({
                             icon: 'warning',
                             title: 'Confirm Download',
-                            text: "The 'Doer & Engineer' column is still loading. Some data may be incomplete. Do you want to proceed?",
+                            html: "The <span class='highlight-text'>'Doer & Engineer'</span> and <span class='highlight-text'>'Manday Used'</span> columns are still loading. Some data may be incomplete. Do you want to proceed?",
                             showCancelButton: true,
                             confirmButtonText: 'Yes, Download',
-                            cancelButtonText: 'Cancel'
+                            cancelButtonText: 'Cancel',
+                            customClass: {
+                                popup: 'swal-wide',
+                                title: 'swal-title-large',
+                                htmlContainer: 'swal-text-large'
+                            }
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 // Proceed with default Excel export
