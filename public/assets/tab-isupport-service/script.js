@@ -353,27 +353,43 @@ $(document).ready(function () {
                     columns: ':visible', // Export visible columns
                     format: {
                         body: function (data, row, column, node) {
-                            if (column === 21) {  // Adjust column index as needed
-                                var engineerData = $(node).find('.engineer-list .eng-item')
-                                    .map(function() {
-                                        var name = $(this).text().split('-')[0].trim();
+                            var $node = $(node);
+
+                            // 🚫 Skip the checkbox column from export
+                            if ($node.find('.row-checkbox').length) {
+                                return ''; // or return null
+                            }
+
+                            // 🎯 For the engineer list cell
+                            if ($node.hasClass('doer_eng')) {
+                                var engineerData = $node.find('.engineer-list .eng-item')
+                                    .map(function () {
+                                        var name = $(this).contents().filter(function () {
+                                            return this.nodeType === 3; // text node (engineer name)
+                                        }).text().trim();
                                         var manday = $(this).find('.manday-count').text().trim();
-                                        return name ? name + ' - ' + manday : 'No Engineers';
+                                        return name ? name + ' - ' + manday : null;
                                     })
                                     .get()
                                     .join('\r\n');
+
                                 return engineerData.length ? engineerData : 'No Doers/Engineers';
                             }
-                    
-                            if (column === 20) {  // Adjust column index as needed
-                                var mandayUsed = $(node).find('.totalMandayUsed').text().trim();
-                                console.log("Manday Used Found:", mandayUsed); // Debugging
-                                return mandayUsed && mandayUsed !== 'Loading..' ? mandayUsed : 'N/A';
+
+                            // 🎯 For the total manday cell
+                            if ($node.hasClass('totalManday')) {
+                                var mandayUsed = $node.find('.totalMandayUsed').text().trim();
+                                return mandayUsed && mandayUsed !== 'Loading..'
+                                    ? mandayUsed
+                                    : $node.find('.no-engineers').text().trim() || 'N/A';
                             }
-                    
-                            return data; // For other columns, just return the normal data
+
+                            // Default → other columns
+                            return data;
                         }
-                    }                    
+                    }
+
+   
                 }
             }
         ],        
