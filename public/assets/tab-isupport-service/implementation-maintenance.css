@@ -184,3 +184,21 @@
       transform: rotate(360deg);
   }
 }
+.swal-wide {
+    width: 600px !important;
+}
+
+.swal-title-large {
+    font-size: 24px !important;
+}
+
+.swal-text-large {
+    font-size: 18px !important;
+    line-height: 1.5;
+}
+
+.highlight-text {
+    font-weight: bold;
+    font-size: 20px; /* Make the bold parts bigger */
+    color: #c0392b; /* Optional: make it red to stand out */
+}

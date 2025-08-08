@@ -234,12 +234,20 @@ $(document).ready(function () {
     });
     //manday spinner beside engineer
     $(document).ready(function () {
-        // Show loading spinner inside the manday count and total manday cells before data is fetched
-        $(".manday-count, .totalMandayUsed").html(`
-            <div class="spinner-border text-secondary" role="status" style="width: 1rem; height: 1rem;">
-                <span class="visually-hidden">Loading...</span>
-            </div>
-        `);
+        $(".doer_eng").each(function () {
+            let $row = $(this).closest("tr");
+
+            if ($row.find(".doer_eng").text().trim() === "No Doers/Engineers") {
+                $row.find(".manday-count, .totalMandayUsed").text("0.00");
+                return; 
+            }
+
+            $row.find(".manday-count, .totalMandayUsed").html(`
+                <div class="spinner-border text-secondary" role="status" style="width: 1rem; height: 1rem;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            `);
+        });
     });
     function allDataLoaded() {
         let allLoaded = true;
@@ -301,10 +309,15 @@ $(document).ready(function () {
                         Swal.fire({
                             icon: 'warning',
                             title: 'Confirm Download',
-                            text: "The 'Doer & Engineer' column is still loading. Some data may be incomplete. Do you want to proceed?",
+                            html: "The <span class='highlight-text'>'Doer & Engineer'</span> and <span class='highlight-text'>'Manday Used'</span> columns are still loading. Some data may be incomplete. Do you want to proceed?",
                             showCancelButton: true,
                             confirmButtonText: 'Yes, Download',
-                            cancelButtonText: 'Cancel'
+                            cancelButtonText: 'Cancel',
+                            customClass: {
+                                popup: 'swal-wide',
+                                title: 'swal-title-large',
+                                htmlContainer: 'swal-text-large'
+                            }
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 // Proceed with default Excel export
@@ -317,8 +330,17 @@ $(document).ready(function () {
                 },
                 filename: function () {
                     var currentDate = new Date();
-                    var formattedDate = currentDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-                    return 'Isupport Services Report - ' + formattedDate;
+                    var formattedDate = currentDate.toISOString().split('T')[0]; // YYYY-MM-DD
+
+                    // Get the active submenu link text (Implementation / Maintenance Agreement / Project Sign-off)
+                    var activeTabName = $('.submenu .active-submenu').text().trim();
+
+                    // Fallback if nothing is active
+                    if (!activeTabName) {
+                        activeTabName = 'General';
+                    }
+
+                    return 'Isupport Services Report - ' + activeTabName + ' - ' + formattedDate;
                 },
                 exportOptions: {
                     modifier: {
