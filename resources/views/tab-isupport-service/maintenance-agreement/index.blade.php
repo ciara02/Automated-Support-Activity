@@ -15,6 +15,7 @@
 
     <!-- Include your custom CSS -->
     <link href="{{ asset('assets/tab-layout/stylebase.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/Modal/modal.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/tab-isupport-service/implementation-maintenance.css') }}" rel="stylesheet">
 
     <div class="">
@@ -138,27 +139,27 @@
                                                 <span class="totalmanday-count badge " style="color: black;">Loading..</span>
                                             </div>
                                             @else
-                                                <span class="no-engineers">0</span>
+                                                <span class="no-engineers">0.00</span>
                                             @endif
                                         </td>
-                                        <td class="doer_eng truncate" data-project-id="{{ $project->id }}" 
-                                            data-engineers="{{ $project->doer_engineers && $project->doer_engineers->isNotEmpty() 
-                                            ? $project->doer_engineers->unique('eng_name')
-                                                ->pluck('eng_name')
-                                                ->filter(fn($name) => !empty($name)) 
-                                                ->implode(',') 
-                                            : '' }}">
-                                            @if ($project->doer_engineers && $project->doer_engineers->isNotEmpty())
+                                        @php
+                                            $engineers = $project->doer_engineers
+                                                ->unique('eng_name')
+                                                ->filter(fn($e) => !empty($e->eng_name));
+                                        @endphp
+                                        <td class="doer_eng truncate"
+                                            data-project-id="{{ $project->id }}"
+                                            data-engineers="{{ $engineers->isNotEmpty() ? $engineers->pluck('eng_name')->implode(',') : '' }}">
+
+                                            @if ($engineers->isNotEmpty())
                                                 <div class="engineer-list">
-                                                    @foreach ($project->doer_engineers->unique('eng_name') as $engineer)
-                                                        @if (!empty($engineer->eng_name)) 
-                                                            <div class="eng-item">
-                                                                <strong>{{ $engineer->eng_name }}</strong> - 
-                                                                <span class="manday-count badge">Loading..</span>
-                                                            </div>
-                                                        @endif
+                                                    @foreach ($engineers as $engineer)
+                                                        <div class="eng-item">
+                                                            <strong>{{ $engineer->eng_name }}</strong> -
+                                                            <span class="manday-count badge">Loading..</span>
+                                                        </div>
                                                     @endforeach
-                                                </div> 
+                                                </div>
                                             @else
                                                 <span class="no-engineers">No Doers/Engineers</span>
                                             @endif
