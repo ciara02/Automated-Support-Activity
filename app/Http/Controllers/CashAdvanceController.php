@@ -42,11 +42,6 @@ class CashAdvanceController extends Controller
         $latestCashStatus = $projectInfo->cashRequest_status
         ? $projectInfo->cashRequest_status->sortByDesc('group')->first()
         : null;
-
-    if (optional($latestCashStatus)->status === 'For Approval') {
-        return view('tab-isupport-service.cash-advance-request.already_requested', compact('projectInfo'));
-    }
-
            
     $ldapUsername = Auth::user()->email;
 
@@ -661,8 +656,7 @@ public function saveData(Request $request)
         $lastEmailSent = Cache::get('last_email_sent_' . $record->id);
         
         if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
-            // Mail::to('ciara_dymosco@msi-ecs.com.ph')
-              Mail::to([
+             $approvers = [
                 'keem_eslera@msi-ecs.com.ph',
                 'ciara_dymosco@msi-ecs.com.ph',
                 'gary_delcastillo@msi-ecs.com.ph',
@@ -677,9 +671,16 @@ public function saveData(Request $request)
                 'ed_recinto@msi-ecs.com.ph',
                 'reeree_delosreyes@msi-ecs.com.ph',
                 'el_linugo@msi-ecs.com.ph',
-                'jay_ballesteros@msi-ecs.com.ph'])
-                ->send(new CashAdvanceRequestEmail($record, $requestUrl));
-        
+                'jay_ballesteros@msi-ecs.com.ph',
+            ];
+
+        Mail::to($approvers)
+        ->send(new CashAdvanceRequestEmail($record, $requestUrl, 'approver'));
+
+         if (!empty($record->requester_email)) {
+        Mail::to($record->requester_email)
+            ->send(new CashAdvanceRequestEmail($record, $requestUrl, 'requester'));
+    }
             Cache::put('last_email_sent_' . $record->id, now(), 3);
         } else {
             Log::info("Email throttled — recently sent.");
@@ -1051,9 +1052,8 @@ public function saveData(Request $request)
 
         $lastEmailSent = Cache::get('last_email_sent_' . $cashAdvance->id);
 
-        if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
-            // Mail::to('ciara_dymosco@msi-ecs.com.ph')
-              Mail::to([
+       if (!$lastEmailSent || now()->diffInSeconds($lastEmailSent) >= 3) {
+            $approvers  = [
                 'keem_eslera@msi-ecs.com.ph',
                 'ciara_dymosco@msi-ecs.com.ph',
                 'gary_delcastillo@msi-ecs.com.ph',
@@ -1068,13 +1068,21 @@ public function saveData(Request $request)
                 'ed_recinto@msi-ecs.com.ph',
                 'reeree_delosreyes@msi-ecs.com.ph',
                 'el_linugo@msi-ecs.com.ph',
-                'jay_ballesteros@msi-ecs.com.ph'])
-                ->send(new CashAdvanceRequestUpdatedEmail($cashAdvance, $requestUrl));
+                'jay_ballesteros@msi-ecs.com.ph',
+            ];
+
+            Mail::to($approvers)
+                ->send(new CashAdvanceRequestUpdatedEmail($cashAdvance, $requestUrl, 'approver'));
+
+            if (!empty($cashAdvance->requester_email)) {
+            Mail::to($cashAdvance->requester_email)
+                ->send(new CashAdvanceRequestUpdatedEmail($cashAdvance, $requestUrl, 'requester'));
+            }
 
             Cache::put('last_email_sent_' . $cashAdvance->id, now(), 3);
         } else {
             Log::info("Email throttled — recently sent.");
-        }        
+        }
 
 
         return response()->json(['message' => 'Cash advance request updated successfully.']);
