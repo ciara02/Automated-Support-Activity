@@ -13,10 +13,13 @@ class CashAdvanceRequestUpdatedEmail extends Mailable
 
    public $cashAdvance;
     public $requestUrl;
-    public function __construct($cashAdvance, $requestUrl)
+    public $role;
+
+    public function __construct($cashAdvance, $requestUrl, $role)
     {
         $this->cashAdvance = $cashAdvance;
         $this->requestUrl = $requestUrl;
+        $this->role = $role;
     }
 
     /**
@@ -32,7 +35,8 @@ class CashAdvanceRequestUpdatedEmail extends Mailable
                 'record' => $this->cashAdvance,
                 'approveUrl' => $this->requestUrl['approve'],
                 'disapproveUrl' => $this->requestUrl['disapprove'],
-                'viewUrl' => $this->requestUrl['approvalRequestView']
+                'viewUrl' => $this->requestUrl['approvalRequestView'],
+                'role' => $this->role
             ]);
     }
 }
