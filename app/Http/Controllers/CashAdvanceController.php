@@ -42,11 +42,6 @@ class CashAdvanceController extends Controller
         $latestCashStatus = $projectInfo->cashRequest_status
         ? $projectInfo->cashRequest_status->sortByDesc('group')->first()
         : null;
-
-    if (optional($latestCashStatus)->status === 'For Approval') {
-        return view('tab-isupport-service.cash-advance-request.already_requested', compact('projectInfo'));
-    }
-
            
     $ldapUsername = Auth::user()->email;
 
