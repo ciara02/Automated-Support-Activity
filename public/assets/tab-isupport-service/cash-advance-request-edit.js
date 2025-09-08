@@ -456,6 +456,14 @@ function updateGrandTotal(){
 
   const grand = per+tra+acc+misc;
   document.getElementById('grandTotal').value = grand.toFixed(2);
+
+  const expensesApprovalField = document.getElementById('Expenses_approval');
+  if (expensesApprovalField) {
+    expensesApprovalField.value = grand.toFixed(2);
+
+    // Trigger input so your margin auto-recalculates
+    expensesApprovalField.dispatchEvent(new Event('input'));
+  }
 }
 
 
