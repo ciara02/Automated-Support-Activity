@@ -79,29 +79,14 @@ $('#implementation-modal').on('show.bs.modal', function (event) {
 // Bind the button click handler **once**
 $('#cashAdvanceReqBtn').on('click', function () {
     var projectID = $(this).data('project-id');
-    var cashRequestStatus = $(this).data('cashreqstatus');
     
-    if (!projectID) return; // Ensure projectID is defined
+    if (!projectID) return;
     
     console.log("Final Project ID used:", projectID);
     
-    // Handle different cash request statuses
-    if (cashRequestStatus === 'For Approval') {
-    Swal.fire({
-        icon: 'info',
-        title: 'Already Requested',
-        text: 'A request is already pending approval. Please wait for the current project to be approved before submitting a new one.',
-    });
-    return;
-    }
-    
-   else {
-        // Encode projectID with base64 before sending in URL
         var encodedProjectID = btoa(projectID.toString());
         
-        // Open the cash advance request window with encoded ID
         window.open('/cash-advance-request?projectID=' + encodedProjectID, '_blank');
-    }
     });
 
 $(document).ready(function () {
