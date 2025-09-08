@@ -22,7 +22,13 @@
         }
     </style>
 </head>
-<body>
+<body> 
+    @if($role === 'requester')
+        <p>Hi {{ $record->requested_by }},</p>
+        <p>Good day!</p>
+        <p>This is to inform you that you updated a cash advance request for <b>{{ $record->proj_name }}</b>.The project reference number is <b>{{ $record->proj_ref_id }}</b>.
+        </p>
+    @else
         <p>Hi MSI TPS Heads,</p>
         <p>Good day!</p>
 
@@ -30,11 +36,10 @@
         This is to inform you that a cash advance request for <b>{{ $cashAdvance->proj_name }}</b> has been re-created by <b>{{ $cashAdvance->requested_by }}</b> and is now pending your approval.
         The project reference number is <b>{{ $cashAdvance->proj_ref_id }}</b>.
         </p>
-
+    @endif
         @if($cashAdvance->tries > 0)
         <p><i>Note: This request has been re-submitted {{ $cashAdvance->tries }} time{{ $cashAdvance->tries > 1 ? 's' : '' }}.</i></p>
         @endif
-
         <p>Kindly review and validate the details before proceeding with the approval.</p>
         <p><a href="{{ $viewUrl }}" class="button">Click here to open the request.</a></p>
 
