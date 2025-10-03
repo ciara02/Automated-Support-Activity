@@ -1729,3 +1729,10 @@ $(document).ready(function () {
     });
        
 });
+
+document.getElementById('projectCreate').addEventListener('submit', function() {
+    const saveBtn = document.getElementById('save');
+    saveBtn.disabled = true;
+    saveBtn.innerHTML = 'Submitting...';
+    document.getElementById('loadingOverlay').style.display = 'block';
+});

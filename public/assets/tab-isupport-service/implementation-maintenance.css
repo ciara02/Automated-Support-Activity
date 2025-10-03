@@ -2,6 +2,16 @@
     max-width: 1400px;
 }
 
+.modal-dialog {
+  position: relative;
+  margin: 50px auto;
+  max-height: 90vh;
+  overflow-y: auto;
+  width: 1400px;
+  background: #fff;
+  border-radius: 4px;
+}
+
 .vst-logo{
     width:300%;
     max-width:300px;

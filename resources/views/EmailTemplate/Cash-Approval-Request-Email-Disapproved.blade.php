@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Approval Request</title>
+    <title>Disapproved Request</title>
     <style>
         .title {
             margin-top: 2rem;
@@ -29,16 +29,31 @@
         <p>Good day!</p>
 
         <p>
-            We regret to inform you that your cash advance request for the project <b>{{ $record->proj_name }}</b>
-            has been <b>disapproved</b> by <b>{{ $record->approver_name }}</b>. As a result, the request was not recorded in the system.
+        We regret to inform you that your cash advance request for the project 
+        <b>{{ $record->proj_name }}</b> (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) 
+        has been <b>disapproved</b> by <b>{{ $record->approver_name }}</b>. As a result, the request was not recorded in the system.
         </p>
+
+          @if(!empty($disapproveReason))
+                    <p>
+                        <strong>Reason for Disapproval:</strong><br>
+                        {{ $disapproveReason }}
+                    </p>
+                @endif
     @elseif($role === 'approver')
         <p>Good day!</p>
 
         <p>
-            You disapproved the cash advance request for the project <b>{{ $record->proj_name }}</b> submitted by
+            You disapproved the cash advance request for the project <b>{{ $record->proj_name }}</b> (Project Reference No.: <b>{{ $record->proj_ref_id }}</b>) submitted by
             <b>{{ $record->requested_by }}</b>. As a result, the request was not recorded in the system.
         </p>
+
+          @if(!empty($disapproveReason))
+                    <p>
+                        <strong>Reason for Disapproval:</strong><br>
+                        {{ $disapproveReason }}
+                    </p>
+                @endif
     @endif
 
     <p>Thank you.</p>
@@ -61,7 +76,9 @@
                 <!-- Row 2: Person(s) Implementing -->
                 <tr>
                     <td style="padding: 8px; border: 1px solid #000; background-color: #f8f8f8;"><strong>Person(s) Implementing</strong></td>
-                    <td colspan="3" style="padding: 8px; border: 1px solid #000;">{{ $record->person_implementing }}</td>
+                    <td style="padding: 8px; border: 1px solid #000; width: 37%">{{ $record->person_implementing }}</td>
+                    <td style="padding: 8px; border: 1px solid #000; background-color: #f8f8f8;"><strong>Project Code</strong></td>
+                    <td style="padding: 8px; border: 1px solid #000; width: 40%;">{{ $record->project_code->proj_code ?? 'N/A' }}</td>
                 </tr>
 
                 <!-- Row 3: Project Details Header -->

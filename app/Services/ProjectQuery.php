@@ -16,11 +16,18 @@ class ProjectQuery extends Model
 
     public function get_ERPprojects($term)
     {
-        // Retrieve unique project codes from the database
-        $existingCodes = tbl_project_list::pluck('proj_code')->unique()->filter(function($value) {
-            return !empty($value) && $value !== 'N/A';
-        })->toArray();
-    
+        // Retrieve only visible (non-hidden) project codes
+        $existingCodes = tbl_project_list::where(function($query) {
+                $query->whereNull('is_hidden')
+                    ->orWhere('is_hidden', 0);
+            })
+            ->pluck('proj_code')
+            ->unique()
+            ->filter(function($value) {
+                return !empty($value) && $value !== 'N/A';
+            })
+            ->toArray();
+
         // Create a comma-separated list of unique existing codes
         $existingCodesList = count($existingCodes) > 0 ? "'" . implode("','", $existingCodes) . "'" : "''";
     

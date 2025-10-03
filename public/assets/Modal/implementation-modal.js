@@ -79,29 +79,14 @@ $('#implementation-modal').on('show.bs.modal', function (event) {
 // Bind the button click handler **once**
 $('#cashAdvanceReqBtn').on('click', function () {
     var projectID = $(this).data('project-id');
-    var cashRequestStatus = $(this).data('cashreqstatus');
     
-    if (!projectID) return; // Ensure projectID is defined
+    if (!projectID) return;
     
     console.log("Final Project ID used:", projectID);
     
-    // Handle different cash request statuses
-    if (cashRequestStatus === 'For Approval') {
-    Swal.fire({
-        icon: 'info',
-        title: 'Already Requested',
-        text: 'A request is already pending approval. Please wait for the current project to be approved before submitting a new one.',
-    });
-    return;
-    }
-    
-   else {
-        // Encode projectID with base64 before sending in URL
         var encodedProjectID = btoa(projectID.toString());
         
-        // Open the cash advance request window with encoded ID
         window.open('/cash-advance-request?projectID=' + encodedProjectID, '_blank');
-    }
     });
 
 $(document).ready(function () {
@@ -1319,6 +1304,56 @@ $(document).ready(function () {
                 return id.trim() !== "";
             });
 
+            $.ajax({
+                url: '/cash-advance/getCashRefNo',
+                type: 'POST',
+                data: {
+                    projectId: projectIdArray
+                },
+              success: function (response) {
+                console.log('Success', response);
+
+                if (response.length === 0) {
+                    console.log("No reference number found or no data returned.");
+                    $('#implementation-modal').modal('show');
+                    return; // Stop further execution if no valid reference number is found
+                } else {
+                    console.log("Project reference numbers with hash links:", response);
+
+                    // Empty the container first
+                    $("#CashReqContainer").empty();
+
+                    $("#CashReqContainer").css({
+                        'max-height': '300px',  // Adjust this value as needed
+                        'overflow-y': 'auto',
+                        'overflow-x': 'hidden'  // Optional: hides horizontal scrolling
+                    });
+
+                    response.forEach(function(item) {
+                        const projRefId = item.proj_ref_id;
+                        const hashLink = item.hash_link;
+
+                        const linkHTML = `
+                            <div class="mb-2">
+                                <label class="form-label"><strong>Cash Ref#:</strong>
+                                    <a href="${hashLink}" target="_blank">
+                                        ${projRefId}
+                                    </a>
+                                </label>
+                            </div>
+                        `;
+
+                        $("#CashReqContainer").append(linkHTML);
+                    });
+                }
+            },
+                error: function (xhr, status, error) {
+                    console.error('AJAX Error:', status, error);
+                    alert('Something went wrong while fetching Manday reference numbers.');
+                }
+            });
+
+
             // Get the HTML content of the column containing engineers
             var engineers = $('#engineers').val();
             console.log("Engineers Before Split:", engineers); // Log engineers
@@ -2104,7 +2139,11 @@ $(document).ready(function () {
                     $('#loadingOverlay').hide();
                 }
             });
-       
+    });
+    $('#implementation-modal').on('hidden.bs.modal', function () {
+            $('#mandayRefContainer').empty();
+            $('#CashReqContainer').empty();
+            $('#paymentStatusContainer').empty();
     });
 });
 

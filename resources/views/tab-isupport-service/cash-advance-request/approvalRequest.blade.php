@@ -2,6 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" href="{{ asset('assets/img/official-logo-cropped.png') }}" type="image/png">
     <title>Approval Request</title>
     <style>
@@ -83,9 +84,20 @@
                                     <span>Person(s) Implementing</span>
                                 </div>
                             </td>
-                            <td style="padding: 8px; border: 1px solid #000000; width: 86.5%;">
+                            <td style="padding: 8px; border: 1px solid #000000; width: 37%;">
                                 <div class="input-prepend input-group">
                                     <span>{{ $record->person_implementing }}</span>
+                                </div>
+                            </td>
+
+                            <td style="padding: 8px; border: 1px solid #000000; width: 9.5%;">
+                                <div class="input-prepend input-group">
+                                    <span>Project Code</span>
+                                </div>
+                            </td>
+                            <td style="padding: 8px; border: 1px solid #000000; width: 40%;">
+                                <div class="input-prepend input-group">
+                                   <span>{{ $record->project_code->proj_code ?? 'N/A' }}</span>
                                 </div>
                             </td>
                         </tr>
@@ -272,7 +284,7 @@
                                 <td style="padding: 8px; border: 1px solid #000000; width: 40%;">
                                     <div style="display: flex; justify-content: space-between; width: 100%;">
                                         <span>PHP</span>
-                                        <span>{{ $record->proj_amount }}</span>
+                                        <span>{{ $record->proj_cost }}</span>
                                     </div>
                                 </td>
                             </tr>
@@ -767,21 +779,47 @@
                         style="background-color: #0056b3; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px;">
                         Print
                     </button> 
+                   
                     @endif
-                 @if($record->status === 'For Approval')
+                 @if($record->status === 'For Approval' && in_array(Auth::user()->email, $allowedEmails))
                     <a href="#"
-                    onclick="handleAction('{{ $approveUrl }}', 'Are you sure you want to approve this?', 'Approved successfully!')"
-                    style="background-color: #2b6b2d; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px; text-decoration: none">
+                    onclick="handleApprove('{{ route('cash-advance.request.approve', ['hash' => $record->hash]) }}')"
+                    style="background-color: #2b6b2d; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px; text-decoration: none">
                     Approve
                     </a>
 
                     <a href="#"
-                    onclick="handleAction('{{ $disapproveUrl }}', 'Are you sure you want to disapprove this?', 'Disapproved successfully!')"
-                    style="background-color: #b84d4d; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-right: 10px; text-decoration: none">
+                     onclick="handleDisapprove('{{ route('cash-advance.request.disapprove', ['hash' => $record->hash]) }}')"
+                    style="background-color: #b84d4d; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px; text-decoration: none">
                     Disapprove
                     </a>
+
+                   <a href="#"
+                    onclick="handleRejectWithComment('{{ route('cash-advance.request.reject', ['hash' => $record->hash]) }}')"
+                    style="background-color: #e67e22; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px; text-decoration: none">
+                    Reject
+                    </a>
+
                 @endif
-                   
+                @if (in_array(Auth::user()->email, $allowedEmails))
+                    <a href="#"
+                    id="cancelBtn"
+                    data-hash="{{ $record->hash }}"
+                    onclick="handleCancelWithComment('{{ route('cash-advance.request.cancel', ['hash' => $record->hash]) }}')"
+                    style="background-color: #c0392b; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px; text-decoration: none; display: none;">
+                    Cancel
+                    </a>
+                @endif
+                @if (in_array(Auth::user()->email === $record->requester_email, $allowedEmails))
+                    <a href="#"
+                    id="editBtn"
+                    data-hash="{{ $record->hash }}"
+                    onclick="handleEdit('{{ route('cash-advance.request.edit', ['hash' => $record->hash]) }}')" 
+                    style="background-color: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px; margin-right: 10px; text-decoration: none; display: none;">
+                    Edit
+                    </a>
+                @endif
+
                 </div>       
                 <footer>
                     <div style="margin-top: 20px; text-align: center;">
@@ -791,7 +829,10 @@
         <center>
     </div>
 
+
     <script src="{{ asset('assets/tab-isupport-service/approval-request.js') }}"></script>
+    <script src="{{ asset('assets/tab-isupport-service/cash-advance-request-edit.js') }}"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
 
@@ -810,55 +851,8 @@
             });
     });
 
-    function handleAction(url, confirmText, successMessage) {
-        Swal.fire({
-            title: 'Confirm',
-            text: confirmText,
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Yes, proceed',
-            customClass: {
-                popup: 'swal2-small-popup',
-                title: 'swal2-small-title',
-                content: 'swal2-small-content',
-                confirmButton: 'swal2-small-confirm-button',
-                cancelButton: 'swal2-small-cancel-button',
-            }
-        }).then((result) => {
-            if (result.isConfirmed) {
-                sessionStorage.setItem('successMessage', successMessage);
-                setTimeout(() => {
-                    window.location.href = url;
-                }, 100); 
-            }
-        });
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-        const message = sessionStorage.getItem('successMessage');
-        if (message) {
-            Swal.fire({
-                icon: 'success',
-                title: 'Success!',
-                text: message,
-                timer: 2000,
-                showConfirmButton: false,
-                customClass: {
-                    popup: 'swal2-small-popup',
-                    title: 'swal2-small-title',
-                    content: 'swal2-small-content',
-                }
-            });
-            sessionStorage.removeItem('successMessage');
-        }
-    });
-
 </script>
 
-    
-        
 </body>
 
 </html>

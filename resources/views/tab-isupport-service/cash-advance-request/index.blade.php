@@ -254,7 +254,7 @@
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>PO Number:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="PONumber_approval" name="txtPONumber "
-                                        value="{{ $projectInfo->ft_number }}"  />
+                                        value="{{ $projectInfo->po_number }}"  />
                                     <span class="input-group-text" style="font-size: 14px;"><b><i>SO Number:</i></b></span>
                                     <input type="text" autocomplete="off" class="form-control"
                                         id="SONumber_approval" name="txtSONumber "

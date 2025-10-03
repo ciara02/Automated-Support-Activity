@@ -75,6 +75,7 @@
                         <li><a class="{{ request()->is('tab-isupport-service/implementation') || request()->is('tab-isupport-service/implementation/create') ? 'active-submenu' : '' }}" href="{{ route('tab-isupport-service.implementation.index') }}"><i class="bi bi-dot"></i>Implementation</a></li>
                         <li><a class="{{ request()->is('tab-isupport-service/maintenance-agreement') || request()->is('tab-isupport-service/maintenance-agreement/create') ? 'active-submenu' : '' }}" href="{{ route('tab-isupport-service.maintenance-agreement.index') }}"><i class="bi bi-dot"></i>Maintenance Agreement</a></li>
                         <li><a class="{{ request()->is('tab-isupport-service/project-sign-off*') ? 'active-submenu' : '' }}" href="{{ route('tab-isupport-service.project-sign-off.index') }}"><i class="bi bi-dot"></i>Project Sign-off</a></li>
+                        <li><a class="{{ request()->is('tab-isupport-service/cashRequestLogs') ? 'active-submenu' : '' }}" href="{{ route('tab-isupport-service.cashRequest.index') }}"><i class="bi bi-dot"></i>Cash Advance Request History</a></li>
                     </ul>                    
                 </li>
                 <li>

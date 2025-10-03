@@ -600,6 +600,13 @@ function updateGrandTotal() {
   if (grandTotalField) {
     grandTotalField.value = formatNumber(grandTotal).replace(/,/g, '');
   }
+
+  const expensesApprovalField = document.getElementById('Expenses_approval');
+  if (expensesApprovalField) {
+    expensesApprovalField.value = grandTotal.toFixed(2);
+
+    expensesApprovalField.dispatchEvent(new Event('input'));
+  }
 }
 
 
