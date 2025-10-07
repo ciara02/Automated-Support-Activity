@@ -260,306 +260,147 @@
                             </tr>
                     </tbody>
                 </table>
-                 <table cellpadding="0" cellspacing="0" border="1" width="90%">
-                    <thead cellpadding="0" cellspacing="0" border="0">
-                        <tr cellpadding="0" cellspacing="0" border="0">
-                            <th colspan="3"
-                                style="color: rgb(0, 0, 0); border: 2px solid #000000; text-align: center; background-color: #eeeeee;">
-                                Budget Breakdown
-                            </th>
-                        </tr>
-                    </thead>
-                    <thead cellpadding="0" cellspacing="0" border="0">
-                        <tr cellpadding="0" cellspacing="0" border="0">
-                            <th colspan="3"
-                                style="color: rgb(0, 0, 0); border: 2px solid #000000; text-align: center; background-color: #ffffff;">
-                                Per Diem
-                            </th>
-                        </tr>
-                    </thead>
-                </table>
-                <table cellpadding="0" cellspacing="0" border="1" width="90%">
-                    <tbody>
-                            <tr style="border: 1px solid #000000;">
-                                <td style="border: 1px solid #000000; width: 20%; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>Currency</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>Rate</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; width: 20%; text-align: center;" >
-                                    <div class="input-prepend input-group">
-                                        <span>No. of Days</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; width: 20%; text-align: center;" >
-                                    <div class="input-prepend input-group">
-                                        <span>No. of Pax</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; width: 20%; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>Total</span>
-                                    </div>
-                                </td>
+                <table cellpadding="0" cellspacing="0" border="1" width="90%" style="border-collapse: collapse; margin: 0 auto;">
+                        <thead>
+                            <tr>
+                                <th colspan="5" style="border: 2px solid #000; text-align: center; background-color: #eeeeee;">
+                                    Budget Breakdown
+                                </th>
                             </tr>
-                        <tr style="border: 1px solid #000000;">
-                            @foreach ($record->per_diem as $perDiem)
-                            <tr style="border: 1px solid #000000;">
-                                <td style="border: 1px solid #000000; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $perDiem->perDiem_currency }}</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $perDiem->perDiem_rate }}</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $perDiem->perDiem_days }}</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $perDiem->perDiem_pax }}</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $perDiem->perDiem_total }}</span>
-                                    </div>
-                                </td>
+                            <tr>
+                                <th colspan="5" style="border: 2px solid #000; text-align: center; background-color: #ffffff;">
+                                    Per Diem
+                                </th>
                             </tr>
+                            <tr>
+                                <th style="border: 1px solid #000; text-align: center; width: 20%;">Currency</th>
+                                <th style="border: 1px solid #000; text-align: center;">Rate</th>
+                                <th style="border: 1px solid #000; text-align: center; width: 20%;">No. of Days</th>
+                                <th style="border: 1px solid #000; text-align: center; width: 20%;">No. of Pax</th>
+                                <th style="border: 1px solid #000; text-align: center; width: 20%;">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @php $rowPerdiemCount = count($record->per_diem); @endphp
+                            @foreach ($record->per_diem as $index => $perDiem)
+                                <tr>
+                                    <td style="border: 1px solid #000; text-align: center;">{{ $perDiem->perDiem_currency }}</td>
+                                    <td style="border: 1px solid #000; text-align: center;">{{ $perDiem->perDiem_rate }}</td>
+                                    <td style="border: 1px solid #000; text-align: center;">{{ $perDiem->perDiem_days }}</td>
+                                    <td style="border: 1px solid #000; text-align: center;">{{ $perDiem->perDiem_pax }}</td>
+
+                                    @if ($index === 0)
+                                        <td style="border: 1px solid #000; text-align: center;" rowspan="{{ $rowPerdiemCount }}">
+                                            {{ $record->per_diem->sum('perDiem_total') }}
+                                        </td>
+                                    @endif
+                                </tr>
                             @endforeach
-                            
-                        </tr>
-                </table>
-                <table cellpadding="0" cellspacing="0" border="1" width="90%">
-                    <thead cellpadding="0" cellspacing="0" border="0">
-                        <tr cellpadding="0" cellspacing="0" border="0">
-                            <th colspan="3"
+                        </tbody>
+                    </table>
+
+               <table cellpadding="0" cellspacing="0" border="1" width="90%">
+                    <thead>
+                        <tr>
+                            <th colspan="6"
                                 style="color: rgb(0, 0, 0); border: 2px solid #000000; text-align: center; background-color: #ffffff;">
                                 Transportation
                             </th>
                         </tr>
-                    </thead>
-                </table>
-                <table cellpadding="0" cellspacing="0" border="1" width="90%">
-                    <tbody>
-                            <tr style="border: 1px solid #000000;">
-                                <td style="border: 1px solid #000000; width: 20%; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>Date</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; width: 15%; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>Item Description</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; width: 15%; text-align: center;" >
-                                    <div class="input-prepend input-group">
-                                        <span>From</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; width: 15%; text-align: center;" >
-                                    <div class="input-prepend input-group">
-                                        <span>To</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; width: 15%; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>Amount</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; width: 20%; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>Total</span>
-                                    </div>
-                                </td>
-                            </tr>
-                        <tr style="border: 1px solid #000000;">
-                            @foreach ($record->transportation as $transportation)
-                                <td style="border: 1px solid #000000; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $transportation->transpo_date }}</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $transportation->transpo_description }}</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $transportation->transpo_from }}</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $transportation->transpo_to }}</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $transportation->transpo_amount }}</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $transportation->transpo_total }}</span>
-                                    </div>
-                                </td>
-                            @endforeach
+                        <tr>
+                            <th style="border: 1px solid #000000; width: 20%; text-align: center;">Date</th>
+                            <th style="border: 1px solid #000000; width: 15%; text-align: center;">Item Description</th>
+                            <th style="border: 1px solid #000000; width: 15%; text-align: center;">From</th>
+                            <th style="border: 1px solid #000000; width: 15%; text-align: center;">To</th>
+                            <th style="border: 1px solid #000000; width: 15%; text-align: center;">Amount</th>
+                            <th style="border: 1px solid #000000; width: 20%; text-align: center;">Total</th>
                         </tr>
+                    </thead>
+                  <tbody>
+                    @php $rowTranspoCount = count($record->transportation); @endphp
+                    @foreach ($record->transportation as $index => $transportation)
+                        <tr>
+                            <td style="border: 1px solid #000000; text-align: center;">{{ $transportation->transpo_date }}</td>
+                            <td style="border: 1px solid #000000; text-align: center;">{{ $transportation->transpo_description }}</td>
+                            <td style="border: 1px solid #000000; text-align: center;">{{ $transportation->transpo_from }}</td>
+                            <td style="border: 1px solid #000000; text-align: center;">{{ $transportation->transpo_to }}</td>
+                            <td style="border: 1px solid #000000; text-align: center;">{{ $transportation->transpo_amount }}</td>
+                             @if ($index === 0)
+                                <td style="border: 1px solid #000000; text-align: center;" rowspan="{{ $rowTranspoCount }}">
+                                    {{ $record->transportation->sum('transpo_total') }}
+                                </td>
+                            @endif
+                        </tr>
+                    @endforeach
+                </tbody>
                 </table>
                 <table cellpadding="0" cellspacing="0" border="1" width="90%">
-                    <thead cellpadding="0" cellspacing="0" border="0">
-                        <tr cellpadding="0" cellspacing="0" border="0">
-                            <th colspan="3"
-                                style="color: rgb(0, 0, 0); border: 2px solid #000000;  background-color: #eeeeee;">
+                    <thead>
+                        <tr>
+                            <th colspan="6"
+                                style="color: rgb(0, 0, 0); border: 2px solid #000000; text-align: center; background-color: #eeeeee;">
                                 Accommodation
                             </th>
                         </tr>
-                    </thead>
-                </table>
-                 <table cellpadding="0" cellspacing="0" border="1" width="90%">
-                    <tbody>
-                            <tr style="border: 1px solid #000000;">
-                                <td style="border: 1px solid #000000; width: 20%; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>Hotel</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; width: 15%; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>Daily Rate</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; width: 15%; text-align: center;" >
-                                    <div class="input-prepend input-group">
-                                        <span>No. of Room/s</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; width: 15%; text-align: center;" >
-                                    <div class="input-prepend input-group">
-                                        <span>No. of Nights</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; width: 15%; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>Amount</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; width: 20%; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span></span>
-                                    </div>
-                                </td>
-                            </tr>
-                        <tr style="border: 1px solid #000000;">
-                            @foreach ($record->accommodation as $accommodation)
-                            <tr style="border: 1px solid #000000;">
-                                <td style="border: 1px solid #000000; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $accommodation->accom_hotel }}</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $accommodation->accom_rate }}</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $accommodation->accom_rooms }}</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $accommodation->accom_nights }}</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $accommodation->accom_amount }}</span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span>{{ $accommodation->accom_total }}</span>
-                                    </div>
-                                </td>
-                            </tr>
-                            @endforeach
-                        </tr>
-                </table>
-                <table cellpadding="0" cellspacing="0" border="1" width="90%" style="border-collapse: collapse; border: 1px solid #000; margin: 0 auto;">
-                    <thead cellpadding="0" cellspacing="0" border="0">
-                        <tr cellpadding="0" cellspacing="0" border="0">
-                            <th colspan="3">
-                                Miscellaneous Fees
-                            </th>
+                        <tr>
+                            <th style="border: 1px solid #000000; width: 20%; text-align: center;">Hotel</th>
+                            <th style="border: 1px solid #000000; width: 15%; text-align: center;">Daily Rate</th>
+                            <th style="border: 1px solid #000000; width: 15%; text-align: center;">No. of Room/s</th>
+                            <th style="border: 1px solid #000000; width: 15%; text-align: center;">No. of Nights</th>
+                            <th style="border: 1px solid #000000; width: 15%; text-align: center;">Amount</th>
+                            <th style="border: 1px solid #000000; width: 20%; text-align: center;">Total</th>
                         </tr>
                     </thead>
-                </table>
-                <table cellpadding="0" cellspacing="0" border="1" width="90%" style="border-collapse: collapse; border: 1px solid #000; margin: 0 auto;">
                     <tbody>
-                            <tr style="border: 1px solid #000000;">
-                                <td style="border: 1px solid #000000; width: 15%; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span><b>Particulars</b></span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; width: 22.5%;text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span><b>No. of Pax</b></span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; width: 22.5%; text-align: center;" >
-                                    <div class="input-prepend input-group">
-                                        <span><b>Amount</b></span>
-                                    </div>
-                                </td>
-                                <td style="border: 1px solid #000000; width: 15%; text-align: center;">
-                                    <div class="input-prepend input-group">
-                                        <span></span>
-                                    </div>
-                                </td>
+                        @php $rowAccomCount = count($record->accommodation); @endphp
+                        @foreach ($record->accommodation as $index => $accommodation)
+                            <tr>
+                                <td style="border: 1px solid #000000; text-align: center;">{{ $accommodation->accom_hotel }}</td>
+                                <td style="border: 1px solid #000000; text-align: center;">{{ $accommodation->accom_rate }}</td>
+                                <td style="border: 1px solid #000000; text-align: center;">{{ $accommodation->accom_rooms }}</td>
+                                <td style="border: 1px solid #000000; text-align: center;">{{ $accommodation->accom_nights }}</td>
+                                <td style="border: 1px solid #000000; text-align: center;">{{ $accommodation->accom_amount }}</td>
+                                 @if ($index === 0)
+                                    <td style="border: 1px solid #000000; text-align: center;" rowspan="{{ $rowAccomCount }}">
+                                        {{ $record->accommodation->sum('accom_total') }}
+                                    </td>
+                                @endif
                             </tr>
-                        <tr style="border: 1px solid #000000;">
-                            @foreach ($record->miscFee as $miscellaneous)
-                                <tr style="border: 1px solid #000000;">
-                                    <td style="border: 1px solid #000000; text-align: center;">
-                                        <div class="input-prepend input-group">
-                                            <span>{{$miscellaneous->misc_particulars }}</span>
-                                        </div>
-                                    </td>
-                                    <td style="border: 1px solid #000000; text-align: center;">
-                                        <div class="input-prepend input-group">
-                                            <span>{{$miscellaneous->misc_pax }}</span>
-                                        </div>
-                                    </td>
-                                    <td style="border: 1px solid #000000; text-align: center;">
-                                        <div class="input-prepend input-group">
-                                            <span>{{$miscellaneous->misc_amount }}</span>
-                                        </div>
-                                    </td>
-                                    <td style="border: 1px solid #000000; text-align: center;">
-                                        <div class="input-prepend input-group">
-                                            <span>{{$miscellaneous->misc_total }}</span>
-                                        </div>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tr>
+                        @endforeach
+                    </tbody>
                 </table>
+
+             <table cellpadding="0" cellspacing="0" border="1" width="90%" style="border-collapse: collapse; border: 1px solid #000; margin: 0 auto;">
+                <thead>
+                    <tr>
+                        <th colspan="4" style="border: 2px solid #000; text-align: center; background-color: #eeeeee;">
+                            Miscellaneous Fees
+                        </th>
+                    </tr>
+                    <tr>
+                        <th style="border: 1px solid #000; width: 40%; text-align: center;">Particulars</th>
+                        <th style="border: 1px solid #000; width: 20%; text-align: center;">No. of Pax</th>
+                        <th style="border: 1px solid #000; width: 20%; text-align: center;">Amount</th>
+                        <th style="border: 1px solid #000; width: 20%; text-align: center;">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @php $rowMiscCount = count($record->miscFee); @endphp
+
+                    @foreach ($record->miscFee as $index => $miscellaneous)
+                        <tr>
+                            <td style="border: 1px solid #000; text-align: center;">{{ $miscellaneous->misc_particulars }}</td>
+                            <td style="border: 1px solid #000; text-align: center;">{{ $miscellaneous->misc_pax }}</td>
+                            <td style="border: 1px solid #000; text-align: center;">{{ $miscellaneous->misc_amount }}</td>
+                            @if ($index === 0)
+                                <td style="border: 1px solid #000; text-align: center;" rowspan="{{ $rowMiscCount }}">
+                                    {{ $record->miscFee->sum('misc_total') }}
+                                </td>
+                            @endif
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
                 <table cellpadding="0" cellspacing="0" border="1" width="90%">
                     <thead cellpadding="0" cellspacing="0" border="0">
                         <tr cellpadding="0" cellspacing="0" border="0">
