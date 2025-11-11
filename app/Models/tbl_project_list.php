@@ -120,72 +120,93 @@ class tbl_project_list extends Model
     }
     ////////////////////////// Isupport Implementation and Maintenance Agreement Datatable Show Data /////////////////////////////////
 
-    public function fetchImplementationProjects($projTypeId)
+        public function fetchImplementationProjects($projTypeId)
     {
-        return $this->with('businessUnit', 'financial_status', 'project_signoff', 'doer_engineers', 'project_type', 'getTeamMember', 'cashAdvance', 'proj_attachments', 'signOff_attachments', 'cashRequest_status', 'cashAdvance_attachments')
-        ->select(
-            'proj_code',
-            'proj_name',
-            'created_date',
-            'created_by',
-            'business_unit_id',
-            'business_unit',
-            'product_line',
-            'service_category',
-            'original_receipt',
-            'inv',
-            'mbs',
-            'po_number',
-            'so_number',
-            'ft_number',
-            'proj_startDate',
-            'proj_endDate',
-            'proj_amount',
-            'status',
-            'reseller',
-            'endUser',
-            'manday',
-            'id',
-            'special_instruction',
-            'proj_type_id',
-            'PM',
-            'manday_cost',
-            'project_net',
-            'rs_contact',
-            'rs_email',
-            'eu_contact',
-            'eu_email',
-            'eu_location',
-            DB::raw("CASE 
-            WHEN created_date IS NULL THEN 4 -- Null dates last
-            WHEN YEAR(created_date) = YEAR(GETDATE()) THEN 1 -- Current year first
-            WHEN YEAR(created_date) < YEAR(GETDATE()) THEN 2 -- Past years second
-            WHEN YEAR(created_date) > YEAR(GETDATE()) THEN 3 -- Future years third
-            ELSE 5 -- Any other case (unlikely)
-        END AS order_priority")
-        )
+        $projects = $this->with('businessUnit', 'doer_engineers', 'project_type', 'getTeamMember', 'proj_attachments', 'signOff_attachments', 'cashRequest_status', 'cashAdvance_attachments')
+            ->select(
+                'proj_code',
+                'proj_name',
+                'created_date',
+                'created_by',
+                'business_unit_id',
+                'business_unit',
+                'product_line',
+                'service_category',
+                'original_receipt',
+                'inv',
+                'mbs',
+                'po_number',
+                'so_number',
+                'ft_number',
+                'proj_startDate',
+                'proj_endDate',
+                'proj_amount',
+                'status',
+                'reseller',
+                'endUser',
+                'manday',
+                'id',
+                'special_instruction',
+                'proj_type_id',
+                'PM',
+                'manday_cost',
+                'project_net',
+                'rs_contact',
+                'rs_email',
+                'eu_contact',
+                'eu_email',
+                'eu_location',
+                DB::raw("CASE 
+                    WHEN created_date IS NULL THEN 4 -- Null dates last
+                    WHEN YEAR(created_date) = YEAR(GETDATE()) THEN 1 -- Current year first
+                    WHEN YEAR(created_date) < YEAR(GETDATE()) THEN 2 -- Past years second
+                    WHEN YEAR(created_date) > YEAR(GETDATE()) THEN 3 -- Future years third
+                    ELSE 5 -- Any other case (unlikely)
+                END AS order_priority")
+            )
             ->where('proj_type_id', $projTypeId)
             ->where('is_hidden', 0)
             ->orderBy('order_priority', 'asc') // Custom order priority
             ->orderByRaw("YEAR(created_date) DESC, created_date DESC") // Ensure chronological order within priority
             ->orderBy('status', 'asc')
             ->orderBy('proj_name', 'asc')
-            ->get()
-            ->map(function ($project) {
-                $status = optional($project->project_signoff)->status ?? null;
-                $project->signoff = $this->convertStatusToWord($status);
+            ->get();
+    
+        $projectIds = $projects->pluck('id')->toArray(); 
+    
+        $chunkedProjectIds = array_chunk($projectIds, 2000); 
+    
+        $financialStatuses = collect();
+        $projectSignoffs = collect();
+    
+        foreach ($chunkedProjectIds as $chunk) {
+            $financialStatuses = $financialStatuses->merge(tbl_payment::whereIn('project_id', $chunk)->get()->keyBy('project_id'));
+            $projectSignoffs = $projectSignoffs->merge(tbl_projectSignoff::whereIn('project_id', $chunk)->get()->keyBy('project_id'));
+        }
+    
+        $projects->map(function ($project) use ($financialStatuses, $projectSignoffs) {
+            $project->financial_status = $financialStatuses[$project->id] ?? null;
+    
+            $project->project_signoff = $projectSignoffs[$project->id] ?? null;
 
-                // Handle doer engineers
-                $doerEngineers = $project->doer_engineers ?? collect([]);
-                $project->stored_values = $doerEngineers->map(function ($engineer) {
-                    return [
-                        'engName' => $engineer->eng_name,
-                    ];
-                });
-
-                return $project;
+            if (!$project->project_signoff) {
+                $project->project_signoff = $projectSignoffs[$project->id] ?? null;
+            }
+        
+    
+            $doerEngineers = $project->doer_engineers ?? collect([]);
+            $project->stored_values = $doerEngineers->map(function ($engineer) {
+                return [
+                    'engName' => $engineer->eng_name,
+                ];
             });
-    }
+    
+            $status = optional($project->project_signoff)->status ?? null;
+            $project->signoff = $this->convertStatusToWord($status);
+            return $project;
+        });
+        return $projects;
+    }   
    
 
 
