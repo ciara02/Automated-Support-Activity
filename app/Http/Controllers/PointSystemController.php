@@ -79,10 +79,10 @@ class PointSystemController extends Controller
     public function store(Request $request)
     {
         try {
-            // Validate the request data
             $validatedData = $request->validate([
                 'type' => 'required|in:0,1',
-                'engineer' => 'required|array', // Ensure 'engineer' is an array
+                'engineer' => 'required|array', 
+                'engineerEmails' => 'required|string',
                 'details' => 'required',
                 'defense' => 'nullable',
                 'amount' => 'required',
@@ -91,32 +91,37 @@ class PointSystemController extends Controller
                 'createdDate' => 'required',
             ]);
 
-            // Create a new tbl_pointSystem instance for each engineer
-            foreach ($validatedData['engineer'] as $engineerName) {
-                // Create a new tbl_pointSystem instance
+            $emailsString = is_array($validatedData['engineerEmails'])
+                ? $validatedData['engineerEmails']['emails']
+                : $validatedData['engineerEmails'];
+
+            $emails = explode(',', $emailsString);
+
+            Log::info('Parsed email array:', ['emails' => $emails]);
+
+           foreach ($validatedData['engineer'] as $index => $engineerName) {
                 $tbl_pointSystem = new tbl_pointSystem();
                 $tbl_pointSystem->type = $validatedData['type'];
                 $tbl_pointSystem->engineer = $engineerName;
+                $tbl_pointSystem->engineer_email = $emails[$index] ?? null;
                 $tbl_pointSystem->details = $validatedData['details'];
                 $tbl_pointSystem->defense = $validatedData['defense'];
                 $tbl_pointSystem->points = $validatedData['points'];
                 $tbl_pointSystem->amount = $validatedData['amount'];
                 $tbl_pointSystem->author = $validatedData['author'];
+                $tbl_pointSystem->author_email = Auth::user()->email;
                 $tbl_pointSystem->created_date = $validatedData['createdDate'];
                 $tbl_pointSystem->status = 'For Approval';
 
-                // Save the instance to the database
                 $tbl_pointSystem->save();
 
-                // Create a new engineer entry
                 $engineer = new tbl_engineers();
-                $engineer->engr_ar_id = $tbl_pointSystem->id; // Associate with tbl_pointSystem ID
+                $engineer->engr_ar_id = $tbl_pointSystem->id; 
                 $engineer->engr_name = $engineerName;
+                $engineer->engr_email = $emails[$index] ?? null;
                 $engineer->save();
-                
-                   // Optional: Send email notification (commented out for now)
-                   $editUrl = route('tab-point-system.edit-approval') . '?id=' . $tbl_pointSystem->id;
-                   Log::info('Requested Point System ID: ' . $tbl_pointSystem->id);
+
+                $editUrl = route('tab-point-system.edit-approval') . '?id=' . $tbl_pointSystem->id;
 
                 //    Mail::to(['ciara_dymosco@msi-ecs.com.ph'])
                 //    ->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl));
@@ -126,8 +131,8 @@ class PointSystemController extends Controller
                        ->send(new MeritCreatedNotification($tbl_pointSystem, $editUrl));
 
                 session()->flash('status', 'You have successfully created a merit and demerit request. Kindly wait for approval. Thank you');
-    
-                // Return JSON response with redirect URL and status message
+             
+            }
                 return response()->json([
                     'status' => 'success',
                     'id' => $tbl_pointSystem->id,
@@ -135,21 +140,12 @@ class PointSystemController extends Controller
                     'redirect_url' => route('tab-point-system.index'), // Redirect URL
                     'status_message' => 'You have successfully created a merit and demerit request. Kindly wait for approval. Thank you' // Status message to display
                 ]);
-                
-                
-             
-            }
-            
-            // Redirect with success message
             return redirect()->route('tab-point-system.index')->with('status', 'You have successfully created a merit and demerit request. Kindly wait for approval. Thank you');
           } catch (\Exception $e) {
-            // Log the error message for further debugging
             Log::error('Error occurred while storing point system data: ' . $e->getMessage());
         
-            // Log the full exception trace for further inspection
             Log::error($e->getTraceAsString());
         
-            // Optionally, display the error to the user in a more controlled manner
             return redirect()->route('tab-point-system.index')->with('error', 'An error occurred while processing your request. Please try again.');
                 
         }
