@@ -242,15 +242,12 @@ class PointSystemController extends Controller
     {
         try {
             $id = request()->query('id');
-         Log::info('EDIT Data ID received: ' . $id); // Log the ID
-
             $user = Auth::user();
             $allowedEmails = $this->getAllowedEmails();
-            $isAllowedToEdit = in_array($user->email, $allowedEmails);
 
             // Fetch record
             $record = tbl_pointSystem::findOrFail($id);
-
+            $isAllowedToEdit = in_array($user->email, $allowedEmails) || $user->email === $record->author_email;
             // Fetch attachments
             $attachments = tbl_pointSystem::leftJoin('tbl_pointsystem_attachment', 'tbl_pointSystem.id', '=', 'tbl_pointsystem_attachment.ps_att_id')
                 ->where('tbl_pointSystem.id', '=', $id)
@@ -310,9 +307,10 @@ class PointSystemController extends Controller
 
             $user = Auth::user();
             $allowedEmails = $this->getAllowedEmails();
-            $isAllowedToEdit = in_array($user->email, $allowedEmails);
 
             $record = tbl_pointSystem::findOrFail($id);
+            $isAllowedToEdit = in_array($user->email, $allowedEmails) || $user->email === $record->author_email;
+
             $action = route('tab-point-system.update-approval');
 
             $attachments = tbl_pointSystem::leftJoin('tbl_pointsystem_attachment', 'tbl_pointSystem.id', '=', 'tbl_pointsystem_attachment.ps_att_id')
