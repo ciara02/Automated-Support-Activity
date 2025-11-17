@@ -94,9 +94,9 @@
             <div id="act_form">
                 <div class="col-md-12 d-flex align-items-center gap-3" id="activityForm" style="display: none;">
                     <label for="validationServer10" class="form-label ">Activity:</label>
-                    <input type="text" class="form-control" id="activityinput" value="" name="activityForm_Input" >
+                    <input type="text" class="form-control" id="activityinput" value="" name="activityForm_Input" maxlength="250">
                 </div>
-                <div id="activityError1" class="text-danger" style="margin-left: 6%"></div>
+                <div id="activityError1" class="text-danger" style="margin-left: 6%"></div> 
             </div>
 
             {{-- ------------------------------------------------------------------------------------------ --}}
