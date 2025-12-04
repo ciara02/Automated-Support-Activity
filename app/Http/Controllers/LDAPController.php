@@ -66,33 +66,61 @@ class LDAPController extends Controller
                 ];
             })
             ->toArray();
+
             $mergedResults = array_merge($ldapResults, $sqlResults);
 
             $mergedResults = collect($mergedResults)
-                ->groupBy('normalized_email')
+                ->groupBy(function ($item) {
+                    return strtolower($item['normalized_email']);
+                })
                 ->map(function ($group) {
+
+                    if ($group->count() === 1) {
+                        return $group->first();
+                    }
+
+                    $ldap = $group->firstWhere('source', 'ldap');
+                    $db   = $group->firstWhere('source', 'database');
+
+                    if ($db && $ldap) {
+                        return [
+                            'engineer'         => $db['engineer'] ?? $ldap['engineer'],
+                            'email'            => $db['email'] ?? $ldap['email'],
+                            'normalized_email' => $ldap['normalized_email'],
+                            'source'           => 'database + ldap',
+                            'exists_in_local'  => true,
+                            'local_id'         => $db['local_id'],
+                        ];
+                    }
+
+                    return $group->first();
+                })
+                ->values()
+                ->all();
+
+            $mergedResults = collect($mergedResults)
+                ->groupBy(function ($item) {
+                    return strtolower(preg_replace('/\s+/', '', $item['engineer']));
+                })
+                ->map(function ($group) {
+                    if ($group->count() === 1) {
+                        return $group->first();
+                    }
 
                     $ldap = $group->firstWhere('source', 'ldap');
                     $db   = $group->firstWhere('source', 'database');
 
                     return [
-                        'engineer'         => $db['engineer'] ?? $ldap['engineer'] ?? null,
-
-                        'ldap_email'       => $ldap['email'] ?? null,
-                        'azure_email'      => $db['email'] ?? null,
-
+                        'engineer'         => $db['engineer'] ?? $ldap['engineer'],
+                        'email'            => $db['email'] ?? $ldap['email'],
                         'normalized_email' => $ldap['normalized_email'] ?? $db['normalized_email'],
-
-                        'source'           => ($ldap && $db) ? 'ldap + database' :
-                                            ($ldap ? 'ldap' : 'database'),
-
+                        'source'           => ($db && $ldap) ? 'database + ldap' : ($db ? 'database' : 'ldap'),
                         'exists_in_local'  => $db ? true : false,
                         'local_id'         => $db['local_id'] ?? null,
                     ];
                 })
                 ->values()
                 ->toArray();
-
 
         Cache::put($cacheKey, $mergedResults, 20 * 60);
 
