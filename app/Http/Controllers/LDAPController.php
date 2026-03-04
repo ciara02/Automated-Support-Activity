@@ -44,7 +44,7 @@ class LDAPController extends Controller
                 'normalized_email' => $normalized,          
                 'source'           => 'ldap',
                 'exists_in_local'  => $local ? true : false,
-                'local_id'         => $local?->id,
+                'local_id'         => $local->id,
             ];
         }, $adUsers);
 
@@ -235,7 +235,6 @@ class LDAPController extends Controller
         $transformations = [
             'divine_delacruz' => 'dpdelacruz',
             'lj_cruz' => 'ltcruz',
-            'mj_reyes'=> 'mjreyes',
             'vee_hernandez'=> 'vmhernandez',
             'liane_delacruz'=> 'ladelacruz',
             'tin_david'=> 'ttdavid',
