@@ -235,6 +235,7 @@ class LDAPController extends Controller
         $transformations = [
             'divine_delacruz' => 'dpdelacruz',
             'lj_cruz' => 'ltcruz',
+            'mj_reyes'=> 'mjreyes',
             'vee_hernandez'=> 'vmhernandez',
             'liane_delacruz'=> 'ladelacruz',
             'tin_david'=> 'ttdavid',
