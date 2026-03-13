@@ -94,9 +94,9 @@
             <div id="act_form">
                 <div class="col-md-12 d-flex align-items-center gap-3" id="activityForm" style="display: none;">
                     <label for="validationServer10" class="form-label ">Activity:</label>
-                    <input type="text" class="form-control" id="activityinput" value="" name="activityForm_Input" >
+                    <input type="text" class="form-control" id="activityinput" value="" name="activityForm_Input" maxlength="250">
                 </div>
-                <div id="activityError1" class="text-danger" style="margin-left: 6%"></div>
+                <div id="activityError1" class="text-danger" style="margin-left: 6%"></div> 
             </div>
 
             {{-- ------------------------------------------------------------------------------------------ --}}
@@ -132,7 +132,7 @@
                         <div class="col-md-4 align-items-center gap-2 mt-2">
                             <div class="col align-items-center gap-2 mt-2">
                                 <label for="validationServer12" class="form-label">Activity:</label>
-                                <input type="text" class="form-control" id="activitybodyInput" name="activity_Input"
+                                <input type="text" class="form-control" id="activitybodyInput" name="activity_Input" maxlength="250"
                                     placeholder="" value="" > 
                             </div>
                             <div id="activityError" class="text-danger"></div>
@@ -157,7 +157,7 @@
                         <div class="col-md-8 align-items-center gap-2 mt-2">
                             <label for="specialInstruction" class="form-label">Special Instruction:</label>
                             <input type="text" class="form-control" id="specialInstruction" placeholder="Add special instructions" name="special_instruct_Input"
-                                value="" >
+                                value=""  maxlength="250">
                         </div>
 
                         <div class="col-md-4 align-items-center gap-2 mt-2">
@@ -186,7 +186,7 @@
                         <div class="col-md-4 align-items-center gap-2">
                         <div class="col align-items-center gap-2">
                             <label for="Resellers" class="form-label">Resellers:</label>
-                            <input type="text" class="form-control" id="resellers" value="" name="resellers_Input">
+                            <input type="text" class="form-control" id="resellers" value="" name="resellers_Input" maxlength="250">
                         </div>
                             <div id="resellersError" class="text-danger"></div>
                         </div>
@@ -842,7 +842,7 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="form-group">
-                            <textarea class="form-control" id="activity_done" rows="3" name="activity_done_Input" placeholder="Activity Done Field"></textarea> 
+                            <textarea class="form-control" id="activity_done" rows="3" name="activity_done_Input" placeholder="Activity Done Field" maxlength="250"></textarea> 
                         </div>
                     </div>
                 </div>
@@ -858,7 +858,7 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="form-group">
-                            <textarea class="form-control" id="agreements_Input" rows="3" name="agreements_Input" placeholder="Agreements Field"></textarea>
+                            <textarea class="form-control" id="agreements_Input" rows="3" name="agreements_Input" placeholder="Agreements Field" maxlength="250"></textarea>
                         </div>
                     </div>
                 </div>

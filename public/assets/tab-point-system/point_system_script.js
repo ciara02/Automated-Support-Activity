@@ -532,7 +532,8 @@ $(document).ready(function () {
                     results: $.map(data, function (item) {
                         return {
                             id: item.engineer, // Use the engineer's name as the id
-                            text: item.engineer // And display text
+                            text: item.engineer ,
+                            email: item.email
                         };
                     }).sort(function(a, b) {
                         // Compare the engineer names (text) to sort them alphabetically
@@ -542,6 +543,15 @@ $(document).ready(function () {
             }
         }
     });
+});
+$('#engineers').on('change', function () {
+    var selected = $(this).select2('data');
+
+    var emails = selected.map(function (item) {
+        return item.email;
+    }).join(','); 
+
+    $('#hiddenEmails').val(emails);  
 });
 //////////////////////////////////////edit engineers////////////////////////////////
 $(document).ready(function () {

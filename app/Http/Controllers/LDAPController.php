@@ -5,53 +5,127 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use App\Models\LDAPEngineer;
+use App\Models\User;
 use Illuminate\Support\Facades\Cache;
 
 class LDAPController extends Controller
 {
     public function LDAP_Engr(Request $request)
     {
-        // Retrieve the search term from the request
         $searchTerm = $request->input('search', '');
-    
-        // Define a unique cache key based on the search term
         $cacheKey = 'ldap_engineer_search_' . md5($searchTerm);
-    
-        // Check if the search results are cached
+
         if (Cache::has($cacheKey)) {
-            // Return cached results
             return response()->json(Cache::get($cacheKey));
         }
-    
-        // Define the filter for LDAP search
-        $filter = $searchTerm ? '(fullName=*' . $searchTerm . '*)' : '(mail=*)'; // Adjust the filter based on your needs
-    
-        // Fetch users from LDAP
+
+        $azureUser = $request->user(); 
+        $azureEmail = $azureUser->email ?? null;
+
+        $filter = $searchTerm ? '(fullName=*' . $searchTerm . '*)' : '(mail=*)';
         $adUsers = LDAPEngineer::fetchFromLDAP($filter);
-    
-        // Filter the users based on the search term if it is provided
+
         if (!empty($searchTerm)) {
             $adUsers = array_filter($adUsers, function ($user) use ($searchTerm) {
-                // Modify the condition based on how you want to search (e.g., starts with, contains)
-                return stripos($user->fullName, $searchTerm) !== false; // Case-insensitive search
+                return stripos($user->fullName, $searchTerm) !== false;
             });
         }
-    
-        // Convert LDAPUser instances to the associative array format expected by your frontend
-        $response = array_map(function ($user) {
+
+        $ldapResults = array_map(function ($user) use ($azureEmail) {
+            $normalized = strtolower($this->transformEmailToLDAP($user->email));
+
+            $displayEmail = $azureEmail ?? $user->email;
+
+            $local = User::whereRaw('LOWER(email) = ?', [$displayEmail])->first();
+
             return [
-                'engineer' => $user->fullName,
-                'email' => $user->email,
+                'engineer'         => $user->fullName,
+                'email'            => $displayEmail,         
+                'normalized_email' => $normalized,          
+                'source'           => 'ldap',
+                'exists_in_local'  => $local ? true : false,
+                'local_id'         => $local->id,
             ];
         }, $adUsers);
-    
-        // Cache the search results for a specific duration (20 minutes)
-        Cache::put($cacheKey, $response, 20 * 60);
-    
-        // Return the response
-        return response()->json($response);
+
+        $sqlResults = User::when($searchTerm, function ($query) use ($searchTerm) {
+                $query->where('name', 'like', "%$searchTerm%")
+                    ->orWhere('email', 'like', "%$searchTerm%");
+            })
+            ->get()
+            ->map(function ($user) {
+                $normalized = strtolower($this->transformEmailToLDAP($user->email));
+
+                return [
+                    'engineer'         => $user->name,
+                    'email'            => $user->email,      
+                    'normalized_email' => $normalized,
+                    'source'           => 'database',
+                    'exists_in_local'  => true,
+                    'local_id'         => $user->id,
+                ];
+            })
+            ->toArray();
+
+            $mergedResults = array_merge($ldapResults, $sqlResults);
+
+            $mergedResults = collect($mergedResults)
+                ->groupBy(function ($item) {
+                    return strtolower($item['normalized_email']);
+                })
+                ->map(function ($group) {
+
+                    if ($group->count() === 1) {
+                        return $group->first();
+                    }
+
+                    $ldap = $group->firstWhere('source', 'ldap');
+                    $db   = $group->firstWhere('source', 'database');
+
+                    if ($db && $ldap) {
+                        return [
+                            'engineer'         => $db['engineer'] ?? $ldap['engineer'],
+                            'email'            => $db['email'] ?? $ldap['email'],
+                            'normalized_email' => $ldap['normalized_email'],
+                            'source'           => 'database + ldap',
+                            'exists_in_local'  => true,
+                            'local_id'         => $db['local_id'],
+                        ];
+                    }
+
+                    return $group->first();
+                })
+                ->values()
+                ->all();
+
+            $mergedResults = collect($mergedResults)
+                ->groupBy(function ($item) {
+                    return strtolower(preg_replace('/\s+/', '', $item['engineer']));
+                })
+                ->map(function ($group) {
+                    if ($group->count() === 1) {
+                        return $group->first();
+                    }
+
+                    $ldap = $group->firstWhere('source', 'ldap');
+                    $db   = $group->firstWhere('source', 'database');
+
+                    return [
+                        'engineer'         => $db['engineer'] ?? $ldap['engineer'],
+                        'email'            => $db['email'] ?? $ldap['email'],
+                        'normalized_email' => $ldap['normalized_email'] ?? $db['normalized_email'],
+                        'source'           => ($db && $ldap) ? 'database + ldap' : ($db ? 'database' : 'ldap'),
+                        'exists_in_local'  => $db ? true : false,
+                        'local_id'         => $db['local_id'] ?? null,
+                    ];
+                })
+                ->values()
+                ->toArray();
+
+        Cache::put($cacheKey, $mergedResults, 20 * 60);
+
+        return response()->json($mergedResults);
     }
-    
 
 
 
@@ -167,7 +241,8 @@ class LDAPController extends Controller
             'tin_david'=> 'ttdavid',
             'royce_gonzales'=> 'ragonzales',
             'justine_garcia'=> 'jlgarcia',
-            'jb_bautista'=> 'jbbautista'
+            'jb_bautista'=> 'jbbautista',
+            'aubrey_espinosa'=>'arespinosa'
         ];
     
         if (isset($transformations[$username])) {

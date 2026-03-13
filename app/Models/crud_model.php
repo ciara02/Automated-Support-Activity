@@ -11,10 +11,9 @@ class crud_model extends Model
     protected $table = 'tbl_activityReport';
 
     ////////////////////////// Activity Report Datatable Show Data /////////////////////////////////
-    public static function ActivityReportFirst100($engrName)
+    public static function ActivityReportFirst100($engrName) 
     {
         return self::query()
-            ->leftJoin('tbl_engineers', 'tbl_activityReport.ar_id', '=', 'tbl_engineers.engr_ar_id')
             ->leftJoin('tbl_report_list', 'tbl_activityReport.ar_report', '=', 'tbl_report_list.report_id')
             ->leftJoin('tbl_status_list', 'tbl_activityReport.ar_status', '=', 'tbl_status_list.status_id')
             ->leftJoin('tbl_time_list as tr', 'tbl_activityReport.ar_timeReported', '=', 'tr.key_id')
@@ -27,29 +26,26 @@ class crud_model extends Model
                 'ar_date_filed',
                 'ar_refNo',
                 DB::raw("
-                    (SELECT 
-                        STUFF(
-                            (SELECT ', ' + eng.engr_name 
-                             FROM tbl_engineers eng 
-                             WHERE eng.engr_ar_id = tbl_activityReport.ar_id 
-                             FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 
-                        1, 1, '') 
-                    ) as EngrNames
+                    (SELECT STUFF(
+                        (SELECT ', ' + eng.engr_name 
+                         FROM tbl_engineers eng 
+                         WHERE eng.engr_ar_id = tbl_activityReport.ar_id 
+                         FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 
+                    1, 2, '') 
+                ) as EngrNames
                 "),
-                'engr_name',
                 'tr.key_time as time_reported',
                 't_exited.key_time as time_exited',
                 'report_name',
                 'type_name',
                 DB::raw("
-                    (SELECT 
-                        STUFF(
-                            (SELECT ', ' + pl.ProductLine 
-                             FROM tbl_productLine pl 
-                             WHERE pl.ar_id = tbl_activityReport.ar_id 
-                             FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 
-                        1, 1, '') 
-                    ) as ProductLine
+                    (SELECT STUFF(
+                        (SELECT ', ' + pl.ProductLine 
+                         FROM tbl_productLine pl 
+                         WHERE pl.ar_id = tbl_activityReport.ar_id 
+                         FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 
+                    1, 2, '') 
+                ) as ProductLine
                 "),
                 'ar_activity',
                 'ar_resellers',
@@ -57,7 +53,12 @@ class crud_model extends Model
                 'status_name',
                 'program_name'
             )
-            ->where('tbl_engineers.engr_name', '=', $engrName)
+            ->whereExists(function ($query) use ($engrName) {
+                $query->select(DB::raw(1))
+                    ->from('tbl_engineers')
+                    ->whereColumn('tbl_engineers.engr_ar_id', 'tbl_activityReport.ar_id')
+                    ->where('tbl_engineers.engr_name', $engrName);
+            })
             ->whereDate('ar_activityDate', '>=', now()->subYears(2)->toDateString())
             ->orderBy('ar_activityDate', 'DESC')
             ->orderBy('ar_activity', 'ASC')
